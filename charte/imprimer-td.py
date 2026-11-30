@@ -17,6 +17,7 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   et son explication dans les tableaux de questions courtes), imprimée, puis les feuilles sont mises bout à bout
   (pdfunite), chacune sur ses pages. Les blancs de chaque page sont mesurés (C14, R32) :
   python3 -I charte/imprimer-td.py --corrige http://…/arbre/index.html http://…/arbre/feuille-2.html arbre-corrige.pdf
+  (le nom du PDF doit finir par « -corrige.pdf » : une feuille vierge n'est jamais écrasée)
 
 Les polices sont hébergées sur le site (assets/fonts/) : aucune option n'est nécessaire.
 (L'ancienne option --polices, pour Google Fonts, est acceptée et ignorée.)
@@ -228,6 +229,10 @@ def main():
         args = [a for a in sys.argv[1:] if not a.startswith('--')]
         if len(args) < 2 or not args[-1].endswith('.pdf'):
             sys.exit(__doc__)
+        # garde-fou (Gardien T181, S5) : un corrigé n'écrase jamais une feuille vierge
+        if not os.path.basename(args[-1]).endswith('-corrige.pdf'):
+            sys.exit(f'--corrige : le nom du PDF doit finir par « -corrige.pdf » (reçu : {os.path.basename(args[-1])}) ; '
+                     'une feuille vierge ne peut pas être écrasée par un corrigé.')
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             err = corriger(b, args[:-1], args[-1])

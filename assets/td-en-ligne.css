@@ -899,24 +899,30 @@ textarea.td-libre { width: 100%; resize: vertical; }
 .td-differes { margin: .5rem 0 .2rem; padding-top: .4rem; border-top: 1px dashed var(--td-trait); }
 .td-differes-titre { font-family: var(--td-mono); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .2rem !important; }
 
-/* ── Code à l'écran (T140, revu en T177 ; R23) : aucune ligne de code, de console ni de trace ne défile de côté. Une ligne
-   trop longue pour la largeur passe à la ligne ; sa suite est décalée d'un niveau de plus que la ligne elle-même
-   (--td-niv, posé par le moteur), sous le code et non sous les numéros. Les bandes d'indentation gardent leur largeur
-   (white-space: pre dans chaque bande). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (le moteur
-   le mesure sans retour à la ligne : classe td-mesure). Le papier a ses propres règles (@media print). ── */
+/* ── Code à l'écran (T140, revu en T177 après le Gardien T181 ; R23, B1, B2) : une ligne de code trop longue passe à
+   la ligne SANS FAUSSER LA STRUCTURE. Le moteur range chaque ligne en : numéro | bandes d'indentation | contenu
+   (span.td-c). Seul le contenu passe à la ligne : la première rangée garde le vrai retrait ; les rangées de suite
+   sont décalées de 6 caractères de plus (plus qu'un niveau), portent « → » dans la marge des numéros, et les bandes descendent avec
+   elles. Coupure aux espaces et après , ( [ ou un « . » devant un nom (<wbr> posés par le moteur), jamais au milieu
+   d'un nom : un nom trop long fait défiler la ligne dans son cadre. Un code aligné en colonnes (td-aligne), un
+   message d'erreur et une console ne passent jamais à la ligne : ils défilent dans leur cadre (les carets restent
+   sous le bon mot). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (classe td-ajuste, mesurée
+   sans retour à la ligne : td-mesure). Le papier a ses propres règles (@media print). ── */
 @media screen {
-  .td pre.td-code, .td pre.td-console, .td pre.td-erreur { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; --td-num-place: 3.2em; }
-  /* une case de code à trous plus large que la ligne : réduite à la largeur disponible (on y tape quand même tout) */
+  .td pre.td-code:not(.td-aligne) .td-l:not(.td-l-com):has(> .td-c) { display: flex; align-items: stretch; }
+  .td pre.td-code:not(.td-aligne) .td-l > .td-num, .td pre.td-code:not(.td-aligne) .td-l > .td-ind { flex: none; height: auto; min-height: calc(var(--td-interligne-code) * 1em); }
+  .td pre.td-code:not(.td-aligne) .td-l > .td-c { flex: 1 1 0; min-width: 0; white-space: pre-wrap; overflow-wrap: normal; word-break: normal;
+    padding-left: 6ch; text-indent: -6ch; }
+  .td pre.td-code:not(.td-aligne) .td-c > * { text-indent: 0; }
+  /* « → » sur chaque rangée de suite, dans la marge des numéros (la marge s'étire sur toute la hauteur de la ligne) */
+  .td pre.td-code:not(.td-aligne) .td-l > .td-num { position: relative; overflow: hidden; }
+  .td pre.td-code:not(.td-aligne):not(.td-sans-num) .td-l > .td-num::after { content: "→\A→\A→\A→\A→\A→\A→\A→\A→\A→\A→\A→";
+    white-space: pre; position: absolute; top: calc(var(--td-interligne-code) * 1em); left: 0; right: .7em; text-align: right; }
+  /* une ligne figée (alignée sur une autre) : jamais à la ligne */
+  .td pre.td-code .td-l.td-l-fige > .td-c { white-space: pre; flex: none; }
+  .td pre.td-mesure .td-l { display: block !important; }
+  .td pre.td-mesure .td-c { white-space: pre !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
-  .td pre.td-mesure { white-space: pre !important; overflow-wrap: normal !important; }
-  .td pre.td-code .td-ind, .td pre.td-code .td-num, .td pre.td-code .td-trou { white-space: pre; text-indent: 0; }
-  .td pre.td-code .td-l > * { text-indent: 0; }
-  .td pre.td-code:not(.td-sans-num) .td-l { padding-left: calc(var(--td-num-place) + (var(--td-niv, 0) * 4 + 4) * 1ch); text-indent: calc(-1 * var(--td-num-place) - (var(--td-niv, 0) * 4 + 4) * 1ch); }
-  .td pre.td-code.td-sans-num .td-l { padding-left: calc((var(--td-niv, 0) * 4 + 4) * 1ch); text-indent: calc(-1 * (var(--td-niv, 0) * 4 + 4) * 1ch); }
-  .td pre.td-console .td-l, .td pre.td-erreur .td-l { padding-left: 4ch; text-indent: -4ch; }
-}
-@media screen and (max-width: 560px) {
-  .td pre.td-code { --td-num-place: 2.6em; }
 }
 
 @media print {
@@ -1022,7 +1028,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
 }
 
 /* ══ Moteur T177 (30/11) : automatismes, cadre à sa taille, « Je sais… » à cocher, ligatures ═══════════════════════════
-   Mode d'emploi : charte/gabarit-td/LISEZMOI.md (« Nouveautés du 30/11 ») ; démonstration : charte/gabarit-td/moteur-t177.html. */
+   Mode d'emploi : charte/gabarit-td/LISEZMOI.md (« Nouveautés du 30/11 ») ; démonstration : charte/gabarit-td/demonstration.html. */
 
 /* Ce qu'on voit est ce qu'on tape : aucune ligature de la police de code (==, !=, >=, ->, __init__, //…), partout dans
    la feuille, champs compris. En !important : une règle « font: … » remet les ligatures à leur valeur initiale. */
@@ -1088,6 +1094,7 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 .td-l.td-l-com { display: none; }
 @media screen and (max-width: 560px) {
   .td pre.td-code .td-l.td-l-com { display: block; }
+  .td pre.td-code:not(.td-aligne) .td-l.td-l-com:has(> .td-c) { display: flex; align-items: stretch; }
   .td pre.td-code .td-com-fin { display: none; }
   .td pre.td-code .td-avant-com { min-width: 0 !important; }
 }

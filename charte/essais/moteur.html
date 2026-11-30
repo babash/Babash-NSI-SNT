@@ -70,6 +70,20 @@
     <div class="td-correction"><p>Python.</p></div>
   </section>
 
+  <h2 class="td-partie">Trouve l'erreur d'indentation</h2>
+  <section class="td-q" data-type="erreur" id="r1" data-fichier="boucle.py" data-ligne="2" data-reponse="    print(i)">
+    <p class="td-consigne">Ce programme ne se lance pas. Trouve la ligne et corrige-la.</p>
+    <pre class="td-code">
+for i in range(3):
+print(i)</pre>
+    <pre class="td-erreur">
+  File "boucle.py", line 2
+    print(i)
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1</pre>
+    <div class="td-correction"><p>La ligne 2 est le corps de la boucle : décalée de 4 espaces.</p></div>
+  </section>
+
   <h2 class="td-partie">Échelle d'aide</h2>
   <section class="td-q" data-type="courte" id="e8" data-seuils="2 3" data-reponse="7">
     <p class="td-consigne">Seuils 2 et 3 : combien de jours dans une semaine ?</p>
@@ -112,6 +126,9 @@
   <section class="td-q" data-type="libre" id="d2" data-support="papier" data-lignes="3">
     <p class="td-consigne">Trois lignes d'écriture.</p>
   </section>
+  <footer class="td-pied">
+    <p>Babash - NSI Tani Malandi · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/charte/essais">Code source sur GitHub</a></p>
+  </footer>
 </main>
 </body>
 </html>

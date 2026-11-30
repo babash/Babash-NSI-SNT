@@ -14,8 +14,16 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    data-retours="aussitot" ; aucun des anciens messages (« Presque », « Suis le programme », « Un coup de pouce peut
    t'aider »).
 3. Le bloc « Automatismes » : un seul bouton, chaque question jugée, un état du bloc vrai.
-4. L'écran : à 320 px, aucune ligne de code ni de console ne défile de côté, et la page non plus ; à 1440 px, la
-   figure d'un côte à côte est épinglée (position: sticky) ; aucune ligature dans le code ni dans les champs.
+4. L'écran : à 320, 360, 390 et 414 px, sur ces deux pages ET sur toutes les pages de TD du dépôt (--tout) : aucune
+   ligne de code dont la première rangée est vide (le vrai retrait), aucun nom coupé au milieu, aucun caret d'un
+   message d'erreur sous un autre mot, aucune page qui défile ; une ligne passée à la ligne porte « → » et sa suite
+   est plus décalée que la ligne ; les messages d'erreur et un code aligné en colonnes ne passent pas à la ligne ;
+   à 1440 px, la figure d'un côte à côte est épinglée ; aucune ligature dans le code ni dans les champs.
+6. Le corrigé (window.tdCorrige) sur toutes les pages qui ont un « Trouve l'erreur » : chaque réponse imprimée est
+   la réponse déclarée, retrait compris, et le moteur la juge juste ; imprimer-td.py --corrige refuse un nom de PDF
+   qui ne finit pas par « -corrige.pdf ».
+7. Un avancement enregistré (coup de pouce lu avant d'essayer) : le message dit toujours ce que montrent les boutons.
+8. Les cases liées : la réponse de référence est acceptée sans charger Python.
 5. Le papier (emulate_media print) : le tableau des automatismes est dans la colonne, à droite de la figure ; quatre
    options sur deux colonnes (ou quatre), jamais trois puis une ; les cases de « Je sais… » sont vides et à
    bord noir ; le cadre de dessin a la taille déclarée ; les lignes d'écriture sont des couches pleines (pas de
@@ -31,7 +39,59 @@ import threading
 from playwright.sync_api import sync_playwright
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOUT = '--tout' in sys.argv
 echecs = []
+
+# mesure du code à l'écran (d'après les outils du Gardien T181) : lignes au retrait faussé (première rangée sans code),
+# noms coupés, carets décalés, suites sans « → » ou pas plus décalées que leur ligne, messages d'erreur coupés
+MESURE_CODE = r"""() => {
+  let lignes = 0, poussees = 0, mots = 0, sansFleche = 0, malDecalees = 0, carets = 0, decales = 0, errCoupees = 0;
+  document.querySelectorAll('pre.td-code').forEach(p => {
+    if (p.offsetParent === null || p.closest('.td-correction')) return;
+    const lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
+    p.querySelectorAll(':scope > .td-l').forEach(l => {
+      if (getComputedStyle(l).display === 'none') return;
+      lignes++;
+      const R = l.getBoundingClientRect(); if (R.height < lh * 1.5) return;
+      const acc = n => n.nodeType === 1 ? (n.matches('.td-num, .td-ind') ? NodeFilter.FILTER_REJECT : n.matches('input') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
+        : (n.parentElement.closest('.td-num, .td-ind') ? NodeFilter.FILTER_REJECT : (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT));
+      const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: acc });
+      const n = w.nextNode(); let premier = null;
+      if (n) { if (n.nodeType === 1) premier = n.getBoundingClientRect(); else { const i = n.textContent.search(/\S/), r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); premier = r.getBoundingClientRect(); }
+        if (premier.top - R.top > lh * 0.6) poussees++; }
+      // la suite : plus à droite que le début de la ligne, et « → » dans la marge (si la ligne a un numéro)
+      const tw = document.createTreeWalker(l, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.td-num, .td-ind') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      let prev = null, t, gaucheSuite = Infinity;
+      while ((t = tw.nextNode())) for (let k = 0; k < t.length; k++) {
+        const ch = t.textContent[k]; const r = document.createRange(); r.setStart(t, k); r.setEnd(t, k + 1); const b = r.getBoundingClientRect();
+        if (!b.width) continue;
+        if (premier && b.top > premier.top + lh * 0.5 && /\S/.test(ch)) gaucheSuite = Math.min(gaucheSuite, b.left);
+        if (!/\w/.test(ch)) { prev = null; continue; }
+        if (prev && b.top > prev.top + lh * 0.5) mots++;
+        prev = b;
+      }
+      if (premier && gaucheSuite < premier.left + 2) malDecalees++;
+      const num = l.querySelector(':scope > .td-num');
+      if (num && getComputedStyle(num).display !== 'none' && !p.classList.contains('td-sans-num') && !/→/.test(getComputedStyle(num, '::after').content)) sansFleche++;
+    });
+  });
+  document.querySelectorAll('pre.td-erreur').forEach(p => {
+    if (p.offsetParent === null) return;
+    const lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
+    const L = [...p.querySelectorAll(':scope > .td-l')];
+    L.forEach((l, i) => {
+      if (l.getBoundingClientRect().height > lh * 1.5) errCoupees++;
+      const m = l.textContent.match(/^(\s*)(\^+|~+\^+~*)\s*$/); if (!m || i === 0) return;
+      const f = (e, k) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (k < n.length) return [n, k]; k -= n.length; } return null; };
+      const a = f(L[i - 1], m[1].length), b = f(l, m[1].length); if (!a || !b) return;
+      const ra = document.createRange(); ra.setStart(a[0], a[1]); ra.setEnd(a[0], a[1] + 1);
+      const rb = document.createRange(); rb.setStart(b[0], b[1]); rb.setEnd(b[0], b[1] + 1);
+      carets++; if (Math.abs(rb.getBoundingClientRect().left - ra.getBoundingClientRect().left) > 2) decales++;
+    });
+  });
+  return { lignes, poussees, mots, suites_sans_fleche: sansFleche, suites_mal_decalees: malDecalees, carets, decales, erreurs_coupees: errCoupees,
+    page: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+}"""
 
 
 def ok(cond, quoi):
@@ -157,13 +217,25 @@ def main():
         ok('à reprendre' in etat and '2 questions' in etat, f'état du bloc vrai (lu : « {etat} »)')
 
         print("4. L'écran")
-        for w in (320, 375):
+        for w in (320, 360, 390, 414):
             p.set_viewport_size({'width': w, 'height': 800})
             for nom, u in pages.items():
                 p.goto(u); p.wait_for_timeout(200)
-                larges = p.evaluate("""() => [...document.querySelectorAll('pre.td-code, pre.td-console, pre.td-erreur')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).length""")
-                ok(larges == 0, f'{nom} à {w} px : aucun code ni console qui défile ({larges})')
-                ok(p.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'{nom} à {w} px : la page ne défile pas de côté')
+                m = p.evaluate(MESURE_CODE)
+                ok(m['poussees'] == 0 and m['mots'] == 0 and m['decales'] == 0 and not m['page'],
+                   f"{nom} à {w} px : 0 ligne au retrait faussé, 0 nom coupé, 0 caret décalé, page sans défilement ({m['poussees']}, {m['mots']}, {m['decales']}, {m['page']})")
+                ok(m['suites_sans_fleche'] == 0 and m['suites_mal_decalees'] == 0, f"{nom} à {w} px : chaque suite porte « → » et est plus décalée que sa ligne ({m['suites_sans_fleche']}, {m['suites_mal_decalees']})")
+                ok(m['erreurs_coupees'] == 0, f'{nom} à {w} px : aucun message d\'erreur passé à la ligne ({m["erreurs_coupees"]})')
+        if TOUT:
+            liste = [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . | sort") if l.strip()]
+            for w in (320, 390):
+                p.set_viewport_size({'width': w, 'height': 800}); T = {'poussees': 0, 'mots': 0, 'decales': 0, 'page': 0, 'lignes': 0}; ex = []
+                for u in liste:
+                    p.goto(base + '/' + u); p.wait_for_timeout(120)
+                    m = p.evaluate(MESURE_CODE)
+                    for k in T: T[k] += int(m[k])
+                    if m['poussees'] or m['mots'] or m['decales'] or m['page']: ex.append(u)
+                ok(not (T['poussees'] or T['mots'] or T['decales'] or T['page']), f"toutes les pages ({len(liste)}) à {w} px, {T['lignes']} lignes de code : {T} {ex[:3]}")
         p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(200)
         ok(p.is_visible('#q13 .td-l-com') and not p.is_visible('#q13 .td-com-fin') and p.is_visible('#q12 .td-l-com'),
            '320 px : le commentaire de fin de ligne passe au-dessus de sa ligne (code affiché et code à trous)')
@@ -206,6 +278,66 @@ def main():
           corr: getComputedStyle(document.querySelector('#q12 .td-correction')).display,
           table: (document.querySelector('table.td-groupe .td-corr-case') || {}).textContent || '' })""")
         ok(n > 10 and r['q2'] == '6' and r['q7'] == [True] and r['corr'] == 'block' and r['table'].startswith('1 4 9'), f'corrigé : réponses, choix, corrections et tableau remplis ({r})')
+        p.emulate_media(media='screen')
+
+        print("6. Le corrigé, « Trouve l'erreur » compris")
+        # le modèle commenté ne se monte pas (déjà sur main) ; défauts de CONTENU connus, signalés au Gardien T181 (la
+        # réponse déclarée est la ligne fautive) : ils sont dits, pas comptés comme défauts du moteur
+        CONNUS = {'nsi-premiere/fichiers/revision-conditions-boucles/seance-revision-eleves-2.html#m3'}
+        liste = [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'data-type=\"erreur\"' --include=*.html . | sort") if l.strip() and 'gabarit-td/modele.html' not in l]
+        mauvais, n = [], 0
+        for u in liste:
+            p.goto(base + '/' + u); p.wait_for_timeout(150)
+            r = p.evaluate("""() => { if (typeof window.tdCorrige !== 'function') return null; window.tdCorrige(); const out = [];
+              document.querySelectorAll('[data-td]').forEach(m => m.tdFeuille.questions.filter(q => q.type === 'erreur' && q.support !== 'ecran' && q.champ && q.repLigne).forEach(q => {
+                const decl = q.repLigne.split('|')[0].replace(/\\s+$/, ''), imprime = q.champ.value;
+                q.verifier(); out.push({ id: q.id, egal: imprime === decl, juste: q.juste, imprime, decl }); }));
+              return out; }""")
+            if r is None:
+                mauvais.append((u, 'pas de tdCorrige')); continue
+            for x in r:
+                n += 1
+                if u + '#' + x['id'] in CONNUS and x['egal']:
+                    print(f"  connu (contenu, hors moteur) : {u} {x['id']} : la réponse déclarée « {x['decl']} » est refusée par le moteur")
+                    continue
+                if not (x['egal'] and x['juste']): mauvais.append((u, x))
+        ok(n > 10 and not mauvais, f"corrigé : {n} lignes corrigées imprimées = réponse déclarée (retrait compris) et jugées justes, sur {len(liste)} pages ({mauvais[:2]})")
+        import subprocess
+        rc = subprocess.run([sys.executable, '-I', os.path.join(RACINE, 'charte', 'imprimer-td.py'), '--corrige', pages['demo'], os.path.join(RACINE, 'charte', '.essai.pdf')], capture_output=True, text=True)
+        ok(rc.returncode != 0 and '-corrige.pdf' in (rc.stdout + rc.stderr) and not os.path.exists(os.path.join(RACINE, 'charte', '.essai.pdf')),
+           'imprimer-td.py --corrige refuse un PDF qui ne finit pas par « -corrige.pdf »')
+
+        print("7. Avancement enregistré : le message suit les boutons")
+        p.goto(pages['demo']); p.evaluate("localStorage.clear(); localStorage.setItem('td:gabarit-moteur-t177', JSON.stringify({cree: Date.now(), version: '1', q: {q6: {essais: 0, aides: 2}}, validee: false}))")
+        p.goto(pages['demo']); p.wait_for_timeout(200)
+        def accord():
+            msg = p.inner_text('#q6 .td-retour-zone').strip().split('\n')[0]
+            corr = p.is_visible('#q6 .td-actions button:has-text("Voir la correction")')
+            return ('voir la correction' in msg) == corr, msg, corr
+        p.fill('#q6 input.td-champ', '12 5 2 9'); p.click('#q6 .td-principal')
+        a1 = accord(); ok(a1[0], f'q6, coups de pouce lus avant d\'essayer, 1er essai faux : message et boutons d\'accord {a1}')
+        p.click('#q6 .td-actions button:has-text("coup de pouce")')
+        a2 = accord(); ok(a2[0] and a2[2], f'q6, après le retour ciblé : la correction proposée, et le message le dit {a2}')
+        p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais'])
+        for v, attendu in [('print(i)', False), ('  print(i)', False), ('\tprint(i)', True), ('    print(i)', True)]:
+            p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais'])
+            p.check('#r1 input[type=radio][value="2"]'); p.fill('#r1 input.td-champ', v); p.click('#r1 .td-principal')
+            juste = p.evaluate("document.getElementById('r1').classList.contains('td-est-juste')")
+            ok(juste == attendu, f'r1 (erreur d\'indentation) {"accepte" if attendu else "refuse"} « {v} »')
+            if not attendu:
+                p.click('#r1 .td-actions button:has-text("coup de pouce")')
+                t = p.inner_text('#r1 .td-retour-zone')
+                ok('retrait' in t and '4' not in t, f'r1 « {v} » : le retour fait regarder le retrait, sans donner le nombre d\'espaces')
+        ok(p.evaluate("document.querySelector('#e3 input.td-champ').classList.contains('td-mono')"), 'e3 (code + casse) : la case garde sa police de code')
+
+        print('8. Cases liées : la réponse de référence sans Python')
+        page_liee = 'nsi-premiere/fichiers/bases-python/td-while-2.html'
+        if os.path.exists(os.path.join(RACINE, page_liee)):
+            p.goto(base + '/' + page_liee); p.evaluate('localStorage.clear()'); p.goto(base + '/' + page_liee); p.wait_for_timeout(200)
+            r = p.evaluate("""() => { const W = window.Worker; let n = 0; window.Worker = function (u, o) { n++; return new W(u, o); };
+              const q = document.querySelector('[data-td]').tdFeuille.questions.find(x => x.id === 'q4');
+              q.trous.forEach(t => { t.input.value = t.rep[0]; }); q.verifier(); window.Worker = W; return { juste: q.juste, workers: n }; }""")
+            ok(r['juste'] and r['workers'] == 0, f'td-while-2 q4 : la réponse de référence est juste sans charger Python ({r})')
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()

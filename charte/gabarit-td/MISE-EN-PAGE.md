@@ -55,7 +55,7 @@ Puis : imprimer (`imprimer-td.py`), **regarder chaque page**, corriger. Les « A
 | Typographie revue | `data-mise-en-page="2"` sur `<main>` | rien | numéro court « 7 » dans un cadre, consigne en graisse normale et en retrait suspendu, filets fins entre les questions |
 
 Automatique, sans rien écrire :
-- une question placée dans un côte à côte, des colonnes ou une grille n'entre plus dans le tableau automatique « N° | Consigne | Réponse » et ne se coupe plus elle-même en deux (code | réponse) : l'Atelier a choisi sa place ;
+- une question placée dans des colonnes ou une grille n'entre pas dans le tableau automatique « N° | Consigne | Réponse » ; dans un côte à côte, les questions courtes qui se suivent forment ce tableau à la largeur de leur colonne (depuis le 30/11, T177) ; dans les trois cas, une question ne se coupe plus elle-même en deux (code | réponse) : l'Atelier a choisi sa place ;
 - une `courte` dont la réponse modèle dépasse une ligne pleine reçoit deux lignes d'écriture, ou plus (`data-lignes="2"` le demande aussi) ;
 - la numérotation suit l'ordre de la page : c'est l'ordre de lecture à l'écran, sur papier, au clavier et au lecteur d'écran.
 
