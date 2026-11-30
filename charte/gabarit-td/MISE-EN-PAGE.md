@@ -14,12 +14,12 @@ Le moteur ne décide plus seul. Il donne des **moyens** ; l'Atelier **regarde la
 
 1. **Ce qui se lit ensemble est côte à côte.** Le code et les questions qui le lisent ; la figure et le texte qui en parle ; l'énoncé et le tableau à compléter ; l'exemple et la question « À ton tour ».
 2. **Une question ne se sépare jamais de sa place pour répondre**, ni un titre de ce qui le suit.
-3. **La place pour répondre est celle de la réponse écrite à la main** : ni une case où rien ne tient, ni une demi-page pour un mot. On dessine dans un cadre, on écrit sur des lignes.
-4. **Pas de page presque vide**, pas de grand blanc à côté d'une figure étroite ou d'un code étroit.
+3. **La place pour répondre est celle de la réponse écrite à la main** : ni une case où rien ne tient, ni une demi-page pour un mot. On dessine dans un cadre (`data-zone="cadre"`, à sa taille : `data-hauteur`, `data-largeur` en mm), on écrit sur des lignes.
+4. **Des pleines pages A4 (C14)** : pas de page presque vide, pas de grand blanc à côté d'une figure étroite ou d'un code étroit ; `imprimer-td.py` mesure chaque blanc, en mm.
 5. **La hiérarchie se voit** : partie (h2), exercice (h3), question ; le cours (« L'essentiel », « À retenir ») est un encadré, pas une partie.
 6. **Rien n'est répété** : un code est imprimé une fois, et lu à côté.
 7. **L'écran aussi** : à 1440 px, un côte à côte s'élargit et le code reste visible pendant qu'on répond ; à 320 px, tout passe en une colonne, dans l'ordre de la page.
-8. **Le goût de l'enseignant (25/11)** : un encadré « À retenir » de 5 à 8 lignes en tête de feuille (G6) ; un exemple résolu juste avant chaque question nouvelle, puis « À ton tour », sans coups de pouce (G5) ; une feuille = une séance d'une heure finie par un·e élève moyen·ne (G7) : un TD plus long devient plusieurs feuilles (`feuille-2.html`…), que l'Atelier découpe et signale.
+8. **Le goût de l'enseignant (25/11)** : un encadré « À retenir » de 5 à 8 lignes en tête de feuille (G6) ; un exemple résolu juste avant chaque question nouvelle, puis « À ton tour » (G5) ; les coups de pouce ne viennent qu'après un essai, au clic (G59, échelle d'aide du moteur) ; une feuille = une séance d'une heure finie par un·e élève moyen·ne (G7) : un TD plus long devient plusieurs feuilles (`feuille-2.html`…), que l'Atelier découpe et signale.
 
 ## 2. Décider, bloc par bloc
 
@@ -100,7 +100,7 @@ Imprimer la feuille (`imprimer-td.py`), ouvrir le PDF et le regarder **page par 
 
 - [ ] Chaque question est sur la même page que sa place pour répondre (outil : « sont séparées »).
 - [ ] Aucun titre, aucune phrase d'introduction seul·e en bas de page (outil : « titre orphelin » ; une phrase : `data-avec-suivant`).
-- [ ] Aucune page, sauf la dernière, avec plus d'un tiers de blanc en bas ; la dernière remplie au moins au tiers (outil : « de blanc en bas », « remplie à »). Sinon : changer une proportion, passer deux petites questions en colonnes, mettre un exemple à côté.
+- [ ] **Des pleines pages A4 (C14, 30/11)** : aucune page, la dernière comprise, avec plus de 15 mm de blanc en bas, aucun rectangle vide d'au moins 50 × 20 mm dans la page (outil : la ligne « blancs : » et les « Attention : mise en page, blanc » ; `data-pages-cible` sur `<main>`). Sinon : changer une proportion, mettre la figure ou le code à côté de ses questions, passer deux petites questions en colonnes, `data-coupable` sur un côte à côte trop haut pour la fin de page.
 - [ ] Aucun grand blanc à côté d'une figure, d'un code ou d'une console étroite.
 - [ ] Le code est entier sur sa ligne (outil : « trop longue pour sa colonne »), avec ses guides d'indentation.
 - [ ] Chaque place pour répondre a la taille de la réponse écrite à la main (outil : « réponse à l'étroit ») ; un dessin a un cadre.

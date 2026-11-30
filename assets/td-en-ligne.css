@@ -528,6 +528,9 @@ textarea.td-libre { width: 100%; resize: vertical; }
     --td-marg-img: url("td/margouillat.svg");
     --td-taille-code: 10pt; --td-interligne-code: 1.32;
     --td-trou-marge: 1.2mm; --td-trou-min: 12mm;
+    /* lignes d'écriture de 7 mm, nettes (T177) : une couche pleine par ligne, 40 au plus (28 cm), au lieu d'un dégradé
+       répété que Chrome rend gris et dédoublé dans le PDF (Critique T175) ; une couche hors de la boîte ne se peint pas */
+    --td-lignes-fond: linear-gradient(#121016, #121016) 0 calc(7mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(14mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(21mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(28mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(35mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(42mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(49mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(56mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(63mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(70mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(77mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(84mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(91mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(98mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(105mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(112mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(119mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(126mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(133mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(140mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(147mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(154mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(161mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(168mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(175mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(182mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(189mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(196mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(203mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(210mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(217mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(224mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(231mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(238mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(245mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(252mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(259mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(266mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(273mm - 1.2px) / 100% 1.2px no-repeat, linear-gradient(#121016, #121016) 0 calc(280mm - 1.2px) / 100% 1.2px no-repeat;
     color-scheme: light;
   }
   body.td-page { background: #fff; color: #121016; font-size: 10pt; line-height: 1.3; }
@@ -612,7 +615,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
   /* lignes à remplir : autant que data-lignes (sinon, que de lignes attendues), 7 mm chacune */
   textarea.td-sortie, textarea.td-libre {
     resize: none; border: 0 !important; padding: 0 1mm; line-height: 7mm; min-height: 7mm; height: calc(var(--td-lignes, 2) * 7mm) !important; overflow: hidden;
-    background: repeating-linear-gradient(to bottom, transparent 0 calc(7mm - 1.2px), var(--td-saisie) calc(7mm - 1.2px) 7mm) !important;
+    background: var(--td-lignes-fond) !important;
   }
   .td-bloc-champ label { margin-bottom: 0; }
   .td-choix { display: grid; grid-template-columns: 1fr 1fr; gap: .2mm 6mm; }
@@ -646,7 +649,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-ordre-num { width: 4.4em; text-align: left; white-space: nowrap; font-size: 10pt; color: #121016; }
   .td-ordre-num::after { content: " → n° ……"; }
   .td-editeur { border: var(--td-saisie-ep) solid var(--td-saisie); border-left-width: 3px; min-height: calc(var(--td-lignes-papier, 4.3) * 7mm); height: calc(var(--td-lignes-papier, 4.3) * 7mm);
-    background: repeating-linear-gradient(to bottom, transparent 0 calc(7mm - 1.2px), var(--td-saisie) calc(7mm - 1.2px) 7mm) !important; }
+    background: var(--td-lignes-fond) !important; }
   .td-ed-texte, .td-ed-rendu, .td-gouttiere { visibility: hidden; }
   /* le code de départ (squelette à compléter) : en haut du cadre à remplir, en code de 10 pt ; dessous, les lignes d'écriture (T123c) */
   /* squelette et lignes d'écriture restent ensemble (break-after) ; s'ils sont séparés malgré tout, le cadre garde son trait du haut */
@@ -896,12 +899,22 @@ textarea.td-libre { width: 100%; resize: vertical; }
 .td-differes { margin: .5rem 0 .2rem; padding-top: .4rem; border-top: 1px dashed var(--td-trait); }
 .td-differes-titre { font-family: var(--td-mono); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .2rem !important; }
 
-/* ── Téléphone (T140) : aucune ligne de code ne défile de côté. Une ligne trop longue passe à la ligne, la suite décalée
-   sous le code (retrait suspendu de la largeur des numéros, plus 2 caractères) ; les consoles et messages aussi ── */
+/* ── Code à l'écran (T140, revu en T177 ; R23) : aucune ligne de code, de console ni de trace ne défile de côté. Une ligne
+   trop longue pour la largeur passe à la ligne ; sa suite est décalée d'un niveau de plus que la ligne elle-même
+   (--td-niv, posé par le moteur), sous le code et non sous les numéros. Les bandes d'indentation gardent leur largeur
+   (white-space: pre dans chaque bande). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (le moteur
+   le mesure sans retour à la ligne : classe td-mesure). Le papier a ses propres règles (@media print). ── */
+@media screen {
+  .td pre.td-code, .td pre.td-console, .td pre.td-erreur { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; --td-num-place: 3.2em; }
+  .td pre.td-mesure { white-space: pre !important; overflow-wrap: normal !important; }
+  .td pre.td-code .td-ind, .td pre.td-code .td-num, .td pre.td-code .td-trou { white-space: pre; text-indent: 0; }
+  .td pre.td-code .td-l > * { text-indent: 0; }
+  .td pre.td-code:not(.td-sans-num) .td-l { padding-left: calc(var(--td-num-place) + (var(--td-niv, 0) * 4 + 4) * 1ch); text-indent: calc(-1 * var(--td-num-place) - (var(--td-niv, 0) * 4 + 4) * 1ch); }
+  .td pre.td-code.td-sans-num .td-l { padding-left: calc((var(--td-niv, 0) * 4 + 4) * 1ch); text-indent: calc(-1 * (var(--td-niv, 0) * 4 + 4) * 1ch); }
+  .td pre.td-console .td-l, .td pre.td-erreur .td-l { padding-left: 4ch; text-indent: -4ch; }
+}
 @media screen and (max-width: 560px) {
-  .td pre.td-code, .td pre.td-console, .td pre.td-erreur { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
-  .td pre.td-code:not(.td-sans-num) .td-l { padding-left: calc(2.65em + 2ch); text-indent: calc(-2.65em - 2ch); }
-  .td pre.td-code.td-sans-num .td-l, .td pre.td-console .td-l, .td pre.td-erreur .td-l { padding-left: 2ch; text-indent: -2ch; }
+  .td pre.td-code { --td-num-place: 2.6em; }
 }
 
 @media print {
@@ -981,7 +994,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-q.td-courte-multi .td-ligne-champ > label { line-height: 7mm; white-space: nowrap; }
   .td-q.td-courte-multi input.td-champ { flex: 1 1 auto; align-self: stretch; height: calc(var(--td-lignes-courte, 2) * 7mm) !important; min-height: 0;
     border: 0 !important; padding: 0 1mm;
-    background: repeating-linear-gradient(to bottom, transparent 0 calc(7mm - 1.2px), var(--td-saisie) calc(7mm - 1.2px) 7mm) !important; }
+    background: var(--td-lignes-fond) !important; }
 
   /* data-zone="cadre" sur une réponse libre : un cadre vide (pour dessiner un arbre, un graphe, un schéma), au lieu de lignes */
   .td .td-q[data-zone="cadre"] textarea.td-libre { background: none !important; border: var(--td-saisie-ep) solid var(--td-saisie) !important; }
@@ -1003,4 +1016,68 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td[data-mise-en-page="2"] .td-q > .td-consigne:first-of-type { min-height: 4.8mm; }
   /* la consigne en retrait suspendu : ses lignes restent à droite du numéro */
   .td[data-mise-en-page="2"] .td-q:not(.td-courte-ligne):not(.td-grille-reponses > .td-q) > .td-consigne:first-of-type { display: flow-root; }
-  .td[data-mise-en-page="2"] h2.td-partie { margin-top: 3.4mm; 
+  .td[data-mise-en-page="2"] h2.td-partie { margin-top: 3.4mm;}
+}
+
+/* ══ Moteur T177 (30/11) : automatismes, cadre à sa taille, « Je sais… » à cocher, ligatures ═══════════════════════════
+   Mode d'emploi : charte/gabarit-td/LISEZMOI.md (« Nouveautés du 30/11 ») ; démonstration : charte/gabarit-td/moteur-t177.html. */
+
+/* Ce qu'on voit est ce qu'on tape : aucune ligature de la police de code (==, !=, >=, ->, __init__, //…), partout dans
+   la feuille, champs compris. En !important : une règle « font: … » remet les ligatures à leur valeur initiale. */
+body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
+  font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0 !important;
+}
+
+/* ── Bloc « Automatismes » (div.td-automatismes) : des rangées compactes, un seul bouton ── */
+.td-automatismes.td-auto-pret { margin: .4rem 0 1rem; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); }
+.td-auto-pret > .td-q.td-auto-q { margin: 0; padding: .45rem .7rem .5rem; border: 0; border-bottom: 1px solid var(--td-trait); box-shadow: none; background: none;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: baseline; }
+.td-auto-pret > .td-q.td-auto-q > * { grid-column: 1 / -1; }
+.td-auto-pret > .td-q.td-auto-q > .td-q-titre { grid-column: 1; margin: 0; }
+.td-auto-pret > .td-q.td-auto-q > .td-consigne { grid-column: 2; margin: 0; }
+.td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.td-auto-pret .td-auto-q .td-reponse { margin: .3rem 0 0; }
+.td-auto-pret .td-auto-q .td-ligne-champ { margin: 0; }
+.td-auto-pret .td-auto-q .td-ligne-champ > label.td-etiquette-defaut { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.td-auto-pret .td-auto-q .td-actions { margin: .2rem 0 0; }
+.td-auto-pret .td-auto-q .td-actions > .td-principal { display: none; }
+.td-auto-pret .td-auto-q .td-actions:not(:has(> :not([hidden]):not(.td-principal))) { display: none; }
+.td-auto-pret .td-auto-q .td-retour-zone:empty { display: none; }
+.td-auto-pret .td-auto-q .td-retour-zone { margin: .2rem 0 0; padding: .2rem .5rem; }
+.td-auto-actions { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: .55rem .7rem .6rem; }
+.td-auto-etat { margin: 0; font-weight: 700; }
+.td-auto-etat:empty { display: none; }
+/* à partir de 560 px : la consigne et la case sur une même rangée */
+@media screen and (min-width: 560px) {
+  .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
+  .td-auto-pret > .td-q.td-auto-q > .td-reponse { grid-column: 3; grid-row: 1; margin: 0; }
+  .td-auto-pret > .td-q.td-auto-q > :not(.td-q-titre):not(.td-consigne):not(.td-reponse) { grid-column: 1 / -1; }
+  .td-auto-pret .td-auto-q .td-reponse > .td-retour-zone, .td-auto-pret .td-auto-q .td-reponse > .td-actions { margin-top: .25rem; }
+}
+.td-auto-pret .td-auto-q input.td-champ { width: 100%; min-width: 0; flex: 1 1 6rem; }
+/* une question à choix dans le bloc : ses options sous la consigne, sur toute la largeur */
+.td-auto-pret > .td-q.td-auto-q[data-type="qcu"] > .td-reponse, .td-auto-pret > .td-q.td-auto-q[data-type="cases"] > .td-reponse { grid-column: 1 / -1; grid-row: auto; }
+
+@media print {
+  /* le bloc n'a rien de propre sur papier : ses questions forment le tableau habituel */
+  .td-automatismes.td-auto-pret { border: 0; background: none; margin: 0; }
+  .td-auto-pret > .td-q.td-auto-q { display: flow-root; border-top: 1px solid #121016; border-bottom: 0; padding: 1mm 0 .4mm; margin: 0 0 1mm; }
+  .td-auto-pret > .td-q.td-auto-q.td-courte-ligne { display: flex; }
+  .td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: static; width: auto; height: auto; clip: auto; }
+  /* tableau « N° | Consigne | Réponse » dans une colonne étroite (côte à côte) : un numéro plus étroit */
+  .td table.td-groupe.td-groupe-etroit .td-groupe-n { width: 10mm; padding-left: .8mm; padding-right: .8mm; }
+
+  /* « Je sais… » : de vraies cases vides, à cocher au stylo (et non des carrés noirs pleins) */
+  .td-criteres { list-style: none; }
+  .td-criteres li { list-style: none; position: relative; margin-left: 0; padding-left: 5.6mm; }
+  .td-criteres li::marker { content: none; }
+  .td-criteres li::before { content: ""; position: absolute; left: 0; top: .75mm; width: 3.4mm; height: 3.4mm; box-sizing: border-box;
+    border: 1.2px solid #121016; background: #fff; }
+
+  /* cadre à dessiner à la taille choisie : data-hauteur et data-largeur (mm) sur la question (R18) */
+  .td .td-q[data-zone="cadre"] textarea.td-libre { height: var(--td-cadre-h, calc(var(--td-lignes, 2) * 7mm)) !important; width: var(--td-cadre-l, 100%); max-width: 100%; }
+}
+
+/* une figure seule dans sa colonne (côte à côte) : centrée dans la colonne */
+.td-cote-a-cote > .td-col > figure.td-schema { text-align: center; }
+.td-cote-a-cote > .td-col > figure.td-schema > svg { display: block; margin-left: auto; margin-right: auto; }

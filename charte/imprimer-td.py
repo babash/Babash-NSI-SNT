@@ -34,9 +34,15 @@ Le script :
 7. signale (« Attention : mise en page », sans bloquer, T140) les défauts de page, lus dans le PDF : une question
    dont la consigne et la place pour répondre tombent sur deux pages, un titre (partie, exercice, encadré) orphelin
    en bas de page, une page (sauf la dernière) avec plus d'un tiers de blanc en bas, une dernière page remplie à
-   moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5).
+   moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5) ;
+8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 ») avec charte/mesurer-blancs.py, sur un PDF de
+   contrôle identique où les lignes, les cases et les cadres à remplir sont grisés (la place pour répondre n'est pas
+   un blanc) : le blanc en bas de chaque page (dernière comprise) et les rectangles vides d'au moins 50 × 20 mm à
+   l'intérieur des pages ; « Attention : blanc » au-delà de 15 mm en bas, pour chaque rectangle vide, et pour un
+   nombre de pages différent de data-pages-cible="N" (sur <main>). Une ligne « blancs : » résume chaque feuille.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
+import importlib.util
 import os
 import re
 import subprocess
@@ -47,6 +53,9 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 REPERE = 'ZQXREPONSE'
+_spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesurer-blancs.py'))
+blancs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(blancs)
 # noms des polices du site tels que pdffonts les écrit
 POLICES_DU_SITE = {'AtkinsonHyperlegible-Regular', 'AtkinsonHyperlegible-Bold', 'AtkinsonHyperlegible-Italic',
                    'JetBrainsMono-Regular', 'JetBrainsMono-Bold', 'JetBrainsMono-Italic', 'JetBrainsMono-BoldItalic',
@@ -264,6 +273,11 @@ REPERES_POSER = r"""() => {
   st.textContent = '[data-td-mep]::after { content: attr(data-td-mep) !important; position: absolute !important; left: 0 !important; top: 0 !important; '
     + 'font: 10pt/1 monospace !important; color: #fff !important; white-space: nowrap !important; background: none !important; border: 0 !important; '
     + 'margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; display: inline !important; }';
+  // T177 : la place pour répondre (lignes, cases, cadres) est grisée dans ce PDF de contrôle (même mise en page) :
+  // la mesure des blancs ne la compte pas comme un blanc
+  // (:not(#td-mep-x) : la plus forte spécificité, devant les règles d'impression en !important)
+  st.textContent += ' :is(textarea, input.td-champ, .td-trou, .td-editeur, td.td-vide, .td-cadre, .td-depart-papier):not(#td-mep-x)'
+    + ' { background: #999 !important; }';
   document.head.appendChild(st);
   let k = 0; const liste = [];
   const libre = e => getComputedStyle(e, '::after').content === 'none';
@@ -313,32 +327,17 @@ def pages_des_reperes(pdf):
     return out
 
 
-def remplissage(pdf, pages):
-    """Pour chaque page : la part de la hauteur utile qui porte de l'encre (du haut à la dernière encre), en %."""
-    out = []
-    for k in range(1, pages + 1):
-        img = subprocess.run(['pdftoppm', '-r', '40', '-gray', '-f', str(k), '-l', str(k), pdf], capture_output=True).stdout
-        entete, _, donnees = img.partition(b'\n255\n')
-        larg, haut = (int(v) for v in entete.split()[1:3])
-        mm = 40 / 25.4
-        haut_utile, bas_utile = int(5 * mm), haut - int(13 * mm)       # marges de la page (le pied A4 exclu)
-        der = haut_utile
-        for y in range(haut_utile, bas_utile):
-            if min(donnees[y * larg:(y + 1) * larg]) < 200:
-                der = y
-        out.append(round(100 * (der - haut_utile) / (bas_utile - haut_utile)))
-    return out
-
-
-def defauts_de_page(p, sortie, pages):
+def defauts_de_page(p, sortie, pages, cible=None):
     """Les défauts de page (T140), en « Attention » : question coupée de sa réponse, titre orphelin, page presque
     vide, grand blanc en bas d'une page. Le PDF de repères est fait à côté, puis effacé."""
     att = []
     info = p.evaluate(REPERES_POSER)
     tmp = sortie[:-4] + '.reperes.pdf'
+    mesures = []
     try:
         p.pdf(path=tmp, format='A4', print_background=True, prefer_css_page_size=True)
         pg = pages_des_reperes(tmp)
+        mesures = blancs.mesurer(tmp)
     finally:
         p.evaluate(REPERES_RETIRER)
         if os.path.exists(tmp):
@@ -352,14 +351,14 @@ def defauts_de_page(p, sortie, pages):
         a, b = pg.get(t['a']), pg.get(t['b'])
         if a and b and b != a:
             att.append(f"titre orphelin en bas de la page {a} : « {t['titre']} » (ce qui le suit est page {b})")
-    if pages > 1:
-        r = remplissage(sortie, pages)
-        voulues = {pg.get(c) for c in info.get('sauts', [])}
-        for k, x in enumerate(r[:-1], 1):
-            if x < 67 and (k + 1) not in voulues:
-                att.append(f'page {k} : {100 - x} % de blanc en bas (un bloc poussé à la page suivante ?)')
-        if r[-1] < 34:
-            att.append(f'page {pages} (la dernière) : remplie à {r[-1]} % seulement (moins d\'un tiers)')
+    # T177 (C14) : le blanc de chaque page, en mm, à la place des pourcentages de T140 ; une page qui finit tôt avant un
+    # saut de page voulu (data-saut, data-nouvelle-page) n'est pas signalée pour son bas
+    voulues = {pg.get(c) for c in info.get('sauts', [])}
+    print('  blancs : ' + blancs.resume(mesures))
+    for m in mesures:
+        if (m['page'] + 1) in voulues:
+            m['bas'] = 0
+    att += ['blanc, ' + a for a in blancs.alertes(mesures, cible=cible)]
     return att
 
 
@@ -460,7 +459,10 @@ def controler(b, url, sortie, html=None, analyser=True):
         p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
         nb_pages = int(next(l for l in subprocess.run(['pdfinfo', sortie], capture_output=True, text=True).stdout.splitlines()
                             if l.startswith('Pages:')).split()[1])
-        mep = defauts_de_page(p, sortie, nb_pages) if analyser else []
+        cible = p.evaluate("+(document.querySelector('[data-td]') || {getAttribute(){return 0}}).getAttribute('data-pages-cible') || 0") or None
+        if html is not None:
+            cible = None            # PDF réuni : la cible vaut pour chaque feuille, pas pour le recueil
+        mep = defauts_de_page(p, sortie, nb_pages, cible) if analyser else []
         for x in mep:
             print('  Attention : mise en page, ' + x)
         p.set_viewport_size({'width': 1440, 'height': 900})

@@ -39,6 +39,7 @@ import importlib.util
 import json
 import http.server
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -247,8 +248,24 @@ def essayer_mise_en_page(noter, base, pdf):
     noter('titre orphelin' in out, 'imprimer-td.py : titre orphelin vu')
     noter('sont séparées' in out, 'imprimer-td.py : consigne séparée de sa réponse vue')
     rc, out = lancer('charte/imprimer-td.py', base + 'charte/exemples-mise-en-page/conversions/index.html', pdf)
-    mep = [l.strip() for l in out.splitlines() if 'mise en page' in l]
+    mep = [l.strip() for l in out.splitlines() if 'mise en page' in l and 'mise en page, blanc' not in l]
     noter(rc == 0 and not mep, 'modèle « Conversions » : aucun défaut de page' + (f' ({mep[0][:100]})' if mep else ''))
+    # T177 (C14) : le blanc mesuré. La démonstration : une ligne « blancs : », la place pour répondre (le cadre de dessin)
+    # n'est pas comptée ; un témoin où une partie est poussée à la page suivante : le blanc en bas est signalé, en mm
+    rc, out = lancer('charte/imprimer-td.py', base + 'charte/gabarit-td/demonstration.html', pdf)
+    ligne = next((l for l in out.splitlines() if l.strip().startswith('blancs :')), '')
+    noter(rc == 0 and 'p. 1 : bas' in ligne and 'p. 2 : bas' in ligne and '89×' not in ligne and '90×' not in ligne,
+          'imprimer-td.py : blancs mesurés sur la démonstration, cadre de dessin non compté (' + ligne.strip()[:90] + ')')
+    page = 'charte/gabarit-td/demonstration.html'
+    source = open(os.path.join(RACINE, page), encoding='utf-8').read()
+    temoin = os.path.join(RACINE, 'charte', 'gabarit-td', '.temoin-blancs.html')
+    open(temoin, 'w', encoding='utf-8').write(source.replace('</head>', '<style>@media print { .td h2.td-partie:nth-of-type(2) { break-before: page !important; } }</style></head>', 1))
+    try:
+        rc, out = lancer('charte/imprimer-td.py', base + 'charte/gabarit-td/.temoin-blancs.html', pdf)
+    finally:
+        os.remove(temoin)
+    noter(re.search(r'page 1 : \d+ mm de blanc en bas', out) is not None, 'imprimer-td.py : blanc en bas d\'une page poussée signalé, en mm')
+    noter('pages pour 2 visées' in out, 'imprimer-td.py : data-pages-cible="2" contrôlé (3 pages au lieu de 2)')
     ghost = 'nsi-premiere/fichiers/operation-ghost/fiche-eleve-ghost.html'
     if os.path.exists(os.path.join(RACINE, ghost)):
         rc, out = lancer('charte/imprimer-td.py', base + ghost, pdf)

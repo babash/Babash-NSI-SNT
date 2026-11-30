@@ -505,6 +505,39 @@ def controler_mise_en_page(lu):
     for e in r.tous(lambda x: 'data-saut' in x.attrs):
         if e.attrs['data-saut'] not in ('avant', 'apres'):
             err.append(f'data-saut="{e.attrs["data-saut"]}" (permis : avant, apres)')
+    # T177 : les attributs du moteur, bien écrits
+    for q in r.tous(lambda x: 'td-q' in x.classes() and 'data-type' in x.attrs):
+        qid = q.attrs.get('id', '')
+        c = q.attrs.get('data-comparer')
+        if c is not None and c not in ('texte', 'code', 'exact', 'commande', 'liste', 'ensemble'):
+            err.append(f'{qid} : data-comparer="{c}" (permis : texte, code, exact, commande, liste, ensemble)')
+        if c in ('liste', 'ensemble') and q.attrs.get('data-type') != 'courte':
+            err.append(f'{qid} : data-comparer="{c}" ne sert qu\'à une question « courte »')
+        for nom in ('data-hauteur', 'data-largeur'):
+            v = q.attrs.get(nom)
+            if v is not None:
+                if q.attrs.get('data-zone') != 'cadre':
+                    err.append(f'{qid} : {nom} ne sert qu\'avec data-zone="cadre"')
+                try:
+                    if not 10 <= float(v) <= (260 if nom == 'data-hauteur' else 186):
+                        raise ValueError
+                except ValueError:
+                    err.append(f'{qid} : {nom}="{v}" (en mm : 10 à {260 if nom == "data-hauteur" else 186})')
+    for x in r.tous(lambda x: 'data-tolerer' in x.attrs):
+        mots = x.attrs['data-tolerer'].split()
+        if not mots or any(m not in ('casse', 'accord') for m in mots):
+            err.append(f'data-tolerer="{x.attrs["data-tolerer"]}" (permis : casse, accord)')
+    for x in r.tous(lambda x: 'data-seuils' in x.attrs):
+        v = x.attrs['data-seuils'].split()
+        if len(v) != 2 or not all(m.isdigit() and int(m) > 0 for m in v) or int(v[0]) > int(v[1]):
+            err.append(f'data-seuils="{x.attrs["data-seuils"]}" (deux entiers, le premier au plus égal au second : « 1 2 »)')
+    for x in r.tous(lambda x: 'data-pages-cible' in x.attrs):
+        if x.attrs['data-pages-cible'] not in ('1', '2', '3', '4', '5', '6'):
+            err.append(f'data-pages-cible="{x.attrs["data-pages-cible"]}" (un nombre de pages : 1 à 6)')
+    for b in r.tous(classe('td-automatismes')):
+        for q in b.enfants:
+            if isinstance(q, Noeud) and q.tag not in ('script', 'template') and not ('td-q' in q.classes() and q.attrs.get('data-type') in ('courte', 'qcu', 'cases', 'libre')):
+                err.append(f'td-automatismes : seulement des questions courte, qcu, cases ou libre (trouvé {q.tag} {q.attrs.get("id", "")})')
     for e in r.tous(lambda x: x.tag == 'section' and 'td-exercice' in x.classes()):
         if not any(isinstance(h, Noeud) and h.tag == 'h3' and 'td-exercice-titre' in h.classes() for h in e.enfants):
             err.append('section.td-exercice sans titre h3.td-exercice-titre')

@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- DÉMONSTRATION DU MOTEUR (T177, 30/11) : chaque nouveauté, rendue par le moteur, à l'écran et sur papier.
+     Mode d'emploi : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 30/11 ». Contrôlée par charte/tester-outils.py
+     et charte/tester-moteur.py. Ce n'est pas une ressource : aucune rubrique ne la cite. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moteur des TD : démonstration</title>
+  <meta name="description" content="Démonstration du moteur des TD en ligne : figure à côté des automatismes, À retenir imprimé, cadre de dessin, échelle d'aide, code lisible sur téléphone, listes acceptées.">
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/td-en-ligne.css">
+  <script src="../../assets/td-en-ligne.js" defer></script>
+</head>
+<body class="td-page">
+<!-- data-pages-cible="2" : imprimer-td.py vérifie que la feuille fait 2 pages pleines (C14). -->
+<main class="td" data-td="gabarit-moteur-t177" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-pages-cible="2">
+
+  <header class="td-entete">
+    <div class="td-bandeau" data-bandeau="3">
+      <div class="td-bandeau-decor" aria-hidden="true"></div>
+      <div class="td-bandeau-texte">
+        <p class="td-sur-titre"><span class="td-puce">TD</span> <span class="td-niveau">Tle NSI</span> <span aria-hidden="true">·</span> <span class="td-chapitre">Gabarit</span></p>
+        <h1>Le moteur des TD</h1>
+        <p class="td-accroche">Une démonstration</p>
+      </div>
+    </div>
+    <p class="td-nom td-papier-seul" aria-hidden="true"><span>Nom et prénom :</span><span>Classe :</span></p>
+    <div class="td-objectifs">
+      <p class="td-objectif"><b>Objectif :</b> voir chaque nouveauté du moteur, à l'écran et sur papier.</p>
+      <p><b>Je sais :</b></p>
+      <ul class="td-criteres">
+        <li>lire la taille et la hauteur d'un arbre ;</li>
+        <li>chercher une clé dans un ABR.</li>
+      </ul>
+      <p class="td-duree">25 minutes · 15 questions</p>
+    </div>
+  </header>
+
+  <!-- 1. « À RETENIR » IMPRIMÉ (div.td-encadre data-genre="retenir") : à l'écran ET sur papier, une seule copie.
+       Avec un côte à côte dedans : le texte à gauche, la figure à droite. -->
+  <div class="td-encadre" data-genre="retenir">
+    <div class="td-cote-a-cote" data-proportions="2/3" data-collant="non">
+      <div class="td-col">
+        <ul>
+          <li>La <b>taille</b> : le nombre de nœuds. La <b>hauteur</b> : le nombre d'arêtes du plus long chemin depuis la racine (un nœud seul : 0 ; l'arbre vide : −1).</li>
+          <li>Dans un <b>ABR</b>, chaque clé est plus grande que toutes celles de son sous-arbre gauche, et plus petite que toutes celles de son sous-arbre droit.</li>
+          <li>Chaque sous-arbre d'un ABR est un ABR : chercher, c'est comparer à la racine, puis chercher dans <b>un seul</b> sous-arbre.</li>
+        </ul>
+      </div>
+      <div class="td-col">
+        <figure class="td-schema"><svg viewBox="0 0 216 116" width="216" height="116" role="img" aria-label="Arbre binaire de recherche de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfants 2 et 9 ; 18 a seulement un enfant gauche, 15."><title>Arbre binaire de recherche de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfants 2 et 9 ; 18 a seulement un enfant gauche, 15.</title><g stroke="currentColor" stroke-width="1.6"><path d="M54 58L18 100"/><path d="M54 58L90 100"/><path d="M126 16L54 58"/><path d="M126 16L198 58"/><path d="M198 58L162 100"/></g><g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="100" r="14"/><circle cx="54" cy="58" r="14"/><circle cx="90" cy="100" r="14"/><circle cx="126" cy="16" r="14"/><circle cx="162" cy="100" r="14"/><circle cx="198" cy="58" r="14"/></g><g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle"><text x="18" y="105">2</text><text x="54" y="63">5</text><text x="90" y="105">9</text><text x="126" y="21">12</text><text x="162" y="105">15</text><text x="198" y="63">18</text></g></svg><figcaption>L'ABR 12 : taille 6, hauteur 2.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="td-partie">1. Automatismes</h2>
+  <!-- 2. LA FIGURE À CÔTÉ DES AUTOMATISMES : td-cote-a-cote data-proportions="1/3" ; la figure à gauche (un tiers), le
+       bloc td-automatismes à droite. Écran large : la figure reste visible (épinglée) ; un seul bouton « Vérifier ».
+       Papier : le tableau « N° | Consigne | Réponse » à droite de la figure. Téléphone : la figure d'abord. -->
+  <div class="td-cote-a-cote" data-proportions="1/3">
+    <div class="td-col">
+      <figure class="td-schema"><svg viewBox="0 0 216 158" width="216" height="158" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfants 1 et 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfants 1 et 5 ; 5 a seulement un enfant gauche, 4.</title><g stroke="currentColor" stroke-width="1.6"><path d="M54 58L18 100"/><path d="M54 58L126 100"/><path d="M126 100L90 142"/><path d="M162 16L54 58"/><path d="M162 16L198 58"/></g><g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="100" r="14"/><circle cx="54" cy="58" r="14"/><circle cx="90" cy="142" r="14"/><circle cx="126" cy="100" r="14"/><circle cx="162" cy="16" r="14"/><circle cx="198" cy="58" r="14"/></g><g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle"><text x="18" y="105">1</text><text x="54" y="63">3</text><text x="90" y="147">4</text><text x="126" y="105">5</text><text x="162" y="21">7</text><text x="198" y="63">9</text></g></svg><figcaption>L'arbre 7, de racine <code>a</code>.</figcaption></figure>
+    </div>
+    <div class="td-col">
+      <div class="td-automatismes">
+        <!-- data-comparer="liste" : « 1, 4 et 9 », « 1 4 9 », « [1, 4, 9] », « 1;4;9 », « 149 » (valeurs d'un caractère) -->
+        <section class="td-q" data-type="courte" id="q1" data-comparer="liste" data-reponse="1 4 9">
+          <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
+          <p class="td-retour" data-si="1 5 9">5 a-t-il un enfant ?</p>
+          <div class="td-correction"><p><b>1, 4 et 9</b> : les trois nœuds sans enfant.</p></div>
+        </section>
+        <!-- data-unite : « 6 nœuds » ; data-avant : « taille 6 », « la taille : 6 », « t = 6 » -->
+        <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
+          <p class="td-consigne">Sa taille ?</p>
+          <p class="td-retour" data-si="5">As-tu compté la racine ?</p>
+          <div class="td-correction"><p><b>6</b> nœuds : 7, 3, 9, 1, 5, 4.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q3" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+          <p class="td-consigne">Sa hauteur ?</p>
+          <p class="td-retour" data-si="4">Tu as compté des nœuds ou des arêtes ?</p>
+          <p class="td-aide">Quel est le nœud le plus bas ? Combien d'arêtes le séparent de la racine ?</p>
+          <div class="td-correction"><p>7 → 3 → 5 → 4 : <b>3</b> arêtes.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q4" data-reponse="1" data-avant="profondeur|p">
+          <p class="td-consigne">La profondeur du nœud 9 ?</p>
+          <div class="td-correction"><p>7 → 9 : <b>1</b> arête.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q5" data-reponse="5" data-comparer="code">
+          <p class="td-consigne">Que vaut <code>a.gauche.droit.valeur</code> ?</p>
+          <div class="td-correction"><p><code>a.gauche</code> est le nœud 3 ; son enfant droit est <b>5</b>.</p></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="td-partie">2. Chercher dans un ABR</h2>
+  <!-- 3. L'ÉCHELLE D'AIDE (défaut : data-seuils="1 2") : rien avant d'essayer ; après 1 essai faux, « Pas encore.
+       Réessaie. » et « Un coup de pouce » (d'abord le retour ciblé, puis les coups de pouce) ; après 2 essais faux,
+       « Voir la correction ». -->
+  <div class="td-cote-a-cote" data-proportions="1/3">
+    <div class="td-col">
+      <figure class="td-schema"><svg viewBox="0 0 216 116" width="216" height="116" role="img" aria-label="Arbre binaire de recherche de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfants 2 et 9 ; 18 a seulement un enfant gauche, 15."><title>Arbre binaire de recherche de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfants 2 et 9 ; 18 a seulement un enfant gauche, 15.</title><g stroke="currentColor" stroke-width="1.6"><path d="M54 58L18 100"/><path d="M54 58L90 100"/><path d="M126 16L54 58"/><path d="M126 16L198 58"/><path d="M198 58L162 100"/></g><g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="100" r="14"/><circle cx="54" cy="58" r="14"/><circle cx="90" cy="100" r="14"/><circle cx="126" cy="16" r="14"/><circle cx="162" cy="100" r="14"/><circle cx="198" cy="58" r="14"/></g><g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle"><text x="18" y="105">2</text><text x="54" y="63">5</text><text x="90" y="105">9</text><text x="126" y="21">12</text><text x="162" y="105">15</text><text x="198" y="63">18</text></g></svg><figcaption>L'ABR 12.</figcaption></figure>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-type="courte" id="q6" data-comparer="liste" data-reponse="12 5 9" data-avant="chemin">
+        <p class="td-consigne">On cherche 9. Quelles clés compare-t-on, dans l'ordre ?</p>
+        <p class="td-retour" data-si="12 5 2 9">9 &gt; 5 : de quel côté de 5 continue-t-on ?</p>
+        <p class="td-aide">Commence à la racine. 9 est-il plus petit ou plus grand que 12 ?</p>
+        <p class="td-aide">Une fois en 5 : 9 est-il plus petit ou plus grand que 5 ?</p>
+        <div class="td-correction"><p><b>12, 5, 9</b> : 9 &lt; 12, on va à gauche ; 9 &gt; 5, on va à droite ; trouvé.</p></div>
+      </section>
+      <!-- 4. QUATRE OPTIONS : à l'écran une colonne ; sur papier, deux par ligne (jamais trois puis une) -->
+      <section class="td-q" data-type="qcu" id="q7">
+        <p class="td-consigne">On insère 10. Où va-t-elle ?</p>
+        <ul class="td-options">
+          <li data-juste>à gauche de 12, sous 9 à droite</li>
+          <li data-retour="10 &lt; 12 : on part à gauche.">à droite de 18, nouvelle feuille</li>
+          <li data-retour="10 &gt; 5, puis 10 &gt; 9 : on continue à droite de 9.">à gauche de 9, nouvelle feuille</li>
+          <li data-retour="15 est dans le sous-arbre droit : 10 &lt; 12 n'y va jamais.">à gauche de 15, sous 18</li>
+        </ul>
+        <div class="td-correction"><p>10 &lt; 12 : à gauche ; 10 &gt; 5 : à droite ; 10 &gt; 9 : à droite de 9.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="td-partie">3. Le code sur téléphone</h2>
+  <!-- 6. CODE LONG À 320 px : aucune ligne ne défile de côté ; une ligne trop longue passe à la ligne, la suite en retrait
+       (les numéros et les filets restent). Une liste affichée par Python : « [1,2,5,8] » vaut « [1, 2, 5, 8] ». -->
+  <section class="td-q" data-type="sortie" id="q12">
+    <p class="td-consigne">Qu'affiche ce programme ?</p>
+    <pre class="td-code">
+def infixe(a):
+    if a is None:
+        return []
+    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)
+
+abr = Noeud(5, Noeud(2, None, Noeud(3)), Noeud(8, Noeud(7)))   # ABR de racine 5
+print(infixe(abr))</pre>
+    <pre class="td-attendu">[2, 3, 5, 7, 8]</pre>
+    <div class="td-correction"><p>Les clés de l'ABR, triées : <code>[2, 3, 5, 7, 8]</code>.</p></div>
+  </section>
+  <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+</script>
+  <section class="td-q" data-type="trous" id="q13">
+    <p class="td-consigne">Complète la recherche récursive.</p>
+    <pre class="td-code">
+def rechercher(a, v):
+    if a is None:
+        return [[False]]
+    if v == a.valeur:
+        return True
+    if v &lt; a.valeur:
+        return rechercher([[a.gauche]], v)    # v plus petite : à gauche
+    return rechercher([[a.droit]], v)</pre>
+    <p class="td-aide">De quel côté sont les clés plus petites que la racine ?</p>
+    <div class="td-correction"><p>Arbre vide : <code>False</code> ; plus petite : à gauche ; sinon à droite.</p></div>
+  </section>
+
+  <h2 class="td-partie">4. Dessiner</h2>
+  <!-- 5. CADRE DE DESSIN À SA TAILLE (R18) : data-zone="cadre", data-hauteur et data-largeur en mm. -->
+  <div class="td-cote-a-cote" data-proportions="1/2" data-coupable>
+    <div class="td-col">
+      <section class="td-q" data-type="courte" id="q8" data-support="ecran" data-comparer="liste" data-reponse="8 3 10 1 6 14">
+        <p class="td-consigne">On insère, dans cet ordre : 8, 3, 10, 1, 6, 14. Écris les clés niveau par niveau.</p>
+        <div class="td-correction"><p>8 ; puis 3 et 10 ; puis 1, 6 et 14.</p></div>
+      </section>
+      <section class="td-q" data-type="libre" id="q8-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="40">
+        <p class="td-consigne">On insère, dans cet ordre : 8, 3, 10, 1, 6, 14. Dessine l'ABR obtenu dans le cadre.</p>
+      </section>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-type="courte" id="q9" data-reponse="2" data-unite="arêtes|aretes" data-avant="hauteur|h">
+        <p class="td-consigne">Quelle est sa hauteur ?</p>
+        <div class="td-correction"><p>8 → 3 → 1 : <b>2</b> arêtes.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q10" data-comparer="liste" data-reponse="1 3 6 8 10 14">
+        <p class="td-consigne">Son parcours infixe ?</p>
+        <div class="td-correction"><p>1, 3, 6, 8, 10, 14 : les clés triées.</p></div>
+      </section>
+      <section class="td-q" data-type="libre" id="q11" data-lignes="2">
+        <p class="td-consigne">Pourquoi l'infixe d'un ABR est-il trié ? Une phrase.</p>
+        <div class="td-correction"><p>On écrit tout le sous-arbre gauche (plus petit), puis la racine, puis tout le sous-arbre droit (plus grand), et ainsi de suite dans chaque sous-arbre.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="td-q" data-type="code" id="q14">
+    <p class="td-consigne">Écris <code>minimum(a)</code>, qui renvoie la plus petite clé d'un ABR non vide.</p>
+    <pre class="td-depart">
+def minimum(a):
+    ...</pre>
+    <script type="text/x-python" class="td-tests">
+assert minimum(Noeud(5, Noeud(2, None, Noeud(3)), Noeud(8))) == 2, "minimum de l'ABR 5 : 2 attendu"
+assert minimum(Noeud(4)) == 4, "un nœud seul : sa clé"
+assert minimum(Noeud(9, None, Noeud(12))) == 9, "pas de sous-arbre gauche : la racine"
+</script>
+    <div class="td-correction"><pre class="td-code" data-verifier="correction">
+def minimum(a):
+    if a.gauche is None:
+        return a.valeur
+    return minimum(a.gauche)</pre>
+      <p>On descend à gauche tant qu'on peut : la plus petite clé est tout en bas à gauche.</p></div>
+  </section>
+
+  <h2 class="td-partie">5. Un exemple, puis à ton tour</h2>
+  <!-- 7. EXEMPLE RÉSOLU À CÔTÉ (encadré data-genre="exemple", T140) et data-a-ton-tour sur la question qui suit. -->
+  <div class="td-cote-a-cote" data-proportions="1/2">
+    <div class="td-col">
+      <div class="td-encadre" data-genre="exemple">
+        <p>On cherche 15 dans l'ABR 12 : 15 &gt; 12, on va à droite, en 18 ; 15 &lt; 18, on va à gauche : trouvé. On a comparé <b>12, 18, 15</b> : 3 comparaisons.</p>
+      </div>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-type="courte" id="q15" data-a-ton-tour data-comparer="liste" data-reponse="12 18 15">
+        <p class="td-consigne">On cherche 16 (absente). Quelles clés compare-t-on ?</p>
+        <p class="td-aide">16 &lt; 18 : on va à gauche de 18. Qui y trouve-t-on ?</p>
+        <div class="td-correction"><p><b>12, 18, 15</b>, puis le sous-arbre droit de 15 est vide : 16 est absente.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q16" data-a-ton-tour data-reponse="3" data-unite="comparaisons|comparaison">
+        <p class="td-consigne">Combien de comparaisons pour chercher 2 ?</p>
+        <div class="td-correction"><p>12, 5, 2 : <b>3</b> comparaisons.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="td-partie">Je sais…</h2>
+  <ul class="td-criteres">
+    <li>lire la taille, la hauteur et les feuilles d'un arbre ;</li>
+    <li>dire quelles clés on compare pour chercher dans un ABR ;</li>
+    <li>dessiner un ABR après des insertions ;</li>
+    <li>écrire une fonction récursive courte sur un ABR.</li>
+  </ul>
+
+  <footer class="td-pied">
+    <p>Babash - NSI Tani Malandi · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/charte/gabarit-td">Code source sur GitHub</a></p>
+  </footer>
+</main>
+</body>
+</html>

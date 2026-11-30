@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- PAGE D'ESSAI DU MOTEUR (T177) : des cas limites, joués par charte/tester-moteur.py. Ce n'est ni un TD ni une
+     démonstration (voir charte/gabarit-td/demonstration.html). -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Essais du moteur</title>
+  <link rel="stylesheet" href="../../assets/td-en-ligne.css">
+  <script src="../../assets/td-en-ligne.js" defer></script>
+</head>
+<body class="td-page">
+<main class="td" data-td="essais-moteur-t177" data-td-version="1" data-ordre="fixe" data-code="obligatoire">
+  <header class="td-entete">
+    <div class="td-bandeau" data-bandeau="2">
+      <div class="td-bandeau-decor" aria-hidden="true"></div>
+      <div class="td-bandeau-texte">
+        <p class="td-sur-titre"><span class="td-puce">TD</span> <span class="td-niveau">Essais</span> <span aria-hidden="true">·</span> <span class="td-chapitre">Moteur</span></p>
+        <h1>Essais du moteur</h1>
+      </div>
+    </div>
+    <div class="td-objectifs">
+      <p class="td-objectif"><b>Objectif :</b> essayer le moteur.</p>
+      <ul class="td-criteres"><li>une case à cocher ;</li><li>une autre.</li></ul>
+    </div>
+  </header>
+
+  <h2 class="td-partie">Comparaisons</h2>
+  <section class="td-q" data-type="courte" id="e1" data-comparer="ensemble" data-reponse="P N">
+    <p class="td-consigne">Les deux enfants de la racine, dans n'importe quel ordre ?</p>
+    <div class="td-correction"><p>P et N.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e2" data-tolerer="accord" data-reponse="droite">
+    <p class="td-consigne">De quel côté va 14 ?</p>
+    <div class="td-correction"><p>À droite.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e3" data-comparer="code" data-tolerer="casse" data-reponse="SELECT nom FROM eleve">
+    <p class="td-consigne">La requête qui donne les noms ?</p>
+    <div class="td-correction"><p><code>SELECT nom FROM eleve</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e4" data-comparer="commande" data-reponse="ls -la">
+    <p class="td-consigne">La commande qui liste tout, en détail ?</p>
+    <div class="td-correction"><p><code>ls -la</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e5" data-comparer="liste" data-reponse="-1 4 -3">
+    <p class="td-consigne">Les valeurs de la liste, dans l'ordre ?</p>
+    <div class="td-correction"><p>−1, 4, −3.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e6" data-comparer="liste" data-reponse="20 10 15 30 25">
+    <p class="td-consigne">Les clés, dans l'ordre d'insertion ?</p>
+    <div class="td-correction"><p>20, 10, 15, 30, 25.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e7" data-reponse="Python">
+    <p class="td-consigne">Le langage (texte, sans réglage) ?</p>
+    <div class="td-correction"><p>Python.</p></div>
+  </section>
+
+  <h2 class="td-partie">Échelle d'aide</h2>
+  <section class="td-q" data-type="courte" id="e8" data-seuils="2 3" data-reponse="7">
+    <p class="td-consigne">Seuils 2 et 3 : combien de jours dans une semaine ?</p>
+    <p class="td-retour" data-si="5">Et le week-end ?</p>
+    <p class="td-aide">Compte du lundi au dimanche.</p>
+    <div class="td-correction"><p>7.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e9" data-retours="aussitot" data-reponse="7">
+    <p class="td-consigne">Retour aussitôt : combien de jours dans une semaine ?</p>
+    <p class="td-retour" data-si="5">Et le week-end ?</p>
+    <div class="td-correction"><p>7.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e10" data-reponse="7">
+    <p class="td-consigne">Sans coup de pouce ni retour : combien de jours dans une semaine ?</p>
+    <div class="td-correction"><p>7.</p></div>
+  </section>
+
+  <h2 class="td-partie">Choix imprimés</h2>
+  <section class="td-q" data-type="qcu" id="c4m">
+    <p class="td-consigne">Quatre options moyennes : deux par ligne.</p>
+    <ul class="td-options"><li data-juste>à gauche de la racine</li><li>à droite de la racine</li><li>sous la feuille 9</li><li>sous la feuille 15</li></ul>
+  </section>
+  <section class="td-q" data-type="qcu" id="c4c">
+    <p class="td-consigne">Quatre options courtes : quatre sur une ligne.</p>
+    <ul class="td-options"><li data-juste>2</li><li>3</li><li>4</li><li>5</li></ul>
+  </section>
+  <section class="td-q" data-type="qcu" id="c5c">
+    <p class="td-consigne">Cinq options courtes : trois puis deux.</p>
+    <ul class="td-options"><li data-juste>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ul>
+  </section>
+  <section class="td-q" data-type="qcu" id="c3m">
+    <p class="td-consigne">Trois options moyennes : trois sur une ligne.</p>
+    <ul class="td-options"><li data-juste>à gauche de la racine</li><li>à droite de la racine</li><li>sous la feuille 9</li></ul>
+  </section>
+
+  <h2 class="td-partie">Cadre</h2>
+  <section class="td-q" data-type="libre" id="d1" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="50" data-largeur="90">
+    <p class="td-consigne">Un cadre de 90 × 50 mm.</p>
+  </section>
+  <section class="td-q" data-type="libre" id="d2" data-support="papier" data-lignes="3">
+    <p class="td-consigne">Trois lignes d'écriture.</p>
+  </section>
+</main>
+</body>
+</html>

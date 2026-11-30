@@ -6,11 +6,115 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
-## Nouveautés du 25/11 (T140) : la mise en page au cas par cas, à lire d'abord
+## Nouveautés du 30/11 (T177) : à lire d'abord
+
+Démonstration de tout ce qui suit : [`demonstration.html`](demonstration.html) (à ouvrir à 1440 et 320 px, puis à imprimer). Cas limites joués par `charte/tester-moteur.py` sur `charte/essais/moteur.html`. Ce moteur reprend aussi les moyens de T140 (section suivante) et les corrections de T140b, jamais publiés avant.
+
+### 1. La figure à côté de ses questions, même avec un tableau d'automatismes
+
+Un côte à côte (T140) accepte maintenant les questions courtes que le moteur regroupe sur papier en tableau « N° | Consigne | Réponse » : le tableau se construit **dans la colonne**, à la largeur de la colonne (numéro de 10 mm, case « Réponse » de 30 mm au moins, élargie pour la plus longue réponse). Avant, un tableau empêchait la mise côte à côte.
+
+```html
+<div class="td-cote-a-cote" data-proportions="1/3">
+  <div class="td-col">
+    <figure class="td-schema"><svg …>…</svg><figcaption>L'arbre 7.</figcaption></figure>
+  </div>
+  <div class="td-col">
+    <div class="td-automatismes">
+      <section class="td-q" data-type="courte" id="q1" data-comparer="liste" data-reponse="1 4 9">
+        <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
+        <div class="td-correction"><p>1, 4 et 9.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds" data-avant="taille">
+        <p class="td-consigne">Sa taille ?</p>
+        <div class="td-correction"><p>6 nœuds.</p></div>
+      </section>
+    </div>
+  </div>
+</div>
+```
+
+| | Écran | Papier |
+|---|---|---|
+| `data-proportions` | la part du **premier** bloc : `1/3` (une figure étroite), `1/4`, `2/5`, `1/2`, `3/5`, `2/3`, `3/4` | la même |
+| À 1000 px et plus | deux colonnes ; la figure (premier bloc) est **épinglée** (`position: sticky`) tant qu'on répond à côté, si elle tient dans la fenêtre et si l'autre bloc est plus long ; `data-collant="non"` l'empêche | deux colonnes, 6 mm entre elles |
+| Au-dessous de 1000 px | une colonne, **la figure d'abord** (l'ordre de la page) | |
+| Tableau d'automatismes | | dans la colonne de droite, à côté de la figure ; deux colonnes de questions seulement sur toute la largeur |
+| Le bloc reste entier sur une page | | oui ; `data-coupable` le laisse passer d'une page à l'autre entre ses questions |
+
+Une figure seule dans sa colonne est centrée dans la colonne.
+
+### 2. Le bloc « Automatismes »
+
+`div.td-automatismes` autour de petites questions (`courte`, `qcu`, `cases` ; `verifier-td.py` refuse le reste). **À l'écran** : des rangées compactes (numéro, consigne, case sur une même rangée dès 560 px) et **un seul bouton** « Vérifier les N réponses » : il juge chaque question remplie, laisse les vides, et dit l'état du bloc (« Tout est juste », « Reprends celles marquées « à reprendre » », « 2 questions ne sont pas encore remplies »). Chaque question garde son état, son coup de pouce et sa correction (échelle d'aide) ; Entrée dans une case vérifie cette question seule. **Sur papier** : rien de propre au bloc, ses questions courtes forment le tableau habituel. Le titre de la partie (« 1. Automatismes ») reste dans la page (`h2.td-partie`).
+
+### 3. Pleines pages A4 (C14) : mesurer le blanc
+
+- `imprimer-td.py` écrit pour chaque feuille une ligne **« blancs : p. 1 : bas 8 mm, vides 51×24 ; p. 2 : … »** et une alerte « Attention : mise en page, blanc, … » pour : un blanc de plus de **15 mm en bas** d'une page (la dernière comprise) ; chaque **rectangle vide d'au moins 50 × 20 mm à l'intérieur** d'une page (à côté d'une figure étroite, à droite d'un code court dans son cadre, sous une colonne plus courte que l'autre), avec sa position ; un nombre de pages différent de la **cible**. La place pour répondre (lignes, cases, cadres de dessin, tableaux à remplir) n'est pas un blanc : la mesure se fait sur un PDF de contrôle où elle est grisée, avec la même mise en page. Ces alertes remplacent les pourcentages de T140 (« plus d'un tiers de blanc », « remplie à moins d'un tiers »).
+- **`data-pages-cible="2"`** (ou 3, 4) sur `<main>` : le nombre de pages visé pour la feuille. `data-pages-max` (4 par défaut) reste la limite qui bloque.
+- **`charte/mesurer-blancs.py feuille.pdf [--bas 15] [--rect 50x20] [--cible 2]`** mesure un PDF déjà fait (sans griser la place pour répondre : un cadre de dessin vide y compte comme un blanc).
+- Remplir sans gonfler, dans cet ordre : mettre côte à côte ce qui va ensemble (la figure et son tableau, un code court et ses questions) ; `data-coupable` sur un côte à côte trop haut pour la fin de page ; remonter une question courte ; **en dernier**, donner la place réelle d'une réponse (`data-lignes`, `data-hauteur`). Jamais de lignes en trop pour boucher un trou.
+
+### 4. « À retenir » imprimé, cadre de dessin, lignes nettes, « Je sais… », choix
+
+| Quoi | Écriture | Effet |
+|---|---|---|
+| « À retenir » | `<div class="td-encadre" data-genre="retenir">…</div>` (T140), avec, au besoin, un côte à côte dedans (texte \| figure) | imprimé **et** à l'écran, une seule copie (plus de `section.td-memo` doublée d'une copie `data-support="papier"`) ; trait double, titre « ★ À retenir » posé par le moteur |
+| Cadre de dessin (R18) | `<section class="td-q" data-type="libre" data-zone="cadre" data-hauteur="45" data-largeur="90" data-lignes="0">` | sur papier, un cadre blanc à trait noir de 90 × 45 mm (en mm ; sans `data-largeur` : toute la largeur de la colonne ; sans `data-hauteur` : `data-lignes` × 7 mm) |
+| Lignes d'écriture | `data-lignes="5"` (libre, sortie, code) | des lignes **nettes**, noires, de 7 mm : une couche pleine par ligne (le dégradé répété d'avant sortait gris et dédoublé dans le PDF) ; même place qu'avant |
+| « Je sais… » | `<ul class="td-criteres">` (en tête ou en fin de feuille) | sur papier, une **case vide** à bord noir devant chaque ligne, à cocher au stylo (avant : un carré noir plein) |
+| Choix à 4 options | rien | sur papier, **jamais trois puis une** : quatre options courtes (12 caractères au plus) sur une ligne, sinon deux par ligne ; 5 options courtes : trois puis deux |
+
+### 5. L'échelle d'aide (G59), réglable
+
+| Moment | Ce que voit l'élève |
+|---|---|
+| Avant tout essai | la question et « Vérifier », rien d'autre |
+| Après 1 essai faux | « Pas encore. Réessaie. » et le bouton **« Un coup de pouce »** : le premier clic montre ce qui ne va pas dans la dernière réponse (« Ta dernière réponse » : le retour `data-si`, le `data-retour` de l'option choisie, les cases fausses marquées, la ligne où la sortie diffère, le test qui échoue), les clics suivants les coups de pouce `p.td-aide`, un par un |
+| Après 2 essais faux, ou quand tous les coups de pouce sont lus | « Voir la correction » (« Pas encore. Tu peux réessayer, ou voir la correction. ») |
+| Réponse juste | « Juste ! » et la correction, pour comparer |
+| Réponse rédigée (`libre`) | la correction dès que quelque chose est écrit |
+
+Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (défaut : essais faux avant le coup de pouce, avant la correction) ; **`data-retours="aussitot"`** : le retour ciblé tout de suite, sans clic (comportement d'avant). Le message d'erreur de Python d'une question « code » reste toujours affiché tout de suite. Les messages tirés au hasard ont disparu (R3) : plus de « Presque ? », de « Suis le programme ligne par ligne », de « Un coup de pouce peut t'aider ».
+
+**Au contenu (Ateliers)** : un retour ciblé ou un coup de pouce ne donne jamais la valeur attendue ni la fin du raisonnement (règle R27 proposée) ; le moteur ne peut pas le vérifier.
+
+### 6. Le code sur téléphone (R23)
+
+À l'écran, à toute largeur, une ligne de code, de console ou de message d'erreur trop longue **passe à la ligne** au lieu de défiler de côté : sa suite est décalée d'un niveau de plus que la ligne elle-même (sous le code, pas sous les numéros) ; la coloration, les numéros et les bandes d'indentation restent. Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (à partir de 769 px, comme avant). Les cases d'un code à trous passent à la ligne avec leur texte. Rien à écrire dans la page. L'éditeur (« Écris le programme ») garde son défilement : c'est l'élève qui tape.
+
+### 7. Les réponses acceptées (R2, R12)
+
+| Attribut | Accepté | Refusé (essayé) |
+|---|---|---|
+| `data-comparer="liste"` (courte) + `data-reponse="1 4 9"` | `1 4 9`, `1, 4 et 9`, `1,4,9`, `1;4;9`, `1/4/9`, `1 \| 4 \| 9`, `1 → 4 → 9`, `1-4-9`, `[1, 4, 9]`, et collé `149` **si chaque valeur fait un caractère** ; `-1, 4, -3` (un tiret collé devant un nombre est son signe) | `1 5 9`, `9 4 1`, `1 4`, `2010153025` pour `20 10 15 30 25` |
+| `data-comparer="ensemble"` | la même liste dans n'importe quel ordre (`N et P` pour `P N`) | une valeur de trop, de moins, en double |
+| `data-avant="hauteur\|h"` | `hauteur 3`, `la hauteur : 3`, `h = 3`, `h=3`, `la hauteur est 3`, `hauteur vaut 3` ; un article seul devant la valeur (`le 10`) | `h = 4`, `hauteur 33` |
+| `data-unite="arêtes\|aretes"` (T140) | `3 arêtes` ; avec `data-avant` : `hauteur = 3 arêtes` | `33 arêtes` |
+| question `sortie`, ligne qui commence par `[` `(` `{` et finit par `]` `)` `}` | `[1,2,5,8]` pour `[1, 2, 5, 8]` (espaces après une virgule, un deux-points, contre un crochet) ; automatique | `[1, 2, 8, 5]`, `1 2 5 8` |
+| `data-tolerer="casse"` (question, partie ou `<main>`) | `select nom from eleve` en mode `code` | toute autre requête |
+| `data-tolerer="accord"` | `droit`, `droites` pour `droite` (le e et le s de fin de mot) | `gauche` |
+| `data-comparer="commande"` (T140) | comme le shell : `ls -al` = `ls -l -a` = `ls -la`, invite `$`, espaces multiples, `dossier/` | `LS -la`, `ls -l` |
+| `data-distinct` (trous, T140) | deux cases qui demandent deux éléments différents n'acceptent pas la même réponse | |
+
+`verifier-td.py` refuse une valeur inconnue de `data-comparer`, `data-tolerer`, `data-seuils`, `data-pages-cible`, `data-hauteur`/`data-largeur` (hors d'un cadre, ou hors de 10 à 260 mm), et une question d'un autre type dans `td-automatismes`.
+
+### 8. Les ligatures
+
+Aucune ligature de la police de code, nulle part dans la feuille (code, `code` dans une phrase, cases, éditeur) : `==`, `!=`, `>=`, `->`, `__init__`, `//` s'affichent et s'impriment tels qu'on les tape.
+
+### Ce qui change pour les TD existants (sans retoucher les pages)
+
+- **Écran** : l'échelle d'aide (plus de « Un coup de pouce » avant d'essayer, retours ciblés au clic) ; les lignes de code trop longues passent à la ligne au lieu de défiler (téléphone et écran large) ; plus aucune ligature.
+- **Papier** : lignes d'écriture nettes ; cases vides de « Je sais… » ; choix à 4 options sur deux colonnes au lieu de trois puis une (et 5 options courtes : trois puis deux) ; soulignement simple des nombres (T140). Le nombre de pages et la mise en page restent ceux d'avant (comparés page par page : voir le rapport T177).
+- **Correction** : les listes de valeurs justes écrites autrement ne sont acceptées qu'avec `data-comparer="liste"` ; seule la tolérance des espaces dans une liste affichée par Python est automatique (`sortie` et `courte` en mode texte).
+- **Outils** : `imprimer-td.py` mesure les blancs (nouvelles alertes, non bloquantes) ; `verifier-td.py` contrôle les nouveaux attributs ; `charte/tester-moteur.py` joue le moteur dans un navigateur.
+
+## Nouveautés du 25/11 (T140) : la mise en page au cas par cas
 
 **Guide : [`MISE-EN-PAGE.md`](MISE-EN-PAGE.md)** (comment décider, cas par cas, et la liste de contrôle à passer en regardant les pages). Exemple de chaque moyen : [`mise-en-page.html`](mise-en-page.html). Trois TD refaits comme modèles : `charte/exemples-mise-en-page/`.
 
-Une page qui n'emploie aucun des moyens nouveaux garde son rendu (comparé au pixel à l'écran). Les moyens, déclarés dans la page :
+Une page qui n'emploie aucun des moyens nouveaux garde sa mise en page (mais voir « Ce qui change pour les TD existants » au 30/11 : l'échelle d'aide et le code à la ligne changent l'écran de toutes les pages). Les moyens, déclarés dans la page :
 
 | Attribut ou classe | Effet |
 |---|---|
