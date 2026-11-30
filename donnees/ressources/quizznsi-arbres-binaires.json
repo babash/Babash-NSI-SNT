@@ -4,13 +4,13 @@
   "titre": "QuizzNSI : cours-quiz « Arbres binaires »",
   "accroche": "L'essentiel sur « Arbres binaires » en 15 minutes et 12 questions, projeté en classe et joué sur les téléphones.",
   "resume": "Cours-quiz d'introduction (Terminale NSI) : 7 écrans de cours très courts et 12 questions auxquelles les élèves répondent sur leur téléphone ; on apprend par la question, l'enseignant·e présente. 15 minutes, en classe ou en autonomie.",
-  "presentation": "Une introduction à lancer en premier, avant le cours, le TD ou le TP : 7 écrans de cours (peu de texte) mêlés à 12 questions (11 questions à choix, plus un exercice pour relier). Les notions vues : Le vocabulaire, Taille et hauteur, En Python, Des fonctions récursives, Trois parcours en profondeur, Le parcours en largeur. Chaque question a un objectif, quatre options tirées d'erreurs fréquentes et un feedback pour chacune.\nEn classe, l'enseignant·e projette la page d'animation ; les élèves rejoignent avec un code de séance ou un QR code, un prénom ou un pseudo, depuis leur téléphone ou un ordinateur, et voient l'explication de leur réponse. L'écran projeté montre la répartition des réponses et l'erreur la plus fréquente. Compter 15 minutes. Le même cours se fait seul·e, en autonomie (essais illimités, correction quand on veut), et les questions s'impriment avec leur corrigé. Rien à installer.\nÀ lancer de préférence d'abord en mode démo, entre deux onglets du navigateur.",
-  "objectif": "Découvrir l'essentiel de « Arbres binaires » par la question, en 15 minutes, avant le cours.",
+  "presentation": "Une introduction à lancer en premier, avant le cours, le TD ou le TP : 7 écrans de cours (peu de texte) mêlés à 12 questions (11 questions à choix, plus une ligne fautive à trouver). Elle s'ouvre sur un tournoi de foot entre classes, dessiné comme un arbre, avec une question posée à toute la classe, puis suit la définition récursive d'un arbre binaire : vide, ou un nœud et deux sous-arbres. Les écrans : Un arbre binaire, Taille et hauteur, En Python, Une fonction suit la définition, Les parcours, Ranger pour chercher vite (les ABR, annoncés). Les questions : compter les matchs du tournoi, trouver les feuilles, calculer la taille et la hauteur (une fois avec la convention d'un sujet de bac, où l'arbre réduit à un nœud vaut 1), construire un arbre en Python, compter les appels récursifs de `taille` (avec leur trace), dérouler `hauteur` sur un nœud seul, reconnaître un parcours, chercher une valeur absente d'un ABR, donner le parcours en largeur et compléter le parcours infixe. La ligne fautive : une fonction `taille` qui affiche 2 au lieu de 3 pour un arbre de 3 nœuds. Chaque question à choix a un objectif, quatre options tirées d'erreurs fréquentes et un feedback pour chacune ; pour la ligne fautive, on clique sur la ligne et un message guide chaque mauvais choix.\nEn classe, l'enseignant·e projette la page d'animation ; les élèves rejoignent avec un code de séance ou un QR code, un prénom ou un pseudo, depuis leur téléphone ou un ordinateur, et voient l'explication de leur réponse. L'écran projeté montre la répartition des réponses et l'erreur la plus fréquente. Compter 15 minutes. Le même cours se fait seul·e, en autonomie (essais illimités, correction quand on veut), et les questions s'impriment avec leur corrigé. Rien à installer.\nÀ lancer de préférence d'abord en mode démo, entre deux onglets du navigateur.",
+  "objectif": "Découvrir les arbres binaires par la question, en 15 minutes, avant le cours : définition récursive, taille et hauteur, fonctions récursives, parcours, et un aperçu des ABR.",
   "duree": "15 minutes",
   "criteres_reussite": [
-    "Niveau 1 : je nomme la racine, les feuilles et les sous-arbres d'un arbre binaire.",
-    "Niveau 2 : je calcule la taille et la hauteur, et je donne les parcours d'un petit arbre.",
-    "Niveau 3 : je lis et je complète une fonction récursive sur un arbre."
+    "Niveau 1 : je dis ce qu'est un arbre binaire (vide, ou un nœud et deux sous-arbres) et je nomme ses feuilles.",
+    "Niveau 2 : je calcule la taille et la hauteur, en lisant la convention, et je donne les parcours d'un petit arbre.",
+    "Niveau 3 : je déroule une fonction récursive sur un petit arbre et j'y trouve une erreur."
   ],
   "enseignements": [
     "nsi"
@@ -42,13 +42,14 @@
     }
   ],
   "licence": "MIT pour le code, CC BY-SA 4.0 pour les documents",
-  "credits": "Construit sur : Fiche de révision « Les arbres binaires » (FichesNSI). Développé avec l'aide de l'IA (Claude Code). Client temps réel de Supabase et qrcode-generator de Kazuhiko Arase (MIT) ; polices Chakra Petch, JetBrains Mono et Atkinson Hyperlegible (SIL OFL 1.1).",
+  "credits": "Construit sur : fiche de révision « Les arbres binaires » (Fiches de révision NSI, dépôt fiches-nsi). La question « Lire la convention d'un sujet » cite mot pour mot une phrase du sujet officiel du baccalauréat de NSI (Métropole, mai 2022, jour 2, 22-NSIJ2ME1, exercice 1), ministère de l'Éducation nationale. Développé avec l'aide de l'IA (Claude Code). Client temps réel de Supabase et qrcode-generator de Kazuhiko Arase (MIT) ; polices Chakra Petch, JetBrains Mono et Atkinson Hyperlegible (SIL OFL 1.1).",
   "langages": [
     "python"
   ],
   "notions": {
     "travaillees": [
       "donnees.arbre",
+      "donnees.arbre.abr",
       "algo.arbre",
       "prog.recursivite"
     ]
@@ -57,12 +58,40 @@
     "cours-quiz",
     "quiz",
     "arbres binaires",
+    "définition récursive",
+    "taille",
+    "hauteur",
+    "convention de hauteur",
+    "parcours",
+    "récursivité",
+    "ABR",
     "séance en direct",
     "QR code",
     "téléphone",
     "introduction en 15 minutes"
   ],
-  "liees": [],
+  "liees": [
+    {
+      "ressource": "fiche-arbres-python",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-abr",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-recursivite",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "td-bac-arbres",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "td-bac-abr",
+      "relation": "voir-aussi"
+    }
+  ],
   "donnees_eleves": {
     "collecte": true,
     "facultative": true,
@@ -70,12 +99,17 @@
   },
   "statut": "a-revoir",
   "dates": {
-    "ajout": "2026-11-20"
+    "ajout": "2026-11-20",
+    "modification": "2026-11-30"
   },
   "notes": [
     {
       "date": "2026-11-20",
       "texte": "En ligne depuis le 20/11/2026 (QuizzNSI main a575149). Fiche écrite d'après cours/arbres-binaires.json de cette version ; liens non vérifiés en ligne (babash.github.io inaccessible depuis les sessions). Le cours n'est pas encore relu par l'enseignant : statut « à revoir ». Données des élèves : docs/DONNEES.md de QuizzNSI."
+    },
+    {
+      "date": "2026-11-30",
+      "texte": "Fiche réécrite d'après cours/arbres-binaires.json de QuizzNSI main 59d81c3 (cours-quiz republié le 30/11 : ouverture par un tournoi, définition récursive, trace d'appels, convention de hauteur, ligne fautive à la place de « relier », ABR annoncé). Écrans, questions, critères et notions recomptés dans le fichier du cours. Le cours n'est pas relu par l'enseignant : statut « à revoir »."
     }
   ],
   "documents": [
