@@ -172,9 +172,9 @@ R1, R2, R3 = lire('A(B(D,E(G,_)),C(_,F))'), lire('7(3(1,5(4,_)),9)'), lire('12(5
 I = lire('I(D(B,_),E(K(_,C),Z))')
 A1, A2, A3 = lire('6(4(_,5),9(8,_))'), lire('M(L,R(N(_,P),S))'), lire('20(10(5,_),30(25(_,27),40))')
 A5 = lire('40(20(10,30),50(_,60))')
-A8 = construire([8, 3, 6, 10, 2, 14, 7, 4, 13])
-assert structure(A8) == structure(lire('8(3(2,6(4,7)),10(_,14(13,_)))')), "l'ordre d'insertion de la feuille ABR 1 ne donne pas l'ABR dessiné"
-assert suite(largeur(A8)) != '8 3 6 10 2 14 7 4 13'  # la réponse n'est pas l'ordre donné
+A8 = construire([8, 3, 6, 10, 1, 14, 7, 4, 13])
+assert structure(A8) == structure(lire('8(3(1,6(4,7)),10(_,14(13,_)))')), "l'ordre d'insertion de la feuille ABR 1 ne donne pas l'ABR dessiné"
+assert suite(largeur(A8)) != '8 3 6 10 1 14 7 4 13'  # la réponse n'est pas l'ordre donné
 TROIS = lire('5(3,8)')
 assert structure(construire([12, 5, 18, 2, 9, 15])) == structure(R3)
 assert structure(construire([12, 18, 15, 5, 9, 2])) == structure(R3)
@@ -188,18 +188,107 @@ assert [hauteur(construire(o)) for o in ([1, 2, 3, 4, 5, 6, 7],)] == [6]
 assert hauteur(construire([4, 2, 6, 1, 3, 5, 7])) == 2
 assert [hauteur(construire(o)) for o in ([1, 2, 3, 4, 5, 6, 7], [4, 1, 2, 3, 5, 6, 7], [2, 4, 6, 1, 3, 5, 7])] == [6, 3, 3]
 
+
+# phase 2 : les questions ajoutées
+def nb_vides(a):
+    return 1 if a is None else nb_vides(a.gauche) + nb_vides(a.droit)
+
+
+def somme(a):
+    return 0 if a is None else a.valeur + somme(a.gauche) + somme(a.droit)
+
+
+def positifs(a):
+    if a is None:
+        return True
+    if a.valeur <= 0:
+        return False
+    return positifs(a.gauche) and positifs(a.droit)
+
+
+def rechercher(a, v):
+    if a is None:
+        return False
+    if v == a.valeur:
+        return True
+    return rechercher(a.gauche, v) if v < a.valeur else rechercher(a.droit, v)
+
+
+def evaluer(a):
+    if a.gauche is None:
+        return a.valeur
+    g, d = evaluer(a.gauche), evaluer(a.droit)
+    return g + d if a.valeur == '+' else g * d
+
+
+def reconstruire(pre, inf):
+    """L'arbre dont le préfixe et l'infixe sont donnés."""
+    if not pre:
+        return None
+    r = pre[0]
+    k = inf.index(r)
+    return Noeud(r, reconstruire(pre[1:k + 1], inf[:k]), reconstruire(pre[k + 1:], inf[k + 1:]))
+
+
+def ordre_pile(a):
+    r, pile = [], [a]
+    while pile:
+        n = pile.pop()
+        if n is not None:
+            r.append(n.valeur)
+            pile.append(n.gauche)
+            pile.append(n.droit)
+    return r
+
+
+def parent_insertion(a, v):
+    p = None
+    while a is not None:
+        p = a
+        a = a.gauche if v < a.valeur else a.droit
+    return p.valeur
+
+
+def hauteur_mini(n):
+    h = 0
+    while 2 ** (h + 1) - 1 < n:
+        h += 1
+    return h
+
+
+CALCUL, CALCUL_B = lire('×(+(2,3),4)'), lire('+(2,×(3,4))')
+T = reconstruire('T O L U R S'.split(), 'L O T R U S'.split())
+assert suite(prefixe(T)) == 'T O L U R S' and suite(infixe(T)) == 'L O T R U S'
+PRENOMS = construire(['Mariam', 'Faïza', 'Soilihi', 'Anli', 'Ibrahim', 'Nathan', 'Zaïnaba'])
+assert structure(PRENOMS) == structure(lire('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))'))
+BAC = construire([15, 6, 23, 4, 7, 71, 5, 50])
+assert structure(BAC) == structure(lire('15(6(4(_,5),7),23(_,71(50,_)))'))
+R3P = construire([12, 5, 18, 2, 9, 15, 13, 1, 20])
+assert structure(R3P) == structure(lire('12(5(2(1,_),9),18(15(13,_),20))'))
+assert evaluer(CALCUL) == 20 and chemin(R3, 16) == [12, 18, 15]
+
 F1, F2, F3 = 'arbre/index.html', 'arbre/feuille-2.html', 'arbre/feuille-3.html'
 F4, F5 = 'abr/index.html', 'abr/feuille-2.html'
 REPONSES = {
     F1: {'q1': suite(feuilles(R2)), 'q2': taille(R2), 'q3': hauteur(R2), 'q4': profondeur(R2, 5),
          'q5': R2.gauche.droit.valeur, 'q7': I.droit.gauche.valeur, 'q9': taille(I), 'q10': hauteur(I), 'q11': suite(feuilles(I)),
          'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': hauteur(I) + 1,
-         'qt1': 4 + 2 + 1, 'qt2': 3},
+         'qt1': 4 + 2 + 1, 'qt2': 3,
+         'q9b': I.droit.droit.valeur, 'q11b': suite(largeur(I.droit)), 'q11c': hauteur(I.droit), 'q11d': taille(I.droit),
+         'q11e': I.droit.gauche.valeur, 'q11g': suite(feuilles(I.droit)), 'qe2': hauteur(CALCUL_B),
+         'q15a': hauteur(lire('1(2(3(4,_),_),_)')) + 1, 'q15e': 2 ** 5 - 1, 'q15b': hauteur_mini(10), 'q15c': 10 - 1,
+         'q19b': hauteur(construire(range(7))) + 1, 'q19d': hauteur(CALCUL) + 1},
     F2: {'q1': suite(feuilles(A1)), 'q2': taille(A1), 'q3': hauteur(A1), 'q4': A1.droit.gauche.valeur, 'q5': taille(None),
-         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1)},
+         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1),
+         'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q10b': taille(A1), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
+         'q13b': positifs(Noeud(4, Noeud(-2)))},
     F3: {'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
-         'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2))},
+         'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2)),
+         'q4b': suite(largeur(A2)), 'q9b': suite(largeur(T)), 'q9c': hauteur(T), 'q9d': suite(suffixe(T)),
+         'q9h': T.droit.valeur, 'q9m': T.gauche.valeur, 'q9i': suite(feuilles(T)),
+         'q9e': suite(infixe(CALCUL)), 'q9f': suite(prefixe(CALCUL)), 'q9g': suite(suffixe(CALCUL)),
+         'q9k': evaluer(CALCUL_B), 'q9l': taille(CALCUL), 'q13c': suite(ordre_pile(R2)), 'q15a': suite(prefixe(R2))},
     F4: {'q0': suite(feuilles(A3)), 'q1': taille(A3), 'q2': hauteur(A3), 'q4': suite(infixe(A3)),
          'q5': 'oui' if est_abr(A3.droit) else 'non',
          'q7': 10, 'q8': 9,
@@ -207,9 +296,17 @@ REPONSES = {
          'q12': suite(chemin(A8, 7)), 'q13': suite(chemin(A8, 5)),
          'q15': hauteur(construire(sorted(infixe(A8)))), 'q17': hauteur(A8) + 1,
          'q20': hauteur(construire([8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])),
-         'q22': hauteur(construire(range(1, 16))) + 1},
+         'q22': hauteur(construire(range(1, 16))) + 1,
+         'q5b': parent_insertion(A3, 22), 'qp1': suite(chemin(PRENOMS, 'Nathan')), 'qp2': parent_insertion(PRENOMS, 'Kamal'),
+         'qp3': suite(infixe(PRENOMS)), 'q16b': suite(largeur(construire([40, 20, 60, 10, 30, 50, 70]))),
+         'q16c': hauteur(construire([40, 20, 60, 10, 30, 50, 70])), 'q16d': hauteur(construire([40, 20, 60, 10, 30, 50, 70])) + 1,
+         'q22c': hauteur_mini(1023) + 1, 'q22d': 1023,
+         'q30': suite(largeur(BAC)), 'q31': hauteur(BAC), 'q32': suite(chemin(BAC, 50)), 'q33': suite(feuilles(BAC))},
     F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16),
-         'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20)},
+         'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20),
+         'q7b': len(chemin(R3, 2)), 'q7c': rechercher(R3, 15), 'q8e': appels_recherche(R3, 16), 'q10d': appels_taille(R3),
+         'q10f': rechercher(lire('6(4(2,5),9(10,12))'), 10), 'q10h': suite(largeur(R3P)), 'q10i': hauteur(R3P),
+         'q10j': parent_insertion(R3, 13), 'q10k': suite(infixe(R3P))},
 }
 # contrôles de valeurs écrites dans le texte des pages
 assert appels_taille(TROIS) == 7 and appels_taille(lire('1(2(3,4),5)')) == 11

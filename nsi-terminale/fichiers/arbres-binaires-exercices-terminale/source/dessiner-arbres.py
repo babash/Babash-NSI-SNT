@@ -196,7 +196,7 @@ def tournoi():
     et les autres nœuds les matchs (on y écrit l'équipe gagnante)."""
     feuilles = ['2de 1', '2de 2', '2de 3', '2de 4', '1re 1', '1re 2', 'Tle 1', 'Tle 2']
     tours = [feuilles, ['2de 2', '2de 4', '1re 1', 'Tle 2'], ['2de 4', '1re 1'], ['1re 1']]
-    L, H, PX, PY = 54, 24, 60, 50
+    L, H, PX, PY = 50, 24, 54, 40
     largeur = PX * 8 + 4
     hauteur = PY * 3 + H + 6
     out, traits, cases, textes = [], [], [], []
@@ -219,8 +219,31 @@ def tournoi():
             "puis les demi-finales, gagnées par 2de 4 et 1re 1 ; en haut, la finale, gagnée par 1re 1.")
     out.append(f'<svg class="td-arbre" viewBox="0 0 {largeur} {hauteur:.0f}" width="{largeur}" height="{hauteur:.0f}" role="img" aria-label="{desc}"><title>{desc}</title>')
     out.append('<g fill="none" stroke="currentColor" stroke-width="1.6">' + ''.join(traits) + ''.join(cases) + '</g>')
-    out.append('<g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle">' + ''.join(textes) + '</g></svg>')
+    out.append('<g fill="currentColor" font-family="inherit" font-size="15" font-weight="700" text-anchor="middle">' + ''.join(textes) + '</g></svg>')
     return ''.join(out)
+
+
+def prenoms(spec, titre):
+    """Un ABR de prénoms (ordre alphabétique) : des cases arrondies au lieu des cercles, rangées en colonnes dans
+    l'ordre infixe comme les autres arbres."""
+    L, H, PX, PY = 66, 24, 56, 46
+    racine, noeuds = placer(lire(spec))
+    X = lambda n: L / 2 + 2 + n['col'] * PX
+    Y = lambda n: H / 2 + 3 + n['p'] * PY
+    largeur = L + 4 + (len(noeuds) - 1) * PX
+    hauteur = H + 6 + max(n['p'] for n in noeuds) * PY
+    traits, cases, textes = [], [], []
+    for n in noeuds:
+        for c in ('g', 'd'):
+            e = n[c]
+            if e:
+                traits.append(f'<path d="M{X(n):.1f} {Y(n) + H / 2:.1f}L{X(e):.1f} {Y(e) - H / 2:.1f}"/>')
+        cases.append(f'<rect x="{X(n) - L / 2:.1f}" y="{Y(n) - H / 2:.1f}" width="{L}" height="{H}" rx="8"/>')
+        textes.append(f'<text x="{X(n):.1f}" y="{Y(n) + 5:.1f}">{html.escape(n["v"])}</text>')
+    return (f'<svg class="td-arbre" viewBox="0 0 {largeur:.0f} {hauteur:.0f}" width="{largeur:.0f}" height="{hauteur:.0f}" role="img" aria-label="{html.escape(titre)}"><title>{html.escape(titre)}</title>'
+            '<g stroke="currentColor" stroke-width="1.6">' + ''.join(traits) + '</g>'
+            '<g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6">' + ''.join(cases) + '</g>'
+            '<g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle">' + ''.join(textes) + '</g></svg>')
 
 
 # Les arbres de référence du chantier (voir CONVENTIONS) et ceux des feuilles
@@ -228,190 +251,77 @@ R1 = 'A(B(D,E(G,_)),C(_,F))'                  # l'arbre des lettres, 7 nœuds (q
 R2 = '7(3(1,5(4,_)),9)'                       # l'arbre 7 (quiz)
 R3 = '12(5(2,9),18(15,_))'                    # l'ABR 12 (quiz, fiche)
 I = 'I(D(B,_),E(K(_,C),Z))'                   # l'arbre I de l'enseignant
-A8 = '8(3(2,6(4,7)),10(_,14(13,_)))'          # l'ABR 8 de l'enseignant (sa clé 1 devient 2 : voir LISEZMOI)
+A8 = '8(3(1,6(4,7)),10(_,14(13,_)))'          # l'ABR 8 de l'enseignant, avec ses clés d'origine
 
 FIGURES = {
     'tournoi': tournoi,
     # F1
-    'f1-retenir': lambda: svg(R1, niveaux=True, dy=42, boites=[('B', 'sous-arbre gauche', 'bas')],
-                              notes=[('A', 'racine', 'd'), ('F', 'feuille', 'd')],
-                              titre="Arbre des lettres, annoté : racine A, à la profondeur 0 ; B et C à la profondeur 1 ; D, E et F à la profondeur 2 ; G, enfant gauche de E, à la profondeur 3. Feuilles : D, G et F. Le sous-arbre gauche de A est encadré : B, D, E et G. C a seulement un enfant droit, F."),
+    'f1-retenir': lambda: svg(R1, dx=30, dy=40, boites=[('B', 'sous-arbre gauche', 'bas')],
+                              notes=[('A', 'racine', 'd')],
+                              titre="Arbre des lettres, annoté : racine A ; B et C à la profondeur 1 ; D, E et F à la profondeur 2 ; G, enfant gauche de E, à la profondeur 3. Feuilles : D, G et F. Le sous-arbre gauche de A est encadré : B, D, E et G. C a seulement un enfant droit, F."),
     'r1': lambda: svg(R1),
+    'f1-conv': lambda: svg(R1, dy=42, gras=['A', 'B', 'E', 'G'], titre="L'arbre des lettres ; le plus long chemin, A, B, E, G, est en trait épais."),
     'r2': lambda: svg(R2),
+    'f1-r2-p': lambda: svg(R2, dx=24, dy=40),
     'i': lambda: svg(I),
+    'f1-sad-i': lambda: svg('E(K(_,C),Z)'),
     'f1-auto': lambda: svg(R2, dy=42),
+    'f1-calcul': lambda: svg('×(+(2,3),4)', titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
+    'f1-calcul-b': lambda: svg('+(2,×(3,4))', titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f1-dessin': lambda: svg('5(3(1,_),8)'),
+    'f1-cinq': lambda: ''.join(svg(x, dx=24, dy=34, titre=f"Arbre de 3 nœuds, forme {k + 1} sur 5.") for k, x in enumerate(['•(•,•)', '•(•(•,_),_)', '•(•(_,•),_)', '•(_,•(•,_))', '•(_,•(_,•))'])),
     'f1-trois-a': lambda: svg('1(2,3)', dy=40, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
     'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=40, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
-    'f2-auto': lambda: svg('6(4(_,5),9(8,_))', dy=42),
+    'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
     'f2-trace': lambda: svg('5(3,8)'),
-    'f2-r2': lambda: svg(R2),
+    'f2-trace-p': lambda: svg('5(3,8)', dy=40),
+    'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=42),
+    'f2-r2': lambda: svg(R2, dy=40),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=42),
     'f3-r2': lambda: svg(R2),
-    'f3-i': lambda: svg(I),
+    'f3-i': lambda: svg(I, dy=40),
     'f3-sortie': lambda: svg('2(1,3)'),
+    'f3-calcul-b': lambda: svg('+(2,×(3,4))', dx=30, dy=34, titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
+    'f3-tolurs': lambda: svg('T(O(L,_),U(R,S))'),
+    'f3-calcul': lambda: svg('×(+(2,3),4)', titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
     # F4
     'f4-retenir': lambda: svg(R3, boites=[('5', 'clés < 12', 'bas'), ('18', 'clés > 12', 'bas')], notes=[('12', 'racine', 'h')],
                               titre="L'ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."),
-    'f4-auto': lambda: svg('20(10(5,_),30(25(_,27),40))', dy=42),
+    'f4-auto': lambda: svg('20(10(5,_),30(25(_,27),40))', dx=30, dy=42),
     'f4-pas-abr': lambda: svg('12(5(2,14),18)', nom='Pas un ABR'),
+    'f4-pas-abr-p': lambda: svg('12(5(2,14),18)', dy=42, titre="Arbre qui n'est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."),
     'f4-qa': lambda: svg('6(4(2,5),9(7,_))', nom='Arbre A', dx=30, dy=36, marge_d=30),
     'f4-qb': lambda: svg('6(4(2,5),9(10,12))', nom='Arbre B', dx=30, dy=36, marge_d=30),
     'f4-qc': lambda: svg('8(4(2,9),10(_,12))', nom='Arbre C', dx=30, dy=36),
     'f4-r3-chemin': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
     'f4-a8': lambda: svg(A8),
+    'f4-bac': lambda: svg('15(6(4(_,5),7),23(_,71(50,_)))'),
+    'f4-complet': lambda: svg('40(20(10,30),60(50,70))'),
+    'f4-etapes': lambda: ''.join(svg(x, dx=36, dy=40, titre=t) for x, t in [
+        ('50', "Étape 1 : 50 seul, la racine."),
+        ('50(30,_)', "Étape 2 : 30 à gauche de 50."),
+        ('50(30,70)', "Étape 3 : 70 à droite de 50."),
+        ('50(30(20,_),70)', "Étape 4 : 20 à gauche de 30."),
+        ('50(30(20,40),70)', "Étape 5 : 40 à droite de 30.")]),
+    'f4-prenoms': lambda: prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
+        "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite."),
+    'f4-filiforme': lambda: svg('1(_,3(_,4(_,6)))', dx=26, dy=34, titre="Début de l'ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche."),
     # F5
     'f5-retenir': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
-    'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dy=42),
+    'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dx=40, dy=60),
     'f5-filiforme': lambda: svg('2(_,5(_,9(_,12)))', titre="Arbre filiforme : 2, puis 5 à sa droite, puis 9 à droite de 5, puis 12 à droite de 9. Une seule branche."),
     'f5-r3': lambda: svg(R3),
+    'f5-pas-abr': lambda: svg('6(4(2,5),9(10,12))', dx=30, dy=34),
+    'f5-r3-plus': lambda: svg('12(5(2(1,_),9),18(15(13,_),20))'),
+    'f5-abr3': lambda: svg('12(5,18)', dx=30, dy=40),
+    'f5-r3-p': lambda: svg(R3, dx=28, dy=40),
+    'f5-r3-7': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=21, dy=34, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
 }
-
-
-def norm_code(t):
-    """Comme normCode du moteur (assets/td-en-ligne.js) : guillemets équivalents, espaces ignorés hors des chaînes."""
-    t = t.replace('\u2018', "'").replace('\u2019', "'").replace('\u201c', "'").replace('\u201d', "'").replace('"', "'").strip()
-    out, dans = '', False
-    for c in t:
-        if c == "'":
-            dans = not dans
-        if not dans and c.isspace():
-            continue
-        out += c
-    return out
-
-
-def norm_texte(t):
-    """Comme normTexte du moteur : accents retirés, minuscules, espaces réduits, point final retiré."""
-    import unicodedata
-    t = ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn').lower()
-    t = re.sub(r'[\u2018\u2019\u201c\u201d\u00ab\u00bb"]', "'", t)
-    t = re.sub(r'\s+', ' ', t.replace('\u00a0', ' ').replace('\u202f', ' ')).strip()
-    return re.sub(r'[.!]$', '', t).strip()
-
-
-def est_nombres(v):
-    return all(re.fullmatch(r'-?\d+', x) for x in v)
-
-
-def variantes(suite, niveaux=None):
-    """Les écritures acceptées d'une suite de valeurs (un parcours, un chemin, des feuilles).
-    Des lettres (comparées en mode « code », espaces ignorés) : avec ou sans espaces, virgules, tirets, points-virgules,
-    flèches, barres, « et » avant la dernière, en liste Python, en minuscules.
-    Des nombres (comparés en mode « texte ») : les mêmes séparateurs, mais jamais collés (« 2010 » n'est pas « 20 10 »).
-    niveaux : « 8 / 3 10 / 2 6 14 » (un parcours en largeur écrit niveau par niveau) ajoute ces écritures."""
-    v = suite.split()
-    formes = []
-    if est_nombres(v):
-        seps = (' ', ', ', ',', ' - ', '-', ' ; ', '; ', ';', ' / ', '/', ' → ', '→')
-        for sep in seps:
-            formes.append(sep.join(v))
-        if len(v) >= 2:
-            for sep in (', ', ' ', ','):
-                formes.append(sep.join(v[:-1]) + ' et ' + v[-1])
-        formes += ['[' + ', '.join(v) + ']', '[' + ','.join(v) + ']']
-        if niveaux:
-            lv = [x.split() for x in niveaux.split('/')]
-            for sn in (' / ', '/', ' ; ', '; '):
-                for sv in (' ', ', ', ','):
-                    formes.append(sn.join(sv.join(n) for n in lv))
-        # le moteur lit « 1 3 13 » comme le nombre 1313 (il retire les espaces d'un nombre) : une suite qu'un
-        # autre ordre des mêmes valeurs écrirait pareil sans espace serait acceptée à tort ; on la refuse ici
-        import itertools
-        if len(v) <= 9:
-            for perm in itertools.permutations(v):
-                if list(perm) != v and ''.join(perm) == ''.join(v):
-                    raise SystemExit(f'Suite ambiguë sans espaces (le moteur colle les chiffres) : {suite} et {" ".join(perm)}')
-        vues, res = set(), []
-        for f in formes:
-            k = norm_texte(f)
-            if k not in vues:
-                vues.add(k)
-                res.append(f)
-        return '|'.join(html.escape(x, quote=True) for x in res)
-    for jeu in ([v, [x.lower() for x in v]] if any(x.isalpha() for x in v) else [v]):
-        for sep in ('', ',', '-', ';', '→', '/'):
-            formes.append(sep.join(jeu))
-        formes.append(','.join(jeu) + ',')
-        formes.append(''.join(jeu) + '.')
-        formes.append('-'.join(jeu) + '-')
-        if len(jeu) >= 2:
-            formes.append(','.join(jeu[:-1]) + 'et' + jeu[-1])
-            formes.append(''.join(jeu[:-1]) + 'et' + jeu[-1])
-        formes.append('[' + ','.join("'" + x + "'" for x in jeu) + ']')
-        formes.append('[' + ','.join(jeu) + ']')
-        if niveaux:
-            lv = [x.split() for x in niveaux.split('/')]
-            formes.append('/'.join(''.join(n) for n in lv))
-            formes.append('/'.join(','.join(n) for n in lv))
-    vues, res = set(), []
-    for f in formes:
-        k = norm_code(f)
-        if k not in vues:
-            vues.add(k)
-            res.append(f)
-    return '|'.join(html.escape(x, quote=True) for x in res)
-
-
-UNITES = {'nœuds': ['nœuds', 'noeuds', 'nœud', 'noeud'], 'arêtes': ['arêtes', 'aretes', 'arête', 'arete'],
-          'appels': ['appels', 'appel'], 'comparaisons': ['comparaisons', 'comparaison'], 'feuilles': ['feuilles', 'feuille']}
-
-
-def dedoublonner(formes, norm):
-    vues, res = set(), []
-    for f in formes:
-        k = norm(html.unescape(f))
-        if f and k not in vues:
-            vues.add(k)
-            res.append(f)
-    return res
-
-
-def poser_section(m):
-    """Une balise <section class="td-q" …> : calcule data-reponse (et data-si des retours) à partir de
-    data-parcours (une suite), ou de la première réponse avec data-unite (« 6 nœuds »), data-mot (« hauteur 3 »)
-    et data-plus (d'autres écritures justes). Idempotent : relancé, il redonne la même balise."""
-    tag = m.group(0)
-    attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
-    if 'data-parcours' in attrs:
-        val = html.unescape(attrs['data-parcours'])
-        niv = html.unescape(attrs['data-niveaux']) if 'data-niveaux' in attrs else None
-        rep = variantes(val, niv)
-        if 'data-plus' in attrs:
-            rep += '|' + attrs['data-plus']
-        mode = 'texte' if est_nombres(val.split()) else 'code'
-        tag = re.sub(r' data-comparer="[^"]*"', '', tag)
-        tag = re.sub(r' data-reponse="[^"]*"', '', tag)
-        tag = tag.replace(' data-parcours=', f' data-comparer="{mode}" data-reponse="{rep}" data-parcours=', 1)
-        return tag
-    if any(k in attrs for k in ('data-unite', 'data-mot', 'data-plus')) and 'data-reponse' in attrs:
-        base = attrs['data-reponse'].split('|')[0]
-        formes = [base]
-        if 'data-unite' in attrs:
-            formes += [f'{base} {x}' for x in UNITES[attrs['data-unite']]]
-        if 'data-mot' in attrs:
-            for mot in attrs['data-mot'].split('|'):
-                formes += [f'{mot} {base}', f'{mot} = {base}', f'{mot}={base}', f'{mot} : {base}', f'{mot}: {base}']
-        if 'data-plus' in attrs:
-            formes += attrs['data-plus'].split('|')
-        norm = norm_code if attrs.get('data-comparer') == 'code' else norm_texte
-        rep = '|'.join(dedoublonner(formes, norm))
-        return re.sub(r' data-reponse="[^"]*"', f' data-reponse="{rep}"', tag, count=1)
-    return tag
-
-
-def poser_variantes(texte):
-    texte = re.sub(r'<section class="td-q"[^>]*>', poser_section, texte)
-
-    def si(m):
-        val = html.unescape(m.group(1))
-        return f'data-si-parcours="{m.group(1)}" data-si="{variantes(val)}"'
-    return re.sub(r'data-si-parcours="([^"]*)"(?:\s+data-si="[^"]*")?', si, texte)
 
 
 def ranger(page):
@@ -424,7 +334,6 @@ def ranger(page):
         return f'<!--arbre:{nom}-->' + FIGURES[nom]() + '<!--/arbre-->'
 
     neuf = re.sub(r'<!--arbre:([\w-]+)-->.*?<!--/arbre-->', remplacer, texte, flags=re.S)
-    neuf = poser_variantes(neuf)
     if neuf != texte:
         open(page, 'w', encoding='utf-8').write(neuf)
     return vus
