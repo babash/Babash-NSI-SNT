@@ -168,9 +168,10 @@ UID     PID   PPID  C  CMD           un extrait bien trop large</pre></div><div 
 """
 ORDRE_JS = r"""(sel) => {
   const box = document.querySelector(sel); if (!box) return null;
-  const qs = [...box.querySelectorAll(':scope > .td-q, :scope > .td-col > .td-q')].filter(q => q.getClientRects().length);
-  return qs.map(q => { const r = q.getBoundingClientRect(), n = q.querySelector('.td-num-papier') || q.querySelector('.td-q-num');
-    return { n: parseInt(n.textContent.replace(/\D+/g, ''), 10), x: Math.round(r.left), y: Math.round(r.top) }; });
+  // T177 : les questions courtes d'une colonne peuvent former un tableau « N° | Consigne | Réponse » (une rangée chacune)
+  const qs = [...box.querySelectorAll(':scope > .td-q, :scope > .td-col > .td-q, :scope > .td-col > .td-groupe-boite tbody th.td-groupe-n')].filter(q => q.getClientRects().length);
+  return qs.map(q => { const r = q.getBoundingClientRect(), n = q.matches('th') ? q : (q.querySelector('.td-num-papier') || q.querySelector('.td-q-num'));
+    return { n: parseInt(n.textContent.replace(/\D+/g, ''), 10), x: Math.round(r.left), y: Math.round(r.top) }; }).sort((a, b) => a.y - b.y);
 }"""
 
 
@@ -238,7 +239,7 @@ def essayer_mise_en_page(noter, base, pdf):
     page = 'charte/gabarit-td/mise-en-page.html'
     source = open(os.path.join(RACINE, page), encoding='utf-8').read()
     regle = ('<style>@media print { .td h2.td-partie:nth-of-type(2) { break-after: page !important; } '
-             '#q4 > .td-consigne { break-after: page !important; } }</style>')
+             '#q5 > .td-consigne { break-after: page !important; } }</style>')  # q4 : dans le tableau de sa colonne depuis T177
     temoin = os.path.join(RACINE, 'charte', 'gabarit-td', '.temoin-pages.html')
     open(temoin, 'w', encoding='utf-8').write(source.replace('</head>', regle + '</head>', 1))
     try:

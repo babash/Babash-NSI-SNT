@@ -164,11 +164,20 @@ def main():
                 larges = p.evaluate("""() => [...document.querySelectorAll('pre.td-code, pre.td-console, pre.td-erreur')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).length""")
                 ok(larges == 0, f'{nom} à {w} px : aucun code ni console qui défile ({larges})')
                 ok(p.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'{nom} à {w} px : la page ne défile pas de côté')
+        p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(200)
+        ok(p.is_visible('#q13 .td-l-com') and not p.is_visible('#q13 .td-com-fin') and p.is_visible('#q12 .td-l-com'),
+           '320 px : le commentaire de fin de ligne passe au-dessus de sa ligne (code affiché et code à trous)')
         p.set_viewport_size({'width': 1440, 'height': 900}); p.goto(pages['demo']); p.wait_for_timeout(400)
+        ok(not p.is_visible('#q13 .td-l-com') and p.is_visible('#q13 .td-com-fin'), '1440 px : le commentaire reste en fin de ligne')
         ok(p.evaluate("getComputedStyle(document.querySelector('#q1').closest('.td-cote-a-cote').querySelector('.td-col')).position") == 'sticky',
            '1440 px : la figure des automatismes est épinglée')
         lig = p.evaluate("""() => [...document.querySelectorAll('pre.td-code, code, input.td-champ, .td-trou, textarea')].filter(e => getComputedStyle(e).fontVariantLigatures !== 'none').length""")
         ok(lig == 0, f'aucune ligature dans le code ni dans les champs ({lig})')
+
+        p.goto(pages['essais']); p.wait_for_timeout(200)
+        r = p.evaluate("""() => { const b = document.querySelector('#a1').closest('.td-automatismes'), c = b.closest('.td-cote-a-cote');
+          return c ? [c.getAttribute('data-proportions'), !!c.querySelector(':scope > .td-col:first-child > figure'), !!c.querySelector(':scope > .td-col:last-child > .td-automatismes')] : null; }""")
+        ok(r == ['1/3', True, True], f'automatismes portant leur figure : côte à côte posé par le moteur, la figure à gauche ({r})')
 
         print('5. Le papier')
         p.emulate_media(media='print'); p.goto(pages['demo']); p.wait_for_timeout(300)
@@ -189,6 +198,14 @@ def main():
         ok([mm(x) for x in cadre] == [90, 50], f'cadre de dessin de 90 × 50 mm (lu : {[mm(x) for x in cadre]})')
         fond = p.evaluate("getComputedStyle(document.querySelector('#d2 textarea')).backgroundImage")
         ok('repeating' not in fond and fond.count('linear-gradient') >= 3, 'lignes d\'écriture : des couches pleines, pas de dégradé répété')
+        # le corrigé (window.tdCorrige) : réponses dans les champs, corrections imprimées, tableau rempli
+        p.goto(pages['demo']); p.wait_for_timeout(300)
+        n = p.evaluate('window.tdCorrige()')
+        r = p.evaluate("""() => ({ q2: document.querySelector('#q2 input.td-champ').value,
+          q7: [...document.querySelectorAll('#q7 .td-opt')].filter(o => o.querySelector('input').checked).map(o => o.classList.contains('td-opt-juste')),
+          corr: getComputedStyle(document.querySelector('#q12 .td-correction')).display,
+          table: (document.querySelector('table.td-groupe .td-corr-case') || {}).textContent || '' })""")
+        ok(n > 10 and r['q2'] == '6' and r['q7'] == [True] and r['corr'] == 'block' and r['table'].startswith('1 4 9'), f'corrigé : réponses, choix, corrections et tableau remplis ({r})')
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()

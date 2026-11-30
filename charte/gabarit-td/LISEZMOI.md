@@ -46,12 +46,21 @@ Une figure seule dans sa colonne est centrée dans la colonne.
 
 ### 2. Le bloc « Automatismes »
 
-`div.td-automatismes` autour de petites questions (`courte`, `qcu`, `cases` ; `verifier-td.py` refuse le reste). **À l'écran** : des rangées compactes (numéro, consigne, case sur une même rangée dès 560 px) et **un seul bouton** « Vérifier les N réponses » : il juge chaque question remplie, laisse les vides, et dit l'état du bloc (« Tout est juste », « Reprends celles marquées « à reprendre » », « 2 questions ne sont pas encore remplies »). Chaque question garde son état, son coup de pouce et sa correction (échelle d'aide) ; Entrée dans une case vérifie cette question seule. **Sur papier** : rien de propre au bloc, ses questions courtes forment le tableau habituel. Le titre de la partie (« 1. Automatismes ») reste dans la page (`h2.td-partie`).
+`div.td-automatismes` autour de petites questions (`courte`, `qcu`, `cases`, `libre` ; un paragraphe et la figure sont admis ; `verifier-td.py` refuse le reste). **La figure peut être dans le bloc** (`figure`, `svg` ou `.td-schema` enfant direct) : le moteur pose alors lui-même le côte à côte, la figure à gauche (`data-proportions` du bloc, `1/3` par défaut ; `data-coupable` passe au côte à côte) :
+
+```html
+<div class="td-automatismes" data-proportions="1/3">
+  <figure class="td-schema"><svg …>…</svg></figure>
+  <section class="td-q" data-type="courte" id="q1" data-reponse="6"><p class="td-consigne">Sa taille ?</p>…</section>
+  <section class="td-q" data-type="courte" id="q2" data-reponse="3"><p class="td-consigne">Sa hauteur ?</p>…</section>
+</div>
+```
+ **À l'écran** : des rangées compactes (numéro, consigne, case sur une même rangée dès 560 px) et **un seul bouton** « Vérifier les N réponses » : il juge chaque question remplie, laisse les vides, et dit l'état du bloc (« Tout est juste », « Reprends celles marquées « à reprendre » », « 2 questions ne sont pas encore remplies »). Chaque question garde son état, son coup de pouce et sa correction (échelle d'aide) ; Entrée dans une case vérifie cette question seule. **Sur papier** : rien de propre au bloc, ses questions courtes forment le tableau habituel. Le titre de la partie (« 1. Automatismes ») reste dans la page (`h2.td-partie`).
 
 ### 3. Pleines pages A4 (C14) : mesurer le blanc
 
 - `imprimer-td.py` écrit pour chaque feuille une ligne **« blancs : p. 1 : bas 8 mm, vides 51×24 ; p. 2 : … »** et une alerte « Attention : mise en page, blanc, … » pour : un blanc de plus de **15 mm en bas** d'une page (la dernière comprise) ; chaque **rectangle vide d'au moins 50 × 20 mm à l'intérieur** d'une page (à côté d'une figure étroite, à droite d'un code court dans son cadre, sous une colonne plus courte que l'autre), avec sa position ; un nombre de pages différent de la **cible**. La place pour répondre (lignes, cases, cadres de dessin, tableaux à remplir) n'est pas un blanc : la mesure se fait sur un PDF de contrôle où elle est grisée, avec la même mise en page. Ces alertes remplacent les pourcentages de T140 (« plus d'un tiers de blanc », « remplie à moins d'un tiers »).
-- **`data-pages-cible="2"`** (ou 3, 4) sur `<main>` : le nombre de pages visé pour la feuille. `data-pages-max` (4 par défaut) reste la limite qui bloque.
+- **`data-pages-cible="2"`** (ou 4) sur `<main>` : le nombre de pages visé pour la feuille. **Une feuille fait 2 pages A4 pleines (recto verso), ou 4, jamais 3** (cible du chef d'orchestre, 30/11) : sans cible déclarée, une feuille d'un nombre impair de pages (plus d'une) est signalée. `data-pages-max` (4 par défaut) reste la limite qui bloque.
 - **`charte/mesurer-blancs.py feuille.pdf [--bas 15] [--rect 50x20] [--cible 2]`** mesure un PDF déjà fait (sans griser la place pour répondre : un cadre de dessin vide y compte comme un blanc).
 - Remplir sans gonfler, dans cet ordre : mettre côte à côte ce qui va ensemble (la figure et son tableau, un code court et ses questions) ; `data-coupable` sur un côte à côte trop haut pour la fin de page ; remonter une question courte ; **en dernier**, donner la place réelle d'une réponse (`data-lignes`, `data-hauteur`). Jamais de lignes en trop pour boucher un trou.
 
@@ -64,6 +73,14 @@ Une figure seule dans sa colonne est centrée dans la colonne.
 | Lignes d'écriture | `data-lignes="5"` (libre, sortie, code) | des lignes **nettes**, noires, de 7 mm : une couche pleine par ligne (le dégradé répété d'avant sortait gris et dédoublé dans le PDF) ; même place qu'avant |
 | « Je sais… » | `<ul class="td-criteres">` (en tête ou en fin de feuille) | sur papier, une **case vide** à bord noir devant chaque ligne, à cocher au stylo (avant : un carré noir plein) |
 | Choix à 4 options | rien | sur papier, **jamais trois puis une** : quatre options courtes (12 caractères au plus) sur une ligne, sinon deux par ligne ; 5 options courtes : trois puis deux |
+
+### Le corrigé imprimé : `imprimer-td.py --corrige`
+
+```
+python3 -I charte/imprimer-td.py --corrige http://localhost:8000/…/arbre/index.html http://localhost:8000/…/arbre/feuille-2.html …/arbre-corrige.pdf
+```
+
+Le moteur remplit chaque feuille (`window.tdCorrige()`) : la première réponse permise dans chaque case, les bonnes options cochées et marquées ✓, les cases des codes à trous, la sortie attendue, la ligne et la correction des « Trouve l'erreur » ; la correction de chaque question dans un cadre « Correction » (celle de sa jumelle d'écran pour une question papier qui n'en a pas) ; dans les tableaux de questions courtes, la réponse et son explication. « Nom et prénom » disparaît, « Corrigé » s'ajoute au bandeau. Chaque feuille commence sur une nouvelle page ; les blancs de chaque page sont mesurés (« Attention : corrigé, blanc, … » : C14 vaut aussi pour un corrigé). Rien ne change à l'écran ni sur la feuille vierge. Le `source/corrige-pdf.py` de l'Atelier T168 n'est plus utile.
 
 ### 5. L'échelle d'aide (G59), réglable
 
@@ -81,7 +98,9 @@ Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (d
 
 ### 6. Le code sur téléphone (R23)
 
-À l'écran, à toute largeur, une ligne de code, de console ou de message d'erreur trop longue **passe à la ligne** au lieu de défiler de côté : sa suite est décalée d'un niveau de plus que la ligne elle-même (sous le code, pas sous les numéros) ; la coloration, les numéros et les bandes d'indentation restent. Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (à partir de 769 px, comme avant). Les cases d'un code à trous passent à la ligne avec leur texte. Rien à écrire dans la page. L'éditeur (« Écris le programme ») garde son défilement : c'est l'élève qui tape.
+À l'écran, à toute largeur, une ligne de code, de console ou de message d'erreur trop longue **passe à la ligne** au lieu de défiler de côté : sa suite est décalée d'un niveau de plus que la ligne elle-même (sous le code, pas sous les numéros) ; la coloration, les numéros et les bandes d'indentation restent. Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (à partir de 769 px, comme avant). Les cases d'un code à trous passent à la ligne avec leur texte. Sur téléphone (560 px et moins), **un commentaire de fin de ligne passe au-dessus de sa ligne** (avec ses bandes d'indentation), et un commentaire aligné de code à trous perd son alignement. Une case de code à trous plus large que la ligne est réduite à la largeur disponible. Rien à écrire dans la page. L'éditeur (« Écris le programme ») garde son défilement : c'est l'élève qui tape. Limite mesurée : sur les 1 638 questions des TD du dépôt, deux codes défilent encore à 320 px, à cause d'un alignement de 15 et 41 espaces en début de ligne (`td-bac-graphes` question 2, la matrice ; un dictionnaire de `td-bac-poo/feuille-2.html`).
+
+**Pourquoi « 2010153025 » n'est pas refusé partout** : la tolérance des nombres (`5` = `5.0`, `1 000` = `1000`) lit aujourd'hui toute réponse dont on retire les espaces ; la restreindre aux espaces des milliers changerait 27 verdicts dans 17 pages du dépôt (mesuré : binaire en groupes de 4 « 1000 0000 », listes collées « 321 » pour « 3 2 1 »…). La liste refuse donc l'écriture collée **seulement en mode `data-comparer="liste"`** (opt-in), là où elle est ambiguë.
 
 ### 7. Les réponses acceptées (R2, R12)
 

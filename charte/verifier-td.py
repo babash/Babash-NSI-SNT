@@ -536,8 +536,9 @@ def controler_mise_en_page(lu):
             err.append(f'data-pages-cible="{x.attrs["data-pages-cible"]}" (un nombre de pages : 1 à 6)')
     for b in r.tous(classe('td-automatismes')):
         for q in b.enfants:
-            if isinstance(q, Noeud) and q.tag not in ('script', 'template') and not ('td-q' in q.classes() and q.attrs.get('data-type') in ('courte', 'qcu', 'cases', 'libre')):
-                err.append(f'td-automatismes : seulement des questions courte, qcu, cases ou libre (trouvé {q.tag} {q.attrs.get("id", "")})')
+            if isinstance(q, Noeud) and q.tag not in ('script', 'template', 'figure', 'svg', 'p') and 'td-schema' not in q.classes() \
+                    and not ('td-q' in q.classes() and q.attrs.get('data-type') in ('courte', 'qcu', 'cases', 'libre')):
+                err.append(f'td-automatismes : seulement sa figure, un paragraphe et des questions courte, qcu, cases ou libre (trouvé {q.tag} {q.attrs.get("id", "")})')
     for e in r.tous(lambda x: x.tag == 'section' and 'td-exercice' in x.classes()):
         if not any(isinstance(h, Noeud) and h.tag == 'h3' and 'td-exercice-titre' in h.classes() for h in e.enfants):
             err.append('section.td-exercice sans titre h3.td-exercice-titre')

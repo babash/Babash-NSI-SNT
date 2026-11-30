@@ -905,7 +905,9 @@ textarea.td-libre { width: 100%; resize: vertical; }
    (white-space: pre dans chaque bande). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (le moteur
    le mesure sans retour à la ligne : classe td-mesure). Le papier a ses propres règles (@media print). ── */
 @media screen {
-  .td pre.td-code, .td pre.td-console, .td pre.td-erreur { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; --td-num-place: 3.2em; }
+  .td pre.td-code, .td pre.td-console, .td pre.td-erreur { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; --td-num-place: 3.2em; }
+  /* une case de code à trous plus large que la ligne : réduite à la largeur disponible (on y tape quand même tout) */
+  .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
   .td pre.td-mesure { white-space: pre !important; overflow-wrap: normal !important; }
   .td pre.td-code .td-ind, .td pre.td-code .td-num, .td pre.td-code .td-trou { white-space: pre; text-indent: 0; }
   .td pre.td-code .td-l > * { text-indent: 0; }
@@ -1081,3 +1083,33 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 /* une figure seule dans sa colonne (côte à côte) : centrée dans la colonne */
 .td-cote-a-cote > .td-col > figure.td-schema { text-align: center; }
 .td-cote-a-cote > .td-col > figure.td-schema > svg { display: block; margin-left: auto; margin-right: auto; }
+
+/* commentaire de fin de ligne au-dessus de sa ligne, sur téléphone seulement (T177, R23) ; jamais sur papier */
+.td-l.td-l-com { display: none; }
+@media screen and (max-width: 560px) {
+  .td pre.td-code .td-l.td-l-com { display: block; }
+  .td pre.td-code .td-com-fin { display: none; }
+  .td pre.td-code .td-avant-com { min-width: 0 !important; }
+}
+
+/* ── Le corrigé imprimé (window.tdCorrige(), imprimer-td.py --corrige ; T177) : les réponses dans les champs, en gras ;
+   la correction de chaque question dans un cadre marqué « Correction » ; jamais sur la feuille vierge ── */
+@media print {
+  .td-mode-corrige .td-q:not([data-support="ecran"]) .td-correction.td-corr-imprimee { display: block !important; margin: 1mm 0 1.4mm; padding: 1mm 2.5mm 1.2mm;
+    border: 1.2px solid #121016; border-left-width: 4px; background: #fff; break-inside: avoid; clear: both; }
+  .td-mode-corrige .td-correction .td-corr-titre { display: block; margin: 0 0 .4mm; font-family: var(--td-mono); font-weight: 700; font-size: 10pt; text-transform: uppercase; }
+  .td-mode-corrige .td-correction p { margin: .4mm 0; }
+  .td-mode-corrige .td-champ, .td-mode-corrige .td-trou, .td-mode-corrige textarea { font-weight: 700; font-family: var(--td-mono); font-size: 10pt; }
+  .td-mode-corrige textarea { line-height: 7mm; }
+  .td-mode-corrige .td-opt-juste label { font-weight: 700; }
+  .td-mode-corrige .td-opt-juste label::before { content: "✓ "; }
+  .td-mode-corrige .td-opt input:checked { background: #121016; box-shadow: inset 0 0 0 .7mm #fff; }
+  .td-mode-corrige .td-choix-lignes legend[data-ligne]::after { content: "  Ligne n° " attr(data-ligne); font-weight: 700; }
+  .td-mode-corrige .td-corr-case { display: block; line-height: 1.25; }
+  .td-mode-corrige .td-corr-case b { font-family: var(--td-mono); }
+  .td-mode-corrige .td-corr-explication { display: block; font-size: 10pt; font-weight: 400; }
+  .td-mode-corrige table.td-groupe td.td-vide { height: auto; }
+  /* un corrigé ne se rend pas : ni « Nom et prénom », ni « Classe » ; « Corrigé » dans le bandeau */
+  .td-mode-corrige .td-nom { display: none !important; }
+  .td-mode-corrige .td-bandeau .td-sur-titre::after { content: " · CORRIGÉ"; font-weight: 700; }
+}

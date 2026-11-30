@@ -12,6 +12,12 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   Pages : 4 au plus par feuille ; une feuille peut en déclarer davantage avec data-pages-max sur <main>
   (exemple : 5 pour un exercice de bac de 6 points).
 
+  Le corrigé (T177) : --corrige devant les adresses. Chaque feuille est remplie par le moteur (window.tdCorrige() :
+  les réponses attendues dans les champs, la correction de chaque question dans un cadre « Correction », la réponse
+  et son explication dans les tableaux de questions courtes), imprimée, puis les feuilles sont mises bout à bout
+  (pdfunite), chacune sur ses pages. Les blancs de chaque page sont mesurés (C14, R32) :
+  python3 -I charte/imprimer-td.py --corrige http://…/arbre/index.html http://…/arbre/feuille-2.html arbre-corrige.pdf
+
 Les polices sont hébergées sur le site (assets/fonts/) : aucune option n'est nécessaire.
 (L'ancienne option --polices, pour Google Fonts, est acceptée et ignorée.)
 
@@ -176,7 +182,57 @@ def reunir(urls):
     return premier[:fin] + '\n'.join(suites) + '\n' + premier[fin:]
 
 
+def corriger(b, urls, sortie):
+    """Le corrigé (T177) : chaque feuille remplie par window.tdCorrige(), imprimée, puis mises bout à bout."""
+    erreurs, morceaux = [], []
+    dossier_tmp = tempfile.mkdtemp(prefix='corrige-td-', dir=os.path.dirname(os.path.abspath(sortie)))
+    try:
+        for k, u in enumerate(urls):
+            ctx = b.new_context(viewport={'width': 1440, 'height': 900})
+            p = ctx.new_page()
+            p.goto(u)
+            p.wait_for_selector('.td-barre')
+            p.evaluate('document.fonts.ready')
+            n = p.evaluate("typeof window.tdCorrige === 'function' ? window.tdCorrige() : -1")
+            if n < 0:
+                erreurs.append(f'{u} : le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
+                ctx.close()
+                continue
+            p.emulate_media(media='print')
+            f = os.path.join(dossier_tmp, f'feuille-{k + 1}.pdf')
+            p.pdf(path=f, format='A4', print_background=True, prefer_css_page_size=True)
+            morceaux.append(f)
+            print(f'feuille {k + 1} : {u} : {n} question(s) corrigée(s)')
+            ctx.close()
+        if morceaux:
+            if len(morceaux) == 1:
+                os.replace(morceaux[0], sortie)
+            else:
+                subprocess.run(['pdfunite'] + morceaux + [sortie], check=True)
+            m = blancs.mesurer(sortie)
+            print(f'{sortie} : corrigé, {len(m)} page(s) A4')
+            print('  blancs : ' + blancs.resume(m))
+            for a in blancs.alertes(m):
+                print('  Attention : corrigé, blanc, ' + a)
+    finally:
+        for f in os.listdir(dossier_tmp):
+            os.remove(os.path.join(dossier_tmp, f))
+        os.rmdir(dossier_tmp)
+    for e in erreurs:
+        print('  -', e)
+    return erreurs
+
+
 def main():
+    if '--corrige' in sys.argv:
+        args = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if len(args) < 2 or not args[-1].endswith('.pdf'):
+            sys.exit(__doc__)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            err = corriger(b, args[:-1], args[-1])
+            b.close()
+        sys.exit(1 if err else 0)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dossier = sys.argv[sys.argv.index('--polices') + 1] if '--polices' in sys.argv else None
     if dossier in args:
@@ -359,6 +415,9 @@ def defauts_de_page(p, sortie, pages, cible=None):
         if (m['page'] + 1) in voulues:
             m['bas'] = 0
     att += ['blanc, ' + a for a in blancs.alertes(mesures, cible=cible)]
+    # une feuille = 2 pages A4 pleines (recto verso), ou 4, jamais 3 (cible fixée par le chef d'orchestre, 30/11)
+    if len(mesures) % 2 and len(mesures) > 1 and not cible:
+        att.append(f'{len(mesures)} pages : une feuille fait 2 ou 4 pages pleines (recto verso) ; data-pages-cible="2" ou "4" sur <main>')
     return att
 
 

@@ -419,6 +419,24 @@
   var CODE_SECABLE = 15, TROUS_SECABLE = 10;
   var DEPART_MAX = 20;      // squelette imprimé jusqu'à 20 lignes (data-depart-papier="oui" pour plus)       // au-delà (en lignes), un code peut être coupé entre deux lignes sur papier (T123c)
   // code affiché (non modifiable), avec numéros de ligne
+  /* sur téléphone (560 px et moins), un commentaire de fin de ligne passe AU-DESSUS de sa ligne (T177, R23, demande
+     de l'Atelier T168) : le moteur pose une copie de la ligne de commentaire (td-l-com, avec les bandes
+     d'indentation), montrée seulement sur téléphone, où le commentaire de fin de ligne (td-com-fin) est caché */
+  function commentairesAuDessus(pre) {
+    Array.prototype.forEach.call(pre.querySelectorAll(':scope > .td-l'), function (l) {
+      var coms = l.querySelectorAll('.tk-com'); if (!coms.length) return;
+      var c = coms[coms.length - 1], r = document.createRange();
+      r.setStart(l, 0); r.setEndBefore(c);
+      var num = l.querySelector(':scope > .td-num'), avant = r.toString().slice(num ? num.textContent.length : 0);
+      if (!avant.trim() && !l.querySelector('.td-trou')) return;          // une ligne qui n'est qu'un commentaire
+      var copie = el('span', { class: 'td-l td-l-com' }, [el('span', { class: 'td-num', 'aria-hidden': 'true', text: ' ' })]);
+      Array.prototype.forEach.call(l.querySelectorAll(':scope > .td-ind, :scope > .td-avant-com > .td-ind'), function (b) { copie.appendChild(b.cloneNode(true)); });
+      copie.appendChild(c.cloneNode(true));
+      if (l.style.getPropertyValue('--td-niv')) copie.style.setProperty('--td-niv', l.style.getPropertyValue('--td-niv'));
+      c.classList.add('td-com-fin');
+      l.parentNode.insertBefore(copie, l);
+    });
+  }
   function afficherCode(pre, opts) {
     opts = opts || {};
     if (pre.classList.contains('td-code-pret')) return pre.getAttribute('data-source');
@@ -435,6 +453,7 @@
       return '<span class="td-l"' + st + '><span class="td-num" aria-hidden="true">' + (++num) + '</span>' + (l || ' ') + '</span>';
     }).join('');
     pre.classList.add('td-code-pret');
+    commentairesAuDessus(pre);
     // un texte qui n'est pas du code (data-langage="texte") n'a pas de numéros de ligne (T140)
     if (lignes.length < 2 || opts.sansNumeros || pre.getAttribute('data-numeros') === 'non' || langue(pre) === 'texte') pre.classList.add('td-sans-num');
     if (lignes.length > CODE_SECABLE) pre.classList.add('td-code-long');     // sur papier : peut passer à la page suivante (T123d)
@@ -1298,6 +1317,7 @@
     if (langue(pre) === 'texte' || pre.getAttribute('data-numeros') === 'non') pre.classList.add('td-sans-num');
     if (lignes.length > TROUS_SECABLE) pre.classList.add('td-code-long');     // T123d : un tiers de page
     // largeur du code sur papier (chaque case compte pour sa largeur) : code étroit = réponse à côté
+    commentairesAuDessus(pre);
     this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array((parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) : largeurCommune) + 6).join('x') : m; }).join(''); }).join('\n');
     this.mettreDeCote();
   };
@@ -1581,7 +1601,7 @@
         var imp = el('pre', { class: 'td-code td-depart-papier td-papier-seul', 'aria-hidden': 'true', text: coupe.texte });
         this.zone.appendChild(imp);
         afficherCode(imp, { suites: coupe.suites });
-        lignesDepart = imp.querySelectorAll('.td-l').length;
+        lignesDepart = imp.querySelectorAll('.td-l:not(.td-l-com)').length;
       }
     }
     var box = el('div', { class: 'td-ed-boite' });
@@ -1704,6 +1724,7 @@
     });
     this.questions.forEach(function (q) { if (q.courteSimple()) q.s.classList.add('td-courte-ligne'); });
     this.tableauxARemplir();
+    this.automatismesFigure();
     this.miseEnPage();
     this.automatismes();
     this.regrouperPapier();
@@ -1982,6 +2003,21 @@
      question remplie ; chacune garde son état, son coup de pouce et sa correction (échelle d'aide). Sur papier, rien
      de propre au bloc : ses questions courtes forment le tableau « N° | Consigne | Réponse » habituel (à côté de la
      figure dans un côte à côte). Entrée dans une case : la question seule. */
+  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct, hors d'un côte à côte) : le
+  // moteur le met côte à côte, la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177)
+  Feuille.prototype.automatismesFigure = function () {
+    this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
+      if (bloc.closest('.td-cote-a-cote')) return;
+      var figs = Array.prototype.filter.call(bloc.children, function (c) { return c.matches('figure, svg, .td-schema'); });
+      if (!figs.length) return;
+      var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });
+      if (bloc.hasAttribute('data-coupable')) cote.setAttribute('data-coupable', '');
+      var c1 = el('div', { class: 'td-col' }), c2 = el('div', { class: 'td-col' });
+      bloc.parentNode.insertBefore(cote, bloc);
+      figs.forEach(function (x) { c1.appendChild(x); });
+      cote.appendChild(c1); cote.appendChild(c2); c2.appendChild(bloc);
+    });
+  };
   Feuille.prototype.automatismes = function () {
     var f = this;
     this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
@@ -2120,8 +2156,63 @@
   };
   // impression : la feuille vierge. Les réponses sont vraiment retirées de la page
   // (elles ne sont pas dans le PDF), puis remises après l'impression, sans toucher au stockage.
+  /* LE CORRIGÉ IMPRIMÉ (T177, à la demande de l'Atelier T168) : window.tdCorrige() remplit la feuille avec les réponses
+     attendues et montre chaque correction ; imprimer-td.py --corrige en fait le PDF. Écran : rien ne change tant
+     qu'on ne l'appelle pas. Les réponses : courte (première réponse permise), choix (bonnes options cochées et
+     marquées ✓), trous (première réponse de chaque case), sortie (la sortie attendue), « trouve l'erreur » (la ligne
+     et sa correction), tableaux de questions courtes (la réponse et son explication dans la case) ; la correction
+     sous chaque question (celle de la jumelle d'écran pour une question papier qui n'en a pas). */
+  Feuille.prototype.corrige = function () {
+    var f = this;
+    document.documentElement.classList.add('td-mode-corrige');
+    var texteDe = function (c) { if (!c) return ''; var d = c.cloneNode(true); d.querySelectorAll('.td-corr-titre').forEach(function (t) { t.remove(); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    this.questions.forEach(function (q) {
+      if (q.support === 'ecran') return;
+      var t = q.type, s = q.s;
+      try {
+        if (t === 'courte' && q.champ) q.champ.value = alternatives(s.getAttribute('data-reponse'))[0];
+        if ((t === 'qcu' || t === 'cases') && q.options) q.options.forEach(function (o) { o.input.checked = o.juste; o.input.parentNode.classList.toggle('td-opt-juste', o.juste); });
+        if (t === 'trous' && q.trous) q.trous.forEach(function (x) { x.input.value = x.rep[0]; });
+        if (t === 'sortie' && q.champ) q.champ.value = q.attendu;
+        if (t === 'erreur') {
+          (q.radios || []).forEach(function (r) { r.checked = +r.value === q.ligneJuste; });
+          if (q.champ && q.repLigne) q.champ.value = alternatives(q.repLigne)[0].trim();
+          var lg = s.querySelector('.td-choix-lignes legend'); if (lg) lg.setAttribute('data-ligne', String(q.ligneJuste));
+        }
+        var c = q.correction;
+        if (!c) {
+          // une question papier sans correction : celle de sa jumelle d'écran (la question écran qui la précède)
+          var p = s.previousElementSibling;
+          while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
+          var cp = p && p.querySelector('.td-correction');
+          if (cp) { c = cp.cloneNode(true); c.removeAttribute('id'); s.appendChild(c); q.correction = c; }
+        }
+        if (c) { c.hidden = false; c.classList.add('td-corr-imprimee'); }
+      } catch (e) { if (window.console) console.error('corrigé ' + q.id, e); }
+    });
+    // les tableaux « N° | Consigne | Réponse » : la réponse et son explication dans la case
+    this.r.querySelectorAll('.td-groupe-boite').forEach(function (b) {
+      var membres = [], n = b.nextElementSibling;
+      while (n) { if (n.matches('.td-q.td-groupe-membre')) membres.push(n); else if (!n.matches('.td-q[data-support="ecran"], script, template')) break; n = n.nextElementSibling; }
+      var parNum = {};
+      membres.forEach(function (m) {
+        var q = f.questions.filter(function (x) { return x.s === m; })[0]; if (!q) return;
+        var v = q.type === 'courte' ? alternatives(m.getAttribute('data-reponse'))[0] : '';
+        parNum[String(q.numPapier)] = { v: v, e: texteDe(q.correction) };
+      });
+      b.querySelectorAll('tbody tr').forEach(function (tr) {
+        var cells = tr.children;
+        for (var i = 0; i + 2 < cells.length; i += 3) {
+          var r = parNum[cells[i].textContent.replace(/\D/g, '')];
+          if (!r) continue;
+          cells[i + 2].appendChild(el('span', { class: 'td-corr-case' }, [r.v ? el('b', { text: r.v }) : null, r.e && r.e !== r.v ? el('span', { class: 'td-corr-explication', text: r.e }) : null]));
+        }
+      });
+    });
+    return this.questions.length;
+  };
   Feuille.prototype.viderPourImpression = function () {
-    if (this.sauvegarde) return;
+    if (this.sauvegarde || document.documentElement.classList.contains('td-mode-corrige')) return;
     var s = this.sauvegarde = { champs: [], editeurs: [] };
     this.r.querySelectorAll('input, textarea').forEach(function (c) {
       if (c.classList.contains('td-ed-texte')) return;
@@ -2207,6 +2298,7 @@
     document.querySelectorAll('[data-td]').forEach(function (r) { var f = new Feuille(r); f.monter(); r.tdFeuille = f; feuilles.push(f); });
     window.addEventListener('beforeprint', function () { feuilles.forEach(function (f) { f.viderPourImpression(); }); });
     window.addEventListener('afterprint', function () { feuilles.forEach(function (f) { f.restaurerApresImpression(); }); });
+    window.tdCorrige = function () { return feuilles.reduce(function (n, f) { return n + f.corrige(); }, 0); };
   }
   window.TDenLigne = { version: VERSION, colorer: colorer, expliquerErreur: expliquerErreur, egal: egal, normSortie: normSortie, decouperTrous: decouperTrous };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
