@@ -69,7 +69,7 @@ Une figure seule dans sa colonne est centrée dans la colonne.
 | Quoi | Écriture | Effet |
 |---|---|---|
 | « À retenir » | `<div class="td-encadre" data-genre="retenir">…</div>` (T140), avec, au besoin, un côte à côte dedans (texte \| figure) | imprimé **et** à l'écran, une seule copie (plus de `section.td-memo` doublée d'une copie `data-support="papier"`) ; trait double, titre « ★ À retenir » posé par le moteur |
-| Cadre de dessin (R18) | `<section class="td-q" data-type="libre" data-zone="cadre" data-hauteur="45" data-largeur="90" data-lignes="0">` | sur papier, un cadre blanc à trait noir de 90 × 45 mm (en mm ; sans `data-largeur` : toute la largeur de la colonne ; sans `data-hauteur` : `data-lignes` × 7 mm) |
+| Cadre de dessin (R18) | `<section class="td-q" data-type="libre" data-zone="cadre" data-hauteur="45" data-largeur="90" data-lignes="0">` | sur papier, un cadre blanc à trait noir de 90 × 45 mm (en mm, avec `data-zone="cadre"` seulement ; sans `data-largeur` : toute la largeur de la colonne ; sans `data-hauteur` : `data-lignes` × 7 mm) |
 | Lignes d'écriture | `data-lignes="5"` (libre, sortie, code) | des lignes **nettes**, noires, de 7 mm : une couche pleine par ligne (le dégradé répété d'avant sortait gris et dédoublé dans le PDF) ; même place qu'avant |
 | « Je sais… » | `<ul class="td-criteres">` (en tête ou en fin de feuille) | sur papier, une **case vide** à bord noir devant chaque ligne, à cocher au stylo (avant : un carré noir plein) |
 | Choix à 4 options | rien | sur papier, **jamais trois puis une** : quatre options courtes (12 caractères au plus) sur une ligne, sinon deux par ligne ; 5 options courtes : trois puis deux |
@@ -116,7 +116,7 @@ Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (d
 | `data-comparer="commande"` (T140) | comme le shell : `ls -al` = `ls -l -a` = `ls -la`, invite `$`, espaces multiples, `dossier/` | `LS -la`, `ls -l` |
 | `data-distinct` (trous, T140) | deux cases qui demandent deux éléments différents n'acceptent pas la même réponse | |
 
-`verifier-td.py` refuse une valeur inconnue de `data-comparer`, `data-tolerer`, `data-seuils`, `data-pages-cible`, `data-hauteur`/`data-largeur` (hors d'un cadre, ou hors de 10 à 260 mm), et une question d'un autre type dans `td-automatismes`.
+`verifier-td.py` refuse une valeur inconnue de `data-comparer`, `data-tolerer`, `data-seuils`, `data-pages-cible`, `data-hauteur`/`data-largeur` d'un cadre hors de 10 à 260 mm (attention : sur une question `trous`, `data-largeur` reste la largeur des cases en caractères, T123b), et une question d'un autre type dans `td-automatismes`.
 
 ### 8. Les ligatures
 

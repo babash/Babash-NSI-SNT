@@ -513,11 +513,10 @@ def controler_mise_en_page(lu):
             err.append(f'{qid} : data-comparer="{c}" (permis : texte, code, exact, commande, liste, ensemble)')
         if c in ('liste', 'ensemble') and q.attrs.get('data-type') != 'courte':
             err.append(f'{qid} : data-comparer="{c}" ne sert qu\'à une question « courte »')
+        # (data-largeur d'une question « trous » est la largeur des cases, en caractères : T123b ; rien à voir)
         for nom in ('data-hauteur', 'data-largeur'):
             v = q.attrs.get(nom)
-            if v is not None:
-                if q.attrs.get('data-zone') != 'cadre':
-                    err.append(f'{qid} : {nom} ne sert qu\'avec data-zone="cadre"')
+            if v is not None and q.attrs.get('data-zone') == 'cadre':
                 try:
                     if not 10 <= float(v) <= (260 if nom == 'data-hauteur' else 186):
                         raise ValueError
