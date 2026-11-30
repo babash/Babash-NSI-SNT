@@ -12,10 +12,11 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   Pages : 4 au plus par feuille ; une feuille peut en déclarer davantage avec data-pages-max sur <main>
   (exemple : 5 pour un exercice de bac de 6 points).
 
-  Le corrigé (T177) : --corrige devant les adresses. Chaque feuille est remplie par le moteur (window.tdCorrige() :
-  les réponses attendues dans les champs, la correction de chaque question dans un cadre « Correction », la réponse
-  et son explication dans les tableaux de questions courtes), imprimée, puis les feuilles sont mises bout à bout
-  (pdfunite), chacune sur ses pages. Les blancs de chaque page sont mesurés (C14, R32) :
+  Le corrigé (T177) : --corrige devant les adresses. Corrigé COMPACT : toutes les feuilles d'un seul tenant, chacune
+  réduite à son bandeau et à la liste serrée, sur deux colonnes, de ses réponses (numéro papier, réponse en gras,
+  explication de la correction) ; un nombre pair de pages visé, les blancs mesurés (C14, R32).
+  --corrige-feuille : le corrigé SUR LA FEUILLE (chaque feuille remplie par le moteur, window.tdCorrige() : réponses
+  dans les champs, correction de chaque question dans un cadre, tableaux remplis), feuilles mises bout à bout :
   python3 -I charte/imprimer-td.py --corrige http://…/arbre/index.html http://…/arbre/feuille-2.html arbre-corrige.pdf
   (le nom du PDF doit finir par « -corrige.pdf » : une feuille vierge n'est jamais écrasée)
 
@@ -107,7 +108,12 @@ MESURES = r"""() => { const BANDEAU = (BANDEAU_SRC);
     // dans un SVG, la taille est en unités du dessin : on la multiplie par l'échelle réelle (viewBox, largeur)
     let echelle = 1;
     if (el instanceof SVGElement && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) echelle = Math.hypot(m.a, m.b); }
-    if (direct) { const t = parseFloat(getComputedStyle(el).fontSize) * echelle; if (t < 13.3) petit.push((el.className.baseVal !== undefined ? el.tagName : el.className) + ' ' + el.textContent.trim().slice(0, 20) + ' (' + pt(t) + ' pt)'); }
+    // T177 : un texte de figure nomme sa figure (identifiant, titre ou aria-label du SVG, légende) et sa question
+    const figure = e => { const svg = e.closest('svg'); if (!svg) return '';
+      const fig = svg.closest('figure'), q = svg.closest('.td-q'), t = svg.querySelector(':scope > title');
+      const nom = svg.id || (fig && fig.id) || (t && t.textContent.trim()) || svg.getAttribute('aria-label') || (fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : '');
+      return ' — dans la figure « ' + (nom || 'sans titre').slice(0, 60) + ' »' + (q ? ' (' + q.id + ')' : '') + ' : agrandir la figure ou son texte'; };
+    if (direct) { const t = parseFloat(getComputedStyle(el).fontSize) * echelle; if (t < 13.3) petit.push((el.className.baseVal !== undefined ? el.tagName : el.className) + ' ' + el.textContent.trim().slice(0, 20) + ' (' + pt(t) + ' pt)' + figure(el)); }
     const r = el.getBoundingClientRect();
     if (r.width && (r.right > 794.5 || r.left < -0.5)) deborde.push(el.tagName + '.' + el.className);
   });
@@ -183,8 +189,41 @@ def reunir(urls):
     return premier[:fin] + '\n'.join(suites) + '\n' + premier[fin:]
 
 
+def corriger_compact(b, urls, sortie):
+    """Le corrigé compact (T177, défaut de --corrige) : toutes les feuilles dans une seule page (comme le PDF réuni),
+    remplacées chacune par la liste serrée de ses réponses et explications ; les blancs mesurés, un nombre pair de
+    pages visé."""
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900})
+    if len(urls) > 1:
+        html = reunir(urls)
+        ctx.route(urls[0], lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html))
+    p = ctx.new_page()
+    p.goto(urls[0])
+    p.wait_for_selector('.td-barre')
+    p.evaluate('document.fonts.ready')
+    n = p.evaluate("typeof window.tdCorrige === 'function' ? window.tdCorrige({ compact: true }) : -1")
+    if n < 0:
+        ctx.close()
+        print('  - le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
+        return ['pas de mode corrigé']
+    n = p.evaluate("document.querySelectorAll('.td-cc-q').length")
+    p.emulate_media(media='print')
+    p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
+    ctx.close()
+    m = blancs.mesurer(sortie)
+    print(f'{sortie} : corrigé compact de {len(urls)} feuille(s), {n} question(s) imprimée(s) corrigée(s), {len(m)} page(s) A4')
+    print('  blancs : ' + blancs.resume(m))
+    alertes = blancs.alertes(m)
+    if len(m) % 2 and len(m) > 1:
+        alertes.append(f'{len(m)} pages : un corrigé fait un nombre pair de pages (recto verso)')
+    for a in alertes:
+        print('  Attention : corrigé, blanc, ' + a)
+    return []
+
+
 def corriger(b, urls, sortie):
-    """Le corrigé (T177) : chaque feuille remplie par window.tdCorrige(), imprimée, puis mises bout à bout."""
+    """Le corrigé sur la feuille (--corrige-feuille, T177) : chaque feuille remplie par window.tdCorrige(), imprimée,
+    puis mises bout à bout."""
     erreurs, morceaux = [], []
     dossier_tmp = tempfile.mkdtemp(prefix='corrige-td-', dir=os.path.dirname(os.path.abspath(sortie)))
     try:
@@ -225,7 +264,7 @@ def corriger(b, urls, sortie):
 
 
 def main():
-    if '--corrige' in sys.argv:
+    if '--corrige' in sys.argv or '--corrige-feuille' in sys.argv:
         args = [a for a in sys.argv[1:] if not a.startswith('--')]
         if len(args) < 2 or not args[-1].endswith('.pdf'):
             sys.exit(__doc__)
@@ -235,7 +274,7 @@ def main():
                      'une feuille vierge ne peut pas être écrasée par un corrigé.')
         with sync_playwright() as pw:
             b = pw.chromium.launch()
-            err = corriger(b, args[:-1], args[-1])
+            err = corriger(b, args[:-1], args[-1]) if '--corrige-feuille' in sys.argv else corriger_compact(b, args[:-1], args[-1])
             b.close()
         sys.exit(1 if err else 0)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -311,7 +350,9 @@ ETROIT = r"""async () => {
       if (et) { const rg = document.createRange(); rg.selectNodeContents(et); const rs = [...rg.getClientRects()], der = rs[rs.length - 1];
         const l = r.querySelector('.td-groupe-ligne'), bas = l ? l.getBoundingClientRect().bottom : rb.bottom - parseFloat(cs.paddingBottom);
         if (bas - der.bottom < 6 * 96 / 25.4 - 0.5) place -= der.width + 96 / 25.4; }
-      out.push({ id: s.id, num: nums[ordre[k]], ou: 'tableau', place: mm(place), modele: modele(doc.getElementById(s.id)) });
+      // une case sur deux lignes d'écriture (T177) : la place est celle des deux lignes, l'étiquette étant au-dessus
+      if (r.dataset.lignesPapier === '2') place = (rb.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * 2;
+      out.push({ id: s.id, num: nums[ordre[k]], ou: r.dataset.lignesPapier === '2' ? 'tableau, 2 lignes' : 'tableau', place: mm(place), modele: modele(doc.getElementById(s.id)) });
     });
   });
   document.querySelectorAll('.td-q[data-type="courte"], .td-q[data-type="libre"][data-lignes="1"]').forEach(s => {

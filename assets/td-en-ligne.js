@@ -985,7 +985,10 @@
     // « Écris le programme » : obligatoire si la page porte data-code="obligatoire" (défaut de nouveau-td.py, 21/11)
     // ou si la question porte data-obligatoire ; data-bonus en fait toujours un bonus
     var codeObligatoire = section.hasAttribute('data-obligatoire') || !!section.closest('[data-code="obligatoire"]');
-    this.bonus = section.hasAttribute('data-bonus') || (this.type === 'code' && !codeObligatoire);
+    // une partie « Pour aller plus loin » (section.td-aller-plus-loin, décision de l'enseignant du 01/12) : ses questions
+    // sont hors du tronc de la feuille, comptées à part
+    this.loin = !!section.closest('.td-aller-plus-loin');
+    this.bonus = this.loin || section.hasAttribute('data-bonus') || (this.type === 'code' && !codeObligatoire);
     this.compte = this.support !== 'papier' && this.type !== 'libre';
     this.etat = feuille.memoire.q[this.id] || { essais: 0, aides: 0 };
     this.juste = !!this.etat.juste;
@@ -1009,7 +1012,7 @@
     var titre = el(s.closest('.td-exercice') ? 'h4' : 'h3', { class: 'td-q-titre', id: idTitre }, [
       num,
       this.type === 'libre' && this.support !== 'papier' ? el('span', { class: 'td-q-bonus td-ecran-seul', text: 'non corrigée en ligne' }) : null,
-      this.bonus ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
+      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
       // après un exemple résolu (encadré « Exemple » juste avant, ou à côté) : « À ton tour » (T140, goût G5)
       s.hasAttribute('data-a-ton-tour') ? el('span', { class: 'td-q-tour', text: 'À ton tour' }) : null,
       el('span', { class: 'td-q-etat', 'aria-hidden': 'true' })
@@ -1795,6 +1798,7 @@
     });
     this.questions.forEach(function (q) { if (q.courteSimple()) q.s.classList.add('td-courte-ligne'); });
     this.tableauxARemplir();
+    this.allerPlusLoin();
     this.automatismesFigure();
     this.miseEnPage();
     this.automatismes();
@@ -1905,7 +1909,9 @@
       var maxi = caseMaxi(q.s);
       var ok = q.s.classList.contains('td-courte-ligne') && q.support !== 'ecran' && q.numPapier && !q.s.closest('.td-colonnes, .td-grille-reponses') &&
         (q.s.closest('[data-regrouper]') || { getAttribute: function () { return ''; } }).getAttribute('data-regrouper') !== 'non' &&
-        maxi >= MM_UTILE_MIN + MM_MARGES && utileMin(q.placeMain(), largeurEtiq(q.s.getAttribute('data-etiquette') || ''), maxi) + MM_MARGES <= maxi;
+        maxi >= MM_UTILE_MIN + MM_MARGES && utileMin(q.placeMain() / (maxi < CASE_MAX_MM ? 2 : 1), largeurEtiq(q.s.getAttribute('data-etiquette') || ''), maxi) + MM_MARGES <= maxi;
+      // (dans une colonne étroite, une réponse qui tient en DEUX lignes de la case entre aussi dans le tableau, sur deux
+      // lignes : T177 ; sur toute la largeur, rien ne change)
       if (ok && prec && suivantImprime(prec.s) === q.s && prec.s.parentNode === q.s.parentNode) cur.push(q);
       else { if (cur.length > 1) groupes.push(cur); cur = ok ? [q] : []; }
       prec = ok ? q : null;
@@ -1927,8 +1933,12 @@
       // une colonne : la case s'élargit pour la plus longue réponse du tableau (58 ou 64 mm, jusqu'à 100 mm) ; dans une
       // colonne étroite (côte à côte), elle part de la place de la plus longue réponse (30 mm au moins)
       if (etroit) base1 = Math.min(base1, Math.max(30, maxi * 0.45));
+      // la case s'élargit pour les réponses d'une ligne ; une réponse plus longue que la case la plus large passe sur
+      // deux lignes d'écriture dans sa case (au lieu de sortir du tableau)
+      var uneLigne = lignes.filter(function (l) { return utileMin(l.besoin, l.etiqMm, maxi) + MM_MARGES <= maxi; });
       var largeur = deux ? u2 : Math.min(maxi, Math.max(base1,
-        Math.ceil(Math.max.apply(null, lignes.map(function (l) { return utileMin(l.besoin, l.etiqMm, maxi); })) + MM_MARGES)));
+        Math.ceil(Math.max.apply(null, (uneLigne.length ? uneLigne : lignes).map(function (l) { return Math.min(maxi - MM_MARGES, utileMin(l.besoin, l.etiqMm, maxi)); })) + MM_MARGES)));
+      lignes.forEach(function (l) { l.deuxLignes = etroit && !deux && l.besoin > largeur - MM_MARGES - (l.etiqMm && l.etiqMm <= (largeur - MM_MARGES) / 3 ? l.etiqMm + 1 : 0); });
       var parCol = deux ? Math.ceil(g.length / 2) : g.length, cols = deux ? 2 : 1;
       var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') });
       if (largeur !== (deux ? base2 : (redige ? CASE_REDIGE_MM : CASE_MM))) table.style.setProperty('--td-groupe-r', Math.round(largeur * 10) / 10 + 'mm');
@@ -1947,8 +1957,10 @@
           tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: ' ★' }) : null]));
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
-          tr.appendChild(el('td', { class: 'td-groupe-r td-vide' + (place === 'dessus' ? ' td-groupe-etiq-dessus' : '') },
+          if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
+          tr.appendChild(el('td', { class: 'td-groupe-r td-vide' + (place === 'dessus' ? ' td-groupe-etiq-dessus' : '') + (l.deuxLignes ? ' td-groupe-2l' : ''), 'data-lignes-papier': l.deuxLignes ? '2' : null },
             l.etiq ? [el('span', { class: 'td-groupe-etiq', text: l.etiq }), place === 'dessus' ? el('span', { class: 'td-groupe-ligne' }) : null] : []));
+          if (l.deuxLignes) tr.lastChild.appendChild(el('span', { class: 'td-groupe-lignes2', 'aria-hidden': 'true' }));
           l.q.s.classList.add('td-groupe-membre');
         }
         corps.appendChild(tr);
@@ -2079,6 +2091,15 @@
      figure dans un côte à côte). Entrée dans une case : la question seule. */
   // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct, hors d'un côte à côte) : le
   // moteur le met côte à côte, la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177)
+  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte « ★ » et la mention, en mots
+  Feuille.prototype.allerPlusLoin = function () {
+    this.r.querySelectorAll('.td-aller-plus-loin').forEach(function (sec) {
+      var h = sec.querySelector(':scope > h2');
+      if (!h) { h = el('h2', { class: 'td-partie' }, ['Pour aller plus loin']); sec.insertBefore(h, sec.firstChild); }
+      h.classList.add('td-titre-loin');
+      if (!sec.querySelector(':scope > .td-loin-note')) h.insertAdjacentElement('afterend', el('p', { class: 'td-loin-note', text: 'Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille.' }));
+    });
+  };
   Feuille.prototype.automatismesFigure = function () {
     this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
       if (bloc.closest('.td-cote-a-cote')) return;
@@ -2199,8 +2220,10 @@
     this.jauge.firstChild.style.width = pc + '%';
     this.jauge.setAttribute('aria-valuenow', String(faites));
     var txt = faites + ' question' + (faites > 1 ? 's' : '') + ' réussie' + (faites > 1 ? 's' : '') + ' sur ' + req.length;
-    if (bonus.length) txt += ' · bonus : ' + bf + ' sur ' + bonus.length;
-    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? ' · bonus ' + bf + ' sur ' + bonus.length : '');
+    // « 18 sur 18, et 3 sur 9 pour aller plus loin » quand la feuille a une partie « Pour aller plus loin » (T177)
+    var loin = bonus.some(function (q) { return q.loin; });
+    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus : ' + bf + ' sur ' + bonus.length;
+    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
     // une feuille sans question corrigée en ligne (réponses rédigées, papier) n'est jamais « validée » d'office (T123c)
     if (!req.length) {
       txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus : ' + bf + ' sur ' + bonus.length : '');
@@ -2284,6 +2307,59 @@
       });
     });
     return this.questions.length;
+  };
+  /* LE CORRIGÉ COMPACT (T177, demande de l'Atelier T168 : C14 vaut aussi pour un corrigé). window.tdCorrige({ compact:
+     true }) remplace, pour l'impression, le corps de chaque feuille par une liste serrée : pour chaque question
+     imprimée, son numéro papier, la réponse attendue (en gras, en code si c'est du code) et l'explication de sa
+     correction, sur deux colonnes ; un code ou une sortie trop larges pour une colonne prennent toute la largeur. Les
+     figures, l'« À retenir » et les consignes ne sont pas recopiés : le corrigé se lit avec la feuille à côté. */
+  function texteCorr(c) { if (!c) return null; var d = c.cloneNode(true); d.removeAttribute('id'); d.hidden = false; d.classList.remove('td-corr-imprimee');
+    d.querySelectorAll('.td-corr-titre').forEach(function (t) { t.remove(); }); d.className = 'td-cc-expl'; return d; }
+  Feuille.prototype.reponseDe = function (q) {
+    var t = q.type, s = q.s;
+    if (t === 'courte') return { texte: alternatives(s.getAttribute('data-reponse'))[0], code: /code|commande/.test(q.mode || '') };
+    if ((t === 'qcu' || t === 'cases') && q.options) return { texte: q.options.filter(function (o) { return o.juste; }).map(function (o) { return o.input.parentNode.querySelector('label').textContent.replace(/\s+/g, ' ').trim(); }).join(' ; ') };
+    if (t === 'trous' && q.trous) return { texte: q.trous.map(function (x) { return x.rep[0]; }).join('  ·  '), code: true };
+    if (t === 'sortie') return { bloc: q.attendu };
+    if (t === 'erreur') return { texte: 'ligne ' + q.ligneJuste, bloc: q.repLigne ? alternatives(q.repLigne)[0].replace(/\s+$/, '') : null };
+    if (t === 'ordre' && q.lignesJustes) return { bloc: q.lignesJustes.join('\n') };
+    return null;
+  };
+  Feuille.prototype.corrigeCompact = function () {
+    var f = this, liste = el('div', { class: 'td-corrige-compact' });
+    this.questions.forEach(function (q) {
+      if (q.support === 'ecran' || q.numPapier === null || q.numPapier === undefined) return;
+      var rep = f.reponseDe(q), corr = q.correction;
+      // une question papier sans réponse ni correction : celles de sa jumelle d'écran
+      if (!rep || !corr) {
+        var p = q.s.previousElementSibling;
+        while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
+        var jumelle = p && f.questions.filter(function (x) { return x.s === p; })[0];
+        if (jumelle) { rep = rep || f.reponseDe(jumelle); corr = corr || jumelle.correction; }
+      }
+      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus', text: '★' }) : null]);
+      if (rep && rep.texte) tete.appendChild(el(rep.code ? 'code' : 'b', { class: 'td-cc-rep', text: rep.texte }));
+      var item = el('div', { class: 'td-cc-q' }, [tete]);
+      var large = false;
+      if (rep && rep.bloc) {
+        item.appendChild(el('pre', { class: 'td-cc-bloc', text: rep.bloc }));
+        large = rep.bloc.split('\n').some(function (l) { return l.length > 38; });
+      }
+      var e = texteCorr(corr);
+      if (e) {
+        item.appendChild(e);
+        if (Array.prototype.some.call(e.querySelectorAll('pre'), function (pr) { return (pr.getAttribute('data-source') || pr.textContent).split('\n').some(function (l) { return l.length > 38; }); }) || e.querySelector('table')) large = true;
+        // une figure plus large qu'une colonne (environ 88 mm, 330 px) prend toute la largeur ; une petite reste dans sa colonne
+        Array.prototype.forEach.call(e.querySelectorAll('svg'), function (g) { var vb = (g.getAttribute('viewBox') || '').split(/[\s,]+/); if ((parseFloat(g.getAttribute('width')) || parseFloat(vb[2]) || 0) > 330) large = true; });
+      }
+      if (large) item.classList.add('td-cc-large');
+      liste.appendChild(item);
+    });
+    var titre = el('h2', { class: 'td-partie td-cc-titre', text: 'Corrigé' });
+    var pied = this.r.querySelector(':scope > .td-pied');
+    this.r.insertBefore(titre, pied || null);
+    this.r.insertBefore(liste, pied || null);
+    this.r.classList.add('td-compact');
   };
   Feuille.prototype.viderPourImpression = function () {
     if (this.sauvegarde || document.documentElement.classList.contains('td-mode-corrige')) return;
@@ -2372,7 +2448,11 @@
     document.querySelectorAll('[data-td]').forEach(function (r) { var f = new Feuille(r); f.monter(); r.tdFeuille = f; feuilles.push(f); });
     window.addEventListener('beforeprint', function () { feuilles.forEach(function (f) { f.viderPourImpression(); }); });
     window.addEventListener('afterprint', function () { feuilles.forEach(function (f) { f.restaurerApresImpression(); }); });
-    window.tdCorrige = function () { return feuilles.reduce(function (n, f) { return n + f.corrige(); }, 0); };
+    window.tdCorrige = function (opts) {
+      var n = feuilles.reduce(function (n, f) { return n + f.corrige(); }, 0);
+      if (opts && opts.compact) { document.documentElement.classList.add('td-mode-compact'); feuilles.forEach(function (f) { f.corrigeCompact(); }); }
+      return n;
+    };
   }
   window.TDenLigne = { version: VERSION, colorer: colorer, expliquerErreur: expliquerErreur, egal: egal, normSortie: normSortie, decouperTrous: decouperTrous };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();

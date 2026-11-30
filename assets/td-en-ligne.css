@@ -1120,3 +1120,44 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-mode-corrige .td-nom { display: none !important; }
   .td-mode-corrige .td-bandeau .td-sur-titre::after { content: " · CORRIGÉ"; font-weight: 700; }
 }
+
+/* ── « Pour aller plus loin » (section.td-aller-plus-loin, T177, décision du 01/12) : la partie bonus d'une feuille,
+   après le tronc. Le titre porte « ★ » et un trait en tirets ; la mention est écrite en mots (jamais la couleur
+   seule) ; imprimée, comme le reste de la feuille ── */
+.td-aller-plus-loin { margin-top: 1.6rem; padding-top: .3rem; border-top: 2px dashed var(--td-encre); }
+.td h2.td-titre-loin::before { content: "★ "; }
+.td-loin-note { font-style: italic; color: var(--td-encre-douce); margin: .2rem 0 .6rem; }
+@media print {
+  .td-aller-plus-loin { margin-top: 3mm; padding-top: 1mm; border-top: 1.2px dashed #121016; }
+  .td-loin-note { margin: .4mm 0 1.2mm; font-size: 10pt; color: #45414D; }
+}
+
+/* une case « Réponse » sur deux lignes d'écriture (réponse longue dans un tableau étroit, T177) */
+@media print {
+  .td table.td-groupe td.td-groupe-2l { height: 14mm; vertical-align: bottom; }
+  .td table.td-groupe .td-groupe-lignes2 { display: block; height: 14mm; margin: 0 -.2mm; background: linear-gradient(#121016, #121016) 0 calc(7mm - 1.2px) / 100% 1.2px no-repeat; }
+  .td table.td-groupe td.td-groupe-2l.td-groupe-etiq-dessus .td-groupe-ligne { display: none; }
+}
+
+/* ── Le corrigé compact (window.tdCorrige({ compact: true }), imprimer-td.py --corrige ; T177) : seul le bandeau (avec
+   « Corrigé »), puis une liste serrée sur deux colonnes : numéro, réponse en gras, explication ── */
+@media print {
+  .td-mode-compact .td.td-compact > :not(.td-entete):not(.td-cc-titre):not(.td-corrige-compact):not(.td-pied) { display: none !important; }
+  .td-mode-compact .td-objectifs, .td-mode-compact .td-nom { display: none !important; }
+  .td-mode-compact .td-cc-titre { margin-top: 1mm; }
+  .td-corrige-compact { columns: 2; column-gap: 6mm; column-rule: .5pt solid #8C8796; font-size: 10pt; line-height: 1.28; margin: 0 0 2mm; }
+  .td-cc-q { break-inside: avoid; margin: 0 0 1.4mm; padding: 0 0 1mm; border-bottom: .5pt solid #C9C6CF; }
+  .td-cc-q.td-cc-large { column-span: all; }
+  .td-cc-tete { margin: 0 !important; }
+  .td-cc-n { display: inline-block; min-width: 6mm; margin-right: 1.6mm; padding: 0 1mm; text-align: center; font-family: var(--td-titres); font-size: 11pt; color: #fff; background: #121016; }
+  .td-cc-bonus { margin-right: 1.2mm; font-weight: 700; }
+  .td-cc-rep { font-weight: 700; }
+  code.td-cc-rep { font-family: var(--td-mono); font-size: 10pt; white-space: pre-wrap; }
+  .td-cc-bloc { margin: .6mm 0 .4mm; padding: .4mm 2mm; font: 700 10pt/1.25 var(--td-mono); white-space: pre-wrap; border-left: 2px solid #121016; }
+  .td-cc-expl { display: block !important; margin: .4mm 0 0; }
+  .td-cc-expl p { margin: .3mm 0 !important; }
+  .td-cc-expl pre.td-code { margin: .6mm 0; }
+  .td-cc-expl svg { max-width: 100%; height: auto; }
+}
+.td-corrige-compact, .td-cc-titre { display: none; }
+@media print { .td-mode-compact .td-corrige-compact, .td-mode-compact .td-cc-titre { display: block; } }

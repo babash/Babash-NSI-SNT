@@ -33,6 +33,7 @@ Code de sortie : 0 si tout est conforme.
 import functools
 import http.server
 import os
+import subprocess
 import sys
 import threading
 
@@ -302,7 +303,6 @@ def main():
                     continue
                 if not (x['egal'] and x['juste']): mauvais.append((u, x))
         ok(n > 10 and not mauvais, f"corrigé : {n} lignes corrigées imprimées = réponse déclarée (retrait compris) et jugées justes, sur {len(liste)} pages ({mauvais[:2]})")
-        import subprocess
         rc = subprocess.run([sys.executable, '-I', os.path.join(RACINE, 'charte', 'imprimer-td.py'), '--corrige', pages['demo'], os.path.join(RACINE, 'charte', '.essai.pdf')], capture_output=True, text=True)
         ok(rc.returncode != 0 and '-corrige.pdf' in (rc.stdout + rc.stderr) and not os.path.exists(os.path.join(RACINE, 'charte', '.essai.pdf')),
            'imprimer-td.py --corrige refuse un PDF qui ne finit pas par « -corrige.pdf »')
@@ -338,6 +338,33 @@ def main():
               const q = document.querySelector('[data-td]').tdFeuille.questions.find(x => x.id === 'q4');
               q.trous.forEach(t => { t.input.value = t.rep[0]; }); q.verifier(); window.Worker = W; return { juste: q.juste, workers: n }; }""")
             ok(r['juste'] and r['workers'] == 0, f'td-while-2 q4 : la réponse de référence est juste sans charger Python ({r})')
+        print('9. « Pour aller plus loin », case sur deux lignes, corrigé compact, figure au texte trop petit')
+        p.emulate_media(media='screen'); p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais']); p.wait_for_timeout(200)
+        jauge = p.inner_text('.td-jauge-texte')
+        ok(jauge.endswith(', et 0 sur 1 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
+        ok(p.evaluate("getComputedStyle(document.querySelector('.td-aller-plus-loin h2'), '::before').content") == '"★ "' and 'ne comptent pas' in p.inner_text('.td-loin-note'),
+           '« Pour aller plus loin » : titre marqué ★ et mention en mots')
+        p.fill('#b1 input.td-champ', '7'); p.press('#b1 input.td-champ', 'Enter')
+        ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 1 pour aller plus loin'),
+           'une question « pour aller plus loin » juste ne valide pas la feuille')
+        p.emulate_media(media='print'); p.wait_for_timeout(200)
+        h = p.evaluate("(() => { const c = document.querySelector('td.td-groupe-2l'); return c ? c.getBoundingClientRect().height * 25.4 / 96 : 0; })()")
+        ok(h >= 14 and p.evaluate("!!document.querySelector('#a3.td-groupe-membre')"), f'a3 : la réponse longue reste dans le tableau de sa colonne, sur deux lignes ({h:.1f} mm)')
+        p.emulate_media(media='screen')
+        pdf = os.path.join(RACINE, 'charte', '.essai-corrige.pdf')
+        rc = subprocess.run([sys.executable, '-I', os.path.join(RACINE, 'charte', 'imprimer-td.py'), '--corrige', pages['demo'], pdf], capture_output=True, text=True)
+        n = int(next((l.split()[-3] for l in rc.stdout.splitlines() if 'corrigé compact' in l), '0'))
+        ok(rc.returncode == 0 and n <= 2 and 'question(s) imprimée(s)' in rc.stdout, f'corrigé compact de la démonstration : {n} page(s) ({rc.stdout.strip().splitlines()[:1]})')
+        if os.path.exists(pdf): os.remove(pdf)
+        source = open(os.path.join(RACINE, 'charte', 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
+        temoin = os.path.join(RACINE, 'charte', 'gabarit-td', '.temoin-petit.html')
+        open(temoin, 'w', encoding='utf-8').write(source.replace('</head>', '<style>@media print { #q1 ~ * svg text, .td-col svg text { font-size: 7px !important; } }</style></head>', 1))
+        try:
+            rc = subprocess.run([sys.executable, '-I', os.path.join(RACINE, 'charte', 'imprimer-td.py'), base + '/charte/gabarit-td/.temoin-petit.html', pdf], capture_output=True, text=True)
+        finally:
+            os.remove(temoin)
+            if os.path.exists(pdf): os.remove(pdf)
+        ok('dans la figure « ' in rc.stdout, 'imprimer-td.py : un texte de figure sous 10 pt nomme sa figure')
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()
