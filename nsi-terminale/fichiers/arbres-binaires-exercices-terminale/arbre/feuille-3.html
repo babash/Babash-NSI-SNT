@@ -157,51 +157,6 @@ résultat   = A, puis B D E G,             puis C F</pre>
     </div>
   </div>
 
-  <p><b>Exemple résolu.</b> Préfixe A B C et infixe B A C : la racine est le premier nœud du préfixe, A ; dans l'infixe, ce qui est à gauche de A (B) forme le sous-arbre gauche, ce qui est à droite (C) le droit.</p>
-  <div class="td-cote-a-cote" data-proportions="1/2">
-    <div class="td-col">
-      <section class="td-q" data-type="libre" id="q9b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="28">
-        <p class="td-consigne">À ton tour : un arbre a pour préfixe T O L U R S et pour infixe L O T R U S. Dessine-le.</p>
-        <div class="td-correction"><figure class="td-schema"><!--arbre:f3-tolurs--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">L</text><text x="54.0" y="73.0" font-size="14">O</text><text x="126.0" y="123.0" font-size="14">R</text><text x="198.0" y="123.0" font-size="14">S</text><text x="162.0" y="73.0" font-size="14">U</text><text x="90.0" y="23.0" font-size="14">T</text></g></svg><!--/arbre--></figure><p>T est la racine ; à sa gauche dans l'infixe, L O ; à sa droite, R U S. Dans le préfixe, O vient avant L : O est la racine du sous-arbre gauche, L son enfant gauche. U, de même, a R à gauche et S à droite.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q9b" data-support="ecran" data-comparer="liste" data-reponse="T O U L R S">
-        <p class="td-consigne">À ton tour : un arbre a pour préfixe T O L U R S et pour infixe L O T R U S. Dessine-le au brouillon, puis écris son parcours en largeur.</p>
-        <p class="td-retour" data-si="T O L U R S">C'est le préfixe donné. On demande l'arbre, lu niveau par niveau.</p>
-        <p class="td-aide">Quelle est la racine ? Dans l'infixe, quelles lettres sont à sa gauche, et à sa droite ?</p>
-        <p class="td-aide">Dans le préfixe, quelle lettre du sous-arbre gauche vient en premier ? C'est sa racine.</p>
-        <div class="td-correction"><figure class="td-schema"><!--arbre:f3-tolurs--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">L</text><text x="54.0" y="73.0" font-size="14">O</text><text x="126.0" y="123.0" font-size="14">R</text><text x="198.0" y="123.0" font-size="14">S</text><text x="162.0" y="73.0" font-size="14">U</text><text x="90.0" y="23.0" font-size="14">T</text></g></svg><!--/arbre--></figure><p>En largeur : <b>T O U L R S</b>. T est la racine ; O a L à gauche ; U a R à gauche et S à droite.</p></div>
-      </section>
-    </div>
-    <div class="td-col">
-      <div class="td-automatismes">
-      <section class="td-q" data-type="courte" id="q9c" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-        <p class="td-consigne">Sa hauteur ?</p>
-        <p class="td-retour" data-si="3">Tu as compté des nœuds. La hauteur compte les arêtes.</p>
-        <div class="td-correction"><p>T → O → L : <b>2</b> arêtes.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q9d" data-comparer="liste" data-reponse="L O R S U T">
-        <p class="td-consigne">Son parcours suffixe ?</p>
-        <p class="td-retour" data-si="S R U L O T">C'est le préfixe à l'envers. Le suffixe commence par le sous-arbre gauche.</p>
-        <div class="td-correction"><p><b>L O R S U T</b> : le sous-arbre gauche (L, O), le droit (R, S, U), puis T.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q9h" data-reponse="U" data-avant="nœud|noeud|racine">
-        <p class="td-consigne">La racine de son SAD ?</p>
-        <p class="td-retour" data-si="R">R est sous U, à sa gauche.</p>
-        <div class="td-correction"><p><b>U</b> : dans le préfixe, la première lettre de R U S (à droite de T dans l'infixe).</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q9m" data-reponse="O" data-avant="nœud|noeud|racine">
-        <p class="td-consigne">La racine de son SAG ?</p>
-        <p class="td-retour" data-si="L">L est sous O, à sa gauche.</p>
-        <div class="td-correction"><p><b>O</b> : dans le préfixe, la première lettre de L O (à gauche de T dans l'infixe).</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q9i" data-comparer="liste" data-reponse="L R S">
-        <p class="td-consigne">Ses feuilles ?</p>
-        <p class="td-retour" data-si="L S">R n'a pas d'enfant : c'est aussi une feuille.</p>
-        <div class="td-correction"><p><b>L R S</b>.</p></div>
-      </section>
-      </div>
-    </div>
-  </div>
   <h2 class="td-partie">3. Les parcours, en Python</h2>
   <div class="td-cote-a-cote" data-proportions="2/3" data-collant="non">
     <div class="td-col">
@@ -234,6 +189,7 @@ infixe(nœud 2)
       <p><b>Exemple résolu.</b> Ci-contre, en haut, les appels de <code>prefixe</code> (dans « À retenir ») sur l'arbre <code>Noeud(2, Noeud(1), Noeud(3))</code>.</p>
       <figure class="td-schema"><!--arbre:f3-sortie--><svg class="td-arbre" viewBox="0 0 108 86" width="108" height="86" role="img" aria-label="Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3."><title>Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L90.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">1</text><text x="90.0" y="73.0" font-size="14">3</text><text x="54.0" y="23.0" font-size="14">2</text></g></svg><!--/arbre--></figure>
       <p>Un arbre vide renvoie <code>[]</code> : c'est le cas de base, il n'y a rien à écrire. Chaque nœud renvoie une liste : la sienne, <code>[a.valeur]</code>, mise bout à bout avec celles de ses deux sous-arbres. Le nœud 3 se traite comme le nœud 1 (ses deux appels sur <code>None</code> ne sont pas recopiés).</p>
+      <p>En infixe, seul l'ordre des trois listes change : gauche, racine, droit (« À retenir »).</p>
     </div>
   </div>
   <section class="td-q" data-type="trous" id="q10">
@@ -264,7 +220,6 @@ def infixe(a):
   <div class="td-correction"><p><code>return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]</code> : on déplace la racine à la fin, et la fonction s'appelle elle-même.</p></div>
 </section>
 
-  <p><b>Le parcours en largeur.</b> On range dans une <b>file</b> les arbres qui restent à visiter : on ajoute à la fin, on retire au début (premier entré, premier sorti).</p>
   <div class="td-cote-a-cote" data-proportions="3/5" data-collant="non">
     <div class="td-col">
       <pre class="td-code" data-langage="texte" data-numeros="non">
@@ -276,8 +231,8 @@ file [3]       on retire 3   résultat [2, 1, 3]
 file vide : fin</pre>
     </div>
     <div class="td-col">
-      <p><b>Exemple résolu.</b> La file, pas à pas, sur l'arbre <code>Noeud(2, Noeud(1), Noeud(3))</code>. Les arbres vides entrent aussi dans la file, puis sont écartés.</p>
-      <figure class="td-schema"><!--arbre:f3-sortie--><svg class="td-arbre" viewBox="0 0 108 86" width="108" height="86" role="img" aria-label="Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3."><title>Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L90.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">1</text><text x="90.0" y="73.0" font-size="14">3</text><text x="54.0" y="23.0" font-size="14">2</text></g></svg><!--/arbre--></figure>
+      <p><b>Le parcours en largeur.</b> On range dans une <b>file</b> les arbres qui restent à visiter : on ajoute à la fin, on retire au début (premier entré, premier sorti).</p>
+      <p><b>Exemple résolu.</b> La file, pas à pas, sur l'arbre <code>Noeud(2, Noeud(1), Noeud(3))</code> de l'exemple précédent. Les arbres vides entrent aussi dans la file, puis sont écartés.</p>
     </div>
   </div>
   <div class="td-cote-a-cote" data-proportions="3/5">
@@ -307,8 +262,6 @@ print(largeur(I))</pre>
         <p class="td-aide">Après avoir lu le nœud <code>n</code>, quels arbres reste-t-il à visiter sous lui ? Dans quel ordre, pour lire de gauche à droite ?</p>
         <div class="td-correction"><p><code>file.append(n.gauche)</code> puis <code>file.append(n.droit)</code>. Les arbres vides entrent aussi dans la file, et le test <code>if n is not None</code> les écarte. Dans l'autre ordre, on lirait chaque niveau de droite à gauche.</p></div>
       </section>
-    </div>
-    <div class="td-col">
       <section class="td-q" data-type="qcu" id="q13b" data-support="ecran">
         <p class="td-consigne">Pourquoi le parcours en largeur utilise-t-il une file ?</p>
         <ul class="td-options">
@@ -324,80 +277,133 @@ print(largeur(I))</pre>
         <p class="td-consigne">Explique en une phrase pourquoi le parcours en largeur utilise une file.</p>
         <div class="td-correction"><p>Premier entré, premier sorti : les nœuds d'un niveau entrent dans la file avant ceux du niveau suivant, donc ils sortent avant eux.</p></div>
       </section>
+    </div>
+    <div class="td-col">
       <figure class="td-schema"><!--arbre:f3-r2--><svg class="td-arbre" viewBox="0 0 216 186" width="216" height="186" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 132.0L90.0 154.0"/><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L126.0 104.0"/><path d="M162.0 32.0L54.0 54.0"/><path d="M162.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">1</text><text x="90.0" y="173.0" font-size="14">4</text><text x="126.0" y="123.0" font-size="14">5</text><text x="54.0" y="73.0" font-size="14">3</text><text x="198.0" y="73.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
-      <section class="td-q" data-type="courte" id="q13c" data-comparer="liste" data-reponse="7 9 3 5 4 1">
-        <p class="td-consigne">Dans <code>largeur</code>, on remplace <code>file.pop(0)</code> par <code>file.pop()</code> : on retire à la <b>fin</b> (c'est une <b>pile</b>). Dans quel ordre les nœuds de l'arbre 7 (ci-contre) sont-ils alors lus ?</p>
-        <p class="td-retour" data-si="7 3 9 1 5 4">C'est l'ordre de la file. Avec une pile, le dernier ajouté sort le premier : après 7, on a ajouté 3 puis 9.</p>
-        <p class="td-aide">Refais l'exemple avec une pile : après avoir retiré 7, la pile contient [3, 9]. Lequel sort ?</p>
-        <div class="td-correction"><p><b>7 9 3 5 4 1</b> : le dernier ajouté sort le premier ; on descend dans une branche (la droite d'abord) avant l'autre. Ce n'est plus un parcours niveau par niveau : c'est pour cela qu'il faut une file.</p></div>
+      <div class="td-automatismes">
+      <section class="td-q" data-type="courte" id="q14" data-comparer="liste" data-reponse="7 3 9 1 5 4">
+        <p class="td-consigne">Pour l'arbre 7, dans quel ordre les nœuds sortent-ils de la file ?</p>
+        <p class="td-retour" data-si="7 3 1 5 4 9">C'est le préfixe. La file fait sortir tout un niveau avant le suivant.</p>
+        <div class="td-correction"><p><b>7 3 9 1 5 4</b> : c'est le parcours en largeur, niveau par niveau.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q15" data-comparer="liste" data-reponse="1 3 4 5 7 9">
+        <p class="td-consigne">Le parcours infixe de l'arbre 7 ?</p>
+        <p class="td-retour" data-si="7 3 1 5 4 9">C'est le préfixe. En infixe, le sous-arbre gauche passe avant la racine.</p>
+        <div class="td-correction"><p><b>1 3 4 5 7 9</b>.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q15b" data-comparer="liste" data-reponse="1 4 5 3 9 7">
+        <p class="td-consigne">Le parcours suffixe de l'arbre 7 ?</p>
+        <p class="td-retour" data-si="9 4 5 1 3 7">C'est le préfixe lu à l'envers. Par quel sous-arbre commence le suffixe ?</p>
+        <div class="td-correction"><p><b>1 4 5 3 9 7</b> : le sous-arbre de 3 (1, puis 4 5, puis 3), puis 9, puis la racine 7.</p></div>
+      </section>
+      </div>
+      <section class="td-q" data-type="qcu" id="q16" data-support="ecran">
+        <p class="td-consigne">Que remarques-tu sur ce parcours infixe ?</p>
+        <ul class="td-options">
+          <li data-juste>Les valeurs sont dans l'ordre croissant.</li>
+          <li data-retour="La racine 7 est au milieu, pas en premier : c'est le préfixe qui commence par la racine.">Il commence par la racine.</li>
+          <li data-retour="En largeur, on aurait 7 3 9 1 5 4.">C'est aussi le parcours en largeur.</li>
+          <li data-retour="Les feuilles sont 1, 4 et 9 ; le parcours contient tous les nœuds.">Il ne contient que les feuilles.</li>
+        </ul>
+        <div class="td-correction"><p>Les valeurs sortent triées : 1 3 4 5 7 9. Dans l'arbre 7, chaque nœud a des valeurs plus petites à sa gauche et plus grandes à sa droite : c'est un <b>arbre binaire de recherche</b>, le sujet de la suite.</p></div>
+      </section>
+      <section class="td-q" data-type="libre" id="q16-papier" data-support="papier" data-lignes="2">
+        <p class="td-consigne">Que remarques-tu sur ce parcours infixe ?</p>
+        <div class="td-correction"><p>Les valeurs sont dans l'ordre croissant : l'arbre 7 est un arbre binaire de recherche.</p></div>
       </section>
     </div>
   </div>
-  <div class="td-automatismes">
-    <section class="td-q" data-type="courte" id="q14" data-comparer="liste" data-reponse="7 3 9 1 5 4">
-      <p class="td-consigne">Pour l'arbre 7, dans quel ordre les nœuds sortent-ils de la file ?</p>
-      <p class="td-retour" data-si="7 3 1 5 4 9">C'est le préfixe. La file fait sortir tout un niveau avant le suivant.</p>
-      <div class="td-correction"><p><b>7 3 9 1 5 4</b> : c'est le parcours en largeur, niveau par niveau.</p></div>
-    </section>
-    <section class="td-q" data-type="courte" id="q15" data-comparer="liste" data-reponse="1 3 4 5 7 9">
-      <p class="td-consigne">Le parcours infixe de l'arbre 7 ?</p>
-      <p class="td-retour" data-si="7 3 1 5 4 9">C'est le préfixe. En infixe, le sous-arbre gauche passe avant la racine.</p>
-      <div class="td-correction"><p><b>1 3 4 5 7 9</b>.</p></div>
-    </section>
-    <section class="td-q" data-type="courte" id="q15a" data-comparer="liste" data-reponse="7 3 1 5 4 9">
-      <p class="td-consigne">Le parcours préfixe de l'arbre 7 ?</p>
-      <p class="td-retour" data-si="7 3 9 1 5 4">C'est le parcours en largeur. En préfixe, on finit tout le sous-arbre de 3 avant 9.</p>
-      <div class="td-correction"><p><b>7 3 1 5 4 9</b>.</p></div>
-    </section>
-    <section class="td-q" data-type="courte" id="q15b" data-comparer="liste" data-reponse="1 4 5 3 9 7">
-      <p class="td-consigne">Le parcours suffixe de l'arbre 7 ?</p>
-      <p class="td-retour" data-si="9 4 5 1 3 7">C'est le préfixe lu à l'envers. Par quel sous-arbre commence le suffixe ?</p>
-      <div class="td-correction"><p><b>1 4 5 3 9 7</b> : le sous-arbre de 3 (1, puis 4 5, puis 3), puis 9, puis la racine 7.</p></div>
-    </section>
-    <section class="td-q" data-type="qcu" id="q16" data-support="ecran">
-      <p class="td-consigne">Que remarques-tu sur ce parcours infixe ?</p>
-      <ul class="td-options">
-        <li data-juste>Les valeurs sont dans l'ordre croissant.</li>
-        <li data-retour="La racine 7 est au milieu, pas en premier : c'est le préfixe qui commence par la racine.">Il commence par la racine.</li>
-        <li data-retour="En largeur, on aurait 7 3 9 1 5 4.">C'est aussi le parcours en largeur.</li>
-        <li data-retour="Les feuilles sont 1, 4 et 9 ; le parcours contient tous les nœuds.">Il ne contient que les feuilles.</li>
-      </ul>
-      <div class="td-correction"><p>Les valeurs sortent triées : 1 3 4 5 7 9. Dans l'arbre 7, chaque nœud a des valeurs plus petites à sa gauche et plus grandes à sa droite : c'est un <b>arbre binaire de recherche</b>, le sujet de la suite.</p></div>
-    </section>
-    <section class="td-q" data-type="libre" id="q16-papier" data-support="papier" data-lignes="2">
-      <p class="td-consigne">Que remarques-tu sur ce parcours infixe ?</p>
-      <div class="td-correction"><p>Les valeurs sont dans l'ordre croissant : l'arbre 7 est un arbre binaire de recherche.</p></div>
-    </section>
-  </div>
 
-  <h2 class="td-partie">4. Pour finir</h2>
-  <p><b>Un calcul</b> se range dans un arbre (feuille 1) : ses parcours donnent trois écritures du calcul.</p>
-  <div class="td-cote-a-cote" data-proportions="1/3">
+
+
+  <h2 class="td-partie">Je sais…</h2>
+  <ul class="td-criteres">
+    <li>donner les parcours préfixe, infixe, suffixe ;</li>
+    <li>donner le parcours en largeur ;</li>
+    <li>dérouler et compléter un parcours récursif ;</li>
+    <li>expliquer en une phrase le rôle de la file ;</li>
+    <li>remarquer que l'infixe d'un ABR est trié.</li>
+  </ul>
+  <h2 class="td-partie">★ Pour aller plus loin</h2>
+  <p>Tu as fini la feuille : bravo. Ces exercices sont en plus, marqués ★. Tu peux t'arrêter avant ; ils ne comptent pas contre toi.</p>
+<section class="td-q" data-bonus data-type="courte" id="q13c" data-comparer="liste" data-reponse="7 9 3 5 4 1">
+  <p class="td-consigne">Dans <code>largeur</code>, on remplace <code>file.pop(0)</code> par <code>file.pop()</code> : on retire à la <b>fin</b> (c'est une <b>pile</b>). Dans quel ordre les nœuds de l'arbre 7 (partie 3) sont-ils alors lus ?</p>
+  <p class="td-retour" data-si="7 3 9 1 5 4">C'est l'ordre de la file. Avec une pile, le dernier ajouté sort le premier : après 7, on a ajouté 3 puis 9.</p>
+  <p class="td-aide">Refais l'exemple avec une pile : après avoir retiré 7, la pile contient [3, 9]. Lequel sort ?</p>
+  <div class="td-correction"><p><b>7 9 3 5 4 1</b> : le dernier ajouté sort le premier ; on descend dans une branche (la droite d'abord) avant l'autre. Ce n'est plus un parcours niveau par niveau : c'est pour cela qu'il faut une file.</p></div>
+</section>
+  <section class="td-q" data-bonus data-type="courte" id="q13d" data-comparer="liste" data-reponse="I E Z K C D B">
+    <p class="td-consigne">Toujours avec la pile, dans quel ordre les nœuds de l'arbre <code>I</code> sont-ils lus ?</p>
+    <p class="td-retour" data-si="I D E B K Z C">C'est l'ordre de la file. Avec la pile, après I, lequel de D et E sort le premier ?</p>
+    <div class="td-correction"><p><b>I E Z K C D B</b> : on descend d'abord tout à droite (E, Z, puis K et C), puis on revient à D et B.</p></div>
+  </section>
+  <section class="td-q" data-bonus data-type="libre" id="q13e" data-lignes="2">
+    <p class="td-consigne">Explique en une phrase pourquoi, avec une pile, on ne lit plus l'arbre niveau par niveau.</p>
+    <div class="td-correction"><p>Le dernier nœud ajouté sort le premier : on descend dans un enfant avant d'avoir lu tout le niveau.</p></div>
+  </section>
+<section class="td-q" data-bonus data-type="courte" id="q15a" data-comparer="liste" data-reponse="7 3 1 5 4 9">
+  <p class="td-consigne">Le parcours préfixe de l'arbre 7 ?</p>
+  <p class="td-retour" data-si="7 3 9 1 5 4">C'est le parcours en largeur. En préfixe, on finit tout le sous-arbre de 3 avant 9.</p>
+  <div class="td-correction"><p><b>7 3 1 5 4 9</b>.</p></div>
+</section>
+  <p data-avec-suivant><b>Exemple résolu.</b> Préfixe A B C, infixe B A C : la racine est A (1<sup>re</sup> du préfixe) ; dans l'infixe, B est à sa gauche, C à sa droite.</p>
+  <div class="td-cote-a-cote" data-proportions="1/2">
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f3-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
+      <section class="td-q" data-bonus data-type="libre" id="q9b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="28">
+        <p class="td-consigne">À ton tour : un arbre a pour préfixe T O L U R S et pour infixe L O T R U S. Dessine-le.</p>
+        <div class="td-correction"><figure class="td-schema"><!--arbre:f3-tolurs--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">L</text><text x="54.0" y="73.0" font-size="14">O</text><text x="126.0" y="123.0" font-size="14">R</text><text x="198.0" y="123.0" font-size="14">S</text><text x="162.0" y="73.0" font-size="14">U</text><text x="90.0" y="23.0" font-size="14">T</text></g></svg><!--/arbre--></figure><p>T est la racine ; à sa gauche dans l'infixe, L O ; à sa droite, R U S. Dans le préfixe, O vient avant L : O est la racine du sous-arbre gauche, L son enfant gauche. U, de même, a R à gauche et S à droite.</p></div>
+      </section>
+      <section class="td-q" data-bonus data-type="courte" id="q9b" data-support="ecran" data-comparer="liste" data-reponse="T O U L R S">
+        <p class="td-consigne">À ton tour : un arbre a pour préfixe T O L U R S et pour infixe L O T R U S. Dessine-le au brouillon, puis écris son parcours en largeur.</p>
+        <p class="td-retour" data-si="T O L U R S">C'est le préfixe donné. On demande l'arbre, lu niveau par niveau.</p>
+        <p class="td-aide">Quelle est la racine ? Dans l'infixe, quelles lettres sont à sa gauche, et à sa droite ?</p>
+        <p class="td-aide">Dans le préfixe, quelle lettre du sous-arbre gauche vient en premier ? C'est sa racine.</p>
+        <div class="td-correction"><figure class="td-schema"><!--arbre:f3-tolurs--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">L</text><text x="54.0" y="73.0" font-size="14">O</text><text x="126.0" y="123.0" font-size="14">R</text><text x="198.0" y="123.0" font-size="14">S</text><text x="162.0" y="73.0" font-size="14">U</text><text x="90.0" y="23.0" font-size="14">T</text></g></svg><!--/arbre--></figure><p>En largeur : <b>T O U L R S</b>. T est la racine ; O a L à gauche ; U a R à gauche et S à droite.</p></div>
+      </section>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
-        <section class="td-q" data-type="courte" id="q9e" data-comparer="liste" data-reponse="2 + 3 × 4|2 + 3 * 4|2 + 3 x 4">
+      <section class="td-q" data-bonus data-type="courte" id="q9c" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+        <p class="td-consigne">Sa hauteur ?</p>
+        <p class="td-retour" data-si="3">Tu as compté des nœuds. La hauteur compte les arêtes.</p>
+        <div class="td-correction"><p>T → O → L : <b>2</b> arêtes.</p></div>
+      </section>
+      <section class="td-q" data-bonus data-type="courte" id="q9d" data-comparer="liste" data-reponse="L O R S U T">
+        <p class="td-consigne">Son parcours suffixe ?</p>
+        <p class="td-retour" data-si="S R U L O T">C'est le préfixe à l'envers. Le suffixe commence par le sous-arbre gauche.</p>
+        <div class="td-correction"><p><b>L O R S U T</b> : le sous-arbre gauche (L, O), le droit (R, S, U), puis T.</p></div>
+      </section>
+      <section class="td-q" data-bonus data-type="courte" id="q9i" data-comparer="liste" data-reponse="L R S">
+        <p class="td-consigne">Ses feuilles ?</p>
+        <p class="td-retour" data-si="L S">R n'a pas d'enfant : c'est aussi une feuille.</p>
+        <div class="td-correction"><p><b>L R S</b>.</p></div>
+      </section>
+      </div>
+    </div>
+  </div>
+  <div class="td-cote-a-cote" data-proportions="2/5">
+    <div class="td-col">
+      <p><b>Un calcul</b> se range dans un arbre (feuille 1) : ses parcours donnent trois écritures du calcul.</p>
+      <figure class="td-schema"><!--arbre:f3-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
+      <div class="td-automatismes">
+        <section class="td-q" data-bonus data-type="courte" id="q9e" data-comparer="liste" data-reponse="2 + 3 × 4|2 + 3 * 4|2 + 3 x 4">
           <p class="td-consigne">Son parcours infixe ?</p>
           <p class="td-retour" data-si="× + 2 3 4|* + 2 3 4">C'est le préfixe. En infixe, la racine × vient après tout le sous-arbre gauche.</p>
           <div class="td-correction"><p><b>2 + 3 × 4</b> : le calcul sans ses parenthèses. L'infixe perd l'ordre des opérations.</p></div>
         </section>
-        <section class="td-q" data-type="courte" id="q9f" data-comparer="liste" data-reponse="× + 2 3 4|* + 2 3 4|x + 2 3 4">
+        <section class="td-q" data-bonus data-type="courte" id="q9f" data-comparer="liste" data-reponse="× + 2 3 4|* + 2 3 4|x + 2 3 4">
           <p class="td-consigne">Son parcours préfixe ?</p>
           <div class="td-correction"><p><b>× + 2 3 4</b> : l'opération d'abord, puis ce qu'elle combine.</p></div>
         </section>
-        <section class="td-q" data-type="courte" id="q9g" data-comparer="liste" data-reponse="2 3 + 4 ×|2 3 + 4 *|2 3 + 4 x">
+        <section class="td-q" data-bonus data-type="courte" id="q9g" data-comparer="liste" data-reponse="2 3 + 4 ×|2 3 + 4 *|2 3 + 4 x">
           <p class="td-consigne">Son parcours suffixe ?</p>
           <div class="td-correction"><p><b>2 3 + 4 ×</b> : on lit les nombres, puis l'opération. C'est l'ordre des touches de certaines calculatrices : 2, 3, +, donne 5 ; 4, ×, donne 20.</p></div>
         </section>
       </div>
+      <p><b>Calculer un arbre.</b> Une feuille est un nombre. Sinon, on calcule <code>g</code> et <code>d</code>, puis l'opération de la racine : l'ordre du suffixe.</p>
     </div>
-  </div>
-
-  <div class="td-cote-a-cote" data-proportions="3/5">
     <div class="td-col">
-      <section class="td-q" data-type="trous" id="q9j" data-largeur="6">
+      <section class="td-q" data-bonus data-type="trous" id="q9j" data-largeur="6">
         <p class="td-consigne">Complète <code>evaluer(a)</code>, qui calcule la valeur de l'arbre d'un calcul.</p>
         <pre class="td-code">
 def evaluer(a):
@@ -417,37 +423,26 @@ print(evaluer(calcul))</pre>
         <p class="td-aide">Une fois <code>g</code> et <code>d</code> calculés, que faire si l'opération est + ? et sinon ?</p>
         <div class="td-correction"><p><code>return g + d</code>, puis <code>return g * d</code> : on calcule d'abord les deux sous-arbres, puis l'opération de la racine, comme dans le parcours suffixe.</p></div>
       </section>
-    </div>
-    <div class="td-col">
-      <p><b>Calculer un arbre.</b> Une feuille est un nombre. Sinon, on calcule <code>g</code> et <code>d</code>, puis l'opération de la racine : l'ordre du suffixe.</p>
-      <figure class="td-schema"><!--arbre:f3-calcul-b--><svg class="td-arbre" viewBox="0 0 156 104" width="156" height="104" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M108.0 66.0L78.0 72.0"/><path d="M108.0 66.0L138.0 72.0"/><path d="M48.0 32.0L18.0 38.0"/><path d="M48.0 32.0L108.0 38.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="52.0" r="14"/><circle cx="78.0" cy="86.0" r="14"/><circle cx="138.0" cy="86.0" r="14"/><circle cx="108.0" cy="52.0" r="14"/><circle cx="48.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="57.0" font-size="14">2</text><text x="78.0" y="91.0" font-size="14">3</text><text x="138.0" y="91.0" font-size="14">4</text><text x="108.0" y="57.0" font-size="14">×</text><text x="48.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--><figcaption>2 + 3 × 4</figcaption></figure>
-      <div class="td-automatismes">
-      <section class="td-q" data-type="courte" id="q9k" data-reponse="14">
-        <p class="td-consigne">Son résultat pour l'arbre ci-dessus ?</p>
+      <section class="td-q" data-bonus data-type="courte" id="q9k" data-reponse="14">
+        <p class="td-consigne">Que renvoie <code>evaluer</code> pour l'arbre de 2 + 3 × 4 (racine +) ?</p>
         <p class="td-retour" data-si="20">20, c'est (2 + 3) × 4. Dans l'arbre de 2 + 3 × 4, la racine est +.</p>
         <div class="td-correction"><p>3 × 4 = 12, puis 2 + 12 = <b>14</b>.</p></div>
       </section>
-      <section class="td-q" data-type="courte" id="q9l" data-reponse="5" data-unite="appels|appel">
-        <p class="td-consigne">Nombre d'appels pour <code>calcul</code> ?</p>
-        <p class="td-retour" data-si="11">On ne l'appelle jamais sur un arbre vide : une feuille s'arrête tout de suite.</p>
-        <div class="td-correction"><p><b>5</b> : un appel par nœud (×, +, 2, 3, 4) ; les feuilles ne lancent aucun appel.</p></div>
-      </section>
-      </div>
     </div>
   </div>
-  <p data-avec-suivant><b>Exemple résolu.</b> Les feuilles d'un arbre, de gauche à droite, se lisent dans l'ordre de n'importe quel parcours en profondeur : on écrit un nœud seulement si c'est une feuille.</p>
-  <section class="td-q" data-type="code" id="q17" data-fichier="feuilles.py" data-lignes="7">
-    <p class="td-consigne">Écris la fonction récursive <code>feuilles(a)</code>, qui renvoie la liste des feuilles de l'arbre <code>a</code>, de gauche à droite.</p>
-    <pre class="td-depart">
+  <p data-avec-suivant><b>Exemple résolu.</b> Les feuilles se lisent dans l'ordre d'un parcours en profondeur, en n'écrivant que les feuilles.</p>
+<section class="td-q" data-bonus data-type="code" id="q17" data-fichier="feuilles.py" data-lignes="7">
+  <p class="td-consigne">Écris la fonction récursive <code>feuilles(a)</code>, qui renvoie la liste des feuilles de l'arbre <code>a</code>, de gauche à droite.</p>
+  <pre class="td-depart">
 def feuilles(a):
     ...
 
 arbre7 = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))
 print(feuilles(arbre7))
 </pre>
-    <pre class="td-attendu">
+  <pre class="td-attendu">
 [1, 4, 9]</pre>
-    <script type="text/x-python" class="td-tests">
+  <script type="text/x-python" class="td-tests">
 assert 'feuilles' in feuilles.__code__.co_names, "La fonction doit être récursive : elle s'appelle elle-même sur les sous-arbres."
 assert feuilles(None) == [], "L'arbre vide n'a aucune feuille : que doit renvoyer feuilles(None) ?"
 assert feuilles(Noeud(1)) == [1], "Un nœud seul est une feuille : que doit renvoyer feuilles(Noeud(1)) ?"
@@ -455,10 +450,10 @@ assert feuilles(Noeud(1, Noeud(2), Noeud(3))) == [2, 3], "Une racine et deux feu
 assert feuilles(Noeud(1, None, Noeud(2, Noeud(3)))) == [3], "Un nœud qui n'a qu'un enfant n'est pas une feuille."
 assert feuilles(Noeud("I", Noeud("D", Noeud("B")), Noeud("E", Noeud("K", None, Noeud("C")), Noeud("Z")))) == ["B", "C", "Z"], "Essaie avec l'arbre I : écris ses feuilles à la main et compare."
 </script>
-    <p class="td-aide">Trois cas, comme <code>nb_feuilles</code> (feuille 2) : l'arbre vide, une feuille, les autres nœuds. Que renvoyer dans chaque cas, maintenant que c'est une liste ?</p>
-    <p class="td-aide">Pour un nœud qui n'est pas une feuille, comment mettre bout à bout les feuilles de gauche et celles de droite ?</p>
-    <div class="td-correction">
-      <pre class="td-code" data-verifier="correction">
+  <p class="td-aide">Trois cas, comme <code>nb_feuilles</code> (feuille 2) : l'arbre vide, une feuille, les autres nœuds. Que renvoyer dans chaque cas, maintenant que c'est une liste ?</p>
+  <p class="td-aide">Pour un nœud qui n'est pas une feuille, comment mettre bout à bout les feuilles de gauche et celles de droite ?</p>
+  <div class="td-correction">
+    <pre class="td-code" data-verifier="correction">
 def feuilles(a):
     if a is None:
         return []
@@ -468,20 +463,10 @@ def feuilles(a):
 
 arbre7 = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))
 print(feuilles(arbre7))</pre>
-      <p>La forme de <code>nb_feuilles</code>, avec des listes : <code>[]</code> au lieu de 0, <code>[a.valeur]</code> au lieu de 1, et <code>+</code> met les listes bout à bout, gauche d'abord.</p>
-    </div>
-  </section>
+    <p>La forme de <code>nb_feuilles</code>, avec des listes : <code>[]</code> au lieu de 0, <code>[a.valeur]</code> au lieu de 1, et <code>+</code> met les listes bout à bout, gauche d'abord.</p>
+  </div>
+</section>
 
-  <h2 class="td-partie">Je sais…</h2>
-  <ul class="td-criteres">
-    <li>donner les parcours préfixe, infixe, suffixe ;</li>
-    <li>donner le parcours en largeur ;</li>
-    <li>dérouler et compléter un parcours récursif ;</li>
-    <li>expliquer en une phrase le rôle de la file ;</li>
-    <li>retrouver un arbre à partir de deux parcours ;</li>
-    <li>écrire une fonction récursive qui renvoie une liste ;</li>
-    <li>calculer l'arbre d'un calcul.</li>
-  </ul>
   <p class="td-ecran-seul"><b>Suite :</b> <a href="../../td-bac-arbres/index.html">le TD type bac « Arbres binaires », feuille 1</a> ; puis <a href="../abr/index.html">l'arbre binaire de recherche, à la main</a>.</p>
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
   <footer class="td-pied">

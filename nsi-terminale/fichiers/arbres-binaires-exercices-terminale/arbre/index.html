@@ -114,7 +114,7 @@ def structure(a):
 
   </div>
 
-  <h2 class="td-partie">2. Des arbres dans la vie</h2>
+  <h2 class="td-partie">2. Un arbre dans un tournoi</h2>
   <p>Le tournoi de foot inter-classes est un arbre binaire : chaque case reliée à deux cases du dessous est un <b>match</b>, où l'on écrit l'équipe gagnante.</p>
   <div class="td-cote-a-cote" data-proportions="3/5">
     <div class="td-col">
@@ -135,32 +135,6 @@ def structure(a):
         <div class="td-correction"><p>De la finale à une équipe du départ : 3 arêtes, hauteur <b>3</b>. C'est aussi le nombre de matchs que joue l'équipe championne.</p></div>
       </section>
       </div>
-    </div>
-  </div>
-  <div class="td-cote-a-cote" data-proportions="1/2">
-    <div class="td-col">
-      <figure class="td-schema"><!--arbre:f1-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
-      <p><b>Exemple résolu.</b> Un calcul se range aussi dans un arbre binaire : chaque opération est un nœud, et ses deux enfants sont les deux nombres (ou les deux calculs) qu'elle combine. Les nombres sont les feuilles. On calcule d'abord le bas : 2 + 3 = 5, puis 5 × 4 = 20.</p>
-    </div>
-    <div class="td-col">
-      <section class="td-q" data-type="libre" id="qe1-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="40">
-        <p class="td-consigne">À ton tour : dessine l'arbre du calcul 2 + 3 × 4 (la multiplication se fait d'abord).</p>
-        <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
-      </section>
-      <section class="td-q" data-type="trous" id="qe1" data-support="ecran" data-largeur="4">
-        <p class="td-consigne">À ton tour : l'arbre du calcul 2 + 3 × 4 (la multiplication se fait d'abord). Complète.</p>
-        <pre class="td-code" data-langage="texte">
-racine : [[+]]
-enfants de la racine : [[2]] à gauche, [[×|*|x|X]] à droite
-enfants de × : [[3]] à gauche, [[4]] à droite</pre>
-        <p class="td-aide">Quelle opération fait-on en dernier ? Elle est en haut.</p>
-        <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="qe2" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-        <p class="td-consigne">La hauteur de cet arbre ?</p>
-        <p class="td-retour" data-si="3">Tu as compté des nœuds. La hauteur compte les arêtes.</p>
-        <div class="td-correction"><p>+ → × → 3 : <b>2</b> arêtes.</p></div>
-      </section>
     </div>
   </div>
 
@@ -199,7 +173,7 @@ E = Noeud("E", K, Z)
 I = Noeud("I", D, E)</pre>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="48">
+      <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="44">
         <p class="td-consigne">Dessine l'arbre <code>I</code> dans le cadre.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:i--><svg class="td-arbre" viewBox="0 0 252 186" width="252" height="186" role="img" aria-label="Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M126.0 132.0L162.0 154.0"/><path d="M198.0 82.0L126.0 104.0"/><path d="M198.0 82.0L234.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="234.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">B</text><text x="54.0" y="73.0" font-size="14">D</text><text x="162.0" y="173.0" font-size="14">C</text><text x="126.0" y="123.0" font-size="14">K</text><text x="234.0" y="123.0" font-size="14">Z</text><text x="198.0" y="73.0" font-size="14">E</text><text x="90.0" y="23.0" font-size="14">I</text></g></svg><!--/arbre--></figure></div>
       </section>
@@ -235,36 +209,10 @@ enfants de K : [[rien|None|vide|aucun|-|_|0]] à gauche, [[C|c]] à droite</pre>
     <p class="td-aide">De I à B : combien de pas, et de quel côté ?</p>
     <div class="td-correction"><p>B est l'enfant gauche de D, qui est l'enfant gauche de I : <code>I.gauche.gauche.valeur</code>.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q8b" data-comparer="code" data-reponse="None|none|rien|vide|l'arbre vide|arbre vide|None (arbre vide)|None (l'arbre vide)|None, l'arbre vide">
-    <p class="td-consigne">Que vaut <code>I.gauche.droit</code> ?</p>
-    <p class="td-retour" data-si="B">B est à gauche de D, pas à droite.</p>
-    <p class="td-aide">D a-t-il un enfant droit ?</p>
-    <div class="td-correction"><p><b><code>None</code></b> : D n'a pas d'enfant droit, son sous-arbre droit est vide. Écrire <code>I.gauche.droit.valeur</code> provoquerait l'erreur <code>AttributeError: 'NoneType' object has no attribute 'valeur'</code> : l'arbre vide n'a pas de valeur.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q9" data-reponse="7" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
-    <p class="td-consigne">La taille de l'arbre <code>I</code> ?</p>
-    <div class="td-correction"><p>7 nœuds : I, D, E, B, K, Z, C.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q9b" data-reponse="Z|&quot;Z&quot;">
-    <p class="td-consigne">Que vaut <code>I.droit.droit.valeur</code> ?</p>
-    <p class="td-retour" data-si="E">E, c'est <code>I.droit.valeur</code>. Il reste <code>.droit</code> à suivre.</p>
-    <div class="td-correction"><p><code>I.droit</code> est E, et l'enfant droit de E est Z : <b>"Z"</b>.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q10" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">La hauteur de l'arbre <code>I</code> ?</p>
-    <p class="td-retour" data-si="4">Tu as compté des nœuds. On compte les arêtes du plus long chemin.</p>
-    <p class="td-retour" data-si="2">As-tu regardé sous K ? Le plus long chemin descend jusqu'au nœud le plus bas.</p>
-    <div class="td-correction"><p>Le plus long chemin est I → E → K → C : <b>3</b> arêtes.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q11" data-comparer="liste" data-reponse="B C Z">
-    <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
-    <p class="td-retour" data-si="B K Z">K a un enfant (C) : ce n'est pas une feuille.</p>
-    <div class="td-correction"><p><b>B C Z</b> (sur le dessin, C est à droite sous K, donc entre B et Z).</p></div>
-  </section>
-  <p data-avec-suivant><b>Au bac</b>, on demande aussi de représenter le sous-arbre d'un nœud donné : le nœud et tous ses descendants.</p>
+  <p data-avec-suivant>Encore sur <code>I</code>. <b>Au bac</b>, on fait aussi représenter le sous-arbre d'un nœud (lui et ses descendants).</p>
   <div class="td-cote-a-cote" data-proportions="1/2">
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="40">
+      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="42">
         <p class="td-consigne">Dessine le sous-arbre droit (SAD) de <code>I</code>.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f1-sad-i--><svg class="td-arbre" viewBox="0 0 144 136" width="144" height="136" role="img" aria-label="Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 82.0L54.0 104.0"/><path d="M90.0 32.0L18.0 54.0"/><path d="M90.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="118.0" r="14"/><circle cx="18.0" cy="68.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="123.0" font-size="14">C</text><text x="18.0" y="73.0" font-size="14">K</text><text x="126.0" y="73.0" font-size="14">Z</text><text x="90.0" y="23.0" font-size="14">E</text></g></svg><!--/arbre--></figure></div>
       </section>
@@ -278,26 +226,31 @@ enfants de K : [[rien|None|vide|aucun|-|_|0]] à gauche, [[C|c]] à droite</pre>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
+      <section class="td-q" data-type="courte" id="q8b" data-comparer="code" data-reponse="None|none|rien|vide|l'arbre vide|arbre vide|None (arbre vide)|None (l'arbre vide)|None, l'arbre vide">
+        <p class="td-consigne">Que vaut <code>I.gauche.droit</code> ?</p>
+        <p class="td-retour" data-si="B">B est à gauche de D, pas à droite.</p>
+        <p class="td-aide">D a-t-il un enfant droit ?</p>
+        <div class="td-correction"><p><b><code>None</code></b> : D n'a pas d'enfant droit, son sous-arbre droit est vide. Écrire <code>I.gauche.droit.valeur</code> provoquerait l'erreur <code>AttributeError: 'NoneType' object has no attribute 'valeur'</code> : l'arbre vide n'a pas de valeur.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q9" data-reponse="7" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
+        <p class="td-consigne">La taille de l'arbre <code>I</code> ?</p>
+        <div class="td-correction"><p>7 nœuds : I, D, E, B, K, Z, C.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q10" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+        <p class="td-consigne">La hauteur de l'arbre <code>I</code> ?</p>
+        <p class="td-retour" data-si="4">Tu as compté des nœuds. On compte les arêtes du plus long chemin.</p>
+        <p class="td-retour" data-si="2">As-tu regardé sous K ? Le plus long chemin descend jusqu'au nœud le plus bas.</p>
+        <div class="td-correction"><p>Le plus long chemin est I → E → K → C : <b>3</b> arêtes.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q11" data-comparer="liste" data-reponse="B C Z">
+        <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
+        <p class="td-retour" data-si="B K Z">K a un enfant (C) : ce n'est pas une feuille.</p>
+        <div class="td-correction"><p><b>B C Z</b> (sur le dessin, C est à droite sous K, donc entre B et Z).</p></div>
+      </section>
       <section class="td-q" data-type="courte" id="q11c" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-        <p class="td-consigne">La hauteur de ce sous-arbre ?</p>
+        <p class="td-consigne">La hauteur du SAD de <code>I</code> ?</p>
         <p class="td-retour" data-si="3">3, c'est la hauteur de I tout entier. Le sous-arbre a pour racine E.</p>
         <div class="td-correction"><p>E → K → C : <b>2</b> arêtes, une de moins que <code>I</code>.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q11d" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
-        <p class="td-consigne">Sa taille ?</p>
-        <p class="td-retour" data-si="7">7, c'est la taille de I tout entier.</p>
-        <div class="td-correction"><p>E, K, Z, C : <b>4</b> nœuds. Avec le SAG (D, B : 2 nœuds) et la racine : 4 + 2 + 1 = 7.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q11e" data-reponse="K|&quot;K&quot;" data-avant="nœud|noeud|racine">
-        <p class="td-consigne">La racine du sous-arbre gauche (SAG) de E ?</p>
-        <p class="td-retour" data-si="Z">Z est l'enfant droit de E.</p>
-        <p class="td-retour" data-si="C">C est sous K : le sous-arbre gauche de E commence juste sous E.</p>
-        <div class="td-correction"><p><b>K</b> : l'enfant gauche de E. Le SAG de E est l'arbre de racine K, avec C à droite.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q11g" data-comparer="liste" data-reponse="C Z">
-        <p class="td-consigne">Les feuilles du SAD de <code>I</code>, de gauche à droite ?</p>
-        <p class="td-retour" data-si="K Z">K a un enfant (C) : ce n'est pas une feuille.</p>
-        <div class="td-correction"><p><b>C Z</b> : les feuilles du sous-arbre sont des feuilles de <code>I</code>.</p></div>
       </section>
       </div>
     </div>
@@ -312,32 +265,14 @@ enfants de K : [[rien|None|vide|aucun|-|_|0]] à gauche, [[C|c]] à droite</pre>
       <p><b>Exemple résolu.</b> L'arbre ci-contre s'écrit :</p>
       <pre class="td-code">
 a = Noeud(5, Noeud(3, Noeud(1)), Noeud(8))</pre>
-      <p>On écrit la racine, puis son sous-arbre gauche entier, puis son sous-arbre droit entier. Un enfant droit absent peut s'omettre : <code>Noeud(3, Noeud(1))</code>. Un enfant gauche absent s'écrit <code>None</code> : <code>Noeud(3, None, Noeud(1))</code> mettrait 1 à droite.</p>
-      <section class="td-q" data-type="courte" id="q12a" data-comparer="code" data-reponse="Noeud(3, None, Noeud(1))|Noeud(3, None, Noeud(1, None, None))|Noeud(3, g=None, d=Noeud(1))|Noeud(3, d=Noeud(1))|n = Noeud(3, None, Noeud(1))|a = Noeud(3, None, Noeud(1))|arbre = Noeud(3, None, Noeud(1))|n3 = Noeud(3, None, Noeud(1))">
-        <p class="td-consigne">Écris le nœud 3 qui a un seul enfant, 1, <b>à droite</b>.</p>
-        <p class="td-retour" data-si="Noeud(3, Noeud(1))|Noeud(3, Noeud(1), None)">Ici, 1 est à gauche : le deuxième paramètre est le sous-arbre gauche.</p>
-        <div class="td-correction"><p><code>Noeud(3, None, Noeud(1))</code> : le sous-arbre gauche est vide, il faut l'écrire.</p></div>
-      </section>
+      <p>La racine, puis tout le sous-arbre gauche, puis tout le droit. Un enfant droit absent s'omet : <code>Noeud(3, Noeud(1))</code> ; un enfant gauche absent s'écrit <code>None</code>.</p>
     </div>
   </div>
-  <section class="td-q" data-type="trous" id="q12b">
-    <p class="td-consigne">Complète pour écrire l'arbre <code>I</code> de la partie 3 en <b>une seule instruction</b>.</p>
-    <pre class="td-code">
-I = Noeud("I",
-          Noeud("D", Noeud("B")),
-          Noeud("E",
-                Noeud("[[K]]", [[None]], [[Noeud("C")|Noeud("C", None, None)|Noeud("C", None)]]),
-                [[Noeud("Z")|Noeud("Z", None, None)|Noeud("Z", None)]]))</pre>
-    <p class="td-aide">Quels sont les deux enfants de E ? Lequel des deux a lui-même un enfant ?</p>
-    <p class="td-aide">K n'a pas d'enfant gauche : que faut-il écrire à sa place ?</p>
-    <div class="td-correction">
-      <pre class="td-code">
-          Noeud("E",
-                Noeud("K", None, Noeud("C")),
-                Noeud("Z")))</pre>
-      <p>K a un enfant droit, C, et pas d'enfant gauche : <code>None</code> est obligatoire, sinon C passerait à gauche.</p>
-    </div>
-  </section>
+<section class="td-q" data-type="courte" id="q12a" data-comparer="code" data-reponse="Noeud(3, None, Noeud(1))|Noeud(3, None, Noeud(1, None, None))|Noeud(3, g=None, d=Noeud(1))|Noeud(3, d=Noeud(1))|n = Noeud(3, None, Noeud(1))|a = Noeud(3, None, Noeud(1))|arbre = Noeud(3, None, Noeud(1))|n3 = Noeud(3, None, Noeud(1))">
+  <p class="td-consigne">Écris le nœud 3 qui a un seul enfant, 1, <b>à droite</b>.</p>
+  <p class="td-retour" data-si="Noeud(3, Noeud(1))|Noeud(3, Noeud(1), None)">Ici, 1 est à gauche : le deuxième paramètre est le sous-arbre gauche.</p>
+  <div class="td-correction"><p><code>Noeud(3, None, Noeud(1))</code> : le sous-arbre gauche est vide, il faut l'écrire.</p></div>
+</section>
 
   <div class="td-cote-a-cote" data-proportions="1/4">
     <div class="td-col">
@@ -392,30 +327,19 @@ class Noeud:
     </div>
   </div>
 
-  <section class="td-q" data-type="erreur" id="q11f" data-cote="oui" data-fichier="lettres.py" data-ligne="3" data-reponse="print(I.gauche.gauche.valeur)">
-    <p class="td-consigne">Ce programme doit afficher la valeur de B. Trouve la ligne fausse et corrige-la.</p>
-    <pre class="td-code">
-D = Noeud("D", Noeud("B"), None)
-I = Noeud("I", D, Noeud("E"))
-print(I.gauche.droit.valeur)</pre>
-    <pre class="td-erreur">
-Traceback (most recent call last):
-  File "lettres.py", line 3, in &lt;module&gt;
-    print(I.gauche.droit.valeur)
-          ^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
-    <p class="td-aide">« 'NoneType' object has no attribute 'valeur' » : on a demandé la valeur de <code>None</code>, l'arbre vide. Lequel des sous-arbres suivis est vide ?</p>
-    <div class="td-correction">
-      <p>Ligne 3 : <code>print(I.gauche.gauche.valeur)</code>.</p>
-      <p><code>I.gauche</code> est D ; D n'a pas d'enfant droit : <code>I.gauche.droit</code> vaut <code>None</code>, qui n'a pas de valeur (<code>AttributeError</code>, « l'objet None n'a pas d'attribut valeur »). B est l'enfant <b>gauche</b> de D.</p>
-    </div>
-  </section>
 
   <h2 class="td-partie">5. La hauteur : l'encadrer, lire une convention</h2>
-  <div class="td-cote-a-cote" data-proportions="2/5">
+  <div class="td-cote-a-cote" data-proportions="1/2">
     <div class="td-col">
       <p><b>Exemple résolu.</b> Avec 3 nœuds, l'arbre le plus bas a une hauteur 1 (une racine et ses deux enfants) ; le plus haut est <b>filiforme</b>, une seule branche : hauteur 2.</p>
-      <figure class="td-schema"><!--arbre:f1-trois-a--><svg class="td-arbre" viewBox="0 0 108 76" width="108" height="76" role="img" aria-label="Trois nœuds : une racine et ses deux enfants. Hauteur 1."><title>Trois nœuds : une racine et ses deux enfants. Hauteur 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 44.0"/><path d="M54.0 32.0L90.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="58.0" r="14"/><circle cx="90.0" cy="58.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="63.0" font-size="14">2</text><text x="90.0" y="63.0" font-size="14">3</text><text x="54.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><!--arbre:f1-trois-b--><svg class="td-arbre" viewBox="0 0 108 116" width="108" height="116" role="img" aria-label="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2."><title>Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 72.0L18.0 84.0"/><path d="M90.0 32.0L54.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">3</text><text x="54.0" y="63.0" font-size="14">2</text><text x="90.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--></figure>
+      <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
+        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-a--><svg class="td-arbre" viewBox="0 0 108 94" width="108" height="94" role="img" aria-label="Trois nœuds : une racine et ses deux enfants. Hauteur 1."><title>Trois nœuds : une racine et ses deux enfants. Hauteur 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 62.0"/><path d="M54.0 32.0L90.0 62.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="76.0" r="14"/><circle cx="90.0" cy="76.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="81.0" font-size="14">2</text><text x="90.0" y="81.0" font-size="14">3</text><text x="54.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Le plus bas : une racine et ses deux enfants, hauteur 1.</figcaption></figure></div>
+        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-b--><svg class="td-arbre" viewBox="0 0 108 152" width="108" height="152" role="img" aria-label="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2."><title>Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 90.0L18.0 120.0"/><path d="M90.0 32.0L54.0 62.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="134.0" r="14"/><circle cx="54.0" cy="76.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="139.0" font-size="14">3</text><text x="54.0" y="81.0" font-size="14">2</text><text x="90.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Le plus haut, filiforme : hauteur 2.</figcaption></figure></div>
+      </div>
+      <section class="td-q" data-type="libre" id="q15d" data-lignes="3">
+        <p class="td-consigne">Justifie en une phrase : un arbre de 10 nœuds ne peut pas avoir une hauteur 2.</p>
+        <div class="td-correction"><p>Un arbre de hauteur 2 a au plus 1 + 2 + 4 = 7 nœuds : 10 nœuds n'y tiennent pas.</p></div>
+      </section>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
@@ -437,76 +361,143 @@ AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
     <p class="td-aide">Combien de nœuds au plus à la profondeur 3 ? Et au-dessus ?</p>
     <div class="td-correction"><p>1 + 2 + 4 + 8 = <b>15</b>. Chaque niveau peut avoir deux fois plus de nœuds que le précédent.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q15a" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud">
-    <p class="td-consigne">Le plus petit nombre de nœuds d'un arbre de hauteur 3 ?</p>
-    <p class="td-retour" data-si="3">Une hauteur 3, ce sont 3 arêtes sur le plus long chemin : combien de nœuds relient-elles ?</p>
-    <div class="td-correction"><p>Filiforme : 3 arêtes relient <b>4</b> nœuds. Un arbre de hauteur 3 a donc entre 4 et 15 nœuds.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q15e" data-reponse="31" data-unite="nœuds|noeuds|nœud|noeud">
-    <p class="td-consigne">Le plus grand nombre de nœuds d'un arbre de hauteur 4 ?</p>
-    <p class="td-retour" data-si="16">16, c'est seulement le dernier niveau. Ajoute les niveaux du dessus.</p>
-    <div class="td-correction"><p>1 + 2 + 4 + 8 + 16 = <b>31</b> : le niveau de profondeur 4 double encore le précédent.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q15b" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">Un arbre de 10 nœuds, sa plus petite hauteur possible ?</p>
-    <p class="td-retour" data-si="2">Un arbre de hauteur 2 a au plus 7 nœuds : il en manque 3.</p>
-    <p class="td-aide">Combien de nœuds au plus avec une hauteur 2 ? Avec une hauteur 3 ?</p>
-    <div class="td-correction"><p>Hauteur 2 : au plus 7 nœuds, trop peu. Hauteur 3 : jusqu'à 15 nœuds, 10 y tiennent. Au moins <b>3</b>.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q15c" data-reponse="9" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">Un arbre de 10 nœuds, sa plus grande hauteur possible ?</p>
-    <p class="td-retour" data-si="10">Tu as compté des nœuds. Combien d'arêtes relient 10 nœuds en une seule branche ?</p>
-    <div class="td-correction"><p>Filiforme : <b>9</b> arêtes (n − 1). La hauteur d'un arbre de 10 nœuds est donc entre 3 et 9.</p></div>
-  </section>
-
       </div>
-    </div>
-  </div>
-
-  <section class="td-q" data-type="libre" id="q15d" data-lignes="2">
-    <p class="td-consigne">Justifie en une phrase : un arbre de 10 nœuds ne peut pas avoir une hauteur 2.</p>
-    <div class="td-correction"><p>Un arbre de hauteur 2 a au plus 1 + 2 + 4 = 7 nœuds : 10 nœuds n'y tiennent pas.</p></div>
-  </section>
-  <p><b>Exemple résolu.</b> Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin : l'arbre des lettres a alors une hauteur 4 (A, B, E, G) au lieu de 3.</p>
-  <div class="td-cote-a-cote" data-proportions="2/5">
-    <div class="td-col">
-      <figure class="td-schema"><!--arbre:f1-conv--><svg class="td-arbre" viewBox="0 0 252 162" width="252" height="162" role="img" aria-label="L&#x27;arbre des lettres ; le plus long chemin, A, B, E, G, est en trait épais."><title>L&#x27;arbre des lettres ; le plus long chemin, A, B, E, G, est en trait épais.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 116.0L90.0 130.0"/><path d="M54.0 74.0L18.0 88.0"/><path d="M54.0 74.0L126.0 88.0"/><path d="M198.0 74.0L234.0 88.0"/><path d="M162.0 32.0L54.0 46.0"/><path d="M162.0 32.0L198.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="102.0" r="14"/><circle cx="90.0" cy="144.0" r="14" stroke-width="3.2"/><circle cx="126.0" cy="102.0" r="14" stroke-width="3.2"/><circle cx="54.0" cy="60.0" r="14" stroke-width="3.2"/><circle cx="234.0" cy="102.0" r="14"/><circle cx="198.0" cy="60.0" r="14"/><circle cx="162.0" cy="18.0" r="14" stroke-width="3.2"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="107.0" font-size="14">D</text><text x="90.0" y="149.0" font-size="14">G</text><text x="126.0" y="107.0" font-size="14">E</text><text x="54.0" y="65.0" font-size="14">B</text><text x="234.0" y="107.0" font-size="14">F</text><text x="198.0" y="65.0" font-size="14">C</text><text x="162.0" y="23.0" font-size="14">A</text></g></svg><!--/arbre--><figcaption>Le plus long chemin : A, B, E, G.</figcaption></figure>
-    </div>
-    <div class="td-col">
+      <p><b>Exemple résolu.</b> Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin : l'arbre des lettres (« À retenir ») a alors une hauteur 4 (A, B, E, G) au lieu de 3.</p>
       <div class="td-automatismes">
-  <section class="td-q" data-type="courte" id="q18" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
-    <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 ?</p>
-    <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
-    <div class="td-correction"><p>7, 3, 5, 4 : <b>4</b> nœuds sur le plus long chemin (3 arêtes, plus 1).</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q19" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
-    <p class="td-consigne">Avec cette convention, la hauteur de l'arbre <code>I</code> ?</p>
-    <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
-    <div class="td-correction"><p>Le plus long chemin, I → E → K → C, a 4 nœuds : hauteur <b>4</b> avec cette convention (3 avec celle du cours).</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q19b" data-reponse="7" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
-    <p class="td-consigne">Avec cette convention, la hauteur d'un arbre filiforme de 7 nœuds ?</p>
-    <p class="td-retour" data-si="6">6, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
-    <div class="td-correction"><p>Une seule branche de 7 nœuds : hauteur <b>7</b> avec cette convention (6 avec celle du cours).</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q19d" data-reponse="3" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
-    <p class="td-consigne">Avec cette convention, la hauteur de l'arbre du calcul (2 + 3) × 4 ?</p>
-    <p class="td-retour" data-si="2">2, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
-    <div class="td-correction"><p>× → + → 2 : <b>3</b> nœuds sur le plus long chemin.</p></div>
-  </section>
+      <section class="td-q" data-type="courte" id="q18" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
+        <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 ?</p>
+        <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+        <div class="td-correction"><p>7, 3, 5, 4 : <b>4</b> nœuds sur le plus long chemin (3 arêtes, plus 1).</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q19" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
+        <p class="td-consigne">Avec cette convention, la hauteur de l'arbre <code>I</code> ?</p>
+        <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+        <div class="td-correction"><p>Le plus long chemin, I → E → K → C, a 4 nœuds : hauteur <b>4</b> avec cette convention (3 avec celle du cours).</p></div>
+      </section>
       </div>
     </div>
   </div>
+
 
 
   <h2 class="td-partie">Je sais…</h2>
   <ul class="td-criteres">
     <li>repérer les feuilles ; mesurer taille, hauteur, profondeur ;</li>
-    <li>reconnaître un arbre binaire dans un tournoi, dans un calcul ;</li>
+    <li>reconnaître un arbre binaire dans un tournoi ;</li>
     <li>passer du code Python au dessin, et retour ;</li>
-    <li>représenter le sous-arbre d'un nœud ; corriger un accès à <code>None</code> ;</li>
+    <li>représenter le sous-arbre d'un nœud ;</li>
     <li>encadrer la hauteur ; lire une convention.</li>
   </ul>
+  <h2 class="td-partie">★ Pour aller plus loin</h2>
+  <p>Tu as fini la feuille : bravo. Ces exercices sont en plus, marqués ★. Tu peux t'arrêter avant ; ils ne comptent pas contre toi.</p>
+  <div class="td-cote-a-cote" data-proportions="1/2">
+    <div class="td-col">
+      <figure class="td-schema"><!--arbre:f1-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
+      <p><b>Exemple résolu.</b> Un calcul se range aussi dans un arbre binaire : chaque opération est un nœud, et ses deux enfants sont les deux nombres (ou les deux calculs) qu'elle combine. Les nombres sont les feuilles. On calcule d'abord le bas : 2 + 3 = 5, puis 5 × 4 = 20.</p>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-bonus data-type="libre" id="qe1-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="32">
+        <p class="td-consigne">À ton tour : dessine l'arbre du calcul 2 + 3 × 4 (la multiplication se fait d'abord).</p>
+        <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
+      </section>
+      <section class="td-q" data-bonus data-type="trous" id="qe1" data-support="ecran" data-largeur="4">
+        <p class="td-consigne">À ton tour : l'arbre du calcul 2 + 3 × 4 (la multiplication se fait d'abord). Complète.</p>
+        <pre class="td-code" data-langage="texte">
+racine : [[+]]
+enfants de la racine : [[2]] à gauche, [[×|*|x|X]] à droite
+enfants de × : [[3]] à gauche, [[4]] à droite</pre>
+        <p class="td-aide">Quelle opération fait-on en dernier ? Elle est en haut.</p>
+        <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
+      </section>
+      <section class="td-q" data-bonus data-type="courte" id="qe2" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+        <p class="td-consigne">La hauteur de cet arbre ?</p>
+        <p class="td-retour" data-si="3">Tu as compté des nœuds. La hauteur compte les arêtes.</p>
+        <div class="td-correction"><p>+ → × → 3 : <b>2</b> arêtes.</p></div>
+      </section>
+    </div>
+  </div>
+<section class="td-q" data-bonus data-type="trous" id="q12b">
+  <p class="td-consigne">Complète pour écrire l'arbre <code>I</code> de la partie 3 en <b>une seule instruction</b>.</p>
+  <pre class="td-code">
+I = Noeud("I",
+          Noeud("D", Noeud("B")),
+          Noeud("E",
+                Noeud("[[K]]", [[None]], [[Noeud("C")|Noeud("C", None, None)|Noeud("C", None)]]),
+                [[Noeud("Z")|Noeud("Z", None, None)|Noeud("Z", None)]]))</pre>
+  <p class="td-aide">Quels sont les deux enfants de E ? Lequel des deux a lui-même un enfant ?</p>
+  <p class="td-aide">K n'a pas d'enfant gauche : que faut-il écrire à sa place ?</p>
+  <div class="td-correction">
+    <pre class="td-code">
+          Noeud("E",
+                Noeud("K", None, Noeud("C")),
+                Noeud("Z")))</pre>
+    <p>K a un enfant droit, C, et pas d'enfant gauche : <code>None</code> est obligatoire, sinon C passerait à gauche.</p>
+  </div>
+</section>
+  <section class="td-q" data-bonus data-type="erreur" id="q11f" data-cote="oui" data-fichier="lettres.py" data-ligne="3" data-reponse="print(I.gauche.gauche.valeur)">
+    <p class="td-consigne">Ce programme doit afficher la valeur de B. Trouve la ligne fausse et corrige-la.</p>
+    <pre class="td-code">
+D = Noeud("D", Noeud("B"), None)
+I = Noeud("I", D, Noeud("E"))
+print(I.gauche.droit.valeur)</pre>
+    <pre class="td-erreur">
+Traceback (most recent call last):
+  File "lettres.py", line 3, in &lt;module&gt;
+    print(I.gauche.droit.valeur)
+          ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
+    <p class="td-aide">« 'NoneType' object has no attribute 'valeur' » : on a demandé la valeur de <code>None</code>, l'arbre vide. Lequel des sous-arbres suivis est vide ?</p>
+    <div class="td-correction">
+      <p>Ligne 3 : <code>print(I.gauche.gauche.valeur)</code>.</p>
+      <p><code>I.gauche</code> est D ; D n'a pas d'enfant droit : <code>I.gauche.droit</code> vaut <code>None</code>, qui n'a pas de valeur (<code>AttributeError</code>, « l'objet None n'a pas d'attribut valeur »). B est l'enfant <b>gauche</b> de D.</p>
+    </div>
+  </section>
+  <p data-avec-suivant>Encore sur l'arbre <code>I</code>, puis sur la hauteur et sa convention.</p>
+  <div class="td-automatismes">
+    <section class="td-q" data-bonus data-type="courte" id="q9b" data-reponse="Z|&quot;Z&quot;">
+      <p class="td-consigne">Que vaut <code>I.droit.droit.valeur</code> ?</p>
+      <p class="td-retour" data-si="E">E, c'est <code>I.droit.valeur</code>. Il reste <code>.droit</code> à suivre.</p>
+      <div class="td-correction"><p><code>I.droit</code> est E, et l'enfant droit de E est Z : <b>"Z"</b>.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q11e" data-reponse="K|&quot;K&quot;" data-avant="nœud|noeud|racine">
+      <p class="td-consigne">La racine du SAG de E (arbre <code>I</code>) ?</p>
+      <p class="td-retour" data-si="Z">Z est l'enfant droit de E.</p>
+      <p class="td-retour" data-si="C">C est sous K : le sous-arbre gauche de E commence juste sous E.</p>
+      <div class="td-correction"><p><b>K</b> : l'enfant gauche de E. Le SAG de E est l'arbre de racine K, avec C à droite.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q11g" data-comparer="liste" data-reponse="C Z">
+      <p class="td-consigne">Les feuilles du SAD de <code>I</code>, de gauche à droite ?</p>
+      <p class="td-retour" data-si="K Z">K a un enfant (C) : ce n'est pas une feuille.</p>
+      <div class="td-correction"><p><b>C Z</b> : les feuilles du sous-arbre sont des feuilles de <code>I</code>.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q15a" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud">
+      <p class="td-consigne">Le plus petit nombre de nœuds d'un arbre de hauteur 3 ?</p>
+      <p class="td-retour" data-si="3">Une hauteur 3, ce sont 3 arêtes sur le plus long chemin : combien de nœuds relient-elles ?</p>
+      <div class="td-correction"><p>Filiforme : 3 arêtes relient <b>4</b> nœuds. Un arbre de hauteur 3 a donc entre 4 et 15 nœuds.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q15e" data-reponse="31" data-unite="nœuds|noeuds|nœud|noeud">
+      <p class="td-consigne">Le plus grand nombre de nœuds d'un arbre de hauteur 4 ?</p>
+      <p class="td-retour" data-si="16">16, c'est seulement le dernier niveau. Ajoute les niveaux du dessus.</p>
+      <div class="td-correction"><p>1 + 2 + 4 + 8 + 16 = <b>31</b> : le niveau de profondeur 4 double encore le précédent.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q15b" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+      <p class="td-consigne">Un arbre de 10 nœuds, sa plus petite hauteur possible ?</p>
+      <p class="td-retour" data-si="2">Un arbre de hauteur 2 a au plus 7 nœuds : il en manque 3.</p>
+      <p class="td-aide">Combien de nœuds au plus avec une hauteur 2 ? Avec une hauteur 3 ?</p>
+      <div class="td-correction"><p>Hauteur 2 : au plus 7 nœuds, trop peu. Hauteur 3 : jusqu'à 15 nœuds, 10 y tiennent. Au moins <b>3</b>.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q15c" data-reponse="9" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+      <p class="td-consigne">Un arbre de 10 nœuds, sa plus grande hauteur possible ?</p>
+      <p class="td-retour" data-si="10">Tu as compté des nœuds. Combien d'arêtes relient 10 nœuds en une seule branche ?</p>
+      <div class="td-correction"><p>Filiforme : <b>9</b> arêtes (n − 1). La hauteur d'un arbre de 10 nœuds est donc entre 3 et 9.</p></div>
+    </section>
+    <section class="td-q" data-bonus data-type="courte" id="q19d" data-reponse="3" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
+      <p class="td-consigne">Avec cette convention, la hauteur de l'arbre du calcul (2 + 3) × 4 ?</p>
+      <p class="td-retour" data-si="2">2, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+      <div class="td-correction"><p>× → + → 2 : <b>3</b> nœuds sur le plus long chemin.</p></div>
+    </section>
+  </div>
+
   <p class="td-ecran-seul"><b>Suite :</b> <a href="feuille-2.html">feuille 2, un arbre est récursif</a>.</p>
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
   <footer class="td-pied">

@@ -260,6 +260,7 @@ FIGURES = {
                               notes=[('A', 'racine', 'd')],
                               titre="Arbre des lettres, annoté : racine A ; B et C à la profondeur 1 ; D, E et F à la profondeur 2 ; G, enfant gauche de E, à la profondeur 3. Feuilles : D, G et F. Le sous-arbre gauche de A est encadré : B, D, E et G. C a seulement un enfant droit, F."),
     'r1': lambda: svg(R1),
+    'f1-conv-p': lambda: svg(R1, dx=24, dy=20, gras=['A', 'B', 'E', 'G'], titre="L'arbre des lettres ; le plus long chemin, A, B, E, G, est en trait épais."),
     'f1-conv': lambda: svg(R1, dy=42, gras=['A', 'B', 'E', 'G'], titre="L'arbre des lettres ; le plus long chemin, A, B, E, G, est en trait épais."),
     'r2': lambda: svg(R2),
     'f1-r2-p': lambda: svg(R2, dx=24, dy=40),
@@ -270,8 +271,8 @@ FIGURES = {
     'f1-calcul-b': lambda: svg('+(2,×(3,4))', titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f1-dessin': lambda: svg('5(3(1,_),8)'),
     'f1-cinq': lambda: ''.join(svg(x, dx=24, dy=34, titre=f"Arbre de 3 nœuds, forme {k + 1} sur 5.") for k, x in enumerate(['•(•,•)', '•(•(•,_),_)', '•(•(_,•),_)', '•(_,•(•,_))', '•(_,•(_,•))'])),
-    'f1-trois-a': lambda: svg('1(2,3)', dy=40, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
-    'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=40, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
+    'f1-trois-a': lambda: svg('1(2,3)', dy=58, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
+    'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=58, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
@@ -310,7 +311,7 @@ FIGURES = {
         ('50(30(20,40),70)', "Étape 5 : 40 à droite de 30.")]),
     'f4-prenoms': lambda: prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
         "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite."),
-    'f4-filiforme': lambda: svg('1(_,3(_,4(_,6)))', dx=26, dy=34, titre="Début de l'ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche."),
+    'f4-filiforme': lambda: svg('1(_,3(_,4(_,6)))', dx=26, dy=28, titre="Début de l'ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche."),
     # F5
     'f5-retenir': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
     'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dx=40, dy=60),
