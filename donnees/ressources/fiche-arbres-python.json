@@ -2,10 +2,10 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "fiche-arbres-python",
   "titre": "Les arbres binaires",
-  "accroche": "Fiche de révision : vocabulaire, représentation en Python, taille et hauteur récursives, et les quatre parcours d'un arbre binaire.",
-  "resume": "Fiche A4 : vocabulaire (racine, feuille, taille, hauteur), un arbre binaire en Python, taille et hauteur récursives, parcours préfixe, infixe, suffixe et en largeur.",
-  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, un exemple de code avec son affichage, les erreurs fréquentes, ce qu'il faut retenir et un exercice éclair.\nElle couvre le vocabulaire (racine, nœud, feuille, sous-arbre, taille, hauteur), un arbre binaire en Python, le calcul récursif de la taille et de la hauteur, et les parcours préfixe, infixe, suffixe et en largeur sur un exemple.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication, et la réponse de l'exercice éclair est repliée en ligne, imprimée à l'envers sur papier.",
-  "objectif": "Utiliser le vocabulaire des arbres binaires, en représenter un en Python et le parcourir de quatre façons.",
+  "accroche": "Fiche de révision : la définition récursive d'un arbre binaire, son vocabulaire, la taille et la hauteur récursives, les quatre parcours, l'ABR en bref et quatre automatismes corrigés.",
+  "resume": "Fiche A4 : définition récursive, vocabulaire sur un arbre dessiné (racine, feuille, sous-arbres, taille, hauteur, profondeur), taille et hauteur récursives déroulées, les quatre parcours, l'ABR en bref, quatre automatismes corrigés.",
+  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, le vocabulaire lu sur un arbre dessiné, un exemple de code avec le déroulé de la taille et de la hauteur dans un tableau, les quatre parcours, l'ABR en bref, les erreurs fréquentes, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la définition récursive d'un arbre binaire (vide, ou un nœud et deux sous-arbres), le vocabulaire (racine, feuille, nœud interne, sous-arbre, profondeur, taille, hauteur et sa convention, encadrement de la hauteur), un arbre binaire en Python, le calcul récursif de la taille et de la hauteur sur un même patron, les parcours préfixe, infixe, suffixe et en largeur sur le même arbre, et l'ABR en bref (le code est dans la fiche des ABR). Elle rappelle aussi les formes des sujets du bac (« fils », « SAG », « SAD », « étiquette »).\n« Je m'entraîne » : quatre automatismes numérotés sur un ABR dessiné (hauteur, parcours préfixe, place d'une clé, propriété d'un ABR). Les réponses sont repliées en ligne et imprimées à l'envers en bas de page.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
+  "objectif": "Définir un arbre binaire récursivement, utiliser son vocabulaire, écrire la taille, la hauteur et les parcours sur un même patron récursif.",
   "enseignements": ["nsi"],
   "niveaux": ["terminale"],
   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
@@ -16,15 +16,19 @@
     { "nom": "Babash - NSI Tani Malandi", "role": "auteur" }
   ],
   "licence": "CC BY-SA 4.0",
-  "credits": "Fiches FichesNSI. Générateur développé avec l'aide de l'IA (Cursor), images de fond générées par IA ; polices Lato, Orbitron et Fira Code (SIL OFL), coloration du code par highlight.js (BSD 3-Clause).",
+  "credits": "Fiches NSI (dépôt fiches-nsi). Générateur développé avec l'aide de l'IA (Cursor), images de fond générées par IA ; polices Lato, Orbitron et Fira Code (SIL OFL), coloration du code par highlight.js (BSD 3-Clause).",
   "langages": ["python"],
   "notions": {
-    "travaillees": ["donnees.arbre", "algo.arbre"],
-    "prerequises": ["donnees.tableau", "prog.recursivite", "donnees.file"]
+    "travaillees": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre", "prog.recursivite"],
+    "prerequises": ["donnees.tableau", "donnees.file"]
   },
   "mots_cles": ["arbre", "arbre binaire", "nœud", "racine", "feuille", "sous-arbre", "taille", "hauteur", "profondeur", "parcours", "préfixe", "infixe", "suffixe", "largeur", "fiche de révision", "A4"],
   "liees": [
-    { "ressource": "fiche-graphes-python", "relation": "voir-aussi" }
+    { "ressource": "fiche-abr", "relation": "voir-aussi" },
+    { "ressource": "fiche-recursivite", "relation": "voir-aussi" },
+    { "ressource": "fiche-graphes-python", "relation": "voir-aussi" },
+    { "ressource": "quizznsi-arbres-binaires", "relation": "voir-aussi" },
+    { "ressource": "td-bac-arbres", "relation": "voir-aussi" }
   ],
   "donnees_eleves": {
     "collecte": false
@@ -32,8 +36,11 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-12",
-    "modification": "2026-11-18"
+    "modification": "2026-11-30"
   },
+  "notes": [
+    { "date": "2026-11-30", "texte": "Mise à jour d'après content/arbres.md de FichesNSI (main cac4759) : définition récursive, convention de hauteur, quatre parcours dont le code infixe, ABR en bref, section « Je m'entraîne » (4 automatismes, réponses repliées) à la place de l'exercice éclair ; la récursivité passe de prérequise à travaillée, l'ABR est ajouté ; liens vers les fiches des ABR et de la récursivité, le cours-quiz et le TD type bac." }
+  ],
   "documents": [
     {
       "role": "page",
