@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arbres de recherche : TD en ligne</title>
-  <meta name="description" content="TD en ligne, auto-correctif : Arbres de recherche (Tle NSI, Arbres binaires de recherche).">
+  <title>Arbre de recherche : TD en ligne</title>
+  <meta name="description" content="TD en ligne auto-correctif : Arbre de recherche (Tle NSI, Arbres binaires de recherche).">
   <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
@@ -19,258 +19,254 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="tle-td-abr" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="tle-abr-main" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
-    <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
+    <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
          QR code du cours-quiz à droite (absent si le chapitre n'a pas de cours-quiz).
          Le margouillat est caché à une place qui dépend de l'identifiant (data-cachette). -->
-    <div class="td-bandeau" data-bandeau="3">
-      <div class="td-bandeau-decor" aria-hidden="true"></div>
+    <div class="td-bandeau" data-bandeau="1">
+      <div class="td-bandeau-decor" aria-hidden="true"><span class="td-margouillat" data-cachette="b2" style="--x:55.12%;--y:83.04%;--r:-84deg;--l:3.08%;--s:-1"></span></div>
       <div class="td-bandeau-texte">
         <p class="td-sur-titre"><span class="td-puce">TD</span> <span class="td-niveau">Tle NSI</span> <span aria-hidden="true">·</span> <span class="td-chapitre">Arbres binaires de recherche</span></p>
-        <h1>Arbres de recherche</h1>
-        <p class="td-accroche">Dessiner, insérer, chercher</p>
+        <h1>Arbre de recherche</h1>
+        <p class="td-accroche">Chercher, insérer</p>
       </div>
       <a class="td-qr" href="https://babash.github.io/quizz-nsi/revision.html?cours=abr" aria-label="Le cours-quiz du chapitre (QR code)"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h1v1h-1zM18 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h6v1h-6zM17 1h2v1h-2zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM18 2h2v1h-2zM21 2h1v1h-1zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h2v1h-2zM22 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM15 5h3v1h-3zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h2v1h-2zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h3v1h-3zM23 8h1v1h-1zM26 8h5v1h-5zM1 9h3v1h-3zM8 9h3v1h-3zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM4 10h3v1h-3zM8 10h5v1h-5zM15 10h4v1h-4zM20 10h3v1h-3zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM10 11h3v1h-3zM14 11h2v1h-2zM20 11h2v1h-2zM24 11h2v1h-2zM28 11h5v1h-5zM0 12h4v1h-4zM6 12h1v1h-1zM8 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h5v1h-5zM19 13h2v1h-2zM23 13h4v1h-4zM31 13h2v1h-2zM0 14h1v1h-1zM6 14h3v1h-3zM13 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h8v1h-8zM2 15h2v1h-2zM5 15h1v1h-1zM7 15h5v1h-5zM13 15h1v1h-1zM16 15h1v1h-1zM19 15h3v1h-3zM23 15h1v1h-1zM25 15h2v1h-2zM30 15h1v1h-1zM1 16h1v1h-1zM5 16h2v1h-2zM11 16h4v1h-4zM17 16h1v1h-1zM19 16h2v1h-2zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h2v1h-2zM12 17h2v1h-2zM16 17h5v1h-5zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM2 18h3v1h-3zM6 18h4v1h-4zM12 18h5v1h-5zM21 18h2v1h-2zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM21 19h10v1h-10zM32 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h4v1h-4zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h6v1h-6zM8 21h4v1h-4zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM6 22h1v1h-1zM8 22h3v1h-3zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM8 23h1v1h-1zM19 23h1v1h-1zM21 23h3v1h-3zM26 23h1v1h-1zM29 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h2v1h-2zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h4v1h-4zM22 24h8v1h-8zM32 24h1v1h-1zM8 25h7v1h-7zM16 25h1v1h-1zM18 25h3v1h-3zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM11 26h1v1h-1zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h3v1h-3zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM16 29h5v1h-5zM22 29h4v1h-4zM28 29h1v1h-1zM30 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM13 30h3v1h-3zM17 30h1v1h-1zM20 30h2v1h-2zM24 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h2v1h-2zM19 31h4v1h-4zM26 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM13 32h5v1h-5zM19 32h2v1h-2zM22 32h4v1h-4zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#121016"/></svg><span>Cours-quiz</span></a>
     </div>
     <!-- sur papier seulement (la feuille se rend à l'enseignant·e) ; la page en ligne ne demande rien -->
     <p class="td-nom td-papier-seul" aria-hidden="true"><span>Nom et prénom :</span><span>Classe :</span></p>
 
-    <!-- OBJECTIF ET CRITÈRES DE RÉUSSITE -->
     <div class="td-objectifs">
-      <p class="td-objectif"><b>Objectif :</b> lire et construire un arbre binaire écrit en listes Python, puis compléter les algorithmes d'insertion et de recherche dans un arbre binaire de recherche (ABR).</p>
-      <p><b>Je sais :</b></p>
-      <ul class="td-criteres">
-        <li>dessiner un arbre à partir de son écriture en listes ;</li>
-        <li>dire si un arbre est un ABR ;</li>
-        <li>faire le parcours infixe d'un ABR ;</li>
-        <li>insérer un élément dans un ABR, avec une boucle ;</li>
-        <li>chercher un élément dans un ABR, de façon récursive.</li>
-      </ul>
-      <p class="td-duree">55 minutes · 8 questions · seul·e ou en binôme</p>
+      <p class="td-objectif"><b>Objectif :</b> reconnaître un arbre binaire de recherche (ABR), y chercher et y insérer une clé à la main, et relier le coût d'une recherche à la hauteur.</p>
+      <p><b>Dans la séance :</b> avant, le cours-quiz « Arbres binaires de recherche » (QR code) ; toute la feuille sur papier, puis on vérifie en ligne ; ensuite, la feuille 2 (l'ABR en Python).</p>
+      <p class="td-duree">40 à 45 minutes · 26 questions · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
-  <h2 class="td-partie">1. Un arbre en listes Python</h2>
-
-  <p>On peut écrire un arbre binaire en Python avec des listes : chaque nœud est une liste qui contient <b>sa valeur</b>, <b>son sous-arbre gauche</b> et <b>son sous-arbre droit</b>. Un sous-arbre vide s'écrit <code>None</code>. Par exemple :</p>
-  <pre class="td-code">
-arbre = [20,
-            [7,
-                [4,
-                    [2, None, None],
-                    None],
-                [15,
-                    None,
-                    [17, None, None]]],
-            [53,
-                [46,
-                    [29, None, None],
-                    None],
-                [80,
-                    [74, None, None],
-                    None]]]</pre>
-  <p>donne l'arbre :</p>
-  <figure class="td-schema"><svg class="td-arbre" viewBox="0 0 362 192" width="362" role="img" aria-label="Arbre de racine 20. Enfants de 20 : 7 à gauche, 53 à droite. Enfants de 7 : 4 et 15. 4 a 2 à gauche. 15 a 17 à droite. Enfants de 53 : 46 et 80. 46 a 29 à gauche. 80 a 74 à gauche."><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M53.0 128.0L21.0 148.0"/><path d="M117.0 128.0L149.0 148.0"/><path d="M85.0 80.0L53.0 100.0"/><path d="M85.0 80.0L117.0 100.0"/><path d="M245.0 128.0L213.0 148.0"/><path d="M341.0 128.0L309.0 148.0"/><path d="M277.0 80.0L245.0 100.0"/><path d="M277.0 80.0L341.0 100.0"/><path d="M181.0 32.0L85.0 52.0"/><path d="M181.0 32.0L277.0 52.0"/><circle cx="21.0" cy="162.0" r="14"/><circle cx="53.0" cy="114.0" r="14"/><circle cx="85.0" cy="66.0" r="14"/><circle cx="117.0" cy="114.0" r="14"/><circle cx="149.0" cy="162.0" r="14"/><circle cx="181.0" cy="18.0" r="14"/><circle cx="213.0" cy="162.0" r="14"/><circle cx="245.0" cy="114.0" r="14"/><circle cx="277.0" cy="66.0" r="14"/><circle cx="309.0" cy="162.0" r="14"/><circle cx="341.0" cy="114.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="21.0" y="167.0">2</text><text x="53.0" y="119.0">4</text><text x="85.0" y="71.0">7</text><text x="117.0" y="119.0">15</text><text x="149.0" y="167.0">17</text><text x="181.0" y="23.0">20</text><text x="213.0" y="167.0">29</text><text x="245.0" y="119.0">46</text><text x="277.0" y="71.0">53</text><text x="309.0" y="167.0">74</text><text x="341.0" y="119.0">80</text></g></svg></figure>
-  <p>Dans toute la suite, on garde cette représentation des arbres.</p>
-
-  <h2 class="td-partie">2. Dessinons</h2>
-
-  <p>On étudie l'arbre suivant :</p>
-  <pre class="td-code">
-arbre = [8, [3, [1, None, None], [6, [4, None, None], [7, None, None]]],
-         [10, None, [14, [13, None, None], None]]]</pre>
-
-  <!-- en ligne : on vérifie le dessin nœud par nœud ; sur papier : on dessine -->
-  <section class="td-q" data-type="trous" id="q1" data-support="ecran">
-    <p class="td-consigne">Pour dessiner cet arbre, donne la racine, puis les deux enfants de chaque nœud (écris <code>None</code> s'il n'y a pas d'enfant).</p>
-    <pre class="td-code">
-racine = [[8]]
-enfants_de_8 = ([[3]], [[10]])
-enfants_de_3 = ([[1]], [[6]])
-enfants_de_6 = ([[4]], [[7]])
-enfants_de_10 = ([[None|none|aucun|rien]], [[14]])
-enfants_de_14 = ([[13]], [[None|none|aucun|rien]])</pre>
-    <p class="td-aide">La première valeur d'une liste est le nœud ; la deuxième est le sous-arbre gauche ; la troisième, le sous-arbre droit.</p>
-    <p class="td-aide">Dans <code>[10, None, [14, …]]</code>, le sous-arbre gauche de 10 est <code>None</code> : 10 n'a qu'un enfant, à droite.</p>
-    <div class="td-correction">
-      <figure class="td-schema"><svg class="td-arbre" viewBox="0 0 298 192" width="298" role="img" aria-label="Arbre de racine 8. Enfants de 8 : 3 à gauche, 10 à droite. Enfants de 3 : 1 et 6. Enfants de 6 : 4 et 7. 10 a seulement 14 à droite. 14 a seulement 13 à gauche."><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M117.0 128.0L85.0 148.0"/><path d="M117.0 128.0L149.0 148.0"/><path d="M53.0 80.0L21.0 100.0"/><path d="M53.0 80.0L117.0 100.0"/><path d="M277.0 128.0L245.0 148.0"/><path d="M213.0 80.0L277.0 100.0"/><path d="M181.0 32.0L53.0 52.0"/><path d="M181.0 32.0L213.0 52.0"/><circle cx="21.0" cy="114.0" r="14"/><circle cx="53.0" cy="66.0" r="14"/><circle cx="85.0" cy="162.0" r="14"/><circle cx="117.0" cy="114.0" r="14"/><circle cx="149.0" cy="162.0" r="14"/><circle cx="181.0" cy="18.0" r="14"/><circle cx="213.0" cy="66.0" r="14"/><circle cx="245.0" cy="162.0" r="14"/><circle cx="277.0" cy="114.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="21.0" y="119.0">1</text><text x="53.0" y="71.0">3</text><text x="85.0" y="167.0">4</text><text x="117.0" y="119.0">6</text><text x="149.0" y="167.0">7</text><text x="181.0" y="23.0">8</text><text x="213.0" y="71.0">10</text><text x="245.0" y="167.0">13</text><text x="277.0" y="119.0">14</text></g></svg></figure>
-      <p>10 n'a pas d'enfant gauche, et 14 n'a pas d'enfant droit.</p>
-    </div>
+  <section class="td-memo td-retenir">
+    <h2>À retenir</h2>
+    <p>Un <b>arbre binaire de recherche</b> (ABR) est un arbre binaire où, pour <b>chaque</b> nœud, les clés de <b>tout</b> son sous-arbre gauche sont <b>plus petites</b> que la sienne, celles de <b>tout</b> son sous-arbre droit <b>plus grandes</b> (clés toutes différentes).</p>
+    <p>Son parcours <b>infixe</b> donne les clés <b>dans l'ordre croissant</b>.</p>
+    <p><b>Rechercher</b> : on compare à la racine ; égale : trouvée ; plus petite : à gauche ; plus grande : à droite ; arbre vide : absente. On ne descend que d'<b>un seul côté</b>.</p>
+    <p><b>Insérer</b> : la même descente ; la clé devient une <b>nouvelle feuille</b>, là où la recherche s'arrête.</p>
+    <figure class="td-schema"><!--arbre:f4-retenir--><svg class="td-arbre" viewBox="0 0 216 160" width="216" height="160" role="img" aria-label="L&#x27;ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."><title>L&#x27;ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"><rect x="-1.0" y="49.0" width="110.0" height="88.0" rx="10"/><rect x="143.0" y="49.0" width="74.0" height="88.0" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">9</text><text x="54.0" y="73.0" font-size="14">5</text><text x="162.0" y="123.0" font-size="14">15</text><text x="198.0" y="73.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text><text x="54.0" y="153.0" font-weight="400">clés &lt; 12</text><text x="180.0" y="153.0" font-weight="400">clés &gt; 12</text><text x="126.0" y="-2.0" text-anchor="middle" font-weight="400" font-style="italic">racine</text></g></svg><!--/arbre--><!--arbre:f4-pas-abr--><svg class="td-arbre" viewBox="0 0 180 156" width="180" height="156" role="img" aria-label="Pas un ABR : Arbre binaire de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfant gauche 2 et pour enfant droit 14."><title>Pas un ABR : Arbre binaire de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfant gauche 2 et pour enfant droit 14.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 102.0L18.0 124.0"/><path d="M54.0 102.0L90.0 124.0"/><path d="M126.0 52.0L54.0 74.0"/><path d="M126.0 52.0L162.0 74.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="138.0" r="14"/><circle cx="90.0" cy="138.0" r="14"/><circle cx="54.0" cy="88.0" r="14"/><circle cx="162.0" cy="88.0" r="14"/><circle cx="126.0" cy="38.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="143.0" font-size="14">2</text><text x="90.0" y="143.0" font-size="14">14</text><text x="54.0" y="93.0" font-size="14">5</text><text x="162.0" y="93.0" font-size="14">18</text><text x="126.0" y="43.0" font-size="14">12</text><text x="2" y="15" text-anchor="start">Pas un ABR</text></g></svg><!--/arbre--><figcaption>À gauche, l'ABR 12 (infixe 2 5 9 12 15 18). À droite, un arbre qui <b>n'est pas</b> un ABR.</figcaption></figure>
+  </section>
+  <section class="td-memo td-retenir" data-support="papier">
+    <h2>À retenir</h2>
+    <p>Un <b>arbre binaire de recherche</b> (ABR) est un arbre binaire où, pour <b>chaque</b> nœud, les clés de <b>tout</b> son sous-arbre gauche sont <b>plus petites</b> que la sienne, celles de <b>tout</b> son sous-arbre droit <b>plus grandes</b> (clés toutes différentes).</p>
+    <p>Son parcours <b>infixe</b> donne les clés <b>dans l'ordre croissant</b>.</p>
+    <p><b>Rechercher</b> : on compare à la racine ; égale : trouvée ; plus petite : à gauche ; plus grande : à droite ; arbre vide : absente. On ne descend que d'<b>un seul côté</b>.</p>
+    <p><b>Insérer</b> : la même descente ; la clé devient une <b>nouvelle feuille</b>, là où la recherche s'arrête.</p>
+    <figure class="td-schema"><!--arbre:f4-retenir--><svg class="td-arbre" viewBox="0 0 216 160" width="216" height="160" role="img" aria-label="L&#x27;ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."><title>L&#x27;ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"><rect x="-1.0" y="49.0" width="110.0" height="88.0" rx="10"/><rect x="143.0" y="49.0" width="74.0" height="88.0" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">9</text><text x="54.0" y="73.0" font-size="14">5</text><text x="162.0" y="123.0" font-size="14">15</text><text x="198.0" y="73.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text><text x="54.0" y="153.0" font-weight="400">clés &lt; 12</text><text x="180.0" y="153.0" font-weight="400">clés &gt; 12</text><text x="126.0" y="-2.0" text-anchor="middle" font-weight="400" font-style="italic">racine</text></g></svg><!--/arbre--><!--arbre:f4-pas-abr--><svg class="td-arbre" viewBox="0 0 180 156" width="180" height="156" role="img" aria-label="Pas un ABR : Arbre binaire de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfant gauche 2 et pour enfant droit 14."><title>Pas un ABR : Arbre binaire de racine 12 : 12 a pour enfant gauche 5 et pour enfant droit 18 ; 5 a pour enfant gauche 2 et pour enfant droit 14.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 102.0L18.0 124.0"/><path d="M54.0 102.0L90.0 124.0"/><path d="M126.0 52.0L54.0 74.0"/><path d="M126.0 52.0L162.0 74.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="138.0" r="14"/><circle cx="90.0" cy="138.0" r="14"/><circle cx="54.0" cy="88.0" r="14"/><circle cx="162.0" cy="88.0" r="14"/><circle cx="126.0" cy="38.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="143.0" font-size="14">2</text><text x="90.0" y="143.0" font-size="14">14</text><text x="54.0" y="93.0" font-size="14">5</text><text x="162.0" y="93.0" font-size="14">18</text><text x="126.0" y="43.0" font-size="14">12</text><text x="2" y="15" text-anchor="start">Pas un ABR</text></g></svg><!--/arbre--><figcaption>À gauche, l'ABR 12 (infixe 2 5 9 12 15 18). À droite, un arbre qui <b>n'est pas</b> un ABR.</figcaption></figure>
   </section>
 
-  <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="8">
-    <p class="td-consigne">Dessine l'arbre correspondant à ce code.</p>
-    <div class="td-correction">
-      <figure class="td-schema"><svg class="td-arbre" viewBox="0 0 298 192" width="298" role="img" aria-label="Arbre de racine 8. Enfants de 8 : 3 à gauche, 10 à droite. Enfants de 3 : 1 et 6. Enfants de 6 : 4 et 7. 10 a seulement 14 à droite. 14 a seulement 13 à gauche."><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M117.0 128.0L85.0 148.0"/><path d="M117.0 128.0L149.0 148.0"/><path d="M53.0 80.0L21.0 100.0"/><path d="M53.0 80.0L117.0 100.0"/><path d="M277.0 128.0L245.0 148.0"/><path d="M213.0 80.0L277.0 100.0"/><path d="M181.0 32.0L53.0 52.0"/><path d="M181.0 32.0L213.0 52.0"/><circle cx="21.0" cy="114.0" r="14"/><circle cx="53.0" cy="66.0" r="14"/><circle cx="85.0" cy="162.0" r="14"/><circle cx="117.0" cy="114.0" r="14"/><circle cx="149.0" cy="162.0" r="14"/><circle cx="181.0" cy="18.0" r="14"/><circle cx="213.0" cy="66.0" r="14"/><circle cx="245.0" cy="162.0" r="14"/><circle cx="277.0" cy="114.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="21.0" y="119.0">1</text><text x="53.0" y="71.0">3</text><text x="85.0" y="167.0">4</text><text x="117.0" y="119.0">6</text><text x="149.0" y="167.0">7</text><text x="181.0" y="23.0">8</text><text x="213.0" y="71.0">10</text><text x="245.0" y="167.0">13</text><text x="277.0" y="119.0">14</text></g></svg></figure>
-    </div>
+  <h2 class="td-partie">1. Automatismes</h2>
+  <p>Sur cet arbre, réponds vite.</p>
+  <figure class="td-schema"><!--arbre:f4-auto--><svg class="td-arbre" viewBox="0 0 180 120" width="180" height="120" role="img" aria-label="Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a seulement un enfant droit, 15 ; 30 a seulement un enfant gauche, 25."><title>Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a seulement un enfant droit, 15 ; 30 a seulement un enfant gauche, 25.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 74.0L54.0 88.0"/><path d="M162.0 74.0L126.0 88.0"/><path d="M90.0 32.0L18.0 46.0"/><path d="M90.0 32.0L162.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="102.0" r="14"/><circle cx="18.0" cy="60.0" r="14"/><circle cx="126.0" cy="102.0" r="14"/><circle cx="162.0" cy="60.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="107.0" font-size="14">15</text><text x="18.0" y="65.0" font-size="14">10</text><text x="126.0" y="107.0" font-size="14">25</text><text x="162.0" y="65.0" font-size="14">30</text><text x="90.0" y="23.0" font-size="14">20</text></g></svg><!--/arbre--></figure>
+
+  <section class="td-q" data-type="courte" id="q0" data-comparer="code" data-parcours="15 25" data-reponse="1525|15,25|15-25|15;25|15→25|15/25|15,25,|1525.|15-25-|[15,25]">
+    <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
+    <p class="td-retour" data-si-parcours="10 30" data-si="1030|10,30|10-30|10;30|10→30|10/30|10,30,|1030.|10-30-|[10,30]">10 et 30 ont chacun un enfant : ce ne sont pas des feuilles.</p>
+    <div class="td-correction"><p><b>15 25</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q1" data-reponse="5|5 nœuds|5 noeuds|5 nœud|5 noeud" data-unite="nœuds">
+    <p class="td-consigne">Sa taille ?</p>
+    <div class="td-correction"><p><b>5</b> nœuds.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q2" data-reponse="2|2 arêtes|2 aretes|2 arête|2 arete" data-unite="arêtes">
+    <p class="td-consigne">Sa hauteur ?</p>
+    <p class="td-retour" data-si="3">3, ce sont les nœuds du plus long chemin. La hauteur compte ses arêtes.</p>
+    <div class="td-correction"><p>20 → 10 → 15 : <b>2</b> arêtes.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q3" data-comparer="code" data-parcours="20 10 15 30 25" data-reponse="2010153025|20,10,15,30,25|20-10-15-30-25|20;10;15;30;25|20→10→15→30→25|20/10/15/30/25|20,10,15,30,25,|2010153025.|20-10-15-30-25-|[20,10,15,30,25]">
+    <p class="td-consigne">Son parcours préfixe ?</p>
+    <p class="td-retour" data-si-parcours="20 10 30 15 25" data-si="2010301525|20,10,30,15,25|20-10-30-15-25|20;10;30;15;25|20→10→30→15→25|20/10/30/15/25|20,10,30,15,25,|2010301525.|20-10-30-15-25-|[20,10,30,15,25]">C'est le parcours en largeur. En préfixe, on finit le sous-arbre gauche (10, 15) avant 30.</p>
+    <div class="td-correction"><p><b>20 10 15 30 25</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q4" data-comparer="code" data-parcours="10 15 20 25 30" data-reponse="1015202530|10,15,20,25,30|10-15-20-25-30|10;15;20;25;30|10→15→20→25→30|10/15/20/25/30|10,15,20,25,30,|1015202530.|10-15-20-25-30-|[10,15,20,25,30]">
+    <p class="td-consigne">Son parcours infixe ?</p>
+    <p class="td-retour" data-si-parcours="15 10 20 25 30" data-si="1510202530|15,10,20,25,30|15-10-20-25-30|15;10;20;25;30|15→10→20→25→30|15/10/20/25/30|15,10,20,25,30,|1510202530.|15-10-20-25-30-|[15,10,20,25,30]">10 n'a pas d'enfant gauche : en infixe, on écrit 10, puis son sous-arbre droit, 15.</p>
+    <div class="td-correction"><p><b>10 15 20 25 30</b> : les clés sont triées.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q5" data-comparer="code" data-parcours="20 10 30 15 25" data-reponse="2010301525|20,10,30,15,25|20-10-30-15-25|20;10;30;15;25|20→10→30→15→25|20/10/30/15/25|20,10,30,15,25,|2010301525.|20-10-30-15-25-|[20,10,30,15,25]">
+    <p class="td-consigne">Son parcours en largeur, niveau par niveau, de gauche à droite ?</p>
+    <div class="td-correction"><p><b>20 10 30 15 25</b> : niveau par niveau.</p></div>
   </section>
 
-  <section class="td-q" data-type="qcu" id="q2">
-    <p class="td-consigne">Cet arbre est-il un arbre binaire de recherche ? Choisis la réponse et sa justification.</p>
+  <h2 class="td-partie">2. Est-ce un ABR ?</h2>
+  <p><b>Exemple résolu.</b> L'arbre de droite de « À retenir » n'est <b>pas un ABR</b> : 14 est dans le sous-arbre gauche de 12, et 14 &gt; 12 (même si 14 est bien à droite de 5). Son infixe, 2 5 14 12 18, n'est pas croissant.</p>
+  <section class="td-q" data-type="cases" id="q6" data-ordre="fixe">
+    <p class="td-consigne">À ton tour : coche les arbres qui sont des ABR.</p>
+    <figure class="td-schema"><!--arbre:f4-qa--><svg class="td-arbre" viewBox="0 0 186 128" width="186" height="128" role="img" aria-label="Arbre A : Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a pour enfant gauche 2 et pour enfant droit 5 ; 9 a seulement un enfant gauche, 7."><title>Arbre A : Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a pour enfant gauche 2 et pour enfant droit 5 ; 9 a seulement un enfant gauche, 7.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M48.0 88.0L18.0 96.0"/><path d="M48.0 88.0L78.0 96.0"/><path d="M168.0 88.0L138.0 96.0"/><path d="M108.0 52.0L48.0 60.0"/><path d="M108.0 52.0L168.0 60.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="110.0" r="14"/><circle cx="78.0" cy="110.0" r="14"/><circle cx="48.0" cy="74.0" r="14"/><circle cx="138.0" cy="110.0" r="14"/><circle cx="168.0" cy="74.0" r="14"/><circle cx="108.0" cy="38.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="115.0" font-size="14">2</text><text x="78.0" y="115.0" font-size="14">5</text><text x="48.0" y="79.0" font-size="14">4</text><text x="138.0" y="115.0" font-size="14">7</text><text x="168.0" y="79.0" font-size="14">9</text><text x="108.0" y="43.0" font-size="14">6</text><text x="2" y="15" text-anchor="start">Arbre A</text></g></svg><!--/arbre--><!--arbre:f4-qb--><svg class="td-arbre" viewBox="0 0 216 128" width="216" height="128" role="img" aria-label="Arbre B : Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a pour enfant gauche 2 et pour enfant droit 5 ; 9 a pour enfant gauche 10 et pour enfant droit 12."><title>Arbre B : Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a pour enfant gauche 2 et pour enfant droit 5 ; 9 a pour enfant gauche 10 et pour enfant droit 12.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M48.0 88.0L18.0 96.0"/><path d="M48.0 88.0L78.0 96.0"/><path d="M168.0 88.0L138.0 96.0"/><path d="M168.0 88.0L198.0 96.0"/><path d="M108.0 52.0L48.0 60.0"/><path d="M108.0 52.0L168.0 60.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="110.0" r="14"/><circle cx="78.0" cy="110.0" r="14"/><circle cx="48.0" cy="74.0" r="14"/><circle cx="138.0" cy="110.0" r="14"/><circle cx="198.0" cy="110.0" r="14"/><circle cx="168.0" cy="74.0" r="14"/><circle cx="108.0" cy="38.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="115.0" font-size="14">2</text><text x="78.0" y="115.0" font-size="14">5</text><text x="48.0" y="79.0" font-size="14">4</text><text x="138.0" y="115.0" font-size="14">10</text><text x="198.0" y="115.0" font-size="14">12</text><text x="168.0" y="79.0" font-size="14">9</text><text x="108.0" y="43.0" font-size="14">6</text><text x="2" y="15" text-anchor="start">Arbre B</text></g></svg><!--/arbre--><!--arbre:f4-qc--><svg class="td-arbre" viewBox="0 0 186 128" width="186" height="128" role="img" aria-label="Arbre C : Arbre binaire de racine 8 : 8 a pour enfant gauche 4 et pour enfant droit 10 ; 4 a pour enfant gauche 2 et pour enfant droit 9 ; 10 a seulement un enfant droit, 12."><title>Arbre C : Arbre binaire de racine 8 : 8 a pour enfant gauche 4 et pour enfant droit 10 ; 4 a pour enfant gauche 2 et pour enfant droit 9 ; 10 a seulement un enfant droit, 12.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M48.0 88.0L18.0 96.0"/><path d="M48.0 88.0L78.0 96.0"/><path d="M138.0 88.0L168.0 96.0"/><path d="M108.0 52.0L48.0 60.0"/><path d="M108.0 52.0L138.0 60.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="110.0" r="14"/><circle cx="78.0" cy="110.0" r="14"/><circle cx="48.0" cy="74.0" r="14"/><circle cx="168.0" cy="110.0" r="14"/><circle cx="138.0" cy="74.0" r="14"/><circle cx="108.0" cy="38.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="115.0" font-size="14">2</text><text x="78.0" y="115.0" font-size="14">9</text><text x="48.0" y="79.0" font-size="14">4</text><text x="168.0" y="115.0" font-size="14">12</text><text x="138.0" y="79.0" font-size="14">10</text><text x="108.0" y="43.0" font-size="14">8</text><text x="2" y="15" text-anchor="start">Arbre C</text></g></svg><!--/arbre--></figure>
     <ul class="td-options">
-      <li data-juste>Oui : pour chaque nœud, les valeurs à sa gauche sont plus petites, celles à sa droite plus grandes.</li>
-      <li data-retour="C'est la définition d'un arbre binaire. Un ABR demande en plus l'ordre des valeurs : plus petites à gauche, plus grandes à droite.">Oui : chaque nœud a au plus deux enfants, donc c'est un arbre binaire de recherche.</li>
-      <li data-retour="Un nœud d'un ABR peut avoir un seul enfant : seule compte la position des valeurs.">Non : 10 n'a qu'un enfant, alors qu'un nœud d'ABR doit en avoir deux.</li>
-      <li data-retour="Un ABR n'a pas besoin d'être équilibré : seule compte la position des valeurs.">Non : l'arbre n'est pas équilibré, une de ses branches est bien plus longue que l'autre.</li>
-      <li data-retour="13 est bien plus grand que 8 et que 10 : il est à sa place à droite de 8 et de 10, et à gauche de 14.">Non, 13 est mal placé : il devrait se trouver à droite de 14, pas à sa gauche.</li>
+      <li data-juste>Arbre A</li>
+      <li data-retour="Arbre B : 10 est à gauche de 9, alors que 10 > 9.">Arbre B</li>
+      <li data-retour="Arbre C : 9 est dans le sous-arbre gauche de 8, alors que 9 > 8.">Arbre C</li>
     </ul>
-    <p class="td-aide">Pour chaque nœud, regarde <b>tout</b> son sous-arbre gauche (valeurs plus petites ?) et tout son sous-arbre droit (valeurs plus grandes ?).</p>
-    <div class="td-correction"><p><b>Oui.</b> À gauche de 8 : 1, 3, 4, 6, 7 (tous plus petits) ; à droite : 10, 13, 14 (tous plus grands). On vérifie de même pour 3, 6, 10 et 14.</p></div>
+    <p class="td-aide">Pour chaque arbre, écris son parcours infixe au brouillon : est-il croissant ?</p>
+    <div class="td-correction"><p>Seul l'<b>arbre A</b> est un ABR (infixe 2 4 5 6 7 9). B : infixe 2 4 5 6 10 9 12. C : infixe 2 4 9 8 10 12.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q7" data-reponse="10">
+    <p class="td-consigne">Dans l'arbre B, quelle clé est mal placée ?</p>
+    <p class="td-retour" data-si="12">12 est à droite de 9 et de 6 : il est plus grand qu'eux, il est bien placé.</p>
+    <div class="td-correction"><p><b>10</b> : il est à gauche de 9, mais 10 &gt; 9.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q8" data-reponse="9">
+    <p class="td-consigne">Dans l'arbre C, quelle clé est mal placée ?</p>
+    <p class="td-retour" data-si="12">12 est à droite de 10 et de 8 : il est plus grand qu'eux, il est bien placé.</p>
+    <p class="td-aide">9 est bien à droite de 4. Mais où est-il par rapport à la racine 8 ?</p>
+    <div class="td-correction"><p><b>9</b> : il est à droite de 4 (juste), mais dans le sous-arbre gauche de 8, alors que 9 &gt; 8. C'est le même piège que l'exemple.</p></div>
   </section>
 
-  <section class="td-q" data-type="trous" id="q3">
-    <p class="td-consigne">Complète le code pour créer le même arbre avec une variable par nœud.</p>
-    <pre class="td-code">
-n13 = [13, None, None]
-n1 = [1, None, None]
-n4 = [ [[4, None, None]] ]
-n7 = [ [[7, None, None]] ]
-n6 = [6, n4, n7]
-n3 = [ [[3, n1, n6]] ]
-n14 = [ [[14, n13, None]] ]
-n10 = [ [[10, None, n14]] ]
-n8 = [ [[8, n3, n10]] ]</pre>
-    <p class="td-aide">Une feuille (sans enfant) s'écrit <code>[valeur, None, None]</code>, comme <code>n13</code>.</p>
-    <p class="td-aide">On construit d'abord les enfants, puis le parent qui les contient : <code>n6 = [6, n4, n7]</code> utilise <code>n4</code> et <code>n7</code>.</p>
+  <h2 class="td-partie">3. Chercher et insérer</h2>
+  <p><b>Exemple résolu</b>, dans l'ABR 12 (le chemin de la recherche de 9 est en trait épais).</p>
+  <p><b>Chercher 9</b> : 9 &lt; 12, à gauche ; 9 &gt; 5, à droite ; 9 = 9 : trouvée. Clés comparées : 12 5 9. <b>Chercher 7</b> : 7 &lt; 12, à gauche ; 7 &gt; 5, à droite ; 7 &lt; 9, à gauche : l'arbre est vide, 7 est absente. <b>Insérer 7</b> : même chemin ; 7 devient l'enfant gauche de 9, une nouvelle feuille.</p>
+  <figure class="td-schema"><!--arbre:f4-r3-chemin--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."><title>L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14" stroke-width="3.2"/><circle cx="54.0" cy="68.0" r="14" stroke-width="3.2"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14" stroke-width="3.2"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">9</text><text x="54.0" y="73.0" font-size="14">5</text><text x="162.0" y="123.0" font-size="14">15</text><text x="198.0" y="73.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text></g></svg><!--/arbre--></figure>
+
+  <section class="td-q" data-type="libre" id="q9-papier" data-support="papier" data-lignes="0" data-cote="oui" data-cote-reponse="gauche">
+    <p class="td-consigne">À ton tour : dans un ABR vide, insère ces clés dans cet ordre, puis dessine l'ABR obtenu dans le cadre.</p>
+    <pre class="td-code" data-langage="texte">
+Clés, dans l'ordre :
+8  3  6  10  2  14  7  4  13
+
+La première clé
+devient la racine.</pre>
+    <figure class="td-schema td-cadre"><svg viewBox="0 0 330 230" width="330" height="230" role="img" aria-label="Cadre vide pour dessiner l'arbre."><rect x="1" y="1" width="328" height="228" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></figure>
+    <div class="td-correction"><figure class="td-schema"><!--arbre:f4-a8--><svg class="td-arbre" viewBox="0 0 324 186" width="324" height="186" role="img" aria-label="Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 10 ; 3 a pour enfant gauche 2 et pour enfant droit 6 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 10 a seulement un enfant droit, 14 ; 14 a seulement un enfant gauche, 13."><title>Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 10 ; 3 a pour enfant gauche 2 et pour enfant droit 6 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 10 a seulement un enfant droit, 14 ; 14 a seulement un enfant gauche, 13.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 132.0L90.0 154.0"/><path d="M126.0 132.0L162.0 154.0"/><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L126.0 104.0"/><path d="M306.0 132.0L270.0 154.0"/><path d="M234.0 82.0L306.0 104.0"/><path d="M198.0 32.0L54.0 54.0"/><path d="M198.0 32.0L234.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="168.0" r="14"/><circle cx="162.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="270.0" cy="168.0" r="14"/><circle cx="306.0" cy="118.0" r="14"/><circle cx="234.0" cy="68.0" r="14"/><circle cx="198.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="173.0" font-size="14">4</text><text x="162.0" y="173.0" font-size="14">7</text><text x="126.0" y="123.0" font-size="14">6</text><text x="54.0" y="73.0" font-size="14">3</text><text x="270.0" y="173.0" font-size="14">13</text><text x="306.0" y="123.0" font-size="14">14</text><text x="234.0" y="73.0" font-size="14">10</text><text x="198.0" y="23.0" font-size="14">8</text></g></svg><!--/arbre--></figure></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q9" data-support="ecran" data-comparer="code" data-parcours="8 3 10 2 6 14 4 7 13" data-reponse="831026144713|8,3,10,2,6,14,4,7,13|8-3-10-2-6-14-4-7-13|8;3;10;2;6;14;4;7;13|8→3→10→2→6→14→4→7→13|8/3/10/2/6/14/4/7/13|8,3,10,2,6,14,4,7,13,|831026144713.|8-3-10-2-6-14-4-7-13-|[8,3,10,2,6,14,4,7,13]">
+    <p class="td-consigne">À ton tour : dans un ABR vide, insère dans cet ordre les clés 8, 3, 6, 10, 2, 14, 7, 4, 13. Dessine l'ABR au brouillon, puis écris ses clés <b>niveau par niveau</b> (parcours en largeur).</p>
+    <p class="td-retour" data-si-parcours="2 3 4 6 7 8 10 13 14" data-si="234678101314|2,3,4,6,7,8,10,13,14|2-3-4-6-7-8-10-13-14|2;3;4;6;7;8;10;13;14|2→3→4→6→7→8→10→13→14|2/3/4/6/7/8/10/13/14|2,3,4,6,7,8,10,13,14,|234678101314.|2-3-4-6-7-8-10-13-14-|[2,3,4,6,7,8,10,13,14]">Ce sont les clés triées (l'infixe). On demande l'arbre niveau par niveau : la racine 8 d'abord.</p>
+    <p class="td-retour" data-si-parcours="8 3 6 10 2 14 7 4 13" data-si="836102147413|8,3,6,10,2,14,7,4,13|8-3-6-10-2-14-7-4-13|8;3;6;10;2;14;7;4;13|8→3→6→10→2→14→7→4→13|8/3/6/10/2/14/7/4/13|8,3,6,10,2,14,7,4,13,|836102147413.|8-3-6-10-2-14-7-4-13-|[8,3,6,10,2,14,7,4,13]">C'est l'ordre d'insertion. On demande l'arbre obtenu, lu niveau par niveau : 6 est-il au même niveau que 3 ?</p>
+    <p class="td-aide">La première clé, 8, est la racine. 3 &lt; 8 : où va-t-elle ? Et 10 ?</p>
+    <p class="td-aide">Pour 6 : 6 &lt; 8, à gauche ; 6 &gt; 3, à droite de 3. Continue de la même façon.</p>
     <div class="td-correction">
-      <pre class="td-code">
-n4 = [4, None, None]
-n7 = [7, None, None]
-n3 = [3, n1, n6]
-n14 = [14, n13, None]
-n10 = [10, None, n14]
-n8 = [8, n3, n10]</pre>
-      <p>On peut vérifier : <code>n8 == arbre</code> vaut <code>True</code>.</p>
+      <figure class="td-schema"><!--arbre:f4-a8--><svg class="td-arbre" viewBox="0 0 324 186" width="324" height="186" role="img" aria-label="Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 10 ; 3 a pour enfant gauche 2 et pour enfant droit 6 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 10 a seulement un enfant droit, 14 ; 14 a seulement un enfant gauche, 13."><title>Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 10 ; 3 a pour enfant gauche 2 et pour enfant droit 6 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 10 a seulement un enfant droit, 14 ; 14 a seulement un enfant gauche, 13.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 132.0L90.0 154.0"/><path d="M126.0 132.0L162.0 154.0"/><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L126.0 104.0"/><path d="M306.0 132.0L270.0 154.0"/><path d="M234.0 82.0L306.0 104.0"/><path d="M198.0 32.0L54.0 54.0"/><path d="M198.0 32.0L234.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="168.0" r="14"/><circle cx="162.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="270.0" cy="168.0" r="14"/><circle cx="306.0" cy="118.0" r="14"/><circle cx="234.0" cy="68.0" r="14"/><circle cx="198.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="173.0" font-size="14">4</text><text x="162.0" y="173.0" font-size="14">7</text><text x="126.0" y="123.0" font-size="14">6</text><text x="54.0" y="73.0" font-size="14">3</text><text x="270.0" y="173.0" font-size="14">13</text><text x="306.0" y="123.0" font-size="14">14</text><text x="234.0" y="73.0" font-size="14">10</text><text x="198.0" y="23.0" font-size="14">8</text></g></svg><!--/arbre--></figure>
+      <p>Niveau par niveau : <b>8 3 10 2 6 14 4 7 13</b>. 13 descend 8 → 10 → 14, et devient l'enfant gauche de 14.</p>
     </div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q4" data-reponse="1, 3, 4, 6, 7, 8, 10, 13, 14|[1, 3, 4, 6, 7, 8, 10, 13, 14]" data-comparer="code" data-etiquette="Les valeurs, dans l'ordre :">
-    <p class="td-consigne">Applique le <b>parcours infixe</b> à cet arbre : écris les valeurs dans l'ordre de visite, séparées par des virgules.</p>
-    <p class="td-retour" data-si="8, 3, 1, 6, 4, 7, 10, 14, 13">C'est le parcours <b>préfixe</b> (le nœud avant ses sous-arbres). En infixe, le nœud vient <b>entre</b> ses deux sous-arbres.</p>
-    <p class="td-retour" data-si="1, 4, 7, 6, 3, 13, 14, 10, 8">C'est le parcours <b>suffixe</b> (le nœud après ses sous-arbres). En infixe, le nœud vient <b>entre</b> ses deux sous-arbres.</p>
-    <p class="td-aide">Infixe : sous-arbre gauche, puis le nœud, puis sous-arbre droit. On commence donc par la feuille la plus à gauche.</p>
-    <div class="td-correction"><p><b>1, 3, 4, 6, 7, 8, 10, 13, 14.</b></p></div>
+  <p>Les questions suivantes portent sur l'ABR que tu viens de construire.</p>
+  <section class="td-q" data-type="courte" id="q10" data-comparer="code" data-parcours="2 3 4 6 7 8 10 13 14" data-reponse="234678101314|2,3,4,6,7,8,10,13,14|2-3-4-6-7-8-10-13-14|2;3;4;6;7;8;10;13;14|2→3→4→6→7→8→10→13→14|2/3/4/6/7/8/10/13/14|2,3,4,6,7,8,10,13,14,|234678101314.|2-3-4-6-7-8-10-13-14-|[2,3,4,6,7,8,10,13,14]">
+    <p class="td-consigne">Son parcours infixe ?</p>
+    <p class="td-retour" data-si-parcours="8 3 2 6 4 7 10 14 13" data-si="832647101413|8,3,2,6,4,7,10,14,13|8-3-2-6-4-7-10-14-13|8;3;2;6;4;7;10;14;13|8→3→2→6→4→7→10→14→13|8/3/2/6/4/7/10/14/13|8,3,2,6,4,7,10,14,13,|832647101413.|8-3-2-6-4-7-10-14-13-|[8,3,2,6,4,7,10,14,13]">C'est le préfixe. En infixe, la racine 8 est au milieu.</p>
+    <div class="td-correction"><p><b>2 3 4 6 7 8 10 13 14</b> : les clés triées, comme pour tout ABR.</p></div>
   </section>
-
-  <section class="td-q" data-type="qcu" id="q5" data-support="ecran">
-    <p class="td-consigne">Que remarques-tu sur le résultat du parcours infixe ?</p>
+  <section class="td-q" data-type="courte" id="q11" data-reponse="3|3 arêtes|3 aretes|3 arête|3 arete" data-unite="arêtes">
+    <p class="td-consigne">Sa hauteur ?</p>
+    <p class="td-retour" data-si="4">4, ce sont les nœuds du plus long chemin (8, 3, 6, 4). On compte ses arêtes.</p>
+    <div class="td-correction"><p>8 → 3 → 6 → 4 : <b>3</b> arêtes.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q12" data-comparer="code" data-parcours="8 3 6 7" data-reponse="8367|8,3,6,7|8-3-6-7|8;3;6;7|8→3→6→7|8/3/6/7|8,3,6,7,|8367.|8-3-6-7-|[8,3,6,7]">
+    <p class="td-consigne">Pour chercher 7, les clés comparées ?</p>
+    <p class="td-retour" data-si-parcours="8 3 6 4 7" data-si="83647|8,3,6,4,7|8-3-6-4-7|8;3;6;4;7|8→3→6→4→7|8/3/6/4/7|8,3,6,4,7,|83647.|8-3-6-4-7-|[8,3,6,4,7]">4 n'est pas sur le chemin : 7 &gt; 6, on part à droite de 6.</p>
+    <div class="td-correction"><p><b>8 3 6 7</b> : 7 &lt; 8, 7 &gt; 3, 7 &gt; 6, trouvée.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q13" data-comparer="code" data-parcours="8 3 6 4" data-reponse="8364|8,3,6,4|8-3-6-4|8;3;6;4|8→3→6→4|8/3/6/4|8,3,6,4,|8364.|8-3-6-4-|[8,3,6,4]">
+    <p class="td-consigne">Pour chercher 5 (absente), les clés comparées ?</p>
+    <p class="td-retour" data-si-parcours="8 3 6" data-si="836|8,3,6|8-3-6|8;3;6|8→3→6|8/3/6|8,3,6,|836.|8-3-6-|[8,3,6]">On continue tant qu'il y a un nœud : 5 &lt; 6, on va à gauche de 6, sur 4.</p>
+    <div class="td-correction"><p><b>8 3 6 4</b> : 5 &lt; 8, 5 &gt; 3, 5 &lt; 6, 5 &gt; 4, puis l'arbre vide : 5 est absente.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q13b" data-comparer="code" data-parcours="8 10 14 13" data-reponse="8101413|8,10,14,13|8-10-14-13|8;10;14;13|8→10→14→13|8/10/14/13|8,10,14,13,|8101413.|8-10-14-13-|[8,10,14,13]">
+    <p class="td-consigne">Pour chercher 13, les clés comparées ?</p>
+    <p class="td-retour" data-si-parcours="8 10 13" data-si="81013|8,10,13|8-10-13|8;10;13|8→10→13|8/10/13|8,10,13,|81013.|8-10-13-|[8,10,13]">14 est sur le chemin : 13 &gt; 10, on va à droite de 10, sur 14, puis à gauche.</p>
+    <div class="td-correction"><p><b>8 10 14 13</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="qcu" id="q14" data-ordre="fixe">
+    <p class="td-consigne">Si on insère 5, où va-t-elle ?</p>
     <ul class="td-options">
-      <li data-juste>Les valeurs sont dans l'ordre croissant.</li>
-      <li data-retour="La racine 8 est au milieu de la liste, pas au début : elle vient après tout son sous-arbre gauche.">La racine est toujours en premier.</li>
-      <li data-retour="Le parcours infixe ne suit pas les niveaux : 1 (niveau 3) vient avant 3 (niveau 2).">Les valeurs sont rangées niveau par niveau.</li>
-      <li data-retour="Il y a 9 nœuds et 9 valeurs : aucune n'est oubliée.">Il manque les feuilles.</li>
+      <li data-retour="5 < 6, mais la place à gauche de 6 est prise par 4 : on continue.">enfant gauche de 6</li>
+      <li data-juste>enfant droit de 4</li>
+      <li data-retour="5 > 4 : on va à droite de 4.">enfant gauche de 4</li>
+      <li data-retour="La place à droite de 3 est prise par 6 : on continue.">enfant droit de 3</li>
     </ul>
-    <p class="td-aide">Compare chaque valeur à la suivante.</p>
-    <div class="td-correction"><p>Dans un ABR, le parcours infixe donne toujours les valeurs <b>dans l'ordre croissant</b> : tout le sous-arbre gauche (plus petit), puis le nœud, puis tout le sous-arbre droit (plus grand).</p></div>
+    <p class="td-aide">Refais la recherche de 5 : où s'arrête-t-elle ?</p>
+    <div class="td-correction"><p>La recherche de 5 s'arrête sur l'arbre vide à droite de 4 : 5 devient l'<b>enfant droit de 4</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q15" data-reponse="8|8 arêtes|8 aretes|8 arête|8 arete" data-unite="arêtes">
+    <p class="td-consigne">On insère les mêmes 9 clés, mais dans l'ordre croissant (2, 3, 4…). Hauteur de l'ABR obtenu ?</p>
+    <p class="td-retour" data-si="9">9, ce sont les nœuds de l'unique branche. On compte les arêtes.</p>
+    <p class="td-aide">Chaque clé est plus grande que toutes les précédentes : de quel côté va-t-elle à chaque fois ?</p>
+    <div class="td-correction"><p>Chaque clé va à droite de la précédente : une seule branche (arbre <b>filiforme</b>), hauteur <b>8</b>. Les mêmes clés donnent un arbre de hauteur 3 ou de hauteur 8 selon l'ordre d'insertion : la feuille 2 en mesure le coût.</p></div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">Que remarques-tu sur le résultat du parcours infixe ?</p>
-    <div class="td-correction"><p>Les valeurs sont dans l'ordre croissant : c'est toujours le cas pour le parcours infixe d'un ABR.</p></div>
-  </section>
-
-  <h2 class="td-partie">3. À la recherche du logarithme</h2>
-
-  <section class="td-q" data-type="trous" id="q6">
-    <p class="td-consigne">Complète la fonction qui insère <code>element</code> dans un arbre binaire de recherche. Si <code>element</code> est déjà dans l'arbre, la fonction s'arrête sans rien changer.</p>
-    <pre class="td-code">
-def insertionABRnr(arbre, element):
-    arbre_suivant = arbre
-    while arbre_suivant is not None:
-        arbre = [[arbre_suivant]]
-        if [[arbre[0] &gt; element|element &lt; arbre[0] ]]:
-            arbre_suivant = arbre[1]
-        elif [[arbre[0] &lt; element|element &gt; arbre[0] ]]:
-            arbre_suivant = arbre[2]
-        else:
-            return
-    if arbre[0] &gt; element:
-        arbre[1] = [ [[element, None, None]] ]
-        print(element, 'ajouté à gauche de', arbre[0])
-    if arbre[0] &lt; element:
-        arbre[2] = [ [[element, None, None]] ]
-        print(element, 'ajouté à droite de', arbre[0])</pre>
-    <p class="td-aide">Dans la boucle, on descend : <code>arbre</code> devient le nœud qu'on visite. On va à gauche si l'élément est plus petit que la valeur du nœud, à droite s'il est plus grand.</p>
-    <p class="td-aide">Après la boucle, <code>arbre</code> est le dernier nœud visité : on y accroche une nouvelle feuille, <code>[element, None, None]</code>.</p>
-    <div class="td-correction">
-      <pre class="td-code">
-def insertionABRnr(arbre, element):
-    arbre_suivant = arbre
-    while arbre_suivant is not None:
-        arbre = arbre_suivant
-        if arbre[0] &gt; element:
-            arbre_suivant = arbre[1]
-        elif arbre[0] &lt; element:
-            arbre_suivant = arbre[2]
-        else:
-            return
-    if arbre[0] &gt; element:
-        arbre[1] = [element, None, None]
-        print(element, 'ajouté à gauche de', arbre[0])
-    if arbre[0] &lt; element:
-        arbre[2] = [element, None, None]
-        print(element, 'ajouté à droite de', arbre[0])</pre>
-      <p>Essai sur l'arbre de la partie 2 : insérer 5 affiche <code>5 ajouté à droite de 4</code> ; insérer 12 affiche <code>12 ajouté à gauche de 13</code>. Si <code>element</code> est déjà dans l'arbre, le <code>else</code> arrête la fonction : sans lui, <code>arbre_suivant</code> ne changerait plus et la boucle ne s'arrêterait jamais.</p>
-    </div>
-  </section>
-
-  <section class="td-q" data-type="qcu" id="q7">
-    <p class="td-consigne">La fonction <code>insertionABRnr</code> est-elle récursive ?</p>
+  <section class="td-q" data-type="cases" id="q15b" data-ordre="fixe">
+    <p class="td-consigne">Dans un ABR vide, quels ordres d'insertion donnent l'ABR 12 de « À retenir » ?</p>
     <ul class="td-options">
-      <li data-juste>Non : elle descend avec une boucle <code>while</code>, sans s'appeler elle-même.</li>
-      <li data-retour="Elle travaille sur un arbre, structure récursive, mais la fonction ne s'appelle jamais elle-même.">Oui : elle travaille sur un arbre, qui est une structure récursive.</li>
-      <li data-retour="Une boucle while n'est pas un appel récursif : la fonction ne s'appelle pas elle-même.">Oui : elle répète des instructions tant que la place n'est pas trouvée.</li>
-      <li data-retour="Une fonction récursive peut modifier une liste : ce n'est pas ce qui décide.">Non : elle modifie la liste <code>arbre</code>, ce qu'une fonction récursive ne fait pas.</li>
+      <li data-juste>12 5 18 2 9 15</li>
+      <li data-juste>12 18 15 5 9 2</li>
+      <li data-retour="La première clé insérée devient la racine : ici ce serait 5, pas 12.">5 12 18 2 9 15</li>
+      <li data-retour="15 arrive avant 18 : il prend la place à droite de 12, et 18 ira à droite de 15.">12 5 15 18 2 9</li>
     </ul>
-    <p class="td-aide">Une fonction récursive <b>s'appelle elle-même</b>. Cherche <code>insertionABRnr(</code> dans son corps.</p>
-    <div class="td-correction"><p><b>Non</b> (d'où « nr », non récursive) : elle utilise une boucle. Le nombre de tours est la hauteur de l'arbre : de l'ordre du logarithme en base 2 de n pour un arbre bien équilibré de n nœuds, d'où le titre de la partie.</p></div>
+    <p class="td-aide">Quelle clé faut-il insérer en premier ? Et un nœud peut-il arriver avant son parent ?</p>
+    <div class="td-correction"><p>La racine 12 d'abord ; ensuite, chaque clé doit arriver <b>après</b> tous ses ancêtres (5 avant 2 et 9, 18 avant 15). Les deux premiers ordres conviennent.</p></div>
+  </section>
+  <section class="td-q" data-type="qcu" id="q16">
+    <p class="td-consigne">Dans un ABR, où est la plus petite clé ?</p>
+    <ul class="td-options">
+      <li data-retour="La racine a souvent des clés plus petites dans son sous-arbre gauche.">à la racine</li>
+      <li data-juste>au bout de la branche qui part toujours à gauche</li>
+      <li data-retour="Toutes les feuilles ne sont pas petites : 13 est une feuille de ton ABR.">dans n'importe quelle feuille</li>
+      <li data-retour="Le nœud le plus bas de ton ABR est 4, 7 ou 13 : la plus petite clé est 2.">au nœud le plus bas</li>
+    </ul>
+    <div class="td-correction"><p>Les clés plus petites sont toujours à gauche : on descend à gauche tant qu'on peut. Dans ton ABR : 8, 3, puis <b>2</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q17" data-reponse="4|4 comparaisons|4 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Dans ton ABR, combien de comparaisons au plus pour chercher une clé ?</p>
+    <p class="td-retour" data-si="3">3, c'est la hauteur : on compare aussi la clé du dernier nœud du chemin.</p>
+    <p class="td-retour" data-si="9">On ne visite pas tout l'arbre : un seul chemin, de la racine vers le bas.</p>
+    <div class="td-correction"><p>Le plus long chemin a 4 nœuds (hauteur 3) : au plus <b>4</b> comparaisons, hauteur + 1.</p></div>
   </section>
 
-  <section class="td-q" data-type="trous" id="q8">
-    <p class="td-consigne">Complète la fonction <b>récursive</b> qui renvoie <code>True</code> si <code>element</code> est dans l'arbre binaire de recherche, <code>False</code> sinon.</p>
-    <pre class="td-code">
-def rechercheABR(arbre, element):
-    if arbre is None:
-        [[return False]]
-    else:
-        if arbre[0] == element:
-            return True
-        if [[element &lt; arbre[0]|arbre[0] &gt; element]]:
-            return [[rechercheABR(arbre[1], element)]]
-        if [[element &gt; arbre[0]|arbre[0] &lt; element]]:
-            return [[rechercheABR(arbre[2], element)]]
-
-print(rechercheABR([8, [3, None, None], [10, None, None]], 10))</pre>
-    <pre class="td-attendu">
-True</pre>
-    <p class="td-aide">Un arbre vide ne contient rien. Si l'élément est plus petit que la racine, il ne peut être que dans le sous-arbre gauche.</p>
-    <p class="td-aide">L'appel récursif porte sur un sous-arbre : <code>arbre[1]</code> (gauche) ou <code>arbre[2]</code> (droit).</p>
-    <div class="td-correction">
-      <pre class="td-code">
-def rechercheABR(arbre, element):
-    if arbre is None:
-        return False
-    else:
-        if arbre[0] == element:
-            return True
-        if element &lt; arbre[0]:
-            return rechercheABR(arbre[1], element)
-        if element &gt; arbre[0]:
-            return rechercheABR(arbre[2], element)</pre>
-      <p>À chaque appel, on descend d'un niveau et on écarte tout un sous-arbre : on ne visite qu'un chemin, pas tout l'arbre.</p>
-    </div>
+  <h2 class="td-partie">4. Le coût d'une recherche</h2>
+  <p><b>Exemple résolu.</b> Une recherche suit un seul chemin : au plus <b>hauteur + 1</b> comparaisons. Avec 7 clés, l'ABR le plus bas est complet (1 + 2 + 4 nœuds, hauteur 2) : au plus 3 comparaisons. Avec les 7 clés insérées dans l'ordre croissant, l'ABR est filiforme (hauteur 6) : jusqu'à 7 comparaisons, autant que dans une liste.</p>
+  <section class="td-q" data-type="courte" id="q20" data-reponse="3|3 arêtes|3 aretes|3 arête|3 arete" data-unite="arêtes">
+    <p class="td-consigne">À ton tour : un ABR complet de 15 clés (1 + 2 + 4 + 8), sa hauteur ?</p>
+    <p class="td-retour" data-si="4">4, ce sont les niveaux (les nœuds du plus long chemin). La hauteur compte les arêtes.</p>
+    <div class="td-correction"><p>Quatre niveaux, de profondeur 0 à 3 : hauteur <b>3</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q21" data-reponse="4|4 comparaisons|4 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Dans cet ABR complet, au plus combien de comparaisons pour une recherche ?</p>
+    <div class="td-correction"><p>Hauteur + 1 = <b>4</b> : une par niveau.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q22" data-reponse="15|15 comparaisons|15 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Les 15 clés insérées dans l'ordre croissant : au plus combien de comparaisons ?</p>
+    <p class="td-retour" data-si="14">14, c'est la hauteur de l'arbre filiforme. On compare aussi le dernier nœud.</p>
+    <div class="td-correction"><p>Arbre filiforme de hauteur 14 : jusqu'à <b>15</b> comparaisons, toutes les clés.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q23" data-reponse="10|10 comparaisons|10 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Un ABR complet de 1 023 clés a une hauteur 9. Au plus combien de comparaisons ?</p>
+    <p class="td-retour" data-si="1023|1 023">C'est le pire cas d'un arbre filiforme. Ici, l'arbre est complet : un seul chemin de 10 nœuds.</p>
+    <div class="td-correction"><p>9 + 1 = <b>10</b> comparaisons pour 1 023 clés, au lieu de 1 023 au pire dans une liste : c'est l'intérêt d'un ABR bien équilibré (sa hauteur est proche de log<sub>2</sub>(n)).</p></div>
   </section>
 
-  <!-- MÉMO -->
-  <section class="td-memo">
-    <h2>Mémo</h2>
-    <p>ABR : pour chaque nœud, plus petit à gauche, plus grand à droite. Le parcours infixe donne les valeurs triées.</p>
-    <p>Insérer ou chercher : on descend un seul chemin, à gauche ou à droite ; le coût est la hauteur de l'arbre.</p><span class="td-margouillat" data-cachette="memo" style="--r:4deg;--s:1"></span>
+  <section class="td-q" data-type="courte" id="q23b" data-reponse="20|20 comparaisons|20 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Un ABR complet d'environ un million de clés a une hauteur 19. Au plus combien de comparaisons ?</p>
+    <div class="td-correction"><p>19 + 1 = <b>20</b> comparaisons pour un million de clés.</p></div>
+  </section>
+  <section class="td-q" data-type="qcu" id="q24">
+    <p class="td-consigne">Quel ordre d'insertion des clés 1 à 7 donne un ABR de hauteur 2 (complet) ?</p>
+    <ul class="td-options">
+      <li data-juste>4 2 6 1 3 5 7</li>
+      <li data-retour="Clés triées : chaque clé va à droite de la précédente, l'arbre est filiforme (hauteur 6).">1 2 3 4 5 6 7</li>
+      <li data-retour="4 est bien la racine, mais 1 arrive avant 2 et 3 : 1, 2, 3 forment une branche (hauteur 3).">4 1 2 3 5 6 7</li>
+      <li data-retour="La racine serait 2 : il y a 1 clé à sa gauche et 5 à sa droite, trop pour 2 niveaux (hauteur 3).">2 4 6 1 3 5 7</li>
+    </ul>
+    <p class="td-aide">Quelle clé doit être la racine pour en avoir 3 de chaque côté ?</p>
+    <div class="td-correction"><p><b>4 2 6 1 3 5 7</b> : la clé du milieu, 4, d'abord ; puis le milieu de chaque moitié, 2 et 6 ; puis les feuilles.</p></div>
   </section>
 
+  <h2 class="td-partie">Je sais…</h2>
+  <ul class="td-criteres">
+    <li>dire si un arbre est un ABR, et pourquoi ;</li>
+    <li>donner les clés comparées par une recherche ;</li>
+    <li>insérer des clés à la main dans un ABR ;</li>
+    <li>relier l'infixe d'un ABR à l'ordre croissant ;</li>
+    <li>relier le coût d'une recherche à la hauteur.</li>
+  </ul>
+  <p class="td-ecran-seul"><b>Suite :</b> <a href="feuille-2.html">feuille 2, l'ABR en Python, et son coût</a>.</p>
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
   <footer class="td-pied">
     <p>Babash - NSI Tani Malandi ; Johanne Bakalara · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr">Code source sur GitHub</a></p>

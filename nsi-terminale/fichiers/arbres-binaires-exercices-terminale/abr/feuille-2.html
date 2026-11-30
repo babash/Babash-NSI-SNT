@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- TD créé par charte/nouveau-td.py ; mode d'emploi : charte/gabarit-td/LISEZMOI.md -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L&#x27;ABR en Python : TD en ligne</title>
+  <meta name="description" content="TD en ligne auto-correctif : L&#x27;ABR en Python (Tle NSI, Arbres binaires de recherche).">
+  <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <!-- les polices sont hébergées sur le site (assets/fonts/) : aucun lien vers un serveur de polices -->
+  <link rel="stylesheet" href="../../../../assets/td-en-ligne.css">
+  <script src="../../../../assets/td-en-ligne.js" defer></script>
+</head>
+<body class="td-page">
+<!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
+     data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré).
+     data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
+     data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
+     data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
+<main class="td" data-td="tle-abr-python" data-premiere-question="27" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+
+  <header class="td-entete">
+    <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
+         QR code du cours-quiz à droite (absent si le chapitre n'a pas de cours-quiz).
+         Le margouillat est caché à une place qui dépend de l'identifiant (data-cachette). -->
+    <div class="td-bandeau" data-bandeau="1">
+      <div class="td-bandeau-decor" aria-hidden="true"><span class="td-margouillat" data-cachette="b3" style="--x:83.93%;--y:76.79%;--r:176deg;--l:3.92%;--s:-1"></span></div>
+      <div class="td-bandeau-texte">
+        <p class="td-sur-titre"><span class="td-puce">TD</span> <span class="td-niveau">Tle NSI</span> <span aria-hidden="true">·</span> <span class="td-chapitre">Arbres binaires de recherche</span></p>
+        <h1>L'ABR en Python</h1>
+        <p class="td-accroche">Récursif, et son coût</p>
+      </div>
+      <a class="td-qr" href="https://babash.github.io/quizz-nsi/revision.html?cours=abr" aria-label="Le cours-quiz du chapitre (QR code)"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h1v1h-1zM18 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h6v1h-6zM17 1h2v1h-2zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM18 2h2v1h-2zM21 2h1v1h-1zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h2v1h-2zM22 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM15 5h3v1h-3zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h2v1h-2zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h3v1h-3zM23 8h1v1h-1zM26 8h5v1h-5zM1 9h3v1h-3zM8 9h3v1h-3zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM4 10h3v1h-3zM8 10h5v1h-5zM15 10h4v1h-4zM20 10h3v1h-3zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM10 11h3v1h-3zM14 11h2v1h-2zM20 11h2v1h-2zM24 11h2v1h-2zM28 11h5v1h-5zM0 12h4v1h-4zM6 12h1v1h-1zM8 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h5v1h-5zM19 13h2v1h-2zM23 13h4v1h-4zM31 13h2v1h-2zM0 14h1v1h-1zM6 14h3v1h-3zM13 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h8v1h-8zM2 15h2v1h-2zM5 15h1v1h-1zM7 15h5v1h-5zM13 15h1v1h-1zM16 15h1v1h-1zM19 15h3v1h-3zM23 15h1v1h-1zM25 15h2v1h-2zM30 15h1v1h-1zM1 16h1v1h-1zM5 16h2v1h-2zM11 16h4v1h-4zM17 16h1v1h-1zM19 16h2v1h-2zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h2v1h-2zM12 17h2v1h-2zM16 17h5v1h-5zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM2 18h3v1h-3zM6 18h4v1h-4zM12 18h5v1h-5zM21 18h2v1h-2zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM21 19h10v1h-10zM32 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h4v1h-4zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h6v1h-6zM8 21h4v1h-4zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM6 22h1v1h-1zM8 22h3v1h-3zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM8 23h1v1h-1zM19 23h1v1h-1zM21 23h3v1h-3zM26 23h1v1h-1zM29 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h2v1h-2zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h4v1h-4zM22 24h8v1h-8zM32 24h1v1h-1zM8 25h7v1h-7zM16 25h1v1h-1zM18 25h3v1h-3zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM11 26h1v1h-1zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h3v1h-3zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM16 29h5v1h-5zM22 29h4v1h-4zM28 29h1v1h-1zM30 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM13 30h3v1h-3zM17 30h1v1h-1zM20 30h2v1h-2zM24 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h2v1h-2zM19 31h4v1h-4zM26 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM13 32h5v1h-5zM19 32h2v1h-2zM22 32h4v1h-4zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#121016"/></svg><span>Cours-quiz</span></a>
+    </div>
+    <!-- sur papier seulement (la feuille se rend à l'enseignant·e) ; la page en ligne ne demande rien -->
+    <p class="td-nom td-papier-seul" aria-hidden="true"><span>Nom et prénom :</span><span>Classe :</span></p>
+
+    <div class="td-objectifs">
+      <p class="td-objectif"><b>Objectif :</b> programmer la recherche et l'insertion dans un ABR, récursives, et les dérouler à la main.</p>
+      <p><b>Dans la séance :</b> après la feuille 1 (l'ABR à la main) ; la partie 2 sur papier, les parties 3 et 4 sur écran ; ensuite, le TD type bac « Arbres de recherche ».</p>
+      <p class="td-duree">40 à 45 minutes · 13 questions · seul·e ou en binôme</p>
+    </div>
+    <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
+  </header>
+
+  <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+
+def infixe(a):
+    if a is None:
+        return []
+    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)
+</script>
+
+  <section class="td-memo td-retenir">
+    <h2>À retenir</h2>
+    <p>Rechercher dans un ABR suit la définition récursive : arbre vide, la clé est absente ; sinon on compare à la racine, et on <b>rappelle la fonction sur un seul sous-arbre</b>.</p>
+    <pre class="td-code">
+def rechercher(a, v):
+    if a is None:                      # cas de base : absente
+        return False
+    if v == a.valeur:                  # trouvée
+        return True
+    if v &lt; a.valeur:
+        return rechercher(a.gauche, v)
+    return rechercher(a.droit, v)</pre>
+    <p><b>Insérer</b> suit la même descente et renvoie la racine de l'arbre : on écrit toujours <code>abr = inserer(abr, v)</code>. Dans un arbre vide, l'insertion crée la nouvelle feuille <code>Noeud(v)</code>.</p>
+    <p><b>Coût</b> : au plus <b>hauteur + 1</b> appels sur des nœuds ; environ log<sub>2</sub>(n) si l'ABR est équilibré, mais n si les clés ont été insérées triées.</p>
+    <figure class="td-schema"><!--arbre:f5-retenir--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."><title>L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14" stroke-width="3.2"/><circle cx="54.0" cy="68.0" r="14" stroke-width="3.2"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14" stroke-width="3.2"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">9</text><text x="54.0" y="73.0" font-size="14">5</text><text x="162.0" y="123.0" font-size="14">15</text><text x="198.0" y="73.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text></g></svg><!--/arbre--><figcaption>L'ABR 12 : <code>rechercher(abr, 9)</code> ne visite que le chemin en trait épais.</figcaption></figure>
+  </section>
+  <section class="td-memo td-retenir" data-support="papier">
+    <h2>À retenir</h2>
+    <p>Rechercher dans un ABR suit la définition récursive : arbre vide, la clé est absente ; sinon on compare à la racine, et on <b>rappelle la fonction sur un seul sous-arbre</b>.</p>
+    <pre class="td-code">
+def rechercher(a, v):
+    if a is None:                      # cas de base : absente
+        return False
+    if v == a.valeur:                  # trouvée
+        return True
+    if v &lt; a.valeur:
+        return rechercher(a.gauche, v)
+    return rechercher(a.droit, v)</pre>
+    <p><b>Insérer</b> suit la même descente et renvoie la racine de l'arbre : on écrit toujours <code>abr = inserer(abr, v)</code>. Dans un arbre vide, l'insertion crée la nouvelle feuille <code>Noeud(v)</code>.</p>
+    <p><b>Coût</b> : au plus <b>hauteur + 1</b> appels sur des nœuds ; environ log<sub>2</sub>(n) si l'ABR est équilibré, mais n si les clés ont été insérées triées.</p>
+    <figure class="td-schema"><!--arbre:f5-retenir--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."><title>L&#x27;ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14" stroke-width="3.2"/><circle cx="54.0" cy="68.0" r="14" stroke-width="3.2"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14" stroke-width="3.2"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">9</text><text x="54.0" y="73.0" font-size="14">5</text><text x="162.0" y="123.0" font-size="14">15</text><text x="198.0" y="73.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text></g></svg><!--/arbre--><figcaption>L'ABR 12 : <code>rechercher(abr, 9)</code> ne visite que le chemin en trait épais.</figcaption></figure>
+  </section>
+
+  <h2 class="td-partie">1. Automatismes</h2>
+  <p>Sur cet arbre, réponds vite.</p>
+  <figure class="td-schema"><!--arbre:f5-auto--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60."><title>Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">10</text><text x="90.0" y="123.0" font-size="14">30</text><text x="54.0" y="73.0" font-size="14">20</text><text x="198.0" y="123.0" font-size="14">60</text><text x="162.0" y="73.0" font-size="14">50</text><text x="126.0" y="23.0" font-size="14">40</text></g></svg><!--/arbre--></figure>
+
+  <section class="td-q" data-type="courte" id="q1" data-comparer="code" data-parcours="10 20 30 40 50 60" data-reponse="102030405060|10,20,30,40,50,60|10-20-30-40-50-60|10;20;30;40;50;60|10→20→30→40→50→60|10/20/30/40/50/60|10,20,30,40,50,60,|102030405060.|10-20-30-40-50-60-|[10,20,30,40,50,60]">
+    <p class="td-consigne">Son parcours infixe ?</p>
+    <p class="td-retour" data-si-parcours="40 20 10 30 50 60" data-si="402010305060|40,20,10,30,50,60|40-20-10-30-50-60|40;20;10;30;50;60|40→20→10→30→50→60|40/20/10/30/50/60|40,20,10,30,50,60,|402010305060.|40-20-10-30-50-60-|[40,20,10,30,50,60]">C'est le préfixe. En infixe, la racine 40 est au milieu.</p>
+    <div class="td-correction"><p><b>10 20 30 40 50 60</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q2" data-reponse="oui">
+    <p class="td-consigne">Est-ce un ABR (oui ou non) ?</p>
+    <div class="td-correction"><p><b>Oui</b> : son infixe est croissant.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q3" data-reponse="2|2 arêtes|2 aretes|2 arête|2 arete" data-unite="arêtes">
+    <p class="td-consigne">Sa hauteur ?</p>
+    <p class="td-retour" data-si="3">3, ce sont les nœuds du plus long chemin. La hauteur compte ses arêtes.</p>
+    <div class="td-correction"><p><b>2</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q4" data-comparer="code" data-parcours="40 20 30" data-reponse="402030|40,20,30|40-20-30|40;20;30|40→20→30|40/20/30|40,20,30,|402030.|40-20-30-|[40,20,30]">
+    <p class="td-consigne">Pour chercher 30, les clés comparées ?</p>
+    <p class="td-retour" data-si-parcours="40 20 10 30" data-si="40201030|40,20,10,30|40-20-10-30|40;20;10;30|40→20→10→30|40/20/10/30|40,20,10,30,|40201030.|40-20-10-30-|[40,20,10,30]">10 n'est pas sur le chemin : 30 &gt; 20, on va à droite de 20.</p>
+    <div class="td-correction"><p><b>40 20 30</b>.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q5" data-reponse="enfant gauche de 60|à gauche de 60|a gauche de 60|gauche de 60|fils gauche de 60|sous-arbre gauche de 60|60 à gauche|gauche du 60|à gauche du 60">
+    <p class="td-consigne">On insère 55 : où va-t-elle ?</p>
+    <p class="td-retour" data-si="enfant droit de 50|à droite de 50|droite de 50">La place à droite de 50 est prise par 60 : on continue, 55 &lt; 60.</p>
+    <div class="td-correction"><p>55 &gt; 40, 55 &gt; 50, 55 &lt; 60 : <b>enfant gauche de 60</b>.</p></div>
+  </section>
+
+  <h2 class="td-partie">2. Dérouler une recherche</h2>
+  <p><b>Exemple résolu.</b> <code>abr</code> est l'ABR 12 de « À retenir ». La trace de <code>rechercher(abr, 9)</code> :</p>
+  <pre class="td-code" data-langage="texte">
+rechercher(nœud 12, 9)              9 &lt; 12 : à gauche
+    rechercher(nœud 5, 9)           9 &gt; 5 : à droite
+        rechercher(nœud 9, 9)       9 == 9 : trouvée
+        renvoie True
+    renvoie True
+renvoie True</pre>
+  <p>Chaque appel renvoie ce que renvoie l'appel qu'il a lancé : <code>True</code> remonte jusqu'au premier appel. 3 appels, un seul chemin.</p>
+
+  <section class="td-q" data-type="trous" id="q6" data-largeur="6">
+    <p class="td-consigne">À ton tour : complète la trace de <code>rechercher(abr, 16)</code>.</p>
+    <pre class="td-code" data-langage="texte">
+rechercher(nœud 12, 16)             16 &gt; 12 : à droite
+    rechercher(nœud [[18]], 16)       16 &lt; 18 : à [[gauche]]
+        rechercher(nœud [[15]], 16)   16 &gt; 15 : à [[droite]]
+            rechercher(None, 16)
+            renvoie [[False]]
+        renvoie [[False]]
+    renvoie False
+renvoie False</pre>
+    <p class="td-aide">Où est 18 par rapport à 12 ? Et quel est son enfant gauche ?</p>
+    <p class="td-aide">15 n'a pas d'enfant droit : que renvoie l'appel sur l'arbre vide ?</p>
+    <div class="td-correction"><p>12 → 18 → 15 → arbre vide : 16 est absente, <code>False</code> remonte jusqu'au premier appel.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q7" data-reponse="4|4 appels|4 appel" data-unite="appels">
+    <p class="td-consigne">Combien d'appels de <code>rechercher</code> en tout, pour chercher 16 ?</p>
+    <p class="td-retour" data-si="3">Il y a aussi l'appel sur l'arbre vide, qui renvoie <code>False</code>.</p>
+    <p class="td-retour" data-si="6|13">On ne visite qu'un seul chemin, pas tout l'arbre.</p>
+    <div class="td-correction"><p><b>4</b> : les nœuds 12, 18, 15, puis l'arbre vide. Pour comparer : <code>taille</code> visite tout l'arbre (13 appels pour 6 nœuds).</p></div>
+  </section>
+
+  <h2 class="td-partie">3. Corriger, compléter</h2>
+  <section class="td-q" data-type="erreur" id="q8" data-fichier="rechercher.py" data-ligne="7" data-reponse="return rechercher(a.gauche, v)|return rechercher(a.gauche, v=v)">
+    <p class="td-consigne">Cette version de <code>rechercher</code> plante. Trouve la ligne fausse et corrige-la.</p>
+    <pre class="td-code">
+def rechercher(a, v):
+    if a is None:
+        return False
+    if v == a.valeur:
+        return True
+    if v &lt; a.valeur:
+        return rechercher(a.gauche)
+    return rechercher(a.droit, v)
+
+abr = Noeud(12, Noeud(5, Noeud(2), Noeud(9)), Noeud(18, Noeud(15)))
+print(rechercher(abr, 9))</pre>
+    <pre class="td-erreur">
+Traceback (most recent call last):
+  File "rechercher.py", line 11, in &lt;module&gt;
+    print(rechercher(abr, 9))
+          ~~~~~~~~~~^^^^^^^^
+  File "rechercher.py", line 7, in rechercher
+    return rechercher(a.gauche)
+TypeError: rechercher() missing 1 required positional argument: 'v'</pre>
+    <p class="td-aide">« missing 1 required positional argument » : il manque un paramètre à un appel. Lequel ?</p>
+    <div class="td-correction">
+      <p>Ligne 7 : <code>return rechercher(a.gauche, v)</code>. L'appel récursif doit recevoir <b>tous</b> les paramètres : l'arbre plus petit, et la clé cherchée.</p>
+      <p>Le même oubli est dans un sujet de bac (La Réunion et Mayotte 2022, TD type bac « Arbres de recherche ») : à repérer en le lisant.</p>
+    </div>
+  </section>
+
+  <section class="td-q" data-type="trous" id="q9">
+    <p class="td-consigne">Complète la fonction <code>inserer</code>. Elle renvoie la racine de l'arbre.</p>
+    <pre class="td-code">
+def inserer(a, v):
+    if a is None:
+        return [[Noeud(v)|Noeud(v, None, None)]]
+    if v &lt; a.valeur:
+        a.gauche = [[inserer(a.gauche, v)]]
+    else:
+        a.droit = [[inserer(a.droit, v)]]
+    return a
+
+abr = None
+for v in [12, 5, 18, 2, 9, 15]:
+    abr = inserer(abr, v)
+print(infixe(abr))</pre>
+    <pre class="td-attendu">
+[2, 5, 9, 12, 15, 18]</pre>
+    <p class="td-aide">Que faut-il créer quand on arrive sur un arbre vide ?</p>
+    <p class="td-aide">Si <code>v</code> est plus petite, dans quel sous-arbre faut-il l'insérer ? Qu'est-ce qui devient le nouveau sous-arbre gauche ?</p>
+    <div class="td-correction"><pre class="td-code">
+def inserer(a, v):
+    if a is None:
+        return Noeud(v)
+    if v &lt; a.valeur:
+        a.gauche = inserer(a.gauche, v)
+    else:
+        a.droit = inserer(a.droit, v)
+    return a</pre>
+      <p>On insère dans le bon sous-arbre, et on range le résultat à sa place : quand ce sous-arbre était vide, c'est la nouvelle feuille.</p></div>
+  </section>
+
+  <section class="td-q" data-type="sortie" id="q10">
+    <p class="td-consigne">Avec cette fonction <code>inserer</code>, qu'affiche ce programme ?</p>
+    <pre class="td-code">
+abr = None
+for v in [5, 2, 8, 1]:
+    abr = inserer(abr, v)
+print(infixe(abr))
+print(abr.gauche.gauche.valeur)</pre>
+    <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+def inserer(a, v):
+    if a is None:
+        return Noeud(v)
+    if v < a.valeur:
+        a.gauche = inserer(a.gauche, v)
+    else:
+        a.droit = inserer(a.droit, v)
+    return a
+def infixe(a):
+    if a is None:
+        return []
+    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)
+</script>
+    <pre class="td-attendu">
+[1, 2, 5, 8]
+1</pre>
+    <p class="td-aide">Dessine l'ABR au brouillon : 5 est la racine ; où vont 2, 8, puis 1 ?</p>
+    <div class="td-correction"><p>5 racine ; 2 à gauche de 5 ; 8 à droite ; 1 à gauche de 2. L'infixe est trié : <code>[1, 2, 5, 8]</code> ; <code>abr.gauche.gauche</code> est le nœud 1.</p></div>
+  </section>
+
+  <section class="td-q" data-type="courte" id="q10b" data-reponse="7|7 appels|7 appel" data-unite="appels">
+    <p class="td-consigne">Clés insérées dans l'ordre 2, 5, 9, 12, 15, 18. Combien d'appels de <code>rechercher</code> pour chercher 20 ?</p>
+    <p class="td-retour" data-si="6">Il y a aussi l'appel final sur l'arbre vide.</p>
+    <p class="td-retour" data-si="3">C'est vrai pour l'ABR 12. Ici les clés arrivent triées : quelle forme a l'arbre ?</p>
+    <div class="td-correction"><p>L'arbre est filiforme (tout à droite) : 6 nœuds, puis l'arbre vide, <b>7</b> appels.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q10c" data-reponse="3|3 appels|3 appel" data-unite="appels">
+    <p class="td-consigne">Mêmes clés, dans l'ordre 12, 5, 18, 2, 9, 15 (l'ABR 12). Combien d'appels pour chercher 20 ?</p>
+    <p class="td-retour" data-si="2">Il y a aussi l'appel final sur l'arbre vide, à droite de 18.</p>
+    <div class="td-correction"><p>12, puis 18, puis l'arbre vide : <b>3</b> appels. Mêmes clés, mais un arbre moins haut : la recherche est plus rapide.</p></div>
+  </section>
+
+  <h2 class="td-partie">4. Écris la fonction</h2>
+  <section class="td-q" data-type="code" id="q12" data-fichier="minimum.py" data-lignes="7">
+    <p class="td-consigne">Écris la fonction récursive <code>minimum(a)</code>, qui renvoie la plus petite clé d'un ABR <b>non vide</b> <code>a</code>. Elle ne doit visiter qu'un seul chemin.</p>
+    <pre class="td-depart">
+def minimum(a):
+    """a est un ABR non vide. Renvoie sa plus petite clé.
+    Exemple : 2 pour l'ABR 12."""
+    ...
+
+abr = Noeud(12, Noeud(5, Noeud(2), Noeud(9)), Noeud(18, Noeud(15)))
+print(minimum(abr))
+</pre>
+    <pre class="td-attendu">
+2</pre>
+    <script type="text/x-python" class="td-tests">
+assert 'minimum' in minimum.__code__.co_names, "La fonction doit être récursive : elle s'appelle elle-même sur un sous-arbre."
+assert minimum(Noeud(7)) == 7, "Un ABR d'un seul nœud : sa plus petite clé est la racine."
+assert minimum(Noeud(7, None, Noeud(9))) == 7, "Sans sous-arbre gauche, la plus petite clé est la racine."
+assert minimum(Noeud(40, Noeud(20, Noeud(10), Noeud(30)), Noeud(50, None, Noeud(60)))) == 10, "Essaie avec l'arbre des automatismes : la réponse est 10."
+assert minimum(Noeud(8, Noeud(3, Noeud(2), Noeud(6, Noeud(4), Noeud(7))), Noeud(10, None, Noeud(14, Noeud(13))))) == 2, "Essaie avec l'ABR de la feuille 1."
+# un seul chemin : on compte les nœuds visités
+class Compteur(Noeud):
+    vus = 0
+    def __getattribute__(self, nom):
+        if nom == 'valeur':
+            Compteur.vus += 1
+        return object.__getattribute__(self, nom)
+def compte(v, g=None, d=None):
+    return Compteur(v, g, d)
+t = compte(8, compte(4, compte(2), compte(6)), compte(12, compte(10), compte(14)))
+Compteur.vus = 0
+r = minimum(t)
+assert r == 2, "La plus petite clé de cet ABR est 2."
+assert Compteur.vus <= 3, "Ta fonction lit les clés de nœuds qui ne sont pas sur le chemin le plus à gauche : dans un ABR, inutile d'aller à droite."
+</script>
+    <p class="td-aide">Où est la plus petite clé d'un ABR ? (Feuille 1, question sur la plus petite clé.)</p>
+    <p class="td-aide">Cas de base : quand <code>a.gauche</code> est vide, quelle est la plus petite clé ? Sinon, dans quel sous-arbre est-elle ?</p>
+    <div class="td-correction">
+      <pre class="td-code" data-verifier="correction">
+def minimum(a):
+    if a.gauche is None:
+        return a.valeur
+    return minimum(a.gauche)
+
+abr = Noeud(12, Noeud(5, Noeud(2), Noeud(9)), Noeud(18, Noeud(15)))
+print(minimum(abr))</pre>
+      <p>On descend toujours à gauche ; le cas de base est le nœud sans enfant gauche. Le coût est la longueur d'un seul chemin, au plus la hauteur + 1 nœuds.</p>
+    </div>
+  </section>
+
+  <h2 class="td-partie">Je sais…</h2>
+  <ul class="td-criteres">
+    <li>dérouler un appel de <code>rechercher</code> ;</li>
+    <li>corriger un appel récursif incomplet ;</li>
+    <li>compléter l'insertion récursive ;</li>
+    <li>écrire une fonction récursive sur un ABR.</li>
+  </ul>
+  <p class="td-ecran-seul"><b>Suite :</b> <a href="../../td-bac-abr/index.html">le TD type bac « Arbres de recherche »</a>.</p>
+  <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
+  <footer class="td-pied">
+    <p>Babash - NSI Tani Malandi ; Johanne Bakalara · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr">Code source sur GitHub</a></p>
+  </footer>
+</main>
+</body>
+</html>
