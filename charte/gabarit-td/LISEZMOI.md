@@ -74,13 +74,42 @@ Une figure seule dans sa colonne est centrée dans la colonne.
 | « Je sais… » | `<ul class="td-criteres">` (en tête ou en fin de feuille) | sur papier, une **case vide** à bord noir devant chaque ligne, à cocher au stylo (avant : un carré noir plein) |
 | Choix à 4 options | rien | sur papier, **jamais trois puis une** : quatre options courtes (12 caractères au plus) sur une ligne, sinon deux par ligne ; 5 options courtes : trois puis deux |
 
-### Le corrigé imprimé : `imprimer-td.py --corrige`
+### Le corrigé imprimé : `imprimer-td.py --corrige` (compact) et `--corrige-feuille`
 
 ```
 python3 -I charte/imprimer-td.py --corrige http://localhost:8000/…/arbre/index.html http://localhost:8000/…/arbre/feuille-2.html …/arbre-corrige.pdf
 ```
 
-**Le nom du PDF doit finir par `-corrige.pdf`** (sinon le script refuse : une feuille vierge n'est jamais écrasée). Le moteur remplit chaque feuille (`window.tdCorrige()`) : la première réponse permise dans chaque case, les bonnes options cochées et marquées ✓, les cases des codes à trous, la sortie attendue, la ligne et la correction des « Trouve l'erreur » (avec son retrait : la ligne corrigée d'une erreur d'indentation garde ses espaces de début de ligne) ; la correction de chaque question dans un cadre « Correction » (celle de sa jumelle d'écran pour une question papier qui n'en a pas) ; dans les tableaux de questions courtes, la réponse et son explication. « Nom et prénom » disparaît, « Corrigé » s'ajoute au bandeau. Chaque feuille commence sur une nouvelle page ; les blancs de chaque page sont mesurés (« Attention : corrigé, blanc, … » : C14 vaut aussi pour un corrigé). Rien ne change à l'écran ni sur la feuille vierge. Le `source/corrige-pdf.py` de l'Atelier T168 n'est plus utile.
+**Le nom du PDF doit finir par `-corrige.pdf`** (sinon le script refuse : une feuille vierge n'est jamais écrasée).
+
+- **`--corrige` : le corrigé compact** (C14 vaut aussi pour un corrigé). Toutes les feuilles d'un seul tenant (comme le PDF réuni) ; chacune garde son bandeau (avec « Corrigé ») et est remplacée par une liste serrée sur deux colonnes : pour chaque question imprimée, son numéro papier (★ pour une question « pour aller plus loin » ou bonus), la réponse attendue en gras (en code pour du code ; la ligne d'un « Trouve l'erreur » avec son retrait ; la sortie attendue ; les lignes d'une question « ordre » dans l'ordre) et l'explication de sa correction (celle de sa jumelle d'écran pour une question papier qui n'en a pas). Un code de plus de 38 caractères, une figure de plus de 330 px de large ou un tableau prennent toute la largeur ; une petite figure reste dans sa colonne. Les consignes, figures de l'énoncé et « À retenir » ne sont pas recopiés : le corrigé se lit avec la feuille. Les blancs sont mesurés ; un nombre impair de pages est signalé (recto verso). Exemple réel : les trois feuilles « arbres » de T168, 5 pages au lieu de 22 ; les deux feuilles ABR, 4 au lieu de 13.
+- **`--corrige-feuille` : le corrigé sur la feuille** (l'ancien `--corrige` du 30/11) : chaque feuille remplie par le moteur (`window.tdCorrige()`) : la première réponse permise dans chaque case, les bonnes options cochées et marquées ✓, les cases des codes à trous, la sortie attendue, la ligne et la correction des « Trouve l'erreur » (avec son retrait) ; la correction de chaque question dans un cadre « Correction » ; dans les tableaux de questions courtes, la réponse et son explication. « Nom et prénom » disparaît, « Corrigé » s'ajoute au bandeau ; les feuilles sont mises bout à bout, chacune sur ses pages. Plus long : à réserver à une feuille qu'on veut corrigée telle quelle.
+
+Rien ne change à l'écran ni sur la feuille vierge. Le `source/corrige-pdf.py` de l'Atelier T168 n'est plus utile.
+
+### « Pour aller plus loin » : la partie bonus d'une feuille (décision de l'enseignant, 01/12)
+
+Chaque feuille a un tronc (35 à 40 minutes, fini par tous), puis, au besoin, des exercices pour aller plus loin :
+
+```html
+<section class="td-aller-plus-loin">
+  <h2 class="td-partie">Pour aller plus loin</h2>
+  <section class="td-q" data-type="courte" id="q30" data-reponse="7">…</section>
+</section>
+```
+
+- Le titre porte « ★ » (écran et papier) et le moteur ajoute dessous, en mots : « Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille. » La section est séparée du tronc par un trait en tirets. Sans `h2`, le moteur pose le titre « Pour aller plus loin ».
+- Ses questions sont hors du tronc : « Feuille validée » ne dépend que du tronc, et l'avancement les compte à part : « Avancement : 18 sur 18, et 3 sur 9 pour aller plus loin ». Elles ne portent pas chacune la mention « ★ bonus » (la section le dit).
+- Imprimée comme le reste de la feuille (ce n'est pas `.td-plus-loin`, bloc d'écran seulement, qui reste inchangé). Les numéros continuent.
+- Une feuille sans cette section ne change pas (l'avancement garde « · bonus 0 sur 3 » pour ses questions `data-bonus`).
+
+### Une réponse longue dans un tableau d'automatismes
+
+Dans une colonne étroite (côte à côte), une réponse qui ne tient pas sur une ligne de la case « Réponse » mais tient sur **deux** reste dans le tableau : sa case a deux lignes d'écriture de 7 mm (l'étiquette passe au-dessus). Sur toute la largeur, rien ne change (une réponse trop longue pour la case de 100 mm sort du tableau, comme avant). `imprimer-td.py` compte les deux lignes dans sa mesure « réponse à l'étroit ».
+
+### Texte de figure sous 10 pt
+
+`imprimer-td.py` nomme maintenant la figure fautive : « texte sous 10 pt : … — dans la figure « L'arbre 7… » (q3) : agrandir la figure ou son texte » (l'identifiant du SVG ou de sa figure, sinon son titre, son `aria-label` ou sa légende, et la question).
 
 ### 5. L'échelle d'aide (G59), réglable
 
@@ -111,7 +140,7 @@ Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (d
 - les lignes d'une question « ordre » suivent les mêmes règles (sans numéro ni « → ») ;
 - l'éditeur (« Écris le programme ») garde son défilement : c'est l'élève qui tape.
 
-Mesuré sur toutes les pages de TD du dépôt (`charte/tester-moteur.py --tout`) : @@MESURE@@
+Mesuré sur toutes les pages de TD du dépôt (`charte/tester-moteur.py --tout`) : 129 pages, 3 872 lignes de code, à 320 et à 390 px : 0 ligne au retrait faussé, 0 nom coupé, 0 caret décalé, aucune page qui défile (01/12). Des blocs défilent encore dans leur cadre, comme voulu : à 320 px, 27 à cause d'une ligne alignée, 36 à cause d'un nom ou d'une chaîne plus longs que la place, 4 à cause d'une case ; à 390 px, 30 et 10. Sur `main`, 358 et 287 blocs défilaient.
 
 Rien à écrire dans la page. Le papier ne change pas (ses propres règles : une ligne de plus de 80 caractères est refusée par `imprimer-td.py`).
 
@@ -140,7 +169,7 @@ Aucune ligature de la police de code, nulle part dans la feuille (code, `code` d
 ### Ce qui change pour les TD existants (sans retoucher les pages)
 
 - **Écran** : l'échelle d'aide (plus de « Un coup de pouce » avant d'essayer, retours ciblés au clic) ; les lignes de code trop longues passent à la ligne selon les règles du § 6 au lieu de défiler (téléphone et écran large), sauf les lignes alignées, qui défilent comme avant ; les messages d'erreur et les consoles défilent comme avant ; plus aucune ligature.
-- **Papier** : lignes d'écriture nettes ; cases vides de « Je sais… » ; choix à 4 options sur deux colonnes au lieu de trois puis une (et 5 options courtes : trois puis deux) ; soulignement simple des nombres et deux lignes d'écriture pour une réponse courte plus longue qu'une ligne pleine (T140) ; plus de numéros de ligne sur un `pre` en `data-langage="texte"` (T140). **Chaque feuille garde son nombre de pages** (@@PAGES@@). **Un PDF réuni peut gagner une page** : celui de `td-bac-sql-1` passe de 5 à 6 pages (la 6e presque vide), parce que ses réponses `INSERT` reçoivent maintenant deux lignes d'écriture (elles n'avaient pas la place d'être écrites) ; il est à remettre en page par son Atelier avant d'être régénéré (C14). Les PDF publiés ne changent pas tant qu'on ne les régénère pas.
+- **Papier** : lignes d'écriture nettes ; cases vides de « Je sais… » ; choix à 4 options sur deux colonnes au lieu de trois puis une (et 5 options courtes : trois puis deux) ; soulignement simple des nombres et deux lignes d'écriture pour une réponse courte plus longue qu'une ligne pleine (T140) ; plus de numéros de ligne sur un `pre` en `data-langage="texte"` (T140). **Chaque feuille garde son nombre de pages** (121 PDF refaits et comparés à ceux de `main` le 01/12 : même nombre de pages pour chacun). **Un PDF réuni peut gagner une page** : celui de `td-bac-sql-1` passe de 5 à 6 pages (la 6e presque vide), parce que ses réponses `INSERT` reçoivent maintenant deux lignes d'écriture (elles n'avaient pas la place d'être écrites) ; il est à remettre en page par son Atelier avant d'être régénéré (C14). Les PDF publiés ne changent pas tant qu'on ne les régénère pas.
 - **Correction** : les listes de valeurs justes écrites autrement ne sont acceptées qu'avec `data-comparer="liste"` ; seule la tolérance des espaces dans une liste affichée par Python est automatique (`sortie` et `courte` en mode texte).
 - **Outils** : `imprimer-td.py` mesure les blancs (nouvelles alertes, non bloquantes) ; `verifier-td.py` contrôle les nouveaux attributs ; `charte/tester-moteur.py` joue le moteur dans un navigateur.
 
