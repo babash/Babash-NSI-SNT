@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="tle-abr-python" data-premiere-question="27" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-td="tle-abr-python" data-premiere-question="28" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> programmer la recherche et l'insertion dans un ABR, récursives, et les dérouler à la main.</p>
       <p><b>Dans la séance :</b> après la feuille 1 (l'ABR à la main) ; la partie 2 sur papier, les parties 3 et 4 sur écran ; ensuite, le TD type bac « Arbres de recherche ».</p>
-      <p class="td-duree">40 à 45 minutes · 13 questions · seul·e ou en binôme</p>
+      <p class="td-duree">40 à 45 minutes · 14 questions · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -93,7 +93,7 @@ def rechercher(a, v):
 
   <h2 class="td-partie">1. Automatismes</h2>
   <p>Sur cet arbre, réponds vite.</p>
-  <figure class="td-schema"><!--arbre:f5-auto--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60."><title>Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">10</text><text x="90.0" y="123.0" font-size="14">30</text><text x="54.0" y="73.0" font-size="14">20</text><text x="198.0" y="123.0" font-size="14">60</text><text x="162.0" y="73.0" font-size="14">50</text><text x="126.0" y="23.0" font-size="14">40</text></g></svg><!--/arbre--></figure>
+  <figure class="td-schema"><!--arbre:f5-auto--><svg class="td-arbre" viewBox="0 0 216 120" width="216" height="120" role="img" aria-label="Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60."><title>Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 50 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 50 a seulement un enfant droit, 60.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 74.0L18.0 88.0"/><path d="M54.0 74.0L90.0 88.0"/><path d="M162.0 74.0L198.0 88.0"/><path d="M126.0 32.0L54.0 46.0"/><path d="M126.0 32.0L162.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="102.0" r="14"/><circle cx="90.0" cy="102.0" r="14"/><circle cx="54.0" cy="60.0" r="14"/><circle cx="198.0" cy="102.0" r="14"/><circle cx="162.0" cy="60.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="107.0" font-size="14">10</text><text x="90.0" y="107.0" font-size="14">30</text><text x="54.0" y="65.0" font-size="14">20</text><text x="198.0" y="107.0" font-size="14">60</text><text x="162.0" y="65.0" font-size="14">50</text><text x="126.0" y="23.0" font-size="14">40</text></g></svg><!--/arbre--></figure>
 
   <section class="td-q" data-type="courte" id="q1" data-comparer="code" data-parcours="10 20 30 40 50 60" data-reponse="102030405060|10,20,30,40,50,60|10-20-30-40-50-60|10;20;30;40;50;60|10→20→30→40→50→60|10/20/30/40/50/60|10,20,30,40,50,60,|102030405060.|10-20-30-40-50-60-|[10,20,30,40,50,60]">
     <p class="td-consigne">Son parcours infixe ?</p>
@@ -151,6 +151,12 @@ renvoie False</pre>
     <p class="td-retour" data-si="3">Il y a aussi l'appel sur l'arbre vide, qui renvoie <code>False</code>.</p>
     <p class="td-retour" data-si="6|13">On ne visite qu'un seul chemin, pas tout l'arbre.</p>
     <div class="td-correction"><p><b>4</b> : les nœuds 12, 18, 15, puis l'arbre vide. Pour comparer : <code>taille</code> visite tout l'arbre (13 appels pour 6 nœuds).</p></div>
+  </section>
+
+  <section class="td-q" data-type="courte" id="q7b" data-reponse="3|3 appels|3 appel" data-unite="appels">
+    <p class="td-consigne">Et pour chercher 15 ?</p>
+    <p class="td-retour" data-si="4">15 est trouvée : pas d'appel sur l'arbre vide cette fois.</p>
+    <div class="td-correction"><p>12, 18, puis 15, trouvée : <b>3</b> appels.</p></div>
   </section>
 
   <h2 class="td-partie">3. Corriger, compléter</h2>

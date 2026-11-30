@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> reconnaître un arbre binaire de recherche (ABR), y chercher et y insérer une clé à la main, et relier le coût d'une recherche à la hauteur.</p>
       <p><b>Dans la séance :</b> avant, le cours-quiz « Arbres binaires de recherche » (QR code) ; toute la feuille sur papier, puis on vérifie en ligne ; ensuite, la feuille 2 (l'ABR en Python).</p>
-      <p class="td-duree">40 à 45 minutes · 26 questions · seul·e ou en binôme</p>
+      <p class="td-duree">40 à 45 minutes · 27 questions · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -242,6 +242,11 @@ devient la racine.</pre>
     <div class="td-correction"><p>9 + 1 = <b>10</b> comparaisons pour 1 023 clés, au lieu de 1 023 au pire dans une liste : c'est l'intérêt d'un ABR bien équilibré (sa hauteur est proche de log<sub>2</sub>(n)).</p></div>
   </section>
 
+  <section class="td-q" data-type="courte" id="q23a" data-reponse="5|5 comparaisons|5 comparaison" data-unite="comparaisons">
+    <p class="td-consigne">Un ABR complet de 31 clés (1 + 2 + 4 + 8 + 16) : au plus combien de comparaisons ?</p>
+    <p class="td-retour" data-si="4">4, c'est sa hauteur. On compte une comparaison par niveau, et il y a 5 niveaux.</p>
+    <div class="td-correction"><p>5 niveaux, hauteur 4 : au plus <b>5</b> comparaisons.</p></div>
+  </section>
   <section class="td-q" data-type="courte" id="q23b" data-reponse="20|20 comparaisons|20 comparaison" data-unite="comparaisons">
     <p class="td-consigne">Un ABR complet d'environ un million de clés a une hauteur 19. Au plus combien de comparaisons ?</p>
     <div class="td-correction"><p>19 + 1 = <b>20</b> comparaisons pour un million de clés.</p></div>

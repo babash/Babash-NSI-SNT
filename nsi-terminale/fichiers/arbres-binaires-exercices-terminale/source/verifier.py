@@ -168,7 +168,7 @@ def suite(l):
     return ' '.join(str(x) for x in l)
 
 
-R1, R2, R3 = lire('A(B(D,E),C(_,F))'), lire('7(3(1,5(4,_)),9)'), lire('12(5(2,9),18(15,_))')
+R1, R2, R3 = lire('A(B(D,E(G,_)),C(_,F))'), lire('7(3(1,5(4,_)),9)'), lire('12(5(2,9),18(15,_))')
 I = lire('I(D(B,_),E(K(_,C),Z))')
 A1, A2, A3 = lire('6(4(_,5),9(8,_))'), lire('M(L(_,P),R(N,_))'), lire('20(10(_,15),30(25,_))')
 A5 = lire('40(20(10,30),50(_,60))')
@@ -194,7 +194,7 @@ REPONSES = {
          'q5': R2.gauche.droit.valeur, 'q7': I.droit.gauche.valeur, 'q9': taille(I), 'q10': hauteur(I), 'q11': suite(feuilles(I)),
          'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': 0 + 1},
     F2: {'q1': suite(feuilles(A1)), 'q2': taille(A1), 'q3': hauteur(A1), 'q4': A1.droit.gauche.valeur, 'q5': taille(None),
-         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1)},
+         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1), 'q12b': 5 + 3 + 8},
     F3: {'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
          'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2))},
@@ -204,8 +204,8 @@ REPONSES = {
          'q15': hauteur(construire(sorted(infixe(A8)))), 'q17': hauteur(A8) + 1,
          'q20': hauteur(construire([8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])),
          'q21': hauteur(construire([8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])) + 1,
-         'q22': hauteur(construire(range(1, 16))) + 1, 'q23': 9 + 1, 'q23b': 19 + 1},
-    F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16),
+         'q22': hauteur(construire(range(1, 16))) + 1, 'q23a': hauteur(construire([16, 8, 24, 4, 12, 20, 28, 2, 6, 10, 14, 18, 22, 26, 30, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31])) + 1, 'q23': 9 + 1, 'q23b': 19 + 1},
+    F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16), 'q7b': appels_recherche(R3, 15),
          'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20)},
 }
 # contrôles de valeurs écrites dans le texte des pages
@@ -213,8 +213,9 @@ assert appels_taille(TROIS) == 7 and appels_taille(lire('1(2(3,4),5)')) == 11
 assert 2 ** 10 - 1 == 1023 and 2 ** 20 > 1_000_000 > 2 ** 19
 assert chemin(R3, 9) == [12, 5, 9] and chemin(R3, 7) == [12, 5, 9]
 assert mystere(R2) == hauteur(R2) == 3
-assert suite(prefixe(R1)) == 'A B D E C F' and suite(infixe(R1)) == 'D B E A C F'
-assert suite(suffixe(R1)) == 'D E B F C A' and suite(largeur(R1)) == 'A B C D E F'
+assert suite(prefixe(R1)) == 'A B D E G C F' and suite(infixe(R1)) == 'D B G E A C F'
+assert suite(suffixe(R1)) == 'D G E B F C A' and suite(largeur(R1)) == 'A B C D E F G'
+assert taille(R1) == 7 and hauteur(R1) == 3 and feuilles(R1) == ['D', 'G', 'F']
 assert nb_feuilles(R2) == 3 and nb_feuilles(I) == 3
 
 

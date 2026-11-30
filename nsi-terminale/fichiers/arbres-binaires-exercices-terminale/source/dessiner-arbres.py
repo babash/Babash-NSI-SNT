@@ -192,7 +192,7 @@ def svg(spec, vides=False, niveaux=False, boites=(), notes=(), gras=(), marge_g=
 
 
 # Les arbres de référence du chantier (voir CONVENTIONS) et ceux des feuilles
-R1 = 'A(B(D,E),C(_,F))'                       # l'arbre des lettres (quiz, fiche)
+R1 = 'A(B(D,E(G,_)),C(_,F))'                  # l'arbre des lettres, 7 nœuds (quiz, fiche)
 R2 = '7(3(1,5(4,_)),9)'                       # l'arbre 7 (quiz)
 R3 = '12(5(2,9),18(15,_))'                    # l'ABR 12 (quiz, fiche)
 I = 'I(D(B,_),E(K(_,C),Z))'                   # l'arbre I de l'enseignant
@@ -200,25 +200,25 @@ A8 = '8(3(2,6(4,7)),10(_,14(13,_)))'          # l'ABR 8 de l'enseignant (sa clé
 
 FIGURES = {
     # F1
-    'f1-retenir': lambda: svg(R1, niveaux=True, boites=[('B', 'sous-arbre gauche', 'bas')],
+    'f1-retenir': lambda: svg(R1, niveaux=True, dy=42, boites=[('B', 'sous-arbre gauche', 'bas')],
                               notes=[('A', 'racine', 'd'), ('F', 'feuille', 'd')],
-                              titre="Arbre des lettres, annoté : racine A, à la profondeur 0 ; B et C à la profondeur 1 ; D, E et F, des feuilles, à la profondeur 2. Le sous-arbre gauche de A est encadré : B, D et E. C a seulement un enfant droit, F."),
+                              titre="Arbre des lettres, annoté : racine A, à la profondeur 0 ; B et C à la profondeur 1 ; D, E et F à la profondeur 2 ; G, enfant gauche de E, à la profondeur 3. Feuilles : D, G et F. Le sous-arbre gauche de A est encadré : B, D, E et G. C a seulement un enfant droit, F."),
     'r1': lambda: svg(R1),
     'r2': lambda: svg(R2),
     'i': lambda: svg(I),
-    'f1-auto': lambda: svg(R2),
+    'f1-auto': lambda: svg(R2, dy=42),
     'f1-dessin': lambda: svg('5(3(1,_),8)'),
-    'f1-trois-a': lambda: svg('1(2,3)', titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
-    'f1-trois-b': lambda: svg('1(2(3,_),_)', titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
+    'f1-trois-a': lambda: svg('1(2,3)', dy=40, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
+    'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=40, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
-    'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
+    'f2-auto': lambda: svg('6(4(_,5),9(8,_))', dy=42),
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-r2': lambda: svg(R2),
     # F3
-    'f3-retenir': lambda: svg(R1),
-    'f3-auto': lambda: svg('M(L(_,P),R(N,_))'),
+    'f3-retenir': lambda: svg(R1, dy=40),
+    'f3-auto': lambda: svg('M(L(_,P),R(N,_))', dy=42),
     'f3-r2': lambda: svg(R2),
     'f3-i': lambda: svg(I),
     'f3-sortie': lambda: svg('2(1,3)'),
@@ -234,7 +234,7 @@ FIGURES = {
     'f4-a8': lambda: svg(A8),
     # F5
     'f5-retenir': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
-    'f5-auto': lambda: svg('40(20(10,30),50(_,60))'),
+    'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dy=42),
     'f5-filiforme': lambda: svg('2(_,5(_,9(_,12)))', titre="Arbre filiforme : 2, puis 5 à sa droite, puis 9 à droite de 5, puis 12 à droite de 9. Une seule branche."),
     'f5-r3': lambda: svg(R3),
 }

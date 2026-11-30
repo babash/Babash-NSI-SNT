@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> comprendre qu'un arbre est récursif : dérouler à la main, corriger et écrire une fonction récursive sur un arbre (taille, hauteur, feuilles).</p>
       <p><b>Dans la séance :</b> après la feuille 1 ; les parties 1 à 3 sur papier, les parties 4 et 5 sur écran (on lance le code) ; ensuite, la feuille 3.</p>
-      <p class="td-duree">40 à 45 minutes · 12 questions · seul·e ou en binôme</p>
+      <p class="td-duree">40 à 45 minutes · 13 questions · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -90,7 +90,7 @@ def hauteur(a):
 
   <h2 class="td-partie">1. Automatismes</h2>
   <p>Sur cet arbre, dont la racine s'appelle <code>a</code>, réponds vite.</p>
-  <figure class="td-schema"><!--arbre:f2-auto--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 82.0L54.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M90.0 32.0L18.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="118.0" r="14"/><circle cx="18.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="123.0" font-size="14">5</text><text x="18.0" y="73.0" font-size="14">4</text><text x="126.0" y="123.0" font-size="14">8</text><text x="162.0" y="73.0" font-size="14">9</text><text x="90.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--></figure>
+  <figure class="td-schema"><!--arbre:f2-auto--><svg class="td-arbre" viewBox="0 0 180 120" width="180" height="120" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 74.0L54.0 88.0"/><path d="M162.0 74.0L126.0 88.0"/><path d="M90.0 32.0L18.0 46.0"/><path d="M90.0 32.0L162.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="102.0" r="14"/><circle cx="18.0" cy="60.0" r="14"/><circle cx="126.0" cy="102.0" r="14"/><circle cx="162.0" cy="60.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="107.0" font-size="14">5</text><text x="18.0" y="65.0" font-size="14">4</text><text x="126.0" y="107.0" font-size="14">8</text><text x="162.0" y="65.0" font-size="14">9</text><text x="90.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--></figure>
 
   <section class="td-q" data-type="courte" id="q1" data-comparer="code" data-parcours="5 8" data-reponse="58|5,8|5-8|5;8|5→8|5/8|5,8,|58.|5-8-|[5,8]">
     <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
@@ -228,6 +228,12 @@ RecursionError: maximum recursion depth exceeded</pre>
       <p>Ligne 4 : <code>return a.valeur + somme(a.gauche) + somme(a.droit)</code>.</p>
       <p><code>somme(a)</code> se rappelle sur le même arbre, jamais plus petit : elle n'atteint jamais le cas de base. Python arrête tout vers 1 000 appels en attente (<code>RecursionError</code>, « profondeur de récursion maximale dépassée »).</p>
     </div>
+  </section>
+
+  <section class="td-q" data-type="courte" id="q12b" data-reponse="16">
+    <p class="td-consigne">Une fois corrigée, que renvoie <code>somme(Noeud(5, Noeud(3), Noeud(8)))</code> ?</p>
+    <p class="td-retour" data-si="5">5 est seulement la racine : la somme ajoute les valeurs des deux sous-arbres.</p>
+    <div class="td-correction"><p>5 + 3 + 8 = <b>16</b> : chaque feuille renvoie sa valeur (plus 0 + 0), la racine ajoute les deux.</p></div>
   </section>
 
   <h2 class="td-partie">5. Écris la fonction</h2>
