@@ -65,26 +65,47 @@ with sync_playwright() as p:
                     loc = pg.locator(f'section#{qid} fieldset.td-choix input[value="{r}"]')
                     if loc.count():
                         loc.first.check()
-        # les tableaux de questions courtes (papier) : la réponse attendue dans la case « Réponse »
+        # les tableaux de questions courtes (papier) : la réponse attendue et son explication dans la case « Réponse »
         pg.evaluate(r"""() => {
           const parNum = {};
           const main = document.querySelector('main.td');
           let k = +(main.getAttribute('data-premiere-question-papier') || main.getAttribute('data-premiere-question') || 1);
           document.querySelectorAll('section.td-q:not([data-support="ecran"])').forEach(q => {
             const v = q.getAttribute('data-parcours') || (q.getAttribute('data-reponse') || '').split('|')[0];
-            parNum[String(k++)] = v;
+            const c = q.querySelector('.td-correction');
+            let e = '';
+            if (c) { const d = c.cloneNode(true); d.querySelectorAll('.td-corr-titre').forEach(t => t.remove()); e = d.textContent.replace(/\s+/g, ' ').trim(); }
+            parNum[String(k++)] = { v: v, e: e };
           });
           document.querySelectorAll('table.td-groupe tr').forEach(tr => {
             const cells = [...tr.children];
             for (let i = 0; i + 2 < cells.length; i += 3) {
-              const k = cells[i].textContent.replace(/\D/g, '');
-              if (parNum[k] !== undefined && cells[i + 2]) {
-                const s = document.createElement('b'); s.textContent = parNum[k]; s.style.color = '#121016';
-                cells[i + 2].appendChild(s);
+              const n = cells[i].textContent.replace(/\D/g, ''), r = parNum[n];
+              if (r && cells[i + 2]) {
+                const b = document.createElement('b'); b.textContent = r.v; b.style.color = '#121016';
+                cells[i + 2].appendChild(b);
+                if (r.e) { const e = document.createElement('div'); e.textContent = r.e; e.style.cssText = 'font-size:10pt;font-weight:400;color:#121016;line-height:1.25;margin-top:.5mm';
+                  cells[i + 2].appendChild(e); }
               }
             }
           });
+          // « Trouve l'erreur » : le numéro de la ligne et la ligne corrigée
+          document.querySelectorAll('section.td-q[data-type="erreur"]').forEach(q => {
+            const n = q.getAttribute('data-ligne');
+            const champ = q.querySelector('input.td-champ'); if (champ) champ.value = (q.getAttribute('data-reponse') || '').split('|')[0];
+            const r = q.querySelector('input[type="radio"][value="' + n + '"]'); if (r) r.checked = true;
+            const w = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
+            for (let t = w.nextNode(); t; t = w.nextNode()) if (/Ligne n°\s*…+/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/…+/, ' ' + n);
+          });
         }""")
+        # les bonnes options cochées et marquées
+        for qid, val in justes.items():
+            if qid.endswith('/trous'):
+                continue
+            for r in val:
+                pg.evaluate("""([id, r]) => { const i = document.querySelector('section#' + id + ' fieldset.td-choix input[value="' + r + '"]');
+                  if (!i) return; i.checked = true; const l = i.parentNode.querySelector('label');
+                  if (l) { l.style.fontWeight = '700'; l.insertAdjacentText('afterbegin', '✓ '); } }""", [qid, r])
         pg.emulate_media(media='print')
         pg.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
         print(sortie)

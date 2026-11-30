@@ -170,11 +170,11 @@ def suite(l):
 
 R1, R2, R3 = lire('A(B(D,E(G,_)),C(_,F))'), lire('7(3(1,5(4,_)),9)'), lire('12(5(2,9),18(15,_))')
 I = lire('I(D(B,_),E(K(_,C),Z))')
-A1, A2, A3 = lire('6(4(_,5),9(8,_))'), lire('M(L(_,P),R(N,_))'), lire('20(10(_,15),30(25,_))')
+A1, A2, A3 = lire('6(4(_,5),9(8,_))'), lire('M(L,R(N(_,P),S))'), lire('20(10(5,_),30(25(_,27),40))')
 A5 = lire('40(20(10,30),50(_,60))')
 A8 = construire([8, 3, 6, 10, 2, 14, 7, 4, 13])
 assert structure(A8) == structure(lire('8(3(2,6(4,7)),10(_,14(13,_)))')), "l'ordre d'insertion de la feuille ABR 1 ne donne pas l'ABR dessiné"
-assert structure(construire([8, 3, 10, 2, 6, 14, 4, 7, 13])) == structure(A8)
+assert suite(largeur(A8)) != '8 3 6 10 2 14 7 4 13'  # la réponse n'est pas l'ordre donné
 TROIS = lire('5(3,8)')
 assert structure(construire([12, 5, 18, 2, 9, 15])) == structure(R3)
 assert structure(construire([12, 18, 15, 5, 9, 2])) == structure(R3)
@@ -183,7 +183,8 @@ assert structure(construire([12, 5, 15, 18, 2, 9])) != structure(R3)
 ABC = [lire('6(4(2,5),9(7,_))'), lire('6(4(2,5),9(10,12))'), lire('8(4(2,9),10(_,12))')]
 assert [est_abr(t) for t in ABC] == [True, False, False]
 assert not est_abr(lire('12(5(2,14),18)'))
-assert all(est_abr(t) for t in (R3, A3, A5, A8, R2))
+assert all(est_abr(t) for t in (R3, A3, A5, A8, R2)) and est_abr(A3.droit)
+assert [hauteur(construire(o)) for o in ([1, 2, 3, 4, 5, 6, 7],)] == [6]
 assert hauteur(construire([4, 2, 6, 1, 3, 5, 7])) == 2
 assert [hauteur(construire(o)) for o in ([1, 2, 3, 4, 5, 6, 7], [4, 1, 2, 3, 5, 6, 7], [2, 4, 6, 1, 3, 5, 7])] == [6, 3, 3]
 
@@ -192,20 +193,22 @@ F4, F5 = 'abr/index.html', 'abr/feuille-2.html'
 REPONSES = {
     F1: {'q1': suite(feuilles(R2)), 'q2': taille(R2), 'q3': hauteur(R2), 'q4': profondeur(R2, 5),
          'q5': R2.gauche.droit.valeur, 'q7': I.droit.gauche.valeur, 'q9': taille(I), 'q10': hauteur(I), 'q11': suite(feuilles(I)),
-         'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': 0 + 1},
+         'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': hauteur(I) + 1,
+         'qt1': 4 + 2 + 1, 'qt2': 3},
     F2: {'q1': suite(feuilles(A1)), 'q2': taille(A1), 'q3': hauteur(A1), 'q4': A1.droit.gauche.valeur, 'q5': taille(None),
-         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1), 'q12b': 5 + 3 + 8},
+         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1)},
     F3: {'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
          'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2))},
-    F4: {'q0': suite(feuilles(A3)), 'q1': taille(A3), 'q2': hauteur(A3), 'q3': suite(prefixe(A3)), 'q4': suite(infixe(A3)),
-         'q5': suite(largeur(A3)), 'q9': suite(largeur(A8)), 'q10': suite(infixe(A8)), 'q11': hauteur(A8),
-         'q12': suite(chemin(A8, 7)), 'q13': suite(chemin(A8, 5)), 'q13b': suite(chemin(A8, 13)),
+    F4: {'q0': suite(feuilles(A3)), 'q1': taille(A3), 'q2': hauteur(A3), 'q4': suite(infixe(A3)),
+         'q5': 'oui' if est_abr(A3.droit) else 'non',
+         'q7': 10, 'q8': 9,
+         'q9': suite(largeur(A8)), 'q10': suite(infixe(A8)), 'q11': hauteur(A8),
+         'q12': suite(chemin(A8, 7)), 'q13': suite(chemin(A8, 5)),
          'q15': hauteur(construire(sorted(infixe(A8)))), 'q17': hauteur(A8) + 1,
          'q20': hauteur(construire([8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])),
-         'q21': hauteur(construire([8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])) + 1,
-         'q22': hauteur(construire(range(1, 16))) + 1, 'q23a': hauteur(construire([16, 8, 24, 4, 12, 20, 28, 2, 6, 10, 14, 18, 22, 26, 30, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31])) + 1, 'q23': 9 + 1, 'q23b': 19 + 1},
-    F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16), 'q7b': appels_recherche(R3, 15),
+         'q22': hauteur(construire(range(1, 16))) + 1},
+    F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16),
          'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20)},
 }
 # contrôles de valeurs écrites dans le texte des pages
