@@ -24,7 +24,10 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   valeurs incluses d'un même filtre s'ajoutent ; une valeur exclue retire toujours. L'adresse note
   une exclusion par `sans-<filtre>=…` (`?sans-type=evaluation`), et les anciens liens restent
   valides. « Programme officiel » et « Notions travaillées » gardent leurs cases à cocher et se
-  déplient par un chevron ;
+  déplient par un chevron ; depuis T207, ces cases carrées sont dessinées par la feuille de style :
+  vide, un cadre seul, en clair comme en obscur ; cochée, un carré plein dans le cadre, et le nom
+  en gras souligné. Le style des filtres et de l'histogramme des annales est dans
+  `assets/style.css` (§ 8 et 8 bis), et non plus injecté par les scripts ;
 - un tri, deux vues (liste ou cartes) et la **fiche complète** de chaque ressource
   (`?r=identifiant`), avec ses documents et sa place dans les rubriques ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
@@ -49,7 +52,9 @@ motif et son nombre, une légende les nomme, et le bouton « Part de l'année »
 aux parts (en part, chaque barre fait 100 % des classements de l'année). Un exercice classé dans
 plusieurs chapitres compte dans chacun. Choisir un chapitre (menu, segment ou légende) donne son
 propre histogramme ; « Voir chaque chapitre » en donne un petit par chapitre, tous à la même
-échelle ; un tableau de données équivalent suit. Le filtre « Région » réunit les 17 centres
+échelle ; un tableau de données équivalent suit. Les textes du dessin font 13,5 px (10 pt) ; sur
+papier, le graphique s'imprime à sa taille réelle sur la largeur de la page, sa légende dessous,
+sur deux colonnes (T207). Le filtre « Région » réunit les 17 centres
 d'examen en 11 régions : un sujet de remplacement, de candidats libres ou d'un groupe de centres
 compte dans sa région, et les sujets zéro sont à part ; une ancienne adresse `?centre=…` mène à
 sa région. `scripts/annales_histogramme.py` recompte tout à partir des données, et
