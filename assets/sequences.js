@@ -208,8 +208,11 @@
     var credits = f.origine === 'ma-creation' ? [] : liste(f.auteurs).filter(function (a) {
       return a && a.nom && !/^reprise/i.test(a.role || '');
     }).map(function (a) { return a.nom; });
-    if (credits.length) li.appendChild(el('p', { class: 'etape-credit' }, 'De ' + credits.slice(0, 3).join(', ')
-      + (credits.length > 3 ? '…' : '')));
+    if (credits.length) {
+      var noms = credits.slice(0, 3);
+      li.appendChild(el('p', { class: 'etape-credit' }, 'De ' + (noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et '
+        + noms[noms.length - 1] : noms[0]) + (credits.length > 3 ? ', et d\'autres' : '')));
+    }
     if (v.place.note) li.appendChild(el('p', { class: 'etape-note' }, v.place.note));
 
     /* Une place qui vise un document précis (« la feuille sur les piles ») ne montre que lui : les autres documents de la
