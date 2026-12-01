@@ -105,10 +105,10 @@ donnees/                    les fiches et les référentiels de la bibliothèque
                             scripts/annales_notions.py) ; la page bibliotheque/annales/ les lit
   compte-commun/            les apparences de l'avatar du compte commun (apparences.json, construit par
                             scripts/apparences_compte_commun.py depuis assets/equipage/catalogue.json,
-                            à relancer quand le catalogue change ; relancé pour la version 2.1 du
-                            moteur, pas encore pour la 2.2 : la famille « fidelite », des trophées,
-                            est d'abord à ajouter aux familles de trophées du script, et les pièces
-                            marquées « libre » à proposer sans crédits) et les tableaux de bord
+                            à relancer quand le catalogue change ; relancé pour la version 2.2 du
+                            moteur : la famille « fidelite » y est une famille de trophées, et les
+                            pièces marquées « libre » (le kishali, sur la tête ou sur les épaules,
+                            et le bandana) ne se vendent jamais) et les tableaux de bord
                             des applications (tableaux-de-bord.json)
 .github/                    publication et vérification automatique (VERIFICATION.md), outils du Gardien (GARDIEN.md)
 scripts/                    vérification automatique, validation des données, construction de la

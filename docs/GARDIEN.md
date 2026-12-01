@@ -45,9 +45,15 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   coup de pouce imprimés sur des témoins, et une correction partielle doit être posée à sa place sur le code de départ)
   et de `charte/numeroter-feuilles.py --tout --verifier` (numéros des feuilles 2, 3…) ; depuis le 1er décembre 2026
   (T177), `charte/tester-moteur.py --tout` joue le moteur dans Chromium (réponses acceptées et refusées, échelle
-  d'aide, automatismes, corrigé, « Pour aller plus loin ») et mesure, sur toutes les pages de TD à 320, 360, 390 et
-  414 px, qu'aucune ligne de code passée à la ligne ne fausse son retrait, ne coupe un nom ni ne décale les carets
-  d'un message d'erreur ; `charte/imprimer-td.py` mesure le blanc de chaque page (`charte/mesurer-blancs.py`) ;
+  d'aide, automatismes, corrigé, « Pour aller plus loin ») et mesure, sur sa démonstration et sa page d'essais à
+  320, 360, 390 et 414 px, et sur toutes les pages de TD à 320 et 390 px, qu'aucune ligne de code passée à la ligne
+  ne fausse son retrait, ne coupe un nom ni ne décale les carets d'un message d'erreur, et, depuis le même jour (T207),
+  qu'aucune case de code à trous ne dépasse de son cadre ni de sa ligne (un code aligné en colonnes, c'est-à-dire une
+  ligne alignée et celle qu'elle continue, ou un code `data-retour-ligne="non"`, défile dans son cadre par
+  construction et n'est pas compté) ; `charte/imprimer-td.py` mesure le blanc de chaque page (`charte/mesurer-blancs.py`),
+  signale (T207) chaque ligne d'un message d'erreur coupée sur papier et ne signale plus le bas de la dernière page
+  d'un corrigé ; `charte/verifier-td.py` refuse une valeur inconnue de `data-papier` (seulement `non`, sur `<main>`),
+  de `data-erreur`, de `data-cote-reponse` ou de `data-proportions` dans un « Trouve l'erreur » ;
   un changement du moteur se contrôle en rejouant, sur les mêmes saisies, le moteur de `main` et celui de la branche
   (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir) ;
   depuis le 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la réponse, codes coupables,
