@@ -39,7 +39,9 @@
 
   function liste(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
 
-  function sansAccents(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  /* Les accents combinants (U+0300 à U+036F), écrits par leur code (CLAUDE.md, § 4, « Caractères spéciaux ») */
+  var COMBINANTS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+  function sansAccents(s) { return String(s).normalize('NFD').replace(COMBINANTS, ''); }
 
   /* Une précision en petit (format, site, niveau, étape), précédée d'une vraie espace : lue « files (Terminale) » */
   function typeDe(el, texte) {
@@ -97,8 +99,10 @@
     var docs = liste(f.documents).filter(function (d) { return !d.cache_eleves; });
     if (!docs.length) return null;
     var voulu = typeof place.doc === 'number' ? liste(f.documents)[place.doc] : null;
-    var ouvrir = voulu && !voulu.cache_eleves ? voulu
-      : docs.filter(function (d) { return d.principal; })[0] || docs[0];
+    /* T224 (suite 1 du Gardien 43) : la place vise un document caché aux élèves : elle disparaît, plutôt que d'ouvrir
+       un autre document sous la note de celui-ci */
+    if (voulu && voulu.cache_eleves) return null;
+    var ouvrir = voulu || docs.filter(function (d) { return d.principal; })[0] || docs[0];
     return { fiche: f, docs: docs, ouvrir: ouvrir, place: place };
   };
 
@@ -199,6 +203,13 @@
     var sorte = info ? (info.interne && info.type === 'Sur ce site' ? '' : info.type) : '';
     if (sorte) titre.appendChild(typeDe(el, sorte));
     li.appendChild(titre);
+    /* T224 (suite 4 du Gardien 43) : une ressource qui n'est pas de l'enseignant nomme ses auteurs et autrices, ou son
+       site d'origine (le premier crédit de la fiche, sans la reprise sur ce site) */
+    var credits = f.origine === 'ma-creation' ? [] : liste(f.auteurs).filter(function (a) {
+      return a && a.nom && !/^reprise/i.test(a.role || '');
+    }).map(function (a) { return a.nom; });
+    if (credits.length) li.appendChild(el('p', { class: 'etape-credit' }, 'De ' + credits.slice(0, 3).join(', ')
+      + (credits.length > 3 ? '…' : '')));
     if (v.place.note) li.appendChild(el('p', { class: 'etape-note' }, v.place.note));
 
     /* Une place qui vise un document précis (« la feuille sur les piles ») ne montre que lui : les autres documents de la
@@ -385,6 +396,8 @@
         voisins.push(el('li', null, [
           el('span', { class: 'etape-sous' }, x[1]), ' ',
           lienFiche(w.vue.fiche),
+          /* T224 (suite 8 du Gardien 43) : le document visé, quand la même fiche revient (le TD, puis le TP) */
+          w.vue.place.note ? ' : ' + w.vue.place.note : null,
           typeDe(el, '(' + self.m.libelleEtape(w.etape.type) + ')')
         ]));
       });
@@ -438,6 +451,7 @@
     '.etape-titre .titre:hover{text-decoration-thickness:2px;text-decoration-color:var(--td-neon-2)}',
     '.etape-type{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:400 .76rem var(--td-mono);color:var(--td-encre-douce)}',
     '.etape-note{margin:.1rem 0 0;font-size:.9rem;color:var(--td-encre-douce)}',
+    '.etape-credit{margin:.1rem 0 0;font-size:.9rem;color:var(--td-encre-douce)}',
     '.etape-docs{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .5rem;margin:.3rem 0 0;font-size:.88rem}',
     '.etape-docs .annexe{flex-wrap:nowrap;max-width:100%;font-size:.84rem;padding:.08rem .4rem}',
     '.etape-docs .annexe > a{min-width:0;overflow-wrap:anywhere}',

@@ -346,7 +346,8 @@
      Exceptions par niveau (CLAUDE.md, § 4, « Séquences et mise en avant », comme dans la vitrine) : ces ressources
      d'ailleurs sont traitées comme celles de l'enseignant, au niveau concerné seulement, c'est-à-dire quand ce niveau
      est choisi dans le filtre « Niveau ». Liste tenue à la main, d'après CLAUDE.md, § 4 : à changer avec lui.
-     scripts/tests/test_bibliotheque.py (comparer_vitrine) la compare à donnees/vitrine.json : une ressource d'ailleurs
+     scripts/tests/test_bibliotheque.py (comparer_vitrine) la compare à donnees/referentiels/sequences.json (mêmes
+     exceptions, NOTRES = origines_mises_en_avant) et à donnees/vitrine.json : une ressource d'ailleurs
      placée dans une section du programme de l'onglet d'un niveau doit être ici, et une exception d'ici ne doit pas
      y être seulement au second plan (« Ailleurs sur le web », « Sites ressources ») ; ZType, sans programme, n'est
      pas dans la vitrine. */

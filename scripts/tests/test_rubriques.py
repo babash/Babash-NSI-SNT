@@ -197,6 +197,41 @@ def main():
             ctx.close()
         print("Nombres affichés (T211)")
         nombres_affiches(nav, srv.base, d, v, verifier, "")
+        print("Vue « Par séquence » : les nombres comptent les ressources distinctes (T224)")
+        seqs = [lire(d, "donnees", "sequences", n) for n in sorted(os.listdir(os.path.join(d, "donnees", "sequences")))
+                if n.endswith(".json")] if os.path.isdir(os.path.join(d, "donnees", "sequences")) else []
+        par_niveau = {"seconde": "snt", "premiere": "nsi-premiere", "terminale": "nsi-terminale"}
+        doublons_vus = 0
+        for rid in sorted({par_niveau.get(q.get("niveau")) for q in seqs} - {None}):
+            ctx, page, erreurs = ouvrir(nav, f"{srv.base}/{rid}/?brouillons&vue=sequences")
+            # le sommaire : chaque séquence compte les identifiants distincts de ses étapes (ressources et compléments)
+            som = page.evaluate("Object.fromEntries([...document.querySelectorAll('.sommaire a[data-theme-id]')].map(a => [a.dataset.themeId, +a.querySelector('.nb').textContent]))")
+            ecarts = []
+            for q in seqs:
+                if par_niveau.get(q.get("niveau")) != rid or "seq-" + q["id"] not in som:
+                    continue
+                ids = {(x if isinstance(x, str) else x["ressource"]) for e in q["etapes"]
+                       for x in e.get("ressources", []) + e.get("complements", [])}
+                if som["seq-" + q["id"]] != len(ids):
+                    ecarts.append((q["id"], som["seq-" + q["id"]], len(ids)))
+            verifier(f"{rid}, par séquence : le sommaire compte les ressources distinctes de chaque séquence", not ecarts, ecarts)
+            # la recherche : le nombre annoncé égale les identifiants distincts montrés (une ressource à deux étapes : une fois)
+            ids_montres = """[...document.querySelectorAll('.zone .etape-res a.en-savoir-plus')].map(a => /[?&]r=([^&#]+)/.exec(a.getAttribute('href'))[1])"""
+            for mot in ("objet", "pile", "glouton"):
+                page.fill("#recherche", mot)
+                page.wait_for_timeout(400)
+                montres = page.evaluate(ids_montres)
+                st = page.text_content(".cote .statut") or ""
+                m = re.search(r"(\d+)", st)
+                if not montres:
+                    continue
+                verifier(f"{rid}, par séquence, « {mot} » : {len(set(montres))} ressources distinctes annoncées "
+                         f"({len(montres)} places)", m and int(m.group(1)) == len(set(montres)), (st, len(montres)))
+                doublons_vus += len(montres) > len(set(montres))
+            verifier(f"{rid}, par séquence : aucune erreur JavaScript", not erreurs, erreurs)
+            ctx.close()
+        if seqs:
+            verifier("par séquence : au moins une recherche montre une ressource à deux étapes (le cas compté une fois)", doublons_vus > 0, doublons_vus)
         print("« En savoir plus »")
         CONTRASTE = r"""(a) => {
           const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);

@@ -416,6 +416,21 @@ def sequences(base, problemes):
                 problemes.append(f"{rub}/?sequence={sid} : la page affiche une erreur")
             if affiche != attendu:
                 problemes.append(f"{rub}/?sequence={sid} : {affiche} ressources affichées au lieu de {attendu}")
+        # T224 (suite 5 du Gardien 43) : la vue par défaut d'une rubrique qui a une séquence publiée (« Par séquence »)
+        rubs = sorted({rub for _, rub, _ in liste})
+        for rub, page in zip(rubs, pool.map(lambda r: afficher(f"{base}/{r}/"), rubs)):
+            n = len(re.findall(r'<section class="theme sequence"', page))
+            pieds = " ".join(re.findall(r"<footer\b.*?</footer>", page, re.S | re.I))
+            erreur = 'class="alerte"' in page
+            source = "Code source sur GitHub" in texte_rendu(pieds)
+            etat = "ok" if n and not erreur and source else "ÉCART"
+            print(f"   {etat:5} {n:3} séquence(s) dans la vue par défaut   {rub}/")
+            if erreur:
+                problemes.append(f"{rub}/ : la page affiche une erreur")
+            if not n:
+                problemes.append(f"{rub}/ : la vue par défaut ne montre aucune séquence publiée")
+            if not source:
+                problemes.append(f"{rub}/ : pas de lien « Code source sur GitHub » dans le pied de page")
 
 
 def main():

@@ -1710,6 +1710,10 @@ class Validation:
                                                            if isinstance(d, dict)]:
                             self.rapport.erreur(fichier, joindre(ck, "document"), f"« {doc} » n'est l'adresse d'aucun document de la "
                                                                                   f"fiche « {rid} » (copier son « url » ou son « fichier »)")
+                        elif doc is not None and urlsplit(doc).netloc.lower().split(":")[0] in HOTES_GITHUB | {"www.github.com"}:
+                            # T224 (suite 2 du Gardien 43) : le document d'une place devient son lien principal
+                            self.rapport.erreur(fichier, joindre(ck, "document"), f"« {doc} » est une page GitHub : le titre d'une place "
+                                                                                  "doit mener directement à la ressource (page, fiche, PDF)")
                         cle_place = (rid, doc)
                         if cle_place in places_seq:
                             self.rapport.erreur(fichier, ck, f"« {rid} » figure déjà dans la séquence" + (" avec ce document" if doc else "")

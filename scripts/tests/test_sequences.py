@@ -205,6 +205,11 @@ def main():
                                                  "document": "nsi-terminale/fichiers/poo-td-tp-terminale/poo-tp.pdf"}]}), 0,
           absents=[("ERREUR", S, ".")])
 
+    e.cas("document d'une place : une page GitHub (le code source), refusé (T224)", avec_etapes(
+        {"type": "fiches", "ressources": [{"ressource": "chapitre-1-interface-implementation", "secondaire": True,
+                                           "document": "https://github.com/babash/nsi-terminale/tree/main/Th%C3%A8me%201%20%E2%80%93%20Structures%20de%20donn%C3%A9es"}]}), 1,
+          presents=[("ERREUR", S, "est une page GitHub")])
+
     print("Les ressources externes (règle du 25/11)")
     e.cas("ressource externe au premier rang", avec_etapes({"type": "tp-activites", "ressources": [{"ressource": "file-deux-piles-codex", "secondaire": True}]}), 0,
           presents=[("ATTENTION", S, "est une ressource externe .* « complements »")])
@@ -240,8 +245,8 @@ def main():
     print("Le référentiel des séquences")
     e.cas("parcours avec une étape inconnue", referentiel(lambda r: r["parcours"]["terminale"].append("oral")), 1,
           presents=[("ERREUR", R, "« oral » n'est pas une étape")])
-    e.cas("exception qui n'existe pas", referentiel(lambda r: r["mises_en_avant"]["seconde"].append("ztype")), 1,
-          presents=[("ERREUR", R, "aucune fiche « ztype »")])
+    e.cas("exception qui n'existe pas", referentiel(lambda r: r["mises_en_avant"]["seconde"].append("fiche-inventee-t224")), 1,
+          presents=[("ERREUR", R, "aucune fiche « fiche-inventee-t224 »")])
     e.cas("exception déjà de l'enseignant", referentiel(lambda r: r["mises_en_avant"]["terminale"].append("td1-poo")), 0,
           presents=[("ATTENTION", R, "inutile de la lister ici")])
     e.cas("type attendu inconnu", referentiel(lambda r: r["etapes"][0]["types_attendus"].append("quiz")), 1,

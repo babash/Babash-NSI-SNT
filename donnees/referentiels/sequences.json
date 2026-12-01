@@ -89,11 +89,11 @@
   },
   "libelle_complements": "Ailleurs sur le web",
   "libelle_secondaire": "Aussi",
-  "origines_mises_en_avant": ["ma-creation"],
+  "origines_mises_en_avant": ["ma-creation", "collegue"],
   "mises_en_avant": {
-    "explication": "Règle de l'enseignant du 25/11/2026, 10:21 : « Les ressources externes ne devraient pas être mises en avant sur le site sauf exception spécifique (terminus, SQL case pour les term pas les 2nde, compute-it et ztype 2nd, algorea 1er). » Une ressource d'une autre origine que « ma-creation » va dans les « complements » d'une étape (« Ailleurs sur le web »), sauf si elle est listée ici pour le niveau de la séquence. ZType n'a pas encore de fiche. Le niveau de Terminus n'est pas précisé : il est mis en première et en terminale, à confirmer. Les fiches de CyberCase (seconde et terminale), Terminus (première) et Algorea (seconde) n'ont pas encore les niveaux de la règle : à réaligner (Bibliothécaire).",
-    "seconde": ["compute-it-python"],
-    "premiere": ["terminus-jeu-commandes", "algorea-preparation"],
+    "explication": "Règle de l'enseignant du 25/11/2026, 10:21 : « Les ressources externes ne devraient pas être mises en avant sur le site sauf exception spécifique (terminus, SQL case pour les term pas les 2nde, compute-it et ztype 2nd, algorea 1er). » Décision du 1/12 : les ressources de ses collègues comptent comme les siennes (origine « collegue » au premier rang). Une ressource d'une autre origine va dans les « complements » d'une étape (« Ailleurs sur le web »), sauf si elle est listée ici pour le niveau de la séquence. Les mêmes exceptions que CLAUDE.md, § 4, et que MISES_EN_AVANT d'assets/bibliotheque.js (scripts/tests/test_bibliotheque.py compare les trois listes) : Terminus et CyberCase en terminale, Compute-it et ZType en seconde, Algorea en première.",
+    "seconde": ["compute-it-python", "ztype"],
+    "premiere": ["algorea-preparation"],
     "terminale": ["terminus-jeu-commandes", "cybercase"]
   }
 }

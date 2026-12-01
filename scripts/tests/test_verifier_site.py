@@ -252,13 +252,15 @@ def complet(racine, travail):
     cas += [
         ("une séquence publiée : rubrique comptée dans sa vue par thème, page de la séquence ok : code 0", "sequence",
          fiches, {}, None, 0,
-         [r"^nsi-terminale\s+1 ressources affichées /   1 dans la vitrine   ok$",
+         [r"^nsi-terminale\s+1 cartes /   1 entrées de la vitrine   ok$",
           r"^Séquences publiées : 1$", r"^   ok\s+1 /   1 ressources   nsi-terminale/\?sequence=tle-essai$",
+          r"^   ok\s+1 séquence\(s\) dans la vue par défaut   nsi-terminale/$",
           r"Tout s'affiche correctement"], [], seq),
         ("une séquence publiée mais absente de la bibliothèque construite : écart, code 1", "sequence-absente",
          fiches, {}, None, 1,
          [r"^   ÉCART\s+0 /   1 ressources   nsi-terminale/\?sequence=tle-essai$",
-          r"^ - nsi-terminale/\?sequence=tle-essai : 0 ressources affichées au lieu de 1$"], [],
+          r"^ - nsi-terminale/\?sequence=tle-essai : 0 ressources affichées au lieu de 1$",
+          r"^ - nsi-terminale/ : la vue par défaut ne montre aucune séquence publiée$"], [],
          {"terminale": ["essai-a"], "sequences_apres": [sequence_essai("tle-essai", "essai-a")]}),
     ]
     for c in cas:

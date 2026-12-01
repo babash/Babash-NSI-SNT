@@ -94,6 +94,17 @@ def comparer_vitrine(racine, fiches):
             f = par_id.get(i)
             if f and f.get("origine") not in ("ma-creation", "collegue") and i not in mises.get(niv, []):
                 ecarts.append(f"{i} : mise en avant dans l'onglet {niv} de la vitrine, pas dans la bibliothèque")
+    # T224 : le référentiel des séquences (exceptions par niveau, origines au premier rang) dit la même chose
+    ref = os.path.join(racine, "donnees", "referentiels", "sequences.json")
+    if os.path.exists(ref):
+        r = json.load(open(ref, encoding="utf-8"))
+        mea = {k: v for k, v in (r.get("mises_en_avant") or {}).items() if k != "explication"}
+        if {k: sorted(v) for k, v in mea.items()} != {k: sorted(v) for k, v in mises.items()}:
+            ecarts.append(f"referentiels/sequences.json, mises_en_avant {mea} au lieu de {mises}")
+        js = open(os.path.join(racine, "assets", "bibliotheque.js"), encoding="utf-8").read()
+        notres = re.findall(r"'([^']+)'", re.search(r"var NOTRES = \[([^\]]*)\]", js).group(1))
+        if sorted(r.get("origines_mises_en_avant") or []) != sorted(notres):
+            ecarts.append(f"referentiels/sequences.json, origines_mises_en_avant {r.get('origines_mises_en_avant')} au lieu de {notres}")
     return ecarts
 
 

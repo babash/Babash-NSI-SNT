@@ -52,8 +52,10 @@
 
   /* ── Outils ───────────────────────────────────────────────────── */
 
+  /* Les accents combinants (U+0300 à U+036F), écrits par leur code (CLAUDE.md, § 4, « Caractères spéciaux ») */
+  var COMBINANTS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
   function sansAccents(s) {
-    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return String(s).normalize('NFD').replace(COMBINANTS, '');
   }
 
   function slug(s) {

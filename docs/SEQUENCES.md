@@ -83,10 +83,12 @@ scripts/tests/test_sequences.py  les tests du validateur et de la construction
     d'un recueil de DM). La même ressource peut alors revenir à une autre étape avec un autre document (le TD et le TP d'une
     même fiche).
   - `note` : une précision courte, affichée sous le titre.
-- **Ressources externes** (règle de l'enseignant du 25/11, 10:21) : une ressource d'une autre origine que « ma création » va
-  dans `complements`, montrés au second plan sous « Ailleurs sur le web », sauf si elle est une exception de son niveau
-  (`mises_en_avant` du référentiel : Terminus et CyberCase en terminale, Compute-it en seconde, Algorea et Terminus en
-  première). L'exception est une donnée **par niveau**, pas un champ de la fiche.
+- **Ressources externes** (règle de l'enseignant du 25/11, 10:21 ; les collègues comptent comme l'enseignant depuis le
+  1/12) : une ressource d'une autre origine que « ma création » ou « création d'un collègue » va dans `complements`,
+  montrés au second plan sous « Ailleurs sur le web », sauf si elle est une exception de son niveau (`mises_en_avant` du
+  référentiel, les mêmes que `CLAUDE.md`, § 4, et que la bibliothèque : Terminus et CyberCase en terminale, Compute-it et
+  ZType en seconde, Algorea en première). L'exception est une donnée **par niveau**, pas un champ de la fiche. Sous une
+  ressource qui n'est pas de l'enseignant, la séquence nomme ses auteurs et autrices (ou son site d'origine).
 - **Statut** : « brouillon » (pas montré, sauf avec `?brouillons` dans l'adresse, pour relire) ou « publiee ».
 
 ## Ce que voit la classe
@@ -110,8 +112,8 @@ scripts/tests/test_sequences.py  les tests du validateur et de la construction
 
 ```
 python3 scripts/valider_donnees.py                       les séquences avec le reste des données
-python3 -I -B scripts/tests/test_sequences.py            les tests (37 cas et la construction)
-node scripts/tests/test_sequences_page.js                le rendu, sans navigateur (9 cas)
+python3 -I -B scripts/tests/test_sequences.py            les tests (38 cas et la construction)
+node scripts/tests/test_sequences_page.js                le rendu, sans navigateur (12 cas)
 python3 scripts/construire_bibliotheque.py               les séquences dans bibliotheque.json
 ```
 

@@ -122,6 +122,25 @@ cas('voisins : la séquence principale d\'abord', vs.length === 2 && vs[0].seque
 cas('voisins : « après » saute la ressource cachée aux élèves', vs[0].apres && vs[0].apres.vue.fiche.id === 'b' && !vs[0].avant,
   vs[0].apres && vs[0].apres.vue.fiche.id);
 
+/* T224 : suites 1, 4 et 8 du Gardien 43 */
+const bib2 = JSON.parse(JSON.stringify(bib));
+bib2.ressources.push(
+  Object.assign(fiche('d', [doc('d.html', { principal: true }), doc('d-feuille.html', { cache_eleves: true }), doc('d-tp.html')]), { origine: 'ma-creation' }),
+  Object.assign(fiche('e', [doc('https://ailleurs.test/e', { principal: true })]),
+    { origine: 'collegue', auteurs: [{ nom: 'Camille Essai', role: 'autrice' }, { nom: 'Babash - NSI Tani Malandi', role: 'reprise (copie hébergée sur ce site)' }] }));
+bib2.sequences[0].etapes = [
+  { type: 'td', ressources: [{ ressource: 'd', doc: 0, note: 'le TD' }, { ressource: 'd', doc: 1, note: 'la feuille cachée' }] },
+  { type: 'tp-activites', ressources: [{ ressource: 'd', doc: 2, note: 'le TP' }, { ressource: 'e' }] }];
+const m2 = new S.Modele(bib2, { brouillons: true });
+const R2 = new S.Rendu(m2, O);
+const page2 = R2.page(m2.parId.s1, rub);
+cas('une place qui vise un document caché aux élèves disparaît (pas d\'autre document sous sa note)',
+  !/la feuille cachée/.test(texte(page2)) && tous(page2, (x) => (x.attrs.class || '').split(' ').indexOf('etape-res') >= 0).length === 3, texte(page2));
+const credits = tous(page2, (x) => x.attrs.class === 'etape-credit').map(texte);
+cas('une ressource qui n\'est pas de l\'enseignant nomme son autrice, sans la reprise sur ce site', credits.join('|') === 'De Camille Essai', credits.join('|'));
+const blocE = R2.blocFiche('e', (f) => el('a', { href: '#' + f.id }, f.titre));
+cas('« Avant » nomme le document quand la même fiche revient (sa note)', /Avant Titre d : le TP/.test(texte(blocE)), texte(blocE));
+
 const public_ = new S.Modele(bib, { brouillons: false });
 cas('sans ?brouillons : seulement les séquences publiées', public_.liste.length === 1 && public_.liste[0].id === 's1');
 
