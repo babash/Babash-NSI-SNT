@@ -26,11 +26,11 @@ Rien n'est automatique : sans ces attributs, la mise en page ne change pas. `imp
 
 ### `data-avant` et les articles
 
-Un article devant la valeur est un mot entier, essayé du plus long au plus court : « les Mammifères » est accepté (avant : « le » était retiré, il restait « s Mammifères », refusé) ; « l'… » aussi. « lesMammifères », « les Oiseaux » restent refusés. Seules les réponses avec `data-avant` ou `data-unite` sont concernées.
+Un article devant la valeur est un mot entier suivi d'une espace (sauf « l' », qui peut être collé), essayé du plus long au plus court : « les Mammifères » est accepté (avant : « le » était retiré, il restait « s Mammifères », refusé) ; « une … » aussi (avant : « un » était retiré, il restait « e … ») ; « l'… » comme avant. Un article collé à la suite n'est plus retiré : « le3 », « lahauteur 3 » étaient acceptés, ils sont maintenant refusés. « lesMammifères », « les Oiseaux » restent refusés. Seules les réponses avec `data-avant` ou `data-unite` sont concernées.
 
 ### Les cases d'un code à trous à l'écran
 
-Une case garde au moins 5 caractères de large (elle tombait à 14 px sur téléphone) et reste sur la rangée du mot qui la touche (« append( », la case, « ) » ne se séparent plus en passant à la ligne ; le mot déplacé garde sa coloration). Sur papier, rien ne change.
+Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
 
 ### Une feuille sans papier : `data-papier="non"`
 
@@ -42,7 +42,7 @@ La dernière page d'un corrigé peut rester en partie vide (enseignant, 1/12) : 
 
 ### Ce qui change pour les TD existants
 
-Rien à l'écran ni sur papier pour les TD qui n'emploient pas ces attributs, sauf : les cases des codes à trous à l'écran (largeur minimale, gardées avec leur mot) ; « les … » accepté avec `data-avant` ; de nouvelles alertes de `imprimer-td.py` (lignes de message d'erreur coupées), non bloquantes.
+Rien à l'écran ni sur papier pour les TD qui n'emploient pas ces attributs, sauf : les cases des codes à trous à l'écran (largeur minimale, gardées avec leur mot) ; avec `data-avant` ou `data-unite`, « les … » et « une … » maintenant acceptés, et un article collé (« le3 », « lahauteur 3 ») maintenant refusé ; de nouvelles alertes de `imprimer-td.py` (lignes de message d'erreur coupées), non bloquantes.
 
 ## Nouveautés du 30/11 (T177)
 

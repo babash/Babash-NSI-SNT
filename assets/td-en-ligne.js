@@ -462,9 +462,13 @@
     var habille = function (t, src) { var p = src.parentNode; if (p && p.nodeType === 1 && /\btk-/.test(p.className)) { var c = p.cloneNode(false); c.appendChild(t); return c; } return t; };
     // seulement le mot qui touche la case : après la dernière coupure possible (« append( » dans « liste.append( »)
     if (a) { var m = a.nodeValue.match(/(?:[^\s,(\[.]*[,(\[.]|[^\s,(\[.]+)$/); if (m && m[0]) { a.nodeValue = a.nodeValue.slice(0, -m[0].length); colle.appendChild(habille(document.createTextNode(m[0]), a)); } }
-    colle.appendChild(input);
+    // la case et ce qui la suit (« ), », « ): ») ne se séparent jamais ; s'il le faut, le mot d'avant passe seul au bout de la rangée
+    // une case prévue pour moins de 5 caractères : 5 caractères à l'écran (CSS, td-trou-court ; rien ne change sur papier)
+    if (parseFloat(input.style.width) < 5) input.classList.add('td-trou-court');
+    var fin = el('span', { class: 'td-colle-fin' });
+    colle.appendChild(fin); fin.appendChild(input);
     var b = texteVoisin(colle, false);
-    if (b) { var n = b.nodeValue.match(/^[^\s,(\[]*[,(\[]?/); if (n && n[0]) { b.nodeValue = b.nodeValue.slice(n[0].length); colle.appendChild(habille(document.createTextNode(n[0]), b)); } }
+    if (b) { var n = b.nodeValue.match(/^[^\s,(\[]*[,(\[]?/); if (n && n[0]) { b.nodeValue = b.nodeValue.slice(n[0].length); fin.appendChild(habille(document.createTextNode(n[0]), b)); } }
   }
   function structurerLignes(pre, source) {
     var aligne = pre.getAttribute('data-retour-ligne') === 'non';
@@ -1866,6 +1870,15 @@
           p.style.setProperty('--td-reduc', String(Math.floor((w - 2) / sw * 1000) / 1000));
           p.classList.add('td-ajuste');
         }
+      });
+      // une case et le mot qui la touche : gardés ensemble seulement s'ils tiennent sur une rangée (sinon, coupure entre eux)
+      r.querySelectorAll('pre.td-code .td-colle').forEach(function (c) { c.classList.remove('td-colle-tient'); });
+      r.querySelectorAll('pre.td-code .td-colle').forEach(function (c) {
+        var l = c.closest('.td-c');
+        if (!l || !c.getClientRects().length || c.childNodes.length < 2) return;
+        c.classList.add('td-colle-tient');
+        var st = getComputedStyle(l), droite = l.getBoundingClientRect().right - parseFloat(st.paddingRight) - parseFloat(st.borderRightWidth);
+        if (c.getBoundingClientRect().right > droite + 1) c.classList.remove('td-colle-tient');
       });
     }
     var f = this;

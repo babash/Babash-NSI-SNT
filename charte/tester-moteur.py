@@ -46,9 +46,16 @@ echecs = []
 # mesure du code à l'écran (d'après les outils du Gardien T181) : lignes au retrait faussé (première rangée sans code),
 # noms coupés, carets décalés, suites sans « → » ou pas plus décalées que leur ligne, messages d'erreur coupés
 MESURE_CODE = r"""() => {
-  let lignes = 0, poussees = 0, mots = 0, sansFleche = 0, malDecalees = 0, carets = 0, decales = 0, errCoupees = 0;
+  let lignes = 0, poussees = 0, mots = 0, sansFleche = 0, malDecalees = 0, carets = 0, decales = 0, errCoupees = 0, casesCoupees = 0;
   document.querySelectorAll('pre.td-code').forEach(p => {
     if (p.offsetParent === null || p.closest('.td-correction')) return;
+    // une case de code à trous qui dépasse de son cadre ou de sa ligne (Gardien T210) : coupée au bord, ou cadre qui défile pour elle
+    const rp = p.getBoundingClientRect(), cs = getComputedStyle(p), bd = parseFloat(cs.borderRightWidth) || 0, bg = parseFloat(cs.borderLeftWidth) || 0;
+    p.querySelectorAll('input.td-trou').forEach(i => { if (i.offsetParent === null) return; const ri = i.getBoundingClientRect(), c = i.closest('.td-c');
+      const rc = c ? c.getBoundingClientRect() : rp;
+      // (une ligne figée ou un code aligné défile dans son cadre par construction, comme sur main : non compté)
+      if (c && c.closest('.td-l-fige, .td-aligne')) return;
+      if (ri.right > rp.right - bd + 0.5 || ri.left < rp.left + bg - 0.5 || ri.right > rc.right + 2) casesCoupees++; });
     const lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
     p.querySelectorAll(':scope > .td-l').forEach(l => {
       if (getComputedStyle(l).display === 'none') return;
@@ -90,7 +97,7 @@ MESURE_CODE = r"""() => {
       carets++; if (Math.abs(rb.getBoundingClientRect().left - ra.getBoundingClientRect().left) > 2) decales++;
     });
   });
-  return { lignes, poussees, mots, suites_sans_fleche: sansFleche, suites_mal_decalees: malDecalees, carets, decales, erreurs_coupees: errCoupees,
+  return { lignes, poussees, mots, suites_sans_fleche: sansFleche, suites_mal_decalees: malDecalees, carets, decales, erreurs_coupees: errCoupees, cases_coupees: casesCoupees,
     page: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
 }"""
 
@@ -230,16 +237,17 @@ def main():
                    f"{nom} à {w} px : 0 ligne au retrait faussé, 0 nom coupé, 0 caret décalé, page sans défilement ({m['poussees']}, {m['mots']}, {m['decales']}, {m['page']})")
                 ok(m['suites_sans_fleche'] == 0 and m['suites_mal_decalees'] == 0, f"{nom} à {w} px : chaque suite porte « → » et est plus décalée que sa ligne ({m['suites_sans_fleche']}, {m['suites_mal_decalees']})")
                 ok(m['erreurs_coupees'] == 0, f'{nom} à {w} px : aucun message d\'erreur passé à la ligne ({m["erreurs_coupees"]})')
+                ok(m['cases_coupees'] == 0, f'{nom} à {w} px : aucune case de code à trous ne dépasse de son cadre ni de sa ligne ({m["cases_coupees"]})')
         if TOUT:
             liste = [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . | sort") if l.strip()]
             for w in (320, 390):
-                p.set_viewport_size({'width': w, 'height': 800}); T = {'poussees': 0, 'mots': 0, 'decales': 0, 'page': 0, 'lignes': 0}; ex = []
+                p.set_viewport_size({'width': w, 'height': 800}); T = {'poussees': 0, 'mots': 0, 'decales': 0, 'page': 0, 'cases_coupees': 0, 'lignes': 0}; ex = []
                 for u in liste:
                     p.goto(base + '/' + u); p.wait_for_timeout(120)
                     m = p.evaluate(MESURE_CODE)
                     for k in T: T[k] += int(m[k])
-                    if m['poussees'] or m['mots'] or m['decales'] or m['page']: ex.append(u)
-                ok(not (T['poussees'] or T['mots'] or T['decales'] or T['page']), f"toutes les pages ({len(liste)}) à {w} px, {T['lignes']} lignes de code : {T} {ex[:3]}")
+                    if m['poussees'] or m['mots'] or m['decales'] or m['page'] or m['cases_coupees']: ex.append(u)
+                ok(not (T['poussees'] or T['mots'] or T['decales'] or T['page'] or T['cases_coupees']), f"toutes les pages ({len(liste)}) à {w} px, {T['lignes']} lignes de code : {T} {ex[:3]}")
         p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(200)
         ok(p.is_visible('#q13 .td-l-com') and not p.is_visible('#q13 .td-com-fin') and p.is_visible('#q12 .td-l-com'),
            '320 px : le commentaire de fin de ligne passe au-dessus de sa ligne (code affiché et code à trous)')
@@ -379,11 +387,14 @@ def main():
         ok(r['r2_trace_sous'] and r['r2_large'] > 0.95 and r['r2_rep_droite'], f'data-erreur="dessous" : le message sous le code, toute la largeur ; la réponse à droite du code ({r})')
         ok(r['r3_rep_sous'] and 0.35 < r['r3_part'] < 0.42, f'data-cote-reponse="dessous" et data-proportions="3/5" : la réponse sous tout, le message sur 2/5 ({r})')
         p.emulate_media(media='screen'); p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(300)
-        r = p.evaluate("""() => { const out = []; document.querySelectorAll('pre.td-code .td-trou').forEach(i => { const c = i.closest('.td-colle');
-            const t = c && [...c.childNodes].find(n => n !== i && n.textContent.trim()); const ri = i.getBoundingClientRect();
+        r = p.evaluate("""() => { const out = []; document.querySelectorAll('pre.td-code .td-trou').forEach(i => { const c = i.closest('.td-colle'), f = i.closest('.td-colle-fin');
+            const t = f && [...f.childNodes].find(n => n !== i && n.textContent.trim()); const ri = i.getBoundingClientRect();
             const rt = t ? (t.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect(); })() : t.getBoundingClientRect()) : null;
-            out.push({ large: ri.width, colle: !!c, meme_rangee: rt ? Math.abs(rt.top - ri.top) < ri.height : true }); }); return out; }""")
-        ok(r and all(x['large'] >= 30 and x['colle'] and x['meme_rangee'] for x in r), f'320 px : chaque case de code à trous fait 5 caractères au moins et reste sur la rangée de son mot ({r[:3]})')
+            const lc = i.closest('.td-c'), st = getComputedStyle(lc), place = lc.getBoundingClientRect().width - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+            const s = document.createElement('span'); s.textContent = '00000'; s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; lc.appendChild(s); const cinq = s.getBoundingClientRect().width; s.remove();
+            out.push({ large: Math.round(ri.width), mini: Math.round(Math.min(cinq, place)), colle: !!c, suite_meme_rangee: rt ? Math.abs(rt.top - ri.top) < ri.height : true }); }); return out; }""")
+        ok(r and all(x['large'] >= x['mini'] - 1 and x['colle'] and x['suite_meme_rangee'] for x in r),
+           f'320 px : chaque case de code à trous fait 5 caractères au moins (ou toute la place de sa rangée, si la rangée est plus étroite), dans son bloc, et ce qui la suit (« ), ») reste sur sa rangée ({[x for x in r if not (x["large"] >= x["mini"] - 1 and x["colle"] and x["suite_meme_rangee"])][:3]})')
         p.set_viewport_size({'width': 1280, 'height': 900})
         source = open(os.path.join(RACINE, 'charte', 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
         temoin = os.path.join(RACINE, 'charte', 'gabarit-td', '.temoin-sans-papier.html')

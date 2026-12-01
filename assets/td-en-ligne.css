@@ -923,9 +923,17 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-mesure .td-l { display: block !important; }
   .td pre.td-mesure .td-c { white-space: pre !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
-  /* une case de code à trous : 5 caractères au moins (lisible, on y tape) ; elle reste avec le mot qui la touche (T207) */
+  /* une case de code à trous (T207, revu après le Gardien T210) : 5 caractères au moins (lisible, on y tape), ou toute la
+     place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre. La case et ce qui la suit (« ), »)
+     forment un bloc insécable (td-colle-fin) dont la case rétrécit au besoin. Le mot d'avant (« append( ») reste avec
+     elle quand ils tiennent ensemble sur une rangée (td-colle-tient, posé par le moteur après mesure, à chaque
+     changement de largeur) ; sinon, la coupure se fait entre le mot et la case, comme avant. */
   .td pre.td-code .td-c .td-trou { min-width: min(5ch, 100%); }
-  .td pre.td-code .td-colle { white-space: nowrap; }
+  .td pre.td-code .td-c .td-trou.td-trou-court { width: 5ch !important; }
+  .td pre.td-code .td-colle.td-colle-tient { white-space: nowrap; }
+  .td pre.td-code .td-colle-fin { display: inline-flex; align-items: baseline; max-width: 100%; white-space: pre; vertical-align: baseline; text-indent: 0; }
+  .td pre.td-code .td-colle-fin > * { flex: none; }
+  .td pre.td-code .td-colle-fin > .td-trou { flex: 0 1 auto; max-width: 100%; }
 }
 
 @media print {
