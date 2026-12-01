@@ -88,6 +88,36 @@ IndentationError: expected an indented block after 'for' statement on line 1</pr
     <div class="td-correction"><p>La ligne 2 est le corps de la boucle : décalée de 4 espaces.</p></div>
   </section>
 
+  <!-- T207 : « Trouve l'erreur » au code étroit, réglages sur papier -->
+  <section class="td-q" data-type="erreur" id="r2" data-cote="oui" data-erreur="dessous" data-fichier="boucle.py" data-ligne="2" data-reponse="    print(i)">
+    <p class="td-consigne">Le message sous le code (data-erreur="dessous").</p>
+    <pre class="td-code">
+for i in range(3):
+print(i)</pre>
+    <pre class="td-erreur">
+  File "boucle.py", line 2
+    print(i)
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1</pre>
+    <div class="td-correction"><p>Ligne 2, décalée de 4 espaces.</p></div>
+  </section>
+  <section class="td-q" data-type="erreur" id="r3" data-cote="oui" data-proportions="3/5" data-cote-reponse="dessous" data-fichier="boucle.py" data-ligne="2" data-reponse="    print(i)">
+    <p class="td-consigne">Le code sur 3/5, la réponse sous tout (data-cote-reponse="dessous").</p>
+    <pre class="td-code">
+for i in range(3):
+print(i)</pre>
+    <pre class="td-erreur">
+  File "boucle.py", line 2
+    print(i)
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1</pre>
+    <div class="td-correction"><p>Ligne 2, décalée de 4 espaces.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e12" data-reponse="Mammifères" data-avant="groupe">
+    <p class="td-consigne">Le groupe des animaux à mamelles ?</p>
+    <div class="td-correction"><p>Les Mammifères.</p></div>
+  </section>
+
   <h2 class="td-partie">Échelle d'aide</h2>
   <section class="td-q" data-type="courte" id="e8" data-seuils="2 3" data-reponse="7">
     <p class="td-consigne">Seuils 2 et 3 : combien de jours dans une semaine ?</p>

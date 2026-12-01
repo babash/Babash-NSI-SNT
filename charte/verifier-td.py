@@ -533,6 +533,15 @@ def controler_mise_en_page(lu):
     for x in r.tous(lambda x: 'data-pages-cible' in x.attrs):
         if x.attrs['data-pages-cible'] not in ('1', '2', '3', '4', '5', '6'):
             err.append(f'data-pages-cible="{x.attrs["data-pages-cible"]}" (un nombre de pages : 1 à 6)')
+    for x in r.tous(lambda x: 'data-papier' in x.attrs):
+        if x.attrs['data-papier'] != 'non' or 'td' not in x.classes():
+            err.append(f'data-papier="{x.attrs["data-papier"]}" : seulement data-papier="non", sur <main class="td"> (une feuille sans papier)')
+    for q in r.tous(lambda x: 'td-q' in x.classes() and x.attrs.get('data-type') == 'erreur'):
+        for nom, permis in (('data-erreur', ('dessous',)), ('data-cote-reponse', ('gauche', 'dessous'))):
+            if nom in q.attrs and q.attrs[nom] not in permis:
+                err.append(f'{q.attrs.get("id", "")} : {nom}="{q.attrs[nom]}" (permis : {", ".join(permis)})')
+        if 'data-proportions' in q.attrs and q.attrs['data-proportions'] not in PROPORTIONS:
+            err.append(f'{q.attrs.get("id", "")} : data-proportions="{q.attrs["data-proportions"]}" inconnu')
     for b in r.tous(classe('td-automatismes')):
         for q in b.enfants:
             if isinstance(q, Noeud) and q.tag not in ('script', 'template', 'figure', 'svg', 'p') and 'td-schema' not in q.classes() \

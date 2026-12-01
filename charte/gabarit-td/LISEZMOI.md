@@ -6,7 +6,45 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
-## Nouveautés du 30/11 (T177) : à lire d'abord
+## Nouveautés du 01/12 (T207) : petites suites, toutes à déclarer ou sans effet sur les TD existants
+
+### « Trouve l'erreur » au code étroit (`data-cote="oui"`) : trois réglages pour le papier
+
+| Attribut (sur la question) | Effet sur papier |
+|---|---|
+| `data-proportions="3/5"` | la part du **code** (comme un côte à côte : `1/2` par défaut, `1/3`, `2/5`, `3/5`, `2/3`…) ; le message d'erreur prend le reste |
+| `data-cote-reponse="dessous"` | « Quelle ligne faut-il corriger ? Ligne n° … » et « Écris cette ligne corrigée : ____ » passent **sous le code et le message**, sur toute la largeur, sur une même rangée (au lieu d'être sous le code seul, en face d'un vide quand le message est plus haut que le code) |
+| `data-erreur="dessous"` | le message d'erreur passe **sous le code, sur toute la largeur** : ses lignes ne se coupent plus ; la zone de réponse monte à droite du code. Coûte de la hauteur (un message de 9 lignes : environ 45 mm) |
+
+Rien n'est automatique : sans ces attributs, la mise en page ne change pas. `imprimer-td.py` signale maintenant chaque ligne d'un message d'erreur qui se coupe sur papier (« Attention : ligne d'un message d'erreur coupée sur papier, q8 : « File "rechercher.py", line 10, in <modul » ») : on choisit alors `data-erreur="dessous"` si la page a la place, ou on le laisse (la ligne se coupe, comme avant). `verifier-td.py` refuse une autre valeur.
+
+```html
+<section class="td-q" data-type="erreur" id="q8" data-cote="oui" data-cote-reponse="dessous" data-fichier="rechercher.py" data-ligne="7" data-reponse="…">
+```
+
+**Le cas réel : `abr/feuille-2.html` des arbres, question 44 (`id="q8"`)** : ajouter `data-cote-reponse="dessous"` supprime le rectangle vide de 96 × 27 mm de la page 2 (mesuré : page 2, « bas 14 mm », plus aucun vide ; 4 pages, « PDF vierge : oui »). `data-erreur="dessous"` y ferait passer la feuille à 5 pages : à éviter ; `data-proportions="2/5"` couperait le code.
+
+### `data-avant` et les articles
+
+Un article devant la valeur est un mot entier suivi d'une espace (sauf « l' », qui peut être collé), essayé du plus long au plus court : « les Mammifères » est accepté (avant : « le » était retiré, il restait « s Mammifères », refusé) ; « une … » aussi (avant : « un » était retiré, il restait « e … ») ; « l'… » comme avant. Un article collé à la suite n'est plus retiré : « le3 », « lahauteur 3 » étaient acceptés, ils sont maintenant refusés. « lesMammifères », « les Oiseaux » restent refusés. Seules les réponses avec `data-avant` ou `data-unite` sont concernées.
+
+### Les cases d'un code à trous à l'écran
+
+Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler, hors d'une ligne alignée ou d'un code `data-retour-ligne="non"`, qui ne passent jamais à la ligne et défilent dans leur cadre comme avant (§ 6) (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
+
+### Une feuille sans papier : `data-papier="non"`
+
+Sur `<main>` (`<main class="td" … data-papier="non">`) : le bouton « Imprimer la feuille » disparaît (TP fait sur machine seule : le TP « Arbre phylogénétique », décision du 1/12). L'impression par le navigateur reste possible et donne toujours la feuille vierge. `verifier-td.py` n'accepte que la valeur `non`.
+
+### Le corrigé : la dernière page
+
+La dernière page d'un corrigé peut rester en partie vide (enseignant, 1/12) : `imprimer-td.py --corrige` ne signale plus son bas (les rectangles vides, eux, restent signalés).
+
+### Ce qui change pour les TD existants
+
+Rien à l'écran ni sur papier pour les TD qui n'emploient pas ces attributs, sauf : les cases des codes à trous à l'écran (largeur minimale, gardées avec leur mot) ; avec `data-avant` ou `data-unite`, « les … » et « une … » maintenant acceptés, et un article collé (« le3 », « lahauteur 3 ») maintenant refusé ; de nouvelles alertes de `imprimer-td.py` (lignes de message d'erreur coupées), non bloquantes.
+
+## Nouveautés du 30/11 (T177)
 
 Démonstration de tout ce qui suit : [`demonstration.html`](demonstration.html) (à ouvrir à 1440 et 320 px, puis à imprimer). Cas limites joués par `charte/tester-moteur.py` sur `charte/essais/moteur.html`. Ce moteur reprend aussi les moyens de T140 (section suivante) et les corrections de T140b, jamais publiés avant.
 
@@ -414,7 +452,7 @@ Les attributs `data-support` valent aussi pour tout autre élément (un paragrap
 | `data-cote` | question | sur papier, un code étroit (34 caractères au plus) se met à gauche et la réponse (lignes, choix, grille) à droite ; `data-cote="non"` l'empêche, `data-cote="oui"` le force |
 | `data-pages-max` | `<main>` | `data-pages-max="5"` : 5 pages admises par `imprimer-td.py` (exercice de bac de 6 points) ; 4 par défaut |
 | `data-feuille` | `<main>` | `data-feuille="2"` : deuxième feuille d'un TD ; sur papier, une bande de titre fine au lieu du bandeau (`nouveau-td.py --feuille 2`) |
-| `class="td-plus-loin"` | un bloc | « Pour aller plus loin » : à l'écran seulement (comme le mémo) ; `data-support="papier"` pour l'imprimer |
+| `class="td-plus-loin"` | un bloc | un encadré d'écran seulement (comme le mémo) ; `data-support="papier"` pour l'imprimer. **Depuis le 1/12, la partie « Pour aller plus loin » d'une feuille (des questions bonus, imprimées) s'écrit `section.td-aller-plus-loin`** (voir les nouveautés du 30/11) |
 
 ### Tableaux, schémas, symboles
 
@@ -450,7 +488,7 @@ Objectif : le PDF d'un TD converti ne dépasse pas l'original de plus d'une page
 - Une question courte reste entière ; une longue (message d'erreur, schéma, tableau, éditeur) peut passer à la page suivante, mais un code, une console, un tableau, un schéma ou une liste de choix restent entiers, et le titre reste avec sa consigne.
 - Code étroit : la réponse à côté (voir `data-cote`). Options courtes : 3 ou 4 colonnes.
 - Lignes de réponse : autant que de lignes attendues (`data-lignes` pour régler). L'étiquette « Ce que le programme affiche… » n'est pas imprimée (la consigne le dit).
-- Le mémo et « pour aller plus loin » : à l'écran seulement (`data-support="papier"` pour les imprimer).
+- Le mémo et l'encadré `.td-plus-loin` : à l'écran seulement (`data-support="papier"` pour les imprimer). La partie bonus `section.td-aller-plus-loin` (1/12) est imprimée.
 - Un message d'erreur ou une console trop longs passent à la ligne au lieu d'être refusés.
 - **TD à plusieurs feuilles : un seul PDF continu.** Donnez toutes les adresses à `imprimer-td.py`, dans l'ordre :
   ```
@@ -524,17 +562,19 @@ Chaque bandeau a sa variante de 20 mm pour les contrôles (`bandeau-N-controle.s
 
 ## 3. Écrire le TD, pas à pas
 
+Le plan d'une feuille est toujours le même (`CLAUDE.md`, § 5, 30/11 et 1/12) : « À retenir », « Automatismes » (4 à 6 questions rapides), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » ; c'est le **tronc** (35 à 40 minutes, fini par tous ; cible de 30 minutes pour un·e élève moyen·ne) ; puis, au besoin, « Pour aller plus loin » (`section.td-aller-plus-loin`), qui remplit la page sans allonger le tronc. Une feuille fait **2 ou 4 pages A4 pleines, jamais 3**.
+
 1. **L'objectif** : une phrase, un verbe d'action (« lire et écrire une boucle… »).
-2. **Les critères de réussite** : 3 à 5 « Je sais… », vérifiables par l'élève.
-3. **La durée** et le nombre de questions (`45 minutes · 11 questions et 1 bonus ★`).
-4. **Les parties** : `<h2 class="td-partie">1. …</h2>`, du plus simple au plus dur. Le moteur numérote les questions.
+2. **Les critères de réussite** : 3 à 5 « Je sais… », vérifiables par l'élève, sur le tronc seulement.
+3. **La durée** et le nombre de questions (`35 minutes · 11 questions, et 3 pour aller plus loin ★`).
+4. **Les parties** : `<h2 class="td-partie">1. …</h2>`, du plus simple au plus dur ; « À retenir » (`div.td-encadre[data-genre="retenir"]`, imprimé) en tête, les automatismes (`div.td-automatismes`, avec leur figure) ensuite. Le moteur numérote les questions ; les numéros continuent d'une feuille à l'autre d'un même TD (`numeroter-feuilles.py`).
 5. **Les questions** : remplacez les exemples du squelette. Chaque question est une `<section class="td-q" data-type="…" id="qN">`, avec :
    - `<p class="td-consigne">` : la consigne, courte (tutoiement, langage inclusif) ;
    - `<pre class="td-code">` : le code affiché (écrire `&lt;` et `&gt;`) ;
-   - `<p class="td-aide">` : **les coups de pouce**, du plus léger au plus précis (1 à 3), montrés un par un ;
-   - `<div class="td-correction">` : **la correction**, qui explique (proposée après deux essais) ;
-   - `<p class="td-retour" data-si="72">` : un retour ciblé sur une erreur typique.
-6. **Le mémo** : l'essentiel en 3 lignes au plus.
+   - `<p class="td-aide">` : **les coups de pouce**, des questions d'enseignant·e, du plus léger au plus précis (1 à 3), offerts seulement après un essai faux, au clic, un par un (échelle d'aide, § 5 des nouveautés du 30/11) ; jamais la réponse ;
+   - `<div class="td-correction">` : **la correction**, qui explique (proposée après deux essais faux, ou quand les coups de pouce sont lus) ;
+   - `<p class="td-retour" data-si="72">` : un retour ciblé sur une erreur typique (montré au premier clic sur « Un coup de pouce ») ; jamais la valeur attendue ni la fin du raisonnement.
+6. **Le mémo** (`section.td-memo`) : facultatif, à l'écran seulement ; le rappel de cours imprimé est « À retenir », en tête.
 
 Les types de questions du moteur (`data-type`) :
 
@@ -570,7 +610,9 @@ Sur papier, l'en-tête demande **« Nom et prénom » et « Classe »** (la feui
 
 - [ ] `verifier-td.py` : « tout est juste ».
 - [ ] TD à plusieurs feuilles : `python3 -I charte/numeroter-feuilles.py <dossier>` (passe finale), puis `--verifier` : « Numéros à jour ».
-- [ ] `imprimer-td.py` : « PDF vierge : oui », **4 pages A4 au plus par feuille** (une fiche : 2 pages ; `data-pages-max` pour un exercice de bac) ; un TD à plusieurs feuilles : toutes les adresses, un seul PDF.
+- [ ] `imprimer-td.py` : « PDF vierge : oui » ; **2 ou 4 pages A4 pleines par feuille, jamais 3** (`data-pages-cible="2"` ou `"4"` sur `<main>` ; `data-pages-max` reste la limite qui bloque, 4 par défaut, plus pour un exercice de bac) ; un TD à plusieurs feuilles : toutes les adresses, un seul PDF.
+- [ ] **Pleines pages (C14)** : la ligne « blancs : » de `imprimer-td.py` (ou `charte/mesurer-blancs.py`) : pas plus de 15 mm de blanc en bas d'une page, aucun rectangle vide d'au moins 50 × 20 mm ; on remplit par la composition (côte à côte, colonnes) et par « Pour aller plus loin », jamais en gonflant marges, interlignes ou zones de réponse.
+- [ ] Le corrigé : `imprimer-td.py --corrige … feuille-corrige.pdf` : pages pleines, sauf la dernière, qui peut rester en partie vide (enseignant, 1/12).
 - [ ] **10 pt au moins** partout sur papier (contrôlé par le script).
 - [ ] **Code : 80 caractères au plus par ligne** dans une question (mesuré : 80 colonnes de JetBrains Mono à 10 pt sur A4) ; **35 au plus** dans une option de `qcu` ou `cases` (les options s'impriment sur deux colonnes). Visez 70 pour garder de la marge ; une ligne trop longue est signalée (« ligne de code coupée »).
 - [ ] Pas de débordement : la page à **320 px** sans défilement horizontal, en clair et en obscur ; puis 768 et 1440 px.

@@ -765,7 +765,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-q.td-code-figure > .td-reponse { clear: none !important; display: flow-root; }
   /* « Trouve l'erreur » au code étroit : « Ligne n° » et la ligne corrigée sous le code, à gauche, à côté du message
      (une grille, sans flottant : une question flottante en fin de feuille laissait le pied seul sur une page) */
-  .td-q.td-cote[data-type="erreur"]:has(> .td-erreur-bloc) { display: grid; grid-template-columns: auto minmax(0, 1fr) calc(50% - 3mm); grid-template-rows: auto auto 1fr; column-gap: 0; align-items: start; }
+  .td-q.td-cote[data-type="erreur"]:has(> .td-erreur-bloc) { display: grid; grid-template-columns: auto minmax(0, 1fr) var(--td-cote-d, calc(50% - 3mm)); grid-template-rows: auto auto 1fr; column-gap: 0; align-items: start; }
   .td-q.td-cote[data-type="erreur"]:has(> .td-erreur-bloc) > * { grid-column: 1 / -1; }
   .td-q.td-cote[data-type="erreur"]:has(> .td-erreur-bloc) > .td-q-titre { grid-column: 1; grid-row: 1; float: none; }
   .td-q.td-cote[data-type="erreur"]:has(> .td-erreur-bloc) > .td-consigne { grid-column: 2 / -1; grid-row: 1; min-height: 0; }
@@ -923,6 +923,18 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-mesure .td-l { display: block !important; }
   .td pre.td-mesure .td-c { white-space: pre !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
+  /* une case de code à trous (T207, revu après le Gardien T210) : 5 caractères au moins (lisible, on y tape), ou toute la
+     place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre (hors d'une ligne figée ou d'un code
+     td-aligne, qui défilent dans leur cadre comme avant). La case et ce qui la suit (« ), »)
+     forment un bloc insécable (td-colle-fin) dont la case rétrécit au besoin. Le mot d'avant (« append( ») reste avec
+     elle quand ils tiennent ensemble sur une rangée (td-colle-tient, posé par le moteur après mesure, à chaque
+     changement de largeur) ; sinon, la coupure se fait entre le mot et la case, comme avant. */
+  .td pre.td-code .td-c .td-trou { min-width: min(5ch, 100%); }
+  .td pre.td-code .td-c .td-trou.td-trou-court { width: 5ch !important; }
+  .td pre.td-code .td-colle.td-colle-tient { white-space: nowrap; }
+  .td pre.td-code .td-colle-fin { display: inline-flex; align-items: baseline; max-width: 100%; white-space: pre; vertical-align: baseline; text-indent: 0; }
+  .td pre.td-code .td-colle-fin > * { flex: none; }
+  .td pre.td-code .td-colle-fin > .td-trou { flex: 0 1 auto; max-width: 100%; }
 }
 
 @media print {
@@ -1161,3 +1173,18 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 }
 .td-corrige-compact, .td-cc-titre { display: none; }
 @media print { .td-mode-compact .td-corrige-compact, .td-mode-compact .td-cc-titre { display: block; } }
+
+/* « Trouve l'erreur » au code étroit, sur papier (T207) : le message trop large pour sa colonne passe sous le code,
+   toute la largeur (la zone de réponse monte à droite du code) ; data-cote-reponse="dessous" : la réponse sous tout */
+@media print {
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > pre.td-code { grid-column: 1 / 3; grid-row: 2; }
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 3; grid-row: 2; margin: 0; align-self: start; }
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-erreur-bloc { grid-column: 1 / -1; grid-row: 3; margin: .6mm 0 0; }
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 1 / -1; grid-row: 4; margin: .6mm 0 0; }
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous:not(.td-erreur-dessous):has(> .td-erreur-bloc) > .td-erreur-bloc { grid-row: 2; }
+  /* sous tout, sur toute la largeur : « Ligne n° … » puis l'étiquette et sa ligne sur une même rangée (comme sans data-cote) */
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5mm; }
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse > .td-ligne-champ { flex: 1 1 60%; flex-wrap: nowrap; }
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse .td-ligne-champ > label { flex: none; }
+  .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse input.td-champ { flex: 1 1 auto; }
+}
