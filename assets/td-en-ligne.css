@@ -924,7 +924,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-mesure .td-c { white-space: pre !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
   /* une case de code à trous (T207, revu après le Gardien T210) : 5 caractères au moins (lisible, on y tape), ou toute la
-     place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre. La case et ce qui la suit (« ), »)
+     place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre (hors d'une ligne figée ou d'un code
+     td-aligne, qui défilent dans leur cadre comme avant). La case et ce qui la suit (« ), »)
      forment un bloc insécable (td-colle-fin) dont la case rétrécit au besoin. Le mot d'avant (« append( ») reste avec
      elle quand ils tiennent ensemble sur une rangée (td-colle-tient, posé par le moteur après mesure, à chaque
      changement de largeur) ; sinon, la coupure se fait entre le mot et la case, comme avant. */
