@@ -14,7 +14,7 @@
 2. **Mieux que l'original.** Une ressource reprise d'un ancien document de l'enseignant n'est plus une copie fidèle : on garde ses objectifs, ses exercices et ses bonnes réponses, mais on améliore ce qui peut l'être (consignes plus claires, progression, exemples, mise en page, erreurs corrigées). Toute amélioration de fond (question retirée, ajoutée, reformulée au point de changer ce qui est attendu) est listée dans le rapport, avant / après. Les énoncés officiels du bac restent tels quels.
 3. **Mise en page des TD, au cas par cas.** Pas de gabarit appliqué à l'aveugle. Pour chaque feuille :
    - ce qui va ensemble est côte à côte : code à gauche et questions à droite, tableau à compléter à côté de son énoncé, petites questions indépendantes en deux colonnes, figure à côté du texte qui en parle ;
-   - une question et sa zone de réponse ne sont jamais séparées par un saut de page ; pas de page presque vide, pas de titre orphelin en bas de page ;
+   - une question et sa zone de réponse ne sont jamais séparées par un saut de page ; chaque page est pleine jusqu'en bas (30/11 : `CLAUDE.md`, § 5, « Pleines feuilles A4 » ; une feuille de TD fait 2 ou 4 pages, jamais 3), pas de titre orphelin en bas de page ;
    - la place pour répondre est celle de la réponse attendue écrite à la main ;
    - le code est lisible (guides d'indentation, pas de ligne coupée) ; la hiérarchie se voit (parties, exercices, questions) ;
    - l'écran est aussi soigné que le papier (320, 768 et 1440 px, en clair et en obscur).
