@@ -83,7 +83,11 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   cherche ces barres dans toutes les pages de TD (chaque soupçon est à relire). L'en-tête d'une feuille annonce le
   nombre de questions et de bonus que compte la jauge du moteur (« Avancement : 0 sur N · bonus 0 sur M ») :
   `nsi-premiere/fichiers/bases-python/source/entetes_td.py` (T234) les compare, page par page, dans Chromium ;
-  l'en-tête des feuilles 2 et suivantes ne s'imprime pas dans le PDF d'un TD à plusieurs feuilles. `imprimer-td.py` sert la page en local : un lien relatif de la
+  l'en-tête des feuilles 2 et suivantes ne s'imprime pas dans le PDF d'un TD à plusieurs feuilles. Un « trouve
+  l'erreur » d'indentation (`IndentationError`, `TabError`) : une réponse déclarée avec son retrait exige ce retrait
+  (une tabulation vaut 4 espaces ; 2 ou 8 espaces sont refusés, comme dans les TD Python de première) ; sans retrait,
+  tout retrait valide passe, mais le corrigé imprimé (`tdCorrige`) montrerait la ligne fautive (T237).
+  `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
   inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
