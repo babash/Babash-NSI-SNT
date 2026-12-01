@@ -19,7 +19,7 @@
    "donnees.bdd.sql.mise-a-jour"
   ]
  },
- "base_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE plage (\n    id_plage INTEGER PRIMARY KEY,\n    nom TEXT NOT NULL UNIQUE,\n    commune TEXT NOT NULL\n);\nCREATE TABLE tortue (\n    id_tortue INTEGER PRIMARY KEY,\n    nom TEXT NOT NULL,\n    espece TEXT NOT NULL CHECK (espece IN ('verte', 'imbriquée')),\n    longueur INTEGER CHECK (longueur > 0)\n);\nCREATE TABLE observation (\n    id_obs INTEGER PRIMARY KEY,\n    id_tortue INTEGER NOT NULL REFERENCES tortue (id_tortue),\n    id_plage INTEGER NOT NULL REFERENCES plage (id_plage),\n    date_obs TEXT NOT NULL,\n    oeufs INTEGER NOT NULL CHECK (oeufs >= 0),\n    benevole TEXT NOT NULL\n);\nINSERT INTO plage VALUES\n    (1, 'N''Gouja', 'Kani-Kéli'),\n    (2, 'Saziley', 'Bandrélé'),\n    (3, 'Sakouli', 'Bandrélé'),\n    (4, 'Tahiti', 'Sada'),\n    (5, 'Iloni', 'Dembéni'),\n    (6, 'Trévani', 'Koungou');\nINSERT INTO tortue VALUES\n    (1, 'Nuru', 'verte', 98),\n    (2, 'Mira', 'imbriquée', 76),\n    (3, 'Zawadi', 'verte', 105),\n    (4, 'Taya', 'verte', 87),\n    (5, 'Bahari', 'imbriquée', 68),\n    (6, 'Nyota', 'verte', 112),\n    (7, 'Lulu', 'imbriquée', 81),\n    (8, 'Kai', 'verte', 95);\nINSERT INTO observation VALUES\n    (1, 1, 1, '2026-01-05', 110, 'Kenza'),\n    (2, 3, 2, '2026-01-12', 95, 'Ibrahim'),\n    (3, 2, 1, '2026-01-20', 0, 'Lou'),\n    (4, 4, 3, '2026-02-02', 120, 'Naïma'),\n    (5, 1, 2, '2026-02-14', 102, 'Soilihi'),\n    (6, 6, 4, '2026-02-28', 130, 'Kenza'),\n    (7, 5, 5, '2026-03-07', 88, 'Sam'),\n    (8, 3, 1, '2026-03-15', 0, 'Ibrahim'),\n    (9, 7, 2, '2026-03-21', 76, 'Lou'),\n    (10, 4, 4, '2026-04-03', 115, 'Naïma'),\n    (11, 2, 3, '2026-04-10', 92, 'Kenza'),\n    (12, 6, 1, '2026-04-18', 125, 'Soilihi');\n",
+ "base_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE plage (\n    id_plage INTEGER PRIMARY KEY,\n    nom TEXT NOT NULL UNIQUE,\n    commune TEXT NOT NULL\n);\nCREATE TABLE tortue (\n    id_tortue INTEGER PRIMARY KEY,\n    nom TEXT NOT NULL,\n    espece TEXT NOT NULL CHECK (espece = 'verte' OR espece = 'imbriquée'),\n    longueur INTEGER CHECK (longueur > 0)\n);\nCREATE TABLE observation (\n    id_obs INTEGER PRIMARY KEY,\n    id_tortue INTEGER NOT NULL REFERENCES tortue (id_tortue),\n    id_plage INTEGER NOT NULL REFERENCES plage (id_plage),\n    date_obs TEXT NOT NULL,\n    oeufs INTEGER NOT NULL CHECK (oeufs >= 0),\n    benevole TEXT NOT NULL\n);\nINSERT INTO plage VALUES\n    (1, 'N''Gouja', 'Kani-Kéli'),\n    (2, 'Saziley', 'Bandrélé'),\n    (3, 'Sakouli', 'Bandrélé'),\n    (4, 'Tahiti', 'Sada'),\n    (5, 'Iloni', 'Dembéni'),\n    (6, 'Trévani', 'Koungou');\nINSERT INTO tortue VALUES\n    (1, 'Nuru', 'verte', 98),\n    (2, 'Mira', 'imbriquée', 76),\n    (3, 'Zawadi', 'verte', 105),\n    (4, 'Taya', 'verte', 87),\n    (5, 'Bahari', 'imbriquée', 68),\n    (6, 'Nyota', 'verte', 112),\n    (7, 'Lulu', 'imbriquée', 81),\n    (8, 'Kai', 'verte', 95);\nINSERT INTO observation VALUES\n    (1, 1, 1, '2026-01-05', 110, 'Kenza'),\n    (2, 3, 2, '2026-01-12', 95, 'Ibrahim'),\n    (3, 2, 1, '2026-01-20', 0, 'Lou'),\n    (4, 4, 3, '2026-02-02', 120, 'Naïma'),\n    (5, 1, 2, '2026-02-14', 102, 'Soilihi'),\n    (6, 6, 4, '2026-02-28', 130, 'Kenza'),\n    (7, 5, 5, '2026-03-07', 88, 'Sam'),\n    (8, 3, 1, '2026-03-15', 0, 'Ibrahim'),\n    (9, 7, 2, '2026-03-21', 76, 'Lou'),\n    (10, 4, 4, '2026-04-03', 115, 'Naïma'),\n    (11, 2, 3, '2026-04-10', 92, 'Kenza'),\n    (12, 6, 1, '2026-04-18', 125, 'Soilihi');\n",
  "exercices": [
   {
    "id": "nsi2-sql-001",
@@ -102,7 +102,7 @@
       {
        "texte": "Dans la base, une contrainte CHECK limite le domaine de espece à 'verte' et 'imbriquée'.",
        "reponse": true,
-       "explication": "CHECK (espece IN ('verte', 'imbriquée')) refuse toute autre valeur."
+       "explication": "CHECK (espece = 'verte' OR espece = 'imbriquée') refuse toute autre valeur."
       },
       {
        "texte": "Une table de 3 attributs et 8 enregistrements contient 24 valeurs.",
@@ -426,7 +426,7 @@
        "corrections": [
         "FROM plage",
         "FROM plages",
-        "IN plage"
+        "WHERE plage"
        ],
        "bonne": 0,
        "affiche": "Sakouli",
@@ -451,7 +451,7 @@
        ],
        "bonne": 2,
        "affiche": "Bahari | imbriquée",
-       "explication": "Les colonnes du SELECT se séparent par une virgule. Sans virgule, SQLite prend espece pour un autre nom de la colonne nom.",
+       "explication": "Les colonnes du SELECT se séparent par une virgule. Sans virgule, une seule colonne s'affiche : la requête ne fait pas ce qu'on veut.",
        "aides": [
         "Combien de colonnes la requête affiche-t-elle ?"
        ],
@@ -530,17 +530,17 @@
        "lignes": [
         "SELECT longueur",
         "FROM tortue",
-        "WHERE nom = 'kai'"
+        "WHERE nom = 'Kia'"
        ],
        "ligne": 2,
        "corrections": [
         "WHERE nom = 'Kai'",
-        "WHERE nom = kai",
-        "WHERE nom == 'kai'"
+        "WHERE nom = Kai",
+        "WHERE longueur = 'Kai'"
        ],
        "bonne": 0,
        "affiche": "95",
-       "explication": "Avec =, SQLite compare les textes exactement : 'kai' et 'Kai' sont différents à cause de la majuscule.",
+       "explication": "Le texte doit être écrit comme dans la table : Kai, et non Kia. Aucune ligne ne passe le filtre.",
        "aides": [
         "Regarde comment le nom est écrit dans la table."
        ],
@@ -556,18 +556,18 @@
        "lignes": [
         "SELECT nom, commune",
         "FROM plage",
-        "WHERE commune = 'Bandrele'",
+        "WHERE commune = 'Bandélé'",
         "ORDER BY nom"
        ],
        "ligne": 2,
        "corrections": [
-        "WHERE commune LIKE 'Bandrele'",
+        "WHERE nom = 'Bandrélé'",
         "WHERE commune = Bandrélé",
         "WHERE commune = 'Bandrélé'"
        ],
        "bonne": 2,
        "affiche": "Sakouli | Bandrélé\nSaziley | Bandrélé",
-       "explication": "Pour SQLite, e et é sont deux lettres différentes : le texte doit être écrit comme dans la table, accents compris.",
+       "explication": "Le texte doit être écrit exactement comme dans la table : Bandrélé, avec son r. Et le nom de la commune est dans la colonne commune.",
        "affiche_fautif": ""
       },
       {
@@ -1058,9 +1058,9 @@
        "explication": "On souligne la clé primaire id_obs et on marque d'un # les clés étrangères."
       },
       {
-       "texte": "Quand SQLite contrôle les clés étrangères, on peut supprimer la tortue n° 1 sans toucher aux observations.",
+       "texte": "On peut supprimer la tortue n° 1 de la table tortue sans toucher aux observations.",
        "reponse": false,
-       "explication": "Des observations renvoient à la tortue n° 1 : SQLite refuse (FOREIGN KEY constraint failed)."
+       "explication": "Des observations renvoient à la tortue n° 1 : la base refuse la suppression, pour qu'aucune observation ne cite une tortue qui n'existe plus."
       },
       {
        "texte": "On peut supprimer la tortue n° 8, Kai, sans casser de lien.",
@@ -1073,9 +1073,9 @@
        "explication": "Elle contient les mêmes valeurs : ici des entiers, comme id_tortue dans tortue."
       },
       {
-       "texte": "Par défaut, SQLite ne vérifie pas les clés étrangères : on l'active avec PRAGMA foreign_keys = ON.",
+       "texte": "Une même table peut contenir deux clés étrangères.",
        "reponse": true,
-       "explication": "C'est une particularité de SQLite. La base de ce calendrier commence par cette ligne."
+       "explication": "observation en a deux : id_tortue renvoie vers tortue, id_plage renvoie vers plage."
       }
      ]
     }
@@ -1235,7 +1235,7 @@
        ]
       },
       {
-       "code": "SELECT nom\nFROM tortue\nWHERE longueur > 100\nOR espece = 'imbriquée'\nAND longueur < 70\nORDER BY nom",
+       "code": "SELECT nom\nFROM tortue\nWHERE longueur > 100\nOR (espece = 'imbriquée'\n    AND longueur < 70)\nORDER BY nom",
        "options": [
         "Nyota / Zawadi",
         "Bahari / Nyota / Zawadi",
@@ -1244,13 +1244,13 @@
        ],
        "bonne": 1,
        "retours": [
-        "Bahari, imbriquée de 68 cm, vérifie la partie après OR.",
-        "Juste : AND passe avant OR. On garde les plus de 100 cm, OU les imbriquées de moins de 70 cm.",
-        "Tu as calculé (longueur > 100 OR imbriquée) AND longueur < 70. Or AND passe avant OR, comme × avant +.",
-        "La condition longueur < 70 compte : elle s'applique aux imbriquées."
+        "Bahari, imbriquée de 68 cm, vérifie la condition entre parenthèses.",
+        "Juste : on garde les tortues de plus de 100 cm, OU les imbriquées de moins de 70 cm.",
+        "Avec OR, une seule partie vraie suffit : Nyota et Zawadi, de plus de 100 cm, sont gardées aussi.",
+        "Lulu (81 cm) et Mira (76 cm) ne mesurent pas moins de 70 cm."
        ],
        "aides": [
-        "AND se calcule avant OR, comme la multiplication avant l'addition."
+        "On calcule d'abord la parenthèse, puis OR : une des deux parties vraie suffit."
        ]
       }
      ]
@@ -1261,7 +1261,7 @@
    "id": "nsi2-sql-009",
    "type": "associer",
    "titre": "Filtres malins",
-   "objectif": "Lire des conditions avec LIKE, IN et BETWEEN.",
+   "objectif": "Lire des conditions avec LIKE, AND, OR et des bornes.",
    "notions": [
     "donnees.bdd.sql.interrogation"
    ],
@@ -1274,23 +1274,23 @@
        "consigne": "Associe chaque requête à ce qu'elle affiche (une virgule sépare les lignes).",
        "paires": [
         [
-         "SELECT nom FROM plage WHERE nom LIKE 'S%' ORDER BY nom",
+         "SELECT nom\nFROM plage\nWHERE nom LIKE 'S%'\nORDER BY nom",
          "Sakouli, Saziley"
         ],
         [
-         "SELECT nom FROM plage WHERE nom LIKE '%i' ORDER BY nom",
+         "SELECT nom\nFROM plage\nWHERE nom LIKE '%i'\nORDER BY nom",
          "Iloni, Sakouli, Tahiti, Trévani"
         ],
         [
-         "SELECT nom FROM plage WHERE commune IN ('Sada', 'Koungou') ORDER BY nom",
+         "SELECT nom\nFROM plage\nWHERE commune = 'Sada'\n   OR commune = 'Koungou'\nORDER BY nom",
          "Tahiti, Trévani"
         ],
         [
-         "SELECT nom FROM plage WHERE id_plage BETWEEN 2 AND 4 ORDER BY nom",
+         "SELECT nom\nFROM plage\nWHERE id_plage >= 2\n  AND id_plage <= 4\nORDER BY nom",
          "Sakouli, Saziley, Tahiti"
         ]
        ],
-       "explication": "Avec LIKE, % remplace n'importe quelle suite de lettres. IN donne une liste de valeurs. BETWEEN garde les bornes.",
+       "explication": "Avec LIKE, % remplace n'importe quelle suite de lettres. OR garde une ligne dès qu'une condition est vraie ; >= et <= gardent les bornes.",
        "executer": true,
        "aides": [
         "'S%' : commence par S. '%i' : finit par i."
@@ -1305,26 +1305,26 @@
        "consigne": "Associe chaque requête à ce qu'elle affiche (une virgule sépare les lignes).",
        "paires": [
         [
-         "SELECT nom FROM tortue WHERE longueur BETWEEN 80 AND 95 ORDER BY nom",
+         "SELECT nom\nFROM tortue\nWHERE longueur >= 80\n  AND longueur <= 95\nORDER BY nom",
          "Kai, Lulu, Taya"
         ],
         [
-         "SELECT nom FROM tortue WHERE nom LIKE '%a%' ORDER BY nom",
+         "SELECT nom\nFROM tortue\nWHERE nom LIKE '%a%'\nORDER BY nom",
          "Bahari, Kai, Mira, Nyota, Taya, Zawadi"
         ],
         [
-         "SELECT nom FROM tortue WHERE nom LIKE '_a%' ORDER BY nom",
-         "Bahari, Kai, Taya, Zawadi"
+         "SELECT nom\nFROM tortue\nWHERE nom LIKE 'N%' OR nom LIKE 'K%'\nORDER BY nom",
+         "Kai, Nuru, Nyota"
         ],
         [
-         "SELECT nom FROM tortue WHERE id_tortue IN (2, 5, 7) ORDER BY nom",
+         "SELECT nom\nFROM tortue\nWHERE id_tortue = 2\n   OR id_tortue = 5\n   OR id_tortue = 7\nORDER BY nom",
          "Bahari, Lulu, Mira"
         ]
        ],
-       "explication": "Le tiret bas _ remplace exactement une lettre : '_a%' veut dire « a en deuxième lettre ». BETWEEN 80 AND 95 garde 95.",
+       "explication": "Avec LIKE, % remplace n'importe quelle suite de lettres : '%a%' veut dire « contient un a ». Avec >= et <=, 95 est gardé.",
        "executer": true,
        "aides": [
-        "_ vaut une seule lettre, % vaut zéro, une ou plusieurs lettres."
+        "'%a%' : un a n'importe où dans le nom."
        ]
       }
      ]
@@ -1336,27 +1336,27 @@
        "consigne": "Associe chaque requête à ce qu'elle affiche (une virgule sépare les lignes).",
        "paires": [
         [
-         "SELECT id_obs FROM observation WHERE date_obs BETWEEN '2026-02-01' AND '2026-02-28' ORDER BY id_obs",
+         "SELECT id_obs\nFROM observation\nWHERE date_obs >= '2026-02-01'\n  AND date_obs <= '2026-02-28'\nORDER BY id_obs",
          "4, 5, 6"
         ],
         [
-         "SELECT id_obs FROM observation WHERE date_obs LIKE '2026-03%' ORDER BY id_obs",
+         "SELECT id_obs\nFROM observation\nWHERE date_obs LIKE '2026-03%'\nORDER BY id_obs",
          "7, 8, 9"
         ],
         [
-         "SELECT id_obs FROM observation WHERE benevole IN ('Sam', 'Lou') ORDER BY id_obs",
+         "SELECT id_obs\nFROM observation\nWHERE benevole = 'Sam'\n   OR benevole = 'Lou'\nORDER BY id_obs",
          "3, 7, 9"
         ],
         [
-         "SELECT id_obs FROM observation WHERE benevole NOT IN ('Kenza', 'Lou', 'Naïma', 'Soilihi') ORDER BY id_obs",
-         "2, 7, 8"
+         "SELECT id_obs\nFROM observation\nWHERE benevole <> 'Kenza'\n  AND benevole <> 'Lou'\n  AND oeufs > 100\nORDER BY id_obs",
+         "4, 5, 10, 12"
         ],
         [
-         "SELECT id_obs FROM observation WHERE oeufs BETWEEN 100 AND 120 ORDER BY id_obs",
+         "SELECT id_obs\nFROM observation\nWHERE oeufs >= 100\n  AND oeufs <= 120\nORDER BY id_obs",
          "1, 4, 5, 10"
         ]
        ],
-       "explication": "BETWEEN garde ses deux bornes : le 28 février et les 120 œufs sont comptés. NOT IN garde ce qui n'est pas dans la liste.",
+       "explication": "Avec >= et <=, les bornes sont gardées : le 28 février et les 120 œufs comptent. <> veut dire « différent de ».",
        "executer": true
       }
      ]
@@ -1387,7 +1387,7 @@
        "ligne": 2,
        "corrections": [
         "WHERE 'espece' = 'verte'",
-        "WHERE espece = 'Verte'",
+        "WHERE espece = 'vertes'",
         "WHERE espece = 'verte'"
        ],
        "bonne": 2,
@@ -1403,22 +1403,23 @@
        "lignes": [
         "SELECT nom",
         "FROM plage",
-        "WHERE commune IN 'Sada', 'Koungou'",
+        "WHERE commune = 'Sada'",
+        "  AND commune = 'Koungou'",
         "ORDER BY nom"
        ],
-       "ligne": 2,
+       "ligne": 3,
        "corrections": [
-        "WHERE commune IN ('Sada', 'Koungou')",
-        "WHERE commune = 'Sada' AND commune = 'Koungou'",
-        "WHERE commune IN ('Sada' AND 'Koungou')"
+        "   OR commune = 'Koungou'",
+        "  AND commune = 'Sada'",
+        "   OR commune = 'Tahiti'"
        ],
        "bonne": 0,
        "affiche": "Tahiti\nTrévani",
-       "explication": "Après IN, la liste des valeurs s'écrit entre parenthèses, séparées par des virgules.",
+       "explication": "Une plage n'est jamais à la fois à Sada et à Koungou : avec AND, rien ne passe. L'une ou l'autre : OR.",
        "aides": [
-        "Que manque-t-il autour de la liste ?"
+        "Le programme n'affiche rien."
        ],
-       "message": "Error: near \",\": syntax error"
+       "affiche_fautif": ""
       },
       {
        "but": "Afficher le nom des tortues dont le nom commence par N, par ordre alphabétique.",
@@ -1452,22 +1453,23 @@
        "lignes": [
         "SELECT nom",
         "FROM tortue",
-        "WHERE longueur BETWEEN 90 AND 80",
+        "WHERE longueur >= 80",
+        "  AND longueur >= 90",
         "ORDER BY nom"
        ],
-       "ligne": 2,
+       "ligne": 3,
        "corrections": [
-        "WHERE longueur >= 80 OR longueur <= 90",
-        "WHERE longueur BETWEEN 80 AND 90",
-        "WHERE longueur BETWEEN 80 OR 90"
+        "  AND longueur <= 90",
+        "   OR longueur <= 90",
+        "  AND longueur <= 80"
        ],
-       "bonne": 1,
+       "bonne": 0,
        "affiche": "Lulu\nTaya",
-       "explication": "BETWEEN a AND b demande a <= longueur <= b : la plus petite borne vient en premier.",
+       "explication": "« Jusqu'à 90 cm » : la longueur est au plus 90, donc <= 90. Avec OR, toutes les tortues passeraient.",
        "aides": [
-        "Aucune longueur n'est à la fois >= 90 et <= 80."
+        "Le programme affiche les grandes tortues."
        ],
-       "affiche_fautif": ""
+       "affiche_fautif": "Kai\nNuru\nNyota\nZawadi"
       },
       {
        "but": "Afficher le numéro des observations de Lou ou de Sam, dans l'ordre croissant.",
@@ -1519,7 +1521,7 @@
      "duree": 6,
      "items": [
       {
-       "but": "Afficher le nom des tortues vertes de plus de 100 cm ou de moins de 90 cm, dans l'ordre croissant.",
+       "but": "Afficher le nom des tortues vertes de plus de 100 cm ou de moins de 90 cm, par ordre alphabétique.",
        "lignes": [
         "SELECT nom",
         "FROM tortue",
@@ -1547,32 +1549,36 @@
        ],
        "ligne": 2,
        "corrections": [
-        "WHERE benevole NOT IN ('Kenza', 'Lou')",
+        "WHERE benevole <> 'Kenza' AND benevole <> 'Lou'",
         "WHERE NOT benevole = 'Kenza' OR benevole = 'Lou'",
-        "WHERE benevole NOT IN ('Kenza' OR 'Lou')"
+        "WHERE benevole <> 'Kenza' AND 'Lou'"
        ],
        "bonne": 0,
        "affiche": "2\n4\n5\n7\n8\n10\n12",
-       "explication": "Chaque prénom est différent de Kenza ou différent de Lou : la condition avec OR est toujours vraie. NOT IN écarte les deux.",
+       "explication": "Chaque prénom est différent de Kenza ou différent de Lou : la condition avec OR est toujours vraie. Il faut les deux à la fois : AND.",
        "affiche_fautif": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12"
       },
       {
-       "but": "Afficher le nom des tortues dont le nom commence par K ou par L, dans l'ordre croissant.",
+       "but": "Afficher le nom des tortues dont le nom commence par K ou par L, par ordre alphabétique.",
        "lignes": [
         "SELECT nom",
         "FROM tortue",
-        "WHERE nom LIKE 'K%' OR 'L%'",
+        "WHERE nom LIKE 'K%'",
+        "   OR nom LIKE '%L'",
         "ORDER BY nom"
        ],
-       "ligne": 2,
+       "ligne": 3,
        "corrections": [
-        "WHERE nom IN ('K%', 'L%')",
-        "WHERE nom LIKE 'K%' OR nom LIKE 'L%'",
-        "WHERE nom LIKE 'K%' AND nom LIKE 'L%'"
+        "   OR nom = 'L%'",
+        "   OR nom LIKE 'L%'",
+        "  AND nom LIKE 'L%'"
        ],
        "bonne": 1,
        "affiche": "Kai\nLulu",
-       "explication": "Chaque côté de OR est une condition complète : nom LIKE 'L%'. IN compare exactement, sans comprendre le signe %.",
+       "explication": "'%L' veut dire « finit par L » ; « commence par L » s'écrit 'L%'. Avec =, le signe % n'est pas compris ; avec AND, aucun nom ne commencerait par K et par L.",
+       "aides": [
+        "Le programme n'affiche que Kai."
+       ],
        "affiche_fautif": "Kai"
       }
      ]
@@ -1604,7 +1610,7 @@
          "options": [
           "DISTINCT",
           "*",
-          "ALL"
+          "nom,"
          ],
          "bonne": 0
         }
@@ -1669,15 +1675,15 @@
       {
        "but": "Afficher, sans doublon, les prénoms des bénévoles, par ordre alphabétique.",
        "lignes": [
-        "SELECT {0} benevole",
+        "SELECT {0}",
         "FROM observation",
         "ORDER BY benevole {1}"
        ],
        "trous": [
         {
          "options": [
-          "ALL",
-          "DISTINCT"
+          "benevole",
+          "DISTINCT benevole"
          ],
          "bonne": 1
         },
@@ -1782,7 +1788,7 @@
       {
        "but": "Afficher, sans doublon, les communes qui ont une plage dont le nom commence par S.",
        "lignes": [
-        "SELECT {0} commune",
+        "SELECT {0}",
         "FROM plage",
         "WHERE nom LIKE {1}",
         "ORDER BY commune"
@@ -1790,8 +1796,8 @@
        "trous": [
         {
          "options": [
-          "DISTINCT",
-          "ALL"
+          "DISTINCT commune",
+          "commune"
          ],
          "bonne": 0
         },
@@ -1810,7 +1816,7 @@
       {
        "but": "Afficher, sans doublon, les bénévoles qui ont vu une ponte de plus de 100 œufs, de Z à A.",
        "lignes": [
-        "SELECT {0} benevole",
+        "SELECT {0}",
         "FROM observation",
         "WHERE oeufs > {1}",
         "ORDER BY benevole {2}"
@@ -1818,8 +1824,8 @@
        "trous": [
         {
          "options": [
-          "ALL",
-          "DISTINCT"
+          "benevole",
+          "DISTINCT benevole"
          ],
          "bonne": 1
         },
@@ -1962,7 +1968,8 @@
        "texte": "Cette requête affiche 8.",
        "reponse": true,
        "explication": "COUNT(*) compte les lignes : la table tortue en a 8.",
-       "code": "SELECT COUNT(*) FROM tortue"
+       "code": "SELECT COUNT(*) FROM tortue",
+       "verifier": "SELECT (SELECT COUNT(*) FROM tortue) = 8"
       },
       {
        "texte": "COUNT(*) compte des lignes ; SUM(oeufs) additionne les valeurs de la colonne oeufs.",
@@ -1973,7 +1980,8 @@
        "texte": "Cette requête affiche Nyota.",
        "reponse": false,
        "explication": "MAX(longueur) donne la plus grande valeur de la colonne, 112, pas le nom de la tortue.",
-       "code": "SELECT MAX(longueur) FROM tortue"
+       "code": "SELECT MAX(longueur) FROM tortue",
+       "verifier": "SELECT (SELECT MAX(longueur) FROM tortue) = 'Nyota'"
       },
       {
        "texte": "AVG calcule la moyenne d'une colonne.",
@@ -1984,7 +1992,8 @@
        "texte": "Cette requête affiche 76.",
        "reponse": false,
        "explication": "Deux montées n'ont donné aucun œuf : le plus petit nombre est 0.",
-       "code": "SELECT MIN(oeufs) FROM observation"
+       "code": "SELECT MIN(oeufs) FROM observation",
+       "verifier": "SELECT (SELECT MIN(oeufs) FROM observation) = 76"
       }
      ]
     },
@@ -1995,13 +2004,15 @@
        "texte": "Cette requête affiche 3.",
        "reponse": true,
        "explication": "Kenza a fait les observations n° 1, 6 et 11.",
-       "code": "SELECT COUNT(*) FROM observation\nWHERE benevole = 'Kenza'"
+       "code": "SELECT COUNT(*) FROM observation\nWHERE benevole = 'Kenza'",
+       "verifier": "SELECT (SELECT COUNT(*) FROM observation WHERE benevole = 'Kenza') = 3"
       },
       {
        "texte": "Cette requête affiche 2.",
        "reponse": false,
        "explication": "Nuru a été vue 2 fois, mais SUM additionne ses œufs : 110 + 102 = 212.",
-       "code": "SELECT SUM(oeufs) FROM observation\nWHERE id_tortue = 1"
+       "code": "SELECT SUM(oeufs) FROM observation\nWHERE id_tortue = 1",
+       "verifier": "SELECT (SELECT SUM(oeufs) FROM observation WHERE id_tortue = 1) = 2"
       },
       {
        "texte": "Une requête SELECT COUNT(*) FROM … affiche une seule ligne.",
@@ -2012,7 +2023,8 @@
        "texte": "Cette requête affiche 99.4.",
        "reponse": true,
        "explication": "Les 5 tortues vertes mesurent en tout 497 cm : 497 / 5 = 99,4. SQLite écrit un point à la place de la virgule.",
-       "code": "SELECT AVG(longueur) FROM tortue\nWHERE espece = 'verte'"
+       "code": "SELECT AVG(longueur) FROM tortue\nWHERE espece = 'verte'",
+       "verifier": "SELECT (SELECT AVG(longueur) FROM tortue WHERE espece = 'verte') = 99.4"
       },
       {
        "texte": "COUNT(*) compte les valeurs différentes d'une colonne.",
@@ -2025,33 +2037,39 @@
      "duree": 4,
      "items": [
       {
-       "texte": "SQLite accepte la requête SELECT benevole FROM observation WHERE COUNT(*) > 2.",
-       "reponse": false,
-       "explication": "Une fonction d'agrégation est interdite dans WHERE : SQLite répond « misuse of aggregate function COUNT() »."
+       "texte": "Cette requête affiche 3.",
+       "reponse": true,
+       "explication": "Vertes et de moins de 100 cm : Nuru (98), Taya (87) et Kai (95). COUNT(*) affiche 3.",
+       "code": "SELECT COUNT(*)\nFROM tortue\nWHERE espece = 'verte'\n  AND longueur < 100",
+       "verifier": "SELECT (SELECT COUNT(*) FROM tortue WHERE espece = 'verte' AND longueur < 100) = 3"
       },
       {
        "texte": "Cette requête affiche 6.",
        "reponse": true,
        "explication": "Il y a 12 observations, mais seulement 6 bénévoles différent·e·s.",
-       "code": "SELECT COUNT(DISTINCT benevole)\nFROM observation"
+       "code": "SELECT COUNT(DISTINCT benevole)\nFROM observation",
+       "verifier": "SELECT (SELECT COUNT(DISTINCT benevole) FROM observation) = 6"
       },
       {
        "texte": "Cette requête affiche 8.",
        "reponse": false,
        "explication": "Kai, la tortue n° 8, n'a jamais été vue : 7 tortues différentes seulement.",
-       "code": "SELECT COUNT(DISTINCT id_tortue)\nFROM observation"
+       "code": "SELECT COUNT(DISTINCT id_tortue)\nFROM observation",
+       "verifier": "SELECT (SELECT COUNT(DISTINCT id_tortue) FROM observation) = 8"
       },
       {
        "texte": "Cette requête affiche 2026-04-18.",
        "reponse": true,
        "explication": "MAX marche aussi sur les textes. Les dates AAAA-MM-JJ se rangent comme des dates : la plus grande est la plus récente.",
-       "code": "SELECT MAX(date_obs)\nFROM observation"
+       "code": "SELECT MAX(date_obs)\nFROM observation",
+       "verifier": "SELECT (SELECT MAX(date_obs) FROM observation) = '2026-04-18'"
       },
       {
        "texte": "Cette moyenne est plus grande que AVG(oeufs) calculé sur toutes les observations.",
        "reponse": true,
        "explication": "On retire les deux observations à 0 œuf : la moyenne passe de 87.75 à 105.3.",
-       "code": "SELECT AVG(oeufs)\nFROM observation\nWHERE oeufs > 0"
+       "code": "SELECT AVG(oeufs)\nFROM observation\nWHERE oeufs > 0",
+       "verifier": "SELECT (SELECT AVG(oeufs) FROM observation WHERE oeufs > 0) > (SELECT AVG(oeufs) FROM observation)"
       }
      ]
     }
@@ -2278,11 +2296,11 @@
          "87.75"
         ],
         [
-         "SELECT COUNT(*) FROM tortue WHERE espece = 'imbriquée'",
+         "SELECT COUNT(*)\nFROM tortue\nWHERE espece = 'imbriquée'",
          "3"
         ],
         [
-         "SELECT SUM(oeufs) FROM observation WHERE id_plage = 1",
+         "SELECT SUM(oeufs)\nFROM observation\nWHERE id_plage = 1",
          "235"
         ],
         [
@@ -2305,27 +2323,27 @@
        "consigne": "Associe chaque requête à ce qu'elle affiche.",
        "paires": [
         [
-         "SELECT COUNT(DISTINCT id_tortue) FROM observation",
+         "SELECT COUNT(DISTINCT id_tortue)\nFROM observation",
          "7"
         ],
         [
-         "SELECT COUNT(DISTINCT id_plage) FROM observation",
+         "SELECT COUNT(DISTINCT id_plage)\nFROM observation",
          "5"
         ],
         [
-         "SELECT COUNT(*) FROM observation WHERE oeufs > 0",
+         "SELECT COUNT(*)\nFROM observation\nWHERE oeufs > 0",
          "10"
         ],
         [
-         "SELECT AVG(oeufs) FROM observation WHERE oeufs > 0",
+         "SELECT AVG(oeufs)\nFROM observation\nWHERE oeufs > 0",
          "105.3"
         ],
         [
-         "SELECT MIN(date_obs) FROM observation WHERE benevole = 'Soilihi'",
+         "SELECT MIN(date_obs)\nFROM observation\nWHERE benevole = 'Soilihi'",
          "2026-02-14"
         ],
         [
-         "SELECT MAX(longueur) - MIN(longueur) FROM tortue WHERE espece = 'imbriquée'",
+         "SELECT MAX(longueur) - MIN(longueur)\nFROM tortue\nWHERE espece = 'imbriquée'",
          "13"
         ]
        ],
@@ -2930,9 +2948,9 @@
        "explication": "JOIN tortue ON observation.id_tortue = tortue.id_tortue."
       },
       {
-       "texte": "SQLite relie tout seul observation et tortue, même sans condition ON.",
+       "texte": "Pour relier observation et tortue, on écrit ON observation.id_tortue = tortue.nom.",
        "reponse": false,
-       "explication": "Sans ON, SQLite associe chaque observation à chaque tortue : 12 × 8 = 96 lignes, presque toutes fausses."
+       "explication": "On compare deux numéros de tortue : la clé étrangère observation.id_tortue et la clé primaire tortue.id_tortue."
       },
       {
        "texte": "Dans ON observation.id_tortue = tortue.id_tortue, on relie une clé étrangère à une clé primaire.",
@@ -2948,13 +2966,15 @@
        "texte": "Cette requête affiche 12.",
        "reponse": true,
        "explication": "Chaque observation trouve exactement une tortue : 12 lignes.",
-       "code": "SELECT COUNT(*)\nFROM observation\nJOIN tortue ON observation.id_tortue = tortue.id_tortue"
+       "code": "SELECT COUNT(*)\nFROM observation\nJOIN tortue ON observation.id_tortue = tortue.id_tortue",
+       "verifier": "SELECT (SELECT COUNT(*) FROM observation JOIN tortue ON observation.id_tortue = tortue.id_tortue) = 12"
       },
       {
-       "texte": "Cette requête affiche 12.",
+       "texte": "Cette requête affiche 2.",
        "reponse": false,
-       "explication": "Sans ON, chaque observation est associée à chacune des 8 tortues : 96 lignes.",
-       "code": "SELECT COUNT(*)\nFROM observation\nJOIN tortue"
+       "explication": "Saziley apparaît dans trois observations (n° 2, 5 et 9) : la jointure garde une ligne par observation, donc 3.",
+       "code": "SELECT COUNT(*)\nFROM observation\nJOIN plage ON observation.id_plage = plage.id_plage\nWHERE plage.nom = 'Saziley'",
+       "verifier": "SELECT (SELECT COUNT(*) FROM observation JOIN plage ON observation.id_plage = plage.id_plage WHERE plage.nom = 'Saziley') = 2"
       },
       {
        "texte": "Kai n'apparaît dans aucune ligne de observation JOIN tortue ON observation.id_tortue = tortue.id_tortue.",
@@ -2980,7 +3000,8 @@
        "texte": "Cette requête provoque une erreur, car la colonne nom est ambiguë.",
        "reponse": false,
        "explication": "Ici, seule la table plage a une colonne nom : il n'y a pas d'ambiguïté. La requête affiche N'Gouja.",
-       "code": "SELECT nom\nFROM observation\nJOIN plage ON observation.id_plage = plage.id_plage\nWHERE id_obs = 1"
+       "code": "SELECT nom\nFROM observation\nJOIN plage ON observation.id_plage = plage.id_plage\nWHERE id_obs = 1",
+       "verifier": "SELECT (SELECT nom FROM observation JOIN plage ON observation.id_plage = plage.id_plage WHERE id_obs = 1) <> 'N''Gouja'"
       },
       {
        "texte": "Dans une requête qui joint observation, tortue et plage, SELECT nom provoque l'erreur « ambiguous column name: nom ».",
@@ -3222,7 +3243,7 @@
          "la base compte une plage de plus"
         ],
         [
-         "UPDATE tortue SET longueur = 99 WHERE id_tortue = 1",
+         "UPDATE tortue SET longueur = 99\nWHERE id_tortue = 1",
          "Nuru mesure maintenant 99 cm"
         ],
         [
@@ -3230,7 +3251,7 @@
          "l'observation n° 3 disparaît"
         ],
         [
-         "UPDATE observation SET benevole = 'Sam' WHERE id_obs = 3",
+         "UPDATE observation SET benevole = 'Sam'\nWHERE id_obs = 3",
          "l'observation n° 3 est attribuée à Sam"
         ]
        ],
@@ -3245,7 +3266,7 @@
      "duree": 6,
      "items": [
       {
-       "consigne": "Associe chaque requête à son effet. SQLite contrôle les clés étrangères.",
+       "consigne": "Associe chaque requête à son effet. La base contrôle les clés étrangères.",
        "paires": [
         [
          "UPDATE tortue SET longueur = 99",
@@ -3260,7 +3281,7 @@
          "2 lignes sont supprimées"
         ],
         [
-         "UPDATE tortue SET longueur = longueur + 2 WHERE espece = 'verte'",
+         "UPDATE tortue SET longueur = longueur + 2\nWHERE espece = 'verte'",
          "5 tortues gagnent 2 cm"
         ],
         [
@@ -3268,11 +3289,11 @@
          "refusée : des observations citent cette tortue"
         ],
         [
-         "INSERT INTO tortue (nom, espece, longueur) VALUES ('Wema', 'verte', 90)",
+         "INSERT INTO tortue VALUES (9, 'Wema', 'verte', 90)",
          "une tortue n° 9 est ajoutée"
         ]
        ],
-       "explication": "Sans WHERE, UPDATE et DELETE touchent toutes les lignes. Une clé primaire INTEGER oubliée est choisie par SQLite : le numéro suivant."
+       "explication": "Sans WHERE, UPDATE et DELETE touchent toutes les lignes. Une suppression est refusée si des lignes d'une autre table citent la ligne supprimée."
       }
      ]
     }
@@ -3340,17 +3361,17 @@
        ],
        "ligne": 1,
        "corrections": [
-        "VALUES (9, 'Wema', 'Verte', 90)",
+        "VALUES (9, 'Wema', 'vertes', 90)",
         "VALUES (9, 'Wema', 'verte', 90)",
         "VALUES (9, 'Wema', 'luth', 90)"
        ],
        "bonne": 1,
        "affiche": "",
-       "explication": "La contrainte CHECK limite le domaine de espece à 'verte' et 'imbriquée', écrits exactement ainsi.",
+       "explication": "La contrainte CHECK limite le domaine de espece à 'verte' et 'imbriquée', écrits exactement ainsi, au singulier.",
        "aides": [
         "Le message cite la règle qui n'est pas respectée."
        ],
-       "message": "Error: CHECK constraint failed: espece IN ('verte', 'imbriquée')"
+       "message": "Error: CHECK constraint failed: espece = 'verte' OR espece = 'imbriquée'"
       }
      ]
     },
@@ -3358,7 +3379,7 @@
      "duree": 4,
      "items": [
       {
-       "but": "Ajouter l'observation n° 13 : Kai (n° 8) à Trévani (n° 6), le 2026-05-02, 104 œufs, par Lou. (SQLite contrôle les clés étrangères.)",
+       "but": "Ajouter l'observation n° 13 : Kai (n° 8) à Trévani (n° 6), le 2026-05-02, 104 œufs, par Lou. (La base contrôle les clés étrangères.)",
        "lignes": [
         "INSERT INTO observation",
         "VALUES (13, 8, 7, '2026-05-02', 104, 'Lou')"
@@ -3455,10 +3476,10 @@
        "bonne": 1,
        "affiche": "",
        "explication": "Les valeurs se placent dans l'ordre des colonnes écrites entre parenthèses : espece, puis longueur.",
-       "message": "Error: CHECK constraint failed: espece IN ('verte', 'imbriquée')"
+       "message": "Error: CHECK constraint failed: espece = 'verte' OR espece = 'imbriquée'"
       },
       {
-       "but": "Ajouter l'observation n° 13 : Nyota (n° 6) à Iloni (n° 5), le 2026-05-03, 118 œufs, par Sam. (SQLite contrôle les clés étrangères.)",
+       "but": "Ajouter l'observation n° 13 : Nyota (n° 6) à Iloni (n° 5), le 2026-05-03, 118 œufs, par Sam. (La base contrôle les clés étrangères.)",
        "lignes": [
         "INSERT INTO observation",
         "VALUES (12, 6, 5, '2026-05-03', 118, 'Sam')"
@@ -3571,7 +3592,7 @@
       {
        "but": "Afficher, sans doublon, les bénévoles qui ont vu des tortues vertes, par ordre alphabétique.",
        "lignes": [
-        "SELECT {0} benevole",
+        "SELECT {0}",
         "FROM observation",
         "JOIN tortue ON observation.id_tortue = tortue.id_tortue",
         "WHERE tortue.espece = {1}",
@@ -3580,8 +3601,8 @@
        "trous": [
         {
          "options": [
-          "ALL",
-          "DISTINCT"
+          "benevole",
+          "DISTINCT benevole"
          ],
          "bonne": 1
         },
@@ -3662,7 +3683,7 @@
       {
        "but": "Compter les tortues vertes qui ont été vues au moins une fois.",
        "lignes": [
-        "SELECT COUNT({0} tortue.id_tortue)",
+        "SELECT COUNT({0})",
         "FROM observation",
         "JOIN tortue ON observation.id_tortue = tortue.id_tortue",
         "WHERE tortue.espece = 'verte'"
@@ -3670,8 +3691,8 @@
        "trous": [
         {
          "options": [
-          "DISTINCT",
-          "ALL"
+          "DISTINCT tortue.id_tortue",
+          "tortue.id_tortue"
          ],
          "bonne": 0
         }
@@ -3870,7 +3891,7 @@
        "explication": "Clé primaire, clé étrangère, NOT NULL, UNIQUE, CHECK : la base refuse ce qui ne les respecte pas."
       },
       {
-       "texte": "SQLite accepte une nouvelle tortue avec un id_tortue déjà utilisé.",
+       "texte": "La base accepte une nouvelle tortue avec un id_tortue déjà utilisé.",
        "reponse": false,
        "explication": "La clé primaire doit être unique : SQLite répond « UNIQUE constraint failed: tortue.id_tortue »."
       }
@@ -3890,14 +3911,14 @@
        "explication": "benevole est NOT NULL : « NOT NULL constraint failed: observation.benevole »."
       },
       {
-       "texte": "Dans cette base, SQLite refuse une observation de la tortue n° 9, qui n'existe pas.",
+       "texte": "La base refuse une observation de la tortue n° 9, qui n'existe pas.",
        "reponse": true,
-       "explication": "La base active le contrôle (PRAGMA foreign_keys = ON) : « FOREIGN KEY constraint failed »."
+       "explication": "id_tortue est une clé étrangère : elle doit renvoyer à une tortue qui existe (« FOREIGN KEY constraint failed »)."
       },
       {
-       "texte": "Sans la ligne PRAGMA foreign_keys = ON, SQLite accepterait l'observation de la tortue n° 9.",
+       "texte": "La base accepte une nouvelle observation de la tortue n° 1 sur la plage n° 1.",
        "reponse": true,
-       "explication": "Par défaut, SQLite ne contrôle pas les clés étrangères : c'est pour cela que la base l'active."
+       "explication": "Une clé étrangère peut se répéter : une tortue revient pondre plusieurs fois, sur la même plage ou non."
       },
       {
        "texte": "UPDATE tortue SET id_tortue = 1 WHERE id_tortue = 8 est accepté.",
@@ -3958,7 +3979,7 @@
      "duree": 3,
      "items": [
       {
-       "code": "SELECT COUNT(*)\nFROM tortue\nWHERE longueur BETWEEN 80 AND 100",
+       "code": "SELECT COUNT(*)\nFROM tortue\nWHERE longueur >= 80\n  AND longueur <= 100",
        "options": [
         "4",
         "3",
@@ -3968,7 +3989,7 @@
        "bonne": 0,
        "retours": [
         "Juste : Lulu (81), Taya (87), Kai (95) et Nuru (98).",
-        "BETWEEN garde ses bornes, et Nuru (98 cm) est aussi dans l'intervalle.",
+        ">= et <= gardent les bornes, et Nuru (98 cm) est aussi dans l'intervalle.",
         "Compte toutes les longueurs de 80 à 100.",
         "Zawadi (105) et Nyota (112) dépassent 100 cm."
        ],
@@ -4039,7 +4060,7 @@
        ]
       },
       {
-       "code": "SELECT COUNT(*), SUM(oeufs)\nFROM observation\nWHERE benevole IN ('Kenza', 'Sam')",
+       "code": "SELECT COUNT(*), SUM(oeufs)\nFROM observation\nWHERE benevole = 'Kenza'\n   OR benevole = 'Sam'",
        "options": [
         "2 | 420",
         "4 | 332",
@@ -4049,12 +4070,12 @@
        "bonne": 3,
        "retours": [
         "COUNT(*) compte des observations, pas des personnes.",
-        "332, ce sont les œufs de Kenza seule : IN garde aussi Sam.",
+        "332, ce sont les œufs de Kenza seule : OR garde aussi Sam.",
         "Kenza a fait 3 observations, et Sam 1.",
         "Juste : 3 observations de Kenza et 1 de Sam ; 332 + 88 = 420 œufs."
        ],
        "aides": [
-        "IN garde les lignes de Kenza et celles de Sam."
+        "OR garde les lignes de Kenza et celles de Sam."
        ]
       },
       {
@@ -4124,7 +4145,7 @@
      "duree": 3,
      "items": [
       {
-       "consigne": "Associe chaque requête refusée au message de SQLite. SQLite contrôle les clés étrangères.",
+       "consigne": "Associe chaque requête refusée au message de SQLite. La base contrôle les clés étrangères.",
        "paires": [
         [
          "INSERT INTO tortue VALUES (1, 'Wema', 'verte', 90)",
@@ -4132,7 +4153,7 @@
         ],
         [
          "INSERT INTO tortue VALUES (9, 'Wema', 'luth', 90)",
-         "CHECK constraint failed: espece IN ('verte', 'imbriquée')"
+         "CHECK constraint failed: espece = 'verte' OR espece = 'imbriquée'"
         ],
         [
          "INSERT INTO plage VALUES (7, NULL, 'Chiconi')",
@@ -4154,14 +4175,14 @@
      "duree": 4,
      "items": [
       {
-       "consigne": "Associe chaque requête refusée à la contrainte qu'elle viole. SQLite contrôle les clés étrangères.",
+       "consigne": "Associe chaque requête refusée à la contrainte qu'elle viole. La base contrôle les clés étrangères.",
        "paires": [
         [
          "INSERT INTO plage VALUES (7, 'Iloni', 'Chiconi')",
          "UNIQUE sur plage.nom"
         ],
         [
-         "UPDATE tortue SET longueur = -5 WHERE id_tortue = 1",
+         "UPDATE tortue SET longueur = -5\nWHERE id_tortue = 1",
          "CHECK sur longueur"
         ],
         [
@@ -4169,7 +4190,7 @@
          "clé étrangère de observation vers plage"
         ],
         [
-         "UPDATE observation SET benevole = NULL WHERE id_obs = 1",
+         "UPDATE observation SET benevole = NULL\nWHERE id_obs = 1",
          "NOT NULL sur benevole"
         ],
         [
@@ -4188,7 +4209,7 @@
      "duree": 6,
      "items": [
       {
-       "consigne": "Associe chaque requête à ce que répond la base. SQLite contrôle les clés étrangères.",
+       "consigne": "Associe chaque requête à ce que répond la base. La base contrôle les clés étrangères.",
        "paires": [
         [
          "DELETE FROM tortue WHERE id_tortue = 8",
@@ -4199,20 +4220,20 @@
          "refusée : une observation cite cette tortue"
         ],
         [
-         "UPDATE observation SET id_plage = 6 WHERE id_obs = 7",
+         "UPDATE observation SET id_plage = 6\nWHERE id_obs = 7",
          "acceptée : la plage n° 6 existe"
         ],
         [
-         "UPDATE observation SET id_plage = 7 WHERE id_obs = 7",
+         "UPDATE observation SET id_plage = 7\nWHERE id_obs = 7",
          "refusée : la plage n° 7 n'existe pas"
         ],
         [
-         "INSERT INTO tortue (nom, espece, longueur) VALUES ('Wema', 'verte', 90)",
-         "acceptée : SQLite choisit le numéro 9"
+         "INSERT INTO tortue VALUES (9, 'Wema', 'verte', 90)",
+         "acceptée : le numéro 9 est libre"
         ],
         [
-         "UPDATE tortue SET espece = 'Verte' WHERE id_tortue = 1",
-         "refusée : la majuscule sort du domaine"
+         "UPDATE tortue SET espece = 'luth'\nWHERE id_tortue = 1",
+         "refusée : luth sort du domaine"
         ]
        ],
        "explication": "La base vérifie chaque contrainte à chaque mise à jour : les liens, les domaines et l'unicité des clés."
@@ -4303,7 +4324,7 @@
      "duree": 4,
      "items": [
       {
-       "but": "Supprimer la tortue Kai (n° 8). (SQLite contrôle les clés étrangères.)",
+       "but": "Supprimer la tortue Kai (n° 8). (La base contrôle les clés étrangères.)",
        "lignes": [
         "DELETE FROM tortue",
         "WHERE id_tortue = 7"
@@ -4323,7 +4344,7 @@
        "message": "Error: FOREIGN KEY constraint failed"
       },
       {
-       "but": "Corriger l'observation n° 7 : elle a eu lieu à Trévani (plage n° 6). (SQLite contrôle les clés étrangères.)",
+       "but": "Corriger l'observation n° 7 : elle a eu lieu à Trévani (plage n° 6). (La base contrôle les clés étrangères.)",
        "lignes": [
         "UPDATE observation",
         "SET id_plage = 7",
@@ -4370,22 +4391,23 @@
      "duree": 6,
      "items": [
       {
-       "but": "Changer le numéro de Kai : il passe de 8 à 10.",
+       "but": "Corriger l'observation n° 9 : la tortue vue était Kai (n° 8), et c'est Sam qui l'a vue.",
        "lignes": [
-        "UPDATE tortue",
-        "SET id_tortue = 1",
-        "WHERE nom = 'Kai'"
+        "UPDATE observation",
+        "SET id_tortue = 9,",
+        "    benevole = 'Sam'",
+        "WHERE id_obs = 9"
        ],
        "ligne": 1,
        "corrections": [
-        "SET id_tortue = NULL",
-        "SET id_tortue = 10",
-        "SET id_tortue = 'dix'"
+        "SET id_tortue = 'Kai',",
+        "SET id_tortue = 8,",
+        "SET id_tortue = 8 AND"
        ],
        "bonne": 1,
        "affiche": "",
-       "explication": "La clé primaire doit rester unique (1 est pris par Nuru) et être un entier : « datatype mismatch » refuse un texte ou NULL.",
-       "message": "Error: UNIQUE constraint failed: tortue.id_tortue"
+       "explication": "id_tortue est une clé étrangère : elle prend le numéro d'une tortue qui existe, ici 8. Deux modifications se séparent par une virgule, pas par AND.",
+       "message": "Error: FOREIGN KEY constraint failed"
       },
       {
        "but": "Corriger la tortue n° 4 : c'est une imbriquée.",
@@ -4396,14 +4418,14 @@
        ],
        "ligne": 1,
        "corrections": [
-        "SET espece = 'Imbriquée'",
+        "SET espece = 'imbriquées'",
         "SET espece = 'imbriquée'",
         "SET espece = imbriquée"
        ],
        "bonne": 1,
        "affiche": "",
-       "explication": "La contrainte CHECK n'accepte que les deux textes exacts 'verte' et 'imbriquée', accent et e final compris.",
-       "message": "Error: CHECK constraint failed: espece IN ('verte', 'imbriquée')"
+       "explication": "La contrainte CHECK n'accepte que les deux textes exacts 'verte' et 'imbriquée' : accent compris, au singulier.",
+       "message": "Error: CHECK constraint failed: espece = 'verte' OR espece = 'imbriquée'"
       },
       {
        "but": "L'observation n° 2 était fausse : on met son nombre d'œufs à 0.",
@@ -4600,30 +4622,41 @@
      "duree": 6,
      "items": [
       {
-       "but": "Afficher le total des œufs pondus sur la plage N'Gouja.",
+       "but": "Afficher le total des œufs pondus dans la commune de Sada.",
        "lignes": [
-        "SELECT SUM(oeufs)",
+        "SELECT {0}(oeufs)",
         "FROM observation",
-        "JOIN plage ON observation.id_plage = plage.id_plage",
-        "WHERE plage.nom = {0}"
+        "JOIN plage",
+        "ON observation.id_plage",
+        "   = plage.{1}",
+        "WHERE plage.commune",
+        "   = 'Sada'"
        ],
        "trous": [
         {
          "options": [
-          "N'Gouja",
-          "'N''Gouja'",
-          "'N'Gouja'"
+          "COUNT",
+          "SUM",
+          "MAX"
          ],
          "bonne": 1
+        },
+        {
+         "options": [
+          "id_plage",
+          "nom",
+          "commune"
+         ],
+         "bonne": 0
         }
        ],
-       "affiche": "235",
-       "explication": "Dans un texte SQL, une apostrophe s'écrit en double : 'N''Gouja'. Sinon, le texte s'arrête après N."
+       "affiche": "245",
+       "explication": "SUM additionne les œufs (130 + 115). La jointure relie la clé étrangère observation.id_plage à la clé primaire plage.id_plage."
       },
       {
-       "but": "Compter les plages différentes d'une commune où une tortue verte est venue : Bandrélé.",
+       "but": "Compter les plages de Bandrélé où une tortue verte est venue.",
        "lignes": [
-        "SELECT COUNT({0} plage.id_plage)",
+        "SELECT COUNT({0})",
         "FROM observation",
         "JOIN tortue ON observation.id_tortue = tortue.id_tortue",
         "JOIN plage ON observation.id_plage = plage.id_plage",
@@ -4633,8 +4666,8 @@
        "trous": [
         {
          "options": [
-          "ALL",
-          "DISTINCT"
+          "plage.id_plage",
+          "DISTINCT plage.id_plage"
          ],
          "bonne": 1
         },
@@ -4759,7 +4792,7 @@
         "FROM observation",
         "JOIN tortue",
         "ON observation.id_tortue = tortue.id_tortue",
-        "WHERE oeufs > 110 AND benevole IN ('Kenza', 'Soilihi')",
+        "WHERE oeufs > 110 AND (benevole = 'Kenza' OR benevole = 'Soilihi')",
         "ORDER BY oeufs DESC"
        ],
        "affiche": "Nyota | 130\nNyota | 125"
@@ -4771,7 +4804,7 @@
         "FROM observation",
         "JOIN tortue",
         "ON observation.id_tortue = tortue.id_tortue",
-        "WHERE tortue.espece = 'imbriquée' AND observation.id_plage IN (2, 3)"
+        "WHERE tortue.espece = 'imbriquée' AND (observation.id_plage = 2 OR observation.id_plage = 3)"
        ],
        "affiche": "2"
       }
