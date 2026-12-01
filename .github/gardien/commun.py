@@ -7,9 +7,10 @@
 - pages_site(racine)        : accueil + une page par rubrique (+ la bibliothèque, si la copie l'a :
                               ses données sont construites par scripts/construire_bibliotheque.py)
 - pages_fichiers(racine)    : les pages HTML déposées dans */fichiers/
-- attendu(racine, rubrique) : nombre de ressources affichées attendu : celles que la vitrine place et
-                              qui ont un document visible de l'extérieur (T51b), sinon les
-                              ressource({ … }) de ressources.js
+- attendu(racine, rubrique) : nombre de cartes attendu : les entrées de la vitrine qui ont un document
+                              visible de l'extérieur (T51b ; une ressource placée dans deux groupes
+                              compte deux fois, comme ses deux cartes), sinon les ressource({ … })
+                              de ressources.js
 - lancer(p)                 : Chrome sans écran (passe par le proxy de la session s'il existe)
 - polices(contexte, dossier): sert Google Fonts depuis des paquets fontsource locaux
                               (fonts.googleapis.com est bloqué dans les sessions Claude)

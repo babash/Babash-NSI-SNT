@@ -13,14 +13,17 @@ la bibliothèque (320, 768 et 1440 px, clair et obscur ; depuis le 24 novembre 2
 l'identique les tirages au hasard des pages, le paysage du bandeau et la place du margouillat, par un
 `Math.random` à graine fixe : avant et après ne diffèrent plus que par de vraies différences), les contrastes (mesurés sur la partie affichée
 de chaque texte), la
-navigation au clavier et l'impression A4 des documents touchés. Depuis la bascule des rubriques vers
-la vitrine (T51b), ses outils comptent les ressources attendues d'après la vitrine et les fiches, et
+navigation au clavier (un parcours à la touche Tab ; depuis le 1er décembre 2026, son plafond suit la page,
+le nombre d'éléments focalisables plus 50 appuis, et un parcours arrêté au plafond est signalé comme une
+mesure incomplète, et non comme un défaut de la page) et l'impression A4 des documents touchés. Depuis la bascule des rubriques vers
+la vitrine (T51b), ses outils comptent les cartes attendues (les entrées de la vitrine) d'après la vitrine et les fiches, et
 lisent les liens dans les documents des fiches (ils lisent encore les anciennes listes `ressources.js`
 pour une version du site d'avant la bascule) ; il lance aussi le contrôle
 des pages de [la vérification automatique](VERIFICATION.md). Depuis le 1er décembre 2026, il lance enfin les tests des rubriques et de l'accueil de la branche
 (`scripts/tests/test_rubriques.py`, dans Chromium : la vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources
 distinctes, une ressource citée deux fois affichée dans ses deux groupes mais une seule fois dans la recherche de l'accueil),
-qui ne tournent pas dans « Vérifier le site ». La conformité, elle, se vérifie à la lecture : cahier des charges,
+qui ne tournent pas dans « Vérifier le site » ; celui-ci contrôle en ligne, depuis le 1er décembre 2026, le nombre écrit
+dans l'en-tête de chaque rubrique et sur sa carte de l'accueil. La conformité, elle, se vérifie à la lecture : cahier des charges,
 décisions de l'enseignant et règles de conception (voir [L'équipe d'agents](AGENTS.md)). Il vérifie de
 même les liens vers les dépôts (voir [la règle des liens](LISTES.md#la-règle-des-liens)) : chaque ressource que la branche
 ajoute ou modifie et qui a un dépôt le donne en « Code source », et chaque page touchée porte en

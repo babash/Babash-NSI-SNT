@@ -2,8 +2,9 @@
 """Compare deux sorties de rendu.py (avant / après) : mesures et captures, pixel à pixel.
 
 Usage : python3 -I .github/gardien/comparer.py DOSSIER_AVANT DOSSIER_APRES
-Affiche, pour chaque page, largeur et mode : écart du nombre de ressources, nouvelles erreurs,
-nouveaux débordements, et la part de pixels qui diffèrent entre les deux captures.
+Affiche, pour chaque page, largeur et mode : écart du nombre de cartes de ressources (li.res) et
+du texte des cartes de l'accueil (dont le nombre écrit), nouvelles erreurs, nouveaux débordements,
+et la part de pixels qui diffèrent entre les deux captures.
 Code de sortie 1 si une différence est trouvée.
 """
 import json
@@ -64,7 +65,7 @@ def main():
             differences += 1
             print("%-36s DIFFÉRENT : %s" % (etiquette, " ; ".join(ecarts)))
         else:
-            print("%-36s identique (%s ressources, captures %s)" % (etiquette, b.get("res"), pixels))
+            print("%-36s identique (%s cartes de ressources, captures %s)" % (etiquette, b.get("res"), pixels))
     print("\n%d page(s) différente(s) sur %d" % (differences, len(set(avant) | set(apres))))
     sys.exit(1 if differences else 0)
 

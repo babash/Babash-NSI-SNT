@@ -116,10 +116,15 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   fusion d'une branche et le commit du README envoyés ensemble), et vérifie qu'ils sont
   identiques à ceux du dépôt. Les fichiers du site qui ne sont pas comparés (plus de 5 Mo, ou
   au-delà des 200 premiers) sont signalés dans le résumé. Ensuite, il affiche chaque rubrique
-  dans Chrome et vérifie qu'aucune erreur n'apparaît et que le nombre de ressources affichées
-  est celui de la vitrine : les ressources qu'elle place dans la rubrique et qui ont un document
-  visible de l'extérieur (ligne « snt 24 ressources affichées / 24 dans la vitrine », par exemple ;
-  depuis le 17 novembre 2026, les rubriques ne lisent plus les listes `ressources.js`). Il vérifie aussi **la bibliothèque** : `donnees/bibliotheque.json`
+  dans Chrome et vérifie qu'aucune erreur n'apparaît et que la rubrique montre une carte par
+  entrée de la vitrine : les ressources qu'elle place dans la rubrique et qui ont un document
+  visible de l'extérieur, une ressource placée dans deux groupes ayant deux cartes (ligne
+  « snt 24 cartes / 24 entrées de la vitrine », par exemple ; depuis le 17 novembre 2026, les
+  rubriques ne lisent plus les listes `ressources.js`). Depuis le 1er décembre 2026, il vérifie
+  aussi le nombre écrit dans l'en-tête de chaque rubrique et sur sa carte de l'accueil : il doit
+  égaler les ressources distinctes de la rubrique, et un écart fait échouer le contrôle (lignes
+  « 23 écrit dans l'en-tête / 23 ressources distinctes » et « 23 écrit sur la carte « snt » /
+  23 ressources distinctes »). Il vérifie aussi **la bibliothèque** : `donnees/bibliotheque.json`
   se lit en ligne et contient exactement les fiches visibles de l'extérieur du commit publié ; la
   page `bibliotheque/` en affiche autant, sans erreur (dans le journal du job, une ligne comme
   « bibliothèque 132 ressources affichées / 132 fiches visibles de l'extérieur ») ; une recherche trouve une ressource

@@ -15,10 +15,12 @@ Usage (depuis n'importe quel dossier du dépôt) :
   4. rendu avant/après : accueil + rubriques (+ la bibliothèque, dont les données sont d'abord
      construites dans chaque copie, comme le fait « Publier le site »), 320/768/1440 px,
      clair/obscur (rendu.py, comparer.py) ; depuis T51b, les rubriques lisent la vitrine et les
-     fiches, et le nombre de ressources attendu en vient (commun.attendu) ;
-  5. contrastes et clavier sur la branche (contrastes.py) ;
+     fiches, et le nombre de cartes attendu en vient (commun.attendu : les entrées de la vitrine) ;
+  5. contrastes et clavier sur la branche (contrastes.py ; depuis T215, le parcours au clavier a
+     pour plafond le nombre d'éléments focalisables plus 50 appuis) ;
   6. impression A4 des documents HTML touchés dans */fichiers/ (impression.py) ;
-  7. contrôle du dépôt lui-même (.github/verifier-site.py) sur la branche servie en local ;
+  7. contrôle du dépôt lui-même (.github/verifier-site.py) sur la branche servie en local : depuis
+     T216, les cartes de chaque rubrique et le nombre écrit dans son en-tête et sur sa carte de l'accueil ;
   8. tests des rubriques et de l'accueil de la branche (scripts/tests/test_rubriques.py, dans Chromium) : la
      vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources distinctes (T211), les cas limites.
 Les polices Google, bloquées dans les sessions, sont servies depuis des paquets fontsource

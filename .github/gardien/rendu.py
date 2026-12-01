@@ -11,8 +11,10 @@ HTML déposées dans */fichiers/), relève :
   - les erreurs JavaScript (exceptions et console.error), à part des échecs réseau ;
   - les requêtes en échec (ressources externes injoignables depuis la session, etc.) ;
   - le bloc d'erreur « Une liste de ressources contient une erreur » (.alerte) ;
-  - le nombre de ressources affichées (li.res) et le nombre attendu (commun.attendu : depuis T51b,
-    les ressources que la vitrine place et qui sont visibles de l'extérieur ; avant, ressources.js) ;
+  - le nombre de cartes de ressources (li.res) et le nombre attendu (commun.attendu : depuis T51b,
+    les entrées de la vitrine visibles de l'extérieur, une ressource placée dans deux groupes ayant
+    deux cartes ; avant, ressources.js). Le nombre écrit (en-tête, carte de l'accueil), qui compte
+    les ressources distinctes, est contrôlé par scripts/tests/test_rubriques.py et verifier-site.py ;
   - le débordement horizontal : défilement horizontal, ou éléments coupés au bord
     (body a overflow-x: hidden, donc un débordement ne se voit pas au défilement) ;
   - une capture pleine page (animations figées, mouvements réduits).
@@ -168,7 +170,7 @@ def main():
                     if r["alerte"]:
                         problemes.append(etiquette + " : la page affiche une erreur : " + r["alerte"][:200])
                     if "attendu" in r and r["res"] != r["attendu"]:
-                        problemes.append("%s : %d ressources affichées au lieu de %d" % (etiquette, r["res"], r["attendu"]))
+                        problemes.append("%s : %d cartes au lieu de %d entrées de la vitrine" % (etiquette, r["res"], r["attendu"]))
                     if r["defilement_horizontal"] or r["nb_deborde"]:
                         problemes.append("%s : débordement horizontal (%s)" % (etiquette, ", ".join(d["element"] for d in r["deborde"][:4]) or "défilement"))
                     print("%-48s res=%-4s js=%d console=%d reseau=%d deborde=%d%s" % (
