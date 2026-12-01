@@ -24,7 +24,7 @@
 
 | La règle | Pourquoi |
 |---|---|
-| **En tête de séquence, sur le gabarit « introduction »** : 15 minutes, 12 questions, peu de texte | C'est une introduction : on apprend par la question, et l'enseignant·e présente |
+| **En tête de séquence, sur le gabarit « introduction »** : 20 minutes environ, 12 questions, peu de texte | C'est une introduction : on apprend par la question, et l'enseignant·e présente |
 | **Le cours et les questions sont mêlés** : jamais un long cours, puis un quiz | On vérifie pendant qu'on explique |
 | **Une partie « Pourquoi ? » au début**, ancrée dans des exemples connus à Mayotte | [Règles universelles](../regles-universelles.md#25-des-exemples-connus-à-mayotte-sans-cliché) |
 | **Les questions suivent les règles du quiz** : un objectif affiché, quatre options dont trois tirées d'erreurs typiques, une explication pour chaque option | [Le quiz Pronote](quiz.md) |
