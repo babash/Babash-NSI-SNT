@@ -5,7 +5,8 @@ Pour chaque rubrique de la vitrine (donnees/vitrine.json ; depuis T51b, les rubr
 fiches, et non plus les anciennes listes ressources.js) :
   - les fichiers locaux des fiches placées dans la rubrique (champ « fichier ») existent ;
   - la page, affichée dans Chrome sans écran, ne montre pas d'erreur ;
-  - elle affiche autant de ressources que la vitrine en place, sans compter celles dont tous les documents
+  - le nombre écrit dans son en-tête et sur sa carte de l'accueil égale ses ressources distinctes visibles (T216) ;
+  - elle affiche autant de cartes que la vitrine a d'entrées, sans compter celles dont tous les documents
     sont cachés pour l'extérieur.
 Pour toutes les fiches de la bibliothèque (donnees/ressources/*.json, constat N59) :
   - chaque document local (champ « fichier ») existe dans le dépôt et répond en ligne ;
@@ -150,6 +151,33 @@ def chrome():
         if shutil.which(nom):
             return nom
     sys.exit("Chrome est introuvable.")
+
+
+def nombre_affiche(fragment):
+    """Le nombre de ressources écrit dans un morceau de page (« 23 ressources », « 1 ressource »), ou None."""
+    m = re.search(r"(\d+)\s+ressources?\b", texte_rendu(fragment), re.I)
+    return int(m.group(1)) if m else None
+
+
+def nombre_en_tete(page):
+    """T216 : le nombre de l'en-tête d'une rubrique (le sur-titre du bandeau)."""
+    m = re.search(r'<p class="sur-titre"[^>]*>.*?</p>', page, re.S)
+    return nombre_affiche(m.group(0)) if m else None
+
+
+def nombres_accueil(page):
+    """T216 : {rubrique: nombre écrit sur sa carte de l'accueil} (« à venir » : 0)."""
+    out = {}
+    for carte in re.findall(r'<section class="noeud[^"]*".*?</section>', page, re.S):
+        lien = re.search(r'class="noeud-nom"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="noeud-nom"', carte)
+        meta = re.search(r'<p class="noeud-meta"[^>]*>.*?</p>', carte, re.S)
+        if not lien or not meta:
+            continue
+        href = (lien.group(1) or lien.group(2)).split("#")[0]
+        rub = re.sub(r"(/index\.html)?/?$", "", href).rstrip("/").split("/")[-1]
+        n = nombre_affiche(meta.group(0))
+        out[rub] = n if n is not None else (0 if "à venir" in texte_rendu(meta.group(0)) else None)
+    return out
 
 
 def afficher(url):
@@ -330,6 +358,7 @@ def main():
     debut = time.time()
     problemes = []
     total = 0
+    distinctes = {}                 # rubrique → ressources distinctes visibles (le nombre que la page écrit)
     pages_internes = set()          # pages déposées des ressources mises en avant (vitrine)
     fichiers_listes = set()         # tous leurs fichiers locaux visibles de l'extérieur
     depot_site = "https://github.com/" + depot()
@@ -355,6 +384,9 @@ def main():
                 problemes.append(f"{rub} : {len(ids) - len(fiches)} ressource(s) de la vitrine sans fiche lisible")
             attendu = sum(1 for f in fiches if visible_exterieur(f))
             total += attendu
+            # T216 : ce que la page écrit compte les ressources distinctes (T211) ; les cartes, elles, suivent la vitrine,
+            # doublons compris (une ressource citée dans deux groupes y a deux cartes)
+            distinctes[rub] = len({f.get("id") for f in fiches if visible_exterieur(f)})
 
             # Les fichiers déposés sur le site par les ressources mises en avant (documents visibles de l'extérieur)
             for f in fiches:
@@ -377,9 +409,15 @@ def main():
             # « res » seule, ou suivie d'autres classes (T126b : « res res-cours-quiz » pour un cours-quiz)
             affiche = len(re.findall(r'<li class="res(?:\s[^"]*)?"', page))
             etat = "ok" if affiche == attendu else "ÉCART"
-            print(f"{rub:15} {affiche:3} ressources affichées / {attendu:3} dans la vitrine   {etat}")
+            print(f"{rub:15} {affiche:3} cartes / {attendu:3} entrées de la vitrine   {etat}")
             if affiche != attendu:
-                problemes.append(f"{rub} : {affiche} ressources affichées au lieu de {attendu}")
+                problemes.append(f"{rub} : {affiche} cartes au lieu de {attendu} entrées de la vitrine")
+            ecrit = nombre_en_tete(page)
+            etat = "ok" if ecrit == distinctes[rub] else "ÉCART"
+            print(f"{'':15} {ecrit if ecrit is not None else '—':>3} écrit dans l'en-tête / {distinctes[rub]:3} ressources distinctes   {etat}")
+            if ecrit != distinctes[rub]:
+                problemes.append(f"{rub} : l'en-tête écrit {ecrit if ecrit is not None else 'aucun nombre'} au lieu de "
+                                 f"{distinctes[rub]} ressources distinctes")
             lien_du_site(rub, page)
 
         accueil = vue_accueil.result()
@@ -388,7 +426,15 @@ def main():
         problemes.append("accueil : la page affiche une erreur")
     lien_du_site("accueil", accueil)
     print(f"{'accueil':15} {'erreur' if erreur_accueil else 'ok'}")
-    print(f"Total : {total} ressources")
+    cartes_accueil = nombres_accueil(accueil)
+    for rub, n in distinctes.items():
+        ecrit = cartes_accueil.get(rub)
+        etat = "ok" if ecrit == n else "ÉCART"
+        print(f"{'':15} {ecrit if ecrit is not None else '—':>3} écrit sur la carte « {rub} » / {n:3} ressources distinctes   {etat}")
+        if ecrit != n:
+            problemes.append(f"accueil : la carte « {rub} » écrit {ecrit if ecrit is not None else 'aucun nombre'} au lieu de "
+                             f"{n} ressources distinctes")
+    print(f"Total : {total} entrées de la vitrine, {sum(distinctes.values())} ressources distinctes par rubrique")
 
     # Les documents locaux des fiches de la bibliothèque (N59).
     cites = documents_des_fiches(problemes)

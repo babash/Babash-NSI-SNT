@@ -183,7 +183,10 @@ def complet(racine, travail):
     cas = [
         ("tout est en place : code 0, 2 pages citées par les fiches, ressources inchangées", "tel-quel",
          fiches, {}, None, 0,
-         [r"^pp\s+2 ressources affichées /   2 dans la vitrine   ok$", r"^Total : 2 ressources$",
+         [r"^pp\s+2 cartes /   2 entrées de la vitrine   ok$",
+          r"^\s+2 écrit dans l'en-tête /   2 ressources distinctes   ok$",
+          r"^\s+2 écrit sur la carte « pp » /   2 ressources distinctes   ok$",
+          r"^Total : 2 entrées de la vitrine, 2 ressources distinctes par rubrique$",
           r"2 pages citées par les fiches ; 2 à afficher",
           r"^Pages citées par les fiches : 2 / 2 s'affichent$",
           r"^Lien « Code source sur GitHub » : 2 / 2 pages citées par les fiches$",
@@ -220,6 +223,28 @@ def complet(racine, travail):
         pb = [] if r.returncode == code_attendu else [f"code {r.returncode} au lieu de {code_attendu}"]
         pb += [f"absent de la sortie : « {m} »" for m in motifs if not re.search(m, sortie, re.M)]
         verifier("contrôle complet, " + titre, pb, sortie[-2500:] if pb else "")
+
+    # T216 : un nombre écrit faux (en-tête de rubrique, carte de l'accueil) fait échouer le contrôle
+    d = copie(racine, travail, "nombre-faux", fiches, base_fichiers)
+    chemin = os.path.join(d, "assets", "site.js")
+    js = open(chemin, encoding="utf-8").read()
+    js2 = js.replace("var total = distinctes(ressourcesDe(rub));", "var total = distinctes(ressourcesDe(rub)) + 1;", 1) \
+            .replace("var n = distinctes(ressourcesDe(r));", "var n = distinctes(ressourcesDe(r)) + 1;", 1)
+    pb = [] if js2.count("+ 1;") >= 2 else ["site.js : les deux comptes à fausser sont introuvables"]
+    ecrire(chemin, js2)
+    env = dict(os.environ, VERIFIER_ATTENTE="1")
+    env.pop("GITHUB_ACTIONS", None)
+    with servir(d) as base:
+        r = subprocess.run([sys.executable, "-I", "-B", os.path.join(d, ".github", "verifier-site.py"), base],
+                           capture_output=True, text=True, timeout=900, env=env)
+    sortie = r.stdout + r.stderr
+    pb += [] if r.returncode == 1 else [f"code {r.returncode} au lieu de 1"]
+    for m in (r"^ - pp : l'en-tête écrit 3 au lieu de 2 ressources distinctes$",
+              r"^ - accueil : la carte « pp » écrit 3 au lieu de 2 ressources distinctes$",
+              r"^pp\s+2 cartes /   2 entrées de la vitrine   ok$"):
+        if not re.search(m, sortie, re.M):
+            pb.append(f"absent de la sortie : « {m} »")
+    verifier("contrôle complet, un nombre écrit faux (en-tête et accueil) : code 1, les deux signalés", pb, sortie[-2500:] if pb else "")
 
 
 def main():
