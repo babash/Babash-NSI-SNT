@@ -40,7 +40,7 @@ Les références :
 - J. G. M. Thewissen et coll., « From Land to Water », *Evolution: Education and Outreach* 2, 2009, p. 272-288 : https://link.springer.com/article/10.1007/s12052-009-0135-2
 - C. Ohlendorf et E. W. Heymann, « Do saki monkeys possess a grooming claw? », *Primate Biology* 7, 2020, p. 19-23 : https://pmc.ncbi.nlm.nih.gov/articles/PMC7513581/
 - Conseil scientifique du patrimoine naturel de Mayotte, avis n° 2020-07 (le lémur brun, *Eulemur fulvus*) : https://www.mayotte.gouv.fr/index.php/contenu/telechargement/20539/158027/file/2020-07_DEP-lemuriens.pdf ; « maki » = *Eulemur fulvus* : Mayotte Hebdo, 31/01/2022
-- La tortue (« Pour aller plus loin ») : sa place a été longtemps discutée ; C. Chiari et coll., *BMC Biology* 10:65, 2012 : https://pmc.ncbi.nlm.nih.gov/articles/PMC3473239/
+- La tortue (« Pour aller plus loin ») : sa place a été longtemps discutée ; Y. Chiari et coll., *BMC Biology* 10:65, 2012 : https://pmc.ncbi.nlm.nih.gov/articles/PMC3473239/
 - La polytomie : Understanding Evolution (University of California Museum of Paleontology), « Phylogenetic pitchforks » : https://evolution.berkeley.edu/phylogenetic-systematics/reading-trees-a-quick-review/phylogenetic-pitchforks
 - Lire un arbre pour une même espèce : T. R. Gregory, « Understanding Evolutionary Trees », *Evolution: Education and Outreach* 1, 2008 : https://link.springer.com/doi/10.1007/s12052-008-0035-x
 - Les écailles des Sauropsidés : livret enseignant « Classer le vivant », zoo de Montpellier : https://zoo.montpellier.fr/sites/default/files/livret_enseignant_classer_le_vivant.pdf
