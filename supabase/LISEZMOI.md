@@ -93,7 +93,7 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 
 **Aucune page n'est touchée, et il n'y a aucune interruption.** Aucune ligne n'est modifiée : l'export des tables (règle M8) n'est pas nécessaire.
 
-**Les migrations qui attendent le collage**, relues par un Gardien, dans cet ordre (`CLAUDE.md`, § 6 ; place de `0014` décidée le 1/12) : Alien Python `0002`, `0010` (le catalogue), **`0014` (le haut à gagner, T217), une fois relue**, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. S'y ajoute `0013` (les retours des élèves, T163, sur sa branche). `0014` ne dépend que de `0010` (essayé aussi après `0012`, `0011`, `vacances_0003` et `0013`) ; `0010` n'est pas modifié. En arrière, l'inverse de `0014` passe avant celui de `0010` (qui refuse tant qu'un élément d'un autre fichier est au catalogue).
+**Les migrations qui attendent le collage**, relues par un Gardien, dans cet ordre (`CLAUDE.md`, § 6 ; place de `0014` décidée le 1/12) : Alien Python `0002`, `0010` (le catalogue), **`0014` (le haut à gagner, T217)**, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. S'y ajoute `0013` (les retours des élèves, T163, sur sa branche). `0014` ne dépend que de `0010` (essayé aussi après `0012`, `0011`, `vacances_0003` et `0013`) ; `0010` n'est pas modifié. En arrière, l'inverse de `0014` passe avant celui de `0010` (qui refuse tant qu'un élément d'un autre fichier est au catalogue).
 
 Autour de `0010` et `0014`, dans l'ordre :
 1. coller `0010`, puis lancer **aussitôt** sa vérification (147 éléments, 9 trophées de la classe). Lancée après `0014`, elle montrerait deux écarts attendus : 148 éléments et 10 trophées de la classe ;
@@ -107,7 +107,7 @@ Autour de `0010` et `0014`, dans l'ordre :
 4. publier **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) ;
 5. alors seulement, offrir le tee-shirt.
 
-Avant le collage de `0014`, rien n'est à publier pour lui : les pages de `main` ne parlent pas du tee-shirt : rien n'y est faux. Entre le collage et la publication de l'étape 4, la page enseignant·e de `main` propose déjà le tee-shirt parmi les trophées à offrir (elle lit le catalogue), et la planque de l'élève qui le recevrait le montrerait avec l'étiquette brute « haut », sans le dessiner : c'est pourquoi on ne l'offre qu'après la publication.
+Avant le collage de `0014`, rien n'est à publier pour lui : les pages de `main` ne parlent pas du tee-shirt : rien n'y est faux. Entre le collage et la publication de l'étape 4, la page enseignant·e de `main` propose déjà le tee-shirt parmi les trophées à offrir (elle lit le catalogue), et la planque de chaque élève le montre parmi les trophées à gagner, avec l'étiquette brute « haut », sans le dessiner. C'est pourquoi la publication de l'étape 4 suit le collage de près, et on n'offre le tee-shirt qu'après elle.
 
 ## Ce que fait chaque fichier
 

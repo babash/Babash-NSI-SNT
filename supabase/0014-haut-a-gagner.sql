@@ -31,8 +31,9 @@ begin;
 --      mais l'éditeur SQL ne la montre pas toujours : le comptage fait foi.
 --   4. Aucune table, aucune colonne, aucune fonction d'entrée nouvelle ; aucun
 --      droit nouveau. Les commentaires des emplacements, des éléments, de la
---      vérification et de l'avatar sont mis à jour. Données d'élèves nouvelles : aucune (le trophée offert
---      porte le motif déjà prévu par 0010).
+--      vérification et de l'avatar sont mis à jour. Données d'élèves
+--      nouvelles : aucune (le trophée offert porte le motif déjà prévu par
+--      0010).
 --   5. Au moindre écart, le contrôle final annule tout.
 --   6. Retour en arrière : 0014-haut-a-gagner-inverse.sql (refusé dès que le
 --      tee-shirt a été offert à quelqu'un : rien n'est retiré à un·e élève).
