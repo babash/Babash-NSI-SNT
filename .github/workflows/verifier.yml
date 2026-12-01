@@ -8,18 +8,25 @@
 #    moteur des mini-jeux joué dans Chromium. Une erreur fait échouer le job.
 #  - à chaque modification, sur toutes les branches, et à la demande : le moteur d'avatars (T133b),
 #    essayé sans navigateur (charte/tester-equipage.js). Une erreur fait échouer le job.
-#  - à chaque modification, puis chaque lundi : tous les liens des listes de ressources et des
-#    fiches de la bibliothèque (donnees/ressources/*.json : documents, auteurs ; constat N59).
+#  - les liens des listes de ressources et des fiches de la bibliothèque (reglages.js,
+#    */ressources.js, donnees/ressources/*.json : documents, auteurs ; constat N59) (T191, 1/12) :
+#      * sur main (à chaque envoi), chaque lundi et à la demande : tous ces liens ;
+#      * sur une autre branche, à chaque envoi : seulement les liens des lignes que la branche ajoute
+#        ou modifie par rapport à main (scripts/liens_seconde_passe.py ajoutes). Un lien vers le site
+#        lui-même y est cherché dans les fichiers de la branche (il n'est en ligne qu'après la
+#        publication) : un fichier absent fait échouer le job. Une croix rouge sur une branche dit donc
+#        ce que la branche a cassé, pas la panne d'un site qu'elle n'a pas touché.
 #    Un lien en échec est revérifié par un second job, donc sur une autre machine, une à deux
-#    minutes plus tard : il n'est déclaré mort que s'il échoue aux deux passes (les pannes
-#    passagères, ou un site qui ignore une machine de GitHub, ne déclenchent plus d'alerte).
+#    minutes plus tard. Seul un lien qui répond 404 ou 410 aux deux passes est déclaré mort et fait
+#    échouer le job ; un lien en panne aux deux passes pour une autre raison (erreur 5xx, délai
+#    dépassé, réseau, certificat) est un avertissement dans le résumé, sans échec.
 #  - après chaque mise en ligne de main : chaque page du site, affichée dans Chrome, une fois
 #    que GitHub Pages a réellement déployé ce commit (scripts/attendre_deploiement.py), et après
 #    avoir vérifié que les fichiers ajoutés ou modifiés par l'envoi (tous ses commits, depuis
 #    la pointe de main avant l'envoi) sont bien ceux servis en ligne. Les pages et les fichiers
 #    déposés cités par les fiches sont contrôlés comme ceux des anciennes listes (N59) ; une page
 #    vue vide est réaffichée deux fois, à 15 s d'intervalle, avant d'être déclarée (N15).
-#  - à la demande (onglet Actions, « Run workflow ») : les liens de la branche choisie, et le
+#  - à la demande (onglet Actions, « Run workflow ») : tous les liens de la branche choisie, et le
 #    site en ligne tel que main l'a déployé ; la comparaison porte sur le dernier commit de
 #    main, ou sur tous les commits qui suivent le commit indiqué dans « depuis ».
 # Résultat : onglet « Actions » du dépôt (coche verte ou croix rouge, détail dans le résumé).
@@ -49,6 +56,15 @@ permissions:
   contents: read
 
 env:
+  # Les adresses jamais vérifiées (voir le commentaire de tête), communes à la vérification de tous les
+  # liens et à celle des liens ajoutés par une branche
+  LIENS_EXCLUS: >-
+    --exclude "adresse-de-la-ressource"
+    --exclude "^https://claude\.ai/"
+    --exclude "^https://capytale2\.ac-paris\.fr/(p|web)/"
+    --exclude "^https://algorea\.org/"
+    --exclude "^https://(www\.)?kenney\.nl/"
+    --exclude "^https://[a-z0-9]+\.supabase\.co/?$"
   # Réglages communs aux deux passes du contrôle des liens
   LIENS_REGLAGES: >-
     --no-progress
@@ -117,6 +133,7 @@ jobs:
           node scripts/tests/test_recherche.js
           node scripts/tests/test_admin_donnees.js
           python3 -I -B scripts/tests/test_depots_renommes.py
+          python3 -I -B scripts/tests/test_liens_seconde_passe.py
 
   # T135 (accord du Gardien 34, 24/11/2026, sur la décision du chef d'orchestre) : le Calendrier des
   # vacances contrôlé sur chaque branche, avant qu'elle n'arrive sur main. Les banques sont déjà
@@ -189,22 +206,36 @@ jobs:
       nombre: ${{ steps.relever.outputs.nombre }}
       releve: ${{ steps.relever.outputs.releve }}
     steps:
+      # Tout l'historique, sans le contenu des anciennes versions : de quoi trouver le point commun avec
+      # main et comparer les fichiers contrôlés (une branche de travail seulement).
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Préparer le dossier des rapports
         run: mkdir -p lychee
 
-      - name: Vérifier les liens (première passe)
+      # Sur main, chaque lundi et à la demande : tous les liens. Sur une autre branche : ceux qu'elle
+      # ajoute ou modifie (et ses liens vers le site, cherchés dans ses fichiers : un absent fait échouer).
+      - name: Choisir les liens à vérifier
+        id: choix
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "portee=branche" >> "$GITHUB_OUTPUT"
+            git fetch --no-tags --filter=blob:none origin main
+            python3 scripts/liens_seconde_passe.py ajoutes FETCH_HEAD lychee/a-verifier.txt lychee/origines.json
+          else
+            echo "portee=tout" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Vérifier tous les liens (première passe)
+        if: steps.choix.outputs.portee == 'tout'
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             ${{ env.LIENS_REGLAGES }}
-            --exclude "adresse-de-la-ressource"
-            --exclude "^https://claude\.ai/"
-            --exclude "^https://capytale2\.ac-paris\.fr/(p|web)/"
-            --exclude "^https://algorea\.org/"
-            --exclude "^https://(www\.)?kenney\.nl/"
-            --exclude "^https://[a-z0-9]+\.supabase\.co/?$"
+            ${{ env.LIENS_EXCLUS }}
             "reglages.js" "snt/ressources.js" "nsi-premiere/ressources.js"
             "nsi-terminale/ressources.js" "pp/ressources.js" "autres/ressources.js"
             "donnees/ressources/*.json"
@@ -213,10 +244,26 @@ jobs:
           fail: false
           jobSummary: false
 
-      # Les liens en échec passent au job suivant ; ce job reste vert.
+      - name: Vérifier les liens ajoutés par la branche (première passe)
+        if: steps.choix.outputs.portee == 'branche' && steps.choix.outputs.nombre != '0'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: ${{ env.LIENS_REGLAGES }} ${{ env.LIENS_EXCLUS }} "lychee/a-verifier.txt"
+          format: json
+          output: lychee/premiere.json
+          fail: false
+          jobSummary: false
+
+      # Les liens en échec passent au job suivant ; ce job reste vert. Une branche sans lien vers un autre
+      # site ajouté ou modifié n'a rien à relever.
       - name: Relever les liens en échec
         id: relever
-        run: python3 scripts/liens_seconde_passe.py relever lychee/premiere.json lychee/releve.json
+        run: |
+          if [ "${{ steps.choix.outputs.portee }}" = branche ] && [ "${{ steps.choix.outputs.nombre }}" = 0 ]; then
+            echo "nombre=0" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/liens_seconde_passe.py relever lychee/premiere.json lychee/releve.json lychee/origines.json
+          fi
 
   liens-seconde-passe:
     name: Liens en échec, seconde passe
@@ -240,7 +287,7 @@ jobs:
       - name: Vérifier les liens en échec (seconde passe)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: ${{ env.LIENS_REGLAGES }} "lychee/a-revoir.txt"
+          args: ${{ env.LIENS_REGLAGES }} ${{ env.LIENS_EXCLUS }} "lychee/a-revoir.txt"
           format: json
           output: lychee/seconde.json
           fail: false
