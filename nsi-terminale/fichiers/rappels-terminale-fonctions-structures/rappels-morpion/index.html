@@ -224,7 +224,32 @@ def tourJoueur(joueur, grille):
 
   <h2 class="td-partie">3. Rappels sur les listes</h2>
 
-  <section class="td-q" data-type="trous" id="q11">
+  <section class="td-q" data-type="trous" id="q11" data-execution="oui">
+    <script type="text/x-python" class="td-preambule">
+# Caché (T225) : les cases d'une même comparaison vont dans un ordre ou dans l'autre (a == b == c
+# vaut a == c == b) ; une case seule ne peut pas le juger. La page exécute donc les fonctions
+# remplies, juste après le code de l'élève, sur des grilles où une case oubliée change la réponse.
+import sys
+def _td_essais():
+    X, O, V = "X", "O", " "
+    print(colonneGagnante([[X, V, O], [X, O, V], [O, V, X]], 0))
+    print(colonneGagnante([[X, V, O], [O, V, V], [X, O, V]], 0))
+    print(colonneGagnante([[X, O, V], [V, O, X], [X, O, V]], 1))
+    print(diagonalGagnante([[X, V, O], [V, X, V], [O, V, O]]))
+    print(diagonalGagnante([[O, V, O], [V, X, V], [O, V, X]]))
+    print(diagonalGagnante([[O, V, O], [V, X, V], [X, V, O]]))
+    print(diagonalGagnante([[O, V, X], [V, X, V], [O, V, O]]))
+    print(diagonalGagnante([[X, V, O], [V, X, V], [V, O, X]]))
+    print(diagonalGagnante([[X, V, O], [V, O, V], [O, V, V]]))
+_td_g = globals()
+def _td_apres(cadre, evenement, arg):
+    # à la fin du code de l'élève (et seulement de celui-ci), une seule fois
+    if evenement == "return" and cadre.f_code.co_name == "<module>" and cadre.f_code.co_filename != "preambule.py":
+        sys.setprofile(None)
+        if cadre.f_globals is _td_g:
+            _td_essais()
+sys.setprofile(_td_apres)
+</script>
     <p class="td-consigne">Complète les trous : chaque fonction renvoie le symbole gagnant s'il y en a un, sinon <code>False</code>.</p>
     <pre class="td-code">
 def ligneGagnante(grille, ligne):
@@ -233,16 +258,26 @@ def ligneGagnante(grille, ligne):
     else : return False
 
 def colonneGagnante(grille, colonne):
-    if grille[0][colonne] == [[grille[1][colonne]]] == [[grille[2][colonne]]]:
+    if grille[0][colonne] == [[grille[1][colonne]|grille[2][colonne]]] == [[grille[2][colonne]|grille[1][colonne]]]:
         return grille[0][colonne]
     else : return False
 
 def diagonalGagnante(grille):
-    if [[grille[0][0]]] == [[grille[1][1]]] == [[grille[2][2]]]:
+    if [[grille[0][0]|grille[2][2]]] == [[grille[1][1]]] == [[grille[2][2]|grille[0][0]]]:
         return grille[0][0]
-    elif [[grille[2][0]]] == [[grille[1][1]]] == [[grille[0][2]]]:
+    elif [[grille[2][0]|grille[0][2]]] == [[grille[1][1]]] == [[grille[0][2]|grille[2][0]]]:
         return grille[2][0]
     else : return False</pre>
+    <pre class="td-attendu">
+False
+False
+O
+False
+False
+False
+False
+X
+O</pre>
     <p class="td-aide">Pour la colonne, c'est le premier indice (la ligne) qui change : 0, 1, 2.</p>
     <p class="td-aide">Les deux diagonales passent par le centre, <code>grille[1][1]</code>.</p>
     <div class="td-correction"><pre class="td-code">

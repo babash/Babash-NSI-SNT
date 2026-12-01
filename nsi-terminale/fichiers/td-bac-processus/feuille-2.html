@@ -158,7 +158,38 @@ class Processus:
     </div>
   </section>
 
-  <section class="td-q" data-type="trous" id="q11">
+  <section class="td-q" data-type="trous" id="q11" data-execution="oui">
+    <script type="text/x-python" class="td-preambule">
+# Caché (T225) : les deux conditions du while vont dans un ordre ou dans l'autre ; une case seule
+# ne peut pas le juger. La page exécute donc la fonction remplie : la classe du sujet, puis, juste
+# après le code de l'élève, les deux appels de la question 1 (quantum 1, puis quantum 2).
+import sys
+class Processus:
+    def __init__(self, pid, duree):
+        self.pid = pid
+        self.duree = duree
+        self.reste_a_faire = duree
+        self.etat = "Prêt"
+    def execute_un_cycle(self):
+        if self.reste_a_faire <= 0:
+            raise RuntimeError("le processus " + str(self.pid) + " est déjà terminé")
+        self.reste_a_faire = self.reste_a_faire - 1
+    def change_etat(self, nouvel_etat):
+        self.etat = nouvel_etat
+    def est_termine(self):
+        return self.reste_a_faire == 0
+def _td_essais():
+    for q in (1, 2):
+        print(tourniquet([Processus(11, 4), Processus(20, 2), Processus(32, 3)], q))
+_td_g = globals()
+def _td_apres(cadre, evenement, arg):
+    # à la fin du code de l'élève (et seulement de celui-ci), une seule fois
+    if evenement == "return" and cadre.f_code.co_name == "<module>" and cadre.f_code.co_filename != "preambule.py":
+        sys.setprofile(None)
+        if cadre.f_globals is _td_g:
+            _td_essais()
+sys.setprofile(_td_apres)
+</script>
     <p class="td-consigne">2. c) La fonction <code>tourniquet</code> ci-dessous implémente l'algorithme décrit dans l'exercice. Elle prend en paramètre une liste d'objets <code>Processus</code> donnés par ordre d'arrivée et un nombre entier positif correspondant au quantum. La fonction renvoie la liste des PID dans l'ordre de leur exécution par le processeur. Recopier et compléter sur la copie le code manquant.</p>
     <pre class="td-code">
 def tourniquet(liste_attente, quantum):
@@ -168,8 +199,8 @@ def tourniquet(liste_attente, quantum):
         processus = liste_attente.pop(0)
         processus.change_etat("En cours d'exécution")
         compteur_tourniquet = 0
-        while ([[not processus.est_termine()|processus.reste_a_faire &gt; 0|processus.reste_a_faire != 0|processus.est_termine() == False]]
-               and [[compteur_tourniquet &lt; quantum|quantum &gt; compteur_tourniquet|compteur_tourniquet &lt;= quantum - 1]]):
+        while ([[not processus.est_termine()|processus.reste_a_faire &gt; 0|processus.reste_a_faire != 0|processus.est_termine() == False|compteur_tourniquet &lt; quantum|quantum &gt; compteur_tourniquet|compteur_tourniquet &lt;= quantum - 1]]
+               and [[compteur_tourniquet &lt; quantum|quantum &gt; compteur_tourniquet|compteur_tourniquet &lt;= quantum - 1|not processus.est_termine()|processus.reste_a_faire &gt; 0|processus.reste_a_faire != 0|processus.est_termine() == False]]):
             ordre_execution.append([[processus.pid]])
             processus.execute_un_cycle()
             compteur_tourniquet = compteur_tourniquet + 1
@@ -179,6 +210,9 @@ def tourniquet(liste_attente, quantum):
         else:
             processus.change_etat([["Terminé"]])
     return ordre_execution</pre>
+    <pre class="td-attendu">
+[11, 20, 32, 11, 20, 32, 11, 32, 11]
+[11, 11, 20, 20, 32, 32, 11, 11, 32]</pre>
     <p class="td-aide">La boucle intérieure tourne tant que le processus n'a pas fini <b>et</b> que son quantum n'est pas épuisé.</p>
     <p class="td-aide">Après la boucle : s'il n'a pas fini, il retourne au bout de la file ; sinon, il passe à l'état « Terminé ».</p>
     <div class="td-correction">

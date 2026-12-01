@@ -151,20 +151,71 @@ def _norm(t):
     t = "".join(c for c in t if not _ud.combining(c)).lower().replace(chr(34), "'")
     l = [_re.sub(r"[.!]$", "", " ".join(x.split())).strip() for x in t.split(chr(10))]
     return chr(10).join(x for x in l if x)
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau, g=None):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = _io.StringIO()
     try:
         with _ctx.redirect_stdout(_f):
-            exec(_src.replace(ancien, nouveau, 1), g if g is not None else {"__name__": "__main__"})
+            exec(_prog, g if g is not None else {"__name__": "__main__"})
     except Exception as _e:
         return _f.getvalue().strip() + " (puis l'erreur " + type(_e).__name__ + ")"
     return _f.getvalue().strip()
 _r = _essai('x = 5', 'x = 6')
-assert _r is None or _norm(_r) == _norm('720'), "Avec x = 6, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
+assert _norm(_r) == _norm('720'), "Avec x = 6, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
 _r = _essai('x = 5', 'x = 1')
-assert _r is None or _norm(_r) == _norm('1'), "Avec x = 1, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
+assert _norm(_r) == _norm('1'), "Avec x = 1, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
 </script>
     <p class="td-aide">Une variable <code>fact</code> commence à 1 (et pas à 0 : tout produit par 0 vaut 0).</p>
     <p class="td-aide">Une boucle <code>for k in range(1, x + 1):</code> donne 1, 2, …, x. À chaque tour, multiplie <code>fact</code> par <code>k</code>.</p>
