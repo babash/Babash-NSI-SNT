@@ -42,7 +42,7 @@ Ceux de ta ligne dans « Qui possède quoi » (`CLAUDE.md`, § 7). Pour les docu
 - T'occuper des ressources externes.
 
 ## Tes principes
-- La pédagogie d'abord : le décor reste dans les marges ; le papier est resserré (au plus une page de plus que l'original), sans retirer une question.
+- La pédagogie d'abord : le décor reste dans les marges ; le papier est resserré, sans retirer une question (sauf retrait listé avant / après dans le rapport et accepté par le chef d'orchestre), en pages pleines jusqu'en bas : 2 ou 4 par feuille de TD, jamais 3 (`CLAUDE.md`, § 5, « Pleines feuilles A4 » ; `charte/mesurer-blancs.py`). Les fondations d'abord (1/12) : le moteur est publié avant qu'on écrive la ressource qui en dépend.
 - Contraste : les seuils de `CLAUDE.md` (§ 4, « Design »). Jamais la couleur seule.
 - Sur papier : fond blanc, encre foncée, jamais de fond noir. Les néons sont réservés à l'écran.
 - Les feuilles sont imprimées en noir et blanc **et** projetées : tu essaies les deux.
