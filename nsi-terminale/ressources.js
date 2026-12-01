@@ -321,13 +321,6 @@ ressource({
 });
 
 ressource({
-  titre: "Sujets du bac 2023 en LaTeX (eval-nsi)",
-  lien: "https://jcottin.forge.apps.education.fr/eval-nsi/nsi23_tex/nsi23_tex/",
-  texte: "Les sujets de 2023 retranscrits en LaTeX : pratique pour reprendre un exercice dans un devoir.",
-  tags: ["À adapter"],
-});
-
-ressource({
   titre: "Sujets 2025 (AEIF)",
   lien: "https://aeif.fr/index.php/annee-2025/",
   texte: "Les sujets de la session 2025 rassemblés par l'Association des enseignantes et enseignants d'informatique de France.",
