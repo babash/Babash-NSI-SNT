@@ -200,7 +200,7 @@ R['especes_tetrapodes'] = especes(tetrapodes)
 
 
 def especes_dg(a):
-    """especes avec « return d + g » (question 16)."""
+    """especes avec « return d + g » (question 18, pour aller plus loin)."""
     if a is None:
         return []
     if a.gauche is None and a.droit is None:
@@ -210,6 +210,8 @@ def especes_dg(a):
 
 R['especes_dg_primates'] = especes_dg(primates)
 R['acces_primates'] = f"{primates.gauche.valeur} {primates.droit.valeur}"
+R['descente_humain_maki'] = descente(arbre, 'humain', 'maki')
+R['appels_contient_ancetre_maki_zebu'] = None  # calculé plus bas
 R['contient_arbre_maki'] = contient(arbre, 'maki')
 R['contient_sauro_maki'] = contient(sauro, 'maki')
 R['appels_contient_baleine'] = nb_appels_contient(arbre, 'baleine')
@@ -229,6 +231,33 @@ R['len_chemin_baleine'] = len(chemin(arbre, 'baleine'))
 R['abr_h6_max_noeuds'] = R['hauteur'] + 1
 R['polytomie_feuilles'] = nb_feuilles_n(sauro_n)
 R['polytomie_appels_sauro'] = len(sauro_n.enfants)
+
+
+def compter_contient_dans_ancetre(e1, e2):
+    """Appels de contient faits par ancetre_commun(arbre, e1, e2) (correction de la question 13)."""
+    n = 0
+    global contient
+    vraie = contient
+
+    def c(a, nom):
+        nonlocal n
+        n += 1
+        if a is None:
+            return False
+        if a.valeur == nom:
+            return True
+        return c(a.gauche, nom) or c(a.droit, nom)
+
+    contient = c
+    try:
+        ancetre_commun(arbre, e1, e2)
+    finally:
+        contient = vraie
+    return n
+
+
+R['appels_contient_ancetre_maki_zebu'] = compter_contient_dans_ancetre('maki', 'zébu')
+R['appels_contient_baleine_sur_vide'] = R['appels_contient_baleine'] - R['taille']
 
 
 def principal():
@@ -252,12 +281,12 @@ def verifier():
         'q6': R['enfant_droit_amniotes'],
         'q7': R['thon_humain'],
         'q8': R['thon_requin'],
-        'q11': R['droit_droit_gauche'],
-        'q12': str(R['nb_feuilles_mammiferes']),
-        'q15': ' '.join(R['descente_poule_baleine']),
+        'q12': ' '.join(R['descente_humain_maki']),
+        'q14': R['droit_droit_gauche'],
+        'q15': str(R['nb_feuilles_mammiferes']),
         'q17': ' '.join(R['especes_amniotes']),
         'q18': ' '.join(R['especes_dg_primates']),
-        'q23': str(R['polytomie_appels_sauro']),
+        'q24': str(R['polytomie_appels_sauro']),
     }
     ecarts = 0
     for qid, rep in attendus.items():
@@ -273,9 +302,9 @@ def verifier():
             ecarts += 1
     # sorties attendues (pre.td-attendu) des questions de code et de sortie
     sorties = {
-        'q13': repr(especes(mammiferes)),
-        'q14': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
-        'q16': f"{R['ancetre_maki_zebu']}\n{R['ancetre_poule_baleine']}",
+        'q11': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
+        'q13': f"{R['ancetre_maki_zebu']}\n{R['ancetre_poule_baleine']}",
+        'q16': repr(especes(mammiferes)),
         'q19': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
         'q20': R['afficher_mammiferes'],
         'q25': f"{R['chemin_humain']}\n{R['chemin_dugong']}",

@@ -76,12 +76,13 @@ def lire(s):
     return a
 
 
-# Sur le dessin, un ancêtre commun porte un caractère que partagent toutes les espèces placées sous lui, et
-# elles seules parmi les neuf (sources : source/LISEZMOI.md) ; le nom du groupe est dans la légende de la page.
+# Sur le dessin, un ancêtre commun porte un caractère que partagent les espèces placées sous lui, et elles seules
+# parmi les neuf, sauf perte, dite sur la page (la baleine : 4 membres, double poulie) ; sources : source/LISEZMOI.md.
+# Le nom du groupe est dans la légende de la page.
 CARACTERES = {
     'Vertébrés': 'vertèbres', 'Ostéichthyens': 'os', 'Tétrapodes': '4 membres', 'Amniotes': 'amnios',
     'Sauropsidés': 'écailles soudées', 'Mammifères': 'mamelles', 'Primates': 'ongles plats',
-    'Cétartiodactyles': 'cheville',
+    'Cétartiodactyles': 'double poulie',
 }
 
 
@@ -162,7 +163,7 @@ def decrire(n):
             '. Espèces (feuilles) : ' + ', '.join(feuilles) + '.')
 
 
-def svg(spec, ident, gras=(), titre=None, dy=DY, legende=False, coin=(), dy_coin=0):
+def svg(spec, ident, gras=(), titre=None, dy=DY, legende=False, coin=(), dy_coin=0, echelle=1.0):
     """Un arbre en SVG. gras : valeurs des nœuds dont l'étiquette et l'arête qui y mène sont en trait épais ;
     legende : en haut à droite (la place que laisse un arbre en peigne), un rectangle « une espèce » et une
     étiquette arrondie « un ancêtre commun » ; coin : des lignes de texte au même endroit, sous la légende."""
@@ -178,8 +179,8 @@ def svg(spec, ident, gras=(), titre=None, dy=DY, legende=False, coin=(), dy_coin
     X = lambda n: n['X'] + ox
     Y = lambda n: BORD + n['p'] * dy          # haut de l'étiquette
     aria = titre or decrire(racine)
-    out = [f'<svg class="td-arbre" id="{ident}" viewBox="0 0 {W:.0f} {Hs:.0f}" width="{W:.0f}" height="{Hs:.0f}" '
-           f'role="img" aria-label="{html.escape(aria, quote=True)}"><title>{html.escape(aria)}</title>']
+    out = [f'<svg class="td-arbre" id="{ident}" viewBox="0 0 {W:.0f} {Hs:.0f}" width="{W * echelle:.0f}" height="{Hs * echelle:.0f}" '
+           f'role="img" aria-label="{html.escape(aria, quote=True)}">']
     fins, epais = [], []
     for n in tous(racine):
         for e in n['enf']:
@@ -234,9 +235,11 @@ AMNIOTES = 'Amniotes(Sauropsidés(margouillat, poule), Mammifères(Primates(huma
 POLYTOMIE = 'Amniotes(Sauropsidés(margouillat, tortue, poule), humain)'
 
 FIGURES = {
-    'arbre': lambda: svg(ARBRE, 'arbre-vertebres', legende=True),
+    'arbre': lambda: svg(ARBRE, 'arbre-vertebres', legende=True, echelle=1.4),
     'arbre-descente': lambda: svg(ARBRE, 'arbre-descente', gras={'Vertébrés', 'Ostéichthyens', 'Tétrapodes', 'Amniotes', 'Mammifères'},
-                                  coin=('En trait épais :', 'la descente pour', 'le maki et le zébu.'), dy_coin=DY // 2),
+                                  coin=('En trait épais :', 'la descente pour', 'le maki et le zébu.'), dy_coin=DY // 2, echelle=1.4,
+                                  titre="Le même arbre. En trait épais, le chemin de la racine au nœud mamelles (Mammifères) : "
+                                        "vertèbres, os, 4 membres, amnios, mamelles. C'est la descente pour le maki et le zébu."),
     'mammiferes': lambda: svg(MAMMIFERES, 'arbre-mammiferes'),
     'amniotes': lambda: svg(AMNIOTES, 'arbre-amniotes'),
     'polytomie': lambda: svg(POLYTOMIE, 'arbre-polytomie',
