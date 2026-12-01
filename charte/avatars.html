@@ -243,7 +243,8 @@
   CHAMPS.forEach(function (c) {
     var l = el('label', { 'class': 'ch' }), s = el('select', { name: c[0] });
     l.appendChild(document.createTextNode(c[1]));
-    E.catalogue[c[0]].forEach(function (o) { s.appendChild(el('option', { value: o.id }, o.nom + (o.gagne ? ' (à gagner)' : ''))); });
+    /* les hauts à gagner (T214) : montrés ici pour la démonstration ; une page élève ne les propose qu'à qui les a */
+    E.catalogue[c[0]].concat(c[0] === 'haut' ? E.catalogue.haut_gagne : []).forEach(function (o) { s.appendChild(el('option', { value: o.id }, o.nom + (o.gagne ? ' (à gagner)' : ''))); });
     s.addEventListener('change', function () { desc[c[0]] = s.value; maj(); });
     l.appendChild(s); $('champs').appendChild(l);
   });

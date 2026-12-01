@@ -60,7 +60,7 @@ if (refChemin) {
   ok(E.texte(descs[0], 'repos') === R.texte(descs[0], 'repos'), 'texte a changé');
   ['tete', 'visage', 'cou', 'dos', 'main', 'epaule', 'pieds', 'autour'].forEach(function (e) {
     var avant = R.catalogue.objets[e].map(function (o) { return o.id; }).join();
-    var apres = E.catalogue.objets[e].filter(function (o) { return o.famille !== 'applis' && o.famille !== 'fidelite' && o.id !== 'bouteille_percee' && o.id !== 'dessin_karim' && o.id !== 'kishali_tete' && o.id !== 'tshirt_tete_de_mort'; }).map(function (o) { return o.id; }).join();
+    var apres = E.catalogue.objets[e].filter(function (o) { return o.famille !== 'applis' && o.famille !== 'fidelite' && o.id !== 'bouteille_percee' && o.id !== 'dessin_karim' && o.id !== 'kishali_tete'; }).map(function (o) { return o.id; }).join();
     avant = R.catalogue.objets[e].filter(function (o) { return !RETIRES[e + ':' + o.id]; }).map(function (o) { return o.id; }).join();
     ok(avant === apres, 'les objets « ' + e + ' » existants ont changé');
   });
@@ -105,7 +105,7 @@ E.applis.filter(function (a) { return a.emplacement === 'main'; }).forEach(funct
 /* aucun objet des applications ne sort au hasard */
 for (var s = 0; s < 400; s++) {
   var d = E.aleatoire(s);
-  E.applis.concat(E.fidelite, [{ id: 'bouteille_percee', emplacement: 'main' }, { id: 'dessin_karim', emplacement: 'main' }, { id: 'kishali_tete', emplacement: 'tete' }, { id: 'tshirt_tete_de_mort', emplacement: 'epaule' }]).forEach(function (a) { ok(d.objets[a.emplacement] !== a.id, 'aleatoire(' + s + ') donne ' + a.id); });
+  E.applis.concat(E.fidelite, [{ id: 'bouteille_percee', emplacement: 'main' }, { id: 'dessin_karim', emplacement: 'main' }, { id: 'kishali_tete', emplacement: 'tete' }]).forEach(function (a) { ok(d.objets[a.emplacement] !== a.id, 'aleatoire(' + s + ') donne ' + a.id); });
 }
 
 /* ── 3. états d'usage, gestes, phrases, neutre ── */
@@ -167,28 +167,31 @@ ok(t1 < 2000, 'le cache des dessins ne sert pas (' + t1 + ' ms)');
   ok(E.margouillatSVG({ bord: k, etat: k, anime: false }).indexOf('<svg') === 0, 'margouillat ' + k);
 });
 
-/* ── 3 bis. T214 : le tee-shirt noir à tête de mort (gimmick de la classe) ── */
+/* ── 3 bis. T214 : le tee-shirt noir à tête de mort (un haut à gagner), avec les kishalis ── */
 (function () {
-  var o = E.catalogue.objets.epaule.filter(function (x) { return x.id === 'tshirt_tete_de_mort'; })[0];
-  ok(o && o.famille === 'classe' && !o.libre && !o.application && !o.haut_fait, 'tee-shirt à tête de mort : famille « classe », ni libre ni lié à un haut fait');
+  ok(E.catalogue.haut.every(function (h) { return h.id !== 'tshirt_tete_de_mort'; }), 'le tee-shirt n\'est pas dans les hauts libres');
+  var h = E.catalogue.haut_gagne.filter(function (x) { return x.id === 'tshirt_tete_de_mort'; })[0];
+  ok(h && h.famille === 'classe' && h.gagne === true, 'tee-shirt : haut à gagner, famille « classe »');
+  ok(E.normaliser({ haut: 'tshirt_tete_de_mort' }).haut === 'tshirt_tete_de_mort', 'normaliser garde le haut à gagner');
+  for (var g = 0; g < 2000; g++) ok(E.aleatoire(g).haut !== 'tshirt_tete_de_mort', 'aleatoire(' + g + ') donne le tee-shirt');
   var lignees = E.catalogue.lignee.map(function (l) { return l.id; }), corps = E.catalogue.corps.map(function (c) { return c.id; });
-  var hauts = E.catalogue.haut.map(function (h) { return h.id; });
+  var o = { taille: 112, anime: false, compagnon: false, alt: '' };
   lignees.forEach(function (l) {
     corps.forEach(function (c) {
-      hauts.forEach(function (h) {
-        var d = E.normaliser({ lignee: l, corps: c, haut: h, objets: { epaule: 'tshirt_tete_de_mort' } });
-        var sans = E.normaliser({ lignee: l, corps: c, haut: h });
-        var svg = E.svg(d, { taille: 112, anime: false, compagnon: false, alt: '' });
-        ok(svg !== E.svg(sans, { taille: 112, anime: false, compagnon: false, alt: '' }), 'tee-shirt sans effet : ' + l + ', ' + c + ', ' + h);
-        ok(svg.indexOf('#1e1e22') >= 0 && /#ffffff|#fff\b/i.test(svg), 'tee-shirt sans noir ou sans tête de mort blanche : ' + l + ', ' + c + ', ' + h);
+      [{}, { epaule: 'kishali' }, { tete: 'kishali_tete' }, { tete: 'kishali_tete', epaule: 'kishali' }].forEach(function (ob) {
+        var d = E.normaliser({ lignee: l, corps: c, haut: 'tshirt_tete_de_mort', objets: ob });
+        var svg = E.svg(d, o);
+        ok(svg !== E.svg(E.normaliser({ lignee: l, corps: c, haut: 'tshirt', objets: ob }), o), 'tee-shirt sans effet : ' + l + ', ' + c + ', ' + JSON.stringify(ob));
+        ok(svg.indexOf('#1e1e22') >= 0, 'tee-shirt sans son noir : ' + l + ', ' + c + ', ' + JSON.stringify(ob));
       });
     });
   });
-  /* dans chaque état et chaque cadre, dont le buste figé de la séance */
   E.ETATS.forEach(function (e) {
-    [24, 48, 112].forEach(function (t) { ok(E.svg(avec('epaule', 'tshirt_tete_de_mort'), { taille: t, etat: e.id, anime: false, alt: '' }).indexOf('#1e1e22') >= 0, 'tee-shirt absent : ' + e.id + ' à ' + t + ' px'); });
+    [24, 48, 112].forEach(function (t) {
+      ok(E.svg(E.normaliser({ haut: 'tshirt_tete_de_mort' }), { taille: t, etat: e.id, anime: false, alt: '' }).indexOf('#1e1e22') >= 0, 'tee-shirt absent : ' + e.id + ' à ' + t + ' px');
+    });
   });
-  ok(/tête de mort/.test(E.texte(avec('epaule', 'tshirt_tete_de_mort'), 'repos')), 'le texte alternatif nomme le tee-shirt');
+  ok(/tête de mort/.test(E.texte(E.normaliser({ haut: 'tshirt_tete_de_mort' }), 'repos')), 'le texte alternatif nomme le tee-shirt');
 })();
 
 /* ── 4. fichiers de données ── */

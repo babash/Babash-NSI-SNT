@@ -211,6 +211,12 @@
     chaussures: liste([['baskets', 'Baskets'], ['montantes', 'Baskets montantes'], ['savates', 'Savates néon'], ['bottes', 'Bottes de pont'], ['crampons', 'Crampons de sable'], ['pieds_nus', 'Pieds nus et chevillère']]),
     emplacements: liste([['tete', 'Sur la tête'], ['visage', 'Sur le visage'], ['cou', 'Au cou et à la taille'], ['dos', 'Dans le dos'], ['main', 'Dans la main'], ['epaule', 'Sur les épaules'], ['pieds', 'Aux pieds'], ['autour', 'Autour']]),
     familles: liste([['clin', 'Clins d\'œil'], ['classe', 'Les gimmicks de la classe'], ['heros', 'Héros et héroïnes de BD'], ['pirate', 'Pirates et aventure'], ['lycee', 'Le style du lycée'], ['punk', 'Punk et rue'], ['cyber', 'Cyber et Flottille'], ['nature', 'Fées, esprits, nature'], ['classique', 'Classiques'], ['applis', 'Objets des applications'], ['fidelite', 'Fidélité']]),
+    /* les hauts à gagner (T214, décisions de l'enseignant du 1/12) : des trophées, jamais libres ni en boutique. À part de
+       « haut » (les hauts libres, que les pages proposent à tout le monde) : une page ne les propose qu'à qui les a gagnés.
+       Le tee-shirt noir à tête de mort, gimmick de la classe : la tête de mort du pavillon de la Flottille, en pixels (crâne
+       large et rond, orbites carrées, nez de deux pixels, dents en créneaux ; ni os croisés, ni chapeau, ni crâne allongé),
+       seule exception voulue par l'enseignant à la règle « ni crâne ». Sans haut fait pour l'instant. */
+    haut_gagne: [{ id: 'tshirt_tete_de_mort', nom: 'Tee-shirt noir à tête de mort', famille: 'classe', gagne: true }],
     objets: {},
     compagnon: [{ id: 'aucun', nom: 'Aucun' }, { id: 'margouillat', nom: 'Margouillat vert', depart: true }, { id: 'maki', nom: 'Maki', gagne: true }, { id: 'robot', nom: 'Petit robot', gagne: true }, { id: 'tortue', nom: 'Tortue serveur', gagne: true }, { id: 'roussette', nom: 'Roussette', gagne: true }],
     teint: TEINTS.map(function (c, i) { return { id: i + 1, nom: 'Teint ' + (i + 1), couleur: c }; }),
@@ -247,11 +253,6 @@
     ['dessin_karim', 'Le dessin de Karim', 'main', 'classe'],
     /* T133c : la bouteille d'eau percée, un gimmick de la classe (décision de l'enseignant du 24/11, 12:33) */
     ['bouteille_percee', 'La bouteille d\'eau percée', 'main', 'classe'],
-    /* T214 : le tee-shirt noir à tête de mort blanche, un gimmick de la classe (demande de l'enseignant du 1/12, 09:07 et 09:08) :
-       un trophée, jamais en boutique, sans haut fait pour l'instant. Porté sur les épaules, il passe par-dessus le haut choisi
-       (dont on garde les manches longues). La tête de mort est celle du pavillon de la Flottille, en pixels : crâne large et
-       rond, orbites carrées, sans os croisés ni chapeau ; exception voulue par l'enseignant à la règle « ni crâne ». */
-    ['tshirt_tete_de_mort', 'Le tee-shirt noir à tête de mort', 'epaule', 'classe'],
 
     ['meches_vives', 'Mèches électriques', 'tete', 'heros'], ['bandeau_noue', 'Bandeau noué au vent', 'tete', 'heros'],
     ['loup', 'Loup de justicier·e', 'visage', 'heros'], ['monocle_pixels', 'Le monocle à pixels', 'visage', 'heros'],
@@ -325,7 +326,7 @@
   FIDELITE.forEach(function (f) { OBJETS.push([f[0], f[1], f[2], 'fidelite']); });
   /* ce qui ne sort jamais au hasard : les trophées des applications et de la fidélité, et les objets ajoutés après la
      version 2.0 (les tirages au hasard des pages existantes ne changent pas) */
-  var HORS_HASARD = { bouteille_percee: 1, dessin_karim: 1, kishali_tete: 1, tshirt_tete_de_mort: 1 };
+  var HORS_HASARD = { bouteille_percee: 1, dessin_karim: 1, kishali_tete: 1 };
   /* les pièces de tous les jours, libres pour tout le monde dès le départ (décision du 24/11, 12:34) : ni crédits, ni haut fait */
   var LIBRES = { kishali: 1, kishali_tete: 1, bandana: 1 };
   function auHasard(x) { return x.famille !== 'applis' && x.famille !== 'fidelite' && !own(HORS_HASARD, x.id); }
@@ -352,8 +353,10 @@
   var MANCHES = { veste: 'longues', maillot: 'courtes', maillot_foot: 'courtes', maillot_mada: 'courtes', maillot_comores: 'courtes', tunique: 'courtes', sweat: 'longues', gilet: 'aucune', debardeur: 'aucune', chemise: 'longues', combinaison: 'longues', tshirt: 'courtes', aucun: 'aucune' };
   var SANS_CORPS = { nuee: 1, esprit: 1 };
   var MAILLOT_PAYS = { maillot_mada: '#d8303a', maillot_comores: '#2f9a4a' };
-  /* le tee-shirt à tête de mort (T214) : un noir neutre, distinct du contour violet et des tissus « nuit » et « anthracite » */
-  var TDM_NOIR = '#1e1e22';
+  /* les hauts de couleur fixe : le tee-shirt à tête de mort (T214), un noir neutre, distinct du contour violet et des tissus
+     « nuit » et « anthracite » */
+  var HAUT_FIXE = { tshirt_tete_de_mort: '#1e1e22' };
+  MANCHES.tshirt_tete_de_mort = 'courtes';
 
   var DEFAUT = {
     v: 1, lignee: 'humain', teint: 5, corps: 'moyenne', coiffure: 'court', cheveux: 'noirs',
@@ -374,6 +377,8 @@
     ['lignee', 'corps', 'coiffure', 'haut', 'bas', 'chaussures', 'compagnon'].forEach(function (k) {
       if (dans(k, d[k])) r[k] = d[k];
     });
+    /* un haut à gagner : le moteur le dessine ; c'est la base (et la page) qui disent si l'élève l'a */
+    if (dans('haut_gagne', d.haut)) r.haut = d.haut;
     var ob = d.objets && typeof d.objets === 'object' ? d.objets : {};
     /* anciens champs (accessoire, tete, visage) : repris dans leur emplacement */
     if (typeof d.accessoire === 'string') EMPLACEMENTS.forEach(function (e) { if (ob[e] === undefined && objetDans(e, d.accessoire)) ob[e] = d.accessoire; });
@@ -401,14 +406,11 @@
     var autres = [NC, NR, NJ, NV, NO, NG].filter(function (x) { return x !== acc; });
     var acc2 = autres[(d.teint + d.coiffure.length) % autres.length];
     /* les maillots aux couleurs d'un pays : le drapeau, sans écusson de fédération, sans marque, sans numéro */
-    var haut = MAILLOT_PAYS[d.haut] || couleur('haut', d.couleurs.haut), bas = couleur('bas', d.couleurs.bas);
-    /* le tee-shirt à tête de mort se porte par-dessus le haut choisi : le haut ne se voit plus qu'aux manches longues */
-    var tdm = d.objets.epaule === 'tshirt_tete_de_mort';
+    var haut = MAILLOT_PAYS[d.haut] || HAUT_FIXE[d.haut] || couleur('haut', d.couleurs.haut), bas = couleur('bas', d.couleurs.bas);
     return {
       lignee: d.lignee, corps: d.corps, peau: TEINTS[d.teint - 1], cheveux: couleur('cheveux', d.cheveux),
       /* sous le kishali porté sur la tête, les cheveux sont rangés : ni trou ni mèche qui dépasse, quelle que soit la coiffure */
-      coiffure: d.objets.tete === 'kishali_tete' ? 'sous_kishali' : d.coiffure, tenue: tdm ? 'tshirt_tete_de_mort' : d.haut, haut: tdm ? TDM_NOIR : haut, accent: acc, accent2: acc2, manches: tdm ? 'courtes' : MANCHES[d.haut],
-      sous_manche: tdm && MANCHES[d.haut] === 'longues' ? haut : null,
+      coiffure: d.objets.tete === 'kishali_tete' ? 'sous_kishali' : d.coiffure, tenue: d.haut, haut: haut, accent: acc, accent2: acc2, manches: MANCHES[d.haut],
       embleme: fonce(haut, 0.6), dessous: '#ece4d4', motif_c: acc, bug: acc2, motif: NOIR,
       bas_style: d.bas, bas: bas, bande: acc, cable: acc2, piece1: fonce(haut, 0.05), piece2: '#e8b84a',
       chaussure_style: d.chaussures, chaussure: couleur('chaussures', d.couleurs.chaussures), lacet: acc,
@@ -810,8 +812,6 @@
       if (habille && i < man && !(c.lig === 'cyber' && side === 1)) {
         col = i % 2 === 0 ? cfg.haut : fonce(cfg.haut, 0.16);
         if (cfg.tenue === 'veste' && (i === man - 2 || i === man - 1)) col = cfg.accent;
-      } else if (habille && cfg.sous_manche && i < n - 2 && !(c.lig === 'cyber' && side === 1)) {
-        col = i % 2 === 0 ? cfg.sous_manche : fonce(cfg.sous_manche, 0.16);
       } else if (c.lig === 'esprit') { c.px(x, y, espritCouleur(y), 0.95); return; }
       else if (c.lig === 'nuee') col = nueeCouleur(c, x, y);
       else if (c.lig === 'cyber' && side === 1) {
@@ -2599,7 +2599,7 @@
 
   function texte(d, etat) {
     d = normaliser(d);
-    function nom(champ, v) { var e = CATALOGUE[champ].filter(function (x) { return x.id === v; })[0]; return e ? e.nom.charAt(0).toLowerCase() + e.nom.slice(1) : v; }
+    function nom(champ, v) { var e = CATALOGUE[champ].concat(champ === 'haut' ? CATALOGUE.haut_gagne : []).filter(function (x) { return x.id === v; })[0]; return e ? e.nom.charAt(0).toLowerCase() + e.nom.slice(1) : v; }
     var morceaux = ['Avatar, lignée ' + nom('lignee', d.lignee).replace(/^./, function (c) { return c.toUpperCase(); })];
     if (!SANS_CORPS[d.lignee]) morceaux.push('teint ' + d.teint);
     morceaux.push('coiffure ' + nom('coiffure', d.coiffure));
