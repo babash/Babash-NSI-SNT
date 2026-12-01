@@ -69,15 +69,66 @@ notes = [10, 20, 15]
 import io, contextlib, linecache
 _src = "".join(linecache.getlines("moyenne.py"))
 assert "for element in notes" in _src, "Contrainte : utilise une boucle « for element in notes: »."
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = io.StringIO()
     with contextlib.redirect_stdout(_f):
-        exec(_src.replace(ancien, nouveau, 1), {"__name__": "__main__"})
+        exec(_prog, {"__name__": "__main__"})
     return _f.getvalue().strip()
 _r = _essai("notes = [10, 20, 15]", "notes = [8, 12, 13, 7]")
-assert _r is None or _r == "10.0", "Avec notes = [8, 12, 13, 7], ton script affiche « " + str(_r) + " » au lieu de 10.0 : il doit marcher pour n'importe quelle liste."
+assert _r == "10.0", "Avec notes = [8, 12, 13, 7], ton script affiche « " + str(_r) + " » au lieu de 10.0 : il doit marcher pour n'importe quelle liste."
 </script>
     <p class="td-aide">Il te faut une variable <code>somme</code> qui commence à 0, et à laquelle tu ajoutes chaque <code>element</code>.</p>
     <p class="td-aide">Après la boucle, la moyenne est <code>somme / len(notes)</code>.</p>
@@ -106,17 +157,68 @@ cible = 50
 import io, contextlib, linecache
 _src = "".join(linecache.getlines("recherche.py"))
 assert "range(len(liste))" in _src, "Contrainte : utilise une boucle « for i in range(len(liste)): »."
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = io.StringIO()
     with contextlib.redirect_stdout(_f):
-        exec(_src.replace(ancien, nouveau, 1), {"__name__": "__main__"})
+        exec(_prog, {"__name__": "__main__"})
     return _f.getvalue().strip()
 _r = _essai("cible = 50", "cible = 30")
-assert _r is None or _r == "-1", "Avec cible = 30 (absente de la liste), ton script affiche « " + str(_r) + " » au lieu de -1."
+assert _r == "-1", "Avec cible = 30 (absente de la liste), ton script affiche « " + str(_r) + " » au lieu de -1."
 _r = _essai("liste = [10, 50, 20]", "liste = [50, 7, 50]")
-assert _r is None or _r == "0", "Avec liste = [50, 7, 50], ton script affiche « " + str(_r) + " » au lieu de 0 : on veut la PREMIÈRE occurrence, affichée une seule fois."
+assert _r == "0", "Avec liste = [50, 7, 50], ton script affiche « " + str(_r) + " » au lieu de 0 : on veut la PREMIÈRE occurrence, affichée une seule fois."
 </script>
     <p class="td-aide">Une variable <code>position</code> commence à -1. Si <code>liste[i] == cible</code> et que tu n'as encore rien trouvé, elle prend la valeur <code>i</code>.</p>
     <p class="td-aide">Pour garder la <b>première</b> occurrence, ne change <code>position</code> que si elle vaut encore -1. Affiche <code>position</code> après la boucle, une seule fois.</p>
@@ -145,15 +247,66 @@ import io, contextlib, linecache
 _src = "".join(linecache.getlines("doubler.py"))
 assert L == [2, 4, 6], "La liste L elle-même doit être modifiée : à la fin, L doit valoir [2, 4, 6]."
 assert "L[i]" in _src, "Rappel : modifie les cases de L par leur indice, avec L[i] = …"
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = io.StringIO()
     with contextlib.redirect_stdout(_f):
-        exec(_src.replace(ancien, nouveau, 1), {"__name__": "__main__"})
+        exec(_prog, {"__name__": "__main__"})
     return _f.getvalue().strip()
 _r = _essai("L = [1, 2, 3]", "L = [5, 0, -4, 10]")
-assert _r is None or _r == "[10, 0, -8, 20]", "Avec L = [5, 0, -4, 10], ton script affiche « " + str(_r) + " » au lieu de [10, 0, -8, 20]."
+assert _r == "[10, 0, -8, 20]", "Avec L = [5, 0, -4, 10], ton script affiche « " + str(_r) + " » au lieu de [10, 0, -8, 20]."
 </script>
     <p class="td-aide">Parcours par indice : <code>for i in range(len(L)):</code>.</p>
     <p class="td-aide">Dans la boucle, la case <code>L[i]</code> reçoit le double de sa valeur : <code>L[i] = L[i] * 2</code>. Affiche <code>L</code> après la boucle.</p>
@@ -180,15 +333,66 @@ nombres = [12, 5, 31, 8]
 import io, contextlib, linecache
 _src = "".join(linecache.getlines("maximum.py"))
 assert "max(" not in _src, "Consigne : sans la fonction max(). Compare toi-même les éléments un par un."
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = io.StringIO()
     with contextlib.redirect_stdout(_f):
-        exec(_src.replace(ancien, nouveau, 1), {"__name__": "__main__"})
+        exec(_prog, {"__name__": "__main__"})
     return _f.getvalue().strip()
 _r = _essai("nombres = [12, 5, 31, 8]", "nombres = [-4, -9, -2]")
-assert _r is None or _r == "-2", "Avec nombres = [-4, -9, -2], ton script affiche « " + str(_r) + " » au lieu de -2. As-tu commencé avec le premier élément (et pas avec 0) ?"
+assert _r == "-2", "Avec nombres = [-4, -9, -2], ton script affiche « " + str(_r) + " » au lieu de -2. As-tu commencé avec le premier élément (et pas avec 0) ?"
 </script>
     <p class="td-aide">Indice : initialise une variable <code>maximum</code> avec le premier élément de la liste, puis compare-la avec les suivants.</p>
     <p class="td-aide">Dans la boucle <code>for x in nombres:</code>, si <code>x &gt; maximum</code>, alors <code>maximum</code> prend la valeur <code>x</code>.</p>
@@ -230,15 +434,66 @@ salle = [
 import io, contextlib, linecache
 _src = "".join(linecache.getlines("cinema.py"))
 assert _src.count("for ") >= 2, "Contrainte : deux boucles for imbriquées, une pour les rangées et une pour les sièges."
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
 def _essai(ancien, nouveau):
-    if ancien not in _src:
-        return None
+    _prog = _programme(ancien, nouveau)
     _f = io.StringIO()
     with contextlib.redirect_stdout(_f):
-        exec(_src.replace(ancien, nouveau, 1), {"__name__": "__main__"})
+        exec(_prog, {"__name__": "__main__"})
     return _f.getvalue().strip()
 _r = _essai("[1, 1, 1, 1],  # Rangée 2", "[0, 1, 0, 1, 0],  # Rangée 2")
-assert _r is None or _r == "11", "Avec une rangée 2 différente ([0, 1, 0, 1, 0]), ton script affiche « " + str(_r) + " » au lieu de 11 : il doit compter, pas afficher un nombre fixe."
+assert _r == "11", "Avec une rangée 2 différente ([0, 1, 0, 1, 0]), ton script affiche « " + str(_r) + " » au lieu de 11 : il doit compter, pas afficher un nombre fixe."
 </script>
     <p class="td-aide">Une variable <code>libres</code> commence à 0. La première boucle : <code>for rangee in salle:</code> ; <code>rangee</code> est alors une liste.</p>
     <p class="td-aide">La deuxième boucle, dans la première : <code>for siege in rangee:</code>. Si <code>siege == 0</code>, ajoute 1 à <code>libres</code>.</p>

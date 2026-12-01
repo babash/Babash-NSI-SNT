@@ -129,8 +129,9 @@ arrivage.append("Tetris")</pre><p>La liste devient <code>["Zelda", "Mario", "Min
 arrivage[1] = "Splatoon"</pre><p>L'indice 1 est le deuxième élément : <code>"Mario"</code> est remplacé, la liste devient <code>["Zelda", "Splatoon", "Minecraft", "Tetris"]</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q7" data-comparer="code" data-reponse="len(arrivage)|len|len()|print(len(arrivage))">
+  <section class="td-q" data-type="courte" id="q7" data-comparer="code" data-reponse="len(arrivage)|print(len(arrivage))">
     <p class="td-consigne">Quelle fonction donne le nombre d'éléments de la liste <code>arrivage</code> ? Écris l'appel complet.</p>
+    <p class="td-retour" data-si="len|len()">C'est bien la fonction <code>len</code>. Écris l'appel complet : la liste se met entre les parenthèses.</p>
     <p class="td-retour" data-si="arrivage.len()|arrivage.length|arrivage.length()">Ce n'est pas une méthode : c'est une fonction, qui prend la liste entre parenthèses.</p>
     <p class="td-aide">C'est le début du mot anglais <i>length</i>, « longueur ».</p>
     <div class="td-correction"><pre class="td-code">
@@ -182,6 +183,81 @@ stock = {"Manette": 50, "Casque": 80, "Cable": 15, "Housse": 20}
     <pre class="td-attendu">
 Cable
 Housse</pre>
+    <script type="text/x-python" class="td-tests">
+import ast as _ast, io as _io, contextlib as _ctx, linecache as _lc
+_src = "".join(_lc.getlines("moins_de_30.py"))
+_noeuds = list(_ast.walk(_ast.parse(_src))) if _src.strip() else []
+import unicodedata as _ud, re as _re
+def _norm(t):
+    # comme la page compare les sorties : majuscules, accents, espaces et point final ne comptent pas
+    t = _ud.normalize("NFD", str(t))
+    t = "".join(c for c in t if not _ud.combining(c)).lower().replace(chr(34), "'")
+    l = [_re.sub(r"[.!]$", "", " ".join(x.split())).strip() for x in t.split(chr(10))]
+    return chr(10).join(x for x in l if x)
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
+def _essai(ancien, nouveau, g=None):
+    _prog = _programme(ancien, nouveau)
+    _f = _io.StringIO()
+    try:
+        with _ctx.redirect_stdout(_f):
+            exec(_prog, g if g is not None else {"__name__": "__main__"})
+    except Exception as _e:
+        return _f.getvalue().strip() + " (puis l'erreur " + type(_e).__name__ + ")"
+    return _f.getvalue().strip()
+_r = _essai('stock = {"Manette": 50, "Casque": 80, "Cable": 15, "Housse": 20}', 'stock = {"Clavier": 25, "Souris": 35, "Tapis": 10, "Ecran": 30}')
+assert _norm(_r) == _norm('Clavier\nTapis'), "Avec un autre stock, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
+</script>
     <p class="td-aide"><code>for article in stock:</code> donne les clés une par une.</p>
     <p class="td-aide">Le prix de l'article est <code>stock[article]</code> : compare-le à 30 avec un <code>if</code>.</p>
     <div class="td-correction"><pre class="td-code" data-verifier="correction">
@@ -199,6 +275,81 @@ stock = {"Manette": 50, "Casque": 80, "Cable": 15, "Housse": 20}
 </pre>
     <pre class="td-attendu">
 165</pre>
+    <script type="text/x-python" class="td-tests">
+import ast as _ast, io as _io, contextlib as _ctx, linecache as _lc
+_src = "".join(_lc.getlines("somme.py"))
+_noeuds = list(_ast.walk(_ast.parse(_src))) if _src.strip() else []
+import unicodedata as _ud, re as _re
+def _norm(t):
+    # comme la page compare les sorties : majuscules, accents, espaces et point final ne comptent pas
+    t = _ud.normalize("NFD", str(t))
+    t = "".join(c for c in t if not _ud.combining(c)).lower().replace(chr(34), "'")
+    l = [_re.sub(r"[.!]$", "", " ".join(x.split())).strip() for x in t.split(chr(10))]
+    return chr(10).join(x for x in l if x)
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
+def _essai(ancien, nouveau, g=None):
+    _prog = _programme(ancien, nouveau)
+    _f = _io.StringIO()
+    try:
+        with _ctx.redirect_stdout(_f):
+            exec(_prog, g if g is not None else {"__name__": "__main__"})
+    except Exception as _e:
+        return _f.getvalue().strip() + " (puis l'erreur " + type(_e).__name__ + ")"
+    return _f.getvalue().strip()
+_r = _essai('stock = {"Manette": 50, "Casque": 80, "Cable": 15, "Housse": 20}', 'stock = {"Clavier": 25, "Souris": 35, "Tapis": 10}')
+assert _norm(_r) == _norm('70'), "Avec un autre stock, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
+</script>
     <p class="td-aide">Prends une variable <code>total</code> qui vaut 0 avant la boucle.</p>
     <p class="td-aide">À chaque tour, ajoute à <code>total</code> le prix de l'article ; affiche <code>total</code> après la boucle.</p>
     <div class="td-correction"><pre class="td-code" data-verifier="correction">
@@ -231,6 +382,81 @@ magasin = {"Portal": [15, 4], "Doom": [20, 0], "Roblox": [0, 100]}
 </pre>
     <pre class="td-attendu">
 RUPTURE</pre>
+    <script type="text/x-python" class="td-tests">
+import ast as _ast, io as _io, contextlib as _ctx, linecache as _lc
+_src = "".join(_lc.getlines("rupture.py"))
+_noeuds = list(_ast.walk(_ast.parse(_src))) if _src.strip() else []
+import unicodedata as _ud, re as _re
+def _norm(t):
+    # comme la page compare les sorties : majuscules, accents, espaces et point final ne comptent pas
+    t = _ud.normalize("NFD", str(t))
+    t = "".join(c for c in t if not _ud.combining(c)).lower().replace(chr(34), "'")
+    l = [_re.sub(r"[.!]$", "", " ".join(x.split())).strip() for x in t.split(chr(10))]
+    return chr(10).join(x for x in l if x)
+import ast as _ast_e, re as _re_e
+def _programme(ancien, nouveau):
+    # T225 : le programme de l'élève, où les lignes données du départ (ancien) prennent d'autres valeurs
+    # (nouveau). Des affectations (« a = 12 ») : la valeur change où qu'elle soit écrite (« a=12 »,
+    # « a, b, c = 12, 31, 7 ») ; sinon, le texte donné, à quelques espaces près. Si les lignes données
+    # ont disparu, on ne peut pas rejouer le programme avec d'autres valeurs : le test échoue.
+    _plus = chr(10) in ancien
+    _msg = ("Pour la vérification, garde " + ("les lignes « " if _plus else "la ligne « ") + ancien.replace(chr(10), " / ")
+            + " » du départ : la page " + ("les" if _plus else "la") + " change elle-même pour essayer ton programme avec d'autres valeurs.")
+    try:
+        _a, _n = _ast_e.parse(ancien).body, _ast_e.parse(nouveau).body
+        _simple = bool(_a) and all(isinstance(x, _ast_e.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], _ast_e.Name) for x in _a + _n)
+    except SyntaxError:
+        _simple = False
+    if _simple:
+        _vals = {x.targets[0].id: x.value for x in _n}
+        _vus = set()
+        _arbre = _ast_e.parse(_src)
+        for _st in _arbre.body:
+            if not isinstance(_st, _ast_e.Assign) or len(_st.targets) != 1:
+                continue
+            _t = _st.targets[0]
+            if isinstance(_t, _ast_e.Name) and _t.id in _vals and _t.id not in _vus:
+                _st.value = _vals[_t.id]
+                _vus.add(_t.id)
+            elif isinstance(_t, _ast_e.Tuple) and isinstance(_st.value, _ast_e.Tuple) and len(_t.elts) == len(_st.value.elts):
+                for _k, _e in enumerate(_t.elts):
+                    if isinstance(_e, _ast_e.Name) and _e.id in _vals and _e.id not in _vus:
+                        _st.value.elts[_k] = _vals[_e.id]
+                        _vus.add(_e.id)
+        assert _vus == set(_vals), _msg
+        return compile(_ast_e.fix_missing_locations(_arbre), "<string>", "exec")
+    # les commentaires de fin de ligne ne comptent pas (l'élève peut les retirer)
+    ancien = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in ancien.split(chr(10)))
+    nouveau = chr(10).join(_re_e.sub(r"[ \t]*#.*$", "", x) for x in nouveau.split(chr(10)))
+    _motif = r"(?<![\w.])" if ancien[:1].isalnum() else ""
+    for _c in ancien:
+        if _c == " ":
+            _motif += r"[ \t]*"
+        elif _c == chr(10):
+            _motif += r"[ \t]*(?:#[^\n]*)?\n\s*"
+        elif _c in chr(34) + chr(39):
+            _motif += "[" + chr(34) + chr(39) + "]"
+        elif _c in "=,:[]{}()":
+            _motif += r"[ \t]*" + _re_e.escape(_c) + r"[ \t]*"
+        else:
+            _motif += _re_e.escape(_c)
+    if ancien[-1:].isalnum():
+        _motif += r"(?![\w.])"
+    _m = _re_e.search(_motif, _src)
+    assert _m is not None, _msg
+    return _src[:_m.start()] + nouveau + _src[_m.end():]
+def _essai(ancien, nouveau, g=None):
+    _prog = _programme(ancien, nouveau)
+    _f = _io.StringIO()
+    try:
+        with _ctx.redirect_stdout(_f):
+            exec(_prog, g if g is not None else {"__name__": "__main__"})
+    except Exception as _e:
+        return _f.getvalue().strip() + " (puis l'erreur " + type(_e).__name__ + ")"
+    return _f.getvalue().strip()
+_r = _essai('magasin = {"Portal": [15, 4], "Doom": [20, 0], "Roblox": [0, 100]}', 'magasin = {"Tetris": [5, 0], "Zelda": [30, 2], "Mario": [0, 0]}')
+assert _norm(_r) == _norm('RUPTURE\nRUPTURE'), "Avec un autre magasin, ton programme affiche « " + str(_r).replace(chr(10), " / ") + " » : il doit marcher pour d'autres valeurs que celles de la feuille."
+</script>
     <p class="td-aide">Parcours les clés avec <code>for jeu in magasin:</code>.</p>
     <p class="td-aide">La quantité du jeu est <code>magasin[jeu][1]</code>.</p>
     <div class="td-correction"><pre class="td-code" data-verifier="correction">

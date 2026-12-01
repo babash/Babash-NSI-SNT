@@ -271,7 +271,7 @@ def regleA(chaine):
     n = len(chaine)
     if n &gt;= 2:
         return (chaine[0] == "a" and chaine[n-1] == "a"
-                and regleA([[raccourcir(chaine)]]))
+                and regleA([[raccourcir(chaine)|chaine[1:n-1]|chaine[1:len(chaine)-1]|chaine[1:-1]]]))
     else:
         return chaine == [["a"|'a']]</pre>
     <p class="td-aide">Pour une chaîne longue, on vérifie le premier et le dernier caractère, puis on vérifie ce qu'il reste au milieu, avec la même fonction.</p>
@@ -309,7 +309,7 @@ print(regleB("bbabb"), regleB("bba"))
     <script type="text/x-python" class="td-tests">
 for _c in ["bab", "bbabb", "baaab", "bbbabbb", "bbaaabb"]:
     assert regleB(_c) is True, f'regleB("{_c}") doit renvoyer True.'
-for _c in ["b", "bb", "", "aba", "babb", "bbab", "baab", "a"]:
+for _c in ["b", "bb", "", "aba", "babb", "bbab", "baab", "a", "xbabx", "ababa", "cbabc", "abbabba"]:
     assert regleB(_c) is False, f'regleB("{_c}") doit renvoyer False.'
 print("Tous les tests passent.")
 </script>
