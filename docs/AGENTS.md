@@ -15,7 +15,8 @@ Les règles du travail sur GitHub sont détaillées dans [CONTRIBUTING.md](../CO
 
 **L'exigence de qualité** (l'enseignant, 25 novembre 2026 : « tout ce que tu rends doit être
 d'une extrême qualité ») s'impose à tout agent, et le temps n'est pas une contrainte. Un outil
-vert ne suffit pas : chaque page rendue est regardée, à l'écran et sur papier. Une ressource
+vert ne suffit pas : chaque page rendue est regardée, à l'écran et sur papier (sauf en circuit
+léger, plus bas). Une ressource
 reprise d'un ancien document de l'enseignant fait mieux que l'original : elle garde ses
 objectifs, ses exercices et ses bonnes réponses, et chaque changement de fond est listé (les
 énoncés officiels du bac, eux, restent mot pour mot). La mise en page d'un TD se pense feuille
@@ -141,6 +142,22 @@ ressources seront groupées en séquences (en terminale, typiquement : cours-qui
 activités, TD type bac, contrôle) ; une ressource externe ne sera plus mise en avant sur le site,
 sauf quelques exceptions, chacune à son niveau (`CLAUDE.md`, § 4). Ces deux changements du site
 sont en cours.
+
+Puis celles du 30 novembre et du 1er décembre 2026 (`CLAUDE.md`, § 2 et § 5) : chaque page
+imprimée est pleine jusqu'en bas, et une feuille de TD fait 2 ou 4 pages, jamais 3 ; une feuille
+de TD est un cours-TD (« À retenir » en tête, des automatismes, un exemple résolu avant chaque
+exercice, « Je sais… » ; sauf les TD type bac), avec un tronc fini par tous, puis « Pour aller plus
+loin » ; une fiche de révision se lit sur papier : ni lien dans le corps, ni déroulant, sa réponse
+écrite à l'envers en bas de la fiche, et pas de section « Erreurs fréquentes », sauf pour une
+erreur de Python vraiment très fréquente pour la notion ; dans une page en ligne, un déroulant
+reste admis pour ce qui n'est pas nécessaire pour répondre ; les cours-quiz d'introduction
+affichent « 20 minutes environ ». Le travail s'organise aussi autrement : une note de cadrage et
+une feuille pilote avant le reste ; un contrôle proportionné, en trois circuits (léger pour les
+notices, les crédits et la documentation : le Gardien relit le diff, sans navigateur ; normal pour
+une ressource : le ou la Critique, puis le Gardien ; lourd pour le moteur, les données d'élèves et les
+bases) ; les défauts déjà rencontrés deviennent des contrôles que l'atelier passe lui-même ; un
+point à l'enseignant par jalon ; et les fondations d'abord : le moteur est publié avant la
+ressource qui en dépend.
 
 Règle d'écriture : les pages du site et les documents pour les élèves s'écrivent en langage
 inclusif chaque fois que c'est pertinent (formulations épicènes, double flexion, féminisation
