@@ -278,10 +278,10 @@ FIGURES = {
     'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
-    'f2-trace-g': lambda: svg('5(3,8)', dx=60, dy=74),
+    'f2-trace-g': lambda: svg('5(3,8)', dy=40),
     'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=104),
     'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
-    'f2-r2': lambda: svg(R2, dy=62),
+    'f2-r2': lambda: svg(R2, dy=30),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=34),
