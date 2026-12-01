@@ -59,6 +59,24 @@ async def parcours(nav, psql, base, captures):
     classe = rpc(base, "commun_prof_creer_classe", {"p_code": prof, "p_nom": "TNSI essai", "p_applications": []})
     code_classe = classe["code"]
 
+    # T224 : le mode essai (?retour=essai) n'envoie rien, et le remerciement ne dit pas « Il est envoyé »
+    ctx = await monde.appareil(largeur=320, reseau="10.0.0.9")
+    rpc_essai = []
+    ctx.on("request", lambda r: rpc_essai.append(r.url) if "/rpc/" in r.url else None)
+    pg = await monde.page(ctx, FEUILLE + "?classe=" + code_classe + "&retour=essai")
+    z = pg.locator("[data-retour]")
+    await z.locator("form").wait_for(timeout=15000)
+    await z.locator(".re-etoiles label").nth(3).click()
+    await z.get_by_role("button", name="Envoyer mon avis").click()
+    await z.get_by_text("Merci pour ton avis").wait_for(timeout=15000)
+    t = await z.inner_text()
+    verifier("Essai : rien n'est envoyé." in t and "En vrai, il serait envoyé, sans ton nom." in t
+             and "Il est envoyé" not in t, f"mode essai : le remerciement dit ce qui se passe vraiment ({t[:200]!r})")
+    verifier(not rpc_essai, f"mode essai : aucune requête vers la base ({rpc_essai[:2]})")
+    if captures:
+        await z.screenshot(path=os.path.join(captures, "essai-merci-320.png"))
+    await ctx.close()
+
     corps = []
     monde_req = []
     choix = [(5, "Bien pour moi", "Oui"), (4, "Trop dur", "À peu près"), (3, "Trop dur", "Non"),

@@ -373,6 +373,8 @@
       var texte;
       if (e.fige) texte = 'Ton avis sur ' + nom + ' est déjà gardé, sans ton nom.';
       else if (e.etat === 'en_attente') texte = 'Il est gardé sur cet appareil et partira tout seul à ta prochaine visite, sans ton nom.';
+      /* T224 : en mode essai, rien ne part : le texte le dit (« serait »), sans annoncer un envoi */
+      else if (cfg.essai) texte = 'En vrai, il serait envoyé, sans ton nom.' + (e.classe_ok ? ' Ton enseignant·e verrait les avis de la classe ensemble, à partir de 5.' : '');
       else texte = 'Il est envoyé, sans ton nom.' + (e.classe_ok ? ' Ton enseignant·e verra les avis de la classe ensemble, à partir de 5.' : '');
       var enfants = [titre];
       if (cfg.essai) enfants.push(el('p', { class: 're-essai', texte: 'Essai : rien n\'est envoyé.' }));
