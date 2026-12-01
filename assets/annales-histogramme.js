@@ -117,7 +117,8 @@
     '.histo-cle { display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 2.1rem; padding: .15rem .2rem; margin: 0;',
     '  appearance: none; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: .88rem; color: var(--td-encre); }',
     '.histo .histo-cle svg { flex: none; width: 22px; height: 16px; }',
-    '.histo-cle span:first-of-type { text-decoration: underline; text-underline-offset: 2px; }',
+    '.histo-cle-titre { text-decoration: underline; text-underline-offset: 2px; }',
+    '.histo-cle .nb { white-space: nowrap; }',
     '.histo-cle .nb { color: var(--td-encre-douce); font: 400 .78rem var(--td-mono); }',
     '.histo-cle:hover, .histo-cle:focus-visible { outline: 2px solid var(--td-focus); outline-offset: 1px; }',
     '.histo .motif-fond { fill: var(--td-fond); }',
@@ -344,7 +345,8 @@
     segs.slice().reverse().forEach(function (sg) {
       var echantillon = svg('svg', { viewBox: '0 0 22 16', width: 22, height: 16, 'aria-hidden': 'true', focusable: 'false' });
       echantillon.appendChild(svg('rect', { class: 'seg-fond', x: 0.5, y: 0.5, width: 21, height: 15, fill: 'url(#' + prefixe + sg.motif + ')' }));
-      var b = el('button', { type: 'button', class: 'histo-cle' }, [echantillon, el('span', null, sg.titre), el('span', { class: 'nb' }, ' · ' + sg.total)]);
+      var b = el('button', { type: 'button', class: 'histo-cle' }, [echantillon,
+        el('span', { class: 'histo-cle-texte' }, [el('span', { class: 'histo-cle-titre' }, sg.titre), el('span', { class: 'nb' }, ' · ' + sg.total)])]);
       b.setAttribute('aria-label', sg.titre + ' : ' + sg.total + (sg.autres ? '. Voir chaque chapitre.' : '. Choisir ce chapitre.'));
       b.addEventListener('click', function () { choisir(sg); });
       leg.appendChild(el('li', null, b));
