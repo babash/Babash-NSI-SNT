@@ -305,7 +305,7 @@ print(largeur(I))    # I : feuille 1</pre>
     <p class="td-aide">En suffixe, où est la racine ? Quelle fonction appelle-t-on sur les sous-arbres ?</p>
     <div class="td-correction"><p><code>return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]</code> : on déplace la racine à la fin, et la fonction s'appelle elle-même.</p></div>
   </section>
-  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="infixe.py" data-ligne="6" data-reponse="return g + [a.valeur] + d">
+  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="infixe.py" data-ligne="6" data-reponse="return g + [a.valeur] + d|return (g + [a.valeur] + d)">
     <p class="td-consigne">Ce programme doit afficher le parcours infixe de l'arbre. Trouve la ligne fausse et corrige-la.</p>
     <pre class="td-code">
 def infixe(a):

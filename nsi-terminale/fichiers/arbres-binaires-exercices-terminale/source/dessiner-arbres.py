@@ -278,9 +278,10 @@ FIGURES = {
     'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
-    'f2-trace-g': lambda: svg('5(3,8)', dy=90),
-    'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=42),
-    'f2-r2': lambda: svg(R2, dy=40),
+    'f2-trace-g': lambda: svg('5(3,8)', dx=60, dy=74),
+    'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=104),
+    'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
+    'f2-r2': lambda: svg(R2, dy=62),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=34),
@@ -322,9 +323,9 @@ FIGURES = {
     'f5-r3-plus': lambda: svg('12(5(2(1,_),9),18(15(13,_),20))'),
     'f5-abr3': lambda: svg('12(5,18)', dx=30, dy=40),
     'f5-r3-p': lambda: svg(R3, dx=28, dy=40),
-    'f5-r3-g': lambda: svg(R3, dx=36, dy=88),
-    'f5-r3-s': lambda: svg(R3, dx=26, dy=38),
-    'f5-r3-7': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=21, dy=34, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
+    'f5-r3-g': lambda: svg(R3, dx=36, dy=84),
+    'f5-r3-s': lambda: svg(R3, dx=26, dy=26),
+    'f5-r3-7': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=21, dy=28, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
 }
 
 

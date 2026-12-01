@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> comprendre qu'un arbre est récursif : dérouler à la main, corriger et écrire une fonction récursive sur un arbre (taille, hauteur, feuilles).</p>
       <p><b>Dans la séance :</b> après la feuille 1 ; les parties 1 à 3 sur papier, les parties 4 et 5 sur écran (on lance le code) ; ensuite, la feuille 3.</p>
-      <p class="td-duree">30 minutes environ · 13 questions, puis 7 en plus</p>
+      <p class="td-duree">30 minutes environ · 12 questions, puis 8 en plus</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -114,23 +114,6 @@ def hauteur(a):
   </div>
 
   <h2 class="td-partie">2. Dérouler un appel récursif</h2>
-  <div class="td-cote-a-cote" data-proportions="1/3">
-    <div class="td-col">
-      <figure class="td-schema"><!--arbre:f2-r2--><svg class="td-arbre" viewBox="0 0 216 156" width="216" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 112.0L90.0 124.0"/><path d="M54.0 72.0L18.0 84.0"/><path d="M54.0 72.0L126.0 84.0"/><path d="M162.0 32.0L54.0 44.0"/><path d="M162.0 32.0L198.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="90.0" cy="138.0" r="14"/><circle cx="126.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="198.0" cy="58.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="90.0" y="143.0" font-size="14">4</text><text x="126.0" y="103.0" font-size="14">5</text><text x="54.0" y="63.0" font-size="14">3</text><text x="198.0" y="63.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
-    </div>
-    <div class="td-col">
-  <p><b>Exemple résolu.</b> <code>taille(a)</code>, où <code>a</code> est l'arbre de 3 nœuds de « À retenir » (5, avec 3 et 8) : <code>taille</code> est appelée sur chaque nœud et sur chaque arbre vide (les carrés). Cela fait 7 appels : 3 sur des nœuds, 4 sur des arbres vides.</p>
-      <div class="td-automatismes">
-  <section class="td-q" data-type="courte" id="q8" data-reponse="13" data-unite="appels|appel">
-    <p class="td-consigne">Combien d'appels de <code>taille</code> pour l'arbre 7 (6 nœuds, ci-contre), premier appel compris ?</p>
-    <p class="td-retour" data-si="6">Il y a aussi les appels sur les arbres vides.</p>
-    <p class="td-retour" data-si="7">Tu as compté les appels sur les arbres vides. Et ceux sur les nœuds ?</p>
-    <p class="td-aide">Dans l'exemple, combien d'appels sur les nœuds, et combien sur les arbres vides ? Et ici ?</p>
-    <div class="td-correction"><p>6 appels sur les nœuds, 7 sur les arbres vides : <b>13</b>.</p></div>
-  </section>
-      </div>
-    </div>
-  </div>
   <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non">
     <div class="td-col">
       <pre class="td-code" data-langage="texte" data-numeros="non">
@@ -144,13 +127,17 @@ taille(nœud 5)
         taille(None) → 0
         renvoie 1 + 0 + 0 = 1
     renvoie 1 + 1 + 1 = 3</pre>
-      <figure class="td-schema"><!--arbre:f2-trace-p--><svg class="td-arbre" viewBox="0 0 108 76" width="108" height="76" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 44.0"/><path d="M54.0 32.0L90.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="58.0" r="14"/><circle cx="90.0" cy="58.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="63.0" font-size="14">3</text><text x="90.0" y="63.0" font-size="14">8</text><text x="54.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--></figure>
     </div>
     <div class="td-col">
-    <p><b>Exemple résolu.</b> Le déroulé de ces 7 appels : chaque appel est décalé sous celui qui l'a lancé. On descend jusqu'aux arbres vides (le cas de base : <code>taille(None)</code> renvoie 0), puis on remonte en combinant les résultats.</p>
-  <section class="td-q" data-type="trous" id="q7" data-largeur="3">
-    <p class="td-consigne">À ton tour : complète la trace de <code>hauteur(a)</code>, sur le même arbre.</p>
-    <pre class="td-code" data-langage="texte" data-numeros="non">
+    <p><b>Exemple résolu.</b> Ci-contre, le déroulé de <code>taille(a)</code> sur l'arbre de « À retenir » (5, avec 3 et 8) : 7 appels, 3 sur des nœuds et 4 sur des arbres vides. Chaque appel est décalé sous celui qui l'a lancé ; on descend jusqu'aux arbres vides (<code>taille(None)</code> renvoie 0), puis on remonte en combinant les résultats.</p>
+      <figure class="td-schema"><!--arbre:f2-trace-p--><svg class="td-arbre" viewBox="0 0 108 76" width="108" height="76" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 44.0"/><path d="M54.0 32.0L90.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="58.0" r="14"/><circle cx="90.0" cy="58.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="63.0" font-size="14">3</text><text x="90.0" y="63.0" font-size="14">8</text><text x="54.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--></figure>
+    </div>
+  </div>
+  <div class="td-cote-a-cote" data-proportions="3/5" data-collant="non">
+    <div class="td-col">
+      <section class="td-q" data-type="trous" id="q7" data-largeur="3">
+        <p class="td-consigne">À ton tour : complète la trace de <code>hauteur(a)</code>, sur le même arbre.</p>
+        <pre class="td-code" data-langage="texte" data-numeros="non">
 hauteur(nœud 5)
     hauteur(nœud 3)
         hauteur(None) → [[-1|−1]]
@@ -159,10 +146,13 @@ hauteur(nœud 5)
     hauteur(nœud 8)
         (même calcul) renvoie [[0]]
     renvoie 1 + max([[0]], [[0]]) = [[1]]</pre>
-    <p class="td-aide">Que renvoie <code>hauteur</code> sur l'arbre vide ? Relis « À retenir ».</p>
-    <p class="td-aide">Combien vaut <code>max(-1, -1)</code> ? Et 1 de plus ?</p>
-    <div class="td-correction"><p>Les arbres vides renvoient −1 ; une feuille renvoie 1 + max(−1, −1) = 0 ; la racine renvoie 1 + max(0, 0) = <b>1</b>. L'arbre a bien une hauteur 1.</p></div>
-  </section>
+        <p class="td-aide">Que renvoie <code>hauteur</code> sur l'arbre vide ? Relis « À retenir ».</p>
+        <p class="td-aide">Combien vaut <code>max(-1, -1)</code> ? Et 1 de plus ?</p>
+        <div class="td-correction"><p>Les arbres vides renvoient −1 ; une feuille renvoie 1 + max(−1, −1) = 0 ; la racine renvoie 1 + max(0, 0) = <b>1</b>. L'arbre a bien une hauteur 1.</p></div>
+      </section>
+    </div>
+    <div class="td-col">
+      <figure class="td-schema td-papier-seul"><!--arbre:f2-trace-m--><svg class="td-arbre" viewBox="0 0 116 204" width="116" height="204" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M58.0 32.0L18.0 108.0"/><path d="M58.0 32.0L98.0 108.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"><path d="M12.0 135.0L1.2 180.5"/><rect x="-4.8" y="180.5" width="12" height="12"/><path d="M24.0 135.0L34.8 180.5"/><rect x="28.8" y="180.5" width="12" height="12"/><path d="M92.0 135.0L81.2 180.5"/><rect x="75.2" y="180.5" width="12" height="12"/><path d="M104.0 135.0L114.8 180.5"/><rect x="108.8" y="180.5" width="12" height="12"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="122.0" r="14"/><circle cx="98.0" cy="122.0" r="14"/><circle cx="58.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="127.0" font-size="14">3</text><text x="98.0" y="127.0" font-size="14">8</text><text x="58.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--><figcaption>Le même arbre, avec ses 4 arbres vides.</figcaption></figure>
     </div>
   </div>
 
@@ -183,7 +173,7 @@ def mystere(self):
                        self.gauche.mystere())</pre>
     </div>
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f2-auto-m--><svg class="td-arbre" viewBox="0 0 156 120" width="156" height="120" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 74.0L48.0 88.0"/><path d="M138.0 74.0L108.0 88.0"/><path d="M78.0 32.0L18.0 46.0"/><path d="M78.0 32.0L138.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="48.0" cy="102.0" r="14"/><circle cx="18.0" cy="60.0" r="14"/><circle cx="108.0" cy="102.0" r="14"/><circle cx="138.0" cy="60.0" r="14"/><circle cx="78.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="48.0" y="107.0" font-size="14">5</text><text x="18.0" y="65.0" font-size="14">4</text><text x="108.0" y="107.0" font-size="14">8</text><text x="138.0" y="65.0" font-size="14">9</text><text x="78.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>L'arbre des automatismes, de racine <code>a</code>.</figcaption></figure>
+      <figure class="td-schema"><!--arbre:f2-auto-m--><svg class="td-arbre" viewBox="0 0 156 144" width="156" height="144" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 86.0L48.0 112.0"/><path d="M138.0 86.0L108.0 112.0"/><path d="M78.0 32.0L18.0 58.0"/><path d="M78.0 32.0L138.0 58.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="48.0" cy="126.0" r="14"/><circle cx="18.0" cy="72.0" r="14"/><circle cx="108.0" cy="126.0" r="14"/><circle cx="138.0" cy="72.0" r="14"/><circle cx="78.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="48.0" y="131.0" font-size="14">5</text><text x="18.0" y="77.0" font-size="14">4</text><text x="108.0" y="131.0" font-size="14">8</text><text x="138.0" y="77.0" font-size="14">9</text><text x="78.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>L'arbre des automatismes, de racine <code>a</code>.</figcaption></figure>
     </div>
   </div>
 
@@ -257,11 +247,12 @@ def hauteur(a):
 
 # l'arbre de « À retenir » :
 # 5, avec 3 et 8
+# hauteur attendue : 1
 a = Noeud(5, Noeud(3), Noeud(8))
 print(hauteur(a))</pre>
     <pre class="td-erreur">
 Traceback (most recent call last):
-  File "hauteur.py", line 12, in &lt;module&gt;
+  File "hauteur.py", line 13, in &lt;module&gt;
     print(hauteur(a))
           ~~~~~~~^^^
   File "hauteur.py", line 5, in hauteur
@@ -286,7 +277,7 @@ RecursionError: maximum recursion depth exceeded</pre>
 
 
   <h2 class="td-partie">5. Compter les feuilles</h2>
-  <p data-avec-suivant><b>Exemple résolu.</b> <code>taille</code> (« À retenir ») : un cas de base, puis on combine les sous-arbres. <code>nb_feuilles(a)</code>, le nombre de feuilles de <code>a</code>, a la même forme, avec un cas de plus : une feuille compte pour 1 (un autre nœud ne se compte pas).</p>
+  <p data-avec-suivant><b>Exemple résolu.</b> <code>nb_feuilles(a)</code> a la forme de <code>taille</code>, avec un cas de plus : une feuille compte pour 1 (un autre nœud ne se compte pas).</p>
   <section class="td-q" data-type="trous" id="q13t" data-largeur="48">
     <p class="td-consigne">Complète la fonction <code>nb_feuilles(a)</code>.</p>
     <pre class="td-code">
@@ -295,8 +286,7 @@ def nb_feuilles(a):
         return [[0]]
     if [[a.gauche is None and a.droit is None|a.droit is None and a.gauche is None|a.gauche == None and a.droit == None|not a.gauche and not a.droit]]:
         return [[1]]
-    return [[nb_feuilles(a.gauche) + nb_feuilles(a.droit)|nb_feuilles(a.droit) + nb_feuilles(a.gauche)]]
-
+    return [[nb_feuilles(a.gauche) + nb_feuilles(a.droit)|nb_feuilles(a.droit) + nb_feuilles(a.gauche)|(nb_feuilles(a.gauche) + nb_feuilles(a.droit))|(nb_feuilles(a.droit) + nb_feuilles(a.gauche))]]
 arbre7 = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))
 print(nb_feuilles(arbre7))</pre>
     <pre class="td-attendu">
@@ -318,33 +308,13 @@ def nb_feuilles(a):
   <h2 class="td-partie">Je sais…</h2>
   <ul class="td-criteres" data-ensemble>
     <li>dérouler un appel de <code>taille</code> ou de <code>hauteur</code> ;</li>
-    <li>compter les appels d'une fonction récursive ;</li>
     <li>corriger une récursion qui ne s'arrête pas ;</li>
     <li>compléter une fonction récursive : somme, nombre de feuilles.</li>
   </ul>
   <section class="td-aller-plus-loin">
   <h2 class="td-partie">Pour aller plus loin</h2>
   <p class="td-loin-note">Tu as fini la feuille : bravo. Ces exercices sont en plus : tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
-<section class="td-q" data-type="courte" id="q10b" data-reponse="5" data-unite="appels|appel">
-  <p class="td-consigne">Pour l'arbre des automatismes, combien d'appels de <code>mystere</code> (partie 3), premier appel compris ?</p>
-  <p class="td-retour" data-si="11">La méthode n'est jamais appelée sur <code>None</code> : compte seulement les nœuds.</p>
-  <div class="td-correction"><p><b>5</b> : un appel par nœud, aucun sur un arbre vide (on teste les enfants avant d'appeler). <code>taille</code> en ferait 11.</p></div>
-</section>
-  <div class="td-automatismes">
-    <section class="td-q" data-type="courte" id="q8a" data-reponse="7" data-unite="arbres vides|arbre vide|None">
-      <p class="td-consigne">Combien d'arbres vides (de <code>None</code>) sous les nœuds de l'arbre 7 (partie 2) ?</p>
-      <p class="td-retour" data-si="6">Chaque feuille a deux arbres vides sous elle, et un nœud qui n'a qu'un enfant en a un.</p>
-      <p class="td-aide">Dessine un petit carré pour chaque enfant absent, comme dans « À retenir ».</p>
-      <div class="td-correction"><p>Les feuilles 1, 4 et 9 en ont 2 chacune, et 5 en a 1 : <b>7</b>, soit un de plus que le nombre de nœuds.</p></div>
-    </section>
-    <section class="td-q" data-type="courte" id="q8b" data-reponse="201" data-unite="appels|appel">
-      <p class="td-consigne">Combien d'appels de <code>taille</code> pour un arbre de 100 nœuds ?</p>
-      <p class="td-retour" data-si="100">Il y a aussi les appels sur les arbres vides : combien sont-ils ?</p>
-      <p class="td-retour" data-si="200">Compare avec l'arbre 7 : 6 nœuds et 7 arbres vides. Avec 100 nœuds, combien d'arbres vides ?</p>
-      <div class="td-correction"><p>100 appels sur les nœuds et 101 sur les arbres vides : <b>201</b> (2n + 1).</p></div>
-    </section>
-  </div>
-  <p data-avec-suivant><b>Dans le style du bac</b>, l'arbre est parfois manipulé par des fonctions : <code>est_vide(arbre)</code>, <code>valeur_racine(arbre)</code>, <code>arbre_gauche(arbre)</code>, <code>arbre_droit(arbre)</code>.</p>
+  <p data-avec-suivant><b>Dans le style du bac</b>, des fonctions : <code>est_vide</code>, <code>valeur_racine</code>, <code>arbre_gauche</code>, <code>arbre_droit</code>.</p>
 <section class="td-q" data-type="trous" id="q11b" data-largeur="48">
   <p class="td-consigne">Complète <code>taille</code>, écrite avec ces fonctions.</p>
   <pre class="td-code">
@@ -355,7 +325,7 @@ def taille(arbre):
   <p class="td-aide">Avec la classe, on écrit <code>taille(a.gauche)</code>. Comment obtenir le sous-arbre gauche avec ces fonctions ?</p>
   <div class="td-correction"><p><code>return 1 + taille(arbre_gauche(arbre)) + taille(arbre_droit(arbre))</code> : la même fonction ; <code>arbre_gauche(arbre)</code> remplace <code>a.gauche</code>.</p></div>
 </section>
-  <div class="td-cote-a-cote" data-proportions="2/3">
+  <div class="td-cote-a-cote" data-proportions="3/5">
     <div class="td-col">
       <section class="td-q" data-type="sortie" id="q12a">
         <p class="td-consigne">Cette fonction <code>taille</code> a une erreur dans son cas de base. Qu'affiche ce programme ?</p>
@@ -363,8 +333,8 @@ def taille(arbre):
 def taille(a):
     if a is None:
         return 1
-    return 1 + taille(a.gauche) + taille(a.droit)
-
+    g = taille(a.gauche)
+    return 1 + g + taille(a.droit)
 a = Noeud(5, Noeud(3), Noeud(8))
 print(taille(a))</pre>
         <pre class="td-attendu">
@@ -372,9 +342,36 @@ print(taille(a))</pre>
         <p class="td-aide">Combien d'appels sur des arbres vides pour cet arbre ? Que renvoie chacun d'eux ici ?</p>
         <div class="td-correction"><p><b>7</b> au lieu de 3 : chacun des 4 arbres vides compte pour 1, en plus des 3 nœuds. Ligne 3, il faut <code>return 0</code> : l'arbre vide n'a aucun nœud.</p></div>
       </section>
+      <figure class="td-schema"><!--arbre:f2-trace-g--><svg class="td-arbre" viewBox="0 0 156 110" width="156" height="110" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M78.0 32.0L18.0 78.0"/><path d="M78.0 32.0L138.0 78.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="92.0" r="14"/><circle cx="138.0" cy="92.0" r="14"/><circle cx="78.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="97.0" font-size="14">3</text><text x="138.0" y="97.0" font-size="14">8</text><text x="78.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code> du programme.</figcaption></figure>
+      <section class="td-q" data-type="courte" id="q10b" data-reponse="5" data-unite="appels|appel">
+        <p class="td-consigne">Pour l'arbre des automatismes, combien d'appels de <code>mystere</code> (partie 3), premier appel compris ?</p>
+        <p class="td-retour" data-si="11">La méthode n'est jamais appelée sur <code>None</code> : compte seulement les nœuds.</p>
+        <div class="td-correction"><p><b>5</b> : un appel par nœud, aucun sur un arbre vide (on teste les enfants avant d'appeler). <code>taille</code> en ferait 11.</p></div>
+      </section>
     </div>
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f2-trace-g--><svg class="td-arbre" viewBox="0 0 108 126" width="108" height="126" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 94.0"/><path d="M54.0 32.0L90.0 94.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="108.0" r="14"/><circle cx="90.0" cy="108.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="113.0" font-size="14">3</text><text x="90.0" y="113.0" font-size="14">8</text><text x="54.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code>.</figcaption></figure>
+      <figure class="td-schema"><!--arbre:f2-r2--><svg class="td-arbre" viewBox="0 0 216 222" width="216" height="222" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 156.0L90.0 190.0"/><path d="M54.0 94.0L18.0 128.0"/><path d="M54.0 94.0L126.0 128.0"/><path d="M162.0 32.0L54.0 66.0"/><path d="M162.0 32.0L198.0 66.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="142.0" r="14"/><circle cx="90.0" cy="204.0" r="14"/><circle cx="126.0" cy="142.0" r="14"/><circle cx="54.0" cy="80.0" r="14"/><circle cx="198.0" cy="80.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="147.0" font-size="14">1</text><text x="90.0" y="209.0" font-size="14">4</text><text x="126.0" y="147.0" font-size="14">5</text><text x="54.0" y="85.0" font-size="14">3</text><text x="198.0" y="85.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
+      <div class="td-automatismes">
+        <section class="td-q" data-type="courte" id="q8a" data-lignes="1" data-reponse="7" data-unite="arbres vides|arbre vide|None">
+          <p class="td-consigne">Arbres vides (<code>None</code>) sous l'arbre 7 ?</p>
+          <p class="td-retour" data-si="6">Chaque feuille a deux arbres vides sous elle, et un nœud qui n'a qu'un enfant en a un.</p>
+          <p class="td-aide">Dessine un petit carré pour chaque enfant absent, comme dans « À retenir ».</p>
+          <div class="td-correction"><p>Les feuilles 1, 4 et 9 en ont 2 chacune, et 5 en a 1 : <b>7</b>, soit un de plus que le nombre de nœuds.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q8" data-lignes="1" data-reponse="13" data-unite="appels|appel">
+          <p class="td-consigne">Appels de <code>taille</code> pour l'arbre 7 ?</p>
+          <p class="td-retour" data-si="6">Il y a aussi les appels sur les arbres vides.</p>
+          <p class="td-retour" data-si="7">Tu as compté les appels sur les arbres vides. Et ceux sur les nœuds ?</p>
+          <p class="td-aide">Dans l'exemple, combien d'appels sur les nœuds, et combien sur les arbres vides ? Et ici ?</p>
+          <div class="td-correction"><p>6 appels sur les nœuds, 7 sur les arbres vides : <b>13</b>.</p></div>
+        </section>
+    <section class="td-q" data-type="courte" id="q8b" data-lignes="1" data-reponse="201" data-unite="appels|appel">
+      <p class="td-consigne">Appels de <code>taille</code> pour 100 nœuds ?</p>
+      <p class="td-retour" data-si="100">Il y a aussi les appels sur les arbres vides : combien sont-ils ?</p>
+      <p class="td-retour" data-si="200">Compare avec l'arbre 7 : 6 nœuds et 7 arbres vides. Avec 100 nœuds, combien d'arbres vides ?</p>
+      <div class="td-correction"><p>100 appels sur les nœuds et 101 sur les arbres vides : <b>201</b> (2n + 1).</p></div>
+    </section>
+      </div>
     </div>
   </div>
 <section class="td-q" data-type="code" id="q13" data-fichier="feuilles.py" data-lignes="7" data-depart-papier="non">
@@ -417,9 +414,8 @@ print(nb_feuilles(arbre7))</pre>
     <p>Même forme que <code>taille</code>, avec un cas de plus : une feuille renvoie 1. Pour un autre nœud, on ne compte pas le nœud lui-même (pas de « 1 + »).</p>
   </div>
 </section>
-    <div class="td-col">
 <section class="td-q" data-type="code" id="q14" data-fichier="appartient.py" data-lignes="7" data-depart-papier="non">
-  <p class="td-consigne">Écris la fonction récursive <code>appartient(a, v)</code>, qui renvoie <code>True</code> si la valeur <code>v</code> est dans l'arbre <code>a</code>, et <code>False</code> sinon. Trois cas : l'arbre vide, la racine, sinon l'un <b>ou</b> l'autre sous-arbre.</p>
+  <p class="td-consigne">Écris la fonction récursive <code>appartient(a, v)</code> : <code>True</code> si <code>v</code> est dans l'arbre <code>a</code>, <code>False</code> sinon. Trois cas : l'arbre vide, la racine, l'un <b>ou</b> l'autre sous-arbre.</p>
   <pre class="td-depart">
 def appartient(a, v):
     ...
