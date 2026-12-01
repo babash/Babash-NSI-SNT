@@ -75,6 +75,7 @@ On ne fait jamais d'essai sur une table de données d'élèves de la base en lig
 | `0009-registre-vacances.sql` (et son inverse) | cible | `base_unique_0009_registre_vacances` | Range le schéma `vacances` et le préfixe `cv_` (Calendrier des vacances, T105) dans le registre. Il reprend la vue de `0006` (Hello GO, appliquée le 17/11 ; ses fichiers sont sur la branche `gardien/t73-registre`). Les numéros `0007` et `0008` sont pris par le compte commun (T101), qui ne touche pas au registre. **Appliqué le 20/11 (15:33).** Mode d'emploi : `calendrier/supabase/LISEZMOI.md`. Le `schema.sql` du socle le contient depuis T132d (le 24/11). |
 | `0007-compte-commun.sql` (v2.3, et son inverse) | cible | `base_unique_0007_compte_commun` | Le compte commun des élèves : 16 tables, 19 fonctions internes, 12 fonctions `commun_` pour `anon`. **En base depuis le 24/11** (collé à la main). L'inverse refuse si `0008` est là, ou si une application s'est branchée. |
 | `0008-enseignants-communs.sql` (et son inverse) | cible | `base_unique_0008_enseignants_communs` | L'espace commun des enseignant·e·s (code de 3 mots et 4 chiffres, gardé en empreinte), les classes communes (code de 4 lettres, lien, QR code) : 5 tables, 8 fonctions internes, 21 fonctions `commun_`. **En base depuis le 24/11.** Inverse : avant celui de `0007`. |
+| `0014-haut-a-gagner.sql` (son inverse et sa vérification) | cible | `base_unique_0014_haut_a_gagner` | **Proposition du 1/12 (T217), pas collée.** Le tee-shirt noir à tête de mort, haut à gagner : un emplacement « Le haut » (genre `tenue`), l'élément `haut:tshirt_tete_de_mort` (trophée de la classe), et la vérification de l'avatar qui refuse un haut du catalogue à qui ne l'a pas. Suppose `0010`. Détail plus bas. |
 | `2026-11-24-retour-avant-socle.sql` | cible | (aucun : pièce du 24/11) | Retrait de la version 1 du compte commun avant `0007` v2.3 (voir plus haut). Ne se relance pas : il s'arrête sans rien modifier sur la base d'aujourd'hui. |
 | `NNNN-…-inverse.sql` | le même | `…_inverse` | Le SQL inverse de chaque migration. |
 | `schema.sql` | un projet neuf | — | Le script complet du socle (0001, 0003, 0005, 0009, puis le compte commun 0007 et 0008), pour la copie d'un·e collègue. Fabriqué par `scripts/supabase_schema.py`. |
@@ -91,6 +92,22 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 4. **`0005`, quand on veut, avant ou après la migration de Court-circuit** (`court_circuit_0001_codes_eleves`, dossier `snt/fichiers/court-circuit/supabase/`). Tant que le schéma `court_circuit` n'existe pas, le registre donne les mêmes lignes qu'avant.
 
 **Aucune page n'est touchée, et il n'y a aucune interruption.** Aucune ligne n'est modifiée : l'export des tables (règle M8) n'est pas nécessaire.
+
+**Les migrations qui attendent le collage**, relues par un Gardien, dans cet ordre (`CLAUDE.md`, § 6 ; place de `0014` décidée le 1/12) : Alien Python `0002`, `0010` (le catalogue), **`0014` (le haut à gagner, T217)**, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. S'y ajoute `0013` (les retours des élèves, T163, sur sa branche). `0014` ne dépend que de `0010` (essayé aussi après `0012`, `0011`, `vacances_0003` et `0013`) ; `0010` n'est pas modifié. En arrière, l'inverse de `0014` passe avant celui de `0010` (qui refuse tant qu'un élément d'un autre fichier est au catalogue).
+
+Autour de `0010` et `0014`, dans l'ordre :
+1. coller `0010`, puis lancer **aussitôt** sa vérification (147 éléments, 9 trophées de la classe). Lancée après `0014`, elle montrerait deux écarts attendus : 148 éléments et 10 trophées de la classe ;
+2. juste avant `0014`, compter en lecture les comptes qui portent déjà ce haut (le chef d'orchestre ; attendu : 0) :
+
+   ```sql
+   select count(*) from commun.comptes where avatar ->> 'haut' = 'tshirt_tete_de_mort';
+   ```
+
+3. coller `0014`, puis lancer `0014-haut-a-gagner-verification.sql` ;
+4. publier **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) ;
+5. alors seulement, offrir le tee-shirt.
+
+Avant le collage de `0014`, rien n'est à publier pour lui : les pages de `main` ne parlent pas du tee-shirt : rien n'y est faux. Entre le collage et la publication de l'étape 4, la page enseignant·e de `main` propose déjà le tee-shirt parmi les trophées à offrir (elle lit le catalogue), et la planque de chaque élève le montre parmi les trophées à gagner, avec l'étiquette brute « haut », sans le dessiner. C'est pourquoi la publication de l'étape 4 suit le collage de près, et on n'offre le tee-shirt qu'après elle.
 
 ## Ce que fait chaque fichier
 
@@ -157,6 +174,26 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 - **Un contrôle à la fin** arrête tout si la vue s'ouvre à `anon` ou à `authenticated`, si elle perd `security_invoker`, ou si une table de `court_circuit` n'y est pas rangée.
 - **L'inverse** rend la vue et les deux commentaires exactement comme `0003` les a créés. Il n'efface rien : les tables de Court-circuit restent, simplement absentes du registre.
 - **Pour la prochaine application :** la même petite migration, avec son schéma et son préfixe (voir « Pour une application » plus bas).
+
+### 0014 : le haut à gagner (proposition du 1/12, T217)
+
+**Ce que ça change**, pour l'enseignant (décision du 1/12 : le tee-shirt noir à tête de mort est un vrai haut à gagner) :
+
+- Le catalogue reçoit un emplacement « Le haut », d'un genre nouveau, `tenue` (le contrôle du genre accepte `objet`, `compagnon` et `tenue`), et un élément : « Tee-shirt noir à tête de mort », famille `classe` (les gimmicks de la classe), accès `haut_fait`, sans prix, sans haut fait associé pour l'instant. Il ne s'achète pas ; il s'offre par « Offrir un trophée » (fonction de `0010`, qui le propose dès lors avec les 9 autres trophées de la classe), et pourra se gagner par un haut fait plus tard.
+- `commun.verifier_avatar` refuse un haut **inscrit au catalogue** (emplacement `haut`) que le compte n'a ni libre ni débloqué. Les hauts absents du catalogue (tee-shirt, maillots, veste…) restent gratuits pour tout avatar. Un haut glissé parmi les objets est refusé, comme avant (l'emplacement `haut` n'est pas un objet).
+- Un compte qui porterait déjà ce haut sans l'avoir reçu retrouve le haut par défaut. On en attend 0 : le comptage en lecture de l'étape 2 (plus haut, « Les migrations qui attendent le collage ») le dit avant le collage. Le collage peut aussi afficher ce nombre (une `NOTICE`), mais l'éditeur SQL ne la montre pas toujours : c'est le comptage qui fait foi. **Règle M8** : à 0, aucune ligne n'est modifiée et l'export des tables est inutile ; s'il donne plus de 0, on ne colle pas et l'enseignant décide (export d'abord, ou non).
+- Les commentaires de `commun.emplacements` (table et genre), de `commun.elements` (le catalogue compte désormais des hauts à gagner), de la fonction et de `commun.comptes.avatar` sont mis à jour.
+- Aucune table, colonne, fonction d'entrée ni droit nouveau. **Données d'élèves nouvelles : aucune** (le motif d'un trophée offert est celui de `0010`).
+
+**Risques acceptés :** l'espace enseignant·e est ouvert à tous (décision du 24/11) : qui en crée un peut offrir ce trophée aux comptes de ses propres classes, le sien compris ; c'est visible au journal de la classe.
+
+**D'ici le collage** (le trou que `0014` ferme) : les hauts ne sont pas vérifiés, et un·e élève pourrait inscrire ce haut à son avatar en écrivant sa requête à la main (`commun_porter`), sans passer par la page, qui ne le propose pas. Le moteur d'avatars de `main` ne le dessine pas, et le moteur 2.3 (T214), qui le dessine, ne se publie qu'après le collage de `0014` (étape 4) : il n'y a donc aucune fenêtre où ce tee-shirt se voit sans avoir été offert. Au pire, un haut sans valeur ni effet, que verraient ses camarades et ses enseignant·e·s, et que `0014` retire au collage.
+
+**Retour en arrière :** `0014-haut-a-gagner-inverse.sql`, refusé dès que le tee-shirt a été offert (rien n'est retiré à un·e élève). Il remet la vérification de `0007` mot pour mot, retire l'élément et l'emplacement, et le contrôle du genre d'avant. Essayé : l'empreinte des métadonnées du schéma `commun` (fonctions, tables, contraintes, commentaires, droits, lignes du catalogue) est identique à celle d'avant `0014`.
+
+**Vérifier :** `0014-haut-a-gagner-verification.sql`, en lecture (11 contrôles, tous « ok » ; le 9e compte 5 commentaires à jour).
+
+**Essai local** (1/12, PostgreSQL 17.11, base reconstruite comme le 25/11 puis `0010`, comptes et classe inventés) : `0014` refusé sans `0010` et relancé ; avant `0014`, un haut à gagner écrit à la main passe (le trou) ; au collage, ce compte revient au haut par défaut (« 1 ») ; ensuite : haut à gagner non reçu refusé, haut hors catalogue accepté, haut glissé dans les objets refusé, tee-shirt offert par « Offrir un trophée » puis accepté, un haut du catalogue libre accepté et, retiré du catalogue, refusé ; inverse refusé après un trophée offert ; puis, le trophée retiré à la main dans l'essai (ligne de `commun.elements_debloques` effacée, haut ôté de l'avatar du compte inventé), inverse appliqué, empreinte identique ; `0014` se recolle.
 
 ## Avant
 
@@ -252,6 +289,7 @@ from unnest(array['snt_nuage', 'alien_join_class', 'gb_connexion' /* … la list
   - on le fabrique avec `python3 scripts/supabase_schema.py` ;
   - `python3 scripts/supabase_schema.py --verifier` dit s'il est à jour ;
   - il change dans le même commit que les migrations.
+- **`0014` n'y est pas** : il suppose `0010` (le catalogue), dont les fichiers relus ne sont pas dans ce dépôt (T132e) et qui n'est donc pas dans `schema.sql`. `0014` y entrera avec `0010`, à sa suite.
 
 ## Pour une application : se servir du compteur
 
