@@ -173,6 +173,13 @@ def main():
             cas(f"un appui inclut « {tx} » : {ntx} ressources, coche « " + chr(0x2713) + " »", compte(page) == ntx
                 and page.text_content(f"#f-type-{tx} .marque") == chr(0x2713), compte(page))
             cas("la légende dit la coche", chr(0x2713) in (page.text_content("#filtres-aide") or ""))
+            aide = page.text_content("#filtres-aide") or ""
+            cas("la légende dit sa portée : les arbres gardent leurs cases", "Programme officiel" in aide and "Notions travaillées" in aide, aide)
+            rond = page.evaluate(f"getComputedStyle(document.querySelector('#f-type-{tx} .marque')).borderRadius")
+            cas("la marque d'un bouton à trois états est ronde", rond.startswith("50%") or rond.endswith("px") and float(rond[:-2]) >= 8, rond)
+            if page.locator(".deplier").count():
+                txt = page.text_content(".deplier") or ""
+                cas("un arbre se déplie par un chevron, pas par « + » ou « − »", txt in (chr(0x25B8), chr(0x25BE)), txt)
             page.locator(f"#f-type-{tx}").click()
             page.wait_for_timeout(300)
             cas(f"deux appuis excluent « {tx} » : {sans_tx} ressources", compte(page) == sans_tx, compte(page))
@@ -216,6 +223,12 @@ def main():
             premier.check()
             page.wait_for_timeout(300)
             cas("arbre du programme : un programme se coche", compte(page) and compte(page) <= len(fiches) and "prog=" in page.url)
+            premier = page.locator(".facette:has(summary:has-text('Programme officiel')) .filtre-case input").first
+            premier.click()
+            page.wait_for_timeout(300)
+            cas("arbre du programme : un second appui décoche (une case, pas trois états)", "prog=" not in page.url and compte(page) == len(fiches), page.url)
+            page.locator(".facette:has(summary:has-text('Programme officiel')) .filtre-case input").first.check()
+            page.wait_for_timeout(300)
             b = page.locator(".facette:has(summary:has-text('Programme officiel')) .deplier").first
             if b.count():
                 b.click()

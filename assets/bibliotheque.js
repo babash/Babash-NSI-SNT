@@ -186,15 +186,17 @@
       '.filtres-aide b { color: var(--td-encre); }',
       '.filtre-cycle { appearance: none; width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit;',
       '  font-size: .9rem; text-align: left; align-items: center; }',
-      '.filtre-cycle .marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem;',
-      '  border: 1.5px solid var(--td-encre); background: var(--td-fond); font: 700 .9rem/1 var(--td-mono); }',
+      /* rond : un bouton à trois états ; les cases des arbres restent carrées */
+      '.filtre-cycle .marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;',
+      '  border: 1.5px solid var(--td-encre); border-radius: 50%; background: var(--td-fond); font: 700 .85rem/1 var(--td-mono); }',
       '.filtre-cycle.etat-avec .marque, .filtre-cycle.etat-sans .marque { background: var(--td-principal-fond); color: var(--td-principal-encre); }',
       '.filtre-cycle.etat-avec .filtre-nom { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }',
       '.filtre-cycle.etat-sans .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }',
       '.filtre-cycle.etat-sans .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }',
       '.filtre-cycle:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }',
       '.puce-sans .filtre-sans { font-weight: 700; }',
-      '@media (pointer: coarse) { .filtre-cycle { min-height: 2.75rem; } .filtre-cycle .marque { width: 1.4rem; height: 1.4rem; } }'
+      '.deplier { font-size: .8rem; }',
+      '@media (pointer: coarse) { .filtre-cycle { min-height: 2.75rem; } .filtre-cycle .marque { width: 1.45rem; height: 1.45rem; } }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -575,7 +577,9 @@
         var ligne = el('div', { class: 'filtre-ligne' });
         if (sous.length) {
           var b = el('button', { type: 'button', class: 'deplier', 'aria-expanded': deplie ? 'true' : 'false',
-                                 'aria-label': (deplie ? 'Replier ' : 'Déplier ') + nom(id) }, deplie ? '−' : '+');
+                                 'aria-label': (deplie ? 'Replier ' : 'Déplier ') + nom(id) },
+            /* T194 : un chevron (▾ déplié, ▸ replié), pour ne pas ressembler au « − » d'une valeur exclue */
+            String.fromCharCode(deplie ? 0x25BE : 0x25B8));
           b.addEventListener('click', function () {
             ouverts[cle] = !deplie;
             rendre();
@@ -603,10 +607,11 @@
 
   function rendreFiltres() {
     O.vider(ui.filtres);
-    /* T192 : le geste ne se devine pas : il est écrit */
+    /* T192, T194 : le geste ne se devine pas : il est écrit, avec sa portée (les arbres gardent leurs cases) */
     ui.filtres.appendChild(el('p', { class: 'filtres-aide', id: 'filtres-aide' }, [
-      'Sur une valeur : ', el('b', null, 'un appui'), ' l\'inclut (' + String.fromCharCode(0x2713) + '), ', el('b', null, 'deux'), ' l\'excluent (« sans »), ',
-      el('b', null, 'trois'), ' la remettent à rien. Au clavier : Espace ou Entrée ; Suppr remet à rien.'
+      'Dans les listes (Type, Niveau, Origine…), sur une valeur ronde : ', el('b', null, 'un appui'), ' l\'inclut (' + String.fromCharCode(0x2713) + '), ',
+      el('b', null, 'deux'), ' l\'excluent (« sans »), ', el('b', null, 'trois'), ' la remettent à rien ; au clavier, Espace ou Entrée, et Suppr remet à rien. ',
+      'Programme officiel et Notions travaillées gardent leurs cases carrées, à cocher.'
     ]));
     var actifs = 0;
     FILTRES.forEach(function (F) {
