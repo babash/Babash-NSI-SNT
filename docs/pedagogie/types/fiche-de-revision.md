@@ -14,7 +14,7 @@
 
 1. **Après le cours**, distribue la fiche imprimée, ou donne son adresse (elle se lit sur téléphone).
 2. **Pendant un TD ou un TP**, l'élève la garde ouverte à côté de son programme, ou posée sur la table.
-3. **Avant un contrôle**, fais faire l'exercice éclair du bas de la fiche. Sa réponse est repliée en ligne, et imprimée à l'envers sur le papier.
+3. **Avant un contrôle**, fais faire l'exercice éclair du bas de la fiche (« Je m'entraîne », quatre questions, pour les arbres binaires, les ABR et la récursivité). Sa réponse est écrite à l'envers en bas de la fiche, à l'écran comme sur papier : rien à déplier.
 
 ## Les règles fondamentales
 
@@ -22,8 +22,9 @@
 |---|---|
 | **Exactement une feuille A4**, pleine | C'est la demande de l'auteur : une fiche complète, qui tient sur une seule feuille à imprimer |
 | **En ligne et en PDF** | Le téléphone et l'imprimante : les deux supports des élèves |
-| **Le plan de la fiche modèle** : l'essentiel, la méthode, les erreurs fréquentes, ce qu'il faut retenir, un exercice éclair | L'élève retrouve la même chose à la même place, d'une fiche à l'autre |
-| **Les erreurs fréquentes sont écrites** | Lire une erreur s'apprend, et les reconnaître d'avance aussi |
+| **Le plan de la fiche modèle** : l'essentiel, la méthode, les erreurs fréquentes s'il y en a, ce qu'il faut retenir, un exercice éclair | L'élève retrouve la même chose à la même place, d'une fiche à l'autre |
+| **Une erreur de Python très fréquente pour la notion est écrite**, avec son message exact ; sinon, la place sert au cœur de la notion (encadré facultatif depuis le 1er décembre 2026) | Lire une erreur s'apprend, et la reconnaître d'avance aussi |
+| **Lue sur papier d'abord** (règle de l'enseignant du 1er décembre 2026) : aucun lien dans le corps, rien à déplier | Un renvoi s'écrit en mots (« voir la fiche des ABR ») : la feuille imprimée se suffit |
 | **Tout le code est exécuté avant publication** | [Vérifié](../regles-universelles.md#41-vérifié--le-code-exécuté-les-faits-contrôlés-les-liens-testés) : aucune erreur dans ce que l'élève recopie |
 | **Lisible imprimée en noir et blanc** | [Règles universelles](../regles-universelles.md#14-imprimable-en-noir-et-blanc-sans-fond-noir-sur-peu-de-pages) |
 | **Le vocabulaire du programme officiel** (« tableau », « p-uplet »), avec le mot de Python à côté | C'est le vocabulaire du bac |
@@ -38,4 +39,4 @@ D'autres fiches du site ont une autre forme, parce qu'elles ont un autre usage :
 
 ## Où on en est
 
-La fiche « Piles et files » a été refaite en novembre 2026 pour tenir exactement sur une feuille. Il est prévu d'associer à chaque fiche un [cours-quiz](cours-quiz.md), un [TD](td.md) et des [exercices de bac](exercices-de-bac.md) sur la même notion.
+La fiche « Piles et files » a été refaite en novembre 2026 pour tenir exactement sur une feuille. Il est prévu d'associer à chaque fiche un [cours-quiz](cours-quiz.md), un [TD](td.md) et des [exercices de bac](exercices-de-bac.md) sur la même notion. Le 1er décembre 2026, les fiches des arbres binaires, des ABR et de la récursivité ont été refaites pour le papier : la méthode des contours pour les parcours, l'insertion pas à pas, la pile d'appels dessinée, sans encadré d'erreurs, et « Je m'entraîne » à la fin ; dans la bibliothèque, elles renvoient (« voir aussi ») au cours-quiz, au TD des arbres et au TD type bac de leur notion. Le même jour, la réponse de l'exercice des 22 fiches est passée à l'envers en bas de la fiche, à l'écran comme sur papier.
