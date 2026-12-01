@@ -2,7 +2,7 @@
    Les annales du bac NSI par notion (T116) : pour chaque chapitre
    des fiches de révision, les exercices de bac qui le travaillent,
    avec le lien direct vers le sujet officiel (PDF) et le corrigé.
-   Filtres par chapitre, année, centre et corrigé ; une vue
+   Filtres par chapitre, année, région et corrigé ; un histogramme (T189) ; une vue
    imprimable (?vue=imprimer), avec un QR code par sujet, pour
    préparer un TD « type bac ».
 
@@ -31,7 +31,11 @@
   var classement = null;     // notions-par-exercice.json
   var annales = null;
 
-  var etat = { q: '', chapitre: [], annee: [], centre: [], corrige: false, tri: 'recent', vue: 'liste', nombre: PAR_PAGE };
+  var etat = { q: '', chapitre: [], annee: [], region: [], corrige: false, tri: 'recent', vue: 'liste', nombre: PAR_PAGE, mesure: 'nombre' };
+  var H = window.AnnalesHistogramme || null;   // T189 : l'histogramme (assets/annales-histogramme.js)
+
+  /* La région d'un sujet : son centre sans la précision entre parenthèses ; les sujets zéro à part (T189) */
+  function regionDe(s) { return H ? H.region(s.centre) : (s.centre || '?'); }
   var ui = {};
 
   var TRIS = [
@@ -188,7 +192,10 @@
     etat.q = p.get('q') || '';
     etat.chapitre = plusieurs('chapitre');
     etat.annee = plusieurs('annee');
-    etat.centre = plusieurs('centre');
+    /* T189 : le filtre « centre » devient « région » ; une ancienne adresse ?centre=… garde son sens */
+    etat.region = plusieurs('region').concat(plusieurs('centre').map(function (c) { return H ? H.region(c) : c; }))
+      .filter(function (x, i, t) { return t.indexOf(x) === i; });
+    etat.mesure = p.get('mesure') === 'part' ? 'part' : 'nombre';
     etat.corrige = p.get('corrige') === '1';
     etat.tri = TRIS.some(function (t) { return t.id === p.get('tri'); }) ? p.get('tri') : 'recent';
     etat.vue = p.get('vue') === 'imprimer' ? 'imprimer' : 'liste';
@@ -197,11 +204,12 @@
   function ecrireAdresse() {
     try {
       var u = new URL(location.href);
-      ['q', 'chapitre', 'annee', 'centre', 'corrige', 'tri', 'vue'].forEach(function (k) { u.searchParams.delete(k); });
+      ['q', 'chapitre', 'annee', 'centre', 'region', 'corrige', 'tri', 'vue', 'mesure'].forEach(function (k) { u.searchParams.delete(k); });
       if (etat.q) u.searchParams.set('q', etat.q);
       if (etat.chapitre.length) u.searchParams.set('chapitre', etat.chapitre.join(','));
       if (etat.annee.length) u.searchParams.set('annee', etat.annee.join(','));
-      if (etat.centre.length) u.searchParams.set('centre', etat.centre.join(','));
+      if (etat.region.length) u.searchParams.set('region', etat.region.join(','));
+      if (etat.mesure === 'part') u.searchParams.set('mesure', 'part');
       if (etat.corrige) u.searchParams.set('corrige', '1');
       if (etat.tri !== 'recent') u.searchParams.set('tri', etat.tri);
       if (etat.vue === 'imprimer') u.searchParams.set('vue', 'imprimer');
@@ -228,24 +236,26 @@
       texte: function (v) { return v; }
     },
     {
-      id: 'centre', nom: 'Centre d\'examen',
-      valeurs: function (x) { return [x.sujet.centre || '?']; },
+      id: 'region', nom: 'Région (centre d\'examen)',
+      valeurs: function (x) { return [regionDe(x.sujet)]; },
       liste: function () {
-        return unique(exercices.map(function (x) { return x.sujet.centre || '?'; }))
-          .sort(function (a, b) { return normal(a).localeCompare(normal(b), 'fr'); });
+        var t = unique(exercices.map(function (x) { return regionDe(x.sujet); }));
+        return H ? H.trierRegions(t) : t.sort();
       },
-      texte: function (v) { return v; }
+      texte: function (v) { return v; },
+      aide: 'Les sujets de remplacement, de candidats libres ou d\'un groupe de centres comptent dans leur région ; les sujets zéro sont à part.'
     }
   ];
 
   function passe(x, sauf) {
+    sauf = [].concat(sauf || []);
     if (etat.q) {
       var mots = normal(etat.q).split(/\s+/).filter(Boolean);
       if (!mots.every(function (m) { return x.texte.indexOf(m) >= 0; })) return false;
     }
-    if (etat.corrige && sauf !== 'corrige' && !x.corriges.length) return false;
+    if (etat.corrige && sauf.indexOf('corrige') < 0 && !x.corriges.length) return false;
     return FACETTES.every(function (F) {
-      if (F.id === sauf || !etat[F.id].length) return true;
+      if (sauf.indexOf(F.id) >= 0 || !etat[F.id].length) return true;
       var v = F.valeurs(x);
       return etat[F.id].some(function (c) { return v.indexOf(c) >= 0; });
     });
@@ -303,7 +313,7 @@
         rendre();
       })))
     ]));
-    var actifs = etat.chapitre.length + etat.annee.length + etat.centre.length + (etat.corrige ? 1 : 0);
+    var actifs = etat.chapitre.length + etat.annee.length + etat.region.length + (etat.corrige ? 1 : 0);
     ui.nbFiltres.textContent = actifs ? '(' + actifs + ')' : '';
   }
 
@@ -416,7 +426,7 @@
     if (p.childNodes.length > 1) {
       var tout = el('button', { type: 'button', class: 'lien-bouton' }, 'Tout effacer');
       tout.addEventListener('click', function () {
-        etat.q = ''; etat.chapitre = []; etat.annee = []; etat.centre = []; etat.corrige = false; etat.nombre = PAR_PAGE;
+        etat.q = ''; etat.chapitre = []; etat.annee = []; etat.region = []; etat.corrige = false; etat.nombre = PAR_PAGE;
         if (ui.recherche) ui.recherche.input.value = '';
         ecrireAdresse(); rendre();
       });
@@ -427,7 +437,7 @@
 
   function barreOutils(n) {
     var barre = el('div', { class: 'outils-resultats' });
-    barre.appendChild(el('p', { class: 'compte', 'aria-live': 'polite' }, O.pluriel(n, 'exercice', 'exercices')));
+    barre.appendChild(el('p', { class: 'compte', id: 'compte-exercices', tabindex: '-1', 'aria-live': 'polite' }, O.pluriel(n, 'exercice', 'exercices')));
     var sel = el('select', { id: 'tri' });
     TRIS.forEach(function (t) { sel.appendChild(el('option', { value: t.id, selected: t.id === etat.tri ? true : null }, t.nom)); });
     sel.addEventListener('change', function () { etat.tri = sel.value; ecrireAdresse(); rendre(); });
@@ -477,7 +487,7 @@
     var morceaux = [];
     if (etat.chapitre.length) morceaux.push(etat.chapitre.map(texteFiltre).join(', '));
     if (etat.annee.length) morceaux.push(etat.annee.join(', '));
-    if (etat.centre.length) morceaux.push(etat.centre.join(', '));
+    if (etat.region.length) morceaux.push(etat.region.join(', '));
     if (etat.q) morceaux.push('« ' + etat.q + ' »');
     return morceaux.length ? morceaux.join(' · ') : 'tous les chapitres';
   }
@@ -530,6 +540,60 @@
     return feuille;
   }
 
+  /* ── L'histogramme (T189) ───────────────────────────────────── */
+
+  /* Après un changement fait dans le graphique, le focus revient à l'élément qui l'a fait */
+  function rendreEtGarder(id) {
+    ecrireAdresse();
+    rendre();
+    var x = id && document.getElementById(id);
+    if (x) x.focus();
+  }
+
+  function sourceHisto() {
+    var ex = (classement && classement.exercices) || {};
+    var verifies = Object.keys(ex).filter(function (k) { return ex[k] && ex[k].verifie === true; }).length;
+    return 'Données : l\'inventaire des sujets de l\'épreuve écrite (donnees/annales/annales-bac-nsi.json, liens vérifiés le '
+      + dateFr(annales && annales.verifie_le) + ') et le classement des exercices par chapitre (version du '
+      + dateFr(classement && classement.version) + ' ; ' + verifies + ' exercices sur ' + exercices.length
+      + ' vérifiés à la main, les autres classés automatiquement). Un sujet zéro compte à l\'année de son format. '
+      + 'En 2021 et 2022, un sujet avait 5 exercices (le ou la candidate en traitait 3), puis 3 depuis 2023 : '
+      + '« Part de l\'année » compare mieux les années.';
+  }
+
+  function histogramme() {
+    if (!H || !chapitres.length || !exercices.length) return null;
+    var F = FACETTES[0];
+    var montres = etat.chapitre.length ? etat.chapitre.slice() : chapitres.map(function (c) { return c.id; }).concat(A_CLASSER);
+    var base = exercices.filter(function (x) { return passe(x, ['chapitre', 'annee']); });
+    var nombres = H.compter(exercices, base, montres, F.valeurs, etat.region);
+    return H.dessiner({
+      el: el, nombres: nombres, mesure: etat.mesure,
+      chapitres: F.liste().map(function (id) { return { id: id, titre: texteFiltre(id) }; }),
+      choixChapitre: etat.chapitre.length === 1 ? etat.chapitre[0] : etat.chapitre.length ? '*' : '',
+      regions: FACETTES[2].liste(), regionsChoisies: etat.region, anneesChoisies: etat.annee,
+      texteChapitre: texteFiltre, source: sourceHisto(),
+      surChapitre: function (id) { etat.chapitre = id ? [id] : []; etat.nombre = PAR_PAGE; rendreEtGarder('histo-chapitre'); },
+      surRegion: function (r) { etat.region = r ? [r] : []; etat.nombre = PAR_PAGE; rendreEtGarder('histo-region'); },
+      surMesure: function (m) {
+        etat.mesure = m;
+        ecrireAdresse();
+        rendre();
+        var b = document.querySelector('.histo-mesure [aria-pressed="true"]');
+        if (b) b.focus();
+      },
+      surBarre: function (id, a) {
+        var deja = etat.chapitre.length === 1 && etat.chapitre[0] === id && etat.annee.length === 1 && etat.annee[0] === String(a);
+        etat.chapitre = [id];
+        etat.annee = deja ? [] : [String(a)];
+        etat.nombre = PAR_PAGE;
+        rendreEtGarder('compte-exercices');
+        var c = document.getElementById('compte-exercices');
+        if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' });
+      }
+    });
+  }
+
   /* ── Rendu ──────────────────────────────────────────────────── */
 
   function rendre() {
@@ -541,6 +605,8 @@
       ui.main.appendChild(vueImprimable(liste));
       return;
     }
+    var histo = histogramme();
+    if (histo) ui.main.appendChild(histo);
     ui.main.appendChild(barreOutils(liste.length));
     var p = puces();
     if (p) ui.main.appendChild(p);

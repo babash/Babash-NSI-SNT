@@ -7,6 +7,7 @@ Inventaire (tâche T104, 20/11/2026) des sujets de l'épreuve écrite de termina
   `epreuve_ecrite.index_par_notion` donne, pour une notion, la liste des exercices (`<id du sujet>#<n° de l'exercice>`) : c'est l'entrée pour construire une feuille « comme au bac ».
 - `outils/` : `donnees_brutes.py` (la saisie), `construire_annales.py` (produit le JSON), `verifier_liens.py` (teste les liens).
 - `MISE-A-JOUR.md` : la procédure de chaque 1er août et 1er janvier.
+- L'histogramme de la page des annales (T189, `assets/annales-histogramme.js`) compte les exercices par année, par chapitre et par région à partir de ces fichiers, sans rien écrire en dur. La région d'un sujet est son centre sans la précision entre parenthèses (« Métropole (remplacement) » est en Métropole) ; les sujets zéro forment « Sujets zéro ». `python3 scripts/annales_histogramme.py` donne les mêmes nombres (années, sujets et exercices par année et par région, années sans sujet) ; `node scripts/tests/test_annales_histogramme.js` vérifie que les deux calculs concordent.
 
 Les notions sont celles de `donnees/referentiels/notions.json` ; les thèmes du programme sont `nsi-tle-2019.<thème>`. Ce dossier n'est lu par aucun script du site :
 `scripts/valider_donnees.py` ne le contrôle pas.
