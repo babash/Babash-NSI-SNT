@@ -339,19 +339,27 @@
     return t === 'pertinence' && !pertinenceUtile() ? 'titre' : t;
   }
 
-  /* À pertinence égale, une ressource de l'enseignant passe devant une ressource d'ailleurs (CLAUDE.md, § 4,
-     « Séquences et mise en avant ») ; exceptions par niveau : ces ressources d'ailleurs sont mises en avant
-     dans ce niveau, quand on le choisit dans le filtre « Niveau » (ou, sans ce filtre, quand la fiche le porte). */
+  /* T218, décisions de l'enseignant du 1/12 : ses ressources et celles de ses collègues reçoivent un léger bonus
+     de pertinence (BONUS, sur le poids seulement : le nombre de critères satisfaits reste premier, et une ressource
+     d'ailleurs très ciblée peut encore passer devant), et passent d'abord à égalité.
+     Exceptions par niveau (CLAUDE.md, § 4, « Séquences et mise en avant », comme dans la vitrine) : ces ressources
+     d'ailleurs sont traitées comme celles de l'enseignant, au niveau concerné seulement, c'est-à-dire quand ce niveau
+     est choisi dans le filtre « Niveau ». Liste tenue à la main, d'après CLAUDE.md, § 4 : à changer avec lui.
+     scripts/tests/test_bibliotheque.py (comparer_vitrine) la compare à donnees/vitrine.json : une ressource d'ailleurs
+     placée dans une section du programme de l'onglet d'un niveau doit être ici, et une exception d'ici ne doit pas
+     y être seulement au second plan (« Ailleurs sur le web », « Sites ressources ») ; ZType, sans programme, n'est
+     pas dans la vitrine. */
+  var BONUS = 1.25;
+  var NOTRES = ['ma-creation', 'collegue'];
   var MISES_EN_AVANT = {
     terminale: ['terminus-jeu-commandes', 'cybercase'],
     seconde: ['compute-it-python', 'ztype'],
     premiere: ['algorea-preparation']
   };
 
-  function avant(f) {
-    if (f.origine === 'ma-creation') return 0;
-    var niv = filtreActif('niv') ? etat.filtres.niv : (f.niveaux || []);
-    return niv.some(function (n) { return (MISES_EN_AVANT[n] || []).indexOf(f.id) >= 0; }) ? 0 : 1;
+  function notre(f) {
+    if (NOTRES.indexOf(f.origine) >= 0) return true;
+    return (etat.filtres.niv || []).some(function (n) { return (MISES_EN_AVANT[n] || []).indexOf(f.id) >= 0; });
   }
 
   /* Les ressources à afficher, dans l'ordre */
@@ -366,13 +374,15 @@
       if (resultat) resultat.brut.resultats.forEach(function (r) { max = Math.max(max, r.score); });
       liste.forEach(function (f) {
         var r = resultat && resultat.parId[f.id];
-        cles[f.id] = pertinence.cle(f, etat.filtres, r ? { couverture: r.couverture, score: r.score, max: max } : null);
+        cles[f.id] = pertinence.cle(f, etat.filtres, r ? { couverture: r.couverture, score: r.score, max: max } : null,
+                                    notre(f) ? BONUS : 1);
       });
     }
     var cmp = {
-      /* T218 : critères satisfaits, puis poids (R.Pertinence), puis l'enseignant d'abord, puis le titre */
+      /* T218 : critères satisfaits, puis poids (R.Pertinence, avec le bonus), puis l'enseignant et ses collègues
+         d'abord, puis le titre */
       pertinence: function (a, b) {
-        return R.comparerCles(cles[a.id], cles[b.id]) || avant(a) - avant(b) || cmp.titre(a, b);
+        return R.comparerCles(cles[a.id], cles[b.id]) || (notre(b) ? 1 : 0) - (notre(a) ? 1 : 0) || cmp.titre(a, b);
       },
       titre: function (a, b) { return R.normaliser(a.titre).localeCompare(R.normaliser(b.titre)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); },
       recent: function (a, b) { return String((b.dates || {}).ajout || '').localeCompare(String((a.dates || {}).ajout || '')) || cmp.titre(a, b); },

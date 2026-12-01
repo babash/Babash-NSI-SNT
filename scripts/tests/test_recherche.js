@@ -163,6 +163,20 @@ console.log('Pertinence des filtres (T218)');
     ordre({ niv: ['terminale'] }, tx)[0] === 'c-deux-niv', ordre({ niv: ['terminale'] }, tx).join());
   cas('un mot trouvé compte comme un critère satisfait',
     P.cle(F[1], { niv: ['terminale'] }, { couverture: 1, score: 0.1, max: 8 }).nombre === 2);
+  const sansB = P.cle(F[1], { notion: ['abr'] }), avecB = P.cle(F[1], { notion: ['abr'] }, null, 1.25);
+  cas('bonus : multiplie le poids (×1,25), jamais le nombre de critères',
+    avecB.nombre === sansB.nombre && Math.abs(avecB.valeur - 1.25 * sansB.valeur) < 1e-12);
+  cas('bonus : une fiche bien plus ciblée passe encore devant une fiche avec bonus (« a-rare » sans, « b-large » avec)',
+    R.comparerCles(P.cle(F[0], { notion: ['abr'] }), avecB) < 0);
+  cas('bonus : il départage deux fiches proches (« c-deux-niv » avec bonus passe devant « a-rare » sans, sur Terminale + ABR)',
+    R.comparerCles(P.cle(F[2], { niv: ['terminale'], notion: ['abr'] }, null, 1.25), P.cle(F[0], { niv: ['terminale'], notion: ['abr'] })) < 0);
+  let violB = [];
+  valeurs.forEach(a => valeurs.forEach(b => {
+    const ch = {}; [a, b].forEach(([k, v]) => { ch[k] = (ch[k] || []).concat(ch[k] && ch[k].includes(v) ? [] : [v]); });
+    const cles = F.map((f, i) => [f.id, P.cle(f, ch, null, i % 2 ? 1.25 : 1)]);
+    cles.forEach(([i, x]) => cles.forEach(([j, y]) => { if (x.nombre > y.nombre && R.comparerCles(x, y) > 0) violB.push(i + '/' + j); }));
+  }));
+  cas('propriété avec bonus : plus de critères satisfaits ne fait jamais descendre', !violB.length, violB.slice(0, 5).join(' '));
   const th = new R.Thesaurus(notions);
   const feuilleTest = R.feuilles(['donnees.arbre', 'donnees.arbre.abr', 'algo.parcours'], id => th.ascendance(id));
   cas('valeurs propres : « arbres » et « ABR » comptent pour une', feuilleTest.join() === 'donnees.arbre.abr,algo.parcours', feuilleTest.join());

@@ -679,7 +679,8 @@
      - tf : un critère pèse plus dans une fiche qui porte peu de valeurs du même filtre, 1 / racine(n), n ses
        valeurs propres de ce filtre (sans les notions plus larges qu'elle hérite : « arbres » et « ABR » font 1) ;
      - la clé de tri : d'abord le nombre de critères satisfaits (mots trouvés compris), puis le poids, ramené
-       entre 0 et 1 pour les filtres comme pour le texte, puis le départage de la page (jamais un score affiché).
+       entre 0 et 1 pour les filtres comme pour le texte et multiplié par le bonus que donne la page, puis le
+       départage de la page (jamais un score affiché).
      Pur calcul : la page donne les filtres (id, valeurs d'une fiche, valeurs propres) ; une autre entrée de
      recherche (les notions du bac, T171) s'y branche en ajoutant un filtre. */
   function Pertinence(fiches, filtres) {
@@ -720,13 +721,13 @@
     return out;
   };
 
-  /* La clé de tri d'une fiche : texte = { couverture, score, max } (le résultat de chercher) ou null */
-  Pertinence.prototype.cle = function (f, choisis, texte) {
+  /* La clé de tri d'une fiche : texte = { couverture, score, max } (le résultat de chercher) ou null ;
+     bonus multiplie le poids seulement (décision du 1/12 : 1,25 pour les ressources de l'enseignant et de ses
+     collègues), jamais le nombre de critères satisfaits */
+  Pertinence.prototype.cle = function (f, choisis, texte, bonus) {
     var n = this.noter(f, choisis);
-    return {
-      nombre: n.nombre + (texte ? texte.couverture : 0),
-      valeur: (n.maximum ? n.poids / n.maximum : 0) + (texte && texte.max > 0 ? texte.score / texte.max : 0)
-    };
+    var valeur = (n.maximum ? n.poids / n.maximum : 0) + (texte && texte.max > 0 ? texte.score / texte.max : 0);
+    return { nombre: n.nombre + (texte ? texte.couverture : 0), valeur: valeur * (bonus || 1) };
   };
 
   /* Comparer deux clés : plus de critères, puis plus de poids ; 0 à égalité (à 1e-9 près), pour le départage */
