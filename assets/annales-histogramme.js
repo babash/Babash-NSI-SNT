@@ -81,85 +81,7 @@
 
   function part(n, sur) { return sur ? Math.round(100 * n / sur) : 0; }
 
-  /* ── Le style (provisoire) ──────────────────────────────────── */
-
-  var STYLE = [
-    '.histo { margin: 0 0 1.4rem; padding: .8rem .9rem 1rem; border: var(--td-trait-ep, 2px) solid var(--td-encre); background: var(--td-fond); }',
-    '.histo h2 { margin: 0 0 .3rem; font: 400 1.25rem/1.15 var(--td-titres); text-transform: uppercase; letter-spacing: .03em; }',
-    '.histo-reglages { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; margin: .5rem 0 .7rem; }',
-    '.histo-reglages label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; font-weight: 700; min-width: 0; max-width: 100%; }',
-    '.histo-reglages select { font: inherit; font-weight: 400; font-size: .95rem; padding: .3rem .4rem; min-height: 2.2rem; width: 100%; max-width: 22rem;',
-    '  border: 1px solid var(--td-encre); background: var(--td-fond); color: var(--td-encre); }',
-    '.histo-reglages .histo-mesure { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; font-weight: 700; }',
-    '.histo-resume { margin: .2rem 0 .6rem; font-size: .95rem; }',
-    '.histo-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .9rem 1.1rem; margin: 0; padding: 0; list-style: none; }',
-    '.histo-panneau { margin: 0; min-width: 0; }',
-    '.histo-panneau h3 { margin: 0 0 .1rem; font-size: .95rem; line-height: 1.25; }',
-    '.histo-panneau h3 button { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--td-accent);',
-    '  text-align: left; text-decoration: underline; text-underline-offset: 2px; }',
-    '.histo-panneau h3 .nb { font-weight: 400; color: var(--td-encre-douce); text-decoration: none; }',
-    '.histo svg { display: block; width: 100%; height: auto; overflow: visible; }',
-    '.histo .barre { fill: var(--td-accent); }',
-    '.histo .barre-choisie { fill: var(--td-principal-fond); stroke: var(--td-neon-2); stroke-width: 2; }',
-    '.histo .barre-annee { fill: none; stroke: var(--td-trait); stroke-width: 1; stroke-dasharray: 3 2; }',
-    '.histo .axe { stroke: var(--td-encre); stroke-width: 1; }',
-    '.histo .val { fill: var(--td-encre); font: 700 12.5px var(--td-texte); }',
-    '.histo .an { fill: var(--td-encre); font: 400 12.5px var(--td-mono); }',
-    '.histo .sur { fill: var(--td-encre-douce); font: 400 12.5px var(--td-texte); }',
-    '.histo .sans { fill: var(--td-encre-douce); font: 400 12.5px var(--td-texte); }',
-    '.histo .cible { fill: transparent; cursor: pointer; }',
-    '.histo .cible:hover + .barre, .histo .cible:focus + .barre { stroke: var(--td-neon-1); stroke-width: 3; }',
-    '.histo g[role="button"]:focus { outline: none; }',
-    '.histo g[role="button"]:focus .cible { stroke: var(--td-focus); stroke-width: 3; }',
-    '.histo-legende { margin: .6rem 0 0; font-size: .85rem; color: var(--td-encre-douce); }',
-    '.histo-empile { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-start; }',
-    '.histo-empile-dessin { flex: 1 1 22rem; min-width: 0; }',
-    '.histo-cles { flex: 1 1 15rem; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }',
-    '.histo-cle span { min-width: 0; overflow-wrap: anywhere; }',
-    '.histo-cle { display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 2.1rem; padding: .15rem .2rem; margin: 0;',
-    '  appearance: none; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: .88rem; color: var(--td-encre); }',
-    '.histo .histo-cle svg { flex: none; width: 22px; height: 16px; }',
-    '.histo-cle-titre { text-decoration: underline; text-underline-offset: 2px; }',
-    '.histo-cle .nb { white-space: nowrap; }',
-    '.histo-cle .nb { color: var(--td-encre-douce); font: 400 .78rem var(--td-mono); }',
-    '.histo-cle:hover, .histo-cle:focus-visible { outline: 2px solid var(--td-focus); outline-offset: 1px; }',
-    '.histo .motif-fond { fill: var(--td-fond); }',
-    '.histo .motif-plein { fill: var(--td-accent); }',
-    '.histo .motif-trait { stroke: var(--td-encre); stroke-width: 1.6; fill: none; }',
-    '.histo .motif-trait.fin { stroke-width: 1.1; }',
-    '.histo .motif-point { fill: var(--td-encre); }',
-    '.histo .motif-pale { fill: var(--td-panneau-2); }',
-    '.histo .seg-fond { stroke: var(--td-encre); stroke-width: 1; }',
-    '.histo .seg-etiquette { fill: var(--td-fond); stroke: var(--td-encre); stroke-width: .6; }',
-    '.histo .seg-val { fill: var(--td-encre); font: 700 12.5px var(--td-texte); }',
-    '.histo-motifs { position: absolute; width: 0; height: 0; overflow: hidden; }',
-    '.histo .seg { cursor: pointer; outline: none; }',
-    '.histo .seg:hover .seg-fond, .histo .seg:focus .seg-fond { stroke: var(--td-focus); stroke-width: 3; }',
-    '.histo-chaque { margin-top: 1rem; }',
-    '.histo-chaque > summary { font-weight: 700; }',
-    '@media (pointer: coarse) { .histo-cle { min-height: 2.75rem; } }',
-    '.histo-source { margin: .4rem 0 0; font-size: .82rem; color: var(--td-encre-douce); }',
-    '.histo-vide { margin: .6rem 0; padding: .6rem .8rem; border: 1px dashed var(--td-trait); font-style: italic; }',
-    '.histo details { margin-top: .7rem; }',
-    '.histo details > summary { cursor: pointer; font-size: .92rem; width: max-content; max-width: 100%; }',
-    '.histo-tableau-cadre { overflow-x: auto; max-width: 100%; margin-top: .4rem; }',
-    '.histo table { border-collapse: collapse; font-size: .85rem; }',
-    '.histo th, .histo td { border: 1px solid var(--td-trait); padding: .2rem .4rem; text-align: right; }',
-    '.histo th[scope="row"] { text-align: left; font-weight: 400; }',
-    '.histo td button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--td-accent); text-decoration: underline; cursor: pointer; }',
-    '@media print { .histo { break-inside: avoid; } .histo-reglages, .histo details { display: none !important; }',
-    '  .histo .motif-plein { fill: #555555; }',
-    '  .histo .barre { fill: #555555; } .histo .barre-choisie { fill: #000000; } .histo-panneau { break-inside: avoid; } }'
-  ].join('\n');
-
-  function injecterStyle() {
-    var d = global.document;
-    if (!d || d.getElementById('histo-style')) return;
-    var s = d.createElement('style');
-    s.id = 'histo-style';
-    s.textContent = STYLE;
-    d.head.appendChild(s);
-  }
+  /* Le style : assets/style.css, § 8 bis « Annales : l'histogramme » (T207). */
 
   function svg(tag, attrs, texte) {
     var n = global.document.createElementNS(SVG, tag);
@@ -415,7 +337,6 @@
      regionsChoisies, choixChapitre (id ou ''), anneesChoisies, texteChapitre(id), source,
      surChapitre(id), surRegion(nom), surMesure(m), surBarre(id, annee) } */
   function dessiner(o) {
-    injecterStyle();
     var el = o.el, N = o.nombres;
     var bloc = el('section', { class: 'histo', 'aria-labelledby': 'histo-titre', 'data-total': String(N.total) });
     bloc.appendChild(el('h2', { id: 'histo-titre' }, 'Les chapitres au bac, année par année'));
