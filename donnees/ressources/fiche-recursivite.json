@@ -4,7 +4,7 @@
   "titre": "La récursivité",
   "accroche": "Fiche de révision : cas de base, appel sur un problème plus petit, pile d'appels, trace, prévoir les affichages, comparaison avec une boucle, et deux appels sur un arbre binaire.",
   "resume": "Fiche A4 : fonction récursive : cas de base, appel sur un problème plus petit, pile d'appels, trace, prévoir les affichages, récursif ou boucle, RecursionError ; deux appels sur un arbre binaire.",
-  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, des exemples de code avec leur affichage, la trace de la factorielle, les erreurs fréquentes, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la fonction récursive (cas de base, appel sur un problème plus petit), la factorielle avec sa trace (descente puis remontée), la pile d'appels, la prévision des affichages (le `print` avant ou après l'appel), le même calcul avec une boucle, les deux appels d'une fonction sur un arbre binaire (taille et arbre des appels), et les erreurs fréquentes : `RecursionError`, `return` oublié, sortie du domaine.\n« Je m'entraîne » : une fonction à lire, puis quatre questions numérotées (valeur renvoyée, ce qu'elle calcule, cas de base, affichage quand le `print` est après l'appel). Les réponses sont repliées en ligne et imprimées à l'envers en bas de page.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
+  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, des exemples de code avec leur affichage, la factorielle avec sa trace et la pile d'appels dessinée, pourquoi la fonction s'arrête, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la fonction récursive (cas de base, appel sur un problème plus petit), la factorielle avec sa trace (descente puis remontée) et la pile d'appels dessinée, pourquoi elle s'arrête (la terminaison ; `RecursionError` quand l'appel ne se rapproche pas du cas de base, avec `fact(-1)`), la prévision des affichages (le `print` avant l'appel), le même calcul avec une boucle, et les deux appels d'une fonction sur un arbre binaire (taille, arbre des appels, 2n + 1 appels pour n nœuds).\n« Je m'entraîne » : une fonction à lire, puis quatre questions numérotées (valeur renvoyée, ce qu'elle calcule, cas de base, affichage quand le `print` est après l'appel). Leurs réponses sont écrites à l'envers en bas de la fiche, à l'écran comme sur papier.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
   "objectif": "Écrire une fonction récursive, suivre ses appels et justifier qu'elle se termine.",
   "enseignements": ["nsi"],
   "niveaux": ["terminale"],
@@ -22,7 +22,7 @@
     "travaillees": ["prog.recursivite", "algo.correction"],
     "prerequises": ["prog.fonction", "prog.condition", "prog.boucle.bornee"]
   },
-  "mots_cles": ["récursivité", "récursif", "fonction récursive", "cas de base", "appel récursif", "pile d'appels", "factorielle", "RecursionError", "terminaison", "fiche de révision", "A4"],
+  "mots_cles": ["récursivité", "récursif", "fonction récursive", "cas de base", "appel récursif", "pile d'appels", "factorielle", "RecursionError", "terminaison", "arbre des appels", "fiche de révision", "A4"],
   "liees": [
     { "ressource": "fiche-arbres-python", "relation": "voir-aussi" },
     { "ressource": "fiche-abr", "relation": "voir-aussi" },
@@ -36,11 +36,12 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-18",
-    "modification": "2026-11-30"
+    "modification": "2026-12-01"
   },
   "notes": [
     { "date": "2026-11-18", "texte": "Ajoutée d'après la refonte de FichesNSI (T83, 22 fiches) : contenu lu dans content/recursivite.md ; adresses vérifiées dans la branche gh-pages du dépôt." },
-    { "date": "2026-11-30", "texte": "Mise à jour d'après content/recursivite.md du dépôt fiches-nsi (main cac4759) : l'exemple sur un tableau est remplacé par « Récursif ou boucle » et par un exemple sur un arbre (deux appels, arbre des appels) ; section « Je m'entraîne » (une fonction à lire, 4 questions, réponses repliées) à la place de l'exercice éclair ; prérequis « Tableaux et listes Python » retiré, « Boucle bornée » ajouté ; liens vers le cours-quiz et le TD type bac." }
+    { "date": "2026-11-30", "texte": "Mise à jour d'après content/recursivite.md du dépôt fiches-nsi (main cac4759) : l'exemple sur un tableau est remplacé par « Récursif ou boucle » et par un exemple sur un arbre (deux appels, arbre des appels) ; section « Je m'entraîne » (une fonction à lire, 4 questions, réponses repliées) à la place de l'exercice éclair ; prérequis « Tableaux et listes Python » retiré, « Boucle bornée » ajouté ; liens vers le cours-quiz et le TD type bac." },
+    { "date": "2026-12-01", "texte": "Mise à jour d'après content/recursivite.md du dépôt fiches-nsi (main 88a01bb, publié le 01/12 vers 05 h 54, heure de Mayotte) : fiche refaite pour le papier ; plus d'encadré d'erreurs ni de lien dans le corps ; réponses écrites à l'envers en bas de la fiche." }
   ],
   "documents": [
     {
