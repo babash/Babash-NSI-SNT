@@ -2,9 +2,9 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "fiche-arbres-python",
   "titre": "Les arbres binaires",
-  "accroche": "Fiche de révision : la définition récursive d'un arbre binaire, son vocabulaire, la taille et la hauteur récursives, les quatre parcours, l'ABR en bref et quatre automatismes corrigés.",
+  "accroche": "Fiche de révision : définition récursive, vocabulaire, taille et hauteur récursives, les quatre parcours (méthode des contours), l'ABR en bref et quatre automatismes corrigés.",
   "resume": "Fiche A4 : définition récursive, vocabulaire sur un arbre dessiné (racine, feuille, sous-arbres, taille, hauteur, profondeur), taille et hauteur récursives déroulées, les quatre parcours, l'ABR en bref, quatre automatismes corrigés.",
-  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, le vocabulaire lu sur un arbre dessiné, un exemple de code avec le déroulé de la taille et de la hauteur dans un tableau, les quatre parcours, l'ABR en bref, les erreurs fréquentes, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la définition récursive d'un arbre binaire (vide, ou un nœud et deux sous-arbres), le vocabulaire (racine, feuille, nœud interne, sous-arbre, profondeur, taille, hauteur et sa convention, encadrement de la hauteur), un arbre binaire en Python, le calcul récursif de la taille et de la hauteur sur un même patron, les parcours préfixe, infixe, suffixe et en largeur sur le même arbre, et l'ABR en bref (le code est dans la fiche des ABR). Elle rappelle aussi les formes des sujets du bac (« fils », « SAG », « SAD », « étiquette »).\n« Je m'entraîne » : quatre automatismes numérotés sur un ABR dessiné (hauteur, parcours préfixe, place d'une clé, propriété d'un ABR). Les réponses sont repliées en ligne et imprimées à l'envers en bas de page.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
+  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, le vocabulaire lu sur un arbre dessiné, un exemple de code (la classe Noeud, taille et hauteur) suivi de leur déroulé écrit, les quatre parcours avec la méthode des contours, l'ABR en bref, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la définition récursive d'un arbre binaire (vide, ou un nœud et deux sous-arbres), le vocabulaire (racine, feuille, sous-arbre, enfant, parent, profondeur, taille, hauteur et sa convention, encadrement de la hauteur), un arbre binaire en Python, le calcul récursif de la taille et de la hauteur sur un même patron, les parcours préfixe, infixe et suffixe (les sous-arbres entre crochets, trouvés en faisant le tour du dessin : on passe à gauche, dessous et à droite de chaque nœud) et le parcours en largeur (la file déroulée), et l'ABR en bref (le code est dans la fiche des ABR). Elle rappelle aussi les formes des sujets du bac (« fils », « SAG », « SAD », « étiquette »).\n« Je m'entraîne » : quatre automatismes numérotés sur un ABR dessiné (hauteur, parcours préfixe, place d'une clé, propriété d'un ABR). Leurs réponses sont écrites à l'envers en bas de la fiche, à l'écran comme sur papier.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
   "objectif": "Définir un arbre binaire récursivement, utiliser son vocabulaire, écrire la taille, la hauteur et les parcours en profondeur sur un même patron récursif.",
   "enseignements": ["nsi"],
   "niveaux": ["terminale"],
@@ -22,7 +22,7 @@
     "travaillees": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre", "prog.recursivite"],
     "prerequises": ["donnees.tableau", "donnees.file"]
   },
-  "mots_cles": ["arbre", "arbre binaire", "nœud", "racine", "feuille", "nœud interne", "sous-arbre", "enfant", "parent", "arête", "taille", "hauteur", "profondeur", "convention de hauteur", "encadrement", "définition récursive", "récursivité", "cas de base", "parcours", "préfixe", "infixe", "suffixe", "largeur", "ABR", "arbre binaire de recherche", "Noeud", "ArbreBinaire", "fiche de révision", "A4"],
+  "mots_cles": ["arbre", "arbre binaire", "nœud", "racine", "feuille", "sous-arbre", "enfant", "parent", "arête", "taille", "hauteur", "profondeur", "convention de hauteur", "encadrement", "définition récursive", "récursivité", "cas de base", "parcours", "préfixe", "infixe", "suffixe", "largeur", "méthode des contours", "file", "ABR", "arbre binaire de recherche", "Noeud", "ArbreBinaire", "fiche de révision", "A4"],
   "liees": [
     { "ressource": "fiche-abr", "relation": "voir-aussi" },
     { "ressource": "fiche-recursivite", "relation": "voir-aussi" },
@@ -37,10 +37,11 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-12",
-    "modification": "2026-11-30"
+    "modification": "2026-12-01"
   },
   "notes": [
-    { "date": "2026-11-30", "texte": "Mise à jour d'après content/arbres.md du dépôt fiches-nsi (main cac4759) : définition récursive, convention de hauteur, quatre parcours dont le code infixe, ABR en bref, section « Je m'entraîne » (4 automatismes, réponses repliées) à la place de l'exercice éclair ; la récursivité passe de prérequise à travaillée, l'ABR est ajouté ; liens vers les fiches des ABR et de la récursivité, le cours-quiz et le TD type bac." }
+    { "date": "2026-11-30", "texte": "Mise à jour d'après content/arbres.md du dépôt fiches-nsi (main cac4759) : définition récursive, convention de hauteur, quatre parcours dont le code infixe, ABR en bref, section « Je m'entraîne » (4 automatismes, réponses repliées) à la place de l'exercice éclair ; la récursivité passe de prérequise à travaillée, l'ABR est ajouté ; liens vers les fiches des ABR et de la récursivité, le cours-quiz et le TD type bac." },
+    { "date": "2026-12-01", "texte": "Mise à jour d'après content/arbres.md du dépôt fiches-nsi (main 88a01bb, publié le 01/12 vers 05 h 54, heure de Mayotte) : fiche refaite pour le papier ; plus d'encadré d'erreurs ni de lien dans le corps ; réponses écrites à l'envers en bas de la fiche." }
   ],
   "documents": [
     {

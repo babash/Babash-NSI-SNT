@@ -4,7 +4,7 @@
   "titre": "Les arbres binaires de recherche",
   "accroche": "Fiche de révision : la propriété d'un ABR, la recherche et l'insertion récursives d'une clé, le minimum, le parcours infixe trié et le coût lié à la hauteur.",
   "resume": "Fiche A4 : la propriété d'un ABR, la recherche et l'insertion d'une clé écrites récursivement, le minimum, le parcours infixe trié, le coût lié à la hauteur et le cas filiforme.",
-  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, des exemples de code (recherche, insertion avec son affichage, minimum), le coût dessiné pour un arbre équilibré et un arbre filiforme, les erreurs fréquentes, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la propriété d'un arbre binaire de recherche, la recherche (un seul appel) et l'insertion (la nouvelle clé devient une feuille) écrites récursivement, le minimum et le maximum, le parcours infixe qui donne les clés triées, et le coût lié à la hauteur (arbre équilibré ou filiforme). Elle rappelle qu'au bac l'ordre des paramètres de la classe peut changer.\n« Je m'entraîne » : on insère cinq clés dans un ABR vide, puis quatre questions numérotées (hauteur, parcours infixe, place d'une nouvelle clé, nombre de nœuds visités par une recherche). Les réponses sont repliées en ligne et imprimées à l'envers en bas de page.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
+  "presentation": "Une fiche de révision A4 sur deux colonnes : l'essentiel, « Est-ce un ABR ? », des exemples de code (recherche, insertion, minimum), l'insertion de 7 dessinée pas à pas, le coût dessiné pour un arbre équilibré et un arbre filiforme, ce qu'il faut retenir et « Je m'entraîne ».\nElle couvre la propriété d'un arbre binaire de recherche (à vérifier sur tous les nœuds, ou par un parcours infixe strictement croissant), la recherche (un seul appel) et l'insertion (la nouvelle clé devient une feuille ; on écrit abr = inserer(abr, v)) écrites récursivement, le minimum et le maximum, le parcours infixe qui donne les clés triées, et le coût lié à la hauteur (arbre équilibré ou filiforme). Elle rappelle qu'au bac l'ordre des paramètres de la classe peut changer.\n« Je m'entraîne » : on insère cinq clés dans un ABR vide et on le dessine, puis quatre questions numérotées (hauteur, parcours infixe, place d'une nouvelle clé, nombre de nœuds visités par une recherche). Leurs réponses sont écrites à l'envers en bas de la fiche, à l'écran comme sur papier.\nÀ garder ouverte à côté de son programme ou à imprimer ; elle se lit en ligne ou se télécharge en PDF. Les exemples de code sont exécutés par les tests du dépôt avant chaque publication.",
   "objectif": "Rechercher et insérer une clé dans un ABR, trouver son minimum et relier le coût à la hauteur de l'arbre.",
   "enseignements": ["nsi"],
   "niveaux": ["terminale"],
@@ -22,7 +22,7 @@
     "travaillees": ["donnees.arbre.abr", "algo.arbre", "algo.complexite"],
     "prerequises": ["donnees.arbre", "prog.recursivite"]
   },
-  "mots_cles": ["ABR", "arbre binaire de recherche", "clé", "recherche", "insertion", "parcours infixe", "hauteur", "équilibré", "filiforme", "coût", "fiche de révision", "A4"],
+  "mots_cles": ["ABR", "arbre binaire de recherche", "clé", "recherche", "insertion", "minimum", "parcours infixe", "hauteur", "équilibré", "filiforme", "coût", "fiche de révision", "A4"],
   "liees": [
     { "ressource": "fiche-arbres-python", "relation": "voir-aussi" },
     { "ressource": "fiche-recursivite", "relation": "voir-aussi" },
@@ -37,11 +37,12 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-18",
-    "modification": "2026-11-30"
+    "modification": "2026-12-01"
   },
   "notes": [
     { "date": "2026-11-18", "texte": "Ajoutée d'après la refonte de FichesNSI (T83, 22 fiches) : contenu lu dans content/abr.md ; adresses vérifiées dans la branche gh-pages du dépôt." },
-    { "date": "2026-11-30", "texte": "Mise à jour d'après content/abr.md du dépôt fiches-nsi (main cac4759) : ajout du minimum et du maximum, du cas filiforme dessiné et de la section « Je m'entraîne » (4 questions, réponses repliées) à la place de l'exercice éclair ; liens vers la fiche des arbres binaires, la fiche de la récursivité, le cours-quiz et le TD type bac." }
+    { "date": "2026-11-30", "texte": "Mise à jour d'après content/abr.md du dépôt fiches-nsi (main cac4759) : ajout du minimum et du maximum, du cas filiforme dessiné et de la section « Je m'entraîne » (4 questions, réponses repliées) à la place de l'exercice éclair ; liens vers la fiche des arbres binaires, la fiche de la récursivité, le cours-quiz et le TD type bac." },
+    { "date": "2026-12-01", "texte": "Mise à jour d'après content/abr.md du dépôt fiches-nsi (main 88a01bb, publié le 01/12 vers 05 h 54, heure de Mayotte) : fiche refaite pour le papier ; plus d'encadré d'erreurs ni de lien dans le corps ; réponses écrites à l'envers en bas de la fiche." }
   ],
   "documents": [
     {
