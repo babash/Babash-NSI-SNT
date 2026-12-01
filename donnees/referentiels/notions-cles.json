@@ -1,0 +1,92 @@
+{
+  "version": "2026-12-01",
+  "statut": "proposition de l'Architecte (T171), prototype sur une branche non publiée : à valider par l'enseignant",
+  "explication": "La liste courte des notions mises en avant par la recherche et les filtres, par niveau (critique C16 du 30/11/2026 : « ce qui devrait être mis en avant sont les notions de sujet de bac : arbres, graphes, protocoles de routage, POO… »). Chaque notion clé regroupe des notions fines du thésaurus (notions.json), avec toutes leurs notions plus étroites, ou des thèmes du programme (programmes.json) : le thésaurus reste derrière, rien n'y est supprimé. Une ressource relève d'une notion clé si l'une de ses notions travaillées y entre (ou, pour la seconde, si son programme y entre) et si elle a le niveau de la liste. « court » est le texte de la pastille, « libelle » son titre complet ; ce sont les libellés du site pour ces notions (C2) : un libellé qui n'est pas déjà dans le thésaurus y entre comme synonyme. « annales » donne le chapitre des annales du bac (donnees/annales/notions-par-exercice.json) qui porte le même identifiant ; « annales_notions » les notions des en-têtes d'exercices à compter quand il n'y a pas de chapitre. « repli » : la notion est dans « Autres notions », repliée sous la rangée. « rubrique » : la page de niveau qui montre la liste. « mises_en_avant » : les ressources externes qui peuvent être mises en avant à ce niveau (critique C13 ; la même liste est dans referentiels/sequences.json de T153, pas encore publié : une seule des deux restera).",
+  "listes": [
+    {
+      "id": "terminale",
+      "niveau": "terminale",
+      "enseignement": "nsi",
+      "rubrique": "nsi-terminale",
+      "mises_en_avant": ["terminus-jeu-commandes", "cybercase"],
+      "titre": "Notions du bac",
+      "aide": "Les notions des sujets du bac de NSI, dans l'ordre du programme de terminale.",
+      "notions_cles": [
+        { "id": "poo", "court": "POO", "libelle": "Programmation orientée objet", "notions": ["prog.poo"], "programme": ["nsi-tle-2019.structures-de-donnees.poo"], "annales": "poo" },
+        { "id": "dictionnaires", "court": "Dictionnaires", "libelle": "Dictionnaires", "notions": ["donnees.dictionnaire"], "programme": ["nsi-tle-2019.structures-de-donnees.listes-piles-files"], "annales": "dictionnaires" },
+        { "id": "piles-files", "court": "Piles et files", "libelle": "Listes, piles et files", "notions": ["donnees.pile", "donnees.file", "donnees.liste", "donnees.interface-implementation"], "programme": ["nsi-tle-2019.structures-de-donnees.listes-piles-files", "nsi-tle-2019.structures-de-donnees.interface-implementation"], "annales": "piles-files" },
+        { "id": "arbres", "court": "Arbres", "libelle": "Arbres binaires", "notions": ["donnees.arbre", "algo.arbre"], "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"], "annales": "arbres" },
+        { "id": "abr", "court": "ABR", "libelle": "Arbres binaires de recherche", "notions": ["donnees.arbre.abr"], "programme": ["nsi-tle-2019.algorithmique.arbres-binaires"], "annales": "abr" },
+        { "id": "graphes", "court": "Graphes", "libelle": "Graphes et leurs algorithmes", "notions": ["donnees.graphe", "algo.graphe"], "programme": ["nsi-tle-2019.structures-de-donnees.graphes", "nsi-tle-2019.algorithmique.graphes"], "annales": "graphes" },
+        { "id": "sql", "court": "SQL", "libelle": "Bases de données et SQL", "notions": ["donnees.bdd"], "programme": ["nsi-tle-2019.bases-de-donnees"], "annales": "sql" },
+        { "id": "processus", "court": "Processus", "libelle": "Processus et ordonnancement", "notions": ["archi.os.processus"], "programme": ["nsi-tle-2019.architecture-os-reseaux.processus"], "annales": "processus" },
+        { "id": "routage", "court": "Routage", "libelle": "Protocoles de routage : RIP et OSPF", "notions": ["reseau.routage"], "programme": ["nsi-tle-2019.architecture-os-reseaux.routage"], "annales": "routage" },
+        { "id": "securisation", "court": "Chiffrement", "libelle": "Sécurisation des communications", "notions": ["secu.chiffrement"], "programme": ["nsi-tle-2019.architecture-os-reseaux.securisation"], "annales_notions": ["secu.chiffrement"] },
+        { "id": "recursivite", "court": "Récursivité", "libelle": "Récursivité", "notions": ["prog.recursivite"], "programme": ["nsi-tle-2019.langages.recursivite"], "annales": "recursivite" },
+        { "id": "diviser-regner", "court": "Diviser pour régner", "libelle": "Diviser pour régner, tri fusion", "notions": ["algo.diviser-regner"], "programme": ["nsi-tle-2019.algorithmique.diviser-pour-regner"], "annales": "tri-fusion" },
+        { "id": "prog-dynamique", "court": "Programmation dynamique", "libelle": "Programmation dynamique", "notions": ["algo.programmation-dynamique"], "programme": ["nsi-tle-2019.algorithmique.programmation-dynamique"], "annales_notions": ["algo.programmation-dynamique"] },
+        { "id": "recherche-textuelle", "court": "Recherche textuelle", "libelle": "Recherche textuelle", "notions": ["algo.recherche.textuelle"], "programme": ["nsi-tle-2019.algorithmique.recherche-textuelle"], "annales_notions": ["algo.recherche.textuelle"] },
+        { "id": "mise-au-point", "court": "Mise au point", "libelle": "Mise au point des programmes, gestion des bugs", "notions": ["prog.test", "prog.debogage", "prog.specification"], "programme": ["nsi-tle-2019.langages.mise-au-point"], "annales_notions": ["prog.test", "prog.debogage", "prog.specification"], "repli": true },
+        { "id": "modularite", "court": "Modularité", "libelle": "Modularité", "notions": ["prog.modularite"], "programme": ["nsi-tle-2019.langages.modularite"], "annales_notions": ["prog.modularite"], "repli": true },
+        { "id": "paradigmes", "court": "Paradigmes", "libelle": "Paradigmes de programmation", "notions": ["prog.imperative", "prog.fonctionnelle", "prog.evenementielle"], "programme": ["nsi-tle-2019.langages.paradigmes"], "annales_notions": ["prog.imperative", "prog.fonctionnelle"], "repli": true },
+        { "id": "calculabilite", "court": "Calculabilité", "libelle": "Calculabilité et décidabilité", "notions": ["prog.calculabilite"], "programme": ["nsi-tle-2019.langages.calculabilite"], "annales_notions": ["prog.calculabilite"], "repli": true },
+        { "id": "soc", "court": "Systèmes sur puce", "libelle": "Composants intégrés d'un système sur puce", "notions": ["archi.soc"], "programme": ["nsi-tle-2019.architecture-os-reseaux.systeme-sur-puce"], "annales_notions": ["archi.soc"], "repli": true },
+        { "id": "histoire-tle", "court": "Histoire", "libelle": "Histoire de l'informatique", "notions": ["histoire"], "programme": ["nsi-tle-2019.histoire"], "repli": true }
+      ]
+    },
+    {
+      "id": "premiere",
+      "niveau": "premiere",
+      "enseignement": "nsi",
+      "rubrique": "nsi-premiere",
+      "mises_en_avant": ["algorea-preparation"],
+      "titre": "Notions clés",
+      "aide": "Les notions du programme de première, dans l'ordre du programme ; elles reviennent dans les sujets du bac de terminale.",
+      "notions_cles": [
+        { "id": "binaire", "court": "Binaire", "libelle": "Écriture binaire et hexadécimale", "notions": ["donnees.binaire", "donnees.entiers-relatifs"], "programme": ["nsi-1re-2019.types-de-base.entiers-base-b", "nsi-1re-2019.types-de-base.entiers-relatifs"], "annales": "binaire" },
+        { "id": "booleens", "court": "Booléens", "libelle": "Booléens et logique", "notions": ["donnees.booleen", "archi.portes-logiques"], "programme": ["nsi-1re-2019.types-de-base.booleens"], "annales_notions": ["donnees.booleen"] },
+        { "id": "flottants-texte", "court": "Flottants et texte", "libelle": "Nombres flottants et représentation du texte", "notions": ["donnees.flottants", "donnees.texte"], "programme": ["nsi-1re-2019.types-de-base.reels", "nsi-1re-2019.types-de-base.texte"], "annales_notions": ["donnees.texte"], "repli": true },
+        { "id": "listes", "court": "Tableaux", "libelle": "Tableaux et listes Python", "notions": ["donnees.tableau"], "programme": ["nsi-1re-2019.types-construits.tableaux"], "annales": "listes" },
+        { "id": "tuples", "court": "p-uplets", "libelle": "p-uplets", "notions": ["donnees.tuple"], "programme": ["nsi-1re-2019.types-construits.p-uplets"], "annales": "tuples" },
+        { "id": "dictionnaires", "court": "Dictionnaires", "libelle": "Dictionnaires", "notions": ["donnees.dictionnaire"], "programme": ["nsi-1re-2019.types-construits.dictionnaires"], "annales": "dictionnaires" },
+        { "id": "tables", "court": "Données en table", "libelle": "Traitement de données en table (CSV)", "notions": ["donnees.table"], "programme": ["nsi-1re-2019.donnees-en-tables"], "annales_notions": ["donnees.table.traitement"] },
+        { "id": "web", "court": "Web", "libelle": "Le Web : HTML, formulaires, HTTP", "notions": ["web", "ihm"], "programme": ["nsi-1re-2019.ihm-web"], "annales_notions": ["web.http"] },
+        { "id": "architecture", "court": "Architecture", "libelle": "Architecture de von Neumann", "notions": ["archi.von-neumann", "archi.memoire", "archi.peripherique", "archi.portes-logiques"], "programme": ["nsi-1re-2019.architecture-os.von-neumann", "nsi-1re-2019.architecture-os.peripheriques"], "annales_notions": ["archi.von-neumann", "archi.langage-machine"] },
+        { "id": "linux", "court": "Linux", "libelle": "Système d'exploitation et ligne de commande", "notions": ["archi.os.fichiers", "archi.os.ligne-commande"], "programme": ["nsi-1re-2019.architecture-os.systemes-exploitation"], "annales_notions": ["archi.os.ligne-commande", "archi.os.fichiers"] },
+        { "id": "reseau-1re", "court": "Réseau", "libelle": "Transmission de données dans un réseau", "notions": ["reseau.protocole", "reseau.adresse-ip", "reseau.physique"], "programme": ["nsi-1re-2019.architecture-os.reseau"], "annales_notions": ["reseau.adresse-ip"] },
+        { "id": "conditions-boucles", "court": "Conditions et boucles", "libelle": "Conditions et boucles", "notions": ["prog.controle", "prog.comparaison"], "programme": ["nsi-1re-2019.langages.constructions-elementaires"], "annales": "conditions-boucles" },
+        { "id": "fonctions", "court": "Fonctions", "libelle": "Fonctions, spécification et tests", "notions": ["prog.fonction", "prog.specification", "prog.test", "prog.debogage"], "programme": ["nsi-1re-2019.langages.constructions-elementaires", "nsi-1re-2019.langages.specification", "nsi-1re-2019.langages.mise-au-point"], "annales": "fonctions" },
+        { "id": "tris", "court": "Tris", "libelle": "Tris par insertion et par sélection", "notions": ["algo.tri.insertion", "algo.tri.selection", "algo.tri.bulles"], "programme": ["nsi-1re-2019.algorithmique.tris"], "annales": "tris" },
+        { "id": "dichotomie", "court": "Dichotomie", "libelle": "Recherche dichotomique", "notions": ["algo.recherche.dichotomique"], "programme": ["nsi-1re-2019.algorithmique.dichotomie"], "annales": "dichotomie" },
+        { "id": "gloutons", "court": "Gloutons", "libelle": "Algorithmes gloutons", "notions": ["algo.glouton"], "programme": ["nsi-1re-2019.algorithmique.gloutons"], "annales": "gloutons" },
+        { "id": "knn", "court": "k plus proches voisins", "libelle": "Algorithme des k plus proches voisins", "notions": ["ia.knn"], "programme": ["nsi-1re-2019.algorithmique.knn"], "annales_notions": ["ia.knn"] },
+        { "id": "variables", "court": "Variables", "libelle": "Variables, affectation, types", "notions": ["prog.variable", "prog.affectation", "prog.type", "prog.arithmetique"], "programme": ["nsi-1re-2019.langages.constructions-elementaires"], "annales": "variables", "repli": true },
+        { "id": "chaines", "court": "Chaînes de caractères", "libelle": "Chaînes de caractères", "notions": ["donnees.chaine"], "programme": [], "annales": "chaines", "repli": true },
+        { "id": "parcours", "court": "Parcours d'un tableau", "libelle": "Parcours séquentiel d'un tableau", "notions": ["algo.parcours", "algo.recherche.sequentielle"], "programme": ["nsi-1re-2019.algorithmique.parcours-sequentiel"], "annales": "parcours", "repli": true },
+        { "id": "complexite", "court": "Complexité", "libelle": "Coût et complexité", "notions": ["algo.complexite", "algo.correction"], "programme": [], "annales_notions": ["algo.complexite"], "repli": true },
+        { "id": "histoire-1re", "court": "Histoire", "libelle": "Histoire de l'informatique", "notions": ["histoire"], "programme": ["nsi-1re-2019.histoire"], "repli": true }
+      ]
+    },
+    {
+      "id": "seconde",
+      "niveau": "seconde",
+      "enseignement": "snt",
+      "rubrique": "snt",
+      "mises_en_avant": ["compute-it-python"],
+      "par_programme": true,
+      "titre": "Les thèmes de SNT",
+      "aide": "Les sept thèmes du programme de SNT et la programmation, qui les traverse.",
+      "notions_cles": [
+        { "id": "snt-internet", "court": "Internet", "libelle": "Internet", "notions": ["reseau.internet", "reseau.tcp-ip", "reseau.dns", "reseau.pair-a-pair", "reseau.physique"], "programme": ["snt-2019.internet"] },
+        { "id": "snt-web", "court": "Le Web", "libelle": "Le Web", "notions": ["web"], "programme": ["snt-2019.web"] },
+        { "id": "snt-reseaux-sociaux", "court": "Réseaux sociaux", "libelle": "Les réseaux sociaux", "notions": ["enjeux.reseaux-sociaux", "enjeux.identite-numerique", "enjeux.cyberviolence", "donnees.graphe.caracteristiques"], "programme": ["snt-2019.reseaux-sociaux"] },
+        { "id": "snt-donnees", "court": "Données structurées", "libelle": "Les données structurées et leur traitement", "notions": ["donnees.structuree", "donnees.table", "donnees.metadonnees", "donnees.cloud", "donnees.visualisation"], "programme": ["snt-2019.donnees-structurees"] },
+        { "id": "snt-localisation", "court": "Localisation", "libelle": "Localisation, cartographie et mobilité", "notions": ["geo"], "programme": ["snt-2019.localisation"] },
+        { "id": "snt-objets-connectes", "court": "Objets connectés", "libelle": "Informatique embarquée et objets connectés", "notions": ["archi.embarque"], "programme": ["snt-2019.objets-connectes"] },
+        { "id": "snt-photographie", "court": "Photographie numérique", "libelle": "La photographie numérique", "notions": ["donnees.image"], "programme": ["snt-2019.photographie"] },
+        { "id": "snt-ia", "court": "Intelligence artificielle", "libelle": "Intelligence artificielle (hors programme)", "notions": ["ia"], "programme": [] },
+        { "id": "snt-programmation", "court": "Programmation", "libelle": "Notions transversales de programmation", "notions": ["prog"], "programme": ["snt-2019.programmation"] }
+      ]
+    }
+  ]
+}

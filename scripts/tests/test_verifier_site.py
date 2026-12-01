@@ -148,6 +148,12 @@ def copie(racine, travail, nom, fiches, fichiers, absents=()):
     exemple = os.path.join(d, "donnees", "vitrine.exemple.json")   # il cite des fiches retirées de la copie
     if os.path.exists(exemple):
         os.remove(exemple)
+    cles = os.path.join(d, "donnees", "referentiels", "notions-cles.json")   # T171 : ses mises en avant citent des fiches retirées
+    if os.path.exists(cles):
+        nc = json.load(open(cles, encoding="utf-8"))
+        for liste in nc.get("listes", []):
+            liste["mises_en_avant"] = []
+        ecrire(cles, json.dumps(nc, ensure_ascii=False, indent=2) + "\n")
     dossier = os.path.join(d, "donnees", "ressources")
     modele = json.load(open(os.path.join(dossier, sorted(garder)[0] + ".json"), encoding="utf-8"))
     for n in os.listdir(dossier):

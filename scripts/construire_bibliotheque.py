@@ -149,12 +149,64 @@ class Construction:
         programmes = self.lire("referentiels", "programmes.json")
         notions = self.lire("referentiels", "notions.json")
         pix = self.lire("referentiels", "competences-pix.json")
-        return {
+        refs = {
             "valeurs": {k: valeurs[k] for k in vd.LISTES},
             "programmes": programmes["programmes"],
             "notions": {k: notions[k] for k in ("version", "domaines", "referentiels_externes", "sources", "notions")},
             "competences_pix": {"domaines": pix.get("domaines", []), "competences": pix.get("competences", [])},
         }
+        cles = self.notions_cles(notions)
+        if cles:
+            refs["notions_cles"] = cles
+        return refs
+
+    def notions_cles(self, notions):
+        """T171 (prototype) : la liste courte des notions mises en avant (referentiels/notions-cles.json), avec, pour
+        chaque notion clé, le nombre d'exercices du bac qui la travaillent et l'adresse de la page des annales qui les
+        montre : par chapitre (« annales »), sinon par une recherche dans les en-têtes (« annales_notions »)."""
+        chemin = os.path.join(self.racine, "donnees", "referentiels", "notions-cles.json")
+        if not os.path.exists(chemin):
+            return None
+        nc = self.lire("referentiels", "notions-cles.json")
+        bilan, exercices = {}, []
+        try:
+            bilan = self.lire("annales", "notions-par-exercice.json").get("bilan", {}).get("par_chapitre", {})
+            ecrit = self.lire("annales", "annales-bac-nsi.json").get("epreuve_ecrite", {})
+            exercices = [e for s in ecrit.get("sujets", []) for e in s.get("exercices", [])]
+        except (OSError, ValueError):
+            pass
+        etroites = {}
+        for n in notions.get("notions", []):
+            for p in n.get("plus_larges", []):
+                etroites.setdefault(p, []).append(n["id"])
+
+        def descendance(i, vus=None):
+            vus = set() if vus is None else vus
+            if i not in vus:
+                vus.add(i)
+                for e in etroites.get(i, []):
+                    descendance(e, vus)
+            return vus
+
+        listes = []
+        for liste in nc.get("listes", []):
+            l2 = {k: v for k, v in liste.items() if k != "notions_cles"}
+            l2["notions_cles"] = []
+            for k in liste.get("notions_cles", []):
+                k2 = dict(k)
+                if k.get("annales") and k["annales"] in bilan:
+                    k2["bac"] = bilan[k["annales"]]
+                    k2["annales_requete"] = "chapitre=" + k["annales"]
+                elif k.get("annales_notions"):
+                    fines = set()
+                    for nid in k["annales_notions"]:
+                        fines |= descendance(nid)
+                    k2["bac"] = sum(1 for e in exercices if fines & set(e.get("notions", [])))
+                    if k2["bac"]:
+                        k2["annales_requete"] = "q=" + k["court"].lower()
+                l2["notions_cles"].append(k2)
+            listes.append(l2)
+        return {"version": nc.get("version"), "statut": nc.get("statut"), "listes": listes}
 
     def document(self, d, public=None):
         """Un document, avec son format déduit ; pour un public, sans ses réglages de visibilité."""

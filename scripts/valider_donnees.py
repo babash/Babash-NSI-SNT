@@ -1494,6 +1494,96 @@ class Validation:
                 elif not self.visibles.get(rid, {}).get("eleve", False):
                     self.rapport.erreur(fichier, cj, f"« {rid} » n'a aucun document visible des élèves")
 
+    # Les notions clés (T171, prototype) --------------------------------
+    def verifier_notions_cles(self, chemin):
+        """donnees/referentiels/notions-cles.json : la liste courte des notions mises en avant, par niveau. Les
+        notions fines, les nœuds du programme, les chapitres des annales et les ressources mises en avant existent ;
+        un identifiant ne sert qu'une fois par liste ; aucun numéro de chapitre ; le texte court d'une notion
+        clé est un libellé du thésaurus (C2), sinon il est à y ajouter comme synonyme (ATTENTION)."""
+        fichier = self.nom(chemin)
+        nc = lire_json(self.racine, chemin, self.rapport)
+        if not isinstance(nc, dict):
+            return
+        chapitres = set()
+        chemin_ann = os.path.join(self.donnees, "annales", "notions-par-exercice.json")
+        if os.path.exists(chemin_ann):
+            try:
+                with open(chemin_ann, encoding="utf-8") as f:
+                    chapitres = {c.get("id") for c in json.load(f).get("chapitres", [])}
+            except (OSError, ValueError):
+                pass
+        etroites = {}
+        for nid, n in self.notions.items():
+            for parent in n.get("plus_larges", []):
+                etroites.setdefault(parent, []).append(nid)
+
+        def descendance(i, vus):
+            if i not in vus:
+                vus.add(i)
+                for e in etroites.get(i, []):
+                    descendance(e, vus)
+            return vus
+
+        listes = nc.get("listes")
+        if not isinstance(listes, list) or not listes:
+            self.rapport.erreur(fichier, "listes", "aucune liste de notions clés")
+            return
+        ids_listes = set()
+        for i, liste in enumerate(listes):
+            c = joindre("listes", i)
+            if not isinstance(liste, dict):
+                self.rapport.erreur(fichier, c, "une liste est un objet")
+                continue
+            if liste.get("id") in ids_listes:
+                self.rapport.erreur(fichier, joindre(c, "id"), f"la liste « {liste.get('id')} » figure deux fois")
+            ids_listes.add(liste.get("id"))
+            self.verifier_valeur(fichier, joindre(c, "niveau"), str(liste.get("niveau", "")), "niveaux")
+            self.verifier_valeur(fichier, joindre(c, "enseignement"), str(liste.get("enseignement", "")), "enseignements")
+            for j, rid in enumerate(liste.get("mises_en_avant", [])):
+                if rid not in self.fiches:
+                    self.rapport.erreur(fichier, joindre(joindre(c, "mises_en_avant"), j), f"aucune fiche « {rid} » dans donnees/ressources/")
+            ids = set()
+            for j, k in enumerate(liste.get("notions_cles", [])):
+                ck = joindre(joindre(c, "notions_cles"), j)
+                if not isinstance(k, dict) or not k.get("id") or not k.get("court") or not k.get("libelle"):
+                    self.rapport.erreur(fichier, ck, "une notion clé a un « id », un « court » et un « libelle »")
+                    continue
+                if k["id"] in ids:
+                    self.rapport.erreur(fichier, joindre(ck, "id"), f"la notion clé « {k['id']} » figure deux fois dans la liste")
+                ids.add(k["id"])
+                for champ in ("court", "libelle"):
+                    if re.search(r"\b(chapitre|s[ée]quence|th[èe]me)\s*\d", k[champ], re.I) or re.match(r"\s*\d+[.)]", k[champ]):
+                        self.rapport.erreur(fichier, joindre(ck, champ), "aucun numéro de chapitre (critique C3)")
+                if len(k["court"]) > 26:
+                    self.rapport.attention(fichier, joindre(ck, "court"), f"« {k['court']} » : une pastille garde un texte court (26 caractères au plus)")
+                fines = set()
+                for m, nid in enumerate(k.get("notions", [])):
+                    if nid not in self.notions:
+                        self.rapport.erreur(fichier, joindre(joindre(ck, "notions"), m), f"« {nid} » n'est pas dans le thésaurus (donnees/referentiels/notions.json)")
+                    else:
+                        descendance(nid, fines)
+                for m, pid in enumerate(k.get("programme", [])):
+                    if pid not in self.noeuds:
+                        self.rapport.erreur(fichier, joindre(joindre(ck, "programme"), m), f"« {pid} » n'est pas dans le programme (programmes.json)")
+                for m, nid in enumerate(k.get("annales_notions", [])):
+                    if nid not in self.notions:
+                        self.rapport.erreur(fichier, joindre(joindre(ck, "annales_notions"), m), f"« {nid} » n'est pas dans le thésaurus")
+                if k.get("annales") and chapitres and k["annales"] not in chapitres:
+                    self.rapport.erreur(fichier, joindre(ck, "annales"), f"« {k['annales']} » n'est pas un chapitre de donnees/annales/notions-par-exercice.json")
+                if not fines and not k.get("programme"):
+                    self.rapport.erreur(fichier, ck, "une notion clé réunit au moins une notion du thésaurus ou un thème du programme")
+                libelles = set()
+                for nid in fines:
+                    n = self.notions[nid]
+                    libelles |= {normaliser(n.get("libelle", ""))} | {normaliser(a) for a in n.get("alternatifs", [])}
+                for pid in k.get("programme", []):
+                    nd = self.noeuds.get(pid) or {}
+                    libelles |= {normaliser(nd.get("intitule", "")), normaliser(nd.get("court") or "")}
+                if normaliser(k["court"]) not in libelles:
+                    self.rapport.attention(fichier, joindre(ck, "court"),
+                                           f"« {k['court']} » n'est le libellé d'aucune de ses notions ni de son programme : "
+                                           "l'ajouter comme synonyme au thésaurus (un seul vocabulaire, C2)")
+
     # Ensemble ------------------------------------------------------------
     def lancer(self):
         if not os.path.isdir(self.donnees):
@@ -1513,6 +1603,9 @@ class Validation:
                 self.verifier_vitrine(chemin)
         for chemin in sorted(glob.glob(os.path.join(self.donnees, "progressions", "*.json"))):
             self.verifier_progression(chemin)
+        chemin_cles = os.path.join(self.donnees, "referentiels", "notions-cles.json")
+        if os.path.exists(chemin_cles):
+            self.verifier_notions_cles(chemin_cles)
         if self.compteurs["vitrines"]:
             for rid in sorted(set(self.fiches) - self.placees):
                 self.rapport.info(self.fiches[rid][0], "", "la ressource n'est placée nulle part dans la vitrine (elle reste dans la bibliothèque)")
