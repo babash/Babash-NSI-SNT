@@ -81,7 +81,7 @@ publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 ```
 donnees/
   README.md                     le format en détail, pour l'enseignant et pour les agents
-  ressources/<id>.json          une fiche par ressource : 234 fiches (235 créées, puis une retirée le
+  ressources/<id>.json          une fiche par ressource : 235 fiches (236 créées, puis une retirée le
                                 1er décembre 2026 à la demande de l'enseignant : « Sujets du bac 2023
                                 en LaTeX (eval-nsi) », dont l'adresse ne répondait plus).
                                 Les 174 premières : 82 pour les 90 entrées des
@@ -116,7 +116,9 @@ donnees/
                                 POO et récursivité, 24 novembre 2026) et, le 24 novembre 2026, le contrôle de terminale
                                 « POO, pile, file et rappels de 1re », dans la bibliothèque seulement,
                                 et le quiz de révision « POO, piles, files et rappels » de QuizzNSI,
-                                qui ferme les piles et les files dans l'onglet NSI Terminale
+                                qui ferme les piles et les files dans l'onglet NSI Terminale. Puis 1,
+                                le 1er décembre 2026 : le TP « Arbre phylogénétique », sur machine seule,
+                                dans la bibliothèque seulement
   vitrine.json                  la mise en avant de la partie extérieure : ce que le site affiche
                                 aujourd'hui, plus la section « Intelligence artificielle » de SNT
                                 et la grille d'évaluation du Grand oral
