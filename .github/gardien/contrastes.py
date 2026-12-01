@@ -4,7 +4,7 @@
 Usage :
   python3 -I .github/gardien/contrastes.py URL_DE_BASE DOSSIER_SORTIE --racine DOSSIER_DU_SITE
                         [--polices DOSSIER_FONTSOURCE] [--largeurs 320,1440] [--modes light,dark]
-                        [--seuil 4.5] [--seuil-grand 3]
+                        [--seuil 4.5] [--seuil-grand 3] [--plafond-clavier N]
 
 Contrastes : pour chaque texte visible, la couleur du texte est comparée aux pixels réellement
 affichés derrière lui (capture de la page avec tous les textes rendus transparents), ce qui
@@ -14,7 +14,12 @@ conteneur qui rogne ou fait défiler son contenu (overflow ≠ visible, par exem
 bord d'une bande qui défile) est mesuré sur sa partie visible (T51).
 Seuils : 4,5:1 (texte), 3:1 (grand texte : 24 px, ou 18,66 px en gras).
 Clavier : parcours à la touche Tab ; on relève le premier élément atteint (lien d'évitement),
-les éléments atteints sans indicateur de focus visible, et le nombre d'arrêts.
+les éléments atteints sans indicateur de focus visible, et le nombre d'arrêts. Le parcours s'arrête
+quand le focus revient sur un élément déjà atteint ; son plafond suit la page : le nombre d'éléments
+focalisables, plus une marge de 50 appuis (T215 : un plafond fixe de 400 appuis faisait passer une
+page de 403 éléments pour une page où 3 éléments échappent au clavier). Si le plafond est atteint,
+la mesure est incomplète : l'outil échoue en le disant, sans accuser la page (--plafond-clavier N
+fixe le plafond, pour les tests).
 Écrit DOSSIER_SORTIE/contrastes.json ; code de sortie 1 si un problème.
 """
 import argparse
@@ -162,14 +167,22 @@ def mesurer(page, image, seuil, seuil_grand, zone=None):
     return mesures, defauts
 
 
-def clavier(page, maximum=400):
-    """Parcours à la touche Tab sur une page fraîchement chargée (aucun clic avant)."""
+MARGE_CLAVIER = 50
+
+
+def clavier(page, maximum=None):
+    """Parcours à la touche Tab sur une page fraîchement chargée (aucun clic avant). Plafond : le nombre d'éléments
+    focalisables plus MARGE_CLAVIER (ou maximum) ; « plafond » vaut ce plafond s'il a été atteint (mesure incomplète),
+    None sinon (T215)."""
     arrets, sans_focus, invisibles, premier = 0, [], [], None
     focalisables = page.evaluate(FOCALISABLES)
-    for _ in range(maximum):
+    plafond = maximum if maximum else focalisables + MARGE_CLAVIER
+    atteint = True
+    for _ in range(plafond):
         page.keyboard.press("Tab")
         f = page.evaluate(CLAVIER)
         if not f or f["deja"]:
+            atteint = False
             break
         arrets += 1
         desc = f["element"] + " « " + f["texte"] + " »"
@@ -179,7 +192,7 @@ def clavier(page, maximum=400):
             sans_focus.append(desc)
         if not f["visible"]:
             invisibles.append(desc)
-    return {"arrets": arrets, "focalisables": focalisables, "premier": premier,
+    return {"arrets": arrets, "focalisables": focalisables, "premier": premier, "plafond": plafond if atteint else None,
             "sans_indicateur": sans_focus[:20], "nb_sans_indicateur": len(sans_focus),
             "hors_ecran": invisibles[:10], "nb_hors_ecran": len(invisibles)}
 
@@ -194,6 +207,7 @@ def main():
     a.add_argument("--modes", default="light,dark")
     a.add_argument("--seuil", type=float, default=4.5)
     a.add_argument("--seuil-grand", type=float, default=3.0)
+    a.add_argument("--plafond-clavier", type=int, default=0, help="plafond du parcours au clavier (défaut : focalisables + 50)")
     o = a.parse_args()
     os.makedirs(o.sortie, exist_ok=True)
     resultats, problemes = [], []
@@ -216,7 +230,7 @@ def main():
                     charger()
                     clav = None
                     if w == max(int(x) for x in o.largeurs.split(",")):
-                        clav = clavier(page)
+                        clav = clavier(page, o.plafond_clavier)
                         charger()  # page neuve pour les contrastes (aucun focus, aucun défilement)
                     page.add_style_tag(content=MASQUER)
                     page.wait_for_timeout(150)
@@ -228,8 +242,9 @@ def main():
                     resultats.append(r)
                     et = "%s %d %s" % (page_id, w, m)
                     print("%-30s %4d textes, %d sous le seuil%s" % (et, n, len(defauts),
-                          "" if not clav else " | clavier : %d arrêts / %d focalisables, 1er %s, %d sans indicateur, %d hors écran" % (
-                              clav["arrets"], clav["focalisables"], clav["premier"], clav["nb_sans_indicateur"], clav["nb_hors_ecran"])))
+                          "" if not clav else " | clavier : %d arrêts / %d focalisables%s, 1er %s, %d sans indicateur, %d hors écran" % (
+                              clav["arrets"], clav["focalisables"], " (PLAFOND de %d appuis atteint)" % clav["plafond"] if clav["plafond"] else "",
+                              clav["premier"], clav["nb_sans_indicateur"], clav["nb_hors_ecran"])))
                     for d in defauts[:6]:
                         print("     %.2f:1 (exigé %.1f) %s « %s » %s %.1fpx" % (d["ratio"], d["exige"], d["element"], d["texte"], d["couleur"], d["taille"]))
                     if defauts:
@@ -241,7 +256,10 @@ def main():
                             problemes.append("%s : %d élément(s) invisibles quand ils ont le focus : %s" % (et, clav["nb_hors_ecran"], "; ".join(clav["hors_ecran"][:3])))
                         if not (clav["premier"] or "").startswith("a.evitement"):
                             problemes.append("%s : le premier arrêt clavier n'est pas le lien d'évitement (%s)" % (et, clav["premier"]))
-                        if clav["arrets"] < clav["focalisables"]:
+                        if clav["plafond"]:
+                            problemes.append("%s : parcours au clavier arrêté au plafond de %d appuis (%d éléments focalisables) : "
+                                             "mesure incomplète, défaut de l'outil et non de la page" % (et, clav["plafond"], clav["focalisables"]))
+                        elif clav["arrets"] < clav["focalisables"]:
                             problemes.append("%s : %d arrêts clavier pour %d éléments focalisables" % (et, clav["arrets"], clav["focalisables"]))
                     ctx.close()
         nav.close()
