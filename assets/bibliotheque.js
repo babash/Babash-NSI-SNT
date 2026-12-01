@@ -22,6 +22,7 @@
   var fiches = [], parId = {};
   var derive = {};            // id → valeurs de chaque filtre (calculées une fois)
   var textes = { etat: 'absent' };
+  var sequences = null;       // le rendu des séquences (assets/sequences.js), pour « Dans la séquence… » (T153)
   var PAR_PAGE = 30;
 
   /* T192 : « sans » garde les valeurs exclues de chaque filtre (un « − » à côté de la case : « sans les évaluations ») */
@@ -1036,6 +1037,9 @@
     if (f.accroche) { var acc = el('p', { class: 'chapo' }); acc.appendChild(surligne(f.accroche, t)); art.appendChild(acc); }
     var d = principal(f), info = infoDocument(d);
     if (info) art.appendChild(el('p', { class: 'ouvrir' }, O.lienVers(info, 'Ouvrir : ' + (d.titre || libelle('roles', d.role)), 'bouton-ouvrir')));
+    /* T153 : la séquence de la ressource, avec celle d'avant et celle d'après */
+    var blocSeq = sequences ? sequences.blocFiche(f.id, function (g) { return lienFiche(g, g.titre); }) : null;
+    if (blocSeq) art.appendChild(blocSeq);
 
     // Synthèse
     var dl = el('dl', { class: 'synthese' });
@@ -1169,6 +1173,9 @@
     });
     index.preparer();
     fiches.forEach(deriver);
+    if (window.Sequences) {
+      try { sequences = new window.Sequences.Rendu(new window.Sequences.Modele(bib), O); } catch (e) { sequences = null; if (window.console) console.error(e); }
+    }
     definirFiltres();
     pertinence = new R.Pertinence(fiches, FILTRES);
     lireAdresse();
