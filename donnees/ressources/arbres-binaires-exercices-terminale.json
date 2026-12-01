@@ -2,10 +2,10 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "arbres-binaires-exercices-terminale",
   "titre": "Arbres binaires : exercices de Terminale",
-  "accroche": "Deux feuilles d'exercices : arbres binaires de recherche codés en listes imbriquées, puis parcours et mesure d'un arbre codé en POO.",
-  "resume": "Feuille ABR : dessiner un arbre à partir du code, vérifier la propriété d'ABR, parcours infixe, insertion itérative et recherche récursive. Feuille parcours : classe ArbreBinaire, parcours infixe et suffixe à compléter, fonction mystère (hauteur), taille, somme.",
-  "presentation": "Des exercices d'application après le cours sur les arbres.\n**Les élèves** dessinent des arbres à partir du code, passent d'une représentation à l'autre, complètent des fonctions d'insertion et de recherche dans un ABR, des parcours en profondeur, devinent ce que calcule une fonction récursive (la hauteur) et écrivent taille et somme.\n**Pour la lancer** : impression, un éditeur Python pour tester (ou la page en ligne). Durée : 2 séances.\n**En ligne** : ces sujets existent aussi en page auto-corrective, corrigée dans le navigateur (sans compte) : réponses courtes, textes à compléter, choix et programmes à écrire ou à corriger, exécutés dans le navigateur (Python 3.13). Chaque question à l'écran a sa correction, proposée après deux essais, et des coups de pouce ; sur papier, les questions ouvertes gardent leurs lignes de rédaction, et en ligne elles deviennent des choix corrigés aussitôt. Le PDF est la feuille vierge, sans réponse, à imprimer. Il faut seulement un navigateur ; le code s'exécute dans la page.",
-  "objectif": "Manipuler un arbre binaire de recherche et écrire des fonctions récursives sur les arbres.",
+  "accroche": "Cinq feuilles d'une séance chacune : lire un arbre, la récursivité (taille, hauteur), les parcours, puis l'arbre binaire de recherche à la main et en Python.",
+  "resume": "Cinq feuilles : lire un arbre (vocabulaire, mesures, code et dessin) ; un arbre est récursif (dérouler taille et hauteur, compléter somme et nb_feuilles, corriger une récursion sans fin) ; les parcours, à la main puis en Python ; l'ABR à la main (propriété, recherche, insertion, coût) ; l'ABR en Python (dérouler rechercher, compléter inserer et minimum). Avec « Pour aller plus loin ».",
+  "presentation": "Des exercices d'application après le cours-quiz, avant les TD type bac : cinq feuilles, chacune pour une séance.\n**Chaque feuille** tient sur 4 pages A4 : un tronc d'environ 30 minutes, à finir par tout le monde, puis une partie « Pour aller plus loin ». Elle suit la même forme : « À retenir » (un rappel court et un arbre dessiné), « Automatismes » (les gestes du cours-quiz ou de la feuille d'avant, sur un nouvel arbre), des exemples résolus avant les nouvelles demandes, des exercices du guidé à l'autonome (lire, dérouler, compléter, corriger une erreur avec le vrai message de Python, écrire une fonction courte), puis « Je sais… ».\n**Les cinq feuilles** (questions du tronc, puis en plus) : 1, Lire un arbre (18, puis 17) ; 2, Un arbre est récursif (12, puis 8) ; 3, Parcourir un arbre (13, puis 18) ; ABR 1, l'arbre binaire de recherche à la main (17, puis 18) ; ABR 2, l'ABR en Python (13, puis 13). Les feuilles 1 et ABR 1 s'ouvrent sur le cours-quiz correspondant (QR code) ; les parties de code des feuilles 2, 3 et ABR 2 se font sur écran. La feuille 3 mène au TD type bac « Arbres binaires », la feuille ABR 2 au TD type bac « Arbres de recherche ».\n**Pour la lancer** : la feuille imprimée, puis la page en ligne pour vérifier. Durée : 5 séances d'environ 30 minutes, puis les exercices pour aller plus loin.\n**En ligne** : pages auto-correctives, corrigées dans le navigateur (sans compte) : réponses courtes, textes à compléter, choix, programmes à écrire ou à corriger, exécutés dans la page (Python 3.13). Des coups de pouce pour presque toutes les questions, et la correction, proposée après deux essais ; l'en-tête de chaque feuille donne le nombre de questions et, quand certaines (des phrases à écrire) restent à corriger à la main, combien sont corrigées en ligne. Le PDF est la feuille vierge, sans réponse, à imprimer ; les corrigés sont des PDF à part, un pour les feuilles 1 à 3 et un pour les feuilles ABR. Il faut seulement un navigateur.",
+  "objectif": "Lire un arbre binaire, écrire et dérouler des fonctions récursives sur les arbres, et manipuler un arbre binaire de recherche.",
   "enseignements": [
     "nsi"
   ],
@@ -38,8 +38,8 @@
     }
   ],
   "licence": "CC BY-SA 4.0",
-  "credits": "Babash - NSI Tani Malandi et Johanne Bakalara (enseignante de NSI à Bandrélé). Pages en ligne et feuilles imprimées : mention « conçu avec l'aide de l'IA » au pied de chaque page.",
-  "duree": "2 séances",
+  "credits": "Babash - NSI Tani Malandi et Johanne Bakalara (enseignante de NSI à Bandrélé), dont les noms figurent au pied de chaque page. Texte sous licence CC BY-SA 4.0 ; pages en ligne et feuilles imprimées : mention « conçu avec l'aide de l'IA » au pied de chaque page.",
+  "duree": "5 séances d'environ 30 minutes, et des exercices en plus",
   "langages": [
     "python"
   ],
@@ -48,20 +48,24 @@
       "donnees.arbre",
       "donnees.arbre.abr",
       "algo.arbre",
-      "prog.recursivite",
-      "algo.parcours"
+      "prog.recursivite"
     ],
     "prerequises": [
-      "prog.poo",
-      "donnees.tableau"
+      "prog.poo.classe"
     ]
   },
   "mots_cles": [
     "arbre binaire",
     "ABR",
-    "parcours infixe",
+    "arbre binaire de recherche",
     "récursivité",
-    "hauteur"
+    "parcours infixe",
+    "parcours en largeur",
+    "hauteur",
+    "taille",
+    "profondeur",
+    "nb_feuilles",
+    "fonction mystère"
   ],
   "donnees_eleves": {
     "collecte": false,
@@ -70,7 +74,7 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-16",
-    "modification": "2026-11-21"
+    "modification": "2026-12-01"
   },
   "notes": [
     {
@@ -92,13 +96,17 @@
     {
       "date": "2026-11-21",
       "texte": "T125 : pages en ligne auto-correctives (style Signal pirate, moteur des TD en ligne) publiées avec leur PDF vierge à l'adresse de l'ancien PDF ; réponses des corrigés vérifiées par exécution (Python 3.13) par les Ateliers et les Gardiens 16, 17 et 18. Fiche écrite d'après les pages publiées sur main. Corrections de contenu : l'arbre d'exemple de l'introduction du TD sur les ABR est maintenant un ABR (5 devient 17, enfant droit de 15) et insertionABRnr s'arrête sur une valeur déjà présente."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Fiche réécrite d'après les cinq pages de la refonte T168 (30/11) : en-têtes (30 minutes environ ; 18 + 17, 12 + 8, 13 + 18, 17 + 18 et 13 + 13 questions), 4 pages A4 par PDF de feuille (12 et 8 pour les recueils, 5 et 3 pour les corrigés), crédits du pied de page. Anciennes adresses gardées (arbre/index.html, arbre/feuille-2.html, abr/index.html, arbre.pdf, abr.pdf)."
     }
   ],
   "documents": [
     {
       "role": "enonce",
-      "titre": "Arbres binaires de recherche : dessiner, insérer, rechercher (tableaux imbriqués) : page en ligne, auto-corrective (55 minutes)",
-      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/index.html",
+      "titre": "Feuille 1, lire un arbre : vocabulaire et mesures : page en ligne, auto-corrective",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/index.html",
       "visible": {
         "exterieur": true,
         "eleve": true
@@ -107,8 +115,8 @@
     },
     {
       "role": "version-pdf",
-      "titre": "Arbres binaires de recherche : dessiner, insérer, rechercher (tableaux imbriqués) : feuille vierge à imprimer",
-      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr.pdf",
+      "titre": "Feuille 1, lire un arbre : vocabulaire et mesures : feuille vierge à imprimer (4 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre-1.pdf",
       "visible": {
         "exterieur": true,
         "eleve": true
@@ -116,16 +124,7 @@
     },
     {
       "role": "enonce",
-      "titre": "Parcours d'arbres binaires (classe ArbreBinaire), feuille 1/2 : page en ligne, auto-corrective (45 minutes)",
-      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/index.html",
-      "visible": {
-        "exterieur": true,
-        "eleve": true
-      }
-    },
-    {
-      "role": "enonce",
-      "titre": "Parcours d'arbres binaires (classe ArbreBinaire), feuille 2/2 : page en ligne, auto-corrective (45 minutes)",
+      "titre": "Feuille 2, un arbre est récursif : taille et hauteur : page en ligne, auto-corrective",
       "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/feuille-2.html",
       "visible": {
         "exterieur": true,
@@ -134,7 +133,70 @@
     },
     {
       "role": "version-pdf",
-      "titre": "Parcours d'arbres binaires (classe ArbreBinaire) : feuille vierge à imprimer (toutes les feuilles à la suite)",
+      "titre": "Feuille 2, un arbre est récursif : taille et hauteur : feuille vierge à imprimer (4 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre-2.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "enonce",
+      "titre": "Feuille 3, parcourir un arbre : à la main, puis en Python : page en ligne, auto-corrective",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/feuille-3.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "version-pdf",
+      "titre": "Feuille 3, parcourir un arbre : à la main, puis en Python : feuille vierge à imprimer (4 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre-3.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "enonce",
+      "titre": "Feuille ABR 1, l'arbre binaire de recherche à la main : chercher, insérer, le coût : page en ligne, auto-corrective",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/index.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "version-pdf",
+      "titre": "Feuille ABR 1, l'arbre binaire de recherche à la main : chercher, insérer, le coût : feuille vierge à imprimer (4 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr-1.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "enonce",
+      "titre": "Feuille ABR 2, l'ABR en Python : rechercher et insérer, récursifs : page en ligne, auto-corrective",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/feuille-2.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "version-pdf",
+      "titre": "Feuille ABR 2, l'ABR en Python : rechercher et insérer, récursifs : feuille vierge à imprimer (4 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr-2.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "version-pdf",
+      "titre": "Feuilles 1 à 3 réunies : à imprimer (12 pages)",
       "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre.pdf",
       "visible": {
         "exterieur": true,
@@ -142,9 +204,27 @@
       }
     },
     {
-      "role": "code-source",
-      "titre": "Code source LaTeX (main-abr.tex)",
-      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/main-abr.tex",
+      "role": "version-pdf",
+      "titre": "Feuilles ABR 1 et 2 réunies : à imprimer (8 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "corrige",
+      "titre": "Corrigé des feuilles 1 à 3 (5 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre-corrige.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "corrige",
+      "titre": "Corrigé des feuilles ABR 1 et 2 (3 pages)",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr-corrige.pdf",
       "visible": {
         "exterieur": true,
         "eleve": true
@@ -152,8 +232,8 @@
     },
     {
       "role": "code-source",
-      "titre": "Code source LaTeX (main-arbre.tex)",
-      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/main-arbre.tex",
+      "titre": "Sources : dessins des arbres, vérification des réponses ; exercices LaTeX d'origine",
+      "fichier": "nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/LISEZMOI.md",
       "visible": {
         "exterieur": true,
         "eleve": true
@@ -163,6 +243,36 @@
   "td_en_ligne": {
     "responsive": true,
     "auto_corrective": true,
-    "remarque": "Rendu à 320, 768 et 1440 px, en clair et en obscur, et parcours complet des questions vérifiés par un Gardien le 21/11 ; corrigé intégré à la page."
-  }
+    "remarque": "Correction automatique dans le navigateur, sans compte ni envoi de données. Réponses attendues et messages d'erreur recalculés par exécution (Python 3.13) : aucun écart sur les cinq pages."
+  },
+  "liees": [
+    {
+      "ressource": "quizznsi-arbres-binaires",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-abr",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-arbres-python",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-abr",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-recursivite",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "td-bac-arbres",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "td-bac-abr",
+      "relation": "voir-aussi"
+    }
+  ]
 }
