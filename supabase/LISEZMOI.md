@@ -12,6 +12,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 
 | Fichier collé | md5 du fichier | Ce qu'il a fait |
 |---|---|---|
+| `0014-haut-a-gagner.sql` (son inverse et sa vérification) | cible | `base_unique_0014_haut_a_gagner` | **Proposition du 1/12 (T217), pas collée.** Le tee-shirt noir à tête de mort, haut à gagner : un emplacement « Le haut » (genre `tenue`), l'élément `haut:tshirt_tete_de_mort` (trophée de la classe), et la vérification de l'avatar qui refuse un haut du catalogue à qui ne l'a pas. Suppose `0010`. Détail plus bas. |
 | `2026-11-24-retour-avant-socle.sql` | `70531585ed1af164648b81513dbd4199` | a retiré la **version 1** du compte commun (voir ci-dessous) |
 | `0007-compte-commun.sql` (v2.3) | `f4e939976f3dc72bcdb0649b3de12912` | les élèves : comptes, codes (64 mots « pirates »), avatar, hauts faits, XP cachée, crédits |
 | `0008-enseignants-communs.sql` | `5e49dbf387d4b9bfb80478b4ab7c61c7` | l'espace commun des enseignant·e·s, les classes communes |
@@ -92,6 +93,8 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 
 **Aucune page n'est touchée, et il n'y a aucune interruption.** Aucune ligne n'est modifiée : l'export des tables (règle M8) n'est pas nécessaire.
 
+**Les migrations qui attendent le collage**, relues par un Gardien, dans cet ordre (`CLAUDE.md`, § 6) : Alien Python `0002`, `0010` (le catalogue), `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. S'y ajoutent `0013` (les retours des élèves, T163, sur sa branche) et, **une fois relue, `0014` (le haut à gagner, T217), en dernier**. `0014` ne dépend que de `0010` : elle passe aussi juste après lui, ou après toutes les autres (essayé dans les deux ordres, avec `0012`, `0011`, `vacances_0003` et `0013`). `0010` n'est pas modifié. En arrière, l'inverse de `0014` passe avant celui de `0010` (qui refuse tant qu'un élément d'un autre fichier est au catalogue).
+
 ## Ce que fait chaque fichier
 
 ### 0001 : les droits par défaut (règle P8, forme corrigée)
@@ -157,6 +160,26 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 - **Un contrôle à la fin** arrête tout si la vue s'ouvre à `anon` ou à `authenticated`, si elle perd `security_invoker`, ou si une table de `court_circuit` n'y est pas rangée.
 - **L'inverse** rend la vue et les deux commentaires exactement comme `0003` les a créés. Il n'efface rien : les tables de Court-circuit restent, simplement absentes du registre.
 - **Pour la prochaine application :** la même petite migration, avec son schéma et son préfixe (voir « Pour une application » plus bas).
+
+### 0014 : le haut à gagner (proposition du 1/12, T217)
+
+**Ce que ça change**, pour l'enseignant (décision du 1/12 : le tee-shirt noir à tête de mort est un vrai haut à gagner) :
+
+- Le catalogue reçoit un emplacement « Le haut », d'un genre nouveau, `tenue` (le contrôle du genre accepte `objet`, `compagnon` et `tenue`), et un élément : « Tee-shirt noir à tête de mort », famille `classe` (les gimmicks de la classe), accès `haut_fait`, sans prix, sans haut fait associé pour l'instant. Il ne s'achète pas ; il s'offre par « Offrir un trophée » (fonction de `0010`, qui le propose dès lors avec les 9 autres trophées de la classe), et pourra se gagner par un haut fait plus tard.
+- `commun.verifier_avatar` refuse un haut **inscrit au catalogue** (emplacement `haut`) que le compte n'a ni libre ni débloqué. Les hauts absents du catalogue (tee-shirt, maillots, veste…) restent gratuits pour tout avatar. Un haut glissé parmi les objets est refusé, comme avant (l'emplacement `haut` n'est pas un objet).
+- Un compte qui porterait déjà ce haut sans l'avoir reçu retrouve le haut par défaut (le collage en affiche le nombre ; on en attend 0).
+- Les commentaires de `commun.emplacements` (table et genre), de la fonction et de `commun.comptes.avatar` sont mis à jour.
+- Aucune table, colonne, fonction d'entrée ni droit nouveau. **Données d'élèves nouvelles : aucune** (le motif d'un trophée offert est celui de `0010`).
+
+**Risques acceptés :** l'espace enseignant·e est ouvert à tous (décision du 24/11) : qui en crée un peut offrir ce trophée aux comptes de ses propres classes, le sien compris ; c'est visible au journal de la classe.
+
+**D'ici le collage** (le trou que `0014` ferme) : les hauts ne sont pas vérifiés. Dès que le moteur d'avatars 2.3 (T214) est publié, il dessine ce tee-shirt ; un·e élève peut alors le porter en écrivant sa requête à la main (`commun_porter`), sans passer par la page, qui ne le propose pas. C'est acceptable d'ici là : un objet sans valeur ni effet, que seuls les camarades de sa classe voient, et que `0014` retire au collage. Pour réduire la fenêtre : coller `0014` peu après `0010`, ou publier le moteur 2.3 après lui.
+
+**Retour en arrière :** `0014-haut-a-gagner-inverse.sql`, refusé dès que le tee-shirt a été offert (rien n'est retiré à un·e élève). Il remet la vérification de `0007` mot pour mot, retire l'élément et l'emplacement, et le contrôle du genre d'avant. Essayé : l'empreinte des métadonnées du schéma `commun` (fonctions, tables, contraintes, commentaires, droits, lignes du catalogue) est identique à celle d'avant `0014`.
+
+**Vérifier :** `0014-haut-a-gagner-verification.sql`, en lecture (11 contrôles, tous « ok »).
+
+**Essai local** (1/12, PostgreSQL 17.11, base reconstruite comme le 25/11 puis `0010`, comptes et classe inventés) : `0014` refusé sans `0010` et relancé ; avant `0014`, un haut à gagner écrit à la main passe (le trou) ; au collage, ce compte revient au haut par défaut (« 1 ») ; ensuite : haut à gagner non reçu refusé, haut hors catalogue accepté, haut glissé dans les objets refusé, tee-shirt offert par « Offrir un trophée » puis accepté, un haut du catalogue libre accepté et, retiré du catalogue, refusé ; inverse refusé après un trophée offert, puis appliqué, empreinte identique ; `0014` se recolle.
 
 ## Avant
 
@@ -252,6 +275,7 @@ from unnest(array['snt_nuage', 'alien_join_class', 'gb_connexion' /* … la list
   - on le fabrique avec `python3 scripts/supabase_schema.py` ;
   - `python3 scripts/supabase_schema.py --verifier` dit s'il est à jour ;
   - il change dans le même commit que les migrations.
+- **`0014` n'y est pas** : il suppose `0010` (le catalogue), dont les fichiers relus ne sont pas dans ce dépôt (T132e) et qui n'est donc pas dans `schema.sql`. `0014` y entrera avec `0010`, à sa suite.
 
 ## Pour une application : se servir du compteur
 
