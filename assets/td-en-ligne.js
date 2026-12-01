@@ -24,7 +24,6 @@
   var PREFIXE = 'td:';
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js';   // Python 3.13
   var DELAI_PYTHON = 6000;                // au-delà : boucle infinie probable
-  var ESSAIS_AVANT_CORRECTION = 2;
 
   /* ── Petits outils ─────────────────────────── */
 
@@ -99,19 +98,71 @@
     var t = String(s).trim().replace(/\s/g, '').replace(',', '.');
     return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : null;
   }
+  /* mode « commande » (T140, commandes Linux) : comme le shell. La casse compte ; les espaces multiples et l'invite « $ »
+     ne comptent pas ; les options d'une lettre se lisent dans n'importe quel ordre (ls -l -a = ls -al = ls -la) ; un
+     chemin final « dossier/ » vaut « dossier » ; les tubes « | » sont permis (chaque commande est comparée). */
+  function normCommande(s) {
+    return String(s).replace(/[\u00a0\u202f\t]/g, ' ').trim().replace(/^\$\s*/, '').split('|').map(function (seg) {
+      var mots = seg.match(/"[^"]*"|'[^']*'|\S+/g) || [], opts = [], args = [];
+      mots.forEach(function (m, i) {
+        if (i > 0 && /^-[A-Za-z]+$/.test(m)) m.slice(1).split('').forEach(function (c) { opts.push('-' + c); });
+        else if (i > 0 && /^--?[A-Za-z]/.test(m)) opts.push(m);
+        else args.push(m.length > 1 ? m.replace(/\/$/, '') : m);
+      });
+      return args.slice(0, 1).concat(opts.sort(), args.slice(1)).join(' ');
+    }).join(' | ');
+  }
+  /* une liste de valeurs (T177, R2 et R26 proposées) : « 1, 4 et 9 » = « 1 4 9 » = « 1;4;9 » = « 1/4/9 » = « 1 | 4 | 9 »
+     = « [1, 4, 9] » = « 1 → 4 → 9 » = « 1-4-9 ». Les séparateurs : virgule, point-virgule, barre, « / », flèche, tiret
+     entre deux valeurs, « et », espaces ; les crochets, parenthèses, accolades et guillemets autour ne comptent pas.
+     Un tiret collé devant un nombre (« -1 ») reste son signe. Écrite sans séparateur (« 149 »), elle n'est acceptée
+     que si chaque valeur attendue fait un seul caractère (« 1 4 9 », « A B D ») : « 2010153025 » n'est jamais lu
+     comme « 20 10 15 30 25 ». */
+  function jetonsListe(s) {
+    var t = normTexte(s).replace(/['"`]/g, ' ').replace(/[\[\](){}]/g, ' ')
+      .replace(/(^|[^\w])-(?=\d)/g, '$1\u0001')                 // signe d'un nombre : gardé
+      .replace(/\s*(?:,|;|\/|\||\u2192|->|=>|-|\bet\b|\s)\s*/g, ' ').replace(/\u0001/g, '-').trim();
+    return t ? t.split(/\s+/) : [];
+  }
+  function egalListe(reponse, attendu, ensemble) {
+    var a = jetonsListe(reponse), b = jetonsListe(attendu);
+    if (a.length === 1 && b.length > 1 && b.every(function (x) { return x.length === 1; }) && a[0].length === b.length) a = a[0].split('');
+    if (ensemble) { a = a.slice().sort(); b = b.slice().sort(); }
+    return a.length === b.length && a.every(function (x, i) { var n = nombre(x), m = nombre(b[i]); return n !== null && m !== null ? Math.abs(n - m) < 1e-9 : x === b[i]; });
+  }
+  /* une liste ou un tuple écrits comme Python les affiche (« [1, 2, 5, 8] ») : les espaces après une virgule ou un
+     deux-points, et contre un crochet, ne comptent pas (« [1,2,5,8] » est la même liste, T177, R2) ; seulement pour une
+     ligne entière qui commence par [ ( { et finit par ] ) } */
+  function normRepr(l) {
+    return /^[\[({].*[\])}]$/.test(l) ? l.replace(/\s*([,:\[\](){}])\s*/g, '$1') : l;
+  }
+  /* l'accord (data-tolerer="accord") : le e et le s de fin d'un mot ne comptent pas (« droit » = « droite » = « droits ») */
+  function sansAccord(s) { return s.replace(/([a-z]{3,}?)(?:es|e|s)\b/g, '$1'); }
+  // mode : texte (défaut), code, exact, commande, liste, ensemble ; suivi de « +casse » ou « +accord » (data-tolerer)
   function egal(reponse, attendu, mode) {
-    if (mode === 'code') return normCode(reponse) === normCode(attendu);
+    var m = String(mode || 'texte').split('+'), tol = m.slice(1);
+    mode = m[0];
+    if (mode === 'code') {
+      var x = normCode(reponse), y = normCode(attendu);
+      if (tol.indexOf('casse') >= 0) { x = x.toLowerCase(); y = y.toLowerCase(); }
+      if (tol.indexOf('accord') >= 0) { x = sansAccord(sansAccents(x.toLowerCase())); y = sansAccord(sansAccents(y.toLowerCase())); }
+      return x === y;
+    }
+    if (mode === 'commande') return normCommande(reponse) === normCommande(attendu);
+    if (mode === 'liste' || mode === 'ensemble') return egalListe(reponse, attendu, mode === 'ensemble');
     var a = nombre(reponse), b = nombre(attendu);
     if (a !== null && b !== null) return Math.abs(a - b) < 1e-9;
     if (mode === 'exact') return String(reponse).trim() === String(attendu).trim();
-    return normTexte(reponse) === normTexte(attendu);
+    var u = normRepr(normTexte(reponse)), v = normRepr(normTexte(attendu));
+    if (tol.indexOf('accord') >= 0) { u = sansAccord(u); v = sansAccord(v); }
+    return u === v;
   }
   function unParmi(reponse, liste, mode) { return liste.some(function (x) { return egal(reponse, x, mode); }); }
   function alternatives(s) { return String(s || '').split('|'); }
   // garderDebut (data-espaces="exact") : les espaces de début de ligne comptent (motifs centrés, pyramides)
   function normSortie(s, garderDebut) {
     return String(s).replace(/\r/g, '').split('\n').map(function (l) {
-      if (!garderDebut || !l.trim()) return normTexte(l);
+      if (!garderDebut || !l.trim()) return normRepr(normTexte(l));
       return l.replace(/\t/g, '    ').match(/^ */)[0] + normTexte(l);
     }).filter(function (l) { return l !== ''; }).join('\n');
   }
@@ -260,6 +311,27 @@
     return out + esc(code.slice(i));
   }
   function decalage(l) { return l.match(/^ */)[0].length; }
+  /* les blocs d'un code Python sont-ils justes (comme le lit Python) ? Après une ligne qui finit par « : », un bloc plus
+     décalé ; un retour en arrière revient à un décalage déjà ouvert ; jamais de décalage sans « : » avant. Les lignes vides,
+     les commentaires et les suites de lignes entre parenthèses ne comptent pas (T140b). */
+  function retraitsValides(lignes) {
+    var pile = [0], attendBloc = false, ouvertes = 0;
+    for (var i = 0; i < lignes.length; i++) {
+      var l = lignes[i].replace(/\t/g, '    '), t = l.trim();
+      if (!t || t[0] === '#') continue;
+      var suite = ouvertes > 0;
+      var sansCh = t.replace(/("([^"\\]|\\.)*"|'([^'\\]|\\.)*')/g, '""').replace(/#.*$/, '').trim();
+      ouvertes += (sansCh.match(/[([{]/g) || []).length - (sansCh.match(/[)\]}]/g) || []).length;
+      if (suite) { if (ouvertes <= 0) { ouvertes = 0; attendBloc = /:$/.test(sansCh); } continue; }
+      var d = decalage(l), haut = pile[pile.length - 1];
+      if (attendBloc) { if (d <= haut) return false; pile.push(d); }
+      else if (d > haut) return false;
+      else if (d < haut) { while (pile.length && d < pile[pile.length - 1]) pile.pop(); if (!pile.length || pile[pile.length - 1] !== d) return false; }
+      attendBloc = ouvertes <= 0 && /:$/.test(sansCh);
+      if (ouvertes < 0) ouvertes = 0;
+    }
+    return !attendBloc;
+  }
   // décalage « virtuel » des lignes vides : celui du bloc qui les entoure
   function decalages(lignes) {
     var d = lignes.map(function (l) { return l.trim() ? decalage(l) : -1; });
@@ -347,19 +419,100 @@
   var CODE_SECABLE = 15, TROUS_SECABLE = 10;
   var DEPART_MAX = 20;      // squelette imprimé jusqu'à 20 lignes (data-depart-papier="oui" pour plus)       // au-delà (en lignes), un code peut être coupé entre deux lignes sur papier (T123c)
   // code affiché (non modifiable), avec numéros de ligne
+  /* sur téléphone (560 px et moins), un commentaire de fin de ligne passe AU-DESSUS de sa ligne (T177, R23, demande
+     de l'Atelier T168) : le moteur pose une copie de la ligne de commentaire (td-l-com, avec les bandes
+     d'indentation), montrée seulement sur téléphone, où le commentaire de fin de ligne (td-com-fin) est caché */
+  function commentairesAuDessus(pre) {
+    Array.prototype.forEach.call(pre.querySelectorAll(':scope > .td-l'), function (l) {
+      var coms = l.querySelectorAll('.tk-com'); if (!coms.length) return;
+      var c = coms[coms.length - 1], r = document.createRange();
+      r.setStart(l, 0); r.setEndBefore(c);
+      var num = l.querySelector(':scope > .td-num'), avant = r.toString().slice(num ? num.textContent.length : 0);
+      if (!avant.trim() && !l.querySelector('.td-trou')) return;          // une ligne qui n'est qu'un commentaire
+      var copie = el('span', { class: 'td-l td-l-com' }, [el('span', { class: 'td-num', 'aria-hidden': 'true', text: ' ' })]);
+      Array.prototype.forEach.call(l.querySelectorAll(':scope > .td-ind, :scope > .td-avant-com > .td-ind'), function (b) { copie.appendChild(b.cloneNode(true)); });
+      copie.appendChild(c.cloneNode(true));
+      if (l.style.getPropertyValue('--td-niv')) copie.style.setProperty('--td-niv', l.style.getPropertyValue('--td-niv'));
+      c.classList.add('td-com-fin');
+      l.parentNode.insertBefore(copie, l);
+    });
+  }
+  /* LE RETOUR À LA LIGNE À L'ÉCRAN, SANS FAUSSER LA STRUCTURE (T177, revu après le Gardien T181, B1 et B2). Chaque
+     ligne devient : son numéro, ses bandes d'indentation, puis son contenu (span.td-c). Seul le contenu passe à la
+     ligne : la première rangée garde toujours le vrai retrait ; les rangées de suite sont décalées de 6 caractères (plus d'un niveau) de
+     plus que la ligne, portent « → » dans la marge des numéros, et les bandes descendent avec elles. On coupe aux
+     espaces, ou juste après « , », « ( », « [ » ou un « . » suivi d'un nom (<wbr>), jamais au milieu d'un nom : un nom
+     plus long que la largeur fait défiler la ligne dans son cadre. Un code aligné en colonnes (une ligne dont le
+     retrait n'est pas un multiple de 4 : une matrice, un dictionnaire aligné) ou marqué data-retour-ligne="non" ne
+     passe jamais à la ligne (classe td-aligne : il défile dans son cadre). Les messages d'erreur et les consoles ne
+     passent jamais à la ligne (les carets restent sous le bon mot). Rien ne change sur papier. */
+  var COUPE = /([,(\[]|\.(?=[A-Za-z_]))/;
+  function structurerLignes(pre, source) {
+    var aligne = pre.getAttribute('data-retour-ligne') === 'non';
+    if (aligne) pre.classList.add('td-aligne');
+    // une ligne alignée sur la précédente (retrait qui n'est pas un multiple de 4 : suite entre parenthèses, rangée
+    // d'une matrice, dictionnaire aligné) et la ligne qu'elle continue ne passent jamais à la ligne : leurs colonnes
+    // gardent leur sens (elles défilent dans le cadre si besoin)
+    var src = String(source || '').split('\n'), figees = {};
+    src.forEach(function (l, i) {
+      if (!l.trim() || decalage(l.replace(/\t/g, '    ')) % 4 === 0) return;
+      figees[i] = true;
+      for (var k = i - 1; k >= 0; k--) if (src[k].trim()) { figees[k] = true; if (decalage(src[k].replace(/\t/g, '    ')) % 4 === 0) break; }
+    });
+    var rang = 0;
+    Array.prototype.forEach.call(pre.querySelectorAll(':scope > .td-l'), function (l) {
+      var fige = !l.classList.contains('td-l-com') && !l.classList.contains('td-l-suite') && figees[rang];
+      if (!l.classList.contains('td-l-com') && !l.classList.contains('td-l-suite')) rang++;
+      if (fige) l.classList.add('td-l-fige');
+      var c = el('span', { class: 'td-c' }), n = l.firstChild;
+      while (n && n.nodeType === 1 && (n.classList.contains('td-num') || n.classList.contains('td-ind'))) n = n.nextSibling;
+      while (n) { var suivant = n.nextSibling; c.appendChild(n); n = suivant; }
+      l.appendChild(c);
+      // les bandes rangées dans un morceau (code à trous) : sorties du contenu, devant lui (pas dans un commentaire aligné)
+      for (;;) {
+        var x = c.firstChild;
+        while (x && x.nodeType === 3 && !x.nodeValue) x = x.nextSibling;
+        while (x && x.nodeType === 1 && !x.classList.contains('td-ind') && !x.classList.contains('td-avant-com') && x.firstChild) {
+          x = x.firstChild; while (x && x.nodeType === 3 && !x.nodeValue) x = x.nextSibling;
+        }
+        if (!x || x.nodeType !== 1 || !x.classList.contains('td-ind')) break;
+        l.insertBefore(x, c);
+      }
+      if (aligne || fige) return;
+      // des occasions de coupure juste après , ( [ et . devant un nom (dans le texte, jamais dans une case)
+      var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), textes = [];
+      for (var t = w.nextNode(); t; t = w.nextNode()) if (COUPE.test(t.nodeValue)) textes.push(t);
+      textes.forEach(function (t) {
+        var morceaux = t.nodeValue.split(COUPE), f = document.createDocumentFragment();
+        for (var i = 0; i < morceaux.length; i++) {
+          if (!morceaux[i]) continue;
+          f.appendChild(document.createTextNode(morceaux[i]));
+          if (i % 2 === 1 && i < morceaux.length - 1) f.appendChild(document.createElement('wbr'));
+        }
+        t.parentNode.replaceChild(f, t);
+      });
+    });
+  }
   function afficherCode(pre, opts) {
     opts = opts || {};
     if (pre.classList.contains('td-code-pret')) return pre.getAttribute('data-source');
     var code = (pre.textContent || '').replace(/^\n/, '').replace(/\s+$/, '');
     pre.setAttribute('data-source', code);
     var lignes = colorer(code, null, langue(pre)), suites = opts.suites || {}, num = 0;
+    // --td-niv : le niveau d'indentation de la ligne ; une ligne trop longue pour l'écran passe à la ligne, sa suite
+    // décalée d'un niveau de plus que la ligne (T177, R23)
+    var niv = code.split('\n').map(function (l) { return Math.floor(decalage(l.replace(/\t/g, '    ')) / 4); });
     pre.innerHTML = lignes.map(function (l, i) {
+      var st = niv[i] ? ' style="--td-niv:' + niv[i] + '"' : '';
       // une ligne trop large coupée (squelette imprimé) : sa suite porte « → » au lieu d'un numéro
-      if (suites[i]) return '<span class="td-l td-l-suite"><span class="td-num" aria-hidden="true">→</span>' + (l || ' ') + '</span>';
-      return '<span class="td-l"><span class="td-num" aria-hidden="true">' + (++num) + '</span>' + (l || ' ') + '</span>';
+      if (suites[i]) return '<span class="td-l td-l-suite"' + st + '><span class="td-num" aria-hidden="true">→</span>' + (l || ' ') + '</span>';
+      return '<span class="td-l"' + st + '><span class="td-num" aria-hidden="true">' + (++num) + '</span>' + (l || ' ') + '</span>';
     }).join('');
     pre.classList.add('td-code-pret');
-    if (lignes.length < 2 || opts.sansNumeros) pre.classList.add('td-sans-num');
+    commentairesAuDessus(pre);
+    structurerLignes(pre, code);
+    // un texte qui n'est pas du code (data-langage="texte") n'a pas de numéros de ligne (T140)
+    if (lignes.length < 2 || opts.sansNumeros || pre.getAttribute('data-numeros') === 'non' || langue(pre) === 'texte') pre.classList.add('td-sans-num');
     if (lignes.length > CODE_SECABLE) pre.classList.add('td-code-long');     // sur papier : peut passer à la page suivante (T123d)
     return code;
   }
@@ -797,8 +950,28 @@
 
   /* ── Retours bienveillants ─────────────────── */
 
-  var BRAVO = ['Juste. Bien raisonné !', 'C\'est ça : tu as bien suivi le programme.', 'Exact. Tu peux passer à la suite.', 'Juste ! Ton raisonnement tient la route.'];
-  var ENCORE = ['Pas encore. Relis la consigne, puis réessaie.', 'Ce n\'est pas tout à fait ça. Suis le programme ligne par ligne.', 'Pas encore : c\'est en se trompant qu\'on apprend. Un coup de pouce peut t\'aider.', 'Presque ? Vérifie chaque ligne, une par une.'];
+  /* L'échelle d'aide (T140, revue en T177 ; goûts G5, G8, G59 et G60 de l'enseignant, pour les trois niveaux). La page
+     dit d'abord seulement si c'est juste, puis aide peu à peu, toujours au clic :
+     - avant tout essai : rien (on essaie seul·e ou à deux) ;
+     - après 1 essai faux (premier seuil) : « Pas encore. Réessaie. » et le bouton « Un coup de pouce » : il montre
+       d'abord ce qui ne va pas dans la dernière réponse (retour ciblé data-si, data-retour d'une option, cases
+       fausses, ligne où la sortie diffère, test qui échoue…), puis les coups de pouce de la question (p.td-aide),
+       un par un ; ils disent où regarder, jamais la réponse ;
+     - après 2 essais faux (second seuil), ou quand tous les coups de pouce ont été lus : « Voir la correction » ;
+     - une réponse rédigée (libre) : la correction après avoir écrit quelque chose ; une question juste garde sa
+       correction, pour comparer.
+     Réglages : data-seuils="1 2" (défaut) sur <main>, une partie ou une question : essais faux avant le coup de pouce,
+     avant la correction ; data-retours="aussitot" : le retour ciblé dès le 1er essai, sans clic (comportement d'avant).
+     Les messages ne disent que ce qui est vrai (R3) : aucun message tiré au hasard. */
+  var BRAVO = ['Juste !'];
+  var ENCORE = ['Pas encore. Réessaie.'];
+  var SEUILS = [1, 2];
+  function attributProche(e, nom) { var x = e.closest('[' + nom + ']'); return x ? x.getAttribute(nom) : null; }
+  // data-tolerer="casse accord" (question, partie ou <main>) : ajouté au mode de comparaison (T177)
+  function modeAvec(s, base) {
+    var t = (attributProche(s, 'data-tolerer') || '').trim().split(/\s+/).filter(function (x) { return x === 'casse' || x === 'accord'; });
+    return [base].concat(t).join('+');
+  }
 
   /* ── Une question ──────────────────────────── */
 
@@ -812,7 +985,10 @@
     // « Écris le programme » : obligatoire si la page porte data-code="obligatoire" (défaut de nouveau-td.py, 21/11)
     // ou si la question porte data-obligatoire ; data-bonus en fait toujours un bonus
     var codeObligatoire = section.hasAttribute('data-obligatoire') || !!section.closest('[data-code="obligatoire"]');
-    this.bonus = section.hasAttribute('data-bonus') || (this.type === 'code' && !codeObligatoire);
+    // une partie « Pour aller plus loin » (section.td-aller-plus-loin, décision de l'enseignant du 01/12) : ses questions
+    // sont hors du tronc de la feuille, comptées à part
+    this.loin = !!section.closest('.td-aller-plus-loin');
+    this.bonus = this.loin || section.hasAttribute('data-bonus') || (this.type === 'code' && !codeObligatoire);
     this.compte = this.support !== 'papier' && this.type !== 'libre';
     this.etat = feuille.memoire.q[this.id] || { essais: 0, aides: 0 };
     this.juste = !!this.etat.juste;
@@ -827,13 +1003,18 @@
     s.classList.add('td-q-prete');
     s.setAttribute('aria-labelledby', idTitre);
     // une question des deux supports peut avoir un autre numéro sur papier (après des questions d'un seul support)
+    // le mot « Question » dans sa propre boîte (T140) : une mise en page compacte peut ne garder que le numéro sur papier
+    var numero = function (n) { return [el('span', { class: 'td-q-mot', text: 'Question ' }), String(n)]; };
     var num = this.numPapier !== null && this.numPapier !== undefined && this.numPapier !== this.rang
-      ? el('span', { class: 'td-q-num' }, [el('span', { class: 'td-num-ecran', text: 'Question ' + this.rang }), el('span', { class: 'td-num-papier', 'aria-hidden': 'true', text: 'Question ' + this.numPapier })])
-      : el('span', { class: 'td-q-num', text: 'Question ' + this.rang });
-    var titre = el('h3', { class: 'td-q-titre', id: idTitre }, [
+      ? el('span', { class: 'td-q-num' }, [el('span', { class: 'td-num-ecran' }, numero(this.rang)), el('span', { class: 'td-num-papier', 'aria-hidden': 'true' }, numero(this.numPapier))])
+      : el('span', { class: 'td-q-num' }, numero(this.rang));
+    // dans un exercice (section.td-exercice, titre h3), la question est un titre de niveau 4 (T140)
+    var titre = el(s.closest('.td-exercice') ? 'h4' : 'h3', { class: 'td-q-titre', id: idTitre }, [
       num,
       this.type === 'libre' && this.support !== 'papier' ? el('span', { class: 'td-q-bonus td-ecran-seul', text: 'non corrigée en ligne' }) : null,
-      this.bonus ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
+      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
+      // après un exemple résolu (encadré « Exemple » juste avant, ou à côté) : « À ton tour » (T140, goût G5)
+      s.hasAttribute('data-a-ton-tour') ? el('span', { class: 'td-q-tour', text: 'À ton tour' }) : null,
       el('span', { class: 'td-q-etat', 'aria-hidden': 'true' })
     ]);
     s.insertBefore(titre, s.firstChild);
@@ -855,6 +1036,10 @@
   Question.prototype.monterActions = function () {
     var q = this, s = this.s;
     this.aides = Array.prototype.slice.call(s.querySelectorAll('.td-aide'));
+    // l'échelle d'aide (G59) : les seuils, réglables ; les indices ne sont offerts qu'après des essais
+    this.aussitot = attributProche(s, 'data-retours') === 'aussitot';
+    var sv = (attributProche(s, 'data-seuils') || '').trim().split(/\s+/).map(Number);
+    this.seuils = [sv[0] > 0 ? sv[0] : SEUILS[0], sv[1] > 0 ? sv[1] : SEUILS[1]];
     this.correction = s.querySelector('.td-correction');
     this.retours = Array.prototype.slice.call(s.querySelectorAll('.td-retour'));
     this.aides.forEach(function (a, i) {
@@ -874,11 +1059,10 @@
       this.bVerifier.addEventListener('click', function () { q.verifier(); });
       barre.appendChild(this.bVerifier);
     }
-    if (this.aides.length) {
-      this.bAide = el('button', { type: 'button', class: 'td-bouton', text: '' });
-      this.bAide.addEventListener('click', function () { q.aider(); });
-      barre.appendChild(this.bAide);
-    }
+    // le coup de pouce : toujours présent, caché tant qu'il n'y a rien à montrer (échelle d'aide)
+    this.bAide = el('button', { type: 'button', class: 'td-bouton', text: 'Un coup de pouce', hidden: true });
+    this.bAide.addEventListener('click', function () { q.aider(); });
+    barre.appendChild(this.bAide);
     this.bCorr = el('button', { type: 'button', class: 'td-bouton', text: 'Voir la correction', hidden: true, 'aria-expanded': 'false' });
     if (this.correction) { this.correction.id = this.correction.id || nouvelId('corr'); this.bCorr.setAttribute('aria-controls', this.correction.id); }
     this.bCorr.addEventListener('click', function () { q.voirCorrection(); });
@@ -887,15 +1071,35 @@
     this.zone.appendChild(this.retour);
     this.majBoutons();
   };
+  // l'échelle d'aide (G59) : un coup de pouce ? la correction ? (une question juste n'a plus besoin d'aide, mais garde
+  // sa correction pour comparer)
+  Question.prototype.retourEnAttente = function () { return !!((this.differes && this.differes.length) || this.marquer); };
+  Question.prototype.indiceOffert = function () {
+    if (this.juste || this.type === 'libre' || this.etat.essais < this.seuils[0]) return false;
+    return this.retourEnAttente() || this.aides.length > this.etat.aides;
+  };
+  Question.prototype.correctionOfferte = function () {
+    if (this.etat.vu) return false;
+    if (this.type === 'libre') return !!(this.correction && String(this.etat.valeur || '').trim());
+    if (this.juste) return this.etat.essais > 0;
+    if (this.etat.essais >= this.seuils[1]) return true;
+    // tous les coups de pouce lus (et le retour vu) : la correction, au clic, sans attendre un autre essai
+    return this.etat.essais >= this.seuils[0] && this.aides.length > 0 && this.etat.aides >= this.aides.length && !this.retourEnAttente();
+  };
   Question.prototype.majBoutons = function () {
     if (this.bAide) {
-      var reste = this.aides.length - this.etat.aides;
-      this.bAide.hidden = reste <= 0;
-      this.bAide.textContent = this.etat.aides ? 'Un autre coup de pouce (' + reste + ')' : 'Un coup de pouce';
+      var reste = this.aides.length - this.etat.aides + (this.retourEnAttente() ? 1 : 0);
+      this.bAide.hidden = !this.indiceOffert();
+      this.bAide.textContent = this.etat.aides || this.retourVu ? 'Un autre coup de pouce' + (reste > 1 ? ' (' + reste + ')' : '') : 'Un coup de pouce';
     }
-    this.bCorr.hidden = this.type === 'libre' ? !(this.correction && !this.etat.vu) : !(this.etat.essais >= ESSAIS_AVANT_CORRECTION && !this.etat.vu);
+    this.bCorr.hidden = !this.correctionOfferte();
+    // le message d'un essai faux dit exactement ce que proposent les boutons visibles
+    if (this.msgEncore && this.msgEncore.isConnected && !this.juste)
+      this.msgEncore.textContent = !this.bCorr.hidden ? 'Pas encore. Tu peux réessayer, ou voir la correction.' : ENCORE[0];
   };
   Question.prototype.aider = function () {
+    // d'abord ce qui ne va pas dans la dernière réponse, puis les coups de pouce de la question
+    if (this.retourEnAttente()) { this.retourVu = true; this.montrerDifferes(); this.majBoutons(); return; }
     var a = this.aides[this.etat.aides]; if (!a) return;
     a.hidden = false; this.etat.aides++;
     a.setAttribute('tabindex', '-1'); a.focus();
@@ -903,10 +1107,29 @@
   };
   Question.prototype.voirCorrection = function () {
     this.etat.vu = true;
+    this.montrerDifferes();
     if (this.correction) { this.correction.hidden = false; this.correction.setAttribute('tabindex', '-1'); this.correction.focus(); }
     else this.dire('La bonne réponse : ' + this.attenduTexte(), 'info');
     this.bCorr.setAttribute('aria-expanded', 'true');
     this.majBoutons(); this.enregistrer();
+  };
+  // ce qui en dit plus que « juste ou faux » (une explication, une case marquée, la sortie attendue) : gardé pour le clic
+  // sur « Voir la correction » (goût G8) ; tout de suite avec data-retours="aussitot", ou si la correction est déjà vue
+  Question.prototype.plusTard = function (noeud) {
+    if (this.aussitot || this.etat.vu) { this.retour.appendChild(noeud); return; }
+    (this.differes = this.differes || []).push(noeud);
+    this.majBoutons();
+  };
+  Question.prototype.montrerDifferes = function () {
+    var d = this.differes || [];
+    if (this.marquer) { this.marquer(); this.marquer = null; }
+    if (!d.length) return;
+    var bloc = el('div', { class: 'td-differes' }, [el('p', { class: 'td-differes-titre', text: 'Ta dernière réponse' })]);
+    bloc.setAttribute('tabindex', '-1');
+    d.forEach(function (n) { n.hidden = false; bloc.appendChild(n); });
+    this.retour.appendChild(bloc);
+    this.differes = [];
+    if (this.retourVu) bloc.focus();
   };
   Question.prototype.dire = function (html, genre) {
     this.retour.className = 'td-retour-zone ' + (genre || '');
@@ -918,12 +1141,16 @@
     this.juste = juste;
     var n = this.etat.essais + this.rang;
     this.retours.forEach(function (r) { r.hidden = true; });
+    this.differes = []; this.marquer = null; this.retourVu = false;
     if (juste) {
       this.dire('<b>✓ ' + choisir(BRAVO, n) + '</b>', 'juste');
       if (this.surJuste) this.surJuste();
     } else {
-      this.dire('<b>' + choisir(ENCORE, n) + '</b>', 'encore');
-      if (cible) { cible.hidden = false; this.retour.appendChild(cible.cloneNode(true)).hidden = false; cible.hidden = true; }
+      // seulement ce qui est vrai (R3) : ni « presque », ni « suis le programme » ; les boutons disent le reste
+      // le message suit les boutons (Gardien T181, B5) : majBoutons le récrit à chaque changement
+      this.dire('<b class="td-msg-encore"></b>', 'encore');
+      this.msgEncore = this.retour.querySelector('.td-msg-encore');
+      if (cible) { var c = cible.cloneNode(true); c.hidden = false; c.removeAttribute('id'); this.plusTard(c); }
     }
     this.afficherEtat(true);
     this.majBoutons(); this.enregistrer();
@@ -947,9 +1174,9 @@
   /* réponse courte */
   Question.prototype.monter_courte = function () {
     var q = this, id = nouvelId('rep');
-    this.mode = this.s.getAttribute('data-comparer') || 'texte';
+    this.mode = modeAvec(this.s, this.s.getAttribute('data-comparer') || 'texte');
     this.champ = el('input', { type: 'text', id: id, class: 'td-champ', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off' });
-    if (this.mode === 'code') this.champ.classList.add('td-mono');
+    if (this.mode.split('+')[0] === 'code' || this.mode.split('+')[0] === 'commande') this.champ.classList.add('td-mono');
     this.champ.value = this.etat.valeur || '';
     this.champ.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.verifier(); } });
     this.champ.addEventListener('input', function () { q.etat.valeur = q.champ.value; q.enregistrer(); });
@@ -975,7 +1202,7 @@
   Question.prototype.verifier_courte = function () {
     var v = this.champ.value;
     if (!v.trim()) return this.dire('Écris ta réponse dans la case, puis vérifie.', 'info');
-    var ok = unParmi(v, alternatives(this.s.getAttribute('data-reponse')), this.mode);
+    var ok = unParmi(v, alternatives(this.s.getAttribute('data-reponse')), this.mode) || this.avecMots(v);
     this.conclure(ok, ok ? null : this.retourPour(v, this.mode));
   };
 
@@ -1015,7 +1242,12 @@
     // sur papier, des options courtes passent sur trois ou quatre colonnes
     if (!fs.querySelector('pre') && this.options.length >= 3) {
       var plus = Math.max.apply(null, this.options.map(function (o) { return o.input.parentNode.textContent.trim().length; }));
-      if (plus <= 12 && this.options.length >= 4) fs.classList.add('td-choix-4'); else if (plus <= 26) fs.classList.add('td-choix-3');
+      // jamais une rangée incomplète seule (trois puis un, T177) : 4 options courtes sur une ligne, sinon deux par
+      // ligne ; 3 ou 6 options sur trois colonnes ; 5 options : trois puis deux
+      var n = this.options.length;
+      if (plus <= 12 && n === 4) fs.classList.add('td-choix-4');
+      else if (plus <= 12 && n >= 7 && n % 4 !== 1) fs.classList.add('td-choix-4');
+      else if (plus <= 26 && n !== 4 && n % 3 !== 1) fs.classList.add('td-choix-3');
     }
     this.zone.appendChild(fs);
     this.mettreDeCote();
@@ -1025,18 +1257,43 @@
   Question.prototype.mettreDeCote = function () {
     var codes = Array.prototype.filter.call(this.s.children, function (c) { return c.matches('pre.td-code'); });
     var cote = this.s.getAttribute('data-cote');
+    // déjà dans une mise en page déclarée (colonnes, côte à côte, grille : T140) : la question reste d'un bloc
+    if (cote !== 'oui' && this.s.closest(CONTENEURS_MEP)) return;
     if (cote === 'non' || codes.length !== 1 || this.s.querySelector(':scope > table, :scope > .td-table')) return;
     if (this.options && this.options.some(function (o) { return o.input.parentNode.querySelector('pre'); })) return;
     var source = this.sourceTrous || codes[0].getAttribute('data-source') || codes[0].textContent;
     var large = Math.max.apply(null, source.split('\n').map(function (l) { return l.length; }));
     if (cote === 'oui' || large <= 34) this.s.classList.add('td-cote');
   };
+  /* data-unite="bits|bit" : la réponse juste suivie d'une unité est acceptée (« 8 bits ») ; data-avant="hauteur|h" : la
+     réponse juste précédée du mot de la consigne (T140, étendu en T177, R2) : « hauteur 3 », « la hauteur : 3 »,
+     « h = 3 », « h=3 », « la hauteur est 3 », « hauteur vaut 3 ». Un article seul devant la valeur (« le 10 ») est
+     accepté dès que data-avant ou data-unite est posé. La valeur elle-même est toujours comparée comme sans ces mots :
+     aucune réponse fausse ne passe. */
+  var ARTICLE = /^(?:le|la|les|l'|un|une|du|de la|des)\s*/;
+  Question.prototype.avecMots = function (v) {
+    var u = this.s.getAttribute('data-unite'), a = this.s.getAttribute('data-avant');
+    if (!u && !a) return false;
+    var t = normTexte(v), liste = alternatives(this.s.getAttribute('data-reponse')), mode = this.mode;
+    var debuts = a ? alternatives(a).map(normTexte).filter(Boolean) : [], fins = u ? alternatives(u).map(normTexte).filter(Boolean) : [];
+    var essais = [t, t.replace(ARTICLE, '')];
+    essais.slice().forEach(function (x) {
+      debuts.forEach(function (d) {
+        if (x.indexOf(d) !== 0) return;
+        var reste = x.slice(d.length);
+        if (reste && !/^[\s=:]/.test(reste)) return;            // « h » n'est pas le début de « hauteur3 »
+        essais.push(reste.replace(/^\s*(?:=|:|est de|est|vaut|egale?)?\s*/, '').trim());
+      });
+    });
+    essais.slice().forEach(function (x) { fins.forEach(function (f) { if (x.length > f.length && x.slice(-f.length) === f) essais.push(x.slice(0, -f.length).trim()); }); });
+    return essais.some(function (x) { return x && x !== t && unParmi(x, liste, mode); }) || unParmi(t, liste, mode);
+  };
   Question.prototype.verifier_qcu = function () {
     var coche = this.options.filter(function (o) { return o.input.checked; });
     if (!coche.length) return this.dire('Choisis une réponse, puis vérifie.', 'info');
     var o = coche[0], ok = o.juste;
     this.conclure(ok, null);
-    if (!ok && o.retour) this.retour.appendChild(el('p', { text: o.retour }));
+    if (!ok && o.retour) this.plusTard(el('p', { text: o.retour }));
   };
   Question.prototype.verifier_cases = function () {
     var q = this, coche = this.options.filter(function (o) { return o.input.checked; });
@@ -1044,8 +1301,8 @@
     var ok = this.options.every(function (o) { return o.juste === o.input.checked; });
     this.conclure(ok, null);
     if (!ok) {
-      coche.filter(function (o) { return !o.juste && o.retour; }).forEach(function (o) { q.retour.appendChild(el('p', { text: o.retour })); });
-      if (this.options.some(function (o) { return o.juste && !o.input.checked; })) this.retour.appendChild(el('p', { text: 'Il manque au moins une bonne réponse.' }));
+      coche.filter(function (o) { return !o.juste && o.retour; }).forEach(function (o) { q.plusTard(el('p', { text: o.retour })); });
+      if (this.options.some(function (o) { return o.juste && !o.input.checked; })) this.plusTard(el('p', { text: 'Il manque au moins une bonne réponse.' }));
     }
   };
   Question.prototype.attenduTexte_options = function () {
@@ -1056,6 +1313,7 @@
   Question.prototype.monter_trous = function () {
     var q = this, pre = this.s.querySelector('pre.td-code');
     var texte = pre.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    this.texteTrous = texte;
     this.trous = [];
     var lignes = texte.split('\n'), d = decalages(lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? 'x' : m; }).join(''); }));
     var lang = langue(pre);
@@ -1082,6 +1340,8 @@
     var alignes = lang === 'python' ? commentairesAlignes(lignes, largeurDe) : {};
     lignes.forEach(function (l, n) {
       var span = el('span', { class: 'td-l' });
+      var nv = Math.floor(decalage(l.replace(/\t/g, '    ')) / 4);
+      if (nv) span.style.setProperty('--td-niv', String(nv));
       span.appendChild(el('span', { class: 'td-num', 'aria-hidden': 'true', text: String(n + 1) }));
       var al = alignes[n];
       if (al) {
@@ -1113,24 +1373,94 @@
           input.value = (q.etat.valeur || [])[num] || '';
           input.addEventListener('input', function () { q.etat.valeur = q.trous.map(function (t) { return t.input.value; }); q.enregistrer(); });
           input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.verifier(); } });
-          q.trous.push({ input: input, rep: rep });
+          q.trous.push({ input: input, rep: rep, ligne: n });
           cible.appendChild(input);
         }
       });
     }
     pre.classList.add('td-code-pret', 'td-code-trous');
+    if (langue(pre) === 'texte' || pre.getAttribute('data-numeros') === 'non') pre.classList.add('td-sans-num');
     if (lignes.length > TROUS_SECABLE) pre.classList.add('td-code-long');     // T123d : un tiers de page
     // largeur du code sur papier (chaque case compte pour sa largeur) : code étroit = réponse à côté
+    commentairesAuDessus(pre);
+    structurerLignes(pre, texte);
     this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array((parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) : largeurCommune) + 6).join('x') : m; }).join(''); }).join('\n');
     this.mettreDeCote();
+  };
+  /* cases liées (T140b, Critique T150 ; retour du Gardien 45). Dans une question à trous qui donne sa sortie attendue
+     (pre.td-attendu, en Python), quand TOUTES les cases sont acceptées une par une mais qu'elles sont liées, le code rempli
+     est EXÉCUTÉ (comme le fait verifier-td.py) et doit donner la sortie attendue : l'exécution ne sert qu'à REFUSER une
+     combinaison fausse, jamais à accepter une case refusée. Cases liées : deux cases sur une même ligne dont l'une a
+     plusieurs réponses permises (« while n >= 0 » : chaque case est permise seule, le programme affiche 0 de trop), ou
+     deux cases aux mêmes réponses permises remplies de la même façon (la même ligne écrite deux fois). Sinon, rien ne
+     change (Python n'est pas chargé). Sans Python (pas de connexion) : case par case. data-execution="non" sur la
+     question : jamais d'exécution ; data-execution="oui" : exécution dès que toutes les cases sont acceptées. */
+  Question.prototype.trousLies = function () {
+    var t = this.trous, i, j;
+    for (i = 0; i < t.length; i++) for (j = i + 1; j < t.length; j++) {
+      if (t[i].ligne === t[j].ligne && (t[i].rep.length > 1 || t[j].rep.length > 1)) return true;
+      if (t[i].rep.length > 1 && t[i].rep.slice().sort().join('|') === t[j].rep.slice().sort().join('|') &&
+          normCode(t[i].input.value) === normCode(t[j].input.value)) return true;
+    }
+    return false;
+  };
+  Question.prototype.codeRempli = function () {
+    var k = 0, trous = this.trous;
+    return this.texteTrous.split('\n').map(function (l) {
+      return decouperTrous(l).map(function (m, i) { return i % 2 ? trous[k++].input.value.trim() : m; }).join('');
+    }).join('\n');
+  };
+  Question.prototype.verifierTrousExecutes = function (faux, att) {
+    var q = this, s = this.s, premier = !python.charge;
+    var pre = s.querySelector('script.td-preambule') || (s.closest('[data-td]') || document).querySelector('script.td-preambule:not(.td-q script)');
+    var attr = function (n) { return att.hasAttribute(n) ? att.getAttribute(n) : s.getAttribute(n); };
+    var attendu = att.textContent.replace(/^\n/, '').replace(/\s+$/, ''), ex = s.getAttribute('data-espaces') === 'exact';
+    if (this.bVerifier) this.bVerifier.disabled = true;
+    this.dire(premier ? 'Python se charge pour exécuter ton code… (la première fois, cela peut prendre quelques secondes)' : 'Ton code tourne…', 'info');
+    lancerPython(this.f.pyodide, this.codeRempli(), '', s.getAttribute('data-fichier') || 'mon_code.py', premier,
+      { pre: pre ? pre.textContent : '', entrees: attr('data-entrees'), graine: attr('data-graine') }).then(function (r) {
+      if (q.bVerifier) q.bVerifier.disabled = false;
+      if (r.etat === 'indisponible') { q.conclureTrous(faux); return; }      // sans Python : case par case
+      if (r.etat !== 'trop-long') python.charge = true;
+      var ok = r.etat === 'ok' && normSortie(r.sortie, ex) === normSortie(attendu, ex);
+      q.conclureTrous(ok ? [] : null);
+      if (r.etat === 'trop-long') q.retour.appendChild(el('p', { html: 'Le code rempli tourne encore après ' + DELAI_PYTHON / 1000 + ' secondes : c\'est sans doute une <b>boucle infinie</b>.' }));
+      else if (!ok && !faux.length) q.plusTard(el('p', { text: 'Chaque case, seule, peut sembler juste, mais le programme rempli ne fait pas ce qui est demandé : vérifie que les cases vont ensemble.' }));
+    });
+  };
+  // faux : les cases à marquer ; null : le programme est faux sans qu'une case seule le soit (cases liées)
+  // (échelle d'aide : les cases fausses ne sont marquées qu'avec la correction, ou tout de suite avec data-retours="aussitot")
+  Question.prototype.conclureTrous = function (faux) {
+    var juste = faux !== null && !faux.length, trous = this.trous;
+    trous.forEach(function (t) { t.input.setAttribute('aria-invalid', 'false'); });
+    this.conclure(juste, null);
+    if (faux && faux.length) {
+      this.marquer = function () { trous.forEach(function (t) { t.input.setAttribute('aria-invalid', String(faux.indexOf(t) >= 0)); }); };
+      if (this.aussitot || this.etat.vu) { this.marquer(); this.marquer = null; }
+      this.plusTard(el('p', { text: faux.length === 1 ? 'Une case est à revoir (elle est marquée d\'un trait épais).' : faux.length + ' cases sont à revoir (elles sont marquées d\'un trait épais).' }));
+    }
   };
   Question.prototype.verifier_trous = function () {
     var vides = this.trous.filter(function (t) { return !t.input.value.trim(); }).length;
     if (vides === this.trous.length) return this.dire('Remplis les cases du code, puis vérifie.', 'info');
-    var faux = this.trous.filter(function (t) { return !unParmi(t.input.value, t.rep, 'code'); });
-    this.trous.forEach(function (t) { t.input.setAttribute('aria-invalid', String(faux.indexOf(t) >= 0)); });
-    this.conclure(!faux.length, null);
-    if (faux.length) this.retour.appendChild(el('p', { text: faux.length === 1 ? 'Une case est à revoir (elle est marquée d\'un trait épais).' : faux.length + ' cases sont à revoir (elles sont marquées d\'un trait épais).' }));
+    var mode = modeAvec(this.s, 'code');
+    var faux = this.trous.filter(function (t) { return !unParmi(t.input.value, t.rep, mode); });
+    // data-distinct : deux cases qui demandent deux éléments différents n'acceptent pas la même réponse (T140)
+    if (this.s.hasAttribute('data-distinct')) {
+      var vus = {};
+      this.trous.forEach(function (t) { var k = normCode(t.input.value); if (!k) return; if (vus[k] && faux.indexOf(t) < 0) faux.push(t); vus[k] = true; });
+    }
+    var att = this.s.querySelector('pre.td-attendu');
+    var exe = this.s.getAttribute('data-execution');
+    // la réponse de référence (la première réponse permise de chaque case) : verifier-td.py l'exécute et vérifie sa
+    // sortie ; elle est acceptée sans charger Python (Gardien T181). Toute autre combinaison liée reste exécutée.
+    var reference = this.trous.every(function (t) { return normCode(t.input.value) === normCode(t.rep[0]); });
+    if (att && !vides && exe !== 'non' && !reference && langue(this.s.querySelector('pre.td-code') || this.s) === 'python' &&
+        !faux.length && (exe === 'oui' || this.trousLies())) {
+      this.verifierTrousExecutes(faux, att);
+      return;
+    }
+    this.conclureTrous(faux);
   };
   Question.prototype.attenduTexte_trous = function () { return this.trous.map(function (t) { return '<code>' + esc(t.rep[0]) + '</code>'; }).join(', '); };
 
@@ -1162,8 +1492,8 @@
     this.conclure(ok, cible);
     if (!ok) {
       var a = normSortie(v, ex).split('\n'), b = normSortie(this.attendu, ex).split('\n');
-      if (a.length !== b.length) this.retour.appendChild(el('p', { text: 'Compte les lignes : le programme en affiche ' + (a.length < b.length ? 'plus' : 'moins') + ' que toi.' }));
-      else for (var i = 0; i < b.length; i++) if (a[i] !== b[i]) { this.retour.appendChild(el('p', { text: 'Le bon nombre de lignes. Regarde à partir de ta ligne ' + (i + 1) + '.' })); break; }
+      if (a.length !== b.length) this.plusTard(el('p', { text: 'Compte les lignes : le programme en affiche ' + (a.length < b.length ? 'plus' : 'moins') + ' que toi.' }));
+      else for (var i = 0; i < b.length; i++) if (a[i] !== b[i]) { this.plusTard(el('p', { text: 'Le bon nombre de lignes. Regarde à partir de ta ligne ' + (i + 1) + '.' })); break; }
     }
   };
   Question.prototype.attenduTexte_sortie = function () { return '<br>' + esc(this.attendu).replace(/\n/g, '<br>'); };
@@ -1175,8 +1505,15 @@
     var q = this, id = nouvelId('libre'), a = this.s.getAttribute('data-lignes'), n = a !== null && a.trim() !== '' && !isNaN(+a) ? Math.max(0, Math.round(+a)) : 3;
     this.champ = el('textarea', { id: id, class: 'td-champ td-libre' + (n ? '' : ' td-sans-ligne'), rows: String(Math.max(1, n)), spellcheck: 'true' });
     this.champ.style.setProperty('--td-lignes', String(n));
+    // cadre à dessiner (data-zone="cadre", T140) à la taille choisie (T177, R18) : data-hauteur et data-largeur en mm
+    if (this.s.getAttribute('data-zone') === 'cadre') {
+      var h = parseFloat(this.s.getAttribute('data-hauteur')), l = parseFloat(this.s.getAttribute('data-largeur'));
+      if (h > 0) this.champ.style.setProperty('--td-cadre-h', h + 'mm');
+      if (l > 0) this.champ.style.setProperty('--td-cadre-l', l + 'mm');
+      if (!n && h > 0) this.champ.classList.remove('td-sans-ligne');
+    }
     this.champ.value = this.etat.valeur || '';
-    this.champ.addEventListener('input', function () { q.etat.valeur = q.champ.value; q.enregistrer(); });
+    this.champ.addEventListener('input', function () { q.etat.valeur = q.champ.value; q.enregistrer(); if (q.bCorr) q.majBoutons(); });
     this.zone.appendChild(el('div', { class: 'td-ligne-champ td-bloc-champ' }, [
       el('label', { for: id, class: this.support === 'papier' ? 'td-invisible' : (this.s.getAttribute('data-etiquette') ? null : 'td-etiquette-defaut'), text: this.s.getAttribute('data-etiquette') || 'Ta réponse (rédigée, non corrigée ici : compare avec la correction) :' }), this.champ]));
     this.mettreDeCote();       // data-cote : le code à gauche, les lignes à droite (T123c)
@@ -1214,6 +1551,7 @@
     this.ordre.forEach(function (k, pos) {
       var texte = q.lignesJustes[k];
       var code = el('pre', { class: 'td-code td-code-pret td-sans-num td-ordre-code', html: '<span class="td-l">' + colorerLigne(texte, decalage(texte), null, 0, langue(q.s)) + '</span>' });
+      structurerLignes(code, texte);       // une ligne longue passe à la ligne sans défiler (T177)
       var court = texte.trim();
       var haut = el('button', { type: 'button', class: 'td-bouton td-fleche', 'aria-label': 'Monter la ligne « ' + court + ' »', text: '▲', disabled: pos === 0 });
       var bas = el('button', { type: 'button', class: 'td-bouton td-fleche', 'aria-label': 'Descendre la ligne « ' + court + ' »', text: '▼', disabled: pos === n - 1 });
@@ -1242,7 +1580,7 @@
     this.conclure(ok, null);
     if (!ok) {
       var bien = this.ordre.filter(function (k, i) { return q.lignesJustes[k] === q.lignesJustes[i]; }).length;
-      this.retour.appendChild(el('p', { text: bien + ' ligne(s) sur ' + this.ordre.length + ' déjà à leur place. Demande-toi : que faut-il préparer avant la boucle ? que doit-elle répéter ? que faire après ?' }));
+      this.plusTard(el('p', { text: bien + ' ligne(s) sur ' + this.ordre.length + ' déjà à leur place. Demande-toi : que faut-il préparer avant la boucle ? que doit-elle répéter ? que faire après ?' }));
     }
   };
   Question.prototype.attenduTexte_ordre = function () { return '<br><code>' + this.lignesJustes.map(esc).join('<br>') + '</code>'; };
@@ -1253,6 +1591,8 @@
     var source = pre.getAttribute('data-source').split('\n'), nom = nouvelId('ligne');
     this.ligneJuste = +this.s.getAttribute('data-ligne');
     this.repLigne = this.s.getAttribute('data-reponse');
+    this.sourceErreur = source;
+    this.erreurRetrait = /\b(IndentationError|TabError)\b/.test(this.s.textContent);
     var fs = el('fieldset', { class: 'td-choix td-choix-lignes' }, [el('legend', { text: 'Quelle ligne faut-il corriger ?' })]);
     var choix = el('div', { class: 'td-lignes-choix' });
     this.radios = source.map(function (_, i) {
@@ -1270,7 +1610,7 @@
       this.champ.value = this.etat.valeur || '';
       this.champ.addEventListener('input', function () { q.etat.valeur = q.champ.value; q.enregistrer(); });
       this.champ.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.verifier(); } });
-      this.zone.appendChild(el('div', { class: 'td-ligne-champ' }, [el('label', { for: id, text: 'Écris cette ligne corrigée :' }), this.champ]));
+      this.zone.appendChild(el('div', { class: 'td-ligne-champ' }, [el('label', { for: id }, this.erreurRetrait ? ['Écris cette ligne corrigée', el('span', { class: 'td-ecran-seul', text: ', avec ses espaces de début de ligne' }), ' :'] : ['Écris cette ligne corrigée :']), this.champ]));
     }
     if (this.s.getAttribute('data-cote') === 'oui') this.mettreDeCote();     // « trouve l'erreur » : sur demande seulement (T123c)
   };
@@ -1279,9 +1619,22 @@
     if (!choisie) return this.dire('Choisis d\'abord la ligne à corriger.', 'info');
     var bonneLigne = +choisie.value === this.ligneJuste;
     var bonneCorr = !this.repLigne || unParmi(this.champ.value, alternatives(this.repLigne), 'code');
+    // erreur d'indentation (T140b, Critique T150) : le mode « code » ignore les espaces, la ligne fautive recopiée telle
+    // quelle passait. Le décalage compte : le code, avec la ligne de l'élève à sa place, doit avoir des blocs justes ; et si
+    // la réponse attendue porte un décalage, le même (une tabulation vaut 4 espaces).
+    var texteJuste = bonneCorr, retraitFaux = false;
+    if (bonneCorr && this.repLigne && this.erreurRetrait) {
+      var v = this.champ.value.replace(/\t/g, '    ').replace(/\s+$/, ''), d = decalage(v), L = this.sourceErreur.slice();
+      L[this.ligneJuste - 1] = v;
+      var avecDecalage = alternatives(this.repLigne).filter(function (a) { return /^\s/.test(a) && egal(v, a, 'code'); });
+      bonneCorr = retraitsValides(L) && (!avecDecalage.length || avecDecalage.some(function (a) { return decalage(a.replace(/\t/g, '    ')) === d; }));
+      retraitFaux = texteJuste && !bonneCorr;
+    }
     this.conclure(bonneLigne && bonneCorr, null);
-    if (!bonneLigne) this.retour.appendChild(el('p', { html: 'Ce n\'est pas cette ligne. Le message de Python donne un indice : cherche <code>line …</code>, puis le type d\'erreur sur la dernière ligne.' }));
-    else if (!bonneCorr) this.retour.appendChild(el('p', { text: this.champ.value.trim() ? 'C\'est bien la bonne ligne ! Ta correction n\'est pas encore juste : relis le message d\'erreur.' : 'C\'est bien la bonne ligne ! Écris maintenant la ligne corrigée.' }));
+    if (!bonneLigne) this.plusTard(el('p', { html: 'Ce n\'est pas cette ligne. Le message de Python donne un indice : cherche <code>line …</code>, puis le type d\'erreur sur la dernière ligne.' }));
+    // le bon texte, mais pas le bon retrait (Gardien T181, S6) : une question qui fait regarder le retrait, sans le donner
+    else if (retraitFaux) this.plusTard(el('p', { text: 'C\'est bien la bonne ligne, et le bon texte. Regarde maintenant son retrait : dans quel bloc doit-elle être ? Combien d\'espaces ont les autres lignes de ce bloc ?' }));
+    else if (!bonneCorr) this.plusTard(el('p', { text: this.champ.value.trim() ? 'C\'est bien la bonne ligne ! Ta correction n\'est pas encore juste : relis le message d\'erreur.' : 'C\'est bien la bonne ligne ! Écris maintenant la ligne corrigée.' }));
   };
   Question.prototype.attenduTexte_erreur = function () { return 'ligne ' + this.ligneJuste + (this.repLigne ? ' : <code>' + esc(alternatives(this.repLigne)[0]) + '</code>' : ''); };
 
@@ -1322,7 +1675,7 @@
         var imp = el('pre', { class: 'td-code td-depart-papier td-papier-seul', 'aria-hidden': 'true', text: coupe.texte });
         this.zone.appendChild(imp);
         afficherCode(imp, { suites: coupe.suites });
-        lignesDepart = imp.querySelectorAll('.td-l').length;
+        lignesDepart = imp.querySelectorAll('.td-l:not(.td-l-com)').length;
       }
     }
     var box = el('div', { class: 'td-ed-boite' });
@@ -1368,7 +1721,7 @@
       if (r.etat === 'indisponible') {
         if (window.console) console.warn('TD en ligne : Python indisponible.', r.detail || '');
         q.dire('Python n\'a pas pu se charger (pas de connexion, ou connexion trop lente). Tu peux comparer ton programme avec la correction.', 'info');
-        q.etat.essais = Math.max(q.etat.essais, ESSAIS_AVANT_CORRECTION); q.majBoutons(); q.enregistrer();
+        q.etat.essais = Math.max(q.etat.essais, q.seuils[1]); q.majBoutons(); q.enregistrer();
         return;
       }
       if (r.etat !== 'trop-long') python.charge = true;
@@ -1386,10 +1739,10 @@
       // « n'affiche rien » : seulement si c'est la cause probable (pas après un programme juste vérifié par des tests)
       else if (r.etat === 'ok' && (!ok || (!q.tests.trim() && att === null))) q.retour.appendChild(el('p', { text: 'Ton programme n\'affiche rien. As-tu utilisé print ?' }));
       if (r.etat === 'erreur') blocErreur(r.detail, q.retour);
-      else if (r.etat === 'test') q.retour.appendChild(el('p', { text: r.detail || 'Un test ne passe pas.' }));
+      else if (r.etat === 'test') q.plusTard(el('p', { text: r.detail || 'Un test ne passe pas.' }));
       else if (!ok && att !== null) {
-        q.retour.appendChild(el('p', { class: 'td-etiquette-console', text: 'sortie attendue' }));
-        q.retour.appendChild(console_(att, 'td-console-attendu'));
+        q.plusTard(el('p', { class: 'td-etiquette-console', text: 'sortie attendue' }));
+        q.plusTard(console_(att, 'td-console-attendu'));
       }
     });
   };
@@ -1445,6 +1798,10 @@
     });
     this.questions.forEach(function (q) { if (q.courteSimple()) q.s.classList.add('td-courte-ligne'); });
     this.tableauxARemplir();
+    this.allerPlusLoin();
+    this.automatismesFigure();
+    this.miseEnPage();
+    this.automatismes();
     this.regrouperPapier();
     this.codeACoteDeLaFigure();
     // le code affiché hors des questions (mémo, exemples)
@@ -1462,8 +1819,12 @@
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
         p.classList.remove('td-ajuste'); p.style.removeProperty('--td-reduc');
-        if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : le défilement reste
+        if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
+        // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne) : un code qui ne
+        // dépasse que de 8 % au plus est un peu réduit plutôt que coupé
+        p.classList.add('td-mesure');
         var w = p.clientWidth, sw = p.scrollWidth;
+        p.classList.remove('td-mesure');
         if (sw > w + 0.5 && sw - w <= 0.08 * w) {
           p.style.setProperty('--td-reduc', String(Math.floor((w - 2) / sw * 1000) / 1000));
           p.classList.add('td-ajuste');
@@ -1472,6 +1833,9 @@
     }
     var f = this;
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ajuster);
+    // une police chargée après « fonts.ready » (Gardien T181, S7, non reproduit) : on remesure aussi au chargement complet
+    if (document.readyState !== 'complete') window.addEventListener('load', ajuster);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', ajuster);
     window.addEventListener('resize', function () { clearTimeout(minuterie); minuterie = setTimeout(ajuster, 150); });
   };
   /* sur papier, des questions courtes qui se suivent (réponse d'un mot, d'une valeur, d'une ligne : « courte », et
@@ -1490,6 +1854,7 @@
      chaque réponse y tient, avec son étiquette sur une ligne. Une « libre » seule garde sa ligne pleine ; une « courte » seule reste sur la
      rangée de sa consigne si sa réponse y tient (ligne de 64 à 110 mm), sinon elle a sa ligne pleine. */
   var GROUPE_COURT = 48;
+  var CONTENEURS_MEP = '.td-cote-a-cote, .td-colonnes, .td-grille-reponses';
   var MM_CAR_MAIN = 2.5, MM_CAR_ETIQ = 1.9, MM_UTILE_MIN = 20, MM_MARGES = 4;
   var CASE_MM = 58, CASE_REDIGE_MM = 64, CASE_MAX_MM = 100, CASE2_MM = 30, CASE2_REDIGE_MM = 40, CASE2_MAX_MM = 44, RANGEE_MM = 64, RANGEE_MAX_MM = 110;
   // la réponse modèle d'une question, lue avant le montage (les options sont encore dans la page) : null si aucune
@@ -1533,15 +1898,21 @@
   }
   Feuille.prototype.regrouperPapier = function () {
     var groupes = [], cur = [], prec = null;
+    // une question placée dans une mise en page déclarée (colonnes, côte à côte, grille : T140) n'entre jamais
+    // dans un tableau automatique : l'Atelier a choisi sa place
     function papierVisible(e) { return !e.matches('script, template, noscript, [hidden], [data-support="ecran"], .td-ecran-seul, .td-memo:not([data-support="papier"]), .td-plus-loin:not([data-support="papier"])'); }
     function suivantImprime(e) { var n = e.nextElementSibling; while (n && !papierVisible(n)) n = n.nextElementSibling; return n; }
     this.questions.forEach(function (q) {
       if (q.support === 'ecran') return;      // invisible sur papier : elle ne sépare pas deux questions
       var base = q.type === 'libre' ? CASE_REDIGE_MM : CASE_MM;
-      var ok = q.s.classList.contains('td-courte-ligne') && q.support !== 'ecran' && q.numPapier &&
+      // dans une colonne d'un côte à côte (T177) : le tableau prend la largeur de la colonne (la figure à côté)
+      var maxi = caseMaxi(q.s);
+      var ok = q.s.classList.contains('td-courte-ligne') && q.support !== 'ecran' && q.numPapier && !q.s.closest('.td-colonnes, .td-grille-reponses') &&
         (q.s.closest('[data-regrouper]') || { getAttribute: function () { return ''; } }).getAttribute('data-regrouper') !== 'non' &&
-        utileMin(q.placeMain(), largeurEtiq(q.s.getAttribute('data-etiquette') || ''), CASE_MAX_MM) + MM_MARGES <= CASE_MAX_MM;
-      if (ok && prec && suivantImprime(prec.s) === q.s) cur.push(q);
+        maxi >= MM_UTILE_MIN + MM_MARGES && utileMin(q.placeMain() / (maxi < CASE_MAX_MM ? 2 : 1), largeurEtiq(q.s.getAttribute('data-etiquette') || ''), maxi) + MM_MARGES <= maxi;
+      // (dans une colonne étroite, une réponse qui tient en DEUX lignes de la case entre aussi dans le tableau, sur deux
+      // lignes : T177 ; sur toute la largeur, rien ne change)
+      if (ok && prec && suivantImprime(prec.s) === q.s && prec.s.parentNode === q.s.parentNode) cur.push(q);
       else { if (cur.length > 1) groupes.push(cur); cur = ok ? [q] : []; }
       prec = ok ? q : null;
     });
@@ -1557,13 +1928,20 @@
       // la plus longue réponse ; l'étiquette y tient sur une ligne
       var base1 = redige ? CASE_REDIGE_MM : CASE_MM, base2 = redige ? CASE2_REDIGE_MM : CASE2_MM;
       var u2 = Math.max(base2, Math.ceil(Math.max.apply(null, lignes.map(function (l) { return utileMin(l.besoin, l.etiqMm, CASE2_MAX_MM, true); })) + MM_MARGES));
-      var deux = g.length >= 4 && u2 <= CASE2_MAX_MM && lignes.every(function (l) { return l.long <= GROUPE_COURT; });
-      // une colonne : la case s'élargit pour la plus longue réponse du tableau (58 ou 64 mm, jusqu'à 100 mm)
-      var largeur = deux ? u2 : Math.min(CASE_MAX_MM, Math.max(base1,
-        Math.ceil(Math.max.apply(null, lignes.map(function (l) { return utileMin(l.besoin, l.etiqMm, CASE_MAX_MM); })) + MM_MARGES)));
+      var maxi = caseMaxi(g[0].s), etroit = maxi < CASE_MAX_MM;
+      var deux = !etroit && g.length >= 4 && u2 <= CASE2_MAX_MM && lignes.every(function (l) { return l.long <= GROUPE_COURT; });
+      // une colonne : la case s'élargit pour la plus longue réponse du tableau (58 ou 64 mm, jusqu'à 100 mm) ; dans une
+      // colonne étroite (côte à côte), elle part de la place de la plus longue réponse (30 mm au moins)
+      if (etroit) base1 = Math.min(base1, Math.max(30, maxi * 0.45));
+      // la case s'élargit pour les réponses d'une ligne ; une réponse plus longue que la case la plus large passe sur
+      // deux lignes d'écriture dans sa case (au lieu de sortir du tableau)
+      var uneLigne = lignes.filter(function (l) { return utileMin(l.besoin, l.etiqMm, maxi) + MM_MARGES <= maxi; });
+      var largeur = deux ? u2 : Math.min(maxi, Math.max(base1,
+        Math.ceil(Math.max.apply(null, (uneLigne.length ? uneLigne : lignes).map(function (l) { return Math.min(maxi - MM_MARGES, utileMin(l.besoin, l.etiqMm, maxi)); })) + MM_MARGES)));
+      lignes.forEach(function (l) { l.deuxLignes = etroit && !deux && l.besoin > largeur - MM_MARGES - (l.etiqMm && l.etiqMm <= (largeur - MM_MARGES) / 3 ? l.etiqMm + 1 : 0); });
       var parCol = deux ? Math.ceil(g.length / 2) : g.length, cols = deux ? 2 : 1;
-      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') });
-      if (largeur !== (deux ? base2 : base1)) table.style.setProperty('--td-groupe-r', largeur + 'mm');
+      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') });
+      if (largeur !== (deux ? base2 : (redige ? CASE_REDIGE_MM : CASE_MM))) table.style.setProperty('--td-groupe-r', Math.round(largeur * 10) / 10 + 'mm');
       var tete = el('tr');
       for (var k = 0; k < cols; k++) ['N°', 'Consigne', 'Réponse'].forEach(function (t, i) { tete.appendChild(el('th', { scope: 'col', class: ['td-groupe-n', 'td-groupe-q', 'td-groupe-r'][i], text: t })); });
       table.appendChild(el('thead', null, [tete]));
@@ -1579,8 +1957,10 @@
           tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: ' ★' }) : null]));
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
-          tr.appendChild(el('td', { class: 'td-groupe-r td-vide' + (place === 'dessus' ? ' td-groupe-etiq-dessus' : '') },
+          if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
+          tr.appendChild(el('td', { class: 'td-groupe-r td-vide' + (place === 'dessus' ? ' td-groupe-etiq-dessus' : '') + (l.deuxLignes ? ' td-groupe-2l' : ''), 'data-lignes-papier': l.deuxLignes ? '2' : null },
             l.etiq ? [el('span', { class: 'td-groupe-etiq', text: l.etiq }), place === 'dessus' ? el('span', { class: 'td-groupe-ligne' }) : null] : []));
+          if (l.deuxLignes) tr.lastChild.appendChild(el('span', { class: 'td-groupe-lignes2', 'aria-hidden': 'true' }));
           l.q.s.classList.add('td-groupe-membre');
         }
         corps.appendChild(tr);
@@ -1596,10 +1976,49 @@
       var etiqMm = largeurEtiq(q.s.getAttribute('data-etiquette') || '');
       // la rangée : l'étiquette, 2,5 mm d'écart, la ligne (2 mm de marges)
       var besoin = q.placeMain() + (etiqMm ? etiqMm + 2.5 : 0) + 2;
-      if (besoin > RANGEE_MAX_MM) q.s.classList.remove('td-courte-ligne');
+      if (besoin > RANGEE_MAX_MM || besoin > largeurPapierMm(q.s)) q.s.classList.remove('td-courte-ligne');
       else if (besoin > RANGEE_MM) q.s.style.setProperty('--td-rangee-r', Math.ceil(besoin) + 'mm');
     });
+    // une « courte » sur sa ligne pleine dont la réponse modèle ne tient pas (GHOST, INSERT SQL : suite du Gardien 33) :
+    // deux lignes d'écriture, ou plus (T140) ; data-lignes="2" sur une « courte » le demande aussi
+    this.questions.forEach(function (q) {
+      if (q.type !== 'courte' || q.support === 'ecran' || !q.champ || q.s.classList.contains('td-groupe-membre')) return;
+      var voulu = parseInt(q.s.getAttribute('data-lignes'), 10) || 0, n = voulu;
+      if (!q.s.classList.contains('td-courte-ligne') && !q.s.closest('.td-grille-reponses')) {
+        var etiqMm = largeurEtiq(q.s.getAttribute('data-etiquette') || '');
+        var ligne = largeurPapierMm(q.s) - (etiqMm ? etiqMm + 2.5 : 0) - MM_MARGES;
+        if (isFinite(q.placeMain())) n = Math.max(n, Math.ceil(q.placeMain() / ligne));
+      }
+      if (n >= 2) {
+        q.s.classList.remove('td-courte-ligne');
+        q.s.classList.add('td-courte-multi');
+        q.s.style.setProperty('--td-lignes-courte', String(n));
+        q.champ.setAttribute('data-lignes-papier', String(n));
+      }
+    });
   };
+  // la plus large case « Réponse » possible à l'endroit d'une question : 100 mm sur toute la largeur ; dans une colonne,
+  // ce que laissent le numéro (12 mm) et une consigne de 30 mm au moins (T177)
+  function caseMaxi(e) { return Math.min(CASE_MAX_MM, largeurPapierMm(e) - 12 - 30); }
+  /* largeur d'écriture sur papier (mm) à l'endroit d'un élément : 186 mm (A4 moins les marges), ou la part de sa
+     colonne dans une mise en page déclarée (T140) ; 6 mm entre deux colonnes */
+  var PAGE_UTILE_MM = 186, ECART_COL_MM = 6;
+  var PROPORTIONS = { '1/2': [1, 1], '1/3': [1, 2], '2/3': [2, 1], '2/5': [2, 3], '3/5': [3, 2], '1/4': [1, 3], '3/4': [3, 1] };
+  function largeurPapierMm(e) {
+    var w = PAGE_UTILE_MM, chaine = [];
+    for (var x = e; x && !(x.matches && x.matches('[data-td]')); x = x.parentElement) chaine.unshift(x);
+    chaine.forEach(function (x) {
+      if (x.matches('.td-cote-a-cote > .td-col')) {
+        var p = PROPORTIONS[x.parentElement.getAttribute('data-proportions') || '1/2'] || [1, 1];
+        var k = Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x);
+        w = (w - ECART_COL_MM) * p[k === 0 ? 0 : 1] / (p[0] + p[1]);
+      } else if (x.parentElement && x.parentElement.matches('.td-colonnes, .td-grille-reponses')) {
+        var n = parseInt(x.parentElement.getAttribute('data-colonnes'), 10) || (x.parentElement.matches('.td-colonnes') ? 2 : 3);
+        w = (w - ECART_COL_MM * (n - 1)) / n;
+      }
+    });
+    return w;
+  }
   // dans une case étroite, un code de la consigne ne se coupe qu'à une espace, jamais au milieu d'une expression
   // (pokemons[1] / ["types"]) ; un mot de code de plus de 24 caractères peut encore se couper (sinon il déborderait)
   function insecables(cellule) {
@@ -1623,6 +2042,99 @@
       if (figs.length !== 1 || q.s.querySelector(':scope > pre.td-code, :scope > .td-table')) return;
       var large = Math.max.apply(null, String(q.depart || '').split('\n').map(function (l) { return l.length; }));
       if (large <= 48) q.s.classList.add('td-code-figure');
+    });
+  };
+  /* mise en page déclarée (T140) : le titre des encadrés (un mot réel, lu par les lecteurs d'écran), le premier bloc
+     d'un côte à côte qui reste visible à l'écran large pendant qu'on répond à côté (s'il tient dans la fenêtre), et
+     les erreurs d'écriture signalées dans la console (verifier-td.py les refuse) */
+  var GENRES_ENCADRE = { retenir: 'À retenir', rappel: 'Rappel', methode: 'Méthode', attention: 'Attention', exemple: 'Exemple' };
+  Feuille.prototype.miseEnPage = function () {
+    var r = this.r;
+    r.querySelectorAll('.td-encadre').forEach(function (e) {
+      var g = e.getAttribute('data-genre') || 'rappel', mot = GENRES_ENCADRE[g] || GENRES_ENCADRE.rappel;
+      if (!GENRES_ENCADRE[g]) e.setAttribute('data-genre', 'rappel');
+      var t = e.querySelector(':scope > .td-encadre-titre');
+      if (!t) { t = el('p', { class: 'td-encadre-titre', text: mot }); e.insertBefore(t, e.firstChild); }
+      if (!t.id) t.id = nouvelId('encadre');
+      e.setAttribute('role', 'note');
+      e.setAttribute('aria-labelledby', t.id);
+    });
+    r.querySelectorAll('.td-cote-a-cote').forEach(function (c) {
+      var cols = c.querySelectorAll(':scope > .td-col');
+      if (cols.length !== 2 && window.console) console.warn('td-cote-a-cote : deux blocs div.td-col attendus, ' + cols.length + ' trouvé(s)', c);
+      if (c.hasAttribute('data-proportions') && !PROPORTIONS[c.getAttribute('data-proportions')] && window.console) console.warn('data-proportions inconnu : ' + c.getAttribute('data-proportions'));
+    });
+    var premiers = Array.prototype.map.call(r.querySelectorAll('.td-cote-a-cote:not([data-collant="non"]) > .td-col:first-child'), function (x) { return x; });
+    if (!premiers.length) return;
+    var barre = function () { var b = r.querySelector('.td-barre'); return b ? b.getBoundingClientRect().height : 0; };
+    function regler() {
+      var haut = Math.ceil(barre() + 12), fenetre = window.innerHeight;
+      premiers.forEach(function (x) {
+        x.classList.remove('td-collant');
+        var voisin = x.nextElementSibling;
+        // collant seulement à l'écran large (deux colonnes), s'il tient dans la fenêtre et si l'autre bloc est plus long
+        if (window.innerWidth < 1000 || !voisin) return;
+        if (x.getBoundingClientRect().height + haut + 12 <= fenetre && voisin.getBoundingClientRect().height > x.getBoundingClientRect().height) {
+          x.classList.add('td-collant');
+          x.parentElement.style.setProperty('--td-haut-collant', haut + 'px');
+        }
+      });
+    }
+    var minuterie = null;
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(regler);
+    window.addEventListener('resize', function () { clearTimeout(minuterie); minuterie = setTimeout(regler, 150); });
+  };
+  /* bloc « Automatismes » (T177, C15) : div.td-automatismes autour de petites questions (courte, qcu, cases). À l'écran,
+     des rangées compactes (numéro, consigne, case) et UN bouton « Vérifier » pour tout le bloc : il vérifie chaque
+     question remplie ; chacune garde son état, son coup de pouce et sa correction (échelle d'aide). Sur papier, rien
+     de propre au bloc : ses questions courtes forment le tableau « N° | Consigne | Réponse » habituel (à côté de la
+     figure dans un côte à côte). Entrée dans une case : la question seule. */
+  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct, hors d'un côte à côte) : le
+  // moteur le met côte à côte, la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177)
+  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte « ★ » et la mention, en mots
+  Feuille.prototype.allerPlusLoin = function () {
+    this.r.querySelectorAll('.td-aller-plus-loin').forEach(function (sec) {
+      var h = sec.querySelector(':scope > h2');
+      if (!h) { h = el('h2', { class: 'td-partie' }, ['Pour aller plus loin']); sec.insertBefore(h, sec.firstChild); }
+      h.classList.add('td-titre-loin');
+      if (!sec.querySelector(':scope > .td-loin-note')) h.insertAdjacentElement('afterend', el('p', { class: 'td-loin-note', text: 'Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille.' }));
+    });
+  };
+  Feuille.prototype.automatismesFigure = function () {
+    this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
+      if (bloc.closest('.td-cote-a-cote')) return;
+      var figs = Array.prototype.filter.call(bloc.children, function (c) { return c.matches('figure, svg, .td-schema'); });
+      if (!figs.length) return;
+      var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });
+      if (bloc.hasAttribute('data-coupable')) cote.setAttribute('data-coupable', '');
+      var c1 = el('div', { class: 'td-col' }), c2 = el('div', { class: 'td-col' });
+      bloc.parentNode.insertBefore(cote, bloc);
+      figs.forEach(function (x) { c1.appendChild(x); });
+      cote.appendChild(c1); cote.appendChild(c2); c2.appendChild(bloc);
+    });
+  };
+  Feuille.prototype.automatismes = function () {
+    var f = this;
+    this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
+      var qs = f.questions.filter(function (q) { return q.s.closest('.td-automatismes') === bloc && q.support !== 'papier' && q.bVerifier; });
+      if (!qs.length) return;
+      bloc.classList.add('td-auto-pret');
+      qs.forEach(function (q) { q.s.classList.add('td-auto-q'); });
+      var etat = el('p', { class: 'td-auto-etat', role: 'status', 'aria-live': 'polite' });
+      var bouton = el('button', { type: 'button', class: 'td-bouton td-principal', text: 'Vérifier ' + (qs.length > 1 ? 'les ' + qs.length + ' réponses' : 'la réponse') });
+      bouton.addEventListener('click', function () {
+        var faites = 0, justes = 0;
+        qs.forEach(function (q) {
+          var rempli = q.champ ? !!q.champ.value.trim() : q.options ? q.options.some(function (o) { return o.input.checked; }) : true;
+          if (!rempli) { if (!q.juste) q.dire('', ''); return; }
+          faites++; q.verifier(); if (q.juste) justes++;
+        });
+        var reste = qs.length - faites;
+        etat.textContent = !faites ? 'Réponds d\'abord, puis vérifie.' :
+          justes === faites && !reste ? 'Tout est juste.' :
+          (justes === faites ? 'Juste pour l\'instant. ' : 'Reprends celles marquées « à reprendre ». ') + (reste ? (reste > 1 ? reste + ' questions ne sont pas encore remplies.' : 'Une question n\'est pas encore remplie.') : '');
+      });
+      bloc.appendChild(el('div', { class: 'td-auto-actions td-ecran-seul' }, [bouton, etat]));
     });
   };
   // tableau à remplir (T123c) : data-case-largeur (mm) et data-case-hauteur (lignes d'écriture) sur <table>,
@@ -1708,8 +2220,10 @@
     this.jauge.firstChild.style.width = pc + '%';
     this.jauge.setAttribute('aria-valuenow', String(faites));
     var txt = faites + ' question' + (faites > 1 ? 's' : '') + ' réussie' + (faites > 1 ? 's' : '') + ' sur ' + req.length;
-    if (bonus.length) txt += ' · bonus : ' + bf + ' sur ' + bonus.length;
-    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? ' · bonus ' + bf + ' sur ' + bonus.length : '');
+    // « 18 sur 18, et 3 sur 9 pour aller plus loin » quand la feuille a une partie « Pour aller plus loin » (T177)
+    var loin = bonus.some(function (q) { return q.loin; });
+    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus : ' + bf + ' sur ' + bonus.length;
+    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
     // une feuille sans question corrigée en ligne (réponses rédigées, papier) n'est jamais « validée » d'office (T123c)
     if (!req.length) {
       txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus : ' + bf + ' sur ' + bonus.length : '');
@@ -1739,8 +2253,116 @@
   };
   // impression : la feuille vierge. Les réponses sont vraiment retirées de la page
   // (elles ne sont pas dans le PDF), puis remises après l'impression, sans toucher au stockage.
+  /* LE CORRIGÉ IMPRIMÉ (T177, à la demande de l'Atelier T168) : window.tdCorrige() remplit la feuille avec les réponses
+     attendues et montre chaque correction ; imprimer-td.py --corrige en fait le PDF. Écran : rien ne change tant
+     qu'on ne l'appelle pas. Les réponses : courte (première réponse permise), choix (bonnes options cochées et
+     marquées ✓), trous (première réponse de chaque case), sortie (la sortie attendue), « trouve l'erreur » (la ligne
+     et sa correction), tableaux de questions courtes (la réponse et son explication dans la case) ; la correction
+     sous chaque question (celle de la jumelle d'écran pour une question papier qui n'en a pas). */
+  Feuille.prototype.corrige = function () {
+    var f = this;
+    document.documentElement.classList.add('td-mode-corrige');
+    var texteDe = function (c) { if (!c) return ''; var d = c.cloneNode(true); d.querySelectorAll('.td-corr-titre').forEach(function (t) { t.remove(); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    this.questions.forEach(function (q) {
+      if (q.support === 'ecran') return;
+      var t = q.type, s = q.s;
+      try {
+        if (t === 'courte' && q.champ) q.champ.value = alternatives(s.getAttribute('data-reponse'))[0];
+        if ((t === 'qcu' || t === 'cases') && q.options) q.options.forEach(function (o) { o.input.checked = o.juste; o.input.parentNode.classList.toggle('td-opt-juste', o.juste); });
+        if (t === 'trous' && q.trous) q.trous.forEach(function (x) { x.input.value = x.rep[0]; });
+        if (t === 'sortie' && q.champ) q.champ.value = q.attendu;
+        if (t === 'erreur') {
+          (q.radios || []).forEach(function (r) { r.checked = +r.value === q.ligneJuste; });
+          if (q.champ && q.repLigne) q.champ.value = alternatives(q.repLigne)[0].replace(/\s+$/, '');      // le retrait compte (Gardien T181, B3)
+          var lg = s.querySelector('.td-choix-lignes legend'); if (lg) lg.setAttribute('data-ligne', String(q.ligneJuste));
+        }
+        var c = q.correction;
+        if (!c) {
+          // une question papier sans correction : celle de sa jumelle d'écran (la question écran qui la précède)
+          var p = s.previousElementSibling;
+          while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
+          var cp = p && p.querySelector('.td-correction');
+          if (cp) { c = cp.cloneNode(true); c.removeAttribute('id'); s.appendChild(c); q.correction = c; }
+        }
+        if (c) { c.hidden = false; c.classList.add('td-corr-imprimee'); }
+      } catch (e) { if (window.console) console.error('corrigé ' + q.id, e); }
+    });
+    // les tableaux « N° | Consigne | Réponse » : la réponse et son explication dans la case
+    this.r.querySelectorAll('.td-groupe-boite').forEach(function (b) {
+      var membres = [], n = b.nextElementSibling;
+      while (n) { if (n.matches('.td-q.td-groupe-membre')) membres.push(n); else if (!n.matches('.td-q[data-support="ecran"], script, template')) break; n = n.nextElementSibling; }
+      var parNum = {};
+      membres.forEach(function (m) {
+        var q = f.questions.filter(function (x) { return x.s === m; })[0]; if (!q) return;
+        var v = q.type === 'courte' ? alternatives(m.getAttribute('data-reponse'))[0] : '';
+        parNum[String(q.numPapier)] = { v: v, e: texteDe(q.correction) };
+      });
+      b.querySelectorAll('tbody tr').forEach(function (tr) {
+        var cells = tr.children;
+        for (var i = 0; i + 2 < cells.length; i += 3) {
+          var r = parNum[cells[i].textContent.replace(/\D/g, '')];
+          if (!r) continue;
+          cells[i + 2].appendChild(el('span', { class: 'td-corr-case' }, [r.v ? el('b', { text: r.v }) : null, r.e && r.e !== r.v ? el('span', { class: 'td-corr-explication', text: r.e }) : null]));
+        }
+      });
+    });
+    return this.questions.length;
+  };
+  /* LE CORRIGÉ COMPACT (T177, demande de l'Atelier T168 : C14 vaut aussi pour un corrigé). window.tdCorrige({ compact:
+     true }) remplace, pour l'impression, le corps de chaque feuille par une liste serrée : pour chaque question
+     imprimée, son numéro papier, la réponse attendue (en gras, en code si c'est du code) et l'explication de sa
+     correction, sur deux colonnes ; un code ou une sortie trop larges pour une colonne prennent toute la largeur. Les
+     figures, l'« À retenir » et les consignes ne sont pas recopiés : le corrigé se lit avec la feuille à côté. */
+  function texteCorr(c) { if (!c) return null; var d = c.cloneNode(true); d.removeAttribute('id'); d.hidden = false; d.classList.remove('td-corr-imprimee');
+    d.querySelectorAll('.td-corr-titre').forEach(function (t) { t.remove(); }); d.className = 'td-cc-expl'; return d; }
+  Feuille.prototype.reponseDe = function (q) {
+    var t = q.type, s = q.s;
+    if (t === 'courte') return { texte: alternatives(s.getAttribute('data-reponse'))[0], code: /code|commande/.test(q.mode || '') };
+    if ((t === 'qcu' || t === 'cases') && q.options) return { texte: q.options.filter(function (o) { return o.juste; }).map(function (o) { return o.input.parentNode.querySelector('label').textContent.replace(/\s+/g, ' ').trim(); }).join(' ; ') };
+    if (t === 'trous' && q.trous) return { texte: q.trous.map(function (x) { return x.rep[0]; }).join('  ·  '), code: true };
+    if (t === 'sortie') return { bloc: q.attendu };
+    if (t === 'erreur') return { texte: 'ligne ' + q.ligneJuste, bloc: q.repLigne ? alternatives(q.repLigne)[0].replace(/\s+$/, '') : null };
+    if (t === 'ordre' && q.lignesJustes) return { bloc: q.lignesJustes.join('\n') };
+    return null;
+  };
+  Feuille.prototype.corrigeCompact = function () {
+    var f = this, liste = el('div', { class: 'td-corrige-compact' });
+    this.questions.forEach(function (q) {
+      if (q.support === 'ecran' || q.numPapier === null || q.numPapier === undefined) return;
+      var rep = f.reponseDe(q), corr = q.correction;
+      // une question papier sans réponse ni correction : celles de sa jumelle d'écran
+      if (!rep || !corr) {
+        var p = q.s.previousElementSibling;
+        while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
+        var jumelle = p && f.questions.filter(function (x) { return x.s === p; })[0];
+        if (jumelle) { rep = rep || f.reponseDe(jumelle); corr = corr || jumelle.correction; }
+      }
+      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus', text: '★' }) : null]);
+      if (rep && rep.texte) tete.appendChild(el(rep.code ? 'code' : 'b', { class: 'td-cc-rep', text: rep.texte }));
+      var item = el('div', { class: 'td-cc-q' }, [tete]);
+      var large = false;
+      if (rep && rep.bloc) {
+        item.appendChild(el('pre', { class: 'td-cc-bloc', text: rep.bloc }));
+        large = rep.bloc.split('\n').some(function (l) { return l.length > 38; });
+      }
+      var e = texteCorr(corr);
+      if (e) {
+        item.appendChild(e);
+        if (Array.prototype.some.call(e.querySelectorAll('pre'), function (pr) { return (pr.getAttribute('data-source') || pr.textContent).split('\n').some(function (l) { return l.length > 38; }); }) || e.querySelector('table')) large = true;
+        // une figure plus large qu'une colonne (environ 88 mm, 330 px) prend toute la largeur ; une petite reste dans sa colonne
+        Array.prototype.forEach.call(e.querySelectorAll('svg'), function (g) { var vb = (g.getAttribute('viewBox') || '').split(/[\s,]+/); if ((parseFloat(g.getAttribute('width')) || parseFloat(vb[2]) || 0) > 330) large = true; });
+      }
+      if (large) item.classList.add('td-cc-large');
+      liste.appendChild(item);
+    });
+    var titre = el('h2', { class: 'td-partie td-cc-titre', text: 'Corrigé' });
+    var pied = this.r.querySelector(':scope > .td-pied');
+    this.r.insertBefore(titre, pied || null);
+    this.r.insertBefore(liste, pied || null);
+    this.r.classList.add('td-compact');
+  };
   Feuille.prototype.viderPourImpression = function () {
-    if (this.sauvegarde) return;
+    if (this.sauvegarde || document.documentElement.classList.contains('td-mode-corrige')) return;
     var s = this.sauvegarde = { champs: [], editeurs: [] };
     this.r.querySelectorAll('input, textarea').forEach(function (c) {
       if (c.classList.contains('td-ed-texte')) return;
@@ -1826,6 +2448,11 @@
     document.querySelectorAll('[data-td]').forEach(function (r) { var f = new Feuille(r); f.monter(); r.tdFeuille = f; feuilles.push(f); });
     window.addEventListener('beforeprint', function () { feuilles.forEach(function (f) { f.viderPourImpression(); }); });
     window.addEventListener('afterprint', function () { feuilles.forEach(function (f) { f.restaurerApresImpression(); }); });
+    window.tdCorrige = function (opts) {
+      var n = feuilles.reduce(function (n, f) { return n + f.corrige(); }, 0);
+      if (opts && opts.compact) { document.documentElement.classList.add('td-mode-compact'); feuilles.forEach(function (f) { f.corrigeCompact(); }); }
+      return n;
+    };
   }
   window.TDenLigne = { version: VERSION, colorer: colorer, expliquerErreur: expliquerErreur, egal: egal, normSortie: normSortie, decouperTrous: decouperTrous };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();

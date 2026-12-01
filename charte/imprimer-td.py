@@ -12,6 +12,14 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   Pages : 4 au plus par feuille ; une feuille peut en déclarer davantage avec data-pages-max sur <main>
   (exemple : 5 pour un exercice de bac de 6 points).
 
+  Le corrigé (T177) : --corrige devant les adresses. Corrigé COMPACT : toutes les feuilles d'un seul tenant, chacune
+  réduite à son bandeau et à la liste serrée, sur deux colonnes, de ses réponses (numéro papier, réponse en gras,
+  explication de la correction) ; un nombre pair de pages visé, les blancs mesurés (C14, R32).
+  --corrige-feuille : le corrigé SUR LA FEUILLE (chaque feuille remplie par le moteur, window.tdCorrige() : réponses
+  dans les champs, correction de chaque question dans un cadre, tableaux remplis), feuilles mises bout à bout :
+  python3 -I charte/imprimer-td.py --corrige http://…/arbre/index.html http://…/arbre/feuille-2.html arbre-corrige.pdf
+  (le nom du PDF doit finir par « -corrige.pdf » : une feuille vierge n'est jamais écrasée)
+
 Les polices sont hébergées sur le site (assets/fonts/) : aucune option n'est nécessaire.
 (L'ancienne option --polices, pour Google Fonts, est acceptée et ignorée.)
 
@@ -30,9 +38,19 @@ Le script :
    dans le PDF (pdffonts), et tout ce que l'élève remplit (lignes, cases du code, cases à cocher,
    ronds, cadres) tracé d'un trait plein d'au moins 0,5 pt et de contraste 7:1 au moins ;
 6. signale (« Attention », sans bloquer) une réponse à l'étroit : réponse modèle plus longue que sa place sur
-   papier, à 2,5 mm par caractère écrit à la main (T123e).
+   papier, à 2,5 mm par caractère écrit à la main (T123e) ;
+7. signale (« Attention : mise en page », sans bloquer, T140) les défauts de page, lus dans le PDF : une question
+   dont la consigne et la place pour répondre tombent sur deux pages, un titre (partie, exercice, encadré) orphelin
+   en bas de page, une page (sauf la dernière) avec plus d'un tiers de blanc en bas, une dernière page remplie à
+   moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5) ;
+8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 ») avec charte/mesurer-blancs.py, sur un PDF de
+   contrôle identique où les lignes, les cases et les cadres à remplir sont grisés (la place pour répondre n'est pas
+   un blanc) : le blanc en bas de chaque page (dernière comprise) et les rectangles vides d'au moins 50 × 20 mm à
+   l'intérieur des pages ; « Attention : blanc » au-delà de 15 mm en bas, pour chaque rectangle vide, et pour un
+   nombre de pages différent de data-pages-cible="N" (sur <main>). Une ligne « blancs : » résume chaque feuille.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
+import importlib.util
 import os
 import re
 import subprocess
@@ -43,6 +61,9 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 REPERE = 'ZQXREPONSE'
+_spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesurer-blancs.py'))
+blancs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(blancs)
 # noms des polices du site tels que pdffonts les écrit
 POLICES_DU_SITE = {'AtkinsonHyperlegible-Regular', 'AtkinsonHyperlegible-Bold', 'AtkinsonHyperlegible-Italic',
                    'JetBrainsMono-Regular', 'JetBrainsMono-Bold', 'JetBrainsMono-Italic', 'JetBrainsMono-BoldItalic',
@@ -87,7 +108,12 @@ MESURES = r"""() => { const BANDEAU = (BANDEAU_SRC);
     // dans un SVG, la taille est en unités du dessin : on la multiplie par l'échelle réelle (viewBox, largeur)
     let echelle = 1;
     if (el instanceof SVGElement && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) echelle = Math.hypot(m.a, m.b); }
-    if (direct) { const t = parseFloat(getComputedStyle(el).fontSize) * echelle; if (t < 13.3) petit.push((el.className.baseVal !== undefined ? el.tagName : el.className) + ' ' + el.textContent.trim().slice(0, 20) + ' (' + pt(t) + ' pt)'); }
+    // T177 : un texte de figure nomme sa figure (identifiant, titre ou aria-label du SVG, légende) et sa question
+    const figure = e => { const svg = e.closest('svg'); if (!svg) return '';
+      const fig = svg.closest('figure'), q = svg.closest('.td-q'), t = svg.querySelector(':scope > title');
+      const nom = svg.id || (fig && fig.id) || (t && t.textContent.trim()) || svg.getAttribute('aria-label') || (fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : '');
+      return ' — dans la figure « ' + (nom || 'sans titre').slice(0, 60) + ' »' + (q ? ' (' + q.id + ')' : '') + ' : agrandir la figure ou son texte'; };
+    if (direct) { const t = parseFloat(getComputedStyle(el).fontSize) * echelle; if (t < 13.3) petit.push((el.className.baseVal !== undefined ? el.tagName : el.className) + ' ' + el.textContent.trim().slice(0, 20) + ' (' + pt(t) + ' pt)' + figure(el)); }
     const r = el.getBoundingClientRect();
     if (r.width && (r.right > 794.5 || r.left < -0.5)) deborde.push(el.tagName + '.' + el.className);
   });
@@ -163,7 +189,94 @@ def reunir(urls):
     return premier[:fin] + '\n'.join(suites) + '\n' + premier[fin:]
 
 
+def corriger_compact(b, urls, sortie):
+    """Le corrigé compact (T177, défaut de --corrige) : toutes les feuilles dans une seule page (comme le PDF réuni),
+    remplacées chacune par la liste serrée de ses réponses et explications ; les blancs mesurés, un nombre pair de
+    pages visé."""
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900})
+    if len(urls) > 1:
+        html = reunir(urls)
+        ctx.route(urls[0], lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html))
+    p = ctx.new_page()
+    p.goto(urls[0])
+    p.wait_for_selector('.td-barre')
+    p.evaluate('document.fonts.ready')
+    n = p.evaluate("typeof window.tdCorrige === 'function' ? window.tdCorrige({ compact: true }) : -1")
+    if n < 0:
+        ctx.close()
+        print('  - le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
+        return ['pas de mode corrigé']
+    n = p.evaluate("document.querySelectorAll('.td-cc-q').length")
+    p.emulate_media(media='print')
+    p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
+    ctx.close()
+    m = blancs.mesurer(sortie)
+    print(f'{sortie} : corrigé compact de {len(urls)} feuille(s), {n} question(s) imprimée(s) corrigée(s), {len(m)} page(s) A4')
+    print('  blancs : ' + blancs.resume(m))
+    alertes = blancs.alertes(m)
+    if len(m) % 2 and len(m) > 1:
+        alertes.append(f'{len(m)} pages : un corrigé fait un nombre pair de pages (recto verso)')
+    for a in alertes:
+        print('  Attention : corrigé, blanc, ' + a)
+    return []
+
+
+def corriger(b, urls, sortie):
+    """Le corrigé sur la feuille (--corrige-feuille, T177) : chaque feuille remplie par window.tdCorrige(), imprimée,
+    puis mises bout à bout."""
+    erreurs, morceaux = [], []
+    dossier_tmp = tempfile.mkdtemp(prefix='corrige-td-', dir=os.path.dirname(os.path.abspath(sortie)))
+    try:
+        for k, u in enumerate(urls):
+            ctx = b.new_context(viewport={'width': 1440, 'height': 900})
+            p = ctx.new_page()
+            p.goto(u)
+            p.wait_for_selector('.td-barre')
+            p.evaluate('document.fonts.ready')
+            n = p.evaluate("typeof window.tdCorrige === 'function' ? window.tdCorrige() : -1")
+            if n < 0:
+                erreurs.append(f'{u} : le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
+                ctx.close()
+                continue
+            p.emulate_media(media='print')
+            f = os.path.join(dossier_tmp, f'feuille-{k + 1}.pdf')
+            p.pdf(path=f, format='A4', print_background=True, prefer_css_page_size=True)
+            morceaux.append(f)
+            print(f'feuille {k + 1} : {u} : {n} question(s) corrigée(s)')
+            ctx.close()
+        if morceaux:
+            if len(morceaux) == 1:
+                os.replace(morceaux[0], sortie)
+            else:
+                subprocess.run(['pdfunite'] + morceaux + [sortie], check=True)
+            m = blancs.mesurer(sortie)
+            print(f'{sortie} : corrigé, {len(m)} page(s) A4')
+            print('  blancs : ' + blancs.resume(m))
+            for a in blancs.alertes(m):
+                print('  Attention : corrigé, blanc, ' + a)
+    finally:
+        for f in os.listdir(dossier_tmp):
+            os.remove(os.path.join(dossier_tmp, f))
+        os.rmdir(dossier_tmp)
+    for e in erreurs:
+        print('  -', e)
+    return erreurs
+
+
 def main():
+    if '--corrige' in sys.argv or '--corrige-feuille' in sys.argv:
+        args = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if len(args) < 2 or not args[-1].endswith('.pdf'):
+            sys.exit(__doc__)
+        # garde-fou (Gardien T181, S5) : un corrigé n'écrase jamais une feuille vierge
+        if not os.path.basename(args[-1]).endswith('-corrige.pdf'):
+            sys.exit(f'--corrige : le nom du PDF doit finir par « -corrige.pdf » (reçu : {os.path.basename(args[-1])}) ; '
+                     'une feuille vierge ne peut pas être écrasée par un corrigé.')
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            err = corriger(b, args[:-1], args[-1]) if '--corrige-feuille' in sys.argv else corriger_compact(b, args[:-1], args[-1])
+            b.close()
+        sys.exit(1 if err else 0)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dossier = sys.argv[sys.argv.index('--polices') + 1] if '--polices' in sys.argv else None
     if dossier in args:
@@ -184,7 +297,7 @@ def main():
             dossier_tmp = tempfile.mkdtemp(prefix='imprimer-td-', dir=os.path.dirname(os.path.abspath(sortie)))
             for k, u in enumerate(urls):
                 print(f'feuille {k + 1} : {u}')
-                erreurs, pages, maxi = controler(b, u, os.path.join(dossier_tmp, f'feuille-{k + 1}.pdf'))
+                erreurs, pages, maxi = controler(b, u, os.path.join(dossier_tmp, f'feuille-{k + 1}.pdf'), analyser=False)
                 if pages > maxi:
                     erreurs.append(f'feuille {k + 1} : {pages} pages, {maxi} au plus (data-pages-max)')
                     print('  -', erreurs[-1])
@@ -237,19 +350,124 @@ ETROIT = r"""async () => {
       if (et) { const rg = document.createRange(); rg.selectNodeContents(et); const rs = [...rg.getClientRects()], der = rs[rs.length - 1];
         const l = r.querySelector('.td-groupe-ligne'), bas = l ? l.getBoundingClientRect().bottom : rb.bottom - parseFloat(cs.paddingBottom);
         if (bas - der.bottom < 6 * 96 / 25.4 - 0.5) place -= der.width + 96 / 25.4; }
-      out.push({ id: s.id, num: nums[ordre[k]], ou: 'tableau', place: mm(place), modele: modele(doc.getElementById(s.id)) });
+      // une case sur deux lignes d'écriture (T177) : la place est celle des deux lignes, l'étiquette étant au-dessus
+      if (r.dataset.lignesPapier === '2') place = (rb.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * 2;
+      out.push({ id: s.id, num: nums[ordre[k]], ou: r.dataset.lignesPapier === '2' ? 'tableau, 2 lignes' : 'tableau', place: mm(place), modele: modele(doc.getElementById(s.id)) });
     });
   });
   document.querySelectorAll('.td-q[data-type="courte"], .td-q[data-type="libre"][data-lignes="1"]').forEach(s => {
     if (membres.has(s) || !vis(s)) return;
     const ch = s.querySelector(s.dataset.type === 'courte' ? 'input.td-champ' : 'textarea.td-libre'); if (!vis(ch)) return;
     const t = s.querySelector('.td-num-papier') || s.querySelector('.td-q-num');
-    out.push({ id: s.id, num: norm(t ? t.textContent : ''), ou: s.classList.contains('td-courte-ligne') ? 'rangée' : 'ligne pleine', place: mm(ch.getBoundingClientRect().width), modele: modele(doc.getElementById(s.id)) });
+    // une « courte » à plusieurs lignes d'écriture (T140) : la place est la longueur de toutes ses lignes
+    const nl = +(ch.dataset.lignesPapier || 1);
+    out.push({ id: s.id, num: norm(t ? t.textContent : ''), ou: s.closest('.td-grille-reponses') ? 'case de grille' : s.classList.contains('td-courte-ligne') ? 'rangée' : (nl > 1 ? nl + ' lignes' : 'ligne pleine'), place: mm(ch.getBoundingClientRect().width * nl), modele: modele(doc.getElementById(s.id)) });
   });
   return out.filter(x => x.modele.length * 2.5 > x.place);
 }"""
 
-def controler(b, url, sortie, html=None):
+# T140 : les défauts de page, vus dans le PDF lui-même. Des repères invisibles (texte blanc, en position absolue :
+# ils ne déplacent rien) sont posés en haut de chaque consigne, de chaque zone de réponse, de chaque titre et de ce qui
+# le suit ; un second PDF, identique au premier, dit sur quelle page tombe chacun (pdftotext -bbox).
+REPERES_POSER = r"""() => {
+  const vis = e => !!(e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().height > 1);
+  const st = document.createElement('style'); st.id = 'td-mep-style';
+  st.textContent = '[data-td-mep]::after { content: attr(data-td-mep) !important; position: absolute !important; left: 0 !important; top: 0 !important; '
+    + 'font: 10pt/1 monospace !important; color: #fff !important; white-space: nowrap !important; background: none !important; border: 0 !important; '
+    + 'margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; display: inline !important; }';
+  // T177 : la place pour répondre (lignes, cases, cadres) est grisée dans ce PDF de contrôle (même mise en page) :
+  // la mesure des blancs ne la compte pas comme un blanc
+  // (:not(#td-mep-x) : la plus forte spécificité, devant les règles d'impression en !important)
+  st.textContent += ' :is(textarea, input.td-champ, .td-trou, .td-editeur, td.td-vide, .td-cadre, .td-depart-papier):not(#td-mep-x)'
+    + ' { background: #999 !important; }';
+  document.head.appendChild(st);
+  let k = 0; const liste = [];
+  const libre = e => getComputedStyle(e, '::after').content === 'none';
+  const poser = (e, quoi) => { if (!vis(e) || !libre(e)) return null; const code = 'QXM' + (k++) + 'Q';
+    if (getComputedStyle(e).position === 'static') { e.setAttribute('data-td-mep-pos', ''); e.style.position = 'relative'; }
+    e.setAttribute('data-td-mep', code); liste.push({ code, quoi }); return code; };
+  const qs = [...document.querySelectorAll('.td-q[data-type]')].filter(s => vis(s) && !s.classList.contains('td-groupe-membre'));
+  const out = { questions: [], titres: [], liste };
+  qs.forEach(s => {
+    const n = s.querySelector('.td-num-papier') || s.querySelector('.td-q-num');
+    const num = n ? n.textContent.replace(/\s+/g, ' ').trim() : s.id;
+    const c = s.querySelector(':scope > .td-consigne') || s.querySelector('.td-q-titre');
+    let r = s.querySelector(':scope > .td-reponse');
+    if (r && !vis(r)) r = s.querySelector(':scope > pre.td-code-trous, :scope > .td-ordre, :scope > .td-erreur-bloc');
+    if (!c || !r || !vis(r)) return;
+    const a = poser(c, 'consigne'), b = poser(r, 'réponse');
+    if (a && b) out.questions.push({ num, a, b });
+  });
+  document.querySelectorAll('.td h2.td-partie, .td h3.td-exercice-titre, .td .td-encadre-titre').forEach(h => {
+    let x = h.nextElementSibling; while (x && !vis(x)) x = x.nextElementSibling;
+    if (!x && h.parentElement.matches('.td-exercice')) { x = h.parentElement.nextElementSibling; while (x && !vis(x)) x = x.nextElementSibling; }
+    if (!x) return;
+    // ce qui suit : sa consigne, s'il s'agit d'une question (le titre de la question, flottant, n'a pas de hauteur propre)
+    const cible = x.matches('.td-q') ? (x.querySelector(':scope > .td-consigne') || x) : x;
+    const a = poser(h, 'titre'), b = poser(cible, 'suite');
+    if (a && b) out.titres.push({ titre: h.textContent.replace(/\s+/g, ' ').trim().slice(0, 50), a, b });
+  });
+  // les sauts de page voulus (data-saut, data-nouvelle-page) : la page d'avant peut finir tôt
+  out.sauts = [];
+  document.querySelectorAll('.td [data-saut="avant"], .td.td-suite[data-nouvelle-page] .td-entete').forEach(e => { const c = e.getAttribute('data-td-mep') || poser(e, 'saut'); if (c) out.sauts.push(c); });
+  return out;
+}"""
+REPERES_RETIRER = r"""() => { document.querySelectorAll('[data-td-mep]').forEach(e => e.removeAttribute('data-td-mep'));
+  document.querySelectorAll('[data-td-mep-pos]').forEach(e => { e.style.removeProperty('position'); e.removeAttribute('data-td-mep-pos'); });
+  const st = document.getElementById('td-mep-style'); if (st) st.remove(); }"""
+
+
+def pages_des_reperes(pdf):
+    """{code: page} des repères dans un PDF (pdftotext -bbox)."""
+    x = subprocess.run(['pdftotext', '-bbox', pdf, '-'], capture_output=True, text=True).stdout
+    out, page = {}, 0
+    for ligne in x.splitlines():
+        if '<page ' in ligne:
+            page += 1
+        for m in re.finditer(r'>(QXM\d+Q)<', ligne):
+            out.setdefault(m.group(1), page)
+    return out
+
+
+def defauts_de_page(p, sortie, pages, cible=None):
+    """Les défauts de page (T140), en « Attention » : question coupée de sa réponse, titre orphelin, page presque
+    vide, grand blanc en bas d'une page. Le PDF de repères est fait à côté, puis effacé."""
+    att = []
+    info = p.evaluate(REPERES_POSER)
+    tmp = sortie[:-4] + '.reperes.pdf'
+    mesures = []
+    try:
+        p.pdf(path=tmp, format='A4', print_background=True, prefer_css_page_size=True)
+        pg = pages_des_reperes(tmp)
+        mesures = blancs.mesurer(tmp)
+    finally:
+        p.evaluate(REPERES_RETIRER)
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    for q in info['questions']:
+        a, b = pg.get(q['a']), pg.get(q['b'])
+        if a and b and b != a:
+            att.append(f"{q['num']} : la consigne (page {a}) et la place pour répondre (page {b}) sont séparées "
+                       "(côte à côte, data-ensemble, ou un saut de page voulu)")
+    for t in info['titres']:
+        a, b = pg.get(t['a']), pg.get(t['b'])
+        if a and b and b != a:
+            att.append(f"titre orphelin en bas de la page {a} : « {t['titre']} » (ce qui le suit est page {b})")
+    # T177 (C14) : le blanc de chaque page, en mm, à la place des pourcentages de T140 ; une page qui finit tôt avant un
+    # saut de page voulu (data-saut, data-nouvelle-page) n'est pas signalée pour son bas
+    voulues = {pg.get(c) for c in info.get('sauts', [])}
+    print('  blancs : ' + blancs.resume(mesures))
+    for m in mesures:
+        if (m['page'] + 1) in voulues:
+            m['bas'] = 0
+    att += ['blanc, ' + a for a in blancs.alertes(mesures, cible=cible)]
+    # une feuille = 2 pages A4 pleines (recto verso), ou 4, jamais 3 (cible fixée par le chef d'orchestre, 30/11)
+    if len(mesures) % 2 and len(mesures) > 1 and not cible:
+        att.append(f'{len(mesures)} pages : une feuille fait 2 ou 4 pages pleines (recto verso) ; data-pages-cible="2" ou "4" sur <main>')
+    return att
+
+
+def controler(b, url, sortie, html=None, analyser=True):
     """Contrôle une page (ou les feuilles réunies, html) et écrit son PDF. Renvoie (erreurs, pages, pages au plus)."""
     erreurs = []
     if True:
@@ -328,7 +546,9 @@ def controler(b, url, sortie, html=None):
         for x in etroit:
             print(f"  Attention : réponse à l'étroit, {x['id']} ({x['num']}, {x['ou']}) : réponse modèle de {len(x['modele'])} caractères, "
                   f"environ {len(x['modele']) * 2.5:.0f} mm à la main, pour {x['place']} mm"
-                  + (' : data-lignes="2"' if x['ou'] == 'ligne pleine' else ' : à signaler au Designer (le moteur doit la régler)'))
+                  + (' : data-lignes="2"' if x['ou'] == 'ligne pleine' else ' : data-lignes plus grand' if x['ou'].endswith('lignes')
+                     else ' : moins de colonnes dans la grille (data-colonnes), ou une variante acceptée plus courte' if x['ou'] == 'case de grille'
+                     else ' : à signaler au Designer (le moteur doit la régler)'))
         # un texte caché rendu sur papier (une règle d'impression qui l'affiche) : la fuite elle-même, sans lire le PDF
         rendus = p.evaluate("""() => [...document.querySelectorAll('.td-aide, .td-correction, .td-retour, pre.td-attendu, .td-retour-zone, .td-explication')]
             .filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim())
@@ -342,6 +562,14 @@ def controler(b, url, sortie, html=None):
         maxi = p.evaluate("Math.max(...[...document.querySelectorAll('[data-td]')].map(m => +m.getAttribute('data-pages-max') || 4))")
         nb_feuilles = p.evaluate("document.querySelectorAll('[data-td]').length")
         p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
+        nb_pages = int(next(l for l in subprocess.run(['pdfinfo', sortie], capture_output=True, text=True).stdout.splitlines()
+                            if l.startswith('Pages:')).split()[1])
+        cible = p.evaluate("+(document.querySelector('[data-td]') || {getAttribute(){return 0}}).getAttribute('data-pages-cible') || 0") or None
+        if html is not None:
+            cible = None            # PDF réuni : la cible vaut pour chaque feuille, pas pour le recueil
+        mep = defauts_de_page(p, sortie, nb_pages, cible) if analyser else []
+        for x in mep:
+            print('  Attention : mise en page, ' + x)
         p.set_viewport_size({'width': 1440, 'height': 900})
         p.emulate_media(media='screen')
         p.evaluate("window.dispatchEvent(new Event('afterprint'))")
