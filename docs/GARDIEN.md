@@ -69,7 +69,14 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Quand seul l'en-tête d'une page change
   (un nombre de questions faux, T212), le PDF figé se refait avec le moteur qui l'a fait : une copie de `0b44455`, où
   l'on pose la page corrigée, puis `charte/imprimer-td.py` de cette copie ; le PDF ne diffère alors du précédent que
-  par l'en-tête (comparé au pixel près, page par page). `imprimer-td.py` sert la page en local : un lien relatif de la
+  par l'en-tête (comparé au pixel près, page par page). De même quand une consigne imprimée change de quelques mots
+  (T226 : la question 3 des conversions OSPF ne dit plus « arrondi à l'entier supérieur ») : on vérifie d'abord que la
+  copie de `0b44455` refait à l'identique le PDF publié avec la page de `main`, puis on la refait avec la page
+  corrigée, et seule la zone de la consigne change. Deux questions à trous (`td-bac-processus` feuille 2 q11,
+  `rappels-morpion` q11 ; T225) exécutent le code rempli avec un préambule caché qui lance des appels juste après le
+  code de l'élève (`sys.setprofile`), en attendant des tests cachés pour les trous dans le moteur : on les rejoue
+  dans une même page, à la suite (combinaisons fausses puis justes, puis une autre question exécutée par Python),
+  avec et sans Python (sans connexion, le moteur juge case par case, comme avant). `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
   inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
