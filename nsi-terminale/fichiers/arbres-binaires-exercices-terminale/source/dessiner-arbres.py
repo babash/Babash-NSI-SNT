@@ -192,41 +192,40 @@ def svg(spec, vides=False, niveaux=False, boites=(), notes=(), gras=(), marge_g=
 
 
 def tournoi():
-    """Le tournoi de foot inter-classes (8 équipes) : un arbre binaire dont les feuilles sont les équipes
+    """Le tournoi de foot inter-classes (4 équipes) : un arbre binaire dont les feuilles sont les équipes
     et les autres nœuds les matchs (on y écrit l'équipe gagnante)."""
-    feuilles = ['2de 1', '2de 2', '2de 3', '2de 4', '1re 1', '1re 2', 'Tle 1', 'Tle 2']
-    tours = [feuilles, ['2de 2', '2de 4', '1re 1', 'Tle 2'], ['2de 4', '1re 1'], ['1re 1']]
+    feuilles = ['2de 1', '2de 2', '1re 1', 'Tle 1']
+    tours = [feuilles, ['2de 2', '1re 1'], ['1re 1']]
     L, H, PX, PY = 50, 24, 54, 40
-    largeur = PX * 8 + 4
-    hauteur = PY * 3 + H + 6
+    largeur = PX * 4 + 4
+    hauteur = PY * 2 + H + 6
     out, traits, cases, textes = [], [], [], []
     pos = {}
     for t, tour in enumerate(tours):
         n = len(tour)
         for k, nom in enumerate(tour):
             cx = 2 + PX * (2 ** t) * (k + 0.5)
-            cy = 3 + (3 - t) * PY + H / 2
+            cy = 3 + (2 - t) * PY + H / 2
             pos[(t, k)] = (cx, cy)
-            epais = ' stroke-width="2.6"' if t == 3 else ''
+            epais = ' stroke-width="2.6"' if t == 2 else ''
             cases.append(f'<rect x="{cx - L / 2:.1f}" y="{cy - H / 2:.1f}" width="{L}" height="{H}" rx="5"{epais}/>')
             textes.append(f'<text x="{cx:.1f}" y="{cy + 5:.1f}">{nom}</text>')
             if t:
                 for e in (2 * k, 2 * k + 1):
                     ex, ey = pos[(t - 1, e)]
                     traits.append(f'<path d="M{cx:.1f} {cy + H / 2:.1f}L{ex:.1f} {ey - H / 2:.1f}"/>')
-    desc = ("Tournoi de foot entre huit classes, dessiné comme un arbre binaire. En bas, les huit équipes : 2de 1, 2de 2, "
-            "2de 3, 2de 4, 1re 1, 1re 2, Tle 1, Tle 2. Au-dessus, les quarts de finale, gagnés par 2de 2, 2de 4, 1re 1 et Tle 2 ; "
-            "puis les demi-finales, gagnées par 2de 4 et 1re 1 ; en haut, la finale, gagnée par 1re 1.")
+    desc = ("Tournoi de foot entre quatre classes, dessiné comme un arbre binaire. En bas, les quatre équipes : 2de 1, 2de 2, "
+            "1re 1, Tle 1. Au-dessus, les demi-finales, gagnées par 2de 2 et 1re 1 ; en haut, la finale, gagnée par 1re 1.")
     out.append(f'<svg class="td-arbre" viewBox="0 0 {largeur} {hauteur:.0f}" width="{largeur}" height="{hauteur:.0f}" role="img" aria-label="{desc}"><title>{desc}</title>')
     out.append('<g fill="none" stroke="currentColor" stroke-width="1.6">' + ''.join(traits) + ''.join(cases) + '</g>')
     out.append('<g fill="currentColor" font-family="inherit" font-size="15" font-weight="700" text-anchor="middle">' + ''.join(textes) + '</g></svg>')
     return ''.join(out)
 
 
-def prenoms(spec, titre):
+def prenoms(spec, titre, L=66, PX=56):
     """Un ABR de prénoms (ordre alphabétique) : des cases arrondies au lieu des cercles, rangées en colonnes dans
     l'ordre infixe comme les autres arbres."""
-    L, H, PX, PY = 66, 24, 56, 46
+    H, PY = 24, 46
     racine, noeuds = placer(lire(spec))
     X = lambda n: L / 2 + 2 + n['col'] * PX
     Y = lambda n: H / 2 + 3 + n['p'] * PY
@@ -271,21 +270,22 @@ FIGURES = {
     'f1-calcul-b': lambda: svg('+(2,×(3,4))', titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f1-dessin': lambda: svg('5(3(1,_),8)'),
     'f1-cinq': lambda: ''.join(svg(x, dx=24, dy=34, titre=f"Arbre de 3 nœuds, forme {k + 1} sur 5.") for k, x in enumerate(['•(•,•)', '•(•(•,_),_)', '•(•(_,•),_)', '•(_,•(•,_))', '•(_,•(_,•))'])),
-    'f1-trois-a': lambda: svg('1(2,3)', dy=58, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
-    'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=58, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
+    'f1-trois-a': lambda: svg('1(2,3)', dy=68, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
+    'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=68, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
     'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
+    'f2-trace-g': lambda: svg('5(3,8)', dy=90),
     'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=42),
     'f2-r2': lambda: svg(R2, dy=40),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
-    'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=42),
-    'f3-r2': lambda: svg(R2),
-    'f3-i': lambda: svg(I, dy=40),
+    'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=34),
+    'f3-r2': lambda: svg(R2, dy=36),
+    'f3-i': lambda: svg(I, dy=34),
     'f3-sortie': lambda: svg('2(1,3)'),
     'f3-calcul-b': lambda: svg('+(2,×(3,4))', dx=30, dy=34, titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f3-tolurs': lambda: svg('T(O(L,_),U(R,S))'),
@@ -295,7 +295,7 @@ FIGURES = {
                               titre="L'ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."),
     'f4-auto': lambda: svg('20(10(5,_),30(25(_,27),40))', dx=30, dy=42),
     'f4-pas-abr': lambda: svg('12(5(2,14),18)', nom='Pas un ABR'),
-    'f4-pas-abr-p': lambda: svg('12(5(2,14),18)', dy=42, titre="Arbre qui n'est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."),
+    'f4-pas-abr-p': lambda: svg('12(5(2,14),18)', dy=56, titre="Arbre qui n'est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."),
     'f4-qa': lambda: svg('6(4(2,5),9(7,_))', nom='Arbre A', dx=30, dy=36, marge_d=30),
     'f4-qb': lambda: svg('6(4(2,5),9(10,12))', nom='Arbre B', dx=30, dy=36, marge_d=30),
     'f4-qc': lambda: svg('8(4(2,9),10(_,12))', nom='Arbre C', dx=30, dy=36),
@@ -309,9 +309,10 @@ FIGURES = {
         ('50(30,70)', "Étape 3 : 70 à droite de 50."),
         ('50(30(20,_),70)', "Étape 4 : 20 à gauche de 30."),
         ('50(30(20,40),70)', "Étape 5 : 40 à droite de 30.")]),
+    'f1-dossiers': lambda: prenoms('Téléphone(Photos(Plage,Lycée),Documents(_,Cours(NSI,Maths)))', "Dossiers d'un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.", L=78, PX=42),
     'f4-prenoms': lambda: prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
         "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite."),
-    'f4-filiforme': lambda: svg('1(_,3(_,4(_,6)))', dx=26, dy=28, titre="Début de l'ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche."),
+    'f4-filiforme': lambda: svg('1(_,2(_,3(_,4(_,5(_,6(_,7))))))', dx=28, dy=16, titre="L'ABR filiforme des clés 1 à 7 insérées dans l'ordre croissant : 1, puis 2 à sa droite, 3 à droite de 2, et ainsi de suite jusqu'à 7 : une seule branche, hauteur 6."),
     # F5
     'f5-retenir': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
     'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dx=40, dy=60),
@@ -321,6 +322,8 @@ FIGURES = {
     'f5-r3-plus': lambda: svg('12(5(2(1,_),9),18(15(13,_),20))'),
     'f5-abr3': lambda: svg('12(5,18)', dx=30, dy=40),
     'f5-r3-p': lambda: svg(R3, dx=28, dy=40),
+    'f5-r3-g': lambda: svg(R3, dx=36, dy=88),
+    'f5-r3-s': lambda: svg(R3, dx=26, dy=38),
     'f5-r3-7': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=21, dy=34, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
 }
 

@@ -256,6 +256,8 @@ def hauteur_mini(n):
     return h
 
 
+TOURNOI = lire('1re 1(2de 2(2de 1,2de 2),1re 1(1re 1,Tle 1))')
+DOSSIERS = lire('Téléphone(Photos(Plage,Lycée),Documents(_,Cours(NSI,Maths)))')
 CALCUL, CALCUL_B = lire('×(+(2,3),4)'), lire('+(2,×(3,4))')
 T = reconstruire('T O L U R S'.split(), 'L O T R U S'.split())
 assert suite(prefixe(T)) == 'T O L U R S' and suite(infixe(T)) == 'L O T R U S'
@@ -273,7 +275,8 @@ REPONSES = {
     F1: {'q1': suite(feuilles(R2)), 'q2': taille(R2), 'q3': hauteur(R2), 'q4': profondeur(R2, 5),
          'q5': R2.gauche.droit.valeur, 'q7': I.droit.gauche.valeur, 'q9': taille(I), 'q10': hauteur(I), 'q11': suite(feuilles(I)),
          'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': hauteur(I) + 1,
-         'qt1': 4 + 2 + 1, 'qt2': 3,
+         'qt1': taille(TOURNOI) - len(feuilles(TOURNOI)), 'qt2': hauteur(TOURNOI),
+         'qd1': taille(DOSSIERS), 'qd2': hauteur(DOSSIERS), 'qd3': len(feuilles(DOSSIERS)),
          'q9b': I.droit.droit.valeur, 'q11b': suite(largeur(I.droit)), 'q11c': hauteur(I.droit), 'q11d': taille(I.droit),
          'q11e': I.droit.gauche.valeur, 'q11g': suite(feuilles(I.droit)), 'qe2': hauteur(CALCUL_B),
          'q15a': hauteur(lire('1(2(3(4,_),_),_)')) + 1, 'q15e': 2 ** 5 - 1, 'q15b': hauteur_mini(10), 'q15c': 10 - 1,
@@ -302,7 +305,7 @@ REPONSES = {
          'qp3': suite(infixe(PRENOMS)), 'q16b': suite(largeur(construire([40, 20, 60, 10, 30, 50, 70]))),
          'q16c': hauteur(construire([40, 20, 60, 10, 30, 50, 70])), 'q16d': hauteur(construire([40, 20, 60, 10, 30, 50, 70])) + 1,
          'q22c': hauteur_mini(1023) + 1, 'q22d': 1023,
-         'q30': suite(largeur(BAC)), 'q31': hauteur(BAC), 'q32': suite(chemin(BAC, 50)), 'q33': suite(feuilles(BAC))},
+         'q30': suite(largeur(BAC)), 'q31': hauteur(BAC), 'q32': suite(chemin(BAC, 50)), 'q32b': parent_insertion(BAC, 60), 'q33': suite(feuilles(BAC))},
     F5: {'q1': suite(infixe(A5)), 'q3': hauteur(A5), 'q4': suite(chemin(A5, 30)), 'q7': appels_recherche(R3, 16),
          'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20),
          'q7b': len(chemin(R3, 2)), 'q7c': rechercher(R3, 15), 'q8e': appels_recherche(R3, 16), 'q10d': appels_taille(R3),

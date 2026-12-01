@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> reconnaître un arbre binaire de recherche (ABR), y chercher et y insérer une clé à la main, et relier le coût d'une recherche à la hauteur.</p>
       <p><b>Dans la séance :</b> avant, le cours-quiz « Arbres binaires de recherche » (QR code) ; toute la feuille sur papier, puis on vérifie en ligne ; ensuite, la feuille 2 (l'ABR en Python).</p>
-      <p class="td-duree">35 à 40 minutes · 22 questions, puis 15 pour aller plus loin</p>
+      <p class="td-duree">30 minutes environ · 17 questions, puis 18 en plus (16 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -84,11 +84,7 @@
     <p class="td-retour" data-si="20 10 5 30 25 27 40">C'est le préfixe. En infixe, où est la racine ?</p>
     <div class="td-correction"><p><b>5 10 20 25 27 30 40</b> : les clés sont triées.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q5" data-reponse="oui|oui, c'est un ABR|c'est un ABR|vrai|True">
-    <p class="td-consigne">Le sous-arbre de racine 30 est-il un ABR (oui ou non) ?</p>
-    <div class="td-correction"><p><b>Oui</b> : chaque sous-arbre d'un ABR est un ABR (infixe 25 27 30 40).</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q5b" data-reponse="25" data-avant="nœud|noeud|enfant de|l'enfant de">
+  <section class="td-q" data-type="courte" id="q5b" data-reponse="25|l'enfant gauche de 25|enfant gauche de 25|à gauche de 25|a gauche de 25|gauche de 25|le nœud 25|le noeud 25" data-avant="nœud|noeud|enfant de|l'enfant de">
     <p class="td-consigne">On insère 22 : de quel nœud devient-il l'enfant ?</p>
     <p class="td-retour" data-si="10">22 &gt; 20 : de quel côté de la racine va-t-on ?</p>
     <p class="td-retour" data-si="27">22 &lt; 25 : à gauche de 25. Y a-t-il déjà un nœud de ce côté ?</p>
@@ -98,13 +94,13 @@
   </div>
 
   <h2 class="td-partie">2. Est-ce un ABR ?</h2>
-  <div class="td-cote-a-cote" data-proportions="2/3" data-collant="non">
+  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
     <div class="td-col">
       <p><b>Exemple résolu.</b> L'arbre ci-contre n'est <b>pas un ABR</b> : 14 est dans le sous-arbre gauche de 12, et 14 &gt; 12 (même si 14 est bien à droite de 5).</p>
-      <p>Son infixe, 2 5 14 12 18, n'est pas croissant. Il faut comparer chaque clé à <b>tous</b> ses ancêtres, pas seulement à son parent. Ci-dessous, trois arbres à examiner de la même façon.</p>
+      <p>Son infixe, 2 5 14 12 18, n'est pas croissant. Il faut comparer chaque clé à <b>tous</b> ses ancêtres, pas seulement à son parent. Les trois arbres de la question suivante s'examinent de la même façon.</p>
     </div>
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f4-pas-abr-p--><svg class="td-arbre" viewBox="0 0 180 120" width="180" height="120" role="img" aria-label="Arbre qui n&#x27;est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."><title>Arbre qui n&#x27;est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 74.0L18.0 88.0"/><path d="M54.0 74.0L90.0 88.0"/><path d="M126.0 32.0L54.0 46.0"/><path d="M126.0 32.0L162.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="102.0" r="14"/><circle cx="90.0" cy="102.0" r="14"/><circle cx="54.0" cy="60.0" r="14"/><circle cx="162.0" cy="60.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="107.0" font-size="14">2</text><text x="90.0" y="107.0" font-size="14">14</text><text x="54.0" y="65.0" font-size="14">5</text><text x="162.0" y="65.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text></g></svg><!--/arbre--><figcaption>Pas un ABR.</figcaption></figure>
+      <figure class="td-schema"><!--arbre:f4-pas-abr-p--><svg class="td-arbre" viewBox="0 0 180 148" width="180" height="148" role="img" aria-label="Arbre qui n&#x27;est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."><title>Arbre qui n&#x27;est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 88.0L18.0 116.0"/><path d="M54.0 88.0L90.0 116.0"/><path d="M126.0 32.0L54.0 60.0"/><path d="M126.0 32.0L162.0 60.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="130.0" r="14"/><circle cx="90.0" cy="130.0" r="14"/><circle cx="54.0" cy="74.0" r="14"/><circle cx="162.0" cy="74.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="135.0" font-size="14">2</text><text x="90.0" y="135.0" font-size="14">14</text><text x="54.0" y="79.0" font-size="14">5</text><text x="162.0" y="79.0" font-size="14">18</text><text x="126.0" y="23.0" font-size="14">12</text></g></svg><!--/arbre--><figcaption>Pas un ABR.</figcaption></figure>
     </div>
   </div>
   <section class="td-q" data-type="cases" id="q6" data-ordre="fixe">
@@ -133,9 +129,9 @@
     <p class="td-consigne">Comment justifier, en une phrase, que l'arbre A est un ABR ?</p>
     <ul class="td-options">
       <li data-juste>Pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites que la sienne, et toutes celles de son sous-arbre droit plus grandes.</li>
-      <li data-retour="C'est vrai aussi de l'arbre C, qui n'est pas un ABR : comparer aux seuls enfants ne suffit pas.">Pour chaque nœud, son enfant gauche est plus petit que lui et son enfant droit plus grand.</li>
-      <li data-retour="Des clés différentes peuvent être mal rangées : l'arbre B a des clés toutes différentes.">Ses clés sont toutes différentes.</li>
-      <li data-retour="C'est l'infixe d'un ABR qui est croissant, pas le préfixe.">Son parcours préfixe donne les clés dans l'ordre croissant.</li>
+      <li data-retour="C'est vrai aussi de l'arbre C, qui n'est pas un ABR : comparer aux seuls enfants ne suffit pas.">Pour chaque nœud, son enfant gauche est plus petit que lui, et son enfant droit est plus grand que lui : on compare chaque clé à son parent.</li>
+      <li data-retour="Des clés différentes peuvent être mal rangées : l'arbre B a des clés toutes différentes.">Ses clés sont toutes différentes, et chaque nœud a au plus deux enfants, un à gauche et un à droite.</li>
+      <li data-retour="C'est l'infixe d'un ABR qui est croissant, pas le préfixe.">Son parcours préfixe, la racine d'abord puis chaque sous-arbre, donne toutes les clés dans l'ordre croissant.</li>
     </ul>
     <p class="td-aide">Relis la définition de « À retenir » : on compare chaque nœud à ses enfants, ou à tout son sous-arbre ?</p>
     <div class="td-correction"><p>La définition, nœud par nœud : à gauche, tout le sous-arbre est plus petit ; à droite, tout le sous-arbre est plus grand. Autre justification juste : son infixe, 2 4 5 6 7 9, est croissant.</p></div>
@@ -212,51 +208,25 @@
     <p class="td-aide">Chaque clé est plus grande que toutes les précédentes : de quel côté va-t-elle à chaque fois ?</p>
     <div class="td-correction"><p>Chaque clé va à droite de la précédente : une seule branche (arbre <b>filiforme</b>), hauteur <b>8</b>. Les mêmes clés donnent un arbre de hauteur 3 ou de hauteur 8 selon l'ordre d'insertion.</p></div>
   </section>
-  <section class="td-q" data-type="qcu" id="q16">
-    <p class="td-consigne">Dans un ABR, où est la plus petite clé ?</p>
-    <ul class="td-options">
-      <li data-retour="La racine a souvent des clés plus petites dans son sous-arbre gauche.">à la racine</li>
-      <li data-juste>au bout de la branche qui part toujours à gauche</li>
-      <li data-retour="Toutes les feuilles ne sont pas petites : regarde 13, dans ton ABR.">dans n'importe quelle feuille</li>
-      <li data-retour="Le nœud le plus bas est-il forcément le plus petit ? Regarde 13, dans ton ABR.">au nœud le plus bas</li>
-    </ul>
-    <div class="td-correction"><p>Les clés plus petites sont toujours à gauche : on descend à gauche tant qu'on peut. Dans ton ABR : 8, 3, puis <b>1</b>.</p></div>
-  </section>
 
   <h2 class="td-partie">4. Le coût d'une recherche</h2>
-  <div class="td-cote-a-cote" data-proportions="3/4" data-collant="non">
+  <div class="td-cote-a-cote" data-proportions="2/3" data-collant="non">
     <div class="td-col">
       <p><b>Exemple résolu.</b> Une recherche suit un seul chemin : au plus <b>hauteur + 1</b> comparaisons. Avec 7 clés, l'ABR le plus bas est complet (1 + 2 + 4 nœuds, hauteur 2) : au plus 3 comparaisons. Avec les 7 clés insérées dans l'ordre croissant, l'ABR est filiforme (hauteur 6, ci-contre) : jusqu'à 7 comparaisons, autant que dans une liste.</p>
     </div>
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f4-filiforme--><svg class="td-arbre" viewBox="0 0 114 120" width="114" height="120" role="img" aria-label="Début de l&#x27;ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche."><title>Début de l&#x27;ABR filiforme : 1, puis 3 à sa droite, puis 4 à droite de 3, puis 6 à droite de 4, et ainsi de suite : une seule branche.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M70.0 88.0L96.0 88.0"/><path d="M44.0 60.0L70.0 60.0"/><path d="M18.0 32.0L44.0 32.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="96.0" cy="102.0" r="14"/><circle cx="70.0" cy="74.0" r="14"/><circle cx="44.0" cy="46.0" r="14"/><circle cx="18.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="96.0" y="107.0" font-size="14">6</text><text x="70.0" y="79.0" font-size="14">4</text><text x="44.0" y="51.0" font-size="14">3</text><text x="18.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--></figure>
+      <figure class="td-schema"><!--arbre:f4-filiforme--><svg class="td-arbre" viewBox="0 0 204 132" width="204" height="132" role="img" aria-label="L&#x27;ABR filiforme des clés 1 à 7 insérées dans l&#x27;ordre croissant : 1, puis 2 à sa droite, 3 à droite de 2, et ainsi de suite jusqu&#x27;à 7 : une seule branche, hauteur 6."><title>L&#x27;ABR filiforme des clés 1 à 7 insérées dans l&#x27;ordre croissant : 1, puis 2 à sa droite, 3 à droite de 2, et ainsi de suite jusqu&#x27;à 7 : une seule branche, hauteur 6.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M158.0 112.0L186.0 100.0"/><path d="M130.0 96.0L158.0 84.0"/><path d="M102.0 80.0L130.0 68.0"/><path d="M74.0 64.0L102.0 52.0"/><path d="M46.0 48.0L74.0 36.0"/><path d="M18.0 32.0L46.0 20.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="186.0" cy="114.0" r="14"/><circle cx="158.0" cy="98.0" r="14"/><circle cx="130.0" cy="82.0" r="14"/><circle cx="102.0" cy="66.0" r="14"/><circle cx="74.0" cy="50.0" r="14"/><circle cx="46.0" cy="34.0" r="14"/><circle cx="18.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="186.0" y="119.0" font-size="14">7</text><text x="158.0" y="103.0" font-size="14">6</text><text x="130.0" y="87.0" font-size="14">5</text><text x="102.0" y="71.0" font-size="14">4</text><text x="74.0" y="55.0" font-size="14">3</text><text x="46.0" y="39.0" font-size="14">2</text><text x="18.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--></figure>
     </div>
   </div>
-  <div class="td-automatismes">
-  <section class="td-q" data-type="courte" id="q17" data-reponse="4" data-unite="comparaisons|comparaison">
-    <p class="td-consigne">Dans ton ABR (hauteur 3), au plus combien de comparaisons pour chercher une clé ?</p>
-    <p class="td-retour" data-si="3">Tu as compté les arêtes. Combien de nœuds sur le plus long chemin ?</p>
-    <p class="td-retour" data-si="9">On ne visite pas tout l'arbre : un seul chemin, de la racine vers le bas.</p>
-    <div class="td-correction"><p>Le plus long chemin a 4 nœuds : au plus <b>4</b> comparaisons, hauteur + 1.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q20" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">Un ABR complet de 15 clés (1 + 2 + 4 + 8), sa hauteur ?</p>
-    <p class="td-retour" data-si="4">Tu as compté les niveaux (des nœuds). La hauteur compte les arêtes.</p>
-    <div class="td-correction"><p>Quatre niveaux, de profondeur 0 à 3 : hauteur <b>3</b>.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q22" data-reponse="15" data-unite="comparaisons|comparaison">
-    <p class="td-consigne">Les mêmes 15 clés insérées dans l'ordre croissant : au plus combien de comparaisons ?</p>
-    <p class="td-retour" data-si="14">Tu as compté les arêtes de la branche. On compare aussi le dernier nœud.</p>
-    <div class="td-correction"><p>Arbre filiforme de hauteur 14 : jusqu'à <b>15</b> comparaisons, toutes les clés. Un ABR bien équilibré garde une hauteur proche de log<sub>2</sub>(n) : c'est tout son intérêt.</p></div>
-  </section>
-  </div>
-  <section class="td-q" data-type="libre" id="q22b" data-lignes="3">
-    <p class="td-consigne">Justifie en une phrase : des clés insérées dans l'ordre croissant donnent un arbre filiforme.</p>
-    <div class="td-correction"><p>Chaque nouvelle clé est plus grande que toutes les précédentes : elle descend toujours à droite et devient l'enfant droit de la dernière insérée, d'où une seule branche.</p></div>
-  </section>
 
+<section class="td-q" data-type="courte" id="q17" data-reponse="4" data-unite="comparaisons|comparaison">
+  <p class="td-consigne">Dans ton ABR, au plus combien de comparaisons pour chercher une clé ?</p>
+  <p class="td-retour" data-si="3">Tu as compté les arêtes. Combien de nœuds sur le plus long chemin ?</p>
+  <p class="td-retour" data-si="9">On ne visite pas tout l'arbre : un seul chemin, de la racine vers le bas.</p>
+  <div class="td-correction"><p>Le plus long chemin a 4 nœuds : au plus <b>4</b> comparaisons, hauteur + 1.</p></div>
+</section>
   <h2 class="td-partie">Je sais…</h2>
-  <ul class="td-criteres">
+  <ul class="td-criteres" data-ensemble>
     <li>dire si un arbre est un ABR, et justifier ;</li>
     <li>donner les clés comparées par une recherche ;</li>
     <li>insérer des clés à la main dans un ABR ;</li>
@@ -265,6 +235,36 @@
   <section class="td-aller-plus-loin">
   <h2 class="td-partie">Pour aller plus loin</h2>
   <p class="td-loin-note">Tu as fini la feuille : bravo. Ces exercices sont en plus : tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
+<section class="td-q" data-type="courte" id="q5" data-reponse="oui|oui, c'est un ABR|c'est un ABR|vrai|True">
+  <p class="td-consigne">Dans l'ABR des automatismes (partie 1), le sous-arbre de racine 30 est-il un ABR (oui ou non) ?</p>
+  <div class="td-correction"><p><b>Oui</b> : chaque sous-arbre d'un ABR est un ABR (infixe 25 27 30 40).</p></div>
+</section>
+<section class="td-q" data-type="qcu" id="q16">
+  <p class="td-consigne">Dans un ABR, où est la plus petite clé ?</p>
+  <ul class="td-options">
+    <li data-retour="La racine a souvent des clés plus petites dans son sous-arbre gauche.">à la racine, tout en haut de l'arbre</li>
+    <li data-juste>au bout de la branche qui part toujours à gauche</li>
+    <li data-retour="Toutes les feuilles ne sont pas petites : regarde 13, dans ton ABR.">dans n'importe quelle feuille, en bas de l'arbre</li>
+    <li data-retour="Le nœud le plus bas est-il forcément le plus petit ? Regarde 13, dans ton ABR.">au nœud le plus bas, le plus loin de la racine</li>
+  </ul>
+  <div class="td-correction"><p>Les clés plus petites sont toujours à gauche : on descend à gauche tant qu'on peut. Dans ton ABR : 8, 3, puis <b>1</b>.</p></div>
+</section>
+  <div class="td-automatismes">
+    <section class="td-q" data-type="courte" id="q20" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+      <p class="td-consigne">Un ABR complet de 15 clés (1 + 2 + 4 + 8), sa hauteur ?</p>
+      <p class="td-retour" data-si="4">Tu as compté les niveaux (des nœuds). La hauteur compte les arêtes.</p>
+      <div class="td-correction"><p>Quatre niveaux, de profondeur 0 à 3 : hauteur <b>3</b>.</p></div>
+    </section>
+    <section class="td-q" data-type="courte" id="q22" data-reponse="15" data-unite="comparaisons|comparaison">
+      <p class="td-consigne">Les mêmes 15 clés insérées dans l'ordre croissant : au plus combien de comparaisons ?</p>
+      <p class="td-retour" data-si="14">Tu as compté les arêtes de la branche. On compare aussi le dernier nœud.</p>
+      <div class="td-correction"><p>Arbre filiforme de hauteur 14 : jusqu'à <b>15</b> comparaisons, toutes les clés. Un ABR bien équilibré garde une hauteur proche de log<sub>2</sub>(n) : c'est tout son intérêt.</p></div>
+    </section>
+  </div>
+<section class="td-q" data-type="libre" id="q22b" data-lignes="3">
+  <p class="td-consigne">Justifie en une phrase : des clés insérées dans l'ordre croissant donnent un arbre filiforme.</p>
+  <div class="td-correction"><p>Chaque nouvelle clé est plus grande que toutes les précédentes : elle descend toujours à droite et devient l'enfant droit de la dernière insérée, d'où une seule branche.</p></div>
+</section>
 <section class="td-q" data-type="cases" id="q15b" data-ordre="fixe">
   <p class="td-consigne">Dans un ABR vide, quels ordres d'insertion donnent l'ABR 12 de « À retenir » ?</p>
   <ul class="td-options">
@@ -275,16 +275,6 @@
   </ul>
   <p class="td-aide">Quelle clé faut-il insérer en premier ? Et un nœud peut-il arriver avant son parent ?</p>
   <div class="td-correction"><p>La racine 12 d'abord ; ensuite, chaque clé doit arriver <b>après</b> tous ses ancêtres (5 avant 2 et 9, 18 avant 15). Les deux premiers ordres conviennent.</p></div>
-</section>
-<section class="td-q" data-type="qcu" id="q16e" data-ordre="fixe">
-  <p class="td-consigne">Dans un ABR, où est la plus grande clé ?</p>
-  <ul class="td-options">
-    <li data-juste>au bout de la branche qui part toujours à droite</li>
-    <li data-retour="Toutes les feuilles ne sont pas grandes : regarde 2, dans ton ABR.">dans n'importe quelle feuille</li>
-    <li data-retour="La racine a souvent des clés plus grandes dans son sous-arbre droit.">à la racine</li>
-    <li data-retour="Le nœud le plus bas est-il forcément le plus grand ? Regarde 4, dans ton ABR.">au nœud le plus bas</li>
-  </ul>
-  <div class="td-correction"><p>Les clés plus grandes sont toujours à droite : on descend à droite tant qu'on peut. Dans ton ABR : 8, 10, puis <b>14</b>.</p></div>
 </section>
   <div class="td-cote-a-cote" data-proportions="3/5">
     <div class="td-col">
@@ -300,7 +290,7 @@
     <p class="td-retour" data-si="Mariam Nathan">On ne saute pas d'étage : après Mariam, quel prénom est juste en dessous, du côté de Nathan ?</p>
     <div class="td-correction"><p><b>Mariam, Soilihi, Nathan</b> : N est après M, à droite ; N est avant S, à gauche ; trouvé.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="qp2" data-reponse="Ibrahim" data-avant="enfant de|l'enfant de|nœud|noeud">
+  <section class="td-q" data-type="courte" id="qp2" data-reponse="Ibrahim|d'Ibrahim|enfant droit d'Ibrahim|l'enfant droit d'Ibrahim|à droite d'Ibrahim|a droite d'Ibrahim" data-avant="enfant de|l'enfant de|nœud|noeud">
     <p class="td-consigne">On insère Kamal : de qui devient-il l'enfant ?</p>
     <p class="td-retour" data-si="Faïza|Faiza">K est après F : à droite de Faïza. Y a-t-il déjà quelqu'un ?</p>
     <div class="td-correction"><p>K avant M, à gauche ; K après F, à droite ; K après I, à droite : la place est libre. Kamal devient l'enfant droit d'<b>Ibrahim</b>.</p></div>
@@ -310,9 +300,9 @@
     <p class="td-retour" data-si="Mariam Faïza Anli Ibrahim Soilihi Nathan Zaïnaba">C'est le préfixe. En infixe, le sous-arbre gauche passe avant la racine.</p>
     <div class="td-correction"><p><b>Anli, Faïza, Ibrahim, Mariam, Nathan, Soilihi, Zaïnaba</b> : l'ordre alphabétique, comme pour tout ABR.</p></div>
   </section>
-  <div class="td-cote-a-cote" data-proportions="1/2">
+  <div class="td-cote-a-cote" data-proportions="3/5">
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q16b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="46">
+      <section class="td-q" data-type="libre" id="q16b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="36">
         <p class="td-consigne">On insère 40, 20, 60, 10, 30, 50, 70 dans un ABR vide. Dessine l'ABR obtenu.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f4-complet--><svg class="td-arbre" viewBox="0 0 252 136" width="252" height="136" role="img" aria-label="Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 60 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 60 a pour enfant gauche 50 et pour enfant droit 70."><title>Arbre binaire de racine 40 : 40 a pour enfant gauche 20 et pour enfant droit 60 ; 20 a pour enfant gauche 10 et pour enfant droit 30 ; 60 a pour enfant gauche 50 et pour enfant droit 70.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M198.0 82.0L162.0 104.0"/><path d="M198.0 82.0L234.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="234.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">10</text><text x="90.0" y="123.0" font-size="14">30</text><text x="54.0" y="73.0" font-size="14">20</text><text x="162.0" y="123.0" font-size="14">50</text><text x="234.0" y="123.0" font-size="14">70</text><text x="198.0" y="73.0" font-size="14">60</text><text x="126.0" y="23.0" font-size="14">40</text></g></svg><!--/arbre--></figure><p>Chaque niveau est rempli : un ABR complet.</p></div>
       </section>
@@ -334,23 +324,13 @@
         <p class="td-retour" data-si="2">2, c'est la hauteur : on compare aussi le dernier nœud du chemin.</p>
         <div class="td-correction"><p>Hauteur + 1 = <b>3</b>.</p></div>
       </section>
-      <section class="td-q" data-type="courte" id="q22c" data-reponse="10" data-unite="comparaisons|comparaison">
-        <p class="td-consigne">Un ABR complet de 1 023 clés a une hauteur 9 : au plus combien de comparaisons ?</p>
-        <p class="td-retour" data-si="9">9, c'est la hauteur : on compare aussi le dernier nœud du chemin.</p>
-        <div class="td-correction"><p>Hauteur + 1 = <b>10</b> comparaisons pour 1 023 clés.</p></div>
-      </section>
-      <section class="td-q" data-type="courte" id="q22d" data-reponse="1023|1 023" data-unite="comparaisons|comparaison">
-        <p class="td-consigne">Les mêmes 1 023 clés insérées dans l'ordre croissant : au plus combien de comparaisons ?</p>
-        <p class="td-retour" data-si="1022|1 022">1 022, c'est la hauteur de l'arbre filiforme : on compare aussi la dernière clé.</p>
-        <div class="td-correction"><p>Filiforme, hauteur 1 022 : jusqu'à <b>1 023</b> comparaisons, toutes les clés. Équilibré : 10 ; filiforme : 1 023.</p></div>
-      </section>
       </div>
     </div>
   </div>
-  <p data-avec-suivant><b>Comme au bac.</b> On insère dans un ABR vide, dans cet ordre, les clés <b>15, 6, 23, 4, 7, 71, 5, 50</b>.</p>
+  <p data-avec-suivant><b>Dans le style du bac.</b> On insère dans un ABR vide, dans cet ordre, les clés <b>15, 6, 23, 4, 7, 71, 5, 50</b>.</p>
   <div class="td-cote-a-cote" data-proportions="1/2">
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q30-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="68">
+      <section class="td-q" data-type="libre" id="q30-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="86">
         <p class="td-consigne">Dessine l'ABR obtenu.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f4-bac--><svg class="td-arbre" viewBox="0 0 288 186" width="288" height="186" role="img" aria-label="Arbre binaire de racine 15 : 15 a pour enfant gauche 6 et pour enfant droit 23 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 4 a seulement un enfant droit, 5 ; 23 a seulement un enfant droit, 71 ; 71 a seulement un enfant gauche, 50."><title>Arbre binaire de racine 15 : 15 a pour enfant gauche 6 et pour enfant droit 23 ; 6 a pour enfant gauche 4 et pour enfant droit 7 ; 4 a seulement un enfant droit, 5 ; 23 a seulement un enfant droit, 71 ; 71 a seulement un enfant gauche, 50.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 132.0L54.0 154.0"/><path d="M90.0 82.0L18.0 104.0"/><path d="M90.0 82.0L126.0 104.0"/><path d="M270.0 132.0L234.0 154.0"/><path d="M198.0 82.0L270.0 104.0"/><path d="M162.0 32.0L90.0 54.0"/><path d="M162.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="168.0" r="14"/><circle cx="18.0" cy="118.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="90.0" cy="68.0" r="14"/><circle cx="234.0" cy="168.0" r="14"/><circle cx="270.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="173.0" font-size="14">5</text><text x="18.0" y="123.0" font-size="14">4</text><text x="126.0" y="123.0" font-size="14">7</text><text x="90.0" y="73.0" font-size="14">6</text><text x="234.0" y="173.0" font-size="14">50</text><text x="270.0" y="123.0" font-size="14">71</text><text x="198.0" y="73.0" font-size="14">23</text><text x="162.0" y="23.0" font-size="14">15</text></g></svg><!--/arbre--></figure></div>
       </section>
@@ -372,6 +352,12 @@
         <p class="td-consigne">Pour chercher 50, les clés comparées ?</p>
         <p class="td-retour" data-si="15 23 50">Après 23, quel nœud est à sa droite ?</p>
         <div class="td-correction"><p><b>15 23 71 50</b> : 50 &gt; 15, 50 &gt; 23, 50 &lt; 71, trouvée.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="q32b" data-reponse="50|de 50|l'enfant droit de 50|enfant droit de 50|à droite de 50|a droite de 50|le nœud 50|le noeud 50" data-avant="nœud|noeud|enfant de|l'enfant de">
+        <p class="td-consigne">On insère ensuite 60 : de quelle clé devient-elle l'enfant ?</p>
+        <p class="td-retour" data-si="71">60 &lt; 71 : à gauche de 71. Y a-t-il déjà un nœud de ce côté ?</p>
+        <p class="td-retour" data-si="23">60 &gt; 23 : à droite de 23. Y a-t-il déjà un nœud de ce côté ?</p>
+        <div class="td-correction"><p>60 &gt; 15, à droite ; 60 &gt; 23, à droite ; 60 &lt; 71, à gauche ; 60 &gt; 50, à droite : la place est libre. 60 devient l'enfant droit de <b>50</b>.</p></div>
       </section>
       <section class="td-q" data-type="courte" id="q33" data-comparer="liste" data-reponse="5 7 50">
         <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
