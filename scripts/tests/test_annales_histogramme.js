@@ -82,9 +82,25 @@ console.log('Barre empilée');
     cas(nom + ' ' + a + ' : la pile compte chaque classement une fois (autres compris)', pile === chap, pile + ' / ' + chap);
     cas(nom + ' ' + a + ' : la pile atteint au moins le nombre d\'exercices', pile >= M.parAnnee[a]);
   });
+  const ids = S.gardes.concat(S.reste).map(s => s.id);
+  cas(nom + ' : « À classer » n\'est jamais compté comme un chapitre', !ids.includes('a-classer'), ids);
+  const nbChap = M.series.filter(s => s.total && s.id !== 'a-classer').length;
+  cas(nom + ' : gardés + autres = chapitres réels (' + nbChap + ')', S.gardes.length + S.reste.length === nbChap);
+  const ac = M.series.find(s => s.id === 'a-classer');
+  cas(nom + ' : « À classer » a son propre segment quand il y en a', !!S.segments.find(s => s.aClasser) === !!(ac && ac.total));
   const t = S.gardes.map(s => s.total);
   cas(nom + ' : les plus fréquents d\'abord', t.every((v, i) => !i || t[i - 1] >= v) && S.reste.every(s => s.total <= (t[t.length - 1] || 0)));
 });
+
+console.log('À classer n\'est pas un chapitre');
+{
+  const annees = [2021];
+  const serie = (id, n) => ({ id, parAnnee: { 2021: n }, total: n });
+  const S = H.segments([serie('a-classer', 99)].concat(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((id, i) => serie(id, 10 - i))), annees);
+  cas('même le plus fréquent, « À classer » reste hors des 6 chapitres', S.gardes.length === 6 && !S.gardes.some(s => s.id === 'a-classer'));
+  cas('« Autres chapitres » compte 2 chapitres, pas 3', S.segments.find(s => s.autres).autres === 2);
+  cas('« À classer » à part, en haut de la pile', S.segments[S.segments.length - 1].aClasser === true && S.segments[S.segments.length - 1].total === 99);
+}
 
 console.log('Cas vides');
 const vide = H.compter(ex, [], tous, valeurs, ['Liban']);

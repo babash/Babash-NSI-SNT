@@ -21,6 +21,8 @@
   'use strict';
 
   var SUJETS_ZERO = 'Sujets zéro';
+  var A_CLASSER = 'a-classer';                 // les exercices sans chapitre : pas un chapitre
+  var NB = String.fromCharCode(0xA0);          // espace insécable (devant « : », dans « 55 ex. »)
   var SVG = 'http://www.w3.org/2000/svg';
 
   function region(centre) {
@@ -101,10 +103,10 @@
     '.histo .barre-choisie { fill: var(--td-principal-fond); stroke: var(--td-neon-2); stroke-width: 2; }',
     '.histo .barre-annee { fill: none; stroke: var(--td-trait); stroke-width: 1; stroke-dasharray: 3 2; }',
     '.histo .axe { stroke: var(--td-encre); stroke-width: 1; }',
-    '.histo .val { fill: var(--td-encre); font: 700 12px var(--td-texte); }',
-    '.histo .an { fill: var(--td-encre); font: 400 11.5px var(--td-mono); }',
-    '.histo .sur { fill: var(--td-encre-douce); font: 400 10.5px var(--td-texte); }',
-    '.histo .sans { fill: var(--td-encre-douce); font: 400 11px var(--td-texte); }',
+    '.histo .val { fill: var(--td-encre); font: 700 12.5px var(--td-texte); }',
+    '.histo .an { fill: var(--td-encre); font: 400 12.5px var(--td-mono); }',
+    '.histo .sur { fill: var(--td-encre-douce); font: 400 12.5px var(--td-texte); }',
+    '.histo .sans { fill: var(--td-encre-douce); font: 400 12.5px var(--td-texte); }',
     '.histo .cible { fill: transparent; cursor: pointer; }',
     '.histo .cible:hover + .barre, .histo .cible:focus + .barre { stroke: var(--td-neon-1); stroke-width: 3; }',
     '.histo g[role="button"]:focus { outline: none; }',
@@ -129,7 +131,8 @@
     '.histo .motif-pale { fill: var(--td-panneau-2); }',
     '.histo .seg-fond { stroke: var(--td-encre); stroke-width: 1; }',
     '.histo .seg-etiquette { fill: var(--td-fond); stroke: var(--td-encre); stroke-width: .6; }',
-    '.histo .seg-val { fill: var(--td-encre); font: 700 11px var(--td-texte); }',
+    '.histo .seg-val { fill: var(--td-encre); font: 700 12.5px var(--td-texte); }',
+    '.histo-motifs { position: absolute; width: 0; height: 0; overflow: hidden; }',
     '.histo .seg { cursor: pointer; outline: none; }',
     '.histo .seg:hover .seg-fond, .histo .seg:focus .seg-fond { stroke: var(--td-focus); stroke-width: 3; }',
     '.histo-chaque { margin-top: 1rem; }',
@@ -165,17 +168,45 @@
     return n;
   }
 
+  /* Un dessin à la taille réelle de sa place : il est refait quand la place change (ResizeObserver), pour que
+     ses textes gardent leur taille (12 px au moins) au lieu d'être réduits avec un dessin de largeur fixe. */
+  function aLaTaille(classe, dessin, defaut) {
+    var d = global.document, boite = d.createElement('div'), largeur = 0;
+    boite.className = classe;
+    function poser(L) {
+      L = Math.max(200, Math.floor(L));
+      if (L === largeur) return;
+      largeur = L;
+      while (boite.firstChild) boite.removeChild(boite.firstChild);
+      boite.appendChild(dessin(L));
+    }
+    poser(defaut);
+    if (global.ResizeObserver) {
+      new global.ResizeObserver(function (e) {
+        var w = e[0] && e[0].contentRect.width;
+        if (w) poser(w);
+      }).observe(boite);
+    }
+    return boite;
+  }
+
+  function avec(o, cle, v) {
+    var x = {};
+    Object.keys(o).forEach(function (k) { x[k] = o[k]; });
+    x[cle] = v;
+    return x;
+  }
+
   /* Un histogramme : une barre par année.
      o : { annees, valeurs: {a: n}, surAnnee: {a: n}, sansSujet, mesure ('nombre' | 'part'), max, grand (bool),
            choisie (année), clic(a) facultatif, etiquette(a) → texte pour le lecteur d'écran }
      Sans couleur seule : chaque barre porte son nombre (ou sa part) écrit au-dessus ; « pas de sujet » est écrit. */
   function barres(o) {
-    /* Sur un téléphone, le grand graphique garde des lettres de taille normale : un dessin plus étroit */
-    var etroit = o.grand && global.innerWidth && global.innerWidth < 640;
-    var L = o.grand ? (etroit ? 290 : 520) : 250, H = o.grand ? (etroit ? 200 : 230) : 130, haut = 20, bas = o.grand ? 40 : 22, gauche = 4;
+    /* o.L : la largeur réelle de la place (aLaTaille) ; un px du dessin = un px de l'écran */
+    var L = Math.max(200, Math.round(o.L || (o.grand ? 520 : 250))), H = o.grand ? 230 : 130, haut = 20, bas = o.grand ? 44 : 24, gauche = 4;
     var n = o.annees.length, pas = (L - gauche) / n, large = Math.min(o.grand ? 46 : 26, pas * 0.62);
     var hUtile = H - haut - bas;
-    var s = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, role: o.clic && o.grand ? 'group' : 'img', 'aria-hidden': o.grand ? null : 'true',
+    var s = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, width: L, height: H, role: o.clic && o.grand ? 'group' : 'img', 'aria-hidden': o.grand ? null : 'true',
       'aria-label': o.grand ? o.titre : null, focusable: 'false' });
     s.appendChild(svg('line', { class: 'axe', x1: 0, x2: L, y1: H - bas + 0.5, y2: H - bas + 0.5 }));
     o.annees.forEach(function (a, i) {
@@ -201,14 +232,19 @@
         g.appendChild(svg('rect', { class: 'barre-annee', x: cx - large / 2 - 3, y: H - bas - hA, width: large + 6, height: hA }));
       }
       if (o.sansSujet[a]) {
-        s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, o.grand ? 'pas de sujet' : '–'));
+        if (!o.grand) s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, '–'));
+        else if (pas >= 90) s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, 'pas de sujet'));
+        else {
+          s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 22, 'text-anchor': 'middle' }, 'pas de'));
+          s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, 'sujet'));
+        }
       } else {
         if (h) g.appendChild(svg('rect', { class: o.choisie === a ? 'barre barre-choisie' : 'barre', x: cx - large / 2, y: y, width: large, height: h }));
         g.appendChild(svg('text', { class: 'val', x: cx, y: y - 5, 'text-anchor': 'middle' }, o.mesure === 'part' ? v + ' %' : String(v)));
       }
-      s.appendChild(svg('text', { class: 'an', x: cx, y: H - bas + 14, 'text-anchor': 'middle' }, o.grand ? String(a) : '’' + String(a).slice(2)));
+      s.appendChild(svg('text', { class: 'an', x: cx, y: H - bas + 15, 'text-anchor': 'middle' }, o.grand ? String(a) : '’' + String(a).slice(2)));
       if (o.grand && !o.sansSujet[a]) {
-        s.appendChild(svg('text', { class: 'sur', x: cx, y: H - bas + 29, 'text-anchor': 'middle' }, 'sur ' + sur));
+        s.appendChild(svg('text', { class: 'sur', x: cx, y: H - bas + 32, 'text-anchor': 'middle' }, 'sur' + NB + sur));
       }
     });
     return s;
@@ -218,7 +254,7 @@
 
   var grilleOuverte = false;     // « Voir chaque chapitre » : reste ouvert d'un rendu à l'autre
   var SEGMENTS = 6;              // les chapitres les plus fréquents ; les autres sont réunis
-  var MOTIFS = ['plein', 'obliques', 'points', 'horizontales', 'quadrillage', 'contre-obliques', 'verticales', 'pale'];
+  var MOTIFS = ['plein', 'obliques', 'points', 'horizontales', 'quadrillage', 'contre-obliques', 'verticales', 'pale', 'tirets'];
 
   /* Les motifs des segments : on les distingue sans la couleur (trame, hachures, points) */
   function motifs(prefixe) {
@@ -237,15 +273,19 @@
     motif('contre-obliques', [['path', { class: 'motif-trait', d: 'M-2,-2 L10,10 M6,-2 L10,2 M-2,6 L2,10' }]]);
     motif('verticales', [['path', { class: 'motif-trait', d: 'M2,0 L2,8 M6,0 L6,8' }]]);
     motif('pale', [['rect', { class: 'motif-pale', x: 0, y: 0, width: 8, height: 8 }]]);
+    motif('tirets', [['path', { class: 'motif-trait fin', d: 'M1,2 L4,2 M5,6 L8,6 M0,6 L1,6' }]]);
     return defs;
   }
 
   var compteurRendu = 0;
 
   /* Les segments de la barre empilée : les chapitres les plus fréquents (au plus SEGMENTS, ou tous s'il n'en reste
-     qu'un de plus), dans le même ordre chaque année, puis les autres réunis. Ordre égal : celui des chapitres. */
+     qu'un de plus), dans le même ordre chaque année, puis les autres réunis. Ordre égal : celui des chapitres.
+     « À classer » (des exercices sans chapitre) n'est pas un chapitre : jamais parmi les plus fréquents ni dans
+     « Autres chapitres » ; il a son propre segment, en haut de la pile. */
   function segments(series, annees) {
-    var tri = series.filter(function (s) { return s.total; }).map(function (s, i) { return { s: s, i: i }; })
+    var aClasser = series.filter(function (s) { return s.id === A_CLASSER && s.total; })[0] || null;
+    var tri = series.filter(function (s) { return s.total && s.id !== A_CLASSER; }).map(function (s, i) { return { s: s, i: i }; })
       .sort(function (a, b) { return b.s.total - a.s.total || a.i - b.i; }).map(function (x) { return x.s; });
     var gardes = tri.length <= SEGMENTS + 1 ? tri : tri.slice(0, SEGMENTS);
     var reste = tri.slice(gardes.length);
@@ -255,7 +295,8 @@
       annees.forEach(function (a) { p[a] = 0; reste.forEach(function (s) { p[a] += s.parAnnee[a]; }); tot += p[a]; });
       segs.push({ id: '', autres: reste.length, parAnnee: p, total: tot });
     }
-    return { segments: segs, gardes: gardes, reste: reste };
+    if (aClasser) segs.push({ id: A_CLASSER, aClasser: true, parAnnee: aClasser.parAnnee, total: aClasser.total });
+    return { segments: segs, gardes: gardes, reste: reste, aClasser: aClasser };
   }
 
   function empile(o, N, series, ou) {
@@ -263,8 +304,8 @@
     var choix = segments(series, N.annees);
     var gardes = choix.gardes, reste = choix.reste;
     var segs = choix.segments.map(function (sg, i) {
-      sg.titre = sg.autres ? 'Autres chapitres (' + sg.autres + ')' : o.texteChapitre(sg.id);
-      sg.motif = sg.autres ? 'pale' : MOTIFS[i];
+      sg.titre = sg.autres ? 'Autres chapitres (' + sg.autres + ')' : sg.aClasser ? 'À classer (exercices sans chapitre)' : o.texteChapitre(sg.id);
+      sg.motif = sg.autres ? 'pale' : sg.aClasser ? 'tirets' : MOTIFS[i];
       return sg;
     });
     var somme = {}, maxSomme = 1;
@@ -275,7 +316,7 @@
     });
     function valeur(s, a) { return o.mesure === 'part' ? part(s.parAnnee[a], somme[a]) : s.parAnnee[a]; }
     function detail(s, a) {
-      return a + ', ' + s.titre + ' : ' + s.parAnnee[a] + ' (' + part(s.parAnnee[a], somme[a]) + ' % des chapitres classés cette année-là ; '
+      return a + ', ' + s.titre + ' : ' + s.parAnnee[a] + ' (' + part(s.parAnnee[a], somme[a]) + ' % des classements de l\'année ; '
         + N.parAnnee[a] + ' exercices dans l\'année). ' + (s.autres ? 'Voir chaque chapitre.' : 'Choisir ce chapitre.');
     }
     function choisir(s) {
@@ -286,20 +327,24 @@
       } else o.surChapitre(s.id);
     }
 
-    var etroit = global.innerWidth && global.innerWidth < 640;
-    var L = etroit ? 300 : 560, H = etroit ? 300 : 320, haut = 26, bas = 24;
-    var n = N.annees.length, pas = L / n, large = Math.min(etroit ? 38 : 64, pas * 0.7), hUtile = H - haut - bas;
-    var s = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, role: 'group', 'aria-label': 'Les chapitres de chaque année, empilés' + ou
+    function dessinPile(L) {
+    var H = 320, haut = 26, bas = 26;
+    var n = N.annees.length, pas = L / n, large = Math.min(64, pas * 0.72), hUtile = H - haut - bas;
+    var s = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, width: L, height: H, role: 'group', 'aria-label': 'Les chapitres de chaque année, empilés' + ou
       + '. Flèches gauche et droite : année ; haut et bas : chapitre ; Entrée : choisir.' });
-    s.appendChild(motifs(prefixe));
     s.appendChild(svg('line', { class: 'axe', x1: 0, x2: L, y1: H - bas + 0.5, y2: H - bas + 0.5 }));
     var grille = [];   // grille[annee][segment] = élément focusable, pour les flèches
     N.annees.forEach(function (a, i) {
       var cx = pas * i + pas / 2, y = H - bas;
       var col = [];
-      s.appendChild(svg('text', { class: 'an', x: cx, y: H - bas + 16, 'text-anchor': 'middle' }, String(a)));
+      s.appendChild(svg('text', { class: 'an', x: cx, y: H - bas + 17, 'text-anchor': 'middle' }, String(a)));
       if (N.sansSujet[a] || !somme[a]) {
-        s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, N.sansSujet[a] ? 'pas de sujet' : '0'));
+        if (!N.sansSujet[a]) s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, '0'));
+        else if (pas >= 90) s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, 'pas de sujet'));
+        else {
+          s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 22, 'text-anchor': 'middle' }, 'pas de'));
+          s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, 'sujet'));
+        }
         grille.push(col);
         return;
       }
@@ -312,11 +357,11 @@
         var g = svg('g', { class: 'seg', role: 'button', tabindex: '-1', 'aria-label': detail(sg, a) });
         g.appendChild(svg('title', null, detail(sg, a)));
         g.appendChild(svg('rect', { class: 'seg-fond', x: cx - large / 2, y: y, width: large, height: h, fill: 'url(#' + prefixe + sg.motif + ')' }));
-        if (h >= 15) {
-          var txt = o.mesure === 'part' ? valeur(sg, a) + ' %' : String(v);
-          var lt = txt.length * 7 + 6;
-          g.appendChild(svg('rect', { class: 'seg-etiquette', x: cx - lt / 2, y: y + h / 2 - 7.5, width: lt, height: 15 }));
-          g.appendChild(svg('text', { class: 'seg-val', x: cx, y: y + h / 2 + 4, 'text-anchor': 'middle' }, txt));
+        if (h >= 17) {
+          var txt = o.mesure === 'part' ? valeur(sg, a) + NB + '%' : String(v);
+          var lt = txt.length * 7.5 + 6;
+          g.appendChild(svg('rect', { class: 'seg-etiquette', x: cx - lt / 2, y: y + h / 2 - 8.5, width: lt, height: 17 }));
+          g.appendChild(svg('text', { class: 'seg-val', x: cx, y: y + h / 2 + 4.5, 'text-anchor': 'middle' }, txt));
         }
         g.addEventListener('click', function () { choisir(sg); });
         g.addEventListener('keydown', function (e) {
@@ -335,10 +380,12 @@
         s.appendChild(g);
         col.push(g);
       });
-      s.appendChild(svg('text', { class: 'val', x: cx, y: y - 6, 'text-anchor': 'middle' }, N.parAnnee[a] + ' ex.'));
+      s.appendChild(svg('text', { class: 'val', x: cx, y: y - 6, 'text-anchor': 'middle' }, N.parAnnee[a] + NB + 'ex.'));
       grille.push(col);
     });
     for (var j = 0; j < grille.length; j++) if (grille[j].length) { grille[j][0].setAttribute('tabindex', '0'); break; }
+    return s;
+    }
 
     /* La légende, à côté : dans l'ordre de la pile (le haut de la liste = le haut de la barre) */
     var leg = el('ul', { class: 'histo-cles', 'aria-label': 'Légende : un motif par chapitre' });
@@ -347,17 +394,21 @@
       echantillon.appendChild(svg('rect', { class: 'seg-fond', x: 0.5, y: 0.5, width: 21, height: 15, fill: 'url(#' + prefixe + sg.motif + ')' }));
       var b = el('button', { type: 'button', class: 'histo-cle' }, [echantillon,
         el('span', { class: 'histo-cle-texte' }, [el('span', { class: 'histo-cle-titre' }, sg.titre), el('span', { class: 'nb' }, ' · ' + sg.total)])]);
-      b.setAttribute('aria-label', sg.titre + ' : ' + sg.total + (sg.autres ? '. Voir chaque chapitre.' : '. Choisir ce chapitre.'));
+      b.setAttribute('aria-label', sg.titre + ' : ' + sg.total + (sg.autres ? '. Voir chaque chapitre.' : sg.aClasser ? '. Voir ces exercices.' : '. Choisir ce chapitre.'));
       b.addEventListener('click', function () { choisir(sg); });
       leg.appendChild(el('li', null, b));
     });
-    var cadre = el('div', { class: 'histo-empile' }, [el('div', { class: 'histo-empile-dessin' }, s), leg]);
+    /* Les motifs, une fois pour toutes, hors du dessin qui est refait à chaque changement de largeur */
+    var defs = svg('svg', { class: 'histo-motifs', width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
+    defs.appendChild(motifs(prefixe));
+    var cadre = el('div', { class: 'histo-empile' }, [defs,
+      aLaTaille('histo-empile-dessin', dessinPile, Math.min(560, (global.innerWidth || 600) - 60)), leg]);
     var expl = o.mesure === 'part'
-      ? 'Chaque barre fait 100 % : la part de chaque chapitre parmi les chapitres classés cette année-là. Un exercice qui porte sur plusieurs chapitres compte dans chacun ; au-dessus de la barre, le nombre d\'exercices de l\'année (« ex. »).'
-      : 'Chaque segment : le nombre d\'exercices de l\'année classés dans ce chapitre. Un exercice qui porte sur plusieurs chapitres compte dans chacun : la barre est donc plus haute que le nombre d\'exercices de l\'année, écrit au-dessus (« ex. »).';
+      ? 'Chaque barre fait 100' + NB + '%' + NB + ': la part de chaque chapitre parmi les classements de l\'année (un exercice qui porte sur plusieurs chapitres compte dans chacun). Au-dessus de la barre, le nombre d\'exercices de l\'année («' + NB + 'ex.' + NB + '»).'
+      : 'Chaque segment' + NB + ': le nombre d\'exercices de l\'année classés dans ce chapitre. Un exercice qui porte sur plusieurs chapitres compte dans chacun' + NB + ': la barre est donc plus haute que le nombre d\'exercices de l\'année, écrit au-dessus («' + NB + 'ex.' + NB + '»).';
     return el('div', null, [cadre, el('p', { class: 'histo-legende' }, expl + ' Les ' + gardes.length + ' chapitres les plus fréquents'
-      + (reste.length ? ', puis les ' + reste.length + ' autres réunis' : '') + ', dans le même ordre chaque année. Un segment ou la légende choisit un chapitre ;'
-      + ' les flèches parcourent les segments au clavier.')]);
+      + (reste.length ? ', puis les ' + reste.length + ' autres réunis' : '') + (choix.aClasser ? ', et en haut les exercices à classer (sans chapitre)' : '')
+      + ', dans le même ordre chaque année. Un segment ou la légende choisit un chapitre' + NB + '; les flèches parcourent les segments au clavier.')]);
   }
 
   /* Le graphique complet. o : { el, chapitres: [{id, titre}], nombres (compter), mesure, regions: [noms],
@@ -411,12 +462,12 @@
     function etiquette(s, a) {
       if (N.sansSujet[a]) return a + ' : pas de sujet' + ou;
       return a + ' : ' + s.parAnnee[a] + ' exercice' + (s.parAnnee[a] > 1 ? 's' : '') + ' sur ' + N.parAnnee[a]
-        + ' (' + part(s.parAnnee[a], N.parAnnee[a]) + ' %). Afficher ces exercices.';
+        + ' (' + part(s.parAnnee[a], N.parAnnee[a]) + NB + '% des exercices de l\'année). Afficher ces exercices.';
     }
 
     if (seul) {
       var titre = o.texteChapitre(seul.id);
-      bloc.appendChild(el('p', { class: 'histo-resume', role: 'status' }, [el('strong', null, titre + ou + ' : '),
+      bloc.appendChild(el('p', { class: 'histo-resume', role: 'status' }, [el('strong', null, titre + ou + NB + ': '),
         seul.total ? seul.total + ' exercice' + (seul.total > 1 ? 's' : '') + ' de ' + N.annees[0] + ' à ' + N.annees[N.annees.length - 1]
           + ', sur ' + totalAnnees + '.' : 'aucun exercice de ' + N.annees[0] + ' à ' + N.annees[N.annees.length - 1] + '.']));
       if (!seul.total) {
@@ -426,21 +477,22 @@
       N.annees.forEach(function (a) {
         max = Math.max(max, o.mesure === 'part' ? part(seul.parAnnee[a], N.parAnnee[a]) : N.parAnnee[a]);
       });
-      bloc.appendChild(barres({ annees: N.annees, valeurs: seul.parAnnee, surAnnee: N.parAnnee, sansSujet: N.sansSujet, mesure: o.mesure,
+      var grand = { annees: N.annees, valeurs: seul.parAnnee, surAnnee: N.parAnnee, sansSujet: N.sansSujet, mesure: o.mesure,
         max: o.mesure === 'part' ? Math.max(max, 1) : max, grand: true, choisie: o.anneesChoisies.length === 1 ? +o.anneesChoisies[0] : null,
         titre: 'Exercices de « ' + titre + ' » par année', clic: function (a) { o.surBarre(seul.id, a); },
-        etiquette: function (a) { return etiquette(seul, a); } }));
+        etiquette: function (a) { return etiquette(seul, a); } };
+      bloc.appendChild(aLaTaille('histo-dessin', function (L) { return barres(avec(grand, 'L', L)); }, Math.min(520, (global.innerWidth || 600) - 60)));
       bloc.appendChild(el('p', { class: 'histo-legende' }, o.mesure === 'part'
         ? 'Chaque barre : la part des exercices de l\'année qui portent sur ce chapitre (« sur » : le nombre d\'exercices de l\'année). Un clic sur une barre montre ses exercices dans la liste.'
         : 'Barre pleine : les exercices de ce chapitre ; cadre en pointillés et « sur » : tous les exercices de l\'année. Un clic sur une barre montre ses exercices dans la liste.'));
     } else {
       bloc.appendChild(el('p', { class: 'histo-resume', role: 'status' }, [el('strong', null, totalAnnees + ' exercices' + ou), ' de '
-        + N.annees[0] + ' à ' + N.annees[N.annees.length - 1] + ' : '
-        + N.annees.map(function (a) { return a + ' : ' + (N.sansSujet[a] ? 'pas de sujet' : N.parAnnee[a]); }).join(' · ') + '.']));
+        + N.annees[0] + ' à ' + N.annees[N.annees.length - 1] + NB + ': '
+        + N.annees.map(function (a) { return a + NB + ':' + NB + (N.sansSujet[a] ? 'pas de sujet' : N.parAnnee[a]); }).join(' · ') + '.']));
       bloc.appendChild(empile(o, N, series, ou));
       var grille = el('details', { class: 'histo-chaque', open: grilleOuverte ? true : null });
       grille.addEventListener('toggle', function () { grilleOuverte = grille.open; });
-      grille.appendChild(el('summary', null, 'Voir chaque chapitre, année par année (' + series.filter(function (s) { return s.total; }).length + ')'));
+      grille.appendChild(el('summary', null, 'Voir chaque chapitre, année par année (' + series.filter(function (s) { return s.total && s.id !== A_CLASSER; }).length + ')'));
       var maxG = 0;
       series.forEach(function (s) {
         N.annees.forEach(function (a) { maxG = Math.max(maxG, o.mesure === 'part' ? part(s.parAnnee[a], N.parAnnee[a]) : s.parAnnee[a]); });
@@ -453,8 +505,9 @@
           [o.texteChapitre(s.id), el('span', { class: 'nb' }, ' · ' + s.total)]);
         b.addEventListener('click', function () { o.surChapitre(s.id); });
         li.appendChild(el('h3', null, b));
-        li.appendChild(barres({ annees: N.annees, valeurs: s.parAnnee, surAnnee: N.parAnnee, sansSujet: N.sansSujet, mesure: o.mesure,
-          max: Math.max(maxG, 1), grand: false, clic: function (a) { o.surBarre(s.id, a); }, etiquette: function (a) { return etiquette(s, a); } }));
+        var petit = { annees: N.annees, valeurs: s.parAnnee, surAnnee: N.parAnnee, sansSujet: N.sansSujet, mesure: o.mesure,
+          max: Math.max(maxG, 1), grand: false, clic: function (a) { o.surBarre(s.id, a); }, etiquette: function (a) { return etiquette(s, a); } };
+        li.appendChild(aLaTaille('histo-dessin', function (L) { return barres(avec(petit, 'L', L)); }, 250));
         ul.appendChild(li);
       });
       if (ul.childNodes.length) grille.appendChild(ul);
@@ -477,8 +530,15 @@
     }
 
     /* Le tableau de données équivalent, pour le clavier et les lecteurs d'écran */
+    /* En part, le tableau donne la même part que le graphique : parmi les exercices de l'année pour un chapitre
+       choisi (grand histogramme), parmi les classements de l'année pour la barre empilée */
+    var classements = {};
+    N.annees.forEach(function (a) { classements[a] = 0; series.forEach(function (s) { classements[a] += s.parAnnee[a]; }); });
+    var sur = seul ? N.parAnnee : classements;
+    var quellePart = seul ? 'part des exercices de l\'année' : 'part des classements de l\'année';
     var t = el('table');
-    t.appendChild(el('caption', { class: 'invisible' }, 'Nombre d\'exercices par chapitre et par année' + ou));
+    t.appendChild(el('caption', { class: o.mesure === 'part' ? 'histo-legende' : 'invisible' }, 'Nombre d\'exercices par chapitre et par année' + ou
+      + (o.mesure === 'part' ? ', et entre parenthèses la ' + quellePart + ', comme le graphique.' : '')));
     t.appendChild(el('thead', null, el('tr', null, [el('th', { scope: 'col' }, 'Chapitre')].concat(N.annees.map(function (a) {
       return el('th', { scope: 'col' }, String(a));
     })).concat([el('th', { scope: 'col' }, 'Total')]))));
@@ -486,10 +546,17 @@
     tb.appendChild(el('tr', null, [el('th', { scope: 'row' }, 'Exercices de l\'année')].concat(N.annees.map(function (a) {
       return el('td', null, N.sansSujet[a] ? 'pas de sujet' : String(N.parAnnee[a]));
     })).concat([el('td', null, String(totalAnnees))])));
+    if (!seul && o.mesure === 'part') {
+      var totC = 0;
+      N.annees.forEach(function (a) { totC += classements[a]; });
+      tb.appendChild(el('tr', null, [el('th', { scope: 'row' }, 'Classements de l\'année (100' + NB + '%)')].concat(N.annees.map(function (a) {
+        return el('td', null, N.sansSujet[a] ? 'pas de sujet' : String(classements[a]));
+      })).concat([el('td', null, String(totC))])));
+    }
     series.forEach(function (s) {
       tb.appendChild(el('tr', null, [el('th', { scope: 'row' }, o.texteChapitre(s.id))].concat(N.annees.map(function (a) {
         if (N.sansSujet[a]) return el('td', null, '–');
-        var txt = o.mesure === 'part' ? s.parAnnee[a] + ' (' + part(s.parAnnee[a], N.parAnnee[a]) + ' %)' : String(s.parAnnee[a]);
+        var txt = o.mesure === 'part' ? s.parAnnee[a] + ' (' + part(s.parAnnee[a], sur[a]) + NB + '%)' : String(s.parAnnee[a]);
         if (!s.parAnnee[a]) return el('td', null, txt);
         var b = el('button', { type: 'button', 'aria-label': o.texteChapitre(s.id) + ', ' + etiquette(s, a) }, txt);
         b.addEventListener('click', function () { o.surBarre(s.id, a); });
