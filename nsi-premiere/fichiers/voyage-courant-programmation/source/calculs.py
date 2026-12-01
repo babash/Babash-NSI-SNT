@@ -102,18 +102,25 @@ dans_la_page("de 0 à 255", "octet")
 dans_la_page("de 00 à FF", "octet en hexadécimal")
 
 # ── 4. À ton tour (questions 12 à 15) ──
-reponse(12, str(int("10010110", 2)))
-reponse(13, format(200, "08b"))
-reponse(14, format(200, "X"))
+reponse(12, str(int("10011010", 2)))
+reponse(13, format(180, "08b"))
+reponse(14, format(180, "X"))
 reponse(15, str(2 ** 10))
-assert 128 + 16 + 4 + 2 == 150 and 128 + 64 + 8 == 200 and 12 * 16 + 8 == 200 and 2 ** 10 - 1 == 1023
-dans_la_page("1001 0110 = 128 + 16 + 4 + 2 = 150", "correction q12")
-dans_la_page("200 = 128 + 64 + 8", "correction q13")
-dans_la_page("12 × 16 + 8 = 200", "correction q14")
+assert 128 + 16 + 8 + 2 == 154 and 128 + 32 + 16 + 4 == 180 and 11 * 16 + 4 == 180 and 2 ** 10 - 1 == 1023
+assert int("01011001", 2) == 89  # retour de q12 : octet lu à l'envers
+dans_la_page("1001 1010 = 128 + 16 + 8 + 2 = 154", "correction q12")
+dans_la_page("180 = 128 + 32 + 16 + 4", "correction q13")
+dans_la_page("11 × 16 + 4 = 180", "correction q14")
 dans_la_page("2^10 = 1 024 valeurs, de 0 à 1 023", "correction q15")
 dans_la_page("1111 1111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255", "correction q10")
 dans_la_page("66 = 64 + 2", "correction q9")
-print("q12 :", int("10010110", 2), "· q13 :", octet(200), "· q14 :", format(200, "X"), "· q15 :", 2 ** 10)
+print("q12 :", int("10011010", 2), "· q13 :", octet(180), "· q14 :", format(180, "X"), "· q15 :", 2 ** 10)
+
+n, h = 180, ""
+while n > 0:
+    h += str(n % 2)
+    n //= 2
+assert h == "00101101"  # retour de q13 : restes lus de haut en bas
 
 # ── 5. Tu l'as déjà vu : quand les bits manquent ──
 max31 = 2 ** 31 - 1
