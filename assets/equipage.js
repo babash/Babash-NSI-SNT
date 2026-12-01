@@ -25,7 +25,7 @@
 (function (racine) {
   'use strict';
 
-  var VERSION = '2.2.0';
+  var VERSION = '2.3.0';
   var CONTOUR = '#1b1530', NOIR = '#2b2143';
   var NC = '#3ff0ff', NR = '#ff4fb8', NJ = '#e8ff3a', NV = '#8a5bff', NO = '#ff9a3a', NG = '#5dff8a';
 
@@ -217,7 +217,8 @@
     couleurs: {}
   };
   /* les objets : [id, nom, emplacement, famille]. Codes de genres (BD, aventure, punk…),
-     jamais un objet reconnaissable d'une œuvre ; ni arme, ni crâne, ni objet religieux. */
+     jamais un objet reconnaissable d'une œuvre ; ni arme, ni crâne (sauf la tête de mort du pavillon de la Flottille sur le
+     tee-shirt noir, demandée par l'enseignant le 1/12 : T214), ni objet religieux. */
   var OBJETS = [
     ['manique_infini', 'La manique de l\'infini', 'main', 'clin'], ['louche_tonnerre', 'La louche du tonnerre', 'main', 'clin'],
     ['couvercle_liberte', 'Le couvercle de la liberté', 'main', 'clin'], ['passoire_pensee', 'La passoire à lire les pensées', 'tete', 'clin'],
@@ -246,6 +247,11 @@
     ['dessin_karim', 'Le dessin de Karim', 'main', 'classe'],
     /* T133c : la bouteille d'eau percée, un gimmick de la classe (décision de l'enseignant du 24/11, 12:33) */
     ['bouteille_percee', 'La bouteille d\'eau percée', 'main', 'classe'],
+    /* T214 : le tee-shirt noir à tête de mort blanche, un gimmick de la classe (demande de l'enseignant du 1/12, 09:07 et 09:08) :
+       un trophée, jamais en boutique, sans haut fait pour l'instant. Porté sur les épaules, il passe par-dessus le haut choisi
+       (dont on garde les manches longues). La tête de mort est celle du pavillon de la Flottille, en pixels : crâne large et
+       rond, orbites carrées, sans os croisés ni chapeau ; exception voulue par l'enseignant à la règle « ni crâne ». */
+    ['tshirt_tete_de_mort', 'Le tee-shirt noir à tête de mort', 'epaule', 'classe'],
 
     ['meches_vives', 'Mèches électriques', 'tete', 'heros'], ['bandeau_noue', 'Bandeau noué au vent', 'tete', 'heros'],
     ['loup', 'Loup de justicier·e', 'visage', 'heros'], ['monocle_pixels', 'Le monocle à pixels', 'visage', 'heros'],
@@ -319,7 +325,7 @@
   FIDELITE.forEach(function (f) { OBJETS.push([f[0], f[1], f[2], 'fidelite']); });
   /* ce qui ne sort jamais au hasard : les trophées des applications et de la fidélité, et les objets ajoutés après la
      version 2.0 (les tirages au hasard des pages existantes ne changent pas) */
-  var HORS_HASARD = { bouteille_percee: 1, dessin_karim: 1, kishali_tete: 1 };
+  var HORS_HASARD = { bouteille_percee: 1, dessin_karim: 1, kishali_tete: 1, tshirt_tete_de_mort: 1 };
   /* les pièces de tous les jours, libres pour tout le monde dès le départ (décision du 24/11, 12:34) : ni crédits, ni haut fait */
   var LIBRES = { kishali: 1, kishali_tete: 1, bandana: 1 };
   function auHasard(x) { return x.famille !== 'applis' && x.famille !== 'fidelite' && !own(HORS_HASARD, x.id); }
@@ -346,6 +352,8 @@
   var MANCHES = { veste: 'longues', maillot: 'courtes', maillot_foot: 'courtes', maillot_mada: 'courtes', maillot_comores: 'courtes', tunique: 'courtes', sweat: 'longues', gilet: 'aucune', debardeur: 'aucune', chemise: 'longues', combinaison: 'longues', tshirt: 'courtes', aucun: 'aucune' };
   var SANS_CORPS = { nuee: 1, esprit: 1 };
   var MAILLOT_PAYS = { maillot_mada: '#d8303a', maillot_comores: '#2f9a4a' };
+  /* le tee-shirt à tête de mort (T214) : un noir neutre, distinct du contour violet et des tissus « nuit » et « anthracite » */
+  var TDM_NOIR = '#1e1e22';
 
   var DEFAUT = {
     v: 1, lignee: 'humain', teint: 5, corps: 'moyenne', coiffure: 'court', cheveux: 'noirs',
@@ -394,10 +402,13 @@
     var acc2 = autres[(d.teint + d.coiffure.length) % autres.length];
     /* les maillots aux couleurs d'un pays : le drapeau, sans écusson de fédération, sans marque, sans numéro */
     var haut = MAILLOT_PAYS[d.haut] || couleur('haut', d.couleurs.haut), bas = couleur('bas', d.couleurs.bas);
+    /* le tee-shirt à tête de mort se porte par-dessus le haut choisi : le haut ne se voit plus qu'aux manches longues */
+    var tdm = d.objets.epaule === 'tshirt_tete_de_mort';
     return {
       lignee: d.lignee, corps: d.corps, peau: TEINTS[d.teint - 1], cheveux: couleur('cheveux', d.cheveux),
       /* sous le kishali porté sur la tête, les cheveux sont rangés : ni trou ni mèche qui dépasse, quelle que soit la coiffure */
-      coiffure: d.objets.tete === 'kishali_tete' ? 'sous_kishali' : d.coiffure, tenue: d.haut, haut: haut, accent: acc, accent2: acc2, manches: MANCHES[d.haut],
+      coiffure: d.objets.tete === 'kishali_tete' ? 'sous_kishali' : d.coiffure, tenue: tdm ? 'tshirt_tete_de_mort' : d.haut, haut: tdm ? TDM_NOIR : haut, accent: acc, accent2: acc2, manches: tdm ? 'courtes' : MANCHES[d.haut],
+      sous_manche: tdm && MANCHES[d.haut] === 'longues' ? haut : null,
       embleme: fonce(haut, 0.6), dessous: '#ece4d4', motif_c: acc, bug: acc2, motif: NOIR,
       bas_style: d.bas, bas: bas, bande: acc, cable: acc2, piece1: fonce(haut, 0.05), piece2: '#e8b84a',
       chaussure_style: d.chaussures, chaussure: couleur('chaussures', d.couleurs.chaussures), lacet: acc,
@@ -767,6 +778,10 @@
     } else if (st === 'combinaison') {
       L.rect(CX - 1, TY, 2, 8, acc);
       for (y = TY + 1; y < TY + 8; y++) { c.px(tx0, y, '#f2f0ea'); c.px(tx1, y, '#f2f0ea'); }
+    } else if (st === 'tshirt_tete_de_mort') {
+      /* T214 : col de la couleur de la peau, tête de mort blanche en pixels sur la poitrine (8 x 7), dessin original */
+      L.rect(CX - 2, TY, 4, 1, SANS_CORPS[c.lig] ? top : c.sk);
+      L.carte(CX - 4, TY + 1, ['.wwwwww.', 'wwwwwwww', 'w..ww..w', 'w..ww..w', 'www..www', '.wwwwww.', '.w.ww.w.'], { w: '#ffffff' });
     } else if (st === 'tshirt' || st === 'aucun') {
       L.rect(CX - 2, TY, 4, 1, SANS_CORPS[c.lig] ? top : c.sk);
       L.hline(tx0 + 1, tx1 - 1, TY + 3, cfg.motif === top ? acc : (rgb(top)[0] + rgb(top)[1] < 160 ? acc : cfg.motif));
@@ -795,6 +810,8 @@
       if (habille && i < man && !(c.lig === 'cyber' && side === 1)) {
         col = i % 2 === 0 ? cfg.haut : fonce(cfg.haut, 0.16);
         if (cfg.tenue === 'veste' && (i === man - 2 || i === man - 1)) col = cfg.accent;
+      } else if (habille && cfg.sous_manche && i < n - 2 && !(c.lig === 'cyber' && side === 1)) {
+        col = i % 2 === 0 ? cfg.sous_manche : fonce(cfg.sous_manche, 0.16);
       } else if (c.lig === 'esprit') { c.px(x, y, espritCouleur(y), 0.95); return; }
       else if (c.lig === 'nuee') col = nueeCouleur(c, x, y);
       else if (c.lig === 'cyber' && side === 1) {
