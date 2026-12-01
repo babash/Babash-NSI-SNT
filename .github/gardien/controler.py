@@ -18,7 +18,9 @@ Usage (depuis n'importe quel dossier du dépôt) :
      fiches, et le nombre de ressources attendu en vient (commun.attendu) ;
   5. contrastes et clavier sur la branche (contrastes.py) ;
   6. impression A4 des documents HTML touchés dans */fichiers/ (impression.py) ;
-  7. contrôle du dépôt lui-même (.github/verifier-site.py) sur la branche servie en local.
+  7. contrôle du dépôt lui-même (.github/verifier-site.py) sur la branche servie en local ;
+  8. tests des rubriques et de l'accueil de la branche (scripts/tests/test_rubriques.py, dans Chromium) : la
+     vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources distinctes (T211), les cas limites.
 Les polices Google, bloquées dans les sessions, sont servies depuis des paquets fontsource
 (téléchargés au besoin depuis npm dans --polices).
 Résumé à la fin. Code de sortie : 0 tout est vert ; 1 un contrôle est rouge ;
@@ -159,6 +161,13 @@ def main():
         verif = os.path.join(ap, ".github", "verifier-site.py")
         if os.path.exists(verif):
             etape("Contrôle du dépôt (verifier-site.py)", [*PY, verif, url_ap], resultats, "verifier-site.py")
+        # T211 : les tests des rubriques et de l'accueil (Chromium) ne tournent pas dans « Vérifier le site » ;
+        # on lance ceux de la branche, sur sa copie exportée
+        test_rub = os.path.join(ap, "scripts", "tests", "test_rubriques.py")
+        if os.path.exists(test_rub):
+            etape("Tests des rubriques et de l'accueil (test_rubriques.py)",
+                  [*PY, "-B", test_rub, "--racine", ap, "--travail", os.path.join(travail, "test-rubriques")],
+                  resultats, "tests des rubriques")
     finally:
         srv_av.terminate()
         srv_ap.terminate()
