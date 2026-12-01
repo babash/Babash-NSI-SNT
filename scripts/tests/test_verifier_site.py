@@ -125,6 +125,13 @@ def unitaires(racine, travail):
     verifier("page_vide : titre 404 avec du texte", [] if v.page_vide(
         "<html><head><title>404 Not Found</title></head><body>" + "x " * 100 + "</body></html>") else ["non vue vide"])
 
+    # T224 : le nombre de l'en-tête d'une rubrique, « à venir » quand elle est vide
+    en_tete = lambda sur: v.nombre_en_tete(f'<main><p class="sur-titre">{sur}</p><h1>X</h1></main>')
+    obtenus = [en_tete("NSI Terminale, 23 ressources"), en_tete("Seconde, 1 ressource"), en_tete("Seconde, à venir"),
+               en_tete("Seconde"), v.nombre_en_tete("<main><h1>X</h1></main>")]
+    verifier("nombre_en_tete : 23, 1, « à venir » vaut 0, sans nombre ni « à venir » : rien, sans sur-titre : rien",
+             [] if obtenus == [23, 1, 0, None, None] else [repr(obtenus)])
+
     ecrire(os.path.join(d, "f.txt"), "bonjour")
     with servir(d) as base:
         verifier("demander : fichier présent, code 200", [] if v.demander(base + "/f.txt") == 200 else ["pas 200"])

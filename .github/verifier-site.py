@@ -160,9 +160,12 @@ def nombre_affiche(fragment):
 
 
 def nombre_en_tete(page):
-    """T216 : le nombre de l'en-tête d'une rubrique (le sur-titre du bandeau)."""
+    """T216 : le nombre de l'en-tête d'une rubrique (le sur-titre du bandeau) ; « à venir » (rubrique vide) : 0 (T224)."""
     m = re.search(r'<p class="sur-titre"[^>]*>.*?</p>', page, re.S)
-    return nombre_affiche(m.group(0)) if m else None
+    if not m:
+        return None
+    n = nombre_affiche(m.group(0))
+    return n if n is not None else (0 if "à venir" in texte_rendu(m.group(0)) else None)
 
 
 def nombres_accueil(page):

@@ -60,7 +60,14 @@ for (const n of noms.concat(['../vitrine.json'])) {
 }
 verifier(`relu puis réécrit sans changement : ${identiques} fichiers sur ${noms.length + 1} identiques`, !differents.length, differents.join(', '));
 
-const tTd = lire('donnees', 'ressources', 'td1-poo.json');
+// Une fiche réelle quelconque, choisie par sa forme et non par son nom (T224) : sans note, pas encore « prete »,
+// ses mots-clés sur une ligne. Le test ne dépend donc pas du contenu d'une fiche précise.
+const nomTd = noms.find((n) => {
+  const t = fs.readFileSync(path.join(dossier, n), 'utf8'), x = JSON.parse(t);
+  return !x.notes && x.statut !== 'prete' && Array.isArray(x.mots_cles) && /\n  "mots_cles": \[[^\n]*\],?\n/.test(t);
+});
+verifier('une fiche sans note, pas encore prête, mots-clés sur une ligne, pour l\'essai d\'écriture', !!nomTd);
+const tTd = fs.readFileSync(path.join(dossier, nomTd || noms[0]), 'utf8');
 const o = JSON.parse(tTd);
 o.statut = 'prete';
 o.mots_cles = (o.mots_cles || []).concat(['objet']);
@@ -68,7 +75,7 @@ o.notes = (o.notes || []).concat([{ date: '2026-11-17', texte: 'Essai en classe 
 const nouveau = D.ecrire(o, tTd);
 const avant = tTd.split('\n'), apres = nouveau.split('\n');
 const retirees = avant.filter((l) => !apres.includes(l));
-verifier('un changement de statut, de mots-clés et une note : 2 lignes remplacées, la note ajoutée à la fin',
+verifier(`un changement de statut, de mots-clés et une note (${nomTd}) : 2 lignes remplacées, la note ajoutée à la fin`,
   retirees.length === 2 && JSON.stringify(JSON.parse(nouveau)) === JSON.stringify(o) && /"notes": \[\n    \{ "date": "2026-11-17"/.test(nouveau),
   retirees.join('\n'));
 const v = JSON.parse(lire('donnees', 'vitrine.json'));
