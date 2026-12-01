@@ -59,7 +59,7 @@ Depuis le 17 novembre 2026, les rubriques et l'accueil montrent la **vitrine** (
 
 **L'espace administrateur** ([docs/ADMIN.md](docs/ADMIN.md)) annote et modifie les fiches, compose les onglets du site (la vitrine, que les rubriques montrent telle quelle) et en montre l'aperçu, puis enregistre les changements d'un clic, protégé par un mot de passe administrateur, ou les donne à télécharger. Ajouter une nouvelle ressource par un formulaire viendra à l'étape suivante ; d'ici là, sa fiche se crée sur GitHub.
 
-**La mise en ligne** : chaque envoi sur `main` est publié par le workflow « Publier le site », dans l'onglet Actions du dépôt, en quelques minutes. Il valide les données, construit la bibliothèque, puis met le site en ligne. S'il échoue (croix rouge), rien n'est publié et le site garde sa version précédente ([docs/VERIFICATION.md](docs/VERIFICATION.md#la-mise-en-ligne)).
+**La mise en ligne** : chaque envoi sur `main` est publié par le workflow « Publier le site », dans l'onglet Actions du dépôt, en quelques minutes. Il valide les données, construit la bibliothèque, puis met le site en ligne. S'il échoue (croix rouge), rien n'est publié et le site garde sa version précédente ([docs/VERIFICATION.md](docs/VERIFICATION.md#la-mise-en-ligne)). Le workflow « Vérifier le site » contrôle aussi les liens des ressources : sur `main`, tous ; sur une autre branche, seulement ceux des lignes qu'elle ajoute ou modifie. Seul un lien introuvable (404 ou 410) aux deux passes le fait échouer ; un autre site en panne n'est qu'un avertissement ([docs/VERIFICATION.md](docs/VERIFICATION.md#les-contrôles)).
 
 ## Réutiliser le site
 

@@ -83,18 +83,30 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   refusées sont essayés, et les fichiers de données (`assets/equipage/catalogue.json` et
   `assets/equipage/applis.json`) doivent être à jour. Une erreur fait échouer le contrôle. Un
   changement voulu d'un dessin existant demande de changer le moteur de référence de l'essai.
-- **Liens des ressources**, à chaque modification et chaque lundi : tous les liens des
-  fichiers `ressources.js` et des fiches de la bibliothèque (`donnees/ressources/*.json` : les
-  documents, les auteurs et autrices, les crédits) sont testés. Un lien en échec est revérifié par un second job,
-  « Liens en échec, seconde passe », donc sur une autre machine de GitHub, une à deux minutes
-  plus tard : il n'est déclaré mort que s'il échoue aux deux passes, ce qui écarte les pannes
-  passagères. Un lien qui ne répond pas à temps aux deux passes compte aussi comme mort.
-  Le résumé liste les liens morts, avec le fichier et la ligne, et les pannes passagères.
+- **Liens des ressources** : les liens de `reglages.js`, des fichiers `ressources.js` et des
+  fiches de la bibliothèque (`donnees/ressources/*.json` : les documents, les auteurs et autrices,
+  les crédits). Depuis le 1er décembre 2026 (T191), leur portée dépend de la branche :
+  - sur `main`, après chaque envoi, chaque lundi et à la demande (**Run workflow**) : tous ces liens ;
+  - sur une autre branche, à chaque envoi : seulement les liens des lignes que la branche ajoute ou
+    modifie par rapport à `main`. Un lien vers le site lui-même (`babash.github.io/Babash-NSI-SNT/…`)
+    n'est en ligne qu'après la publication : il est cherché dans les fichiers de la branche, et un
+    fichier absent fait échouer le contrôle. Une croix rouge sur une branche dit donc ce que la
+    branche a cassé, et non la panne d'un site qu'elle n'a pas touché.
+
+  Un lien en échec est revérifié par un second job, « Liens en échec, seconde passe », donc sur une
+  autre machine de GitHub, une à deux minutes plus tard. **Seul un lien qui répond 404
+  (« introuvable ») ou 410 (« supprimé ») aux deux passes est déclaré mort** et fait échouer le
+  contrôle. Un lien en panne aux deux passes pour une autre raison (erreur 5xx du serveur, délai
+  dépassé, réseau, certificat) est un avertissement, sans échec : il est compté dans le tableau en
+  tête du résumé de la seconde passe, listé juste dessous (après les liens morts, s'il y en a), et
+  signalé en annotation jaune en tête de la page du run. Le résumé liste aussi les liens morts, avec
+  le fichier et la ligne, et les pannes passagères (revenues à la seconde passe).
   Ne sont pas testés : les pages qui demandent une connexion (Capytale, claude.ai),
   algorea.org, qui refuse les robots, kenney.nl, qui répond « introuvable » (404) aux
   machines de GitHub alors que la page existe, et la racine de l'adresse de la base Supabase
   (`https://<projet>.supabase.co`, dans `reglages.js` depuis le compte commun), qui n'est pas une
-  page et répond 404 par nature. Les sites qui répondent « accès refusé » (403) ou
+  page et répond 404 par nature ; lychee écarte aussi de lui-même les domaines réservés aux
+  exemples et aux essais (`.invalid`, par exemple). Les sites qui répondent « accès refusé » (403) ou
   « trop de requêtes » (429) aux robots sont comptés comme valides.
 - **Site en ligne**, après chaque modification de `main` : le contrôle attend que « Publier le
   site » ait réellement mis en ligne ce commit (`scripts/attendre_deploiement.py`), puis télécharge

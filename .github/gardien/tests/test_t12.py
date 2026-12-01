@@ -9,7 +9,8 @@ Essaie les deux scripts de scripts/ que lance le workflow verifier.yml, ceux de 
     .github/ ou .nojekyll, ne sont pas servis par GitHub Pages) ;
   - liens_seconde_passe.py : syntaxe ; ses commandes relever, liste et bilan, sur des rapports de
     lychee fabriqués (aucun échec, un lien mort, une panne passagère, un délai dépassé aux deux
-    passes, une seconde passe incomplète ou absente, un rapport de format inattendu).
+    passes : un avertissement sans échec depuis T191, seul un 404 ou un 410 confirmé faisant
+    échouer ; une seconde passe incomplète ou absente, un rapport de format inattendu).
 Aucun accès au réseau : les adresses sont en .example. À adapter si l'Architecte change
 l'interface de ces scripts (noms des fonctions, des commandes ou des sorties).
 """
@@ -127,7 +128,8 @@ ok(code == 0 and "**0**" in txt, "bilan : tout revenu, vert", txt)
 p2_delai = ecrire("p2c.json", {"total": 2, "errors": 0, "timeouts": 1,
                                "timeout_map": {"lychee/a-revoir.txt": [{"url": "https://lent.example/b", "status": {"text": "Timeout"}}]}})
 code, txt = lancer("bilan", releve, p2_delai)
-ok(code == 1 and "Lien mort : https://lent.example/b" in txt, "bilan : délai dépassé aux deux passes, rouge", txt)
+ok(code == 0 and "Lien en panne aux deux passes : https://lent.example/b" in txt and "Lien mort" not in txt,
+   "bilan : délai dépassé aux deux passes, avertissement sans échec (T191)", txt)
 
 p2_court = ecrire("p2d.json", {"total": 1, "errors": 0, "timeouts": 0, "error_map": {}})
 code, txt = lancer("bilan", releve, p2_court)
