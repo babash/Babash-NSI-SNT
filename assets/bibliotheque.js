@@ -182,17 +182,19 @@
     s.id = 'style-exclure';
     /* « sans » est écrit, et pas seulement montré par la couleur ; la valeur exclue est aussi barrée */
     s.textContent = [
-      '.filtre-ligne-plate { align-items: center; gap: .3rem; }',
-      '.exclure { appearance: none; flex: none; min-width: 2.6rem; height: 1.6rem; margin: 0; padding: 0 .3rem; cursor: pointer;',
-      '  border: 1px solid var(--td-trait); background: var(--td-fond); color: var(--td-encre-douce); font: 400 .74rem/1 var(--td-mono); }',
-      '.exclure:hover { border-color: var(--td-encre); box-shadow: 2px 2px 0 var(--td-neon-2); }',
-      '.exclure:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }',
-      '.exclure[aria-pressed="true"] { background: var(--td-principal-fond); color: var(--td-principal-encre); border-color: var(--td-encre); }',
-      '.filtre-case.est-exclue .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }',
-      '.filtre-case.est-exclue .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }',
+      '.filtres-aide { margin: .2rem 0 .6rem; font-size: .82rem; line-height: 1.35; color: var(--td-encre-douce); }',
+      '.filtres-aide b { color: var(--td-encre); }',
+      '.filtre-cycle { appearance: none; width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit;',
+      '  font-size: .9rem; text-align: left; align-items: center; }',
+      '.filtre-cycle .marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem;',
+      '  border: 1.5px solid var(--td-encre); background: var(--td-fond); font: 700 .9rem/1 var(--td-mono); }',
+      '.filtre-cycle.etat-avec .marque, .filtre-cycle.etat-sans .marque { background: var(--td-principal-fond); color: var(--td-principal-encre); }',
+      '.filtre-cycle.etat-avec .filtre-nom { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }',
+      '.filtre-cycle.etat-sans .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }',
+      '.filtre-cycle.etat-sans .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }',
+      '.filtre-cycle:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }',
       '.puce-sans .filtre-sans { font-weight: 700; }',
-      '.exclure[aria-pressed="true"] { font-weight: 700; }',
-      '@media (pointer: coarse) { .exclure { min-width: 2.75rem; height: 2.75rem; } .filtre-case { min-height: 2.75rem; align-items: center; } }'
+      '@media (pointer: coarse) { .filtre-cycle { min-height: 2.75rem; } .filtre-cycle .marque { width: 1.4rem; height: 1.4rem; } }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -461,34 +463,59 @@
     rendre();
   }
 
+  /* T192 (réponse de l'enseignant du 1/12) : dans un filtre en liste, un seul bouton par valeur, qui tourne :
+     rien → inclure (+) → exclure (« sans », barré) → rien. Suppr ou Retour arrière remet à rien. Les arbres
+     (programme, notions) gardent leurs cases. */
+  var ETATS = { rien: 'non filtré', avec: 'inclus', sans: 'exclu' };
+  var PROCHAIN = { rien: 'Appuyer pour inclure', avec: 'Appuyer pour exclure', sans: 'Appuyer pour ne plus filtrer' };
+
+  function mettreEtat(F, v, e) {
+    mettre(etat.filtres, F, v, e === 'avec');
+    mettre(etat.sans, F, v, e === 'sans');
+    etat.nombre = PAR_PAGE;
+    etat.r = '';
+    ecrireAdresse(false);
+    rendre();
+  }
+
   function caseFiltre(F, v, texte, n) {
     var id = 'f-' + F.id + '-' + O.slug(v);
     var coche = (etat.filtres[F.id] || []).indexOf(v) >= 0;
     var sans = exclus(F.id).indexOf(v) >= 0;
-    var input = el('input', { type: 'checkbox', id: id, checked: coche ? true : null });
-    input.addEventListener('change', function () {
-      var focus = id;
-      basculer(F, v, input.checked);
-      var x = document.getElementById(focus);
-      if (x) x.focus();
-    });
-    var label = el('label', { class: 'filtre-case' + (n || coche || sans ? '' : ' est-vide') + (sans ? ' est-exclue' : ''), for: id }, [
-      input, el('span', { class: 'filtre-nom' }, [sans ? el('span', { class: 'filtre-sans' }, 'sans') : null, texte]),
+    if (!F.exclure) {
+      var input = el('input', { type: 'checkbox', id: id, checked: coche ? true : null });
+      input.addEventListener('change', function () {
+        basculer(F, v, input.checked);
+        var x = document.getElementById(id);
+        if (x) x.focus();
+      });
+      return el('label', { class: 'filtre-case' + (n || coche ? '' : ' est-vide'), for: id }, [
+        input, el('span', { class: 'filtre-nom' }, texte), el('span', { class: 'nb' }, String(n))
+      ]);
+    }
+    var e = coche ? 'avec' : sans ? 'sans' : 'rien';
+    var b = el('button', {
+      type: 'button', id: id, 'aria-describedby': 'filtres-aide',
+      class: 'filtre-case filtre-cycle etat-' + e + (n || e !== 'rien' ? '' : ' est-vide'),
+      'aria-label': F.titre + ' : ' + texte + ', ' + ETATS[e] + ' (' + n + '). ' + PROCHAIN[e] + '.'
+    }, [
+      el('span', { class: 'marque', 'aria-hidden': 'true' }, e === 'avec' ? '+' : e === 'sans' ? String.fromCharCode(0x2212) : ''),
+      el('span', { class: 'filtre-nom' }, [e === 'sans' ? el('span', { class: 'filtre-sans' }, 'sans') : null, texte]),
       el('span', { class: 'nb' }, String(n))
     ]);
-    if (!F.exclure) return label;
-    /* T192 : le bouton « sans » exclut la valeur ; un second appui la rend. Pas de « − » : les arbres des filtres
-       l'emploient déjà pour replier une branche. */
-    var idMoins = 'x-' + F.id + '-' + O.slug(v);
-    var moins = el('button', { type: 'button', class: 'exclure', id: idMoins, 'aria-pressed': sans ? 'true' : 'false',
-      'aria-label': 'Exclure : ' + texte, title: sans ? 'Ne plus exclure « ' + texte + ' »' : 'Exclure « ' + texte + ' » des résultats' },
-      'sans');
-    moins.addEventListener('click', function () {
-      exclure(F, v, !sans);
-      var x = document.getElementById(idMoins);
-      if (x) x.focus();
+    function garder() { var x = document.getElementById(id); if (x) x.focus(); }
+    b.addEventListener('click', function () {
+      mettreEtat(F, v, { rien: 'avec', avec: 'sans', sans: 'rien' }[e]);
+      garder();
     });
-    return el('div', { class: 'filtre-ligne filtre-ligne-plate' }, [label, moins]);
+    b.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Delete' || ev.key === 'Backspace') && e !== 'rien') {
+        ev.preventDefault();
+        mettreEtat(F, v, 'rien');
+        garder();
+      }
+    });
+    return b;
   }
 
   /* Les nombres d'un filtre : pour chaque valeur, les ressources qui passent la recherche et les autres filtres */
@@ -576,6 +603,11 @@
 
   function rendreFiltres() {
     O.vider(ui.filtres);
+    /* T192 : le geste ne se devine pas : il est écrit */
+    ui.filtres.appendChild(el('p', { class: 'filtres-aide', id: 'filtres-aide' }, [
+      'Sur une valeur : ', el('b', null, 'un appui'), ' l\'inclut (+), ', el('b', null, 'deux'), ' l\'excluent (« sans »), ',
+      el('b', null, 'trois'), ' la remettent à rien. Au clavier : Espace ou Entrée ; Suppr remet à rien.'
+    ]));
     var actifs = 0;
     FILTRES.forEach(function (F) {
       var n = compter(F);

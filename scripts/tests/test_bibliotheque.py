@@ -145,12 +145,12 @@ def main():
             for e in f["enseignements"]:
                 ens[e] = ens.get(e, 0) + 1
         e, ne = min(ens.items(), key=lambda x: x[1])
-        page.locator(f"#f-ens-{e}").check()
+        page.locator(f"#f-ens-{e}").click()
         page.wait_for_timeout(300)
         cas(f"filtre « {e} » : {ne} ressources", compte(page) == ne, compte(page))
         cas("l'adresse garde le filtre", f"ens={e}" in page.url, page.url)
         cas("une puce permet de retirer le filtre", page.locator(".puces .puce").count() == 1)
-        txt = page.text_content(f"label[for='f-ens-{e}'] .nb")
+        txt = page.text_content(f"#f-ens-{e} .nb")
         cas("le nombre de ressources est indiqué sur le filtre", txt == str(ne), txt)
         page.locator(".puces .puce").click()
         page.wait_for_timeout(300)
@@ -166,31 +166,39 @@ def main():
             tx, ntx = par_nombre[0]
             ty = par_nombre[1][0]
             sans_tx = sum(1 for f in fiches if tx not in (f.get("types") or []))
-            page.locator(".facette summary", has_text="Type").first.scroll_into_view_if_needed()
-            moins = page.locator(f"#x-type-{tx}")
-            moins.click()
+            cas("une légende explique les trois états", "un appui" in (page.text_content("#filtres-aide") or ""))
+            bouton = page.locator(f"#f-type-{tx}")
+            bouton.click()
             page.wait_for_timeout(300)
-            cas(f"exclure le type « {tx} » : {sans_tx} ressources", compte(page) == sans_tx, compte(page))
-            cas("l'exclusion est dans l'adresse", f"sans-type={tx}" in page.url, page.url)
-            cas("le « − » est annoncé enfoncé, avec un intitulé", page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "true"
-                and (page.get_attribute(f"#x-type-{tx}", "aria-label") or "").startswith("Exclure : "))
+            cas(f"un appui inclut « {tx} » : {ntx} ressources, signe « + »", compte(page) == ntx
+                and page.text_content(f"#f-type-{tx} .marque") == "+", compte(page))
+            page.locator(f"#f-type-{tx}").click()
+            page.wait_for_timeout(300)
+            cas(f"deux appuis excluent « {tx} » : {sans_tx} ressources", compte(page) == sans_tx, compte(page))
+            cas("l'exclusion est dans l'adresse", f"sans-type={tx}" in page.url and not re.search(r"[?&]type=", page.url), page.url)
+            lab = page.get_attribute(f"#f-type-{tx}", "aria-label") or ""
+            cas("le lecteur d'écran entend l'état et la prochaine action", "exclu" in lab and "Appuyer pour ne plus filtrer" in lab, lab)
             cas("la valeur exclue est écrite « sans … », pas seulement en couleur",
-                "sans" in (page.text_content(f"label[for='f-type-{tx}'] .filtre-nom") or ""))
+                "sans" in (page.text_content(f"#f-type-{tx} .filtre-nom") or ""))
             cas("la puce dit « sans »", page.locator(".puces .puce-sans").count() == 1
                 and "sans" in page.text_content(".puces .puce-sans"))
-            cas("le focus reste sur le « − »", page.evaluate("document.activeElement.id") == f"x-type-{tx}")
+            cas("le focus reste sur la valeur", page.evaluate("document.activeElement.id") == f"f-type-{tx}")
             avec_ty = sum(1 for f in fiches if ty in (f.get("types") or []) and tx not in (f.get("types") or []))
-            page.locator(f"#f-type-{ty}").check()
+            page.locator(f"#f-type-{ty}").click()
             page.wait_for_timeout(300)
             cas(f"« {ty} » sans « {tx} » : {avec_ty} ressources", compte(page) == avec_ty, compte(page))
             url = page.url
             ouvrir(page, url[url.index("?"):])
             cas("l'adresse relue redonne la même vue", compte(page) == avec_ty
-                and page.is_checked(f"#f-type-{ty}") and page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "true", page.url)
-            page.locator(f"#f-type-{tx}").check()
+                and "etat-avec" in page.get_attribute(f"#f-type-{ty}", "class")
+                and "etat-sans" in page.get_attribute(f"#f-type-{tx}", "class"), page.url)
+            page.locator(f"#f-type-{tx}").click()
             page.wait_for_timeout(300)
-            cas("cocher une valeur exclue la rend (plus de « sans »)", "sans-type" not in page.url
-                and page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "false", page.url)
+            cas("trois appuis remettent à rien (plus de « sans »)", "sans-type" not in page.url
+                and "etat-rien" in page.get_attribute(f"#f-type-{tx}", "class"), page.url)
+            if any(f.get("programme") for f in fiches):
+                cas("les arbres gardent leurs cases", page.locator(".facette:has(summary:has-text('Programme officiel')) .filtre-case input").count()
+                    or page.locator(".facette summary", has_text="Programme officiel").count() == 1)
             ouvrir(page, f"?type={ty}")
             cas("un ancien lien (sans « sans-… ») marche toujours",
                 compte(page) == types[ty], compte(page))
@@ -253,7 +261,7 @@ def main():
         cas("ressource inconnue : un message clair", "Ressource introuvable" in page.inner_text("main"))
         ouvrir(page, "?vue=cartes&ens=" + e + "&q=" + mot)
         cas("une adresse partagée rétablit recherche, filtre et vue",
-            page.input_value("#recherche") == mot and page.is_checked(f"#f-ens-{e}") and page.locator(".carte").count() >= 0)
+            page.input_value("#recherche") == mot and "etat-avec" in page.get_attribute(f"#f-ens-{e}", "class") and page.locator(".carte").count() >= 0)
 
         print("Clavier")
         ouvrir(page)
@@ -261,7 +269,7 @@ def main():
         trouve = False
         for _ in range(40):
             page.keyboard.press("Tab")
-            if page.evaluate("document.activeElement.type") == "checkbox":
+            if page.evaluate("document.activeElement.classList.contains('filtre-cycle')"):
                 trouve = True
                 break
         cas("les filtres s'atteignent à la touche Tab", trouve)
@@ -269,8 +277,15 @@ def main():
             avant = compte(page)
             page.keyboard.press("Space")
             page.wait_for_timeout(300)
-            cas("la barre d'espace coche un filtre, et le focus reste sur la case",
-                compte(page) != avant or avant == len(fiches) and page.evaluate("document.activeElement.type") == "checkbox")
+            cas("la barre d'espace inclut une valeur, et le focus reste sur elle",
+                "etat-avec" in page.evaluate("document.activeElement.className") and "inclus" in page.evaluate("document.activeElement.getAttribute('aria-label')"))
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(300)
+            cas("Entrée la fait passer à « exclu »", "etat-sans" in page.evaluate("document.activeElement.className"))
+            page.keyboard.press("Delete")
+            page.wait_for_timeout(300)
+            cas("Suppr la remet à rien, sans quitter le bouton", "etat-rien" in page.evaluate("document.activeElement.className")
+                and compte(page) == avant)
 
         print("Visibilité (cahier des charges, § 3.2)")
         cachees = []
