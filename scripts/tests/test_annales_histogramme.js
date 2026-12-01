@@ -69,6 +69,23 @@ py.regions.forEach(r => {
   });
 });
 
+console.log('Barre empilée');
+[[], ...py.regions.map(r => [r])].forEach(rs => {
+  const base = rs.length ? ex.filter(x => rs.includes(H.region(x.sujet.centre))) : ex;
+  const M = H.compter(ex, base, tous, valeurs, rs);
+  const S = H.segments(M.series, M.annees);
+  const nom = rs[0] || 'toutes les régions';
+  cas(nom + ' : 8 segments au plus', S.segments.length <= 8, S.segments.length);
+  M.annees.forEach(a => {
+    const pile = S.segments.reduce((t, s) => t + s.parAnnee[a], 0);
+    const chap = M.series.reduce((t, s) => t + s.parAnnee[a], 0);
+    cas(nom + ' ' + a + ' : la pile compte chaque classement une fois (autres compris)', pile === chap, pile + ' / ' + chap);
+    cas(nom + ' ' + a + ' : la pile atteint au moins le nombre d\'exercices', pile >= M.parAnnee[a]);
+  });
+  const t = S.gardes.map(s => s.total);
+  cas(nom + ' : les plus fréquents d\'abord', t.every((v, i) => !i || t[i - 1] >= v) && S.reste.every(s => s.total <= (t[t.length - 1] || 0)));
+});
+
 console.log('Cas vides');
 const vide = H.compter(ex, [], tous, valeurs, ['Liban']);
 cas('aucun exercice : des zéros, pas d\'erreur', vide.total === 0 && vide.annees.every(a => vide.parAnnee[a] === 0));

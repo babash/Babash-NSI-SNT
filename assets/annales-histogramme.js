@@ -110,6 +110,30 @@
     '.histo g[role="button"]:focus { outline: none; }',
     '.histo g[role="button"]:focus .cible { stroke: var(--td-focus); stroke-width: 3; }',
     '.histo-legende { margin: .6rem 0 0; font-size: .85rem; color: var(--td-encre-douce); }',
+    '.histo-empile { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-start; }',
+    '.histo-empile-dessin { flex: 1 1 22rem; min-width: 0; }',
+    '.histo-cles { flex: 1 1 15rem; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }',
+    '.histo-cle span { min-width: 0; overflow-wrap: anywhere; }',
+    '.histo-cle { display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 2.1rem; padding: .15rem .2rem; margin: 0;',
+    '  appearance: none; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: .88rem; color: var(--td-encre); }',
+    '.histo .histo-cle svg { flex: none; width: 22px; height: 16px; }',
+    '.histo-cle span:first-of-type { text-decoration: underline; text-underline-offset: 2px; }',
+    '.histo-cle .nb { color: var(--td-encre-douce); font: 400 .78rem var(--td-mono); }',
+    '.histo-cle:hover, .histo-cle:focus-visible { outline: 2px solid var(--td-focus); outline-offset: 1px; }',
+    '.histo .motif-fond { fill: var(--td-fond); }',
+    '.histo .motif-plein { fill: var(--td-accent); }',
+    '.histo .motif-trait { stroke: var(--td-encre); stroke-width: 1.6; fill: none; }',
+    '.histo .motif-trait.fin { stroke-width: 1.1; }',
+    '.histo .motif-point { fill: var(--td-encre); }',
+    '.histo .motif-pale { fill: var(--td-panneau-2); }',
+    '.histo .seg-fond { stroke: var(--td-encre); stroke-width: 1; }',
+    '.histo .seg-etiquette { fill: var(--td-fond); stroke: var(--td-encre); stroke-width: .6; }',
+    '.histo .seg-val { fill: var(--td-encre); font: 700 11px var(--td-texte); }',
+    '.histo .seg { cursor: pointer; outline: none; }',
+    '.histo .seg:hover .seg-fond, .histo .seg:focus .seg-fond { stroke: var(--td-focus); stroke-width: 3; }',
+    '.histo-chaque { margin-top: 1rem; }',
+    '.histo-chaque > summary { font-weight: 700; }',
+    '@media (pointer: coarse) { .histo-cle { min-height: 2.75rem; } }',
     '.histo-source { margin: .4rem 0 0; font-size: .82rem; color: var(--td-encre-douce); }',
     '.histo-vide { margin: .6rem 0; padding: .6rem .8rem; border: 1px dashed var(--td-trait); font-style: italic; }',
     '.histo details { margin-top: .7rem; }',
@@ -120,6 +144,7 @@
     '.histo th[scope="row"] { text-align: left; font-weight: 400; }',
     '.histo td button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--td-accent); text-decoration: underline; cursor: pointer; }',
     '@media print { .histo { break-inside: avoid; } .histo-reglages, .histo details { display: none !important; }',
+    '  .histo .motif-plein { fill: #555555; }',
     '  .histo .barre { fill: #555555; } .histo .barre-choisie { fill: #000000; } .histo-panneau { break-inside: avoid; } }'
   ].join('\n');
 
@@ -186,6 +211,151 @@
       }
     });
     return s;
+  }
+
+  /* ── La barre empilée (une par année) ───────────────────────── */
+
+  var grilleOuverte = false;     // « Voir chaque chapitre » : reste ouvert d'un rendu à l'autre
+  var SEGMENTS = 6;              // les chapitres les plus fréquents ; les autres sont réunis
+  var MOTIFS = ['plein', 'obliques', 'points', 'horizontales', 'quadrillage', 'contre-obliques', 'verticales', 'pale'];
+
+  /* Les motifs des segments : on les distingue sans la couleur (trame, hachures, points) */
+  function motifs(prefixe) {
+    var defs = svg('defs');
+    function motif(nom, dessin) {
+      var p = svg('pattern', { id: prefixe + nom, patternUnits: 'userSpaceOnUse', width: 8, height: 8 });
+      p.appendChild(svg('rect', { class: 'motif-fond', x: 0, y: 0, width: 8, height: 8 }));
+      dessin.forEach(function (d) { p.appendChild(svg(d[0], d[1])); });
+      defs.appendChild(p);
+    }
+    motif('plein', [['rect', { class: 'motif-plein', x: 0, y: 0, width: 8, height: 8 }]]);
+    motif('obliques', [['path', { class: 'motif-trait', d: 'M-2,10 L10,-2 M-2,2 L2,-2 M6,10 L10,6' }]]);
+    motif('points', [['circle', { class: 'motif-point', cx: 2, cy: 2, r: 1.6 }], ['circle', { class: 'motif-point', cx: 6, cy: 6, r: 1.6 }]]);
+    motif('horizontales', [['path', { class: 'motif-trait', d: 'M0,2 L8,2 M0,6 L8,6' }]]);
+    motif('quadrillage', [['path', { class: 'motif-trait fin', d: 'M0,4 L8,4 M4,0 L4,8' }]]);
+    motif('contre-obliques', [['path', { class: 'motif-trait', d: 'M-2,-2 L10,10 M6,-2 L10,2 M-2,6 L2,10' }]]);
+    motif('verticales', [['path', { class: 'motif-trait', d: 'M2,0 L2,8 M6,0 L6,8' }]]);
+    motif('pale', [['rect', { class: 'motif-pale', x: 0, y: 0, width: 8, height: 8 }]]);
+    return defs;
+  }
+
+  var compteurRendu = 0;
+
+  /* Les segments de la barre empilée : les chapitres les plus fréquents (au plus SEGMENTS, ou tous s'il n'en reste
+     qu'un de plus), dans le même ordre chaque année, puis les autres réunis. Ordre égal : celui des chapitres. */
+  function segments(series, annees) {
+    var tri = series.filter(function (s) { return s.total; }).map(function (s, i) { return { s: s, i: i }; })
+      .sort(function (a, b) { return b.s.total - a.s.total || a.i - b.i; }).map(function (x) { return x.s; });
+    var gardes = tri.length <= SEGMENTS + 1 ? tri : tri.slice(0, SEGMENTS);
+    var reste = tri.slice(gardes.length);
+    var segs = gardes.map(function (s) { return { id: s.id, parAnnee: s.parAnnee, total: s.total }; });
+    if (reste.length) {
+      var p = {}, tot = 0;
+      annees.forEach(function (a) { p[a] = 0; reste.forEach(function (s) { p[a] += s.parAnnee[a]; }); tot += p[a]; });
+      segs.push({ id: '', autres: reste.length, parAnnee: p, total: tot });
+    }
+    return { segments: segs, gardes: gardes, reste: reste };
+  }
+
+  function empile(o, N, series, ou) {
+    var el = o.el, prefixe = 'hm' + (++compteurRendu) + '-';
+    var choix = segments(series, N.annees);
+    var gardes = choix.gardes, reste = choix.reste;
+    var segs = choix.segments.map(function (sg, i) {
+      sg.titre = sg.autres ? 'Autres chapitres (' + sg.autres + ')' : o.texteChapitre(sg.id);
+      sg.motif = sg.autres ? 'pale' : MOTIFS[i];
+      return sg;
+    });
+    var somme = {}, maxSomme = 1;
+    N.annees.forEach(function (a) {
+      somme[a] = 0;
+      segs.forEach(function (s) { somme[a] += s.parAnnee[a]; });
+      maxSomme = Math.max(maxSomme, somme[a]);
+    });
+    function valeur(s, a) { return o.mesure === 'part' ? part(s.parAnnee[a], somme[a]) : s.parAnnee[a]; }
+    function detail(s, a) {
+      return a + ', ' + s.titre + ' : ' + s.parAnnee[a] + ' (' + part(s.parAnnee[a], somme[a]) + ' % des chapitres classés cette année-là ; '
+        + N.parAnnee[a] + ' exercices dans l\'année). ' + (s.autres ? 'Voir chaque chapitre.' : 'Choisir ce chapitre.');
+    }
+    function choisir(s) {
+      if (s.autres) {
+        grilleOuverte = true;
+        var d = global.document.querySelector('.histo-chaque');
+        if (d) { d.open = true; if (d.scrollIntoView) d.scrollIntoView({ block: 'start' }); var sm = d.querySelector('summary'); if (sm) sm.focus(); }
+      } else o.surChapitre(s.id);
+    }
+
+    var etroit = global.innerWidth && global.innerWidth < 640;
+    var L = etroit ? 300 : 560, H = etroit ? 300 : 320, haut = 26, bas = 24;
+    var n = N.annees.length, pas = L / n, large = Math.min(etroit ? 38 : 64, pas * 0.7), hUtile = H - haut - bas;
+    var s = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, role: 'group', 'aria-label': 'Les chapitres de chaque année, empilés' + ou
+      + '. Flèches gauche et droite : année ; haut et bas : chapitre ; Entrée : choisir.' });
+    s.appendChild(motifs(prefixe));
+    s.appendChild(svg('line', { class: 'axe', x1: 0, x2: L, y1: H - bas + 0.5, y2: H - bas + 0.5 }));
+    var grille = [];   // grille[annee][segment] = élément focusable, pour les flèches
+    N.annees.forEach(function (a, i) {
+      var cx = pas * i + pas / 2, y = H - bas;
+      var col = [];
+      s.appendChild(svg('text', { class: 'an', x: cx, y: H - bas + 16, 'text-anchor': 'middle' }, String(a)));
+      if (N.sansSujet[a] || !somme[a]) {
+        s.appendChild(svg('text', { class: 'sans', x: cx, y: H - bas - 6, 'text-anchor': 'middle' }, N.sansSujet[a] ? 'pas de sujet' : '0'));
+        grille.push(col);
+        return;
+      }
+      var hBarre = o.mesure === 'part' ? hUtile : Math.round(hUtile * somme[a] / maxSomme);
+      segs.forEach(function (sg, k) {
+        var v = sg.parAnnee[a];
+        if (!v) return;
+        var h = hBarre * v / somme[a];
+        y -= h;
+        var g = svg('g', { class: 'seg', role: 'button', tabindex: '-1', 'aria-label': detail(sg, a) });
+        g.appendChild(svg('title', null, detail(sg, a)));
+        g.appendChild(svg('rect', { class: 'seg-fond', x: cx - large / 2, y: y, width: large, height: h, fill: 'url(#' + prefixe + sg.motif + ')' }));
+        if (h >= 15) {
+          var txt = o.mesure === 'part' ? valeur(sg, a) + ' %' : String(v);
+          var lt = txt.length * 7 + 6;
+          g.appendChild(svg('rect', { class: 'seg-etiquette', x: cx - lt / 2, y: y + h / 2 - 7.5, width: lt, height: 15 }));
+          g.appendChild(svg('text', { class: 'seg-val', x: cx, y: y + h / 2 + 4, 'text-anchor': 'middle' }, txt));
+        }
+        g.addEventListener('click', function () { choisir(sg); });
+        g.addEventListener('keydown', function (e) {
+          var ia = i, ik = col.indexOf(g), cible = null;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(sg); return; }
+          if (e.key === 'ArrowUp') cible = col[ik + 1];
+          else if (e.key === 'ArrowDown') cible = col[ik - 1];
+          else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            var pasA = e.key === 'ArrowRight' ? 1 : -1;
+            for (var j = ia + pasA; j >= 0 && j < grille.length && !cible; j += pasA) {
+              if (grille[j].length) cible = grille[j][Math.min(ik, grille[j].length - 1)];
+            }
+          }
+          if (cible) { e.preventDefault(); g.setAttribute('tabindex', '-1'); cible.setAttribute('tabindex', '0'); cible.focus(); }
+        });
+        s.appendChild(g);
+        col.push(g);
+      });
+      s.appendChild(svg('text', { class: 'val', x: cx, y: y - 6, 'text-anchor': 'middle' }, N.parAnnee[a] + ' ex.'));
+      grille.push(col);
+    });
+    for (var j = 0; j < grille.length; j++) if (grille[j].length) { grille[j][0].setAttribute('tabindex', '0'); break; }
+
+    /* La légende, à côté : dans l'ordre de la pile (le haut de la liste = le haut de la barre) */
+    var leg = el('ul', { class: 'histo-cles', 'aria-label': 'Légende : un motif par chapitre' });
+    segs.slice().reverse().forEach(function (sg) {
+      var echantillon = svg('svg', { viewBox: '0 0 22 16', width: 22, height: 16, 'aria-hidden': 'true', focusable: 'false' });
+      echantillon.appendChild(svg('rect', { class: 'seg-fond', x: 0.5, y: 0.5, width: 21, height: 15, fill: 'url(#' + prefixe + sg.motif + ')' }));
+      var b = el('button', { type: 'button', class: 'histo-cle' }, [echantillon, el('span', null, sg.titre), el('span', { class: 'nb' }, ' · ' + sg.total)]);
+      b.setAttribute('aria-label', sg.titre + ' : ' + sg.total + (sg.autres ? '. Voir chaque chapitre.' : '. Choisir ce chapitre.'));
+      b.addEventListener('click', function () { choisir(sg); });
+      leg.appendChild(el('li', null, b));
+    });
+    var cadre = el('div', { class: 'histo-empile' }, [el('div', { class: 'histo-empile-dessin' }, s), leg]);
+    var expl = o.mesure === 'part'
+      ? 'Chaque barre fait 100 % : la part de chaque chapitre parmi les chapitres classés cette année-là. Un exercice qui porte sur plusieurs chapitres compte dans chacun ; au-dessus de la barre, le nombre d\'exercices de l\'année (« ex. »).'
+      : 'Chaque segment : le nombre d\'exercices de l\'année classés dans ce chapitre. Un exercice qui porte sur plusieurs chapitres compte dans chacun : la barre est donc plus haute que le nombre d\'exercices de l\'année, écrit au-dessus (« ex. »).';
+    return el('div', null, [cadre, el('p', { class: 'histo-legende' }, expl + ' Les ' + gardes.length + ' chapitres les plus fréquents'
+      + (reste.length ? ', puis les ' + reste.length + ' autres réunis' : '') + ', dans le même ordre chaque année. Un segment ou la légende choisit un chapitre ;'
+      + ' les flèches parcourent les segments au clavier.')]);
   }
 
   /* Le graphique complet. o : { el, chapitres: [{id, titre}], nombres (compter), mesure, regions: [noms],
@@ -265,6 +435,10 @@
       bloc.appendChild(el('p', { class: 'histo-resume', role: 'status' }, [el('strong', null, totalAnnees + ' exercices' + ou), ' de '
         + N.annees[0] + ' à ' + N.annees[N.annees.length - 1] + ' : '
         + N.annees.map(function (a) { return a + ' : ' + (N.sansSujet[a] ? 'pas de sujet' : N.parAnnee[a]); }).join(' · ') + '.']));
+      bloc.appendChild(empile(o, N, series, ou));
+      var grille = el('details', { class: 'histo-chaque', open: grilleOuverte ? true : null });
+      grille.addEventListener('toggle', function () { grilleOuverte = grille.open; });
+      grille.appendChild(el('summary', null, 'Voir chaque chapitre, année par année (' + series.filter(function (s) { return s.total; }).length + ')'));
       var maxG = 0;
       series.forEach(function (s) {
         N.annees.forEach(function (a) { maxG = Math.max(maxG, o.mesure === 'part' ? part(s.parAnnee[a], N.parAnnee[a]) : s.parAnnee[a]); });
@@ -281,7 +455,7 @@
           max: Math.max(maxG, 1), grand: false, clic: function (a) { o.surBarre(s.id, a); }, etiquette: function (a) { return etiquette(s, a); } }));
         ul.appendChild(li);
       });
-      if (ul.childNodes.length) bloc.appendChild(ul);
+      if (ul.childNodes.length) grille.appendChild(ul);
       if (nulles.length) {
         var p0 = el('p', { class: 'histo-legende' }, [el('strong', null, 'Aucun exercice' + ou + ' : ')]);
         nulles.forEach(function (s, i) {
@@ -291,12 +465,13 @@
           p0.appendChild(b0);
         });
         p0.appendChild(global.document.createTextNode('.'));
-        bloc.appendChild(p0);
+        grille.appendChild(p0);
       }
-      bloc.appendChild(el('p', { class: 'histo-legende' }, 'Un petit histogramme par chapitre, tous à la même échelle, du plus fréquent au moins fréquent ; '
+      grille.appendChild(el('p', { class: 'histo-legende' }, 'Un petit histogramme par chapitre, tous à la même échelle, du plus fréquent au moins fréquent ; '
         + 'le nombre écrit sur chaque barre est ' + (o.mesure === 'part' ? 'la part des exercices de l\'année.' : 'le nombre d\'exercices.')
         + ' « – » : pas de sujet cette année-là. Un exercice qui porte sur plusieurs chapitres compte une fois dans chacun. '
         + 'Le titre d\'un chapitre le choisit ; une barre montre ses exercices dans la liste.'));
+      bloc.appendChild(grille);
     }
 
     /* Le tableau de données équivalent, pour le clavier et les lecteurs d'écran */
@@ -325,7 +500,7 @@
     return bloc;
   }
 
-  var Histo = { region: region, trierRegions: trierRegions, compter: compter, part: part, dessiner: dessiner, SUJETS_ZERO: SUJETS_ZERO };
+  var Histo = { region: region, trierRegions: trierRegions, compter: compter, segments: segments, part: part, dessiner: dessiner, SUJETS_ZERO: SUJETS_ZERO };
   if (typeof module !== 'undefined' && module.exports) module.exports = Histo;
   else global.AnnalesHistogramme = Histo;
 })(typeof window !== 'undefined' ? window : this);
