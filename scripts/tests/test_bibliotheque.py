@@ -170,8 +170,9 @@ def main():
             bouton = page.locator(f"#f-type-{tx}")
             bouton.click()
             page.wait_for_timeout(300)
-            cas(f"un appui inclut « {tx} » : {ntx} ressources, signe « + »", compte(page) == ntx
-                and page.text_content(f"#f-type-{tx} .marque") == "+", compte(page))
+            cas(f"un appui inclut « {tx} » : {ntx} ressources, coche « " + chr(0x2713) + " »", compte(page) == ntx
+                and page.text_content(f"#f-type-{tx} .marque") == chr(0x2713), compte(page))
+            cas("la légende dit la coche", chr(0x2713) in (page.text_content("#filtres-aide") or ""))
             page.locator(f"#f-type-{tx}").click()
             page.wait_for_timeout(300)
             cas(f"deux appuis excluent « {tx} » : {sans_tx} ressources", compte(page) == sans_tx, compte(page))

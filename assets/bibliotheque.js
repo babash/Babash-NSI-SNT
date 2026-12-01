@@ -464,7 +464,7 @@
   }
 
   /* T192 (réponse de l'enseignant du 1/12) : dans un filtre en liste, un seul bouton par valeur, qui tourne :
-     rien → inclure (+) → exclure (« sans », barré) → rien. Suppr ou Retour arrière remet à rien. Les arbres
+     rien → inclure (coche) → exclure (« sans », barré) → rien. Suppr ou Retour arrière remet à rien. Les arbres
      (programme, notions) gardent leurs cases. */
   var ETATS = { rien: 'non filtré', avec: 'inclus', sans: 'exclu' };
   var PROCHAIN = { rien: 'Appuyer pour inclure', avec: 'Appuyer pour exclure', sans: 'Appuyer pour ne plus filtrer' };
@@ -499,7 +499,7 @@
       class: 'filtre-case filtre-cycle etat-' + e + (n || e !== 'rien' ? '' : ' est-vide'),
       'aria-label': F.titre + ' : ' + texte + ', ' + ETATS[e] + ' (' + n + '). ' + PROCHAIN[e] + '.'
     }, [
-      el('span', { class: 'marque', 'aria-hidden': 'true' }, e === 'avec' ? '+' : e === 'sans' ? String.fromCharCode(0x2212) : ''),
+      el('span', { class: 'marque', 'aria-hidden': 'true' }, e === 'avec' ? String.fromCharCode(0x2713) : e === 'sans' ? String.fromCharCode(0x2212) : ''),
       el('span', { class: 'filtre-nom' }, [e === 'sans' ? el('span', { class: 'filtre-sans' }, 'sans') : null, texte]),
       el('span', { class: 'nb' }, String(n))
     ]);
@@ -605,7 +605,7 @@
     O.vider(ui.filtres);
     /* T192 : le geste ne se devine pas : il est écrit */
     ui.filtres.appendChild(el('p', { class: 'filtres-aide', id: 'filtres-aide' }, [
-      'Sur une valeur : ', el('b', null, 'un appui'), ' l\'inclut (+), ', el('b', null, 'deux'), ' l\'excluent (« sans »), ',
+      'Sur une valeur : ', el('b', null, 'un appui'), ' l\'inclut (' + String.fromCharCode(0x2713) + '), ', el('b', null, 'deux'), ' l\'excluent (« sans »), ',
       el('b', null, 'trois'), ' la remettent à rien. Au clavier : Espace ou Entrée ; Suppr remet à rien.'
     ]));
     var actifs = 0;
