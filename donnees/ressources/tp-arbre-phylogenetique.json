@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/ressource.schema.json",
+  "id": "tp-arbre-phylogenetique",
+  "titre": "TP : l'arbre phylogénétique",
+  "accroche": "Qui est parent de qui ? Neuf espèces, de la cour au lagon, rangées dans un arbre binaire, puis des fonctions récursives pour lire leurs parentés.",
+  "resume": "Lire un arbre phylogénétique (feuilles, ancêtres communs, caractères, pas d'échelle du progrès) et le code qui le construit, puis compléter deux fonctions récursives : contient, puis ancetre_commun. 13 questions, puis 12 pour aller plus loin : prévoir et compléter especes, compléter nb_feuilles_n (un nœud à trois enfants), écrire contient et chemin.",
+  "presentation": "Un TP sur machine, en salle, pour le chapitre des arbres : il reprend la classe Noeud du cours et la fonction nb_feuilles du TD « Un arbre est récursif ».\n**Les élèves**, seul·e·s ou en binôme, lisent un arbre de neuf espèces (requin, thon, grenouille, margouillat, poule, humain, maki, zébu, baleine) : ils comptent les espèces et les ancêtres communs, mesurent la taille, la hauteur et la profondeur, repèrent le plus récent ancêtre commun de deux espèces et voient pourquoi l'arbre n'est pas une échelle du progrès. Le code Python qui construit l'arbre (la classe `Noeud` et les nœuds) est donné, replié, et la partie qui le montre n'a pas de question. Ils complètent ensuite `contient` (chercher une espèce dans un arbre qui n'est pas rangé comme un ABR), listent les nœuds visités pour trouver un plus récent ancêtre commun, puis complètent `ancetre_commun`.\n**Le tronc** compte 13 questions, en 30 à 35 minutes, en quatre parties : lire l'arbre, l'arbre en Python, chercher une espèce, le plus récent ancêtre commun. Puis « Pour aller plus loin » : 12 questions (lire des attributs, prévoir ce que renvoient `nb_feuilles` et `especes`, compléter `especes` et `nb_feuilles_n` pour un nœud à trois enfants avec la tortue, écrire `contient` en entier puis `chemin`, prévoir un affichage, reconnaître un parcours).\n**Pour le lancer** : un ordinateur et un navigateur ; Python s'exécute dans la page.\n**En ligne** : page auto-corrective, sans compte, corrigée dans le navigateur ; les questions ont des coups de pouce, et la correction est proposée après deux essais. Ce TP n'a pas de feuille papier (choix de l'enseignant, 01/12/2026) ; la page s'imprime sans aucune réponse. Un corrigé compact (PDF, 2 pages) l'accompagne ; les sources scientifiques sont citées au bas de la page.",
+  "objectif": "Lire des parentés dans un arbre phylogénétique et les calculer avec des fonctions récursives sur un arbre binaire.",
+  "enseignements": [
+    "nsi"
+  ],
+  "niveaux": [
+    "terminale"
+  ],
+  "programme": [
+    "nsi-tle-2019.structures-de-donnees.arbres",
+    "nsi-tle-2019.algorithmique.arbres-binaires",
+    "nsi-tle-2019.langages.recursivite"
+  ],
+  "types": [
+    "tp"
+  ],
+  "usages": [
+    "en-ligne",
+    "ordinateur",
+    "sans-installation",
+    "editeur-de-code",
+    "pour-aller-plus-loin"
+  ],
+  "origine": "ma-creation",
+  "auteurs": [
+    {
+      "nom": "Babash - NSI Tani Malandi",
+      "role": "auteur"
+    }
+  ],
+  "licence": "CC BY-SA 4.0",
+  "credits": "Babash - NSI Tani Malandi (texte et dessins originaux en CC BY-SA 4.0, scripts en MIT) ; conçu avec l'aide de l'IA. Sources citées au bas de la page : Lecointre et Camus (Planet-Vie, 2007) ; Lecointre et coll. (Pour la Science, 2010) ; Casane et Laurenti (médecine/sciences, 2012) ; Thewissen et coll. (2009) ; Ohlendorf et Heymann (2020) ; CSPN de Mayotte (avis 2020-07) ; Chiari et coll. (2012) ; Gregory (2008) ; Understanding Evolution (université de Californie) ; zoo de Montpellier.",
+  "duree": "30 à 35 minutes, puis « Pour aller plus loin »",
+  "langages": [
+    "python"
+  ],
+  "notions": {
+    "travaillees": [
+      "donnees.arbre",
+      "algo.arbre",
+      "prog.recursivite"
+    ],
+    "prerequises": [
+      "prog.poo.classe"
+    ]
+  },
+  "mots_cles": [
+    "arbre phylogénétique",
+    "arbre binaire",
+    "récursivité",
+    "ancêtre commun",
+    "feuilles",
+    "parcours",
+    "contient",
+    "ancetre_commun",
+    "TP",
+    "biologie"
+  ],
+  "liees": [
+    {
+      "ressource": "arbres-binaires-exercices-terminale",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-arbres-binaires",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-arbres-python",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-recursivite",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "td-bac-arbres",
+      "relation": "voir-aussi"
+    }
+  ],
+  "donnees_eleves": {
+    "collecte": false,
+    "detail": "Rien n'est envoyé : tout se corrige sur l'appareil. Les réponses servent 24 heures, sur cet appareil seulement. Ensuite, elles sont effacées : à cette heure-là si la page est encore ouverte, sinon à la prochaine ouverture d'un TD en ligne sur cet appareil."
+  },
+  "statut": "a-revoir",
+  "dates": {
+    "ajout": "2026-12-01"
+  },
+  "notes": [
+    {
+      "date": "2026-12-01",
+      "texte": "Ressource nouvelle (demande de l'enseignant du 30/11). Exception à la règle 19 décidée le 01/12 : machine seule, pas de feuille vierge. Fiche écrite d'après la page, le corrigé et source/LISEZMOI.md de la branche atelier/t170-tp-phylogenie (b767e35) ; sources scientifiques détaillées dans source/LISEZMOI.md. Le TP n'est pas relu par l'enseignant : statut « à revoir »."
+    }
+  ],
+  "documents": [
+    {
+      "role": "enonce",
+      "titre": "TP : l'arbre phylogénétique : page en ligne, auto-corrective",
+      "fichier": "nsi-terminale/fichiers/tp-arbre-phylogenetique/index.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      },
+      "principal": true
+    },
+    {
+      "role": "corrige",
+      "titre": "TP : l'arbre phylogénétique : corrigé compact (PDF, 2 pages)",
+      "fichier": "nsi-terminale/fichiers/tp-arbre-phylogenetique/arbre-phylogenetique-corrige.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "code-source",
+      "titre": "Sources scientifiques et scripts (LISEZMOI)",
+      "fichier": "nsi-terminale/fichiers/tp-arbre-phylogenetique/source/LISEZMOI.md",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    }
+  ],
+  "editeur_code": {
+    "coloration": true,
+    "indentation": true,
+    "guides_indentation": true,
+    "autocompletion": true,
+    "erreurs_expliquees": true
+  }
+}
