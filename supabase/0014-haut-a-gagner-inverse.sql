@@ -10,6 +10,7 @@ begin;
 --  ou compagnon. Les commentaires d'avant reviennent.
 --  Refusé dès que le tee-shirt a été offert ou gagné par un compte : rien
 --  n'est jamais retiré à un·e élève. À passer avant l'inverse de 0010.
+--  Le commentaire de commun.elements redevient celui de 0007.
 --  Les avatars remis au haut par défaut par 0014 (on en attend 0) ne
 --  reprennent pas ce haut.
 -- =============================================================================
@@ -100,6 +101,8 @@ alter table commun.emplacements add constraint emplacements_genre_check check (g
 comment on table commun.emplacements is
   'Commun. Les emplacements des objets de l''avatar (sur la tête, dans la main…) et celui du compagnon, ceux du moteur d''avatars du site. L''identité et les tenues (lignée, teint, corps, coiffure, haut, bas, chaussures, couleurs) ne sont pas des emplacements : elles sont gratuites pour tout avatar. Le dessin n''est pas ici : la page le fait avec le moteur. Données d''élèves : non.';
 comment on column commun.emplacements.genre is 'objet : un objet porté, un seul par emplacement ; compagnon : l''animal ou le robot qui accompagne l''avatar.';
+comment on table commun.elements is
+  'Commun. Le catalogue des objets et des compagnons de l''avatar : un identifiant, un nom, une famille et la façon de l''obtenir (libre, gagné par un haut fait, ou acheté avec des crédits). Aucun n''est réservé à une lignée ni à un genre. Le dessin n''est pas ici : le moteur d''avatars le trouve par l''identifiant. Un élément n''est jamais supprimé : retiré du catalogue, il reste à qui l''a. Rempli par la migration du catalogue (0010), sauf le margouillat. Données d''élèves : non.';
 
 do $$
 begin

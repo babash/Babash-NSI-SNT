@@ -19,9 +19,11 @@ with r(controle, attendu, trouve) as (
          (select count(*) from pg_proc p where p.oid = 'commun.verifier_avatar(uuid, jsonb)'::regprocedure
             and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')
                  or has_function_privilege('public', p.oid, 'execute') or p.prosecdef or p.proconfig is distinct from array['search_path=""']))::text
-  union all select 'commentaires (table, genre, fonction, avatar) à jour', '4',
+  union all select 'commentaires (emplacements, genre, éléments, fonction, avatar) à jour', '5',
          ((case when obj_description('commun.emplacements'::regclass, 'pg_class') like '%genre tenue%' then 1 else 0 end)
-          + (case when col_description('commun.emplacements'::regclass, 3) like '%tenue%' then 1 else 0 end)
+          + (case when col_description('commun.emplacements'::regclass,
+                (select attnum from pg_attribute where attrelid = 'commun.emplacements'::regclass and attname = 'genre')) like '%tenue%' then 1 else 0 end)
+          + (case when obj_description('commun.elements'::regclass, 'pg_class') like '%hauts à gagner%' then 1 else 0 end)
           + (case when obj_description('commun.verifier_avatar(uuid, jsonb)'::regprocedure, 'pg_proc') like '%0014%' then 1 else 0 end)
           + (case when col_description('commun.comptes'::regclass,
                 (select attnum from pg_attribute where attrelid = 'commun.comptes'::regclass and attname = 'avatar')) like '%qui se gagne%' then 1 else 0 end))::text

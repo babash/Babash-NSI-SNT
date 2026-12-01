@@ -7,8 +7,11 @@ begin;
 -- =============================================================================
 --  PROPOSITION : rien n'est appliqué. À montrer à l'enseignant (règle M4),
 --  après relecture par un Gardien.
---  Suppose 0007, 0008 et le catalogue 0010 appliqués. Ne modifie pas 0010 :
---  se colle après lui, à n'importe quel moment.
+--  Suppose 0007, 0008 et le catalogue 0010 appliqués. Ne modifie pas 0010.
+--  Ordre décidé (1/12) : se colle juste après 0010 (et sa vérification),
+--  avant 0012. Le moteur d'avatars 2.3 (T214) et les pages (T217b) se
+--  publient ensuite, ensemble, une fois 0014 vérifiée ; on n'offre le
+--  tee-shirt qu'après cette publication.
 --
 --  En bref, pour l'enseignant (décision du 1/12 : le tee-shirt noir à tête de
 --  mort est un vrai haut à gagner) :
@@ -22,10 +25,13 @@ begin;
 --      avatar : seul un haut inscrit au catalogue est vérifié.
 --   3. Un compte qui porterait déjà ce haut sans l'avoir reçu (seulement en
 --      écrivant la requête à la main, puisque les pages ne le proposent pas)
---      retrouve le haut par défaut. On s'attend à 0 compte ; le nombre est
---      affiché au collage.
+--      retrouve le haut par défaut. On s'attend à 0 compte : le chef
+--      d'orchestre le compte en lecture juste avant le collage (supabase/
+--      LISEZMOI.md, « 0014 »). Le collage peut aussi l'afficher (NOTICE),
+--      mais l'éditeur SQL ne la montre pas toujours : le comptage fait foi.
 --   4. Aucune table, aucune colonne, aucune fonction d'entrée nouvelle ; aucun
---      droit nouveau. Données d'élèves nouvelles : aucune (le trophée offert
+--      droit nouveau. Les commentaires des emplacements, des éléments, de la
+--      vérification et de l'avatar sont mis à jour. Données d'élèves nouvelles : aucune (le trophée offert
 --      porte le motif déjà prévu par 0010).
 --   5. Au moindre écart, le contrôle final annule tout.
 --   6. Retour en arrière : 0014-haut-a-gagner-inverse.sql (refusé dès que le
@@ -61,6 +67,8 @@ insert into commun.emplacements (id, nom, genre, ordre) values
 comment on table commun.emplacements is
   'Commun. Les emplacements des objets de l''avatar (sur la tête, dans la main…), celui du compagnon, et celui du haut pour les hauts à gagner, ceux du moteur d''avatars du site. L''identité et les tenues (lignée, teint, corps, coiffure, haut, bas, chaussures, couleurs) sont gratuites pour tout avatar, sauf un haut inscrit au catalogue (emplacement haut, genre tenue) : un trophée, porté seulement par qui l''a. Le dessin n''est pas ici : la page le fait avec le moteur. Données d''élèves : non.';
 comment on column commun.emplacements.genre is 'objet : un objet porté, un seul par emplacement ; compagnon : l''animal ou le robot qui accompagne l''avatar ; tenue : une pièce de la tenue (le haut) qui se gagne, alors que les autres pièces de la tenue sont libres.';
+comment on table commun.elements is
+  'Commun. Le catalogue des objets, des compagnons et des hauts à gagner de l''avatar : un identifiant, un nom, une famille et la façon de l''obtenir (libre, gagné par un haut fait, ou acheté avec des crédits). Aucun n''est réservé à une lignée ni à un genre. Le dessin n''est pas ici : le moteur d''avatars le trouve par l''identifiant. Un élément n''est jamais supprimé : retiré du catalogue, il reste à qui l''a. Rempli par la migration du catalogue (0010), sauf le margouillat, et par 0014 pour le haut à gagner. Données d''élèves : non.';
 
 -- -----------------------------------------------------------------------------
 -- 2. L'élément : le tee-shirt noir à tête de mort, trophée de la classe
