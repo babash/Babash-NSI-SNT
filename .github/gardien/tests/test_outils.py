@@ -21,6 +21,9 @@ dossier de travail :
   - contraste_zone.py : une page témoin aux contrastes connus, servie en local (Chrome) ;
   - contrastes.py : un onglet coupé au bord d'une bande qui défile, au-dessus d'un voisin clair,
     n'est mesuré que sur sa partie visible ; un texte visible sous le seuil reste signalé (T51) ;
+  - contrastes.py, clavier (T215) : une page de 451 éléments focalisables est parcourue en entier
+    (le plafond suit la page) ; avec un plafond de 10 appuis, l'outil échoue en disant que la mesure
+    est incomplète, sans compter d'éléments « non atteints » ;
   - commun, liens.py et annexes_code_source.py sur un petit site qui lit la vitrine et les fiches
     (T51b) : rubriques et compte, fichier manquant, lien principal et document GitHub, dépôt sans
     document « Code source » ;
@@ -315,6 +318,26 @@ with cadre.servir(defile) as url:
     attendre("contrastes.py : onglet coupé au bord d'une bande qui défile, mesuré sur sa partie visible", code, sortie, 1,
              presents=[r"2\.85:1 \(exigé 4\.5\) p « gris 999", r"^accueil 800 light +\d+ textes, 1 sous le seuil"],
              absents=[r"« Bibliothèque coupée »", r"2\.38"])
+
+# ── contrastes.py : le parcours au clavier d'une page de plus de 400 éléments (T215) ─────
+# Le plafond était fixé à 400 appuis : une page de 403 éléments semblait en laisser 3 hors d'atteinte.
+# Le plafond suit maintenant la page (focalisables + 50) ; s'il est atteint, la mesure est dite incomplète.
+longue = os.path.join(travail, "site-long")
+ecrire(os.path.join(longue, "reglages.js"), "reglages({\n  rubriques: [],\n});\n")
+ecrire(os.path.join(longue, "index.html"), """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Longue</title>
+<style>body{margin:0;background:#fff;color:#000;font:16px sans-serif} a{color:#000} a:focus{outline:2px solid #000}</style></head>
+<body><a class="evitement" href="#c">Aller au contenu</a><main id="c"><ul>"""
+       + "".join('<li><a href="#l%d">Lien %d</a></li>' % (i, i) for i in range(450)) + "</ul></main></body></html>\n")
+with cadre.servir(longue) as url:
+    code, sortie = outil("contrastes.py", url, os.path.join(travail, "contrastes-long"), "--racine", longue,
+                         "--largeurs", "800", "--modes", "light")
+    attendre("contrastes.py : 451 éléments focalisables, tous atteints au clavier (plafond suivant la page, T215)", code, sortie, 0,
+             presents=[r"clavier : 451 arrêts / 451 focalisables, 1er a\.evitement"], absents=[r"PLAFOND", r"arrêts clavier pour"])
+    code, sortie = outil("contrastes.py", url, os.path.join(travail, "contrastes-plafond"), "--racine", longue,
+                         "--largeurs", "800", "--modes", "light", "--plafond-clavier", "10")
+    attendre("contrastes.py : plafond de 10 appuis atteint, mesure dite incomplète (T215)", code, sortie, 1,
+             presents=[r"PLAFOND de 10 appuis atteint", r"parcours au clavier arrêté au plafond de 10 appuis \(451 éléments focalisables\)"],
+             absents=[r"arrêts clavier pour"])
 
 # ── commun, liens.py, annexes_code_source.py : un site qui lit la vitrine (T51b) ───
 # Un petit site dont assets/site.js charge la bibliothèque construite : les outils comptent et lisent
