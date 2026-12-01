@@ -80,7 +80,10 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   acceptée à chaque barre « | » (`data-reponse`, cases `[[…]]`) : une barre voulue comme texte en fait plusieurs
   réponses, dont chaque morceau seul (T226, TD type bac SQL 2, q1) ; une ligne de résultat se compare plutôt en
   liste (`data-comparer="liste"`), et `nsi-terminale/fichiers/td-bac-sql-2/source/barres_dans_reponses.py` (T232)
-  cherche ces barres dans toutes les pages de TD (chaque soupçon est à relire). `imprimer-td.py` sert la page en local : un lien relatif de la
+  cherche ces barres dans toutes les pages de TD (chaque soupçon est à relire). L'en-tête d'une feuille annonce le
+  nombre de questions et de bonus que compte la jauge du moteur (« Avancement : 0 sur N · bonus 0 sur M ») :
+  `nsi-premiere/fichiers/bases-python/source/entetes_td.py` (T234) les compare, page par page, dans Chromium ;
+  l'en-tête des feuilles 2 et suivantes ne s'imprime pas dans le PDF d'un TD à plusieurs feuilles. `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
   inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
