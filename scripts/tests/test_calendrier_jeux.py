@@ -13,6 +13,12 @@ puis la bonne réponse, au doigt (clic) et au clavier (Entrée, flèches, Espace
 terminer avec son résultat. Puis le corrigé de chaque exercice, la reprise d'une partie gardée,
 l'absence de défilement horizontal à 320 px (clair et obscur), et l'animation coupée quand
 l'appareil demande moins de mouvement. Aucune requête ne sort de la machine.
+L'échelle d'aide (T165) : pour chaque type où la réponse peut être montrée, trois essais faux ; pas de
+coup de pouce avant le deuxième, « Voir la réponse » au troisième, la question revient une fois à la fin.
+Enfin, les ligatures (T165) : chaque question des vraies banques (calendrier/exercices/) qui contient
+`==`, `>=`, `!=`, `//`, `--`, `</`… est affichée (et sa seconde étape pour « erreur » et « compléter »,
+puis le corrigé) ; chaque style de texte qui montre l'une de ces suites est dessiné avec et sans
+ligatures (scripts/tests/ligatures.py) : le test échoue si l'élève voit un autre signe que celui à taper.
 Il faut Playwright et Chromium. Code de retour : 0 si tout passe, 1 sinon.
 """
 import argparse
@@ -25,6 +31,9 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ligatures import _STYLES, SEQUENCES, controler, ligature_active  # noqa: E402
+
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANQUES = [os.path.join(RACINE, "scripts", "tests", "calendrier", f) for f in ("exemple-boucles.json", "exemple-nouveaux-types.json")]
 HARNAIS = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,16 +41,17 @@ HARNAIS = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta na
 <body><main class="page"><div id="jeu"></div></main><script src="config.js"></script><script src="commun.js"></script><script src="jeux.js"></script>
 <script>
 window.FIN = null; window.SAUVE = null;
-window.lancer = function (ex, niveau, sauvegarde) {
+window.lancer = function (ex, niveau, sauvegarde, langage, tables) {
   window.FIN = null;
   if (window.PARTIE) window.PARTIE.arreter();
   var vieux = document.getElementById("jeu"), neuf = document.createElement("div"); neuf.id = "jeu"; vieux.replaceWith(neuf);
-  window.PARTIE = CV.jouer(document.getElementById("jeu"), { exercice: ex, niveau: niveau, langage: "python", titreCase: "essai",
+  window.PARTIE = CV.jouer(document.getElementById("jeu"), { exercice: ex, niveau: niveau, langage: langage || "python", tables: tables || null, titreCase: "essai",
     sauvegarde: sauvegarde || null, surSauver: function (g) { window.SAUVE = g; }, surFin: function (r) { window.FIN = r; }, surQuitter: function () {} });
 };
 </script></body></html>"""
 
 ECHECS = []
+DEJA_LIG = {}  # les styles de texte déjà dessinés avec et sans ligatures
 
 
 def verifier(cond, quoi):
@@ -224,6 +234,138 @@ def jouer(page, ex, niveau, nom):
     return None
 
 
+def ligatures_banques(page):
+    """Chaque question des vraies banques qui contient une suite à ligature, à chaque étape où du code se
+    montre (relevé des styles dans la page, en une fois), puis chaque style distinct dessiné avec et sans ligatures."""
+    dossier = os.path.join(RACINE, "calendrier", "exercices")
+    a_voir = []
+    for nom in sorted(os.listdir(dossier)):
+        if not nom.endswith(".json") or nom.count(".") > 1 or nom in ("catalogue.json", "exercice.schema.json"):
+            continue
+        banque = json.load(open(os.path.join(dossier, nom), encoding="utf-8"))
+        langage = banque.get("theme", {}).get("langage", "python")
+        ft = os.path.join(dossier, nom[:-5] + ".tables.json")
+        tables = json.load(open(ft, encoding="utf-8"))["tables"] if os.path.exists(ft) else None
+        for ex in banque["exercices"]:
+            questions = []
+            for n, nv in enumerate(ex["niveaux"], 1):
+                for k, it in enumerate(nv["items"], 1):
+                    if any(sq in json.dumps(it, ensure_ascii=False) for sq in SEQUENCES):
+                        questions.append([n, k])
+            if questions:
+                a_voir.append({"ex": ex, "langage": langage, "tables": tables, "questions": questions})
+    releves = page.evaluate("""([lots, styles, sequences]) => {
+      const relever = eval(styles), out = [];
+      const garder = (quoi) => relever(["#jeu", sequences]).forEach(st => out.push(Object.assign(st, { quoi })));
+      const clic = (sel) => { const b = document.querySelector(sel); if (b) b.click(); };
+      for (const lot of lots) {
+        const ex = lot.ex;
+        for (const [n, k] of lot.questions) {
+          const it = ex.niveaux[n - 1].items[k - 1], seul = JSON.parse(JSON.stringify(ex)), quoi = ex.id + " N" + n + " Q" + k;
+          seul.niveaux[n - 1].items = [it];
+          lancer(seul, n, null, lot.langage, lot.tables);
+          garder(quoi);
+          if (ex.type === "erreur") { clic("[data-j=ligne][data-i='" + it.ligne + "']"); garder(quoi + " (corrections)"); }
+          if (ex.type === "completer") for (let d = 1; d < it.trous.length; d++) { clic("[data-j=trou][data-d='" + d + "']"); garder(quoi + " (pièces)"); }
+        }
+        document.getElementById("jeu").innerHTML = CV.corrige(ex, lot.langage, lot.tables);
+        garder(ex.id + " (corrigé)");
+      }
+      return out;
+    }""", [a_voir, _STYLES, SEQUENCES])
+    defauts = {}
+    for st in releves:
+        if st["cle"] not in DEJA_LIG:
+            DEJA_LIG[st["cle"]] = ligature_active(page, st["props"], st["suites"])[0]
+        if DEJA_LIG[st["cle"]]:
+            police = st["props"]["fontFamily"].split(",")[0]
+            defauts.setdefault((st["ou"], police), (st["quoi"], st["exemple"], set()))[2].update(st["suites"])
+    for (ou, police), (quoi, exemple, suites) in sorted(defauts.items()):
+        verifier(False, f"ligatures : {police} dessine {' '.join(sorted(suites))} en un seul signe dans « {ou} » (par exemple {quoi} : {exemple!r})")
+    return sum(len(lot["questions"]) for lot in a_voir)
+
+
+def faute_echelle(page, t, it, s):
+    """Un essai faux qui compte, répétable (pour l'échelle d'aide)."""
+    if t == "ordre":
+        if s["reserve"]:
+            for k in sorted(range(len(s["reserve"])), reverse=True):
+                page.click("[data-j=placer][data-i='%d']" % k)
+            if etat(page)["s"]["ordre"] == list(range(len(it["lignes"]))):  # par malchance dans l'ordre : on échange
+                page.click("[data-j=retirer][data-i='0']")
+                page.click("[data-j=placer][data-i='0']")
+        page.click("[data-j=verifier]")
+    elif t == "completer":
+        for d, tr in enumerate(it["trous"]):
+            page.click("[data-j=trou][data-d='%d']" % d)
+            page.click("[data-j=jeton][data-k='%d']" % ((tr["bonne"] + 1) % len(tr["options"])))
+        page.click("[data-j=verifier]")
+    elif t == "bits":
+        page.click("[data-j=bit][data-i='0']")  # une ampoule allumée : jamais la bonne réponse seule
+        if etat(page)["s"]["bits"] == it["reponse"]:
+            page.click("[data-j=bit][data-i='1']")
+        page.click("[data-j=verifier]")
+    elif t == "combien" and s["n"] == it["reponse"]:
+        page.click("[data-j=plus][data-v='1']" if it["reponse"] < it["max"] else "[data-j=plus][data-v='-1']")
+        page.click("[data-j=verifier]")
+    else:
+        return faute(page, t, it, s)
+    return True
+
+
+def echelle(page, exercices, mode):
+    """L'échelle d'aide (T165) : pas de coup de pouce avant 2 essais faux ; « Voir la réponse » après 3, pour
+    les types où la réponse ne se trouve pas seule par élimination ; la question revient une fois à la fin."""
+    vus = set()
+    for ex in exercices:
+        t = ex["type"]
+        if t not in ("sortie", "erreur", "completer", "ordre", "associer", "trace", "combien", "bits") or t in vus:
+            continue
+        for n, nv in enumerate(ex["niveaux"], 1):
+            k = next((k for k, it in enumerate(nv["items"]) if t != "sortie" or "options" not in it), None)
+            if k is None:
+                continue
+            vus.add(t)
+            nom = f"{mode} échelle d'aide {ex['id']} ({t}) niveau {n}"
+            seul = json.loads(json.dumps(ex))
+            seul["niveaux"][n - 1]["items"] = [nv["items"][k], nv["items"][(k + 1) % len(nv["items"])]]
+            page.evaluate("([ex, n]) => lancer(ex, n)", [seul, n])
+            it = nv["items"][k]
+            for essai in (1, 2, 3):
+                e = etat(page)
+                faute_echelle(page, t, e["item"], e["s"])
+                aide = page.locator("[data-j=aide]").count()
+                voir = page.locator("[data-j=devoiler]").count()
+                if essai == 1:
+                    verifier(aide == 0 and voir == 0, f"{nom} : une aide dès le premier essai faux")
+                if essai == 2:
+                    verifier(aide == (1 if it.get("aides") else 0) and voir == 0, f"{nom} : après 2 essais faux, coup de pouce {aide}, réponse {voir}")
+                if essai == 3:
+                    verifier(voir == 1, f"{nom} : pas de « Voir la réponse » après 3 essais faux")
+            if not page.locator("[data-j=devoiler]").count():
+                break
+            page.click("[data-j=devoiler]")
+            e = etat(page)
+            verifier(e["fini"] and "Voici la réponse" in annonce(page), f"{nom} : la réponse n'est pas montrée")
+            if t == "sortie":
+                verifier(page.input_value("#rep") == str(it["reponse"]), f"{nom} : la réponse tapée n'est pas montrée")
+            file = page.evaluate("window.SAUVE.file")
+            verifier(len(file) == 3 and file[-1] == 0, f"{nom} : la question ne revient pas à la fin ({file})")
+            fin = None
+            for _ in range(200):
+                fin = page.evaluate("window.FIN")
+                if fin:
+                    break
+                e = etat(page)
+                if e["fini"]:
+                    page.click("[data-j=suivant]")
+                    continue
+                juste(page, e["type"], e["item"], e["s"])
+            verifier(fin and fin["reussi"] and fin["coups"] >= 1 and fin["ratees"] >= 3, f"{nom} : fin de partie {fin}")
+            break
+    verifier(len(vus) == 8, f"échelle d'aide : types essayés {sorted(vus)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--captures")
@@ -251,6 +393,8 @@ def main():
                     petits = page.evaluate("""[...document.querySelectorAll('#jeu button:not(.trou):not(.ligne), #jeu input')].filter(b => {
                         const r = b.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5); }).map(b => b.outerHTML.slice(0, 60))""")
                     verifier(not petits, f"{nom} : cibles de moins de 44 px : {petits[:2]}")
+                    for d in controler(page, "#jeu", DEJA_LIG):
+                        verifier(False, f"{nom} : ligatures de {d['police']} ({' '.join(d['suites'])}) dans « {d['ou']} »")
                     if a.captures and niveau == 1:
                         page.screenshot(path=os.path.join(a.captures, f"jeu-{ex['type']}-{mode}.png"), full_page=True)
                     jouer(page, ex, niveau, nom)
@@ -260,6 +404,7 @@ def main():
                 verifier(page.locator(".corrige-item").count() >= 3, f"{mode} {ex['id']} : corrigé incomplet")
                 if a.captures:
                     page.screenshot(path=os.path.join(a.captures, f"corrige-{ex['type']}-{mode}.png"), full_page=True)
+            echelle(page, exercices, mode)
             # la reprise d'une partie gardée (un « memo » à moitié joué)
             memo = [ex for ex in exercices if ex["type"] == "memo"][0]
             page.evaluate("([ex, n]) => lancer(ex, n)", [memo, 1])
@@ -277,6 +422,9 @@ def main():
             page.click("[data-j=opt][data-k='%d']" % ((it["bonne"] + 1) % 4))
             anim = page.evaluate("getComputedStyle(document.querySelector('#zone')).animationName")
             verifier(anim == ("none" if mode == "dark" else "secoue"), f"{mode} : animation « secoue » attendue {'coupée' if mode == 'dark' else 'jouée'} ({anim})")
+            if mode == "light":
+                vues = ligatures_banques(page)
+                verifier(vues > 100, f"ligatures : seulement {vues} questions avec un opérateur dans les banques")
             verifier(not erreurs, f"{mode} : erreurs dans la console : {erreurs[:3]}")
             ctx.close()
         nav.close()
