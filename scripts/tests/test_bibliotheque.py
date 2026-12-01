@@ -14,6 +14,7 @@ import argparse
 import functools
 import http.server
 import json
+import math
 import os
 import re
 import shutil
@@ -45,6 +46,55 @@ def preparer(racine, travail):
     if r.returncode:
         sys.exit("construction impossible :\n" + r.stdout + r.stderr)
     return d
+
+
+def mises_en_avant(racine):
+    """MISES_EN_AVANT et BONUS d'assets/bibliotheque.js : ({niveau: [id]}, bonus)."""
+    js = open(os.path.join(racine, "assets", "bibliotheque.js"), encoding="utf-8").read()
+    bloc = re.search(r"var MISES_EN_AVANT = \{(.*?)\};", js, re.S).group(1)
+    mises = {n: re.findall(r"'([^']+)'", ids) for n, ids in re.findall(r"(\w+): \[([^\]]*)\]", bloc)}
+    return mises, float(re.search(r"var BONUS = ([\d.]+);", js).group(1))
+
+
+def comparer_vitrine(racine, fiches):
+    """Les exceptions par niveau de la bibliothèque comparées à la vitrine (CLAUDE.md, § 4) : rend la liste des écarts.
+    Dans l'onglet d'un niveau, une ressource d'ailleurs est mise en avant quand elle est placée dans une section du
+    programme (pas « Ailleurs sur le web », pas « Sites ressources » ni une autre section hors programme)."""
+    mises, _ = mises_en_avant(racine)
+    vitrine = json.load(open(os.path.join(racine, "donnees", "vitrine.json"), encoding="utf-8"))
+    par_id = {f["id"]: f for f in fiches}
+    niveau_de = {"snt": "seconde", "nsi-premiere": "premiere", "nsi-terminale": "terminale"}
+    en_avant, places = {}, {}
+
+    def parcourir(sections, niv):
+        for s in sections:
+            for r in s.get("ressources", []):
+                places.setdefault((niv, r), True)
+                if "programme" in s:
+                    en_avant.setdefault(niv, set()).add(r)
+            parcourir(s.get("sous_sections", []), niv)
+
+    for rub in vitrine["rubriques"]:
+        if rub["id"] in niveau_de:
+            parcourir(rub["sections"], niveau_de[rub["id"]])
+    ecarts = []
+    for niv, ids in mises.items():
+        for i in ids:
+            f = par_id.get(i)
+            if not f:
+                ecarts.append(f"{i} : aucune fiche")
+            elif f.get("origine") in ("ma-creation", "collegue"):
+                ecarts.append(f"{i} : déjà une ressource de l'enseignant ou d'un collègue")
+            elif niv not in (f.get("niveaux") or []):
+                ecarts.append(f"{i} : sa fiche ne porte pas le niveau {niv}")
+            elif (niv, i) in places and i not in en_avant.get(niv, set()):
+                ecarts.append(f"{i} : au second plan dans l'onglet {niv} de la vitrine")
+    for niv, ids in en_avant.items():
+        for i in sorted(ids):
+            f = par_id.get(i)
+            if f and f.get("origine") not in ("ma-creation", "collegue") and i not in mises.get(niv, []):
+                ecarts.append(f"{i} : mise en avant dans l'onglet {niv} de la vitrine, pas dans la bibliothèque")
+    return ecarts
 
 
 def main():
@@ -83,6 +133,11 @@ def main():
     def ouvrir(page, suite=""):
         page.goto(base + suite, wait_until="networkidle")
         page.wait_for_selector(".compte, .fiche-titre, .alerte, .retour", timeout=15000)
+
+    print("Mise en avant (CLAUDE.md, § 4)")
+    ecarts = comparer_vitrine(racine, fiches)
+    cas("les exceptions par niveau de la bibliothèque (MISES_EN_AVANT) disent la même chose que la vitrine",
+        not ecarts, "; ".join(ecarts))
 
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
@@ -261,6 +316,127 @@ def main():
         titres = page.evaluate("[...document.querySelectorAll('.res .titre')].map(a => a.textContent)")
         norm = [t.lower() for t in titres]
         cas("tri par titre", len(titres) < 2 or norm[0] <= norm[-1], titres[:3])
+        cas("sans recherche ni filtre, pas de choix « Pertinence »",
+            page.locator("#tri option[value=pertinence]").count() == 0)
+
+        print("Pertinence (T218)")
+
+        def ids(p):
+            return p.evaluate("""[...document.querySelectorAll('.res')].map(li => {
+                const a = li.querySelector('.lien-fiche[href*="r="]');
+                const m = a && /[?&]r=([^&#]+)/.exec(a.getAttribute('href'));
+                return m ? decodeURIComponent(m[1]) : ''; })""")
+
+        par_id = {f["id"]: f for f in fiches}
+        types = {}
+        for f in fiches:
+            for t in f.get("types") or []:
+                types[t] = types.get(t, 0) + 1
+        tri_types = sorted(types, key=lambda t: -types[t])
+        if len(tri_types) >= 2:
+            commun_, rare = tri_types[0], tri_types[-1]
+            ouvrir(page, f"?type={commun_},{rare}")
+            cas("un filtre choisi : « Pertinence » par défaut, sans « tri= » dans l'adresse",
+                page.input_value("#tri") == "pertinence" and "tri=" not in page.url, page.url)
+            vus = ids(page)
+            nb = [len({commun_, rare} & set(par_id[i].get("types") or [])) for i in vus]
+            deux = sum(1 for f in fiches if {commun_, rare} <= set(f.get("types") or []))
+            cas(f"plus de critères satisfaits ne fait jamais descendre (types « {commun_} » ou « {rare} »)",
+                nb == sorted(nb, reverse=True) and all(x == 2 for x in nb[:min(deux, len(nb))]), nb[:12])
+            ouvrir(page, f"?type={commun_},{rare}")
+            cas("stable : la même adresse donne le même ordre", ids(page) == vus)
+            ouvrir(page, f"?type={commun_}&tri=titre")
+            titres = [par_id[i]["titre"] for i in ids(page)]
+            cas("un ancien lien avec « tri=titre » garde le tri par titre",
+                page.input_value("#tri") == "titre" and len(titres) >= 1, titres[:3])
+            niv = next((n for f in fiches for n in f.get("niveaux") or []), None)
+            if niv:
+                ouvrir(page, f"?type={commun_}&sans-niv={niv}")
+                fautifs = [i for i in ids(page) if niv in (par_id[i].get("niveaux") or [])]
+                cas(f"un critère exclu (sans « {niv} ») exclut : aucune ressource de ce niveau", not fautifs, fautifs[:3])
+                ouvrir(page, f"?sans-niv={niv}")
+                cas("une valeur seulement exclue ne classe pas : tri par titre, sans « Pertinence »",
+                    page.locator("#tri option[value=pertinence]").count() == 0 and page.input_value("#tri") == "titre")
+        # L'ordre attendu sur les requêtes du pilote (scripts/pilote_pertinence.py), avec les fiches réelles
+        ATTENDUS = [
+            ("?niv=terminale&notion=donnees.arbre.abr", "controle-notions-arbres", "calendrier-des-vacances",
+             "une fiche de 2 notions passe devant une fiche de toutes les notions"),
+            ("?niv=terminale&notion=donnees.arbre.abr", "fiche-abr", "calendrier-des-vacances", "idem pour la fiche « ABR »"),
+            ("?niv=seconde&type=exerciseur", "alien-python", "court-circuit", "une fiche de seconde seule passe devant une fiche de trois niveaux"),
+            ("?q=sql%20bac", "td-bac-sql-1", "operation-ghost", "« bac » ne trouve plus « backup » : le TD SQL passe devant le TP Linux"),
+            ("?usage=en-autonomie,debranche", "fiche-python-compute-it", "alien-python", "le critère rare (débranché) pèse plus que le répandu"),
+            # Le bonus (décisions de l'enseignant du 1/12)
+            ("?niv=seconde&type=exerciseur", "snt-python-conditionnelles", "defis-python-lycee-en-foret",
+             "une ressource d'un collègue a le bonus, comme celles de l'enseignant"),
+            ("?niv=seconde&type=exerciseur", "compute-it-python", "defis-python-lycee-en-foret",
+             "Compute-it, exception en seconde, a le bonus en seconde"),
+            ("?niv=terminale&notion=donnees.arbre.abr", "visualisation-abr-usfca", "controle-notions-arbres",
+             "le bonus est léger : une ressource d'ailleurs très ciblée passe encore devant"),
+            ("?q=arbres", "fiche-abr", "passe-ton-hack-d-abord", "à score de texte voisin, la fiche de l'enseignant passe devant"),
+        ]
+        for adresse, a, b, pourquoi in ATTENDUS:
+            if a not in par_id or b not in par_id:
+                print(f"  sans objet : {a} ou {b} absent de la bibliothèque")
+                continue
+            ouvrir(page, adresse)
+            page.wait_for_timeout(400)
+            v = ids(page)
+            ok = a in v and (b not in v or v.index(a) < v.index(b))
+            cas(f"{adresse} : {a} avant {b} ({pourquoi})", ok, v[:10])
+
+        print("Bonus et départage de la pertinence (T218, décisions du 1/12)")
+        mises, bonus = mises_en_avant(racine)
+        # Les clés recalculées ici, sur les vraies fiches, pour les filtres Niveau et Type (valeurs = valeurs propres) :
+        # nombre de critères satisfaits, puis idf × tf ramené entre 0 et 1, multiplié par le bonus
+        champ = {"niv": "niveaux", "type": "types"}
+        df = {k: {} for k in champ}
+        for f in fiches:
+            for k, c in champ.items():
+                for v in set(f.get(c) or []):
+                    df[k][v] = df[k].get(v, 0) + 1
+
+        def cle(f, choisis, avec_bonus=True):
+            nombre, poids, maxi = 0, 0.0, 0.0
+            for k, vals in choisis.items():
+                propres = f.get(champ[k]) or []
+                tf = 1 / max(1, len(propres)) ** 0.5
+                for v in vals:
+                    idf = math.log(1 + len(fiches) / df[k][v]) if df[k].get(v) else 0
+                    maxi += idf
+                    if v in propres:
+                        nombre += 1
+                        poids += idf * tf
+            valeur = poids / maxi if maxi else 0
+            return nombre, valeur * (bonus if avec_bonus and notre(f, choisis) else 1)
+
+        def notre(f, choisis):
+            return f.get("origine") in ("ma-creation", "collegue") or any(
+                f["id"] in mises.get(n, []) for n in choisis.get("niv", []))
+
+        inversions = 0
+        for requete in ({"niv": ["terminale"], "type": ["jeu"]}, {"niv": ["premiere"], "type": ["jeu"]},
+                        {"niv": ["seconde"], "type": ["exerciseur"]}, {"niv": ["seconde"], "type": ["jeu"]}):
+            adresse = "?" + "&".join(f"{k}={','.join(v)}" for k, v in requete.items())
+            ouvrir(page, adresse)
+            v = [i for i in ids(page) if i in par_id]
+            fautes = []
+            for x, y in zip(v, v[1:]):
+                cx, cy = cle(par_id[x], requete), cle(par_id[y], requete)
+                if cx[0] < cy[0] or (cx[0] == cy[0] and cx[1] < cy[1] - 1e-9):
+                    fautes.append(f"{x} avant {y} : clés {cx} < {cy}")
+                elif cx[0] == cy[0] and abs(cx[1] - cy[1]) <= 1e-9 and notre(par_id[y], requete) and not notre(par_id[x], requete):
+                    fautes.append(f"à égalité, {y} (enseignant·e, collègue ou exception) après {x}")
+            # Les paires que le bonus retourne : la preuve qu'il agit sur ces données
+            for x in v:
+                for y in v:
+                    a, b = cle(par_id[x], requete, False), cle(par_id[y], requete, False)
+                    if v.index(x) < v.index(y) and (a[0], a[1]) < (b[0], b[1] - 1e-9):
+                        inversions += 1
+            cas(f"{adresse} : l'ordre suit critères satisfaits, poids avec le bonus ×{bonus}, puis les nôtres d'abord",
+                len(v) >= 2 and not fautes, fautes[:3] or v[:10])
+        cas("sur ces requêtes, le bonus change réellement l'ordre (au moins une paire retournée)", inversions > 0, inversions)
+
+        ouvrir(page, "?tri=titre")
         page.locator(".mode-btn", has_text="Cartes").click()
         page.wait_for_timeout(200)
         cas("vue en cartes, gardée dans l'adresse", page.locator(".carte").count() >= 1 and "vue=cartes" in page.url)

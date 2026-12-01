@@ -103,5 +103,84 @@ cas('« boucles » est surligné', s.some(x => x.marque && x.texte === 'boucles'
 cas('le texte est rendu tel quel', s.map(x => x.texte).join('') === 'Les boucles for en Python');
 cas('les mots vides ne sont jamais surlignés', !R.surligner('la boucle de la page', ['la', 'boucl']).some(x => x.marque && x.texte === 'la'));
 
+console.log('Un mot court déjà connu n\'est pas un début de mot (T218)');
+{
+  const ix3 = new R.Index({ notions });
+  ix3.ajouter('bac', { titre: 'Sujets du bac' });
+  ix3.ajouter('sauvegarde', { titre: 'Faire un backup' });
+  ix3.ajouter('dichotomie', { titre: 'La dichotomie' });
+  ix3.preparer();
+  const ids = q => ix3.chercher(q).resultats.map(r => r.id);
+  cas('« bac » ne trouve pas « backup »', ids('bac').join() === 'bac', ids('bac').join());
+  cas('« dicho » trouve encore « dichotomie »', ids('dicho').includes('dichotomie'));
+}
+
+console.log('Pertinence des filtres (T218)');
+{
+  /* Des fiches fabriquées : niveaux, types, notions (les notions plus larges héritées sont dans « notions ») */
+  const F = [
+    { id: 'a-rare', niv: ['terminale'], type: ['td'], notion: ['arbre', 'abr'], propres: 1 },
+    { id: 'b-large', niv: ['terminale'], type: ['td'], notion: ['arbre', 'abr', 'graphe', 'pile', 'file'], propres: 4 },
+    { id: 'c-deux-niv', niv: ['premiere', 'terminale'], type: ['td', 'cours'], notion: ['arbre', 'abr'], propres: 1 },
+    { id: 'd-sans', niv: ['seconde'], type: ['quiz'], notion: ['boucle'], propres: 1 },
+    { id: 'e-graphe', niv: ['terminale'], type: ['quiz'], notion: ['graphe'], propres: 1 },
+    { id: 'f-td', niv: ['seconde'], type: ['td'], notion: ['boucle'], propres: 1 },
+  ];
+  const filtres = [
+    { id: 'niv', valeurs: f => f.niv },
+    { id: 'type', valeurs: f => f.type },
+    { id: 'notion', valeurs: f => f.notion, propres: f => f.propres },
+  ];
+  const P = new R.Pertinence(F, filtres);
+  const ordre = (choisis, texte) => F.filter(f => Object.keys(choisis).every(k => choisis[k].some(v => filtres.find(x => x.id === k).valeurs(f).includes(v))))
+    .map(f => ({ f, c: P.cle(f, choisis, texte && texte[f.id]) }))
+    .sort((x, y) => R.comparerCles(x.c, y.c) || (x.f.id < y.f.id ? -1 : 1)).map(x => x.f.id);
+
+  cas('idf : un critère rare pèse plus qu\'un critère répandu', P.idf('notion', 'graphe') > P.idf('niv', 'terminale'));
+  cas('idf : toujours positif, même pour une valeur de presque toutes les fiches', P.idf('type', 'td') > 0);
+  cas('idf : une valeur absente ne pèse rien', P.idf('notion', 'inconnue') === 0);
+  cas('tf : à critères égaux, la fiche qui porte peu de notions passe devant',
+    ordre({ notion: ['abr'] }).join() === 'a-rare,c-deux-niv,b-large', ordre({ notion: ['abr'] }).join());
+  cas('tf : sur deux filtres, la fiche d\'un seul niveau passe devant celle de deux niveaux',
+    ordre({ niv: ['terminale'], notion: ['abr'] }).join() === 'a-rare,c-deux-niv,b-large', ordre({ niv: ['terminale'], notion: ['abr'] }).join());
+  const deux = ordre({ notion: ['abr', 'graphe'] });
+  cas('plus de critères satisfaits ne fait jamais descendre : « abr » et « graphe » d\'abord', deux[0] === 'b-large', deux.join());
+  /* Propriété, sur toutes les paires de toutes les combinaisons de deux critères : nombre plus grand → pas après */
+  const valeurs = [['niv', 'terminale'], ['niv', 'seconde'], ['type', 'td'], ['type', 'quiz'], ['notion', 'abr'], ['notion', 'graphe'], ['notion', 'boucle']];
+  let viol = [];
+  valeurs.forEach(a => valeurs.forEach(b => {
+    const ch = {}; [a, b].forEach(([k, v]) => { ch[k] = (ch[k] || []).concat(ch[k] && ch[k].includes(v) ? [] : [v]); });
+    const cles = F.map(f => [f.id, P.cle(f, ch, null)]);
+    cles.forEach(([i, x]) => cles.forEach(([j, y]) => { if (x.nombre > y.nombre && R.comparerCles(x, y) > 0) viol.push(i + '/' + j); }));
+  }));
+  cas('propriété : une fiche qui satisfait plus de critères n\'est jamais classée après (49 requêtes)', !viol.length, viol.slice(0, 5).join(' '));
+  const t1 = ordre({ niv: ['terminale'] }), t2 = ordre({ niv: ['terminale'] });
+  cas('stable : la même requête donne le même ordre', t1.join() === t2.join());
+  cas('à égalité, la clé ne départage pas (0) : la page départage',
+    R.comparerCles(P.cle(F[0], { type: ['td'] }), P.cle(F[5], { type: ['td'] })) === 0);
+  const tx = { 'a-rare': { couverture: 1, score: 2, max: 8 }, 'c-deux-niv': { couverture: 1, score: 8, max: 8 } };
+  cas('texte et filtres s\'ajoutent : un meilleur score de texte départage deux fiches de même nombre',
+    ordre({ niv: ['terminale'] }, tx)[0] === 'c-deux-niv', ordre({ niv: ['terminale'] }, tx).join());
+  cas('un mot trouvé compte comme un critère satisfait',
+    P.cle(F[1], { niv: ['terminale'] }, { couverture: 1, score: 0.1, max: 8 }).nombre === 2);
+  const sansB = P.cle(F[1], { notion: ['abr'] }), avecB = P.cle(F[1], { notion: ['abr'] }, null, 1.25);
+  cas('bonus : multiplie le poids (×1,25), jamais le nombre de critères',
+    avecB.nombre === sansB.nombre && Math.abs(avecB.valeur - 1.25 * sansB.valeur) < 1e-12);
+  cas('bonus : une fiche bien plus ciblée passe encore devant une fiche avec bonus (« a-rare » sans, « b-large » avec)',
+    R.comparerCles(P.cle(F[0], { notion: ['abr'] }), avecB) < 0);
+  cas('bonus : il départage deux fiches proches (« c-deux-niv » avec bonus passe devant « a-rare » sans, sur Terminale + ABR)',
+    R.comparerCles(P.cle(F[2], { niv: ['terminale'], notion: ['abr'] }, null, 1.25), P.cle(F[0], { niv: ['terminale'], notion: ['abr'] })) < 0);
+  let violB = [];
+  valeurs.forEach(a => valeurs.forEach(b => {
+    const ch = {}; [a, b].forEach(([k, v]) => { ch[k] = (ch[k] || []).concat(ch[k] && ch[k].includes(v) ? [] : [v]); });
+    const cles = F.map((f, i) => [f.id, P.cle(f, ch, null, i % 2 ? 1.25 : 1)]);
+    cles.forEach(([i, x]) => cles.forEach(([j, y]) => { if (x.nombre > y.nombre && R.comparerCles(x, y) > 0) violB.push(i + '/' + j); }));
+  }));
+  cas('propriété avec bonus : plus de critères satisfaits ne fait jamais descendre', !violB.length, violB.slice(0, 5).join(' '));
+  const th = new R.Thesaurus(notions);
+  const feuilleTest = R.feuilles(['donnees.arbre', 'donnees.arbre.abr', 'algo.parcours'], id => th.ascendance(id));
+  cas('valeurs propres : « arbres » et « ABR » comptent pour une', feuilleTest.join() === 'donnees.arbre.abr,algo.parcours', feuilleTest.join());
+}
+
 console.log('\n' + n + ' cas, ' + echecs + ' échec(s)');
 process.exit(echecs ? 1 : 0);

@@ -173,17 +173,23 @@
     /* T192 : toute valeur d'un filtre en liste peut être exclue (« − ») ; pas celles des arbres (programme, notions),
        où exclure une branche entière serait plus déroutant qu'utile */
     FILTRES.forEach(function (F) { if (!F.arbre) F.exclure = true; });
+    FILTRES.forEach(function (F) {
+      if (F.arbre) F.propres = function (f) { return derive[f.id].propres[F.id]; };
+    });
   }
 
   /* Le style du « − » : assets/style.css, § 8 « Bibliothèque » (T207). */
 
   /* Ce qu'on calcule une fois par ressource : programme et notions avec leurs ancêtres, durées */
+  function ascendanceProgramme(id) {
+    var out = [], n = refs.noeuds[id];
+    while (n) { out.push(n.id); n = n.parent ? refs.noeuds[n.parent] : null; }
+    return out;
+  }
+
   function deriver(f) {
     var prog = [];
-    (f.programme || []).forEach(function (id) {
-      var n = refs.noeuds[id];
-      while (n) { prog.push(n.id); n = n.parent ? refs.noeuds[n.parent] : null; }
-    });
+    (f.programme || []).forEach(function (id) { prog = prog.concat(ascendanceProgramme(id)); });
     /* Le filtre « Notions travaillées » porte sur la liste des notions travaillées et leurs notions plus larges ;
        une notion prérequise est seulement citée (elle compte un peu dans la recherche, et dans « classée sous ») */
     var notions = [], cites = {};
@@ -193,7 +199,12 @@
         if (role === 'travaillees') index.thesaurus.ascendance(nid).forEach(function (a) { notions.push(a); });
       });
     });
-    derive[f.id] = { programme: unique(prog), notions: unique(notions), durees: dureesDe(f), cites: cites };
+    /* T218 : ses valeurs propres, pour la pertinence (une notion et sa notion plus large comptent pour une) */
+    var propres = {
+      prog: R.feuilles(f.programme || [], ascendanceProgramme).length,
+      notion: R.feuilles((f.notions || {}).travaillees || [], function (id) { return index.thesaurus.ascendance(id); }).length
+    };
+    derive[f.id] = { programme: unique(prog), notions: unique(notions), durees: dureesDe(f), cites: cites, propres: propres };
   }
 
   function filtreActif(id) {
@@ -288,6 +299,7 @@
   /* ── La recherche ───────────────────────────────────────────── */
 
   var resultat = null; // le dernier résultat de recherche { parId: {id: r}, brut }
+  var pertinence = null; // T218 : R.Pertinence sur toutes les fiches et tous les filtres
 
   function chercher() {
     if (!etat.q.trim()) { resultat = null; return; }
@@ -316,15 +328,63 @@
     });
   }
 
+  /* T218 : le tri par pertinence a un sens dès qu'une recherche ou une valeur choisie (+) est active ;
+     une valeur exclue (−) retire des ressources, elle ne classe pas les autres */
+  function pertinenceUtile() {
+    return !!resultat || Object.keys(etat.filtres).some(filtreActif);
+  }
+
+  function triEffectif() {
+    var t = etat.tri || (pertinenceUtile() ? 'pertinence' : 'titre');
+    return t === 'pertinence' && !pertinenceUtile() ? 'titre' : t;
+  }
+
+  /* T218, décisions de l'enseignant du 1/12 : ses ressources et celles de ses collègues reçoivent un léger bonus
+     de pertinence (BONUS, sur le poids seulement : le nombre de critères satisfaits reste premier, et une ressource
+     d'ailleurs très ciblée peut encore passer devant), et passent d'abord à égalité.
+     Exceptions par niveau (CLAUDE.md, § 4, « Séquences et mise en avant », comme dans la vitrine) : ces ressources
+     d'ailleurs sont traitées comme celles de l'enseignant, au niveau concerné seulement, c'est-à-dire quand ce niveau
+     est choisi dans le filtre « Niveau ». Liste tenue à la main, d'après CLAUDE.md, § 4 : à changer avec lui.
+     scripts/tests/test_bibliotheque.py (comparer_vitrine) la compare à donnees/vitrine.json : une ressource d'ailleurs
+     placée dans une section du programme de l'onglet d'un niveau doit être ici, et une exception d'ici ne doit pas
+     y être seulement au second plan (« Ailleurs sur le web », « Sites ressources ») ; ZType, sans programme, n'est
+     pas dans la vitrine. */
+  var BONUS = 1.25;
+  var NOTRES = ['ma-creation', 'collegue'];
+  var MISES_EN_AVANT = {
+    terminale: ['terminus-jeu-commandes', 'cybercase'],
+    seconde: ['compute-it-python', 'ztype'],
+    premiere: ['algorea-preparation']
+  };
+
+  function notre(f) {
+    if (NOTRES.indexOf(f.origine) >= 0) return true;
+    return (etat.filtres.niv || []).some(function (n) { return (MISES_EN_AVANT[n] || []).indexOf(f.id) >= 0; });
+  }
+
   /* Les ressources à afficher, dans l'ordre */
   function selection() {
     var liste = fiches.filter(function (f) {
       return (!resultat || resultat.parId[f.id]) && passe(f, null);
     });
-    var tri = etat.tri || (resultat ? 'pertinence' : 'titre');
+    var tri = triEffectif();
+    var cles = {};
+    if (tri === 'pertinence') {
+      var max = 0;
+      if (resultat) resultat.brut.resultats.forEach(function (r) { max = Math.max(max, r.score); });
+      liste.forEach(function (f) {
+        var r = resultat && resultat.parId[f.id];
+        cles[f.id] = pertinence.cle(f, etat.filtres, r ? { couverture: r.couverture, score: r.score, max: max } : null,
+                                    notre(f) ? BONUS : 1);
+      });
+    }
     var cmp = {
-      pertinence: function (a, b) { return resultat ? resultat.parId[a.id].rang - resultat.parId[b.id].rang : 0; },
-      titre: function (a, b) { return R.normaliser(a.titre).localeCompare(R.normaliser(b.titre)); },
+      /* T218 : critères satisfaits, puis poids (R.Pertinence, avec le bonus), puis l'enseignant et ses collègues
+         d'abord, puis le titre */
+      pertinence: function (a, b) {
+        return R.comparerCles(cles[a.id], cles[b.id]) || (notre(b) ? 1 : 0) - (notre(a) ? 1 : 0) || cmp.titre(a, b);
+      },
+      titre: function (a, b) { return R.normaliser(a.titre).localeCompare(R.normaliser(b.titre)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); },
       recent: function (a, b) { return String((b.dates || {}).ajout || '').localeCompare(String((a.dates || {}).ajout || '')) || cmp.titre(a, b); },
       niveau: function (a, b) {
         var o = ['seconde', 'premiere', 'terminale'];
@@ -332,7 +392,7 @@
         return rang(a) - rang(b) || cmp.titre(a, b);
       }
     };
-    return liste.sort(cmp[tri === 'pertinence' && !resultat ? 'titre' : tri]);
+    return liste.sort(cmp[tri]);
   }
 
   /* ── La page ────────────────────────────────────────────────── */
@@ -644,8 +704,8 @@
   function outilsResultats(n) {
     var tri = el('select', { id: 'tri' });
     TRIS.forEach(function (t) {
-      if (t.id === 'pertinence' && !resultat) return;
-      var choisi = (etat.tri || (resultat ? 'pertinence' : 'titre')) === t.id;
+      if (t.id === 'pertinence' && !pertinenceUtile()) return;
+      var choisi = triEffectif() === t.id;
       tri.appendChild(el('option', { value: t.id, selected: choisi ? true : null }, t.libelle));
     });
     tri.addEventListener('change', function () { etat.tri = tri.value; ecrireAdresse(false); rendre(); document.getElementById('tri').focus(); });
@@ -1110,6 +1170,7 @@
     index.preparer();
     fiches.forEach(deriver);
     definirFiltres();
+    pertinence = new R.Pertinence(fiches, FILTRES);
     lireAdresse();
     ui.input.value = etat.q;
     ui.nbBandeau.textContent = O.pluriel(fiches.length, 'ressource', 'ressources');
