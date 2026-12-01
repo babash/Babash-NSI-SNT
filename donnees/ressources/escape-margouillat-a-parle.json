@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/ressource.schema.json",
+  "id": "escape-margouillat-a-parle",
+  "titre": "Le Margouillat a parlé : escape game sur la représentation des données (première)",
+  "accroche": "Un faux TD qui se dérègle, un dossier chiffré à six verrous, une bombe à retrouver : toute la classe décode, en binaire, en hexadécimal, en ASCII et en complément à deux.",
+  "resume": "Escape game en ligne, classe entière, un poste par groupe, 55 minutes. Un faux TD sur les unités se dérègle ; un informateur envoie un dossier chiffré à six verrous : couleur hexadécimale lue dans l'inspecteur, binaire sur les doigts, image en hexadécimal, message en ASCII et UTF-8, position GPS en complément à deux, clé finale en addition binaire.",
+  "presentation": "Une séance de 55 minutes, sans bilan : 40 minutes de jeu (réglable), un seul compte à rebours, celui de la classe, qui n'apparaît qu'à la bascule. À zéro, prolongation : rien n'explose, la classe finit.\n**Les élèves**, par groupe sur un poste, font d'abord un TD ordinaire (conversions d'unités) ; puis toutes les pages se dérèglent en même temps et le Margouillat s'incruste. Trois verrous par groupe (valeurs différentes pour chaque groupe), trois verrous de classe qui ne s'ouvrent que quand tous les groupes ont rendu leur morceau ; un groupe qui a fini voit qui cherche encore et va aider. Le jeu ne donne jamais la solution : trois indices par verrou (attirer l'œil, nommer l'outil, un exemple résolu sur d'autres valeurs), après un premier essai. Les élèves doivent avoir les idées eux-mêmes (inspecteur, table ASCII) : des traces sont cachées dans la page.\n**L'enseignant·e** prépare la partie sur son écran (nombre de groupes, durée), donne le code, suit les groupes par numéro (sans classement), valide à la main l'étape d'un poste en panne, retire un groupe, ajoute du temps. Un poste rechargé reprend où il en était ; un groupe change d'ordinateur avec le même code et son numéro. Sans réseau entre les postes : reçus dictés et codes de passage.\nMatériel : les ordinateurs de la salle, un navigateur avec son inspecteur. Rien à installer.",
+  "objectif": "Convertir entre les bases 2, 10 et 16, manipuler bits, octets et préfixes, lire un entier en complément à deux, décoder un texte en ASCII et en UTF-8, et additionner en binaire, en équipe.",
+  "duree": "1 séance de 55 minutes (40 minutes de jeu)",
+  "enseignements": [
+    "nsi"
+  ],
+  "niveaux": [
+    "premiere"
+  ],
+  "programme": [
+    "nsi-1re-2019.types-de-base.entiers-base-b",
+    "nsi-1re-2019.types-de-base.entiers-relatifs",
+    "nsi-1re-2019.types-de-base.texte"
+  ],
+  "types": [
+    "jeu"
+  ],
+  "usages": [
+    "en-ligne",
+    "en-groupe",
+    "ordinateur",
+    "a-projeter",
+    "sans-installation"
+  ],
+  "origine": "ma-creation",
+  "auteurs": [
+    {
+      "nom": "Babash - NSI Tani Malandi",
+      "role": "auteur"
+    }
+  ],
+  "licence": "MIT pour le code, CC BY-SA 4.0 pour les contenus",
+  "credits": "Babash - NSI Tani Malandi ; conçu avec l'aide de l'IA (Claude Code). Client temps réel de Supabase et qrcode-generator de Kazuhiko Arase (MIT) ; polices Atkinson Hyperlegible, JetBrains Mono, Anton et VT323 (SIL OFL 1.1). Une fiction : ni bombe, ni saboteurs, ni informateur réels.",
+  "notions": {
+    "travaillees": [
+      "donnees.binaire",
+      "donnees.entiers-relatifs",
+      "donnees.texte",
+      "donnees.image.pixel",
+      "donnees.image.couleur"
+    ]
+  },
+  "mots_cles": [
+    "escape game",
+    "binaire",
+    "hexadécimal",
+    "complément à deux",
+    "ASCII",
+    "UTF-8",
+    "octet",
+    "préfixes",
+    "classe entière",
+    "inspecteur du navigateur"
+  ],
+  "liees": [
+    {
+      "ressource": "binaire-hexadecimal-logique-premiere",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-binaire",
+      "relation": "voir-aussi"
+    }
+  ],
+  "donnees_eleves": {
+    "collecte": false,
+    "detail": "Rien n'est enregistré en ligne (aucune table) : pendant la partie, un canal temps réel transmet seulement le numéro de chaque groupe et son avancement (étape en cours, morceaux rendus) vers l'écran de l'enseignant·e, qui renvoie le chrono et l'avancement de la classe ; ni nom, ni pseudo, ni réponse. Sur chaque poste, l'avancement du groupe est gardé pour reprendre après une coupure, puis effacé au premier chargement après 12 heures."
+  },
+  "statut": "brouillon",
+  "dates": {
+    "ajout": "2026-12-01",
+    "modification": "2026-12-01"
+  },
+  "notes": [
+    {
+      "date": "2026-12-01",
+      "texte": "BROUILLON NON PUBLIABLE (T228) : première version jouable, sur la branche atelier/t228-escape-binaire du dépôt babash/escape-nsi, pas encore sur main ni en ligne (GitHub Pages à activer par l'enseignant). Les adresses ci-dessous ne répondront qu'après la publication. À voir par l'enseignant, puis le ou la Critique et un Gardien."
+    }
+  ],
+  "documents": [
+    {
+      "role": "page",
+      "titre": "La page des postes (le faux TD, puis le jeu)",
+      "url": "https://babash.github.io/escape-nsi/binaire/",
+      "principal": true,
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "espace-professeur",
+      "titre": "L'écran de l'enseignant·e : préparer et suivre la partie",
+      "url": "https://babash.github.io/escape-nsi/binaire/enseignant.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "code-source",
+      "titre": "Code source sur GitHub (dépôt escape-nsi)",
+      "url": "https://github.com/babash/escape-nsi",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    }
+  ]
+}
