@@ -296,7 +296,7 @@ def inserer(a, v):
   <h2 class="td-partie">4. La plus petite clé</h2>
   <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
     <div class="td-col">
-      <p><b>Exemple résolu.</b> La plus petite clé est au bout de la branche de gauche :</p>
+      <p><b>Exemple résolu.</b> La plus petite clé est au bout de la branche de gauche. Dans l'ABR 12 :</p>
       <pre class="td-code" data-langage="texte" data-numeros="non">
 minimum(nœud 12)
     à gauche : 5
@@ -316,6 +316,7 @@ def minimum(a):
     if [[a.gauche is None|a.gauche == None|not a.gauche]]:
         return [[a.valeur]]
     return [[minimum(a.gauche)]]
+
 n5 = Noeud(5, Noeud(2))
 abr = Noeud(12, n5, Noeud(18))
 print(minimum(abr))</pre>
