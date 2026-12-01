@@ -60,7 +60,10 @@ publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 ```
 donnees/
   README.md                     le format en détail, pour l'enseignant et pour les agents
-  ressources/<id>.json          une fiche par ressource : 235 fiches. Les 174 premières : 82 pour les 90 entrées des
+  ressources/<id>.json          une fiche par ressource : 234 fiches (235 créées, puis une retirée le
+                                1er décembre 2026 à la demande de l'enseignant : « Sujets du bac 2023
+                                en LaTeX (eval-nsi) », dont l'adresse ne répondait plus).
+                                Les 174 premières : 82 pour les 90 entrées des
                                 listes (une ressource placée dans deux rubriques n'a qu'une fiche),
                                 8 pour des fichiers récupérés des conversations de l'enseignant,
                                 19 pour des activités Capytale, 4 pour des ressources tirées d'une

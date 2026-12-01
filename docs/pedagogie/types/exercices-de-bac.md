@@ -43,7 +43,7 @@
 - [Les annales du bac NSI par notion](https://babash.github.io/Babash-NSI-SNT/bibliotheque/annales/), sur le site : chaque exercice de l'écrit depuis 2021, classé par chapitre, avec ses liens vers le sujet et les corrigés ;
 - [Sujets de l'écrit de NSI (kxs.fr)](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=sujets-ecrit-nsi-kxs), session par session ;
 - [Banque de sujets de l'épreuve pratique](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=banque-epreuve-pratique-ecebac) ;
-- [Sujets du bac 2023 en LaTeX](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=sujets-bac-2023-latex-eval-nsi), pratiques pour reprendre un exercice dans un devoir.
+- [Annales de l'écrit de NSI, 2021 à 2026 (AEIF)](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=sujets-2025-aeif) : les sujets, la plupart des corrigés et les sources LaTeX, pratiques pour reprendre un exercice dans un devoir.
 
 ## Où on en est
 
