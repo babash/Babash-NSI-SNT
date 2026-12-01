@@ -76,7 +76,11 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   `rappels-morpion` q11 ; T225) exécutent le code rempli avec un préambule caché qui lance des appels juste après le
   code de l'élève (`sys.setprofile`), en attendant des tests cachés pour les trous dans le moteur : on les rejoue
   dans une même page, à la suite (combinaisons fausses puis justes, puis une autre question exécutée par Python),
-  avec et sans Python (sans connexion, le moteur juge case par case, comme avant). `imprimer-td.py` sert la page en local : un lien relatif de la
+  avec et sans Python (sans connexion, le moteur juge case par case, comme avant). Le moteur coupe chaque réponse
+  acceptée à chaque barre « | » (`data-reponse`, cases `[[…]]`) : une barre voulue comme texte en fait plusieurs
+  réponses, dont chaque morceau seul (T226, TD type bac SQL 2, q1) ; une ligne de résultat se compare plutôt en
+  liste (`data-comparer="liste"`), et `nsi-terminale/fichiers/td-bac-sql-2/source/barres_dans_reponses.py` (T232)
+  cherche ces barres dans toutes les pages de TD (chaque soupçon est à relire). `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
   inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
