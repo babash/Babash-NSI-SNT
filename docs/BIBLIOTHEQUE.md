@@ -30,6 +30,26 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   `assets/style.css` (§ 8 et 8 bis), et non plus injecté par les scripts ;
 - un tri, deux vues (liste ou cartes) et la **fiche complète** de chaque ressource
   (`?r=identifiant`), avec ses documents et sa place dans les rubriques ;
+- depuis le 1er décembre 2026 (T218, demande de l'enseignant : « une sorte de tf-idf »), le tri
+  **« Pertinence »**, choisi par défaut dès qu'une recherche ou une valeur incluse d'un filtre est
+  active (`assets/recherche.js`, `Pertinence`, et `assets/bibliotheque.js`). On range d'abord par le
+  nombre de critères satisfaits : les valeurs incluses que porte la ressource, et les mots de la
+  recherche trouvés. Puis par un poids : un critère compte plus s'il est rare dans la bibliothèque
+  (idf = ln(1 + N/df), N ressources, df celles qui le portent) et dans une ressource qui porte peu de
+  valeurs du même filtre (tf = 1/√n ; une notion et sa notion plus large comptent pour une) ; ce poids,
+  ramené entre 0 et 1, s'ajoute au score de la recherche, ramené de même. Le total est multiplié par
+  1,25 pour les ressources de l'enseignant et de ses collègues (décisions de l'enseignant du
+  1er décembre 2026 : un léger bonus, et ses collègues comptent comme lui), et pour les exceptions de
+  la mise en avant (Terminus et CyberCase en terminale, Compute-it et ZType en seconde, Algorea en
+  première : `MISES_EN_AVANT`, que `scripts/tests/test_bibliotheque.py` compare à la vitrine)
+  seulement quand leur niveau est choisi dans le filtre « Niveau ». À égalité, ces ressources passent
+  d'abord, puis le titre. Une valeur exclue (« sans ») retire des ressources, sans classer les autres.
+  Aucun score n'est montré. Sans recherche ni filtre, l'ordre reste celui des titres. Un tri choisi
+  dans le menu s'écrit dans l'adresse (`tri=`), et un ancien lien qui en porte un le garde. Le même
+  jour, un mot de trois lettres au plus déjà connu de la bibliothèque n'est plus pris pour un début
+  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (53 cas) et
+  `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
+  résultats de requêtes réalistes, avant et après ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
 
 Son chapeau mène aussi à **la page des annales du bac NSI par notion** (`bibliotheque/annales/`,
