@@ -7,12 +7,14 @@ TP de terminale NSI, chapitre « arbres » (Atelier T170, décembre 2026). Une p
 |---|---|
 | `../index.html` | la page du TP (moteur des TD : `assets/td-en-ligne.js`) |
 | `dessiner.py` | dessine les arbres en SVG original et les range dans la page, entre `<!--arbre:nom-->` et `<!--/arbre-->` |
+| `descentes.py` | construit les réponses acceptées de la question 12 (la descente) à partir de la table caractère ↔ groupe : chaque nœud nommé par son caractère ou son groupe, « la racine » pour le premier ; 256 écritures |
 | `reponses.py` | recalcule toutes les réponses par exécution ; `--verifier` les compare à la page |
 | `../arbre-phylogenetique-corrige.pdf` | le corrigé compact (`charte/imprimer-td.py --corrige`) |
 
 Commandes, à la racine du dépôt :
 ```
 python3 -I nsi-terminale/fichiers/tp-arbre-phylogenetique/source/dessiner.py
+python3 -I nsi-terminale/fichiers/tp-arbre-phylogenetique/source/descentes.py
 python3 -I nsi-terminale/fichiers/tp-arbre-phylogenetique/source/reponses.py --verifier
 python3 -I charte/verifier-td.py nsi-terminale/fichiers/tp-arbre-phylogenetique/index.html
 ```
