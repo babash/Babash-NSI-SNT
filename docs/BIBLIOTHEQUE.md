@@ -18,7 +18,13 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   (chargé à la première recherche) ;
 - des **filtres** sur tous les classements : enseignement, niveau, programme officiel, notions
   travaillées, type, modalités, prérequis, durée, documents, formats, langages, données d'élèves,
-  origine, autrices et auteurs, compétences Pix, statut de la fiche ;
+  origine, autrices et auteurs, compétences Pix, statut de la fiche. Depuis le 1er décembre 2026
+  (T192), dans les filtres en liste, un même bouton rond tourne : rien, inclure (✓), exclure
+  (« sans », valeur barrée), puis rien ; au clavier, Espace ou Entrée, et Suppr remet à rien. Les
+  valeurs incluses d'un même filtre s'ajoutent ; une valeur exclue retire toujours. L'adresse note
+  une exclusion par `sans-<filtre>=…` (`?sans-type=evaluation`), et les anciens liens restent
+  valides. « Programme officiel » et « Notions travaillées » gardent leurs cases à cocher et se
+  déplient par un chevron ;
 - un tri, deux vues (liste ou cartes) et la **fiche complète** de chaque ressource
   (`?r=identifiant`), avec ses documents et sa place dans les rubriques ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
@@ -34,6 +40,20 @@ expliqués. Un exercice relu se corrige à la main dans ce fichier (`"chapitres"
 "verifie": true`, puis on relance le script ; mode d'emploi dans `donnees/README.md`) : la page
 écrit alors « classement vérifié ». Sa recherche porte sur les en-têtes des exercices. Le lien principal de chaque exercice mène directement au PDF du sujet, sur le site qui
 le publie ; `?vue=imprimer` donne une version imprimable avec un QR code par sujet.
+
+Depuis le 1er décembre 2026 (T189), la page s'ouvre sur **l'histogramme des chapitres au bac,
+année par année** (`assets/annales-histogramme.js` : un SVG dessiné à la largeur réelle de sa
+place, sans bibliothèque). Une barre empilée par année montre les 6 chapitres les plus fréquents,
+les autres réunis et, à part, les exercices à classer (sans chapitre) ; chaque segment porte un
+motif et son nombre, une légende les nomme, et le bouton « Part de l'année » passe des nombres
+aux parts (en part, chaque barre fait 100 % des classements de l'année). Un exercice classé dans
+plusieurs chapitres compte dans chacun. Choisir un chapitre (menu, segment ou légende) donne son
+propre histogramme ; « Voir chaque chapitre » en donne un petit par chapitre, tous à la même
+échelle ; un tableau de données équivalent suit. Le filtre « Région » réunit les 17 centres
+d'examen en 11 régions : un sujet de remplacement, de candidats libres ou d'un groupe de centres
+compte dans sa région, et les sujets zéro sont à part ; une ancienne adresse `?centre=…` mène à
+sa région. `scripts/annales_histogramme.py` recompte tout à partir des données, et
+`scripts/tests/test_annales_histogramme.js` vérifie que les deux calculs concordent.
 
 Elle ne lit pas les fiches une à une : `scripts/construire_bibliotheque.py` les rassemble en
 trois fichiers, à chaque publication, dans le workflow « Publier le site » (voir
@@ -52,7 +72,8 @@ La construction commence par la validation complète : une seule erreur l'arrêt
 publié. Pour essayer la bibliothèque sur ton ordinateur, à la racine du dépôt :
 `python3 scripts/construire_bibliotheque.py`, puis `python3 -m http.server`, et
 `http://localhost:8000/bibliotheque/`. Ses tests : `python3 -I -B scripts/tests/test_bibliotheque.py`
-et `node scripts/tests/test_recherche.js`. Le contrôle du site en ligne vérifie la bibliothèque
+et `node scripts/tests/test_recherche.js` ; pour la page des annales,
+`node scripts/tests/test_annales_histogramme.js`. Le contrôle du site en ligne vérifie la bibliothèque
 publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 
 ## Les fichiers
