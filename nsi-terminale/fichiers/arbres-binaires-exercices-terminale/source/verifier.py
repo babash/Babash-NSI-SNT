@@ -288,7 +288,8 @@ REPONSES = {
          'q4b': suite(largeur(A2)), 'q9b': suite(largeur(T)), 'q9c': hauteur(T), 'q9d': suite(suffixe(T)),
          'q9h': T.droit.valeur, 'q9m': T.gauche.valeur, 'q9i': suite(feuilles(T)),
          'q9e': suite(infixe(CALCUL)), 'q9f': suite(prefixe(CALCUL)), 'q9g': suite(suffixe(CALCUL)),
-         'q9k': evaluer(CALCUL_B), 'q9l': taille(CALCUL), 'q13c': suite(ordre_pile(R2)), 'q15a': suite(prefixe(R2))},
+         'q9k': evaluer(CALCUL_B), 'q9l': taille(CALCUL), 'q13c': suite(ordre_pile(R2)), 'q15a': suite(prefixe(R2)),
+         'q13d': suite(ordre_pile(I))},
     F4: {'q0': suite(feuilles(A3)), 'q1': taille(A3), 'q2': hauteur(A3), 'q4': suite(infixe(A3)),
          'q5': 'oui' if est_abr(A3.droit) else 'non',
          'q7': 10, 'q8': 9,
@@ -306,7 +307,8 @@ REPONSES = {
          'q10b': appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20), 'q10c': appels_recherche(R3, 20),
          'q7b': len(chemin(R3, 2)), 'q7c': rechercher(R3, 15), 'q8e': appels_recherche(R3, 16), 'q10d': appels_taille(R3),
          'q10f': rechercher(lire('6(4(2,5),9(10,12))'), 10), 'q10h': suite(largeur(R3P)), 'q10i': hauteur(R3P),
-         'q10j': parent_insertion(R3, 13), 'q10k': suite(infixe(R3P))},
+         'q10j': parent_insertion(R3, 13), 'q10k': suite(infixe(R3P)),
+         'q10l': suite(chemin(R3P, 14)), 'q10n': min(infixe(R3P))},
 }
 # contrôles de valeurs écrites dans le texte des pages
 assert appels_taille(TROIS) == 7 and appels_taille(lire('1(2(3,4),5)')) == 11
@@ -321,6 +323,8 @@ assert nb_feuilles(R2) == 3 and nb_feuilles(I) == 3
 
 def premiere(page, qid):
     t = open(os.path.join(RACINE, page), encoding='utf-8').read()
+    if not re.search(r'id="%s"' % re.escape(qid), t):
+        return None   # question retirée de la page
     m = re.search(r'<section class="td-q"[^>]*\bid="%s"[^>]*>' % re.escape(qid), t)
     assert m, f'{page} {qid} : question introuvable'
     tag = m.group(0)
@@ -335,8 +339,10 @@ erreurs = 0
 n = 0
 for page, qs in REPONSES.items():
     for qid, calcul in qs.items():
-        n += 1
         ecrit = premiere(page, qid)
+        if ecrit is None:
+            continue
+        n += 1
         if str(calcul) != ecrit:
             erreurs += 1
             print(f'ÉCART {page} {qid} : page « {ecrit} », calcul « {calcul} »')

@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="40" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="38" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> comprendre qu'un arbre est récursif : dérouler à la main, corriger et écrire une fonction récursive sur un arbre (taille, hauteur, feuilles).</p>
       <p><b>Dans la séance :</b> après la feuille 1 ; les parties 1 à 3 sur papier, les parties 4 et 5 sur écran (on lance le code) ; ensuite, la feuille 3.</p>
-      <p class="td-duree">45 à 55 minutes · 24 questions · seul·e ou en binôme</p>
+      <p class="td-duree">35 à 40 minutes · 15 questions, puis 8 pour aller plus loin</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -355,26 +355,27 @@ print(nb_feuilles(arbre7))</pre>
     <li>compléter, puis écrire une fonction récursive ;</li>
     <li>écrire avec <code>est_vide</code>, <code>arbre_gauche</code>…</li>
   </ul>
-  <h2 class="td-partie">★ Pour aller plus loin</h2>
-  <p>Tu as fini la feuille : bravo. Ces exercices sont en plus, marqués ★. Tu peux t'arrêter avant ; ils ne comptent pas contre toi.</p>
+  <section class="td-aller-plus-loin">
+  <h2 class="td-partie">Pour aller plus loin</h2>
+  <p class="td-loin-note">Tu as fini la feuille : bravo. Ces exercices sont en plus : tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
   <div class="td-cote-a-cote" data-proportions="1/3">
     <div class="td-col">
       <figure class="td-schema"><!--arbre:f2-r2--><svg class="td-arbre" viewBox="0 0 216 156" width="216" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 112.0L90.0 124.0"/><path d="M54.0 72.0L18.0 84.0"/><path d="M54.0 72.0L126.0 84.0"/><path d="M162.0 32.0L54.0 44.0"/><path d="M162.0 32.0L198.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="90.0" cy="138.0" r="14"/><circle cx="126.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="198.0" cy="58.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="90.0" y="143.0" font-size="14">4</text><text x="126.0" y="103.0" font-size="14">5</text><text x="54.0" y="63.0" font-size="14">3</text><text x="198.0" y="63.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
-        <section class="td-q" data-bonus data-type="courte" id="q8b" data-reponse="201" data-unite="appels|appel">
+        <section class="td-q" data-type="courte" id="q8b" data-reponse="201" data-unite="appels|appel">
           <p class="td-consigne">Combien d'appels de <code>taille</code> pour un arbre de 100 nœuds ?</p>
           <p class="td-retour" data-si="100">Il y a aussi les appels sur les arbres vides : combien sont-ils ?</p>
           <p class="td-retour" data-si="200">Compare avec l'arbre 7 : 6 nœuds et 7 arbres vides. Avec 100 nœuds, combien d'arbres vides ?</p>
           <div class="td-correction"><p>100 appels sur les nœuds et 101 sur les arbres vides : <b>201</b> (2n + 1).</p></div>
         </section>
-      <section class="td-q" data-bonus data-type="courte" id="q12c" data-reponse="29">
+      <section class="td-q" data-type="courte" id="q12c" data-reponse="29">
         <p class="td-consigne">Que renvoie <code>somme</code> pour l'arbre 7 (7, 3, 9, 1, 5, 4) ?</p>
         <p class="td-retour" data-si="6">6, c'est le nombre de nœuds : <code>somme</code> additionne les valeurs.</p>
         <div class="td-correction"><p>7 + 3 + 9 + 1 + 5 + 4 = <b>29</b>.</p></div>
       </section>
-      <section class="td-q" data-bonus data-type="courte" id="q10b" data-reponse="5" data-unite="appels|appel">
+      <section class="td-q" data-type="courte" id="q10b" data-reponse="5" data-unite="appels|appel">
         <p class="td-consigne">Pour l'arbre des automatismes, combien d'appels de <code>mystere</code>, premier appel compris ?</p>
         <p class="td-retour" data-si="11">La méthode n'est jamais appelée sur <code>None</code> : compte seulement les nœuds.</p>
         <div class="td-correction"><p><b>5</b> : un appel par nœud, aucun sur un arbre vide (on teste les enfants avant d'appeler). <code>taille</code> en ferait 11.</p></div>
@@ -384,7 +385,7 @@ print(nb_feuilles(arbre7))</pre>
   </div>
   <div class="td-cote-a-cote" data-proportions="2/3">
     <div class="td-col">
-      <section class="td-q" data-bonus data-type="sortie" id="q12a">
+      <section class="td-q" data-type="sortie" id="q12a">
         <p class="td-consigne">Cette fonction <code>taille</code> a une erreur dans son cas de base. Qu'affiche ce programme ?</p>
         <pre class="td-code" data-numeros="non">
 def taille(a):
@@ -402,7 +403,7 @@ print(taille(a))</pre>
     </div>
     <div class="td-col">
       <figure class="td-schema"><!--arbre:f2-trace--><svg class="td-arbre" viewBox="0 0 108 86" width="108" height="86" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L90.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">3</text><text x="90.0" y="73.0" font-size="14">8</text><text x="54.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code>.</figcaption></figure>
-      <section class="td-q" data-bonus data-type="courte" id="q12a2" data-reponse="4" data-unite="arbres vides|arbre vide|None">
+      <section class="td-q" data-type="courte" id="q12a2" data-reponse="4" data-unite="arbres vides|arbre vide|None">
         <p class="td-consigne">Combien d'arbres vides sous <code>a</code> ?</p>
         <p class="td-retour" data-si="2">Chaque feuille a deux arbres vides sous elle.</p>
         <div class="td-correction"><p><b>4</b> : deux sous 3, deux sous 8. Chacun compte ici pour 1 : 3 + 4 = 7.</p></div>
@@ -426,12 +427,12 @@ def positifs(a):
       <p>Trois cas, dans l'ordre : l'arbre vide (rien à vérifier : vrai) ; la racine (négative ou nulle : faux, inutile d'aller plus loin) ; sinon, le sous-arbre gauche <b>et</b> le sous-arbre droit doivent être positifs tous les deux : <code>and</code>.</p>
     </div>
   </div>
-<section class="td-q" data-bonus data-type="courte" id="q13b" data-reponse="False|faux">
+<section class="td-q" data-type="courte" id="q13b" data-reponse="False|faux">
   <p class="td-consigne">Que renvoie <code>positifs(Noeud(4, Noeud(-2)))</code> ?</p>
   <p class="td-retour" data-si="True|vrai">La racine 4 est positive, mais regarde ses sous-arbres : sont-ils tous positifs ?</p>
   <div class="td-correction"><p><b><code>False</code></b> : la racine 4 passe, mais le sous-arbre gauche renvoie <code>False</code> (−2 ≤ 0), donc le <code>and</code> aussi.</p></div>
 </section>
-<section class="td-q" data-bonus data-type="code" id="q14" data-fichier="appartient.py" data-lignes="6">
+<section class="td-q" data-type="code" id="q14" data-fichier="appartient.py" data-lignes="7">
   <p class="td-consigne">À ton tour : écris la fonction récursive <code>appartient(a, v)</code>, qui renvoie <code>True</code> si la valeur <code>v</code> est dans l'arbre <code>a</code>, et <code>False</code> sinon.</p>
   <pre class="td-depart">
 def appartient(a, v):
@@ -467,10 +468,11 @@ print(appartient(arbre7, 4), appartient(arbre7, 8))</pre>
     <p>Trois cas : l'arbre vide (faux), la racine (vrai), sinon l'un <b>ou</b> l'autre sous-arbre. Dans un arbre quelconque, il faut regarder les deux côtés ; dans un ABR (feuille ABR 2), un seul suffira.</p>
   </div>
 </section>
-  <section class="td-q" data-bonus data-type="courte" id="q14c" data-reponse="13" data-unite="appels|appel">
+  <section class="td-q" data-type="courte" id="q14c" data-reponse="13" data-unite="appels|appel">
     <p class="td-consigne">Combien d'appels fait <code>appartient(arbre7, 8)</code>, premier appel compris ?</p>
     <p class="td-retour" data-si="6">8 n'est pas dans l'arbre : la fonction regarde aussi chaque arbre vide.</p>
     <div class="td-correction"><p>8 est absente : tout l'arbre est visité, 6 nœuds et 7 arbres vides, <b>13</b> appels.</p></div>
+  </section>
   </section>
 
   <p class="td-ecran-seul"><b>Suite :</b> <a href="feuille-3.html">feuille 3, parcourir un arbre</a>.</p>
