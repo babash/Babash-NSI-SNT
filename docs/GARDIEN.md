@@ -60,7 +60,13 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Le moteur du 1er décembre 2026
   (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
   lignes pour une réponse longue) : les PDF figés n'ont pas été régénérés (plus de 10 auraient changé ; la liste
-  est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Quand seul l'en-tête d'une page change
+  (un nombre de questions faux, T212), le PDF figé se refait avec le moteur qui l'a fait : une copie de `0b44455`, où
+  l'on pose la page corrigée, puis `charte/imprimer-td.py` de cette copie ; le PDF ne diffère alors du précédent que
+  par l'en-tête (comparé au pixel près, page par page). `imprimer-td.py` sert la page en local : un lien relatif de la
+  feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
+  1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
+  inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand

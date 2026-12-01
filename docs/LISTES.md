@@ -17,6 +17,14 @@ sur le site.
   titre est celui du programme) ou porte un titre libre (« Préparer le bac », « Sites
   ressources »…). Le sommaire de gauche et l'adresse (`…/nsi-premiere/#types-construits`) en
   viennent.
+- **Les ressources de l'enseignant d'abord** (décision de l'enseignant du 25 novembre 2026). Une
+  ressource externe (dont la fiche n'a pas l'origine « Ma création » : un autre site, un·e
+  collègue, une institution, la communauté) n'est pas mise en avant : dans un thème, elle vient
+  après les ressources de l'enseignant, le plus souvent dans une sous-section « Ailleurs sur le
+  web » en fin de thème, et elle reste dans la bibliothèque. Exceptions, chacune à son niveau
+  seulement : Compute-it en SNT, Algoréa en NSI Première, Terminus et CyberCase en NSI Terminale.
+  Les sections hors programme faites de ressources externes (« Bureautique », « Sites
+  ressources ») viennent après les thèmes du programme.
 - **La ligne « Au programme »** sous une section : les contenus du programme pour un thème
   officiel (en SNT et en NSI). Pour une section libre, ce sont les titres de ses sous-sections qui
   n'ont pas encore de ressource, comme les trois lignes de « Orientation » en Professeur principal.

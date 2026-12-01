@@ -86,9 +86,11 @@ publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 ```
 donnees/
   README.md                     le format en détail, pour l'enseignant et pour les agents
-  ressources/<id>.json          une fiche par ressource : 235 fiches (236 créées, puis une retirée le
+  ressources/<id>.json          une fiche par ressource : 236 fiches (237 créées, dont une retirée le
                                 1er décembre 2026 à la demande de l'enseignant : « Sujets du bac 2023
-                                en LaTeX (eval-nsi) », dont l'adresse ne répondait plus).
+                                en LaTeX (eval-nsi) », dont l'adresse ne répondait plus ; la dernière
+                                créée, le même jour, est ZType, le jeu de frappe au clavier, exception
+                                de mise en avant en seconde, pas encore dans l'onglet SNT).
                                 Les 174 premières : 82 pour les 90 entrées des
                                 listes (une ressource placée dans deux rubriques n'a qu'une fiche),
                                 8 pour des fichiers récupérés des conversations de l'enseignant,
@@ -101,7 +103,9 @@ donnees/
                                 séances tirés d'une archive de cours de l'enseignant (dont 3 séances
                                 de SNT faites avec Johanne Bakalara), 10 pour les fiches de révision
                                 que la refonte de FichesNSI a ajoutées (22 fiches en tout sur ce site ;
-                                les 10 nouvelles sont dans la bibliothèque, pas encore dans les onglets)
+                                les 10 nouvelles sont dans la bibliothèque ; depuis le 1er décembre
+                                2026, celle des arbres binaires de recherche est aussi dans l'onglet
+                                NSI Terminale, les 9 autres pas encore)
                                 et 1 pour le cours-quiz « Piles et files » de QuizzNSI (dans son propre
                                 dépôt, et dans l'onglet NSI Terminale depuis le 19 novembre 2026).
                                 Depuis, 48 de plus : les trois contrôles de notions de terminale
@@ -149,9 +153,12 @@ Pour l'instant, on ne cache rien : tous les documents sont visibles de l'extéri
 élèves, et l'enseignant réglera lui-même la visibilité, à la main (consigne du 12 novembre 2026).
 La fiche signale aussi si la ressource collecte des données d'élèves (`donnees_eleves`).
 Elle crédite ses auteurs et autrices (`auteurs`, `credits`) ; une ressource reprise et
-modifiée crédite toute la chaîne. Par exemple, la fiche de CyberCase cite Etienne Clave
-(exomorphisme.fr, lycée de Sada), l'idée de Marion Dufour, le moteur SQL Noir de Hristo
-Bogoev, puis la reprise par Babash - NSI Tani Malandi.
+modifiée crédite toute la chaîne. Par exemple, la fiche de la version notebook (Capytale) de
+SQL Murder Mystery cite le jeu de Joon Park et Cathy He (Knight Lab, Northwestern University),
+son adaptation pour le Web par Joe Germuska, son adaptation en notebook par Germain Becker,
+puis la copie hébergée sur ce site. Une ressource externe à laquelle l'enseignant n'a pas
+participé est créditée à son site d'origine, sans « reprise » : CyberCase est d'Etienne Clave
+(exomorphisme.fr), et s'inspire de The SQL Murder Mystery de Joon Park et Cathy He.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec
