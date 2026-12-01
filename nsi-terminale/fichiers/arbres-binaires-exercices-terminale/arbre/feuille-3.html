@@ -87,6 +87,7 @@ def prefixe(a):
   </section>
   <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
     <p class="td-consigne">Sa taille ?</p>
+    <p class="td-aide">La taille compte tous les nœuds, feuilles et racine comprises.</p>
     <div class="td-correction"><p><b>6</b> nœuds.</p></div>
   </section>
   <section class="td-q" data-type="courte" id="q3" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
@@ -387,17 +388,20 @@ TypeError: can only concatenate list (not "str") to list</pre>
       <p><b>Un calcul</b> se range dans un arbre : les opérations aux nœuds, les nombres aux feuilles. Ses parcours donnent trois écritures du calcul.</p>
       <figure class="td-schema"><!--arbre:f3-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
       <div class="td-automatismes">
-        <section class="td-q" data-type="courte" id="q9e" data-comparer="liste" data-reponse="2 + 3 × 4|2 + 3 * 4|2 + 3 x 4">
+        <section class="td-q" data-type="courte" id="q9e" data-reponse="2 + 3 × 4|2+3×4|2 + 3 * 4|2+3*4|2 + 3 x 4|2+3x4">
           <p class="td-consigne">Son parcours infixe ?</p>
-          <p class="td-retour" data-si="× + 2 3 4|* + 2 3 4">C'est le préfixe. En infixe, la racine × vient après tout le sous-arbre gauche.</p>
+          <p class="td-retour" data-si="× + 2 3 4|* + 2 3 4|x + 2 3 4|×+234|*+234">C'est le préfixe. En infixe, la racine × vient après tout le sous-arbre gauche.</p>
+          <p class="td-retour" data-si="(2 + 3) × 4|(2+3)×4|(2 + 3) * 4|(2+3)*4|(2 + 3) x 4|(2+3)x4">Un parcours écrit-il des parenthèses ? Il n'écrit que les valeurs des nœuds, dans l'ordre où il les lit.</p>
           <div class="td-correction"><p><b>2 + 3 × 4</b> : le calcul sans ses parenthèses. L'infixe perd l'ordre des opérations.</p></div>
         </section>
         <section class="td-q" data-type="courte" id="q9f" data-comparer="liste" data-reponse="× + 2 3 4|* + 2 3 4|x + 2 3 4">
           <p class="td-consigne">Son parcours préfixe ?</p>
+          <p class="td-aide">Le préfixe écrit la racine d'abord : quelle opération est à la racine ?</p>
           <div class="td-correction"><p><b>× + 2 3 4</b> : l'opération d'abord, puis ce qu'elle combine.</p></div>
         </section>
         <section class="td-q" data-type="courte" id="q9g" data-comparer="liste" data-reponse="2 3 + 4 ×|2 3 + 4 *|2 3 + 4 x">
           <p class="td-consigne">Son parcours suffixe ?</p>
+          <p class="td-aide">Le suffixe écrit la racine en dernier : par quoi le parcours finit-il ?</p>
           <div class="td-correction"><p><b>2 3 + 4 ×</b> : on lit les nombres, puis l'opération. C'est l'ordre des touches de certaines calculatrices : 2, 3, +, donne 5 ; 4, ×, donne 20.</p></div>
         </section>
       </div>
