@@ -1,0 +1,150 @@
+{
+  "$schema": "../schema/ressource.schema.json",
+  "id": "voyage-courant-programmation",
+  "titre": "Le voyage : du courant électrique à la programmation",
+  "accroche": "On suit le 5 + 3 de Soa, du doigt jusqu'à l'écran : un voyage en ligne, en trois escales, des transistors jusqu'à Python.",
+  "resume": "Ressource en ligne de première NSI, en mode découverte : trois escales d'une séance courte (transistors et bits ; portes logiques ; von Neumann). Escale 1 en ligne : le transistor, 2 puissance n, l'octet lu comme un nombre, une lettre, un gris, en hexadécimal.",
+  "presentation": "Un voyage en trois escales, une par séance courte, qui suit le calcul 5 + 3 tapé par Soa sur son téléphone, de son doigt jusqu'à l'écran. Chaque escale : un court récit, une chose à manipuler dans la page, une activité de classe sans machine (décrite pour l'enseignant·e en bas de page), une vidéo, l'encadré « Ce qu'il faut savoir pour le bac » et des anecdotes « Tu l'as déjà vu ».\n**Escale 1, « Il n'y a que des interrupteurs »** (55 minutes environ) : on bascule une rangée de 1 à 8 interrupteurs et on découvre 2 puissance n avant qu'on le dise ; on lit le même octet comme un nombre, une lettre (table ASCII), un niveau de gris et en hexadécimal ; l'histoire du tube à vide, du transistor de 1947 et du circuit intégré, avec un schéma du transistor comme interrupteur commandé ; conversions binaire, décimal, hexadécimal avec un exemple résolu ; 15 questions corrigées dans la page, avec l'échelle d'aide des TD en ligne ; anecdotes « quand les bits manquent » (le compteur de vues de 2014, le niveau 256 d'un jeu d'arcade, le bug de 2038).\nEscales 2 (portes logiques, l'additionneur) et 3 (von Neumann, adresses, registres, une ligne Python lue en instructions du processeur, la machine de Turing) : à venir.\nRien à installer, aucun compte, rien n'est envoyé. Chaque nombre affiché est calculé par le script `source/calculs.py`.",
+  "objectif": "Comprendre qu'une machine n'a que des interrupteurs (des transistors) et qu'elle écrit nombres, lettres et couleurs en bits ; savoir passer du binaire au décimal et à l'hexadécimal.",
+  "criteres_reussite": [
+    "Je sais dire avec mes mots ce qu'est un transistor : un interrupteur commandé par un courant.",
+    "Je sais dire combien de valeurs on écrit avec n bits, et pourquoi.",
+    "Je sais passer d'un octet écrit en binaire au décimal et à l'hexadécimal.",
+    "Je sais écrire en binaire un entier de 0 à 255."
+  ],
+  "enseignements": [
+    "nsi"
+  ],
+  "niveaux": [
+    "premiere"
+  ],
+  "programme": [
+    "nsi-1re-2019.types-de-base.entiers-base-b",
+    "nsi-1re-2019.types-de-base.texte",
+    "nsi-1re-2019.histoire.evenements-cles"
+  ],
+  "types": [
+    "cours",
+    "activite-debranchee"
+  ],
+  "usages": [
+    "en-ligne",
+    "sur-telephone",
+    "a-projeter",
+    "en-groupe",
+    "debranche",
+    "en-autonomie",
+    "sans-installation"
+  ],
+  "origine": "ma-creation",
+  "auteurs": [
+    {
+      "nom": "Babash - NSI Tani Malandi",
+      "role": "auteur"
+    }
+  ],
+  "licence": "CC BY-SA 4.0 (contenu) ; MIT (code)",
+  "credits": "Pages produites avec l'aide de l'IA (Claude). Faits historiques vérifiés sur les sources listées dans source/LISEZMOI.md. Vidéo de l'escale 1 : Crash Course Computer Science (PBS Digital Studios), lien externe.",
+  "duree": "3 séances courtes (escale 1 : 55 minutes environ)",
+  "notions": {
+    "travaillees": [
+      "donnees.binaire",
+      "donnees.texte",
+      "donnees.image.couleur",
+      "histoire.machines"
+    ]
+  },
+  "mots_cles": [
+    "transistor",
+    "tube à vide",
+    "circuit intégré",
+    "bit",
+    "octet",
+    "binaire",
+    "hexadécimal",
+    "ASCII",
+    "niveau de gris",
+    "puissance de 2",
+    "débordement",
+    "voyage",
+    "NSI première"
+  ],
+  "liees": [
+    {
+      "ressource": "quizznsi-binaire",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "fiche-binaire-hexadecimal",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "binaire-hexadecimal-logique-premiere",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "qcm-nsi1-bases-2-et-16",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "timeline-histoire-informatique",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "introduction-debranchee-binaire",
+      "relation": "voir-aussi"
+    }
+  ],
+  "donnees_eleves": {
+    "collecte": false
+  },
+  "statut": "brouillon",
+  "dates": {
+    "ajout": "2026-12-01"
+  },
+  "notes": [
+    {
+      "date": "2026-12-01",
+      "texte": "T223 : cadrage et pilote (escale 1 seule). Les escales 2 et 3 sont marquées « à venir » sur la page d'accueil du voyage, sans date. À montrer à l'enseignant avant la suite."
+    }
+  ],
+  "documents": [
+    {
+      "role": "page",
+      "titre": "Le voyage : la page d'accueil et ses trois escales",
+      "fichier": "nsi-premiere/fichiers/voyage-courant-programmation/index.html",
+      "principal": true,
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "page",
+      "titre": "Escale 1 : il n'y a que des interrupteurs (en ligne, auto-corrective, 55 minutes)",
+      "fichier": "nsi-premiere/fichiers/voyage-courant-programmation/escale-1.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "video",
+      "titre": "Vidéo de l'escale 1 : « Electronic Computing », Crash Course Computer Science (en anglais, 10 min 44 s)",
+      "url": "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "code-source",
+      "titre": "Code source",
+      "url": "https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-premiere/fichiers/voyage-courant-programmation",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    }
+  ]
+}

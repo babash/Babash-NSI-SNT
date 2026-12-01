@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-appli="voyage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage, du courant à la programmation – NSI première</title>
+<meta name="description" content="Première NSI : un voyage en trois escales, du courant électrique à la programmation. On suit le 5 + 3 de Soa, du doigt jusqu'à l'écran.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0C14" media="(prefers-color-scheme: dark)">
+<script>/* le choix Auto / Clair / Obscur du site (clé « theme »), appliqué avant l'affichage */try{var m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/signal-commun.css">
+<link rel="stylesheet" href="../../../assets/applis.css">
+<link rel="stylesheet" href="voyage.css">
+</head>
+<body class="ap">
+<a class="ap-vh" href="#contenu">Aller au contenu</a>
+<header class="ap-barre">
+  <a class="ap-logo" href="./">Le <b>voyage</b></a><span class="ap-lieu">Du courant à la programmation · NSI première</span><span class="ap-espace"></span>
+  <div class="vy-mode" role="group" aria-label="Affichage"><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="" title="Suivre le réglage de l'appareil">Auto</button><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="light">Clair</button><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="dark">Obscur</button></div>
+</header>
+<div class="ap-touche" aria-hidden="true"></div>
+
+<main id="contenu" class="vy-page">
+  <p class="vy-surtitre">NSI première · trois escales</p>
+  <h1 class="vy-titre">Du courant électrique à la programmation</h1>
+  <p class="vy-chapo">Soa tape 5 + 3 sur son téléphone et appuie sur =. Le 8 s'affiche avant qu'elle ait levé le doigt. Pourtant, dans le téléphone, il n'y a que du silicium et du courant. Qui a compté&#xA0;?</p>
+  <p>Ce voyage suit le 5 + 3 de Soa, de son doigt jusqu'à l'écran. On descend la chaîne, de ce que tu écris jusqu'au courant, puis on la remonte&#xA0;:</p>
+  <ol class="vy-chaine" aria-label="La chaîne du voyage">
+    <li>Python<small>ce que tu écris</small></li>
+    <li>Instructions<small>du processeur</small></li>
+    <li>Portes<small>logiques</small></li>
+    <li>Transistors et bits<small>le courant</small></li>
+  </ol>
+
+  <h2>Les trois escales</h2>
+  <ol class="vy-escales">
+    <li class="vy-escale vy-ouverte">
+      <span class="ap-puce">Escale 1</span>
+      <h3>Il n'y a que des interrupteurs</h3>
+      <p>Le transistor, le bit, 2<sup><i>n</i></sup>&#xA0;; un octet lu comme un nombre, une lettre, un gris, en hexadécimal.</p>
+      <a class="ap-bt ap-bt-principal" href="escale-1.html">Partir</a>
+    </li>
+    <li class="vy-escale vy-avenir">
+      <span class="ap-puce">Escale 2 · à venir</span>
+      <h3>Trois interrupteurs qui décident</h3>
+      <p>Les portes logiques, les tables de vérité, et le circuit qui additionne 5 et&#xA0;3.</p>
+    </li>
+    <li class="vy-escale vy-avenir">
+      <span class="ap-puce">Escale 3 · à venir</span>
+      <h3>Qui donne les ordres&#xA0;?</h3>
+      <p>Le modèle de von Neumann, la mémoire et ses adresses, les registres&#xA0;; la ligne Python <code>resultat = 5 + 3</code> en instructions du processeur&#xA0;; et, pour finir, la machine de Turing.</p>
+    </li>
+  </ol>
+  <p>Chaque escale tient en une séance courte&#xA0;: un récit, une chose à manipuler, une activité en classe sans machine, une vidéo, l'essentiel pour le bac et quelques anecdotes. Rien à installer, aucun compte&#xA0;: les réponses sont corrigées sur ton appareil et ne sont envoyées nulle part.</p>
+
+  <details class="vy-prof">
+    <summary>Pour l'enseignant·e</summary>
+    <div>
+      <p>Trois séances courtes, «&#xA0;en mode découverte&#xA0;»&#xA0;: on manipule et on prévoit d'abord, le point de cours vient ensuite. Le déroulé de chaque séance et son activité debout sont en bas de la page de l'escale.</p>
+      <p>Pour la trace écrite et l'entraînement, le voyage renvoie aux ressources déjà sur le site&#xA0;: la <a href="https://babash.github.io/fiches-nsi/fiches/binaire/">fiche de révision du binaire</a>, le <a href="https://babash.github.io/quizz-nsi/animer.html?cours=binaire">cours-quiz «&#xA0;Binaire et hexadécimal&#xA0;»</a>, les <a href="../binaire-hexadecimal-logique-premiere/exercices-conversions/index.html">exercices de conversions</a> et la <a href="https://babash.github.io/timeline-nsi/">Timeline de l'histoire de l'informatique</a>.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="vy-pied">Le voyage, du courant à la programmation · Babash&#xA0;-&#xA0;NSI Tani Malandi · contenu <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a> · code <a href="https://opensource.org/license/mit" rel="license">MIT</a> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-premiere/fichiers/voyage-courant-programmation">Code source sur GitHub</a> · conçu avec l'aide de l'IA · <a href="../../../">Ressources NSI et SNT</a></footer>
+<script src="voyage.js"></script>
+</body>
+</html>

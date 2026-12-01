@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr" data-appli="voyage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escale 1&#xA0;: il n'y a que des interrupteurs – Le voyage, du courant à la programmation</title>
+<meta name="description" content="Première NSI, escale 1 du voyage « Du courant électrique à la programmation » : le transistor, le bit, 2 puissance n, l'octet lu comme un nombre, une lettre, un gris et en hexadécimal.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0C14" media="(prefers-color-scheme: dark)">
+<script>/* le choix Auto / Clair / Obscur du site (clé « theme »), appliqué avant l'affichage */try{var m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<!-- Le style vient du site (une seule source) : la palette, puis le socle des applications, puis la touche du voyage. -->
+<link rel="stylesheet" href="../../../assets/signal-commun.css">
+<link rel="stylesheet" href="../../../assets/applis.css">
+<link rel="stylesheet" href="voyage.css">
+</head>
+<body class="ap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="vy-trame" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--td-trait-fort);stroke-width:1"/></pattern>
+</defs></svg>
+<a class="ap-vh" href="#contenu">Aller au contenu</a>
+<header class="ap-barre">
+  <a class="ap-logo" href="./">Le <b>voyage</b></a><span class="ap-lieu">Du courant à la programmation · NSI première</span><span class="ap-espace"></span>
+  <div class="vy-mode" role="group" aria-label="Affichage"><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="" title="Suivre le réglage de l'appareil">Auto</button><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="light">Clair</button><button type="button" class="ap-bt ap-bt-mini" data-theme-choix="dark">Obscur</button></div>
+</header>
+<div class="ap-touche" aria-hidden="true"></div>
+
+<main id="contenu" class="vy-page">
+  <p class="vy-ariane"><a href="./">Le voyage</a> › Escale 1 sur 3</p>
+  <p class="vy-surtitre">Escale 1 · environ 55 minutes</p>
+  <h1 class="vy-titre">Il n'y a que des interrupteurs</h1>
+
+  <ol class="vy-chaine" aria-label="La chaîne du voyage, de ce que tu écris à ce qui se passe dans la puce">
+    <li>Python<small>ce que tu écris</small></li>
+    <li>Instructions<small>du processeur</small></li>
+    <li>Portes<small>logiques</small></li>
+    <li class="vy-ici" aria-current="step">Transistors et bits<small>tu es ici</small></li>
+  </ol>
+
+  <div class="vy-objectif">
+    <p><b>Objectif&#xA0;:</b> comprendre comment une machine qui n'a que des interrupteurs écrit un nombre, une lettre ou une couleur&#xA0;; savoir passer du binaire au décimal et à l'hexadécimal.</p>
+  </div>
+
+  <h2 id="recit"><span class="vy-num">1</span>Soir de délestage</h2>
+  <div class="vy-recit">
+    <p>19 h. Délestage&#xA0;: tout le quartier s'éteint d'un coup. Soa allume la lampe de son téléphone. Pour patienter, elle ouvre la calculatrice et tape 5 + 3, puis =. Le 8 s'affiche avant qu'elle ait levé le doigt.</p>
+    <p>Son cousin Anli se moque&#xA0;: «&#xA0;Ton téléphone ne sait même pas ce qu'est un 8.&#xA0;»</p>
+    <p>Il a raison. Dans la puce du téléphone, il n'y a ni chiffres ni doigts. Il n'y a que du courant, qui passe ou qui ne passe pas. Comme l'interrupteur de la salle de classe&#xA0;: allumé ou éteint, rien d'autre.</p>
+    <p class="vy-question-fil">Alors comment un téléphone écrit-il un 8&#xA0;? Et une lettre, une photo&#xA0;?</p>
+  </div>
+  <p>Le voyage suit le 5 + 3 de Soa, de son doigt jusqu'à l'écran. Première escale&#xA0;: tout au fond, là où il n'y a que des interrupteurs.</p>
+
+  <h2 id="messages"><span class="vy-num">2</span>Combien de messages&#xA0;?</h2>
+  <p>Un interrupteur dit 1 (allumé) ou 0 (éteint). Avec une rangée d'interrupteurs, on forme un <b>message</b>, comme <span class="vy-bin">101</span>. Touche les interrupteurs pour les basculer (au clavier&#xA0;: Tab, puis Espace).</p>
+
+  <div class="vy-atelier">
+  <div class="vy-banc" data-banc="messages" data-depart="1">
+    <div class="vy-reglage">
+      <span id="vy-nb-label">Interrupteurs&#xA0;:</span>
+      <button type="button" class="ap-bt" data-pas="-1" aria-label="Un interrupteur de moins">−</button>
+      <output aria-labelledby="vy-nb-label" aria-live="polite">1</output>
+      <button type="button" class="ap-bt" data-pas="1" aria-label="Un interrupteur de plus">+</button>
+    </div>
+    <div class="vy-rangee" role="group" aria-label="La rangée d'interrupteurs"></div>
+    <div class="vy-ecran">
+      <p>Message&#xA0;: <span class="vy-message" aria-live="polite"></span></p>
+      <p>Messages différents déjà formés&#xA0;: <b class="vy-compte">0</b></p>
+      <ul class="vy-trouves" aria-label="Les messages déjà formés"></ul>
+      <p class="vy-note-liste vy-petit" hidden>Au-delà de 4 interrupteurs, la liste devient trop longue&#xA0;: seul le nombre est gardé.</p>
+    </div>
+    <div class="vy-actions"><button type="button" class="ap-bt ap-bt-mini" data-action="oublier">Tout éteindre et recommencer le compte</button></div>
+  </div>
+
+  <div class="vy-questions">
+  <section class="vy-q" id="q1" data-type="nombre" data-reponse="2" aria-labelledby="q1-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q1</span><div class="vy-q-enonce" id="q1-t"><p>Avec <b>1</b> interrupteur, combien de messages différents peut-on former&#xA0;?</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q1-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden><p class="vy-pouce" tabindex="-1" hidden>Bascule l'interrupteur plusieurs fois. Combien de positions différentes vois-tu&#xA0;?</p></div>
+    <div class="vy-correction" tabindex="-1" hidden><p>2 messages&#xA0;: 0 (éteint) et 1 (allumé).</p></div>
+  </section>
+
+  <section class="vy-q" id="q2" data-type="nombre" data-reponse="4" aria-labelledby="q2-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q2</span><div class="vy-q-enonce" id="q2-t"><p>Passe à <b>2</b> interrupteurs. Combien de messages différents&#xA0;?</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q2-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="3" tabindex="-1" hidden>As-tu compté le message où tout est éteint&#xA0;? C'est aussi un message.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Essaie toutes les positions&#xA0;: la liste sous la rangée note chaque nouveau message. Quand elle ne grandit plus, compte.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>4 messages&#xA0;: <span class="vy-bin">00</span>, <span class="vy-bin">01</span>, <span class="vy-bin">10</span> et <span class="vy-bin">11</span>.</p></div>
+  </section>
+
+  <section class="vy-q" id="q3" data-type="nombre" data-reponse="8" aria-labelledby="q3-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q3</span><div class="vy-q-enonce" id="q3-t"><p><b>Prévois d'abord</b>, sans toucher&#xA0;: avec <b>3</b> interrupteurs, combien de messages&#xA0;? Vérifie ensuite sur la rangée.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q3-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="6" tabindex="-1" hidden>As-tu fait 2 × 3&#xA0;? Ajouter un interrupteur n'ajoute pas seulement 2 messages. Reprends les messages de 2 interrupteurs&#xA0;: que devient chacun quand on en ajoute un troisième&#xA0;?</p>
+      <p class="vy-si" data-si="9" tabindex="-1" hidden>As-tu fait 3 × 3&#xA0;? Un interrupteur n'a que 2 positions, pas 3.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Prends un message de 2 interrupteurs, par exemple <span class="vy-bin">01</span>. Le troisième interrupteur peut être éteint ou allumé&#xA0;: combien de messages de 3 interrupteurs commencent par <span class="vy-bin">01</span>&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>8 messages&#xA0;: <span class="vy-bin">000</span>, <span class="vy-bin">001</span>, <span class="vy-bin">010</span>, <span class="vy-bin">011</span>, <span class="vy-bin">100</span>, <span class="vy-bin">101</span>, <span class="vy-bin">110</span>, <span class="vy-bin">111</span>. Chaque message de 2 interrupteurs en donne deux&#xA0;: 2 × 2 × 2 = 8.</p></div>
+  </section>
+
+  <section class="vy-q" id="q4" data-type="choix" data-reponse="c" aria-labelledby="q4-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q4</span><div class="vy-q-enonce" id="q4-t"><p>Quand on ajoute un interrupteur à la rangée, le nombre de messages…</p></div></div>
+    <div class="vy-choix" role="radiogroup" aria-labelledby="q4-t">
+      <label><input type="radio" name="q4" value="a"> augmente de 2.</label>
+      <label><input type="radio" name="q4" value="b"> augmente de 1.</label>
+      <label><input type="radio" name="q4" value="c"> est multiplié par 2.</label>
+      <label><input type="radio" name="q4" value="d"> est élevé au carré.</label>
+    </div>
+    <div class="vy-q-ligne"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="a" tabindex="-1" hidden>Vrai pour passer de 2 à 4. Mais de 4 à 8, combien de messages de plus&#xA0;?</p>
+      <p class="vy-si" data-si="b" tabindex="-1" hidden>De 1 à 2 interrupteurs, on passe de 2 à 4 messages&#xA0;: c'est plus qu'un message de plus.</p>
+      <p class="vy-si" data-si="d" tabindex="-1" hidden>2 au carré donne bien 4. Mais 4 au carré, combien cela fait-il&#xA0;? Compare avec le nombre trouvé pour 3 interrupteurs.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Écris la suite de tes réponses&#xA0;: 1 interrupteur, 2 interrupteurs, 3 interrupteurs. Par quoi passe-t-on d'un nombre au suivant&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>Il est multiplié par 2&#xA0;: chaque ancien message donne deux nouveaux messages, l'un avec le nouvel interrupteur éteint, l'autre avec le nouvel interrupteur allumé. 2, puis 4, puis 8, puis 16…</p></div>
+  </section>
+
+  <section class="vy-q" id="q5" data-type="nombre" data-reponse="256" aria-labelledby="q5-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q5</span><div class="vy-q-enonce" id="q5-t"><p>Dans une puce, les interrupteurs vont souvent par 8. Avec <b>8</b> interrupteurs, combien de messages&#xA0;? (Ici, impossible de tous les essayer&#xA0;: calcule.)</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q5-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="16" tabindex="-1" hidden>16, c'est 2 × 8. Mais on ne multiplie pas par 2 une seule fois&#xA0;: on double à chaque interrupteur.</p>
+      <p class="vy-si" data-si="64" tabindex="-1" hidden>64, c'est le nombre pour 6 interrupteurs. Combien de doublements reste-t-il&#xA0;?</p>
+      <p class="vy-si" data-si="255" tabindex="-1" hidden>As-tu compté le message où tout est éteint&#xA0;?</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Pars de tes réponses&#xA0;: 3 interrupteurs, 8 messages. Double pour 4 interrupteurs, puis pour 5, et ainsi de suite jusqu'à 8.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>256 messages&#xA0;: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256.</p></div>
+  </section>
+  </div>
+  </div>
+
+  <div class="vy-encadre vy-retenir">
+    <h3>À retenir</h3>
+    <ul>
+      <li>Un interrupteur de la puce porte un <b>bit</b>&#xA0;: 0 ou 1.</li>
+      <li>Avec <i>n</i> bits, on forme 2 × 2 × … × 2 = <b>2<sup><i>n</i></sup></b> messages différents.</li>
+      <li>Un <b>octet</b>, c'est 8 bits&#xA0;: 2<sup>8</sup> = 256 messages.</li>
+    </ul>
+  </div>
+
+  <h2 id="octet"><span class="vy-num">3</span>Un octet, quatre lectures</h2>
+  <p>Un octet n'est qu'une rangée de 8 interrupteurs. C'est le programme qui décide comment le lire&#xA0;: comme un <b>nombre</b>, une <b>lettre</b>, un <b>niveau de gris</b> d'un pixel… Sous chaque interrupteur, son <b>poids</b>&#xA0;: 1 tout à droite, puis 2, 4, 8, et ainsi de suite en doublant.</p>
+
+  <div class="vy-atelier">
+  <div class="vy-banc vy-octet" data-banc="octet">
+    <div class="vy-rangee" role="group" aria-label="Les 8 bits de l'octet, du poids 128 au poids 1"></div>
+    <div class="vy-lectures" aria-live="polite">
+      <div class="vy-lecture"><h4>En binaire</h4><div class="vy-val" data-lecture="binaire"></div><p class="vy-det">les 8 bits, en deux paquets de 4</p></div>
+      <div class="vy-lecture"><h4>Comme un nombre</h4><div class="vy-val" data-lecture="nombre"></div><p class="vy-det" data-lecture="nombre-detail"></p></div>
+      <div class="vy-lecture"><h4>Comme une lettre</h4><div class="vy-val" data-lecture="lettre"></div><p class="vy-det" data-lecture="lettre-detail"></p></div>
+      <div class="vy-lecture"><h4>Comme un gris</h4><div class="vy-gris"><span class="vy-pastille" role="img" aria-label="Le gris de cet octet"></span><div><div class="vy-val" data-lecture="gris-nom"></div><p class="vy-det" data-lecture="gris"></p></div></div><p class="vy-det">0&#xA0;: noir&#xA0;; 255&#xA0;: blanc</p></div>
+      <div class="vy-lecture" style="grid-column: 1 / -1"><h4>En hexadécimal (base 16)</h4>
+        <div class="vy-hexa"><span><small data-lecture="paquet-1"></small><b class="vy-val" data-lecture="hexa-1"></b></span><span><small data-lecture="paquet-2"></small><b class="vy-val" data-lecture="hexa-2"></b></span><span aria-hidden="true" class="vy-val">→</span><b class="vy-val" data-lecture="hexa"></b></div>
+        <p class="vy-det">un paquet de 4 bits donne un chiffre de 0 à 15&#xA0;; de 10 à 15, on écrit A, B, C, D, E, F</p></div>
+    </div>
+    <div class="vy-actions"><button type="button" class="ap-bt ap-bt-mini" data-octet="0">Tout éteindre</button></div>
+  </div>
+
+  <div class="vy-questions">
+  <section class="vy-q" id="q6" data-type="nombre" data-reponse="5" aria-labelledby="q6-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q6</span><div class="vy-q-enonce" id="q6-t"><p><b>Prévois d'abord</b>&#xA0;: quel nombre écrit l'octet <span class="vy-bin">0000 0101</span>&#xA0;? Vérifie ensuite en allumant les mêmes interrupteurs.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q6-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="101" tabindex="-1" hidden>Tu as recopié les chiffres. On demande le nombre&#xA0;: additionne les poids des bits à 1.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Sous chaque bit à 1, lis son poids sur la rangée. Que donne leur somme&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>Les bits de poids 4 et 1 sont à 1&#xA0;: 4 + 1 = 5.</p></div>
+  </section>
+
+  <section class="vy-q" id="q7" data-type="binaire" data-reponse="00000011" aria-labelledby="q7-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q7</span><div class="vy-q-enonce" id="q7-t"><p>Quel octet écrit le nombre 3&#xA0;? Écris ses 8 bits.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q7-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="00000111" tabindex="-1" hidden>Ton octet vaut 4 + 2 + 1 = 7. Un bit de trop est allumé.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Quels poids de la rangée, additionnés, font 3&#xA0;? Allume-les, et regarde la lecture «&#xA0;en binaire&#xA0;».</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">0000 0011</span>&#xA0;: 2 + 1 = 3.</p></div>
+  </section>
+
+  <section class="vy-q" id="q8" data-type="binaire" data-reponse="00001000" aria-labelledby="q8-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q8</span><div class="vy-q-enonce" id="q8-t"><p>Et le nombre 8&#xA0;? Écris ses 8 bits.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q8-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="11111111" tabindex="-1" hidden>Tu as allumé les 8 bits&#xA0;: c'est le nombre 255. Pour écrire 8, il ne faut pas 8 bits allumés.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Regarde les poids de la rangée&#xA0;: l'un d'eux vaut exactement 8.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">0000 1000</span>&#xA0;: le bit de poids 8, seul.</p></div>
+  </section>
+
+  <p>Le calcul de Soa, vu par la puce&#xA0;: <span class="vy-bin">0101 + 0011 = 1000</span>. Trois rangées d'interrupteurs, et rien d'autre. Mais qui fait l'addition&#xA0;? Réponse à l'escale 2.</p>
+
+  <section class="vy-q" id="q9" data-type="binaire" data-reponse="01000010" aria-labelledby="q9-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q9</span><div class="vy-q-enonce" id="q9-t"><p>Allume l'octet <span class="vy-bin">0100 0001</span>&#xA0;: lu comme une lettre, c'est un A. Dans la table ASCII, les lettres se suivent. Quel octet écrit la lettre B&#xA0;?</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q9-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="01000001" tabindex="-1" hidden>Cet octet-là, c'est le A. Le B vient juste après.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Lis la lecture «&#xA0;comme un nombre&#xA0;» du A. Quel nombre vient juste après&#xA0;? Cherche l'octet qui l'écrit.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>A, c'est <span class="vy-bin">0100 0001</span>&#xA0;: 65. B, c'est 66 = 64 + 2&#xA0;: <span class="vy-bin">0100 0010</span>.</p></div>
+  </section>
+
+  <section class="vy-q" id="q10" data-type="nombre" data-reponse="255" aria-labelledby="q10-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q10</span><div class="vy-q-enonce" id="q10-t"><p>Le pixel le plus clair est blanc. Quel est son niveau, c'est-à-dire le plus grand nombre qu'on écrit sur un octet&#xA0;?</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q10-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="256" tabindex="-1" hidden>Il y a bien 256 messages. Mais le premier est 0&#xA0;: quel est alors le dernier&#xA0;?</p>
+      <p class="vy-si" data-si="128" tabindex="-1" hidden>128, c'est le poids du bit de gauche, seul. Peut-on écrire plus grand en allumant d'autres bits&#xA0;?</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Quels interrupteurs faut-il allumer pour le plus grand nombre possible&#xA0;? Fais-le, et lis la lecture «&#xA0;comme un nombre&#xA0;».</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">1111 1111</span> = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Les 256 messages vont de 0 à 255.</p></div>
+  </section>
+
+  <section class="vy-q" id="q11" data-type="hexa" data-reponse="41" aria-labelledby="q11-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q11</span><div class="vy-q-enonce" id="q11-t"><p>Écris l'octet <span class="vy-bin">0100 0001</span> en hexadécimal.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="q11-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="65" tabindex="-1" hidden>65, c'est l'écriture de cet octet en base 10. En hexadécimal, on le coupe en paquets de 4 bits.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Coupe l'octet en deux paquets de 4 bits. Que vaut chaque paquet, avec les poids 8, 4, 2, 1&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">0100</span> donne 4 et <span class="vy-bin">0001</span> donne 1&#xA0;: l'octet s'écrit 41 en hexadécimal (65 en décimal, la lettre A).</p></div>
+  </section>
+  </div>
+  </div>
+
+  <h2 id="transistor"><span class="vy-num">4</span>Des lampes aux transistors</h2>
+  <p>Un interrupteur de la salle a besoin d'un doigt. Celui de la puce, non&#xA0;: c'est un <b>transistor</b>, un interrupteur <b>commandé par un courant</b>. Un courant sur sa commande, et le courant principal passe&#xA0;; plus de courant sur la commande, et il est coupé. Un transistor peut en commander d'autres&#xA0;: c'est ainsi qu'une puce travaille seule, des milliards de fois par seconde.</p>
+
+  <div class="vy-schema vy-grille-2">
+    <figure>
+      <svg viewBox="0 0 240 190" role="img" aria-labelledby="sch0-t"><title id="sch0-t">Commande à 0&#xA0;: le passage est coupé, la lampe reste éteinte.</title>
+        <text class="sch-doux" x="150" y="14" text-anchor="middle">arrivée du courant</text>
+        <path class="sch-trait" d="M150 20 V62"/>
+        <rect class="sch-boite" x="112" y="62" width="76" height="62" rx="3"/>
+        <circle class="sch-plein" cx="150" cy="76" r="3.4"/><circle class="sch-plein" cx="150" cy="110" r="3.4"/>
+        <path class="sch-trait" d="M150 76 L170 102"/>
+        <path class="sch-trait" d="M150 62 V76 M150 110 V124"/>
+        <path class="sch-fin" d="M30 93 H112"/>
+        <text class="sch-texte" x="30" y="84">commande</text>
+        <text class="sch-bit" x="14" y="101" text-anchor="middle">0</text>
+        <text class="sch-doux" x="144" y="140" text-anchor="end">transistor</text>
+        <path class="sch-trait" d="M150 124 V148"/>
+        <circle class="sch-eteint" cx="150" cy="164" r="14"/>
+        <path class="sch-fin" d="M144 168 L147 160 L150 164 L153 160 L156 168"/>
+        <text class="sch-texte" x="174" y="169">éteinte</text>
+      </svg>
+      <figcaption>Commande à <b>0</b>&#xA0;: le passage est coupé.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 240 190" role="img" aria-labelledby="sch1-t"><title id="sch1-t">Commande à 1&#xA0;: un petit courant ferme le passage, le courant traverse et la lampe s'allume.</title>
+        <path class="sch-courant" d="M150 20 V148"/>
+        <path class="sch-courant" d="M34 93 H112" style="stroke-width:4"/>
+        <text class="sch-doux" x="150" y="14" text-anchor="middle">arrivée du courant</text>
+        <path class="sch-trait" d="M150 20 V62"/>
+        <rect class="sch-boite" x="112" y="62" width="76" height="62" rx="3"/>
+        <circle class="sch-plein" cx="150" cy="76" r="3.4"/><circle class="sch-plein" cx="150" cy="110" r="3.4"/>
+        <path class="sch-trait" d="M150 76 V110"/>
+        <path class="sch-pointille" d="M116 93 H146"/>
+        <path class="sch-trait" d="M150 62 V76 M150 110 V124"/>
+        <path class="sch-fin" d="M30 93 H112"/>
+        <text class="sch-texte" x="30" y="84">commande</text>
+        <text class="sch-bit" x="14" y="101" text-anchor="middle">1</text>
+        <text class="sch-doux" x="144" y="140" text-anchor="end">transistor</text>
+        <path class="sch-trait" d="M150 124 V148"/>
+        <path class="sch-fin" d="M132.1 170.5 L125.6 172.9 M139.1 179.6 L135.1 185.3 M160.9 179.6 L164.9 185.3 M167.9 170.5 L174.4 172.9 M132.1 157.5 L125.6 155.1 M167.9 157.5 L174.4 155.1"/>
+        <circle class="sch-allume" cx="150" cy="164" r="14"/>
+        <path class="sch-fin" style="stroke:#121016" d="M144 168 L147 160 L150 164 L153 160 L156 168"/>
+        <text class="sch-texte" x="182" y="169">allumée</text>
+      </svg>
+      <figcaption>Commande à <b>1</b>&#xA0;: le courant passe.</figcaption>
+    </figure>
+  </div>
+  <p class="vy-petit">Dessin de principe. Dans un vrai transistor, rien ne bouge&#xA0;: c'est un minuscule morceau de silicium qui laisse passer le courant, ou non.</p>
+
+  <h3>Une histoire de taille</h3>
+  <p>Avant le transistor, l'interrupteur électronique était un <b>tube à vide</b>, qu'on appelait aussi une «&#xA0;lampe&#xA0;»&#xA0;: une ampoule de verre qui chauffe et finit par griller.</p>
+  <ol class="vy-frise">
+    <li><span class="vy-date">1946</span>L'ENIAC, l'un des premiers ordinateurs électroniques, remplit une grande salle avec 17&#xA0;468 tubes. Même allumé en permanence, il perd un ou deux tubes par jour. Six mathématiciennes le programment, en réglant ses câbles et ses commutateurs.</li>
+    <li><span class="vy-date">1947</span>Aux laboratoires Bell, aux États-Unis, John Bardeen, Walter Brattain et William Shockley font marcher le premier transistor (prix Nobel de physique en 1956). En 1948, près de Paris, Herbert Mataré et Heinrich Welker inventent de leur côté le «&#xA0;transistron&#xA0;».</li>
+    <li><span class="vy-date">1958</span>Jack Kilby fait marcher le premier <b>circuit intégré</b>&#xA0;: plusieurs composants sur un même petit morceau de matériau. On ne soude plus les transistors un à un.</li>
+    <li><span class="vy-date">1971</span>Le premier <b>microprocesseur</b>&#xA0;: tout un processeur sur une seule puce, avec environ 2&#xA0;300 transistors.</li>
+    <li><span class="vy-date">Aujourd'hui</span>La puce d'un téléphone récent compte plus de 15 milliards de transistors.</li>
+  </ol>
+  <p>Ces dates sont aussi sur la <a href="https://babash.github.io/timeline-nsi/">Timeline de l'histoire de l'informatique</a>.</p>
+
+  <div class="vy-encadre vy-video">
+    <span class="vy-ecran-video" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M8 5 L23 14 L8 23 Z" class="sch-trait" style="fill:var(--td-fond)"/></svg></span>
+    <div>
+      <h3 style="margin-top:0">La vidéo de l'escale</h3>
+      <p><a href="https://www.youtube.com/watch?v=LN0ucKNX0hc" rel="noopener">«&#xA0;Electronic Computing&#xA0;»</a>, Crash Course Computer Science n<sup>o</sup> 2, présentée par Carrie Anne Philbin (PBS Digital Studios, 2017). 10 min 44 s, <b>en anglais</b>&#xA0;: active les sous-titres.</p>
+      <p class="vy-petit">Des relais aux tubes à vide, puis au transistor de 1947&#xA0;: la même histoire, en images. Le lien ouvre la vidéo sur la plateforme d'origine.</p>
+    </div>
+  </div>
+
+  <h2 id="bac"><span class="vy-num">5</span>Ce qu'il faut savoir pour le bac</h2>
+  <div class="vy-encadre vy-bac">
+    <span class="vy-etiquette">Pour le bac</span>
+    <ul>
+      <li>Avec <i>n</i> bits, on écrit 2<sup><i>n</i></sup> valeurs&#xA0;: de 0 à 2<sup><i>n</i></sup>&#xA0;−&#xA0;1.</li>
+      <li>Un <b>octet</b> = 8 bits&#xA0;: de 0 à 255 en décimal, de 00 à FF en hexadécimal.</li>
+      <li>Un chiffre hexadécimal = 4 bits. Les chiffres de 10 à 15 s'écrivent A, B, C, D, E, F.</li>
+    </ul>
+    <h3>Exemple résolu</h3>
+    <div class="vy-grille-2">
+      <div>
+        <p><b>Binaire → décimal</b>&#xA0;: on additionne les poids des bits à 1.</p>
+        <div class="vy-defile"><table class="vy-table" aria-label="Les poids des bits de l'octet 1011 0010">
+          <tr><th scope="row">poids</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+          <tr><th scope="row">bit</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        </table></div>
+        <p class="vy-mono"><span class="vy-bin">1011 0010</span> = 128 + 32 + 16 + 2 = 178</p>
+      </div>
+      <div>
+        <p><b>Décimal → binaire</b>&#xA0;: on divise par 2 jusqu'à 0, puis on lit les restes <b>de bas en haut</b>.</p>
+        <table class="vy-table vy-div" aria-label="Divisions successives de 77 par 2">
+          <tr><th scope="col">division</th><th scope="col">quotient</th><th scope="col">reste</th></tr>
+          <tr><td>77 ÷ 2</td><td>38</td><td><b>1</b></td></tr>
+          <tr><td>38 ÷ 2</td><td>19</td><td><b>0</b></td></tr>
+          <tr><td>19 ÷ 2</td><td>9</td><td><b>1</b></td></tr>
+          <tr><td>9 ÷ 2</td><td>4</td><td><b>1</b></td></tr>
+          <tr><td>4 ÷ 2</td><td>2</td><td><b>0</b></td></tr>
+          <tr><td>2 ÷ 2</td><td>1</td><td><b>0</b></td></tr>
+          <tr><td>1 ÷ 2</td><td>0</td><td><b>1</b></td></tr>
+        </table>
+        <p>Restes lus de bas en haut&#xA0;: 77 = 100 1101, soit sur un octet <span class="vy-bin">0100 1101</span>.</p>
+      </div>
+    </div>
+    <p><b>Binaire ↔ hexadécimal</b>&#xA0;: on coupe en paquets de 4 bits, en partant de la droite. <span class="vy-bin">0100</span> → 4 et <span class="vy-bin">1101</span> → 13, soit D&#xA0;: 77 s'écrit <b>4D</b> en hexadécimal. Pour vérifier&#xA0;: 4 × 16 + 13 = 77.</p>
+    <p>Pour réviser&#xA0;: <a href="https://babash.github.io/fiches-nsi/fiches/binaire/">la fiche «&#xA0;L'écriture binaire et hexadécimale&#xA0;»</a> et <a href="https://babash.github.io/quizz-nsi/revision.html?cours=binaire">le cours-quiz «&#xA0;Binaire et hexadécimal&#xA0;»</a>.</p>
+  </div>
+
+  <h3>À ton tour</h3>
+  <section class="vy-q" id="q12" data-type="nombre" data-reponse="150" aria-labelledby="q12-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q12</span><div class="vy-q-enonce" id="q12-t"><p>Écris en décimal l'octet <span class="vy-bin">1001 0110</span>.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q12-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="105" tabindex="-1" hidden>As-tu lu l'octet de droite à gauche&#xA0;? Le bit de poids 128 est tout à gauche.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Écris les poids au-dessus des bits, comme dans l'exemple résolu, et additionne ceux qui sont au-dessus d'un 1.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">1001 0110</span> = 128 + 16 + 4 + 2 = 150.</p></div>
+  </section>
+
+  <section class="vy-q" id="q13" data-type="binaire" data-reponse="11001000" aria-labelledby="q13-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q13</span><div class="vy-q-enonce" id="q13-t"><p>Écris 200 en binaire, sur un octet.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q13-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="00010011" tabindex="-1" hidden>Tes restes sont lus de haut en bas. Il faut les lire de bas en haut.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Divise 200 par 2, puis le quotient par 2, jusqu'à 0, comme pour 77. Tu peux aussi chercher les plus grands poids possibles&#xA0;: 128 tient-il dans 200&#xA0;? Que reste-t-il&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>200 = 128 + 64 + 8&#xA0;: <span class="vy-bin">1100 1000</span>.</p></div>
+  </section>
+
+  <section class="vy-q" id="q14" data-type="hexa" data-reponse="C8" aria-labelledby="q14-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q14</span><div class="vy-q-enonce" id="q14-t"><p>Écris 200 en hexadécimal.</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="q14-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="128" tabindex="-1" hidden>As-tu écrit le premier paquet en décimal (12) au lieu d'un seul chiffre hexadécimal&#xA0;?</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Pars de l'écriture binaire de 200 (question 13) et coupe-la en deux paquets de 4 bits. Un paquet qui vaut plus de 9 s'écrit avec une lettre.</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p><span class="vy-bin">1100</span> → 12 → C et <span class="vy-bin">1000</span> → 8&#xA0;: 200 s'écrit C8. Pour vérifier&#xA0;: 12 × 16 + 8 = 200.</p></div>
+  </section>
+
+  <section class="vy-q" id="q15" data-type="nombre" data-reponse="1024" aria-labelledby="q15-t">
+    <div class="vy-q-tete"><span class="vy-q-num">Q15</span><div class="vy-q-enonce" id="q15-t"><p>Combien de valeurs différentes peut-on écrire avec 10 bits&#xA0;?</p></div></div>
+    <div class="vy-q-ligne"><input class="ap-champ" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="q15-t"><button type="button" class="ap-bt" data-action="verifier">Vérifier</button></div>
+    <p class="vy-retour" aria-live="polite"><span class="vy-etat"></span></p>
+    <div class="vy-boutons"><button type="button" class="ap-bt" data-action="pouce" hidden>Un coup de pouce</button><button type="button" class="ap-bt" data-action="correction" hidden>Voir la correction</button></div>
+    <div class="vy-aide" hidden>
+      <p class="vy-si" data-si="20" tabindex="-1" hidden>As-tu fait 2 × 10&#xA0;? On ne multiplie pas par 2 une seule fois&#xA0;: on double pour chaque bit.</p>
+      <p class="vy-si" data-si="1023" tabindex="-1" hidden>C'est la plus grande valeur. Mais 0 est aussi une valeur.</p>
+      <p class="vy-pouce" tabindex="-1" hidden>Avec 8 bits, 256 valeurs. Que donnent 9 bits&#xA0;? Et 10&#xA0;?</p>
+    </div>
+    <div class="vy-correction" tabindex="-1" hidden><p>2<sup>10</sup> = 1&#xA0;024 valeurs, de 0 à 1&#xA0;023.</p></div>
+  </section>
+
+  <h2 id="deja-vu"><span class="vy-num">6</span>Tu l'as déjà vu&#xA0;: quand les bits manquent</h2>
+  <p>Un nombre rangé sur <i>n</i> bits ne dépasse jamais 2<sup><i>n</i></sup>&#xA0;−&#xA0;1. S'il doit aller plus loin, il déborde&#xA0;: il repart à zéro, ou dans les négatifs.</p>
+  <div class="vy-grille-3">
+    <div class="vy-carte vy-deja">
+      <h4>Le clip qui a dépassé le compteur</h4>
+      <p>En décembre 2014, le clip «&#xA0;Gangnam Style&#xA0;» dépasse 2&#xA0;147&#xA0;483&#xA0;647 vues. C'est 2<sup>31</sup>&#xA0;−&#xA0;1&#xA0;: le plus grand nombre qu'on range sur 32 bits quand l'un d'eux sert au signe + ou −.</p>
+      <p>La plateforme vidéo annonce alors, en plaisantant, qu'elle passe son compteur à 64 bits&#xA0;: de quoi compter jusqu'à 9&#xA0;223&#xA0;372&#xA0;036&#xA0;854&#xA0;775&#xA0;807. D'après elle, le changement était déjà fait&#xA0;: le compteur n'a pas vraiment cassé.</p>
+    </div>
+    <div class="vy-carte vy-deja">
+      <h4>Le niveau 256</h4>
+      <p>Dans un célèbre jeu d'arcade de 1980, le numéro du niveau est rangé dans un octet&#xA0;: de 0 à 255.</p>
+      <p>Au niveau 256, un calcul déborde et repart à 0. La moitié droite de l'écran se remplit de symboles au hasard, et le niveau ne peut plus être fini.</p>
+    </div>
+    <div class="vy-carte vy-deja">
+      <h4>Le bug de 2038</h4>
+      <p>Beaucoup d'ordinateurs comptent le temps en secondes depuis le 1<sup>er</sup> janvier 1970, sur 32 bits avec un signe. Le compteur atteindra 2&#xA0;147&#xA0;483&#xA0;647 le 19 janvier 2038 à 3 h 14 min 7 s (heure universelle).</p>
+      <p>La seconde suivante, il repartirait dans les négatifs&#xA0;: la machine se croirait en 1901. La parade&#xA0;: compter sur 64 bits, comme le font déjà la plupart des systèmes récents.</p>
+    </div>
+  </div>
+
+  <div class="vy-encadre">
+    <h3>Je sais…</h3>
+    <ul>
+      <li>dire avec mes mots ce qu'est un transistor&#xA0;: un interrupteur commandé par un courant&#xA0;;</li>
+      <li>dire combien de valeurs on écrit avec <i>n</i> bits, et pourquoi&#xA0;;</li>
+      <li>passer d'un octet écrit en binaire au décimal et à l'hexadécimal&#xA0;;</li>
+      <li>écrire en binaire un entier de 0 à 255.</li>
+    </ul>
+  </div>
+
+  <div class="vy-suite">
+    <p><b>Fin de l'escale 1.</b> Tu sais écrire 5 et 3 avec des interrupteurs&#xA0;: <span class="vy-bin">0000 0101</span> et <span class="vy-bin">0000 0011</span>. Mais un interrupteur, seul, ne sait pas compter. Alors, qui additionne&#xA0;?</p>
+    <p>Escale 2, «&#xA0;Trois interrupteurs qui décident&#xA0;»&#xA0;: à venir. <a href="./">Retour au voyage</a>.</p>
+  </div>
+
+  <details class="vy-prof">
+    <summary>Pour l'enseignant·e&#xA0;: déroulé de la séance et activité debout</summary>
+    <div>
+      <h3>La séance (55 minutes environ)</h3>
+      <ol>
+        <li><b>5 min, projeté</b>&#xA0;: la page au tableau, section 1. Lecture du récit, puis la question «&#xA0;Comment un téléphone écrit-il un 8&#xA0;?&#xA0;»&#xA0;: on recueille les idées sans trancher.</li>
+        <li><b>10 min, debout</b>&#xA0;: l'activité «&#xA0;La rangée d'interrupteurs&#xA0;» (ci-dessous).</li>
+        <li><b>20 min, sur les postes ou les téléphones, en binôme</b>&#xA0;: sections 2 et 3, questions 1 à 11. L'un·e manipule, l'autre écrit la réponse. Mise en commun de la question 4&#xA0;: on institutionnalise 2<sup><i>n</i></sup> avec l'encadré «&#xA0;À retenir&#xA0;».</li>
+        <li><b>8 min, projeté</b>&#xA0;: section 4, le transistor (le schéma, la frise). La vidéo (10 min 44 s, en anglais) se regarde à la maison, ou en classe si le temps le permet.</li>
+        <li><b>12 min, seul·e</b>&#xA0;: l'encadré «&#xA0;Ce qu'il faut savoir pour le bac&#xA0;», puis les questions 12 à 15&#xA0;; correction collective de la question 13 (divisions au tableau).</li>
+        <li>Les anecdotes de la section 6 et le «&#xA0;Je sais…&#xA0;»&#xA0;: en fin de séance ou à la maison. Ticket de sortie possible&#xA0;: «&#xA0;Combien de messages avec 5 interrupteurs&#xA0;? Pourquoi&#xA0;?&#xA0;»</li>
+      </ol>
+      <h3>L'activité debout&#xA0;: la rangée d'interrupteurs (10 minutes)</h3>
+      <p><b>Matériel</b>&#xA0;: par îlot, quatre feuilles A4 sur lesquelles on a écrit en gros 8, 4, 2 et 1. Au tableau&#xA0;: huit feuilles, de 128 à 1, pour la démonstration de l'octet.</p>
+      <ol>
+        <li>Un·e élève se lève devant la classe&#xA0;: bras levé, c'est 1&#xA0;; bras baissé, c'est 0. «&#xA0;Combien de messages&#xA0;?&#xA0;» (2).</li>
+        <li>Un·e deuxième élève la ou le rejoint. La classe dicte toutes les positions, l'enseignant·e les écrit au tableau&#xA0;: 00, 01, 10, 11 (4). Avec un·e troisième, la classe <b>prévoit avant</b> de tout écrire (8). Avec un·e quatrième, on prévoit seulement (16)&#xA0;: qui sait dire pourquoi&#xA0;? Tout le monde se rassoit.</li>
+        <li>Dans chaque îlot de six&#xA0;: quatre élèves debout, côte à côte, tiennent les feuilles 8, 4, 2, 1 dans cet ordre (feuille levée&#xA0;: 1&#xA0;; feuille baissée&#xA0;: 0)&#xA0;; un·e scribe note, un·e meneur·se annonce. L'enseignant·e dit un nombre (5, puis 3, puis 8)&#xA0;: l'îlot lève les bonnes feuilles, le ou la scribe écrit le message (0101, 0011, 1000). Premier îlot juste&#xA0;: il montre sa rangée à la classe.</li>
+        <li>Pour finir&#xA0;: «&#xA0;5 + 3&#xA0;», que montre la rangée&#xA0;? Une seule feuille levée, celle du 8. On annonce la suite&#xA0;: dans le téléphone, chaque feuille est un transistor.</li>
+      </ol>
+      <p>Pour aller plus loin sans machine&#xA0;: l'<a href="https://www.pedagogie.ac-aix-marseille.fr/upload/docs/application/pdf/2022-06/ks_intro_binaire_debranche_el.pdf">introduction débranchée au binaire</a> (académie d'Aix-Marseille) et les cartes à points de <a href="https://interstices.info/app/uploads/2018/01/csunplugged2014-fr-comp.pdf">l'informatique sans ordinateur</a> (CS Unplugged).</p>
+      <h3>Pour s'entraîner ensuite</h3>
+      <ul>
+        <li>Le <a href="https://babash.github.io/quizz-nsi/animer.html?cours=binaire">cours-quiz «&#xA0;Binaire et hexadécimal&#xA0;»</a>, à projeter (12 questions, 20 minutes environ).</li>
+        <li>Les <a href="../binaire-hexadecimal-logique-premiere/exercices-conversions/index.html">exercices de conversions</a>, en ligne et sur papier.</li>
+        <li>Le QCM Pronote <a href="../../../qcm/nsi-premiere/nsi1-bases-2-et-16.html">«&#xA0;Écrire un entier en base 2 et en base 16&#xA0;»</a>, à la maison.</li>
+      </ul>
+      <p class="vy-petit">Rien n'est enregistré ni envoyé&#xA0;: les réponses restent sur l'appareil de l'élève et s'effacent quand on recharge la page.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="vy-pied">Le voyage, du courant à la programmation · Babash&#xA0;-&#xA0;NSI Tani Malandi · contenu <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a> · code <a href="https://opensource.org/license/mit" rel="license">MIT</a> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-premiere/fichiers/voyage-courant-programmation">Code source sur GitHub</a> · conçu avec l'aide de l'IA · <a href="../../../">Ressources NSI et SNT</a></footer>
+<script src="voyage.js"></script>
+</body>
+</html>

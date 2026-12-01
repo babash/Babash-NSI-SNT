@@ -1,0 +1,241 @@
+/* ─────────────────────────────────────────────
+   Le voyage « Du courant électrique à la programmation » : la mise en page propre
+   à la ressource. Chargée APRÈS assets/signal-commun.css et assets/applis.css :
+   couleurs du site seulement (--td-*), aucune couleur nouvelle pour le texte.
+   La touche du voyage (décor seulement) : une piste de circuit, des pastilles
+   de soudure et un signal 0/1 en créneaux.
+   Auteur : Babash - NSI Tani Malandi. Code sous licence MIT.
+   ───────────────────────────────────────────── */
+
+[data-appli="voyage"] { --ap-touche: var(--td-neon-1); --ap-touche-2: var(--td-neon-3); }
+[data-appli="voyage"] .ap-touche { height: 22px;
+  background:
+    linear-gradient(var(--td-trait-fort), var(--td-trait-fort)) 0 50% / 100% 1.4px no-repeat,
+    radial-gradient(circle, var(--td-fond) 0 3px, var(--td-trait-fort) 3px 4.4px, transparent 4.6px) 0 50% / 64px 22px repeat-x,
+    radial-gradient(var(--ap-trame) 1px, transparent 1.2px) 0 0 / 5px 5px; }
+[data-appli="voyage"] .ap-touche::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 6px;
+  background: linear-gradient(90deg, var(--td-neon-1) 0 50%, transparent 50%) 0 0 / 32px 2px repeat-x,
+              linear-gradient(90deg, transparent 0 50%, var(--td-neon-1) 50%) 0 100% / 32px 2px repeat-x; opacity: .9; }
+
+/* ── la page ── */
+.vy-page [hidden], .vy-prof [hidden] { display: none !important; }
+.vy-page { max-width: 50rem; margin: 0 auto; padding: 12px var(--ap-gouttiere) 40px; }
+.vy-page p, .vy-page li { max-width: 68ch; }
+.vy-ariane { font-size: .95rem; margin: 4px 0 10px; color: var(--td-encre-douce); }
+.vy-ariane a { color: var(--td-encre); }
+.vy-titre { font: 400 clamp(1.9rem, 7vw, 2.9rem)/1.04 var(--td-titres); letter-spacing: .01em; margin: 6px 0 6px; text-shadow: 3px 3px 0 var(--ap-touche); }
+.vy-surtitre { font: 400 1.1rem/1 var(--td-signal); text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 0; }
+.vy-chapo { font-size: 1.12rem; margin: 14px 0 14px; }
+.vy-page h2 { font: 400 clamp(1.45rem, 4.6vw, 1.9rem)/1.1 var(--td-titres); letter-spacing: .01em; margin: 34px 0 10px; padding-top: 10px; border-top: 1.4px solid var(--td-trait-fort); }
+.vy-page h2 .vy-num { display: inline-block; min-width: 1.6em; margin-right: .3em; padding: 0 .25em; border: 1.4px solid var(--td-trait-fort); font: 400 .8em/1.25 var(--td-signal); text-align: center; vertical-align: .12em; box-shadow: 2px 2px 0 var(--ap-touche); }
+.vy-page h3 { font: 700 1.12rem/1.3 var(--td-texte); margin: 20px 0 6px; }
+.vy-page a { color: var(--td-encre); text-underline-offset: 3px; }
+.vy-page a.ap-bt { text-decoration: none; }
+.vy-page a.ap-bt-principal { color: var(--td-principal-encre); }
+.vy-page code { white-space: nowrap; }
+.vy-page code, .vy-mono { font-family: var(--td-mono); font-size: .93em; font-variant-ligatures: none; }
+.vy-bin { font-family: var(--td-mono); font-variant-ligatures: none; white-space: nowrap; }
+.vy-page sup { line-height: 0; }
+.vy-petit { font-size: .92rem; color: var(--td-encre-douce); }
+.vy-objectif { border-left: 4px solid var(--td-trait-fort); background: var(--td-panneau-2); padding: 8px 12px; margin: 10px 0; }
+.vy-objectif p { margin: 0; }
+
+/* ── la chaîne : où en est-on du voyage ── */
+.vy-chaine { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 12px 0 6px; padding: 0; list-style: none; font-size: .92rem; }
+.vy-chaine li { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 5px 10px; border: 1.4px solid var(--td-trait); background: var(--td-fond); margin: 0 14px 6px 0; line-height: 1.2; }
+.vy-chaine li:not(:last-child)::after { content: "→"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); font-family: "TD Symboles", var(--td-texte); color: var(--td-encre-douce); }
+.vy-chaine li.vy-ici { border: 2px solid var(--td-trait-fort); font-weight: 700; box-shadow: 3px 3px 0 var(--ap-touche); }
+.vy-chaine li small { font-weight: 400; font-size: .8rem; color: var(--td-encre-douce); }
+
+/* ── le récit ── */
+.vy-recit { position: relative; margin: 14px 0; padding: 14px 16px 12px 18px; border: 1.4px solid var(--td-trait-fort); background: var(--td-panneau); box-shadow: 5px 5px 0 var(--ap-touche-2); }
+.vy-recit p { margin: 0 0 .65em; }
+.vy-recit p:last-child { margin-bottom: 0; }
+.vy-recit .vy-question-fil { font-weight: 700; }
+
+/* ── les interrupteurs ── */
+.vy-banc { margin: 12px 0; padding: 12px; border: 1.4px solid var(--td-trait-fort); background: var(--td-panneau);
+  background-image: radial-gradient(var(--ap-trame) 1px, transparent 1.2px); background-size: 6px 6px; }
+.vy-reglage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.vy-reglage .ap-bt { min-width: 44px; padding: 6px 10px; font-size: 1.2rem; }
+.vy-reglage output { min-width: 1.6em; font: 700 1.5rem/1 var(--td-mono); text-align: center; }
+.vy-rangee { display: flex; flex-wrap: wrap; gap: 6px; }
+.vy-int { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 52px; min-height: 108px; padding: 6px 2px 4px; border: 1.4px solid var(--td-trait-fort); border-radius: var(--td-rayon); background: var(--td-fond); color: var(--td-encre); font: 700 1rem/1 var(--td-texte); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.vy-int:hover { background: var(--td-panneau-2); }
+.vy-int[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--ap-touche); border-width: 2px; }
+.vy-int svg { display: block; width: 34px; height: 46px; overflow: visible; }
+.vy-int .vy-bit { font: 700 1.45rem/1 var(--td-mono); }
+.vy-int .vy-poids { font: 400 .78rem/1 var(--td-texte); color: var(--td-encre-douce); min-height: 1em; }
+.vy-int .l-verre { fill: var(--td-fond); stroke: var(--td-trait-fort); stroke-width: 1.6; }
+.vy-int .l-culot { fill: none; stroke: var(--td-trait-fort); stroke-width: 1.6; }
+.vy-int .l-rayon { stroke: var(--td-trait-fort); stroke-width: 1.6; stroke-linecap: round; display: none; }
+.vy-int .l-trame { display: none; }
+.vy-int[aria-pressed="true"] .l-rayon, .vy-int[aria-pressed="true"] .l-trame { display: inline; }
+.vy-int[aria-pressed="true"] .l-verre { fill: var(--td-neon-3); }
+.vy-int .l-trame { fill: url(#vy-trame); }
+.vy-int .l-fil { stroke: var(--td-trait-fort); stroke-width: 1.6; fill: none; }
+.vy-ecran { margin-top: 10px; display: grid; gap: 6px; }
+.vy-ecran p { margin: 0; }
+.vy-message { font: 700 1.45rem/1 var(--td-mono); letter-spacing: .08em; }
+.vy-trouves { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
+.vy-trouves li { padding: 1px 6px; border: 1px solid var(--td-trait-fort); background: var(--td-fond); font: 400 1.05rem/1.3 var(--td-mono); }
+.vy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* sur grand écran : le banc à gauche (il reste en vue), ses questions à droite */
+@media (min-width: 1100px) {
+  .vy-atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: start;
+    width: min(72rem, calc(100vw - 32px)); margin-left: calc(50% - min(36rem, 50vw - 16px)); }
+  .vy-atelier > .vy-banc { position: sticky; top: 12px; margin-top: 12px; }
+  .vy-atelier > .vy-questions > .vy-q:first-child { margin-top: 12px; }
+}
+
+/* l'octet et ses quatre lectures */
+.vy-octet .vy-rangee { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.vy-octet .vy-int { width: auto; min-width: 0; }
+.vy-octet .vy-rangee .vy-int:nth-child(4) { margin-right: 6px; }
+.vy-lectures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.vy-lecture { border: 1.4px solid var(--td-trait-fort); background: var(--td-fond); padding: 8px 10px; min-width: 0; }
+.vy-lecture h4 { margin: 0 0 4px; font: 400 1rem/1 var(--td-signal); text-transform: uppercase; letter-spacing: .05em; color: var(--td-encre-douce); }
+.vy-lecture .vy-val { font: 700 1.5rem/1.15 var(--td-mono); font-variant-ligatures: none; overflow-wrap: anywhere; }
+.vy-lecture .vy-det { font-size: .9rem; color: var(--td-encre-douce); margin: 4px 0 0; overflow-wrap: anywhere; }
+.vy-gris { display: flex; align-items: center; gap: 10px; }
+.vy-gris .vy-pastille { flex: none; width: 48px; height: 48px; border: 1.4px solid var(--td-trait-fort); outline: 1px solid var(--td-fond); }
+.vy-hexa { display: flex; gap: 10px; align-items: flex-end; }
+.vy-hexa span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.vy-hexa small { font: 400 .85rem/1 var(--td-mono); color: var(--td-encre-douce); }
+
+/* ── les questions (même échelle d'aide que les TD en ligne : charte/gabarit-td/LISEZMOI.md, § 5) ── */
+.vy-q { margin: 12px 0; padding: 10px 12px; border: 1.4px solid var(--td-trait); border-left: 4px solid var(--td-trait-fort); background: var(--td-fond); }
+.vy-q[data-etat="juste"] { border-color: var(--td-juste); border-left-color: var(--td-juste); }
+.vy-q-tete { display: flex; gap: 8px; align-items: baseline; margin: 0 0 6px; }
+.vy-q-num { flex: none; min-width: 2.1em; padding: 0 4px; border: 1.4px solid var(--td-trait-fort); font: 400 1.05rem/1.3 var(--td-signal); text-align: center; }
+.vy-q-enonce { margin: 0; }
+.vy-q-enonce p { margin: 0 0 .4em; }
+.vy-q-ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vy-q-ligne .ap-champ { width: auto; min-width: 0; flex: 1 1 5rem; max-width: 16rem; }
+.vy-q-ligne label { font-weight: 700; }
+.vy-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; }
+.vy-choix label { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 10px; border: 1.4px solid var(--td-trait); background: var(--td-fond); cursor: pointer; }
+.vy-choix label:has(input:checked) { border: 2px solid var(--td-trait-fort); font-weight: 700; }
+.vy-choix input { width: 20px; height: 20px; flex: none; accent-color: var(--td-accent); }
+.vy-retour { margin: 8px 0 0; }
+.vy-retour:empty { display: none; }
+.vy-etat { font-weight: 700; }
+.vy-etat::before { font-family: "TD Symboles", var(--td-texte); margin-right: .35em; }
+.vy-q[data-etat="juste"] .vy-etat::before { content: "✓"; color: var(--td-juste); }
+.vy-q[data-etat="faux"] .vy-etat::before { content: "↺"; }
+.vy-aide, .vy-correction { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--td-encore); background: var(--td-encore-fond); }
+.vy-correction { border-left-color: var(--td-juste); background: var(--td-juste-fond); }
+.vy-aide p, .vy-correction p { margin: 0 0 .3em; }
+.vy-aide p:last-child, .vy-correction p:last-child { margin: 0; }
+.vy-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vy-boutons .ap-bt { min-height: 40px; padding: 6px 12px; font-size: .95rem; }
+
+/* ── encadrés ── */
+.vy-encadre { margin: 16px 0; padding: 12px 14px; border: 1.4px solid var(--td-trait-fort); background: var(--td-fond); }
+.vy-encadre > h3:first-child, .vy-encadre > h2:first-child { margin-top: 0; padding-top: 0; border: 0; }
+.vy-retenir { border-width: 3px; border-style: double; }
+.vy-retenir > h3:first-child::before { content: "★ "; font-family: "TD Symboles", var(--td-texte); }
+.vy-bac { border-width: 2px; box-shadow: 5px 5px 0 var(--ap-touche); }
+.vy-bac .vy-etiquette { display: inline-block; margin-bottom: 6px; padding: 0 6px; border: 1.4px solid var(--td-trait-fort); font: 400 1rem/1.4 var(--td-signal); text-transform: uppercase; letter-spacing: .05em; }
+.vy-deja { border-style: dashed; background: var(--td-panneau-2); }
+.vy-deja h3 { margin-top: 0; }
+.vy-grille-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vy-grille-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.vy-carte { border: 1.4px solid var(--td-trait-fort); background: var(--td-fond); padding: 10px 12px; min-width: 0; }
+.vy-carte h4 { margin: 0 0 4px; font: 700 1.02rem/1.25 var(--td-texte); }
+.vy-carte p { margin: 0 0 .45em; font-size: .97rem; }
+.vy-carte p:last-child { margin-bottom: 0; }
+.vy-carte.vy-deja { border-style: dashed; background: var(--td-panneau-2); }
+
+/* tableaux de calcul */
+.vy-table { border-collapse: collapse; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.vy-table th, .vy-table td { border: 1px solid var(--td-trait); padding: 3px 8px; text-align: center; }
+.vy-table th { background: var(--td-panneau-2); font-weight: 700; }
+.vy-defile { overflow-x: auto; max-width: 100%; }
+.vy-div td:first-child { text-align: right; white-space: nowrap; }
+.vy-divisions { margin: 4px 0 8px; padding: 0; list-style: none; font-family: var(--td-mono); font-variant-ligatures: none; font-size: .95rem; line-height: 1.55; }
+
+/* ── l'histoire : la frise et le schéma ── */
+.vy-frise { margin: 10px 0; padding: 0 0 0 18px; list-style: none; border-left: 2px solid var(--td-trait-fort); }
+.vy-frise li { position: relative; margin: 0 0 10px; padding-left: 6px; }
+.vy-frise li::before { content: ""; position: absolute; left: -26px; top: .35em; width: 12px; height: 12px; border: 2px solid var(--td-trait-fort); background: var(--td-fond); transform: rotate(45deg); }
+.vy-frise .vy-date { font: 400 1.25rem/1 var(--td-signal); letter-spacing: .04em; margin-right: .4em; }
+.vy-schema { margin: 12px 0; }
+.vy-schema figure { margin: 0; border: 1.4px solid var(--td-trait-fort); background: var(--td-fond); padding: 8px; min-width: 0; }
+.vy-schema svg { display: block; width: 100%; height: auto; max-width: 360px; margin: 0 auto; }
+.vy-schema figcaption { margin-top: 6px; font-size: .95rem; text-align: center; }
+.sch-trait { stroke: var(--td-trait-fort); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sch-fin { stroke: var(--td-trait-fort); stroke-width: 1.4; fill: none; }
+.sch-pointille { stroke: var(--td-trait-fort); stroke-width: 1.6; stroke-dasharray: 4 4; fill: none; }
+.sch-boite { fill: var(--td-fond); stroke: var(--td-trait-fort); stroke-width: 2; }
+.sch-allume { fill: var(--td-neon-3); stroke: var(--td-trait-fort); stroke-width: 2; }
+.sch-eteint { fill: var(--td-fond); stroke: var(--td-trait-fort); stroke-width: 2; }
+.sch-courant { stroke: var(--td-neon-1); stroke-width: 7; fill: none; stroke-linecap: round; opacity: .55; }
+.sch-texte { fill: var(--td-encre); font: 700 13px var(--td-texte); }
+.sch-doux { fill: var(--td-encre-douce); font: 400 12px var(--td-texte); }
+.sch-bit { fill: var(--td-encre); font: 700 20px var(--td-mono); }
+.sch-plein { fill: var(--td-trait-fort); }
+
+/* ── vidéo ── */
+.vy-video { display: flex; gap: 12px; align-items: flex-start; }
+.vy-video .vy-ecran-video { flex: none; width: 84px; height: 60px; border: 1.4px solid var(--td-trait-fort); display: grid; place-items: center; background: var(--td-panneau-2); box-shadow: 3px 3px 0 var(--ap-touche-2); }
+.vy-video .vy-ecran-video svg { width: 28px; height: 28px; }
+.vy-video p { margin: 0 0 .35em; }
+
+/* ── « Pour l'enseignant·e » ── */
+.vy-prof { margin: 28px 0 0; border: 1.4px solid var(--td-trait-fort); background: var(--td-panneau-2); }
+.vy-prof > summary { min-height: 44px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.vy-prof > div { padding: 0 14px 12px; }
+.vy-prof h3 { margin-top: 14px; }
+.vy-prof ol, .vy-prof ul { padding-left: 1.3em; }
+.vy-prof li { margin-bottom: .3em; }
+
+/* ── fin d'escale, accueil ── */
+.vy-suite { margin: 22px 0 0; padding: 12px 14px; border: 2px dashed var(--td-trait-fort); }
+.vy-suite p { margin: 0 0 .4em; }
+.vy-escales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; padding: 0; list-style: none; }
+.vy-escale { display: flex; flex-direction: column; gap: 6px; border: 1.4px solid var(--td-trait-fort); background: var(--td-fond); padding: 12px; min-width: 0; }
+.vy-escale.vy-ouverte { box-shadow: 5px 5px 0 var(--ap-touche); border-width: 2px; }
+.vy-escale.vy-avenir { border-style: dashed; background: var(--td-panneau-2); }
+.vy-escale h3 { margin: 0; font: 400 1.35rem/1.1 var(--td-titres); letter-spacing: .01em; }
+.vy-escale p { margin: 0; font-size: .97rem; }
+.vy-escale .ap-puce { align-self: flex-start; }
+.vy-escale .ap-bt { margin-top: auto; align-self: flex-start; }
+
+/* pied */
+.vy-pied { max-width: 50rem; margin: 0 auto; padding: 12px var(--ap-gouttiere) 28px; font-size: .88rem; color: var(--td-encre-douce); border-top: 1px solid var(--td-trait); }
+.vy-pied a { color: var(--td-encre); }
+.vy-mode { display: flex; gap: 4px; }
+.vy-mode .ap-bt { min-height: 36px; padding: 4px 8px; }
+
+@media (max-width: 760px) {
+  .vy-grille-3, .vy-escales { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .vy-grille-2, .vy-choix { grid-template-columns: minmax(0, 1fr); }
+  .vy-lectures { gap: 6px; }
+  .vy-lecture { padding: 6px 8px; }
+  .vy-lecture .vy-val { font-size: 1.15rem; }
+  .vy-lecture .vy-det { font-size: .8rem; }
+  .vy-gris { gap: 6px; }
+  .vy-gris .vy-pastille { width: 30px; height: 30px; }
+  .vy-octet .vy-rangee { gap: 2px; }
+  .vy-octet .vy-int { min-height: 96px; padding: 4px 0 3px; }
+  .vy-octet .vy-int svg { width: 26px; height: 36px; }
+  .vy-octet .vy-int .vy-bit { font-size: 1.25rem; }
+  .vy-octet .vy-rangee .vy-int:nth-child(4) { margin-right: 3px; }
+  .vy-chaine { font-size: .85rem; }
+  .vy-table th, .vy-table td { padding: 2px 3px; font-size: .88rem; }
+}
+@media (max-width: 420px) {
+  .vy-mode .ap-bt { padding: 4px 6px; font-size: .85rem; }
+  .ap-barre .ap-lieu { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vy-int .l-verre { transition: fill .15s; }
+}
+@media print {
+  .vy-mode, .vy-boutons, .vy-actions { display: none; }
+  .vy-prof { display: block; }
+}
