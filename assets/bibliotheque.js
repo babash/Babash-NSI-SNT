@@ -175,31 +175,7 @@
     FILTRES.forEach(function (F) { if (!F.arbre) F.exclure = true; });
   }
 
-  /* T192 : le style du « − » (provisoire, à reprendre par le Designer dans assets/style.css) */
-  function injecterStyleExclure() {
-    if (document.getElementById('style-exclure')) return;
-    var s = document.createElement('style');
-    s.id = 'style-exclure';
-    /* « sans » est écrit, et pas seulement montré par la couleur ; la valeur exclue est aussi barrée */
-    s.textContent = [
-      '.filtres-aide { margin: .2rem 0 .6rem; font-size: .82rem; line-height: 1.35; color: var(--td-encre-douce); }',
-      '.filtres-aide b { color: var(--td-encre); }',
-      '.filtre-cycle { appearance: none; width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit;',
-      '  font-size: .9rem; text-align: left; align-items: center; }',
-      /* rond : un bouton à trois états ; les cases des arbres restent carrées */
-      '.filtre-cycle .marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;',
-      '  border: 1.5px solid var(--td-encre); border-radius: 50%; background: var(--td-fond); font: 700 .85rem/1 var(--td-mono); }',
-      '.filtre-cycle.etat-avec .marque, .filtre-cycle.etat-sans .marque { background: var(--td-principal-fond); color: var(--td-principal-encre); }',
-      '.filtre-cycle.etat-avec .filtre-nom { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }',
-      '.filtre-cycle.etat-sans .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }',
-      '.filtre-cycle.etat-sans .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }',
-      '.filtre-cycle:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }',
-      '.puce-sans .filtre-sans { font-weight: 700; }',
-      '.deplier { font-size: .8rem; }',
-      '@media (pointer: coarse) { .filtre-cycle { min-height: 2.75rem; } .filtre-cycle .marque { width: 1.45rem; height: 1.45rem; } }'
-    ].join('\n');
-    document.head.appendChild(s);
-  }
+  /* Le style du « − » : assets/style.css, § 8 « Bibliothèque » (T207). */
 
   /* Ce qu'on calcule une fois par ressource : programme et notions avec leurs ancêtres, durées */
   function deriver(f) {
@@ -631,7 +607,6 @@
       ui.filtres.appendChild(d);
     });
     ui.nbFiltres.textContent = actifs ? '(' + actifs + ' actif' + (actifs > 1 ? 's' : '') + ')' : '';
-    injecterStyleExclure();
   }
 
   /* ── Les résultats ──────────────────────────────────────────── */

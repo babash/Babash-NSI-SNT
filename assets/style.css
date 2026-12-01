@@ -304,6 +304,108 @@ a.bandeau-repere:hover { box-shadow: .5cqw .5cqw 0 var(--td-neon-2); }
 .filtre-case .nb { font: 400 .75rem var(--td-mono); color: var(--td-encre-douce); }
 .filtre-case:has(input:checked) .filtre-nom { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .filtre-aide { margin: .2rem 0 .3rem; font-size: .82rem; color: var(--td-encre-douce); }
+/* les filtres à trois états (T192 ; style repris du script en T207) : « avec » (✓, nom souligné), « sans » (−, le mot
+   « sans » écrit, nom barré), rien ; jamais par la couleur seule. Le rond est un bouton à trois états ; les cases des
+   arbres (programme, notions) restent carrées. */
+.filtres-aide { margin: .2rem 0 .6rem; font-size: .875rem; line-height: 1.35; color: var(--td-encre-douce); }
+.filtres-aide b { color: var(--td-encre); }
+.filtre-cycle { appearance: none; width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit;
+  font-size: .9rem; text-align: left; align-items: center; }
+.filtre-cycle .marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
+  border: 1.5px solid var(--td-encre); border-radius: 50%; background: var(--td-fond); font: 700 .85rem/1 var(--td-mono); }
+.filtre-cycle.etat-avec .marque, .filtre-cycle.etat-sans .marque { background: var(--td-principal-fond); color: var(--td-principal-encre); }
+.filtre-cycle.etat-avec .filtre-nom { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.filtre-cycle.etat-sans .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }
+.filtre-cycle.etat-sans .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }
+.filtre-cycle:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }
+.puce-sans .filtre-sans { font-weight: 700; }
+.deplier { font-size: .8rem; }
+@media (pointer: coarse) { .filtre-cycle { min-height: 2.75rem; } .filtre-cycle .marque { width: 1.45rem; height: 1.45rem; } }
+/* les cases des arbres : dessinées (et non laissées au navigateur, dont la case vide paraissait pleine en mode
+   obscur) : vide = cadre seul sur le fond ; cochée = carré plein dans le cadre ; le nom coché est aussi en gras souligné */
+.filtre-case input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 1.05rem; height: 1.05rem; margin: .1rem 0 0;
+  border: 1.5px solid var(--td-encre); border-radius: 0; background: var(--td-fond); cursor: pointer; }
+.filtre-case input[type="checkbox"]:checked { background: var(--td-encre); box-shadow: inset 0 0 0 2px var(--td-fond); }
+.filtre-case input[type="checkbox"]:indeterminate { background: linear-gradient(var(--td-encre), var(--td-encre)) center / 60% 2px no-repeat var(--td-fond); }
+.filtre-case input[type="checkbox"]:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }
+@media (forced-colors: active) { .filtre-case input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; } }
+
+/* ── 8 bis. Annales : l'histogramme des chapitres (T189 ; style repris du script en T207). Les textes du dessin sont
+   à 10 pt au moins (13,5 px) ; sur papier, le graphique est imprimé à sa taille réelle (jamais réduit), sa légende dessous ── */
+.histo { margin: 0 0 1.4rem; padding: .8rem .9rem 1rem; border: var(--td-trait-ep, 2px) solid var(--td-encre); background: var(--td-fond); box-shadow: var(--td-ombre) var(--td-ombre) 0 var(--td-neon-1); }
+.histo h2 { margin: 0 0 .3rem; font: 400 1.25rem/1.15 var(--td-titres); text-transform: uppercase; letter-spacing: .03em; }
+.histo-reglages { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; margin: .5rem 0 .7rem; }
+.histo-reglages label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; font-weight: 700; min-width: 0; max-width: 100%; }
+.histo-reglages select { font: inherit; font-weight: 400; font-size: .95rem; padding: .3rem .4rem; min-height: 2.2rem; width: 100%; max-width: 22rem;
+  border: 1px solid var(--td-encre); background: var(--td-fond); color: var(--td-encre); }
+.histo-reglages .histo-mesure { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; font-weight: 700; }
+.histo-resume { margin: .2rem 0 .6rem; font-size: .95rem; }
+.histo-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .9rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.histo-panneau { margin: 0; min-width: 0; }
+.histo-panneau h3 { margin: 0 0 .1rem; font-size: .95rem; line-height: 1.25; }
+.histo-panneau h3 button { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--td-accent);
+  text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.histo-panneau h3 .nb { font-weight: 400; color: var(--td-encre-douce); text-decoration: none; }
+.histo svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* la boîte cachée des motifs ne prend aucune place (elle ne doit jamais élargir la page) */
+.histo svg.histo-motifs, .histo-motifs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.histo .barre { fill: var(--td-accent); }
+.histo .barre-choisie { fill: var(--td-principal-fond); stroke: var(--td-neon-2); stroke-width: 2; }
+.histo .barre-annee { fill: none; stroke: var(--td-trait); stroke-width: 1; stroke-dasharray: 3 2; }
+.histo .axe { stroke: var(--td-encre); stroke-width: 1; }
+.histo .val, .histo .seg-val { fill: var(--td-encre); font: 700 13.5px var(--td-texte); }
+.histo .an { fill: var(--td-encre); font: 400 13.5px var(--td-mono); }
+.histo .sur, .histo .sans { fill: var(--td-encre-douce); font: 400 13.5px var(--td-texte); }
+.histo .cible { fill: transparent; cursor: pointer; }
+.histo .cible:hover + .barre, .histo .cible:focus + .barre { stroke: var(--td-neon-1); stroke-width: 3; }
+.histo g[role="button"]:focus { outline: none; }
+.histo g[role="button"]:focus .cible { stroke: var(--td-focus); stroke-width: 3; }
+.histo-legende { margin: .6rem 0 0; font-size: .875rem; color: var(--td-encre-douce); }
+.histo-source { margin: .4rem 0 0; font-size: .875rem; color: var(--td-encre-douce); }
+.histo-vide { margin: .6rem 0; padding: .6rem .8rem; border: 1px dashed var(--td-trait); font-style: italic; }
+.histo-empile { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-start; }
+.histo-empile-dessin { flex: 1 1 22rem; min-width: 0; }
+.histo-cles { flex: 1 1 15rem; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.histo-cle span { min-width: 0; overflow-wrap: anywhere; }
+.histo-cle { display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 2.1rem; padding: .15rem .2rem; margin: 0;
+  appearance: none; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: .88rem; color: var(--td-encre); }
+.histo .histo-cle svg { flex: none; width: 22px; height: 16px; }
+.histo-cle-titre { text-decoration: underline; text-underline-offset: 2px; }
+.histo-cle .nb { white-space: nowrap; color: var(--td-encre-douce); font: 400 .875rem var(--td-mono); }
+.histo-cle:hover, .histo-cle:focus-visible { outline: 2px solid var(--td-focus); outline-offset: 1px; }
+.histo .motif-fond { fill: var(--td-fond); }
+.histo .motif-plein { fill: var(--td-accent); }
+.histo .motif-trait { stroke: var(--td-encre); stroke-width: 1.6; fill: none; }
+.histo .motif-trait.fin { stroke-width: 1.1; }
+.histo .motif-point { fill: var(--td-encre); }
+.histo .motif-pale { fill: var(--td-panneau-2); }
+.histo .seg-fond { stroke: var(--td-encre); stroke-width: 1; }
+.histo .seg-etiquette { fill: var(--td-fond); stroke: var(--td-encre); stroke-width: .6; }
+.histo .seg { cursor: pointer; outline: none; }
+.histo .seg:hover .seg-fond, .histo .seg:focus .seg-fond { stroke: var(--td-focus); stroke-width: 3; }
+.histo-chaque { margin-top: 1rem; }
+.histo-chaque > summary { font-weight: 700; }
+.histo details { margin-top: .7rem; }
+.histo details > summary { cursor: pointer; font-size: .92rem; width: max-content; max-width: 100%; }
+.histo-tableau-cadre { overflow-x: auto; max-width: 100%; margin-top: .4rem; }
+.histo table { border-collapse: collapse; font-size: .875rem; }
+.histo th, .histo td { border: 1px solid var(--td-trait); padding: .2rem .4rem; text-align: right; }
+.histo th[scope="row"] { text-align: left; font-weight: 400; }
+.histo td button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--td-accent); text-decoration: underline; cursor: pointer; }
+@media (pointer: coarse) { .histo-cle { min-height: 2.75rem; } }
+/* sur papier : encre noire, trait noir ; le graphique (437 px de large au plus) à sa taille réelle sur la largeur de la
+   page, sa légende dessous : ses textes restent à 10 pt ; les réglages et le tableau détaillé ne s'impriment pas */
+@media print {
+  .histo { break-inside: avoid; box-shadow: none; border-width: 1px; }
+  .histo-reglages, .histo details { display: none !important; }
+  .histo-empile { display: block; }
+  .histo svg { width: auto; max-width: 100%; }
+  .histo-cles { columns: 2; column-gap: 6mm; margin-top: 2mm; }
+  .histo .motif-plein { fill: #555555; }
+  .histo .barre { fill: #555555; }
+  .histo .barre-choisie { fill: #000000; }
+  .histo-panneau { break-inside: avoid; }
+}
 .outils-resultats { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 0 0 .5rem; margin-bottom: .6rem; border-bottom: 2px solid var(--td-encre); box-shadow: 0 3px 0 var(--td-neon-2); }
 .compte { margin: 0 auto 0 0; font: 400 1.25rem/1.1 var(--td-titres); text-transform: uppercase; letter-spacing: .02em; }
 .tri { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
