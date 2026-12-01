@@ -40,8 +40,9 @@ enseignant/                 l'espace enseignant·e du compte commun, en service 
                             COMPTE_COMMUN_EN_LIGNE: false dans reglages.js les remet en démonstration
 calendrier/                 le Calendrier des vacances, en service depuis le 20/11/2026 : la page des élèves
                             (index.html), l'espace enseignant·e (prof.html), les banques d'exercices
-                            (exercices/, contrôlées à chaque envoi et à chaque publication) et les migrations de sa base
-                            (supabase/, voir SUPABASE.md)
+                            (exercices/, contrôlées à chaque envoi et à chaque publication ; depuis le 1/12/2026,
+                            exercices/outils/aides_orphelines.py signale une aide qui cite un nom absent du code de
+                            sa question, à lancer à la main) et les migrations de sa base (supabase/, voir SUPABASE.md)
 assets/                     mise en page et fonctionnement (ne pas toucher)
   signal-commun.css         la palette et les polices communes au site et aux TD (style « Signal
                             pirate », 21/11/2026), leur seule source depuis le 24/11/2026 ;
