@@ -124,7 +124,8 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   aussi le nombre écrit dans l'en-tête de chaque rubrique et sur sa carte de l'accueil : il doit
   égaler les ressources distinctes de la rubrique, et un écart fait échouer le contrôle (lignes
   « 23 écrit dans l'en-tête / 23 ressources distinctes » et « 23 écrit sur la carte « snt » /
-  23 ressources distinctes »). Il vérifie aussi **la bibliothèque** : `donnees/bibliotheque.json`
+  23 ressources distinctes ») ; une rubrique vide, qui affiche « à venir », compte pour 0, dans
+  son en-tête comme sur sa carte (T224). Il vérifie aussi **la bibliothèque** : `donnees/bibliotheque.json`
   se lit en ligne et contient exactement les fiches visibles de l'extérieur du commit publié ; la
   page `bibliotheque/` en affiche autant, sans erreur (dans le journal du job, une ligne comme
   « bibliothèque 132 ressources affichées / 132 fiches visibles de l'extérieur ») ; une recherche trouve une ressource

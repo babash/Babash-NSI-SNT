@@ -86,7 +86,10 @@ des fichiers : seul le jeton permet d'écrire dans le dépôt.
 
 - `scripts/tests/test_admin_donnees.js` (Node.js) : la validation de l'admin, comparée à
   `scripts/valider_donnees.py` sur toutes les fiches et sur des fiches fautives. Il tourne dans le
-  contrôle « Données de la bibliothèque » ([la vérification automatique](VERIFICATION.md)).
+  contrôle « Données de la bibliothèque » ([la vérification automatique](VERIFICATION.md)). Son
+  essai d'écriture (un statut, un mot-clé et une note) prend, depuis le 1er décembre 2026, la
+  première fiche qui a la forme voulue (sans note, pas encore prête, mots-clés sur une ligne) : il
+  ne dépend plus du contenu d'une fiche précise (T224).
 - `scripts/tests/test_admin.py` (Python, Playwright et Chromium) : l'admin dans le navigateur, avec
   une API GitHub simulée, un faux jeton et un faux mot de passe (aucune écriture sur le vrai dépôt) :
   modifier et télécharger, ranger au clavier, l'aperçu, le chiffrement et le déverrouillage, un seul
