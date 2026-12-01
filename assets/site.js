@@ -1073,8 +1073,15 @@
     var vue = el('main', { id: 'contenu' });
     page.appendChild(vue);
 
-    var toutes = [];
-    ordreRubriques().forEach(function (r) { toutes = toutes.concat(ressourcesDe(r)); });
+    /* T211 : chaque ressource une seule fois (sa première place, dans l'ordre des rubriques) : la liste de la
+       recherche n'a pas de doublon, et le nombre annoncé égale les cartes listées */
+    var toutes = [], vues = {};
+    ordreRubriques().forEach(function (r) {
+      ressourcesDe(r).forEach(function (x) {
+        var k = x && x.id ? x.id : x;
+        if (!vues[k]) { vues[k] = true; toutes.push(x); }
+      });
+    });
 
     function maj(q) {
       vider(vue);

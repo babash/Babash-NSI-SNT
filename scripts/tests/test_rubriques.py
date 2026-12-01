@@ -332,6 +332,21 @@ def main():
         vus = titres(page)
         verifier("doublon : la ressource reste affichée dans ses deux groupes", vus == attendu(d3, rub3), (len(vus), len(attendu(d3, rub3))))
         ctx.close()
+        # La recherche de l'accueil liste chaque ressource une fois, autant de cartes que le nombre annoncé
+        pleines = [s for s in rub3["sections"] if s["ressources"]]
+        f_double = lire(d3, "donnees", "ressources", pleines[0]["ressources"][0] + ".json")
+        mot = max(re.findall(r"[^\W\d_]{5,}", f_double["titre"]) or [f_double["titre"]], key=len)
+        ctx, page, _ = ouvrir(nav, f"{srv3.base}/")
+        page.fill("#recherche", mot)
+        page.wait_for_timeout(500)
+        cartes = page.locator(".resultats li.res").count()
+        st = page.text_content(".cherche .statut") or ""
+        m = re.search(r"(\d+)", st)
+        annonce = int(m.group(1)) if m else 0
+        meme = page.evaluate("t => [...document.querySelectorAll('.resultats li.res .titre')].filter(a => a.textContent.trim() === t).length", f_double["titre"])
+        verifier(f"doublon : la recherche « {mot} » de l'accueil annonce autant que ses cartes ({annonce})", annonce == cartes and annonce > 0, (annonce, cartes, st))
+        verifier("doublon : la ressource citée deux fois n'a qu'une carte dans la recherche de l'accueil", meme == 1, meme)
+        ctx.close()
         srv3.fermer()
 
         print("Rien à installer")
