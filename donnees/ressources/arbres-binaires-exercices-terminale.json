@@ -4,7 +4,7 @@
   "titre": "Arbres binaires : exercices de Terminale",
   "accroche": "Cinq feuilles d'une séance chacune : lire un arbre, la récursivité (taille, hauteur), les parcours, puis l'arbre binaire de recherche à la main et en Python.",
   "resume": "Cinq feuilles : lire un arbre (vocabulaire, mesures, code et dessin) ; un arbre est récursif (dérouler taille et hauteur, compléter somme et nb_feuilles, corriger une récursion sans fin) ; les parcours, à la main puis en Python ; l'ABR à la main (propriété, recherche, insertion, coût) ; l'ABR en Python (dérouler rechercher, compléter inserer et minimum). Avec « Pour aller plus loin ».",
-  "presentation": "Des exercices d'application après le cours-quiz, avant les TD type bac : cinq feuilles, chacune pour une séance.\n**Chaque feuille** tient sur 4 pages A4 : un tronc d'environ 30 minutes, à finir par tout le monde, puis une partie « Pour aller plus loin ». Elle suit la même forme : « À retenir » (un rappel court et un arbre dessiné), « Automatismes » (les gestes du cours-quiz ou de la feuille d'avant, sur un nouvel arbre), des exemples résolus avant les nouvelles demandes, des exercices du guidé à l'autonome (lire, dérouler, compléter, corriger une erreur avec le vrai message de Python, écrire une fonction courte), puis « Je sais… ».\n**Les cinq feuilles** (questions du tronc, puis en plus) : 1, Lire un arbre (18, puis 17) ; 2, Un arbre est récursif (12, puis 8) ; 3, Parcourir un arbre (13, puis 18) ; ABR 1, l'arbre binaire de recherche à la main (17, puis 18) ; ABR 2, l'ABR en Python (13, puis 13). Les feuilles 1 et ABR 1 s'ouvrent sur le cours-quiz correspondant (QR code) ; les parties de code des feuilles 2, 3 et ABR 2 se font sur écran. La feuille 3 mène au TD type bac « Arbres binaires », la feuille ABR 2 au TD type bac « Arbres de recherche ».\n**Pour la lancer** : la feuille imprimée, puis la page en ligne pour vérifier. Durée : 5 séances d'environ 30 minutes, puis les exercices pour aller plus loin.\n**En ligne** : pages auto-correctives, corrigées dans le navigateur (sans compte) : réponses courtes, textes à compléter, choix, programmes à écrire ou à corriger, exécutés dans la page (Python 3.13). Des coups de pouce pour presque toutes les questions, et la correction, proposée après deux essais ; l'en-tête de chaque feuille donne le nombre de questions et, quand certaines (des phrases à écrire) restent à corriger à la main, combien sont corrigées en ligne. Le PDF est la feuille vierge, sans réponse, à imprimer ; les corrigés sont des PDF à part, un pour les feuilles 1 à 3 et un pour les feuilles ABR. Il faut seulement un navigateur.",
+  "presentation": "Des exercices d'application après le cours-quiz, avant les TD type bac : cinq feuilles, chacune pour une séance.\n**Chaque feuille** tient sur 4 pages A4 : un tronc d'environ 30 minutes, à finir par tout le monde, puis une partie « Pour aller plus loin ». Elle suit la même forme : « À retenir » (un rappel court et un arbre dessiné), « Automatismes » (les gestes du cours-quiz ou de la feuille d'avant, sur un nouvel arbre), des exemples résolus avant les nouvelles demandes, des exercices du guidé à l'autonome (lire, dérouler, compléter, corriger une erreur avec le vrai message de Python, écrire une fonction courte), puis « Je sais… ».\n**Les cinq feuilles** (questions du tronc, puis en plus) : 1, Lire un arbre (18, puis 17) ; 2, Un arbre est récursif (12, puis 8) ; 3, Parcourir un arbre (13, puis 17) ; ABR 1, l'arbre binaire de recherche à la main (17, puis 18) ; ABR 2, l'ABR en Python (13, puis 13). Les feuilles 1 et ABR 1 s'ouvrent sur le cours-quiz correspondant (QR code) ; les parties de code des feuilles 2, 3 et ABR 2 se font sur écran. La feuille 3 mène au TD type bac « Arbres binaires », la feuille ABR 2 au TD type bac « Arbres de recherche ».\n**Pour la lancer** : la feuille imprimée, puis la page en ligne pour vérifier. Durée : 5 séances d'environ 30 minutes, puis les exercices pour aller plus loin.\n**En ligne** : pages auto-correctives, corrigées dans le navigateur (sans compte) : réponses courtes, textes à compléter, choix, programmes à écrire ou à corriger, exécutés dans la page (Python 3.13). Des coups de pouce pour presque toutes les questions, et la correction, proposée après deux essais ; l'en-tête de chaque feuille donne le nombre de questions et, quand certaines (des phrases à écrire) restent à corriger à la main, combien sont corrigées en ligne. Le PDF est la feuille vierge, sans réponse, à imprimer ; les corrigés sont des PDF à part, un pour les feuilles 1 à 3 et un pour les feuilles ABR. Il faut seulement un navigateur.",
   "objectif": "Lire un arbre binaire, écrire et dérouler des fonctions récursives sur les arbres, et manipuler un arbre binaire de recherche.",
   "enseignements": [
     "nsi"
@@ -65,7 +65,8 @@
     "taille",
     "profondeur",
     "nb_feuilles",
-    "fonction mystère"
+    "fonction mystère",
+    "méthode des contours"
   ],
   "donnees_eleves": {
     "collecte": false,
@@ -100,6 +101,10 @@
     {
       "date": "2026-12-01",
       "texte": "Fiche réécrite d'après les cinq pages de la refonte T168 (30/11) : en-têtes (30 minutes environ ; 18 + 17, 12 + 8, 13 + 18, 17 + 18 et 13 + 13 questions), 4 pages A4 par PDF de feuille (12 et 8 pour les recueils, 5 et 3 pour les corrigés), crédits du pied de page. Anciennes adresses gardées (arbre/index.html, arbre/feuille-2.html, abr/index.html, arbre.pdf, abr.pdf)."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Mise à jour d'après les suites T206 : feuille 3, 13 questions puis 17 en plus (16 corrigées en ligne) ; les quatre autres en-têtes sont inchangés (18 + 17, 12 + 8, 17 + 18, 13 + 13) ; PDF recomptés : 4 pages par feuille, 12 et 8 pour les recueils, 5 et 3 pour les corrigés."
     }
   ],
   "documents": [
