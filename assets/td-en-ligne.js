@@ -446,7 +446,26 @@
      retrait n'est pas un multiple de 4 : une matrice, un dictionnaire aligné) ou marqué data-retour-ligne="non" ne
      passe jamais à la ligne (classe td-aligne : il défile dans son cadre). Les messages d'erreur et les consoles ne
      passent jamais à la ligne (les carets restent sous le bon mot). Rien ne change sur papier. */
-  var COUPE = /([,(\[]|\.(?=[A-Za-z_]))/;
+  var COUPE = /([,(\[]|\.(?=[A-Za-z_]|$))/;
+  // le dernier texte avant un nœud (ou le premier après), en descendant dans les morceaux colorés
+  function texteVoisin(n, avant) {
+    var x = avant ? n.previousSibling : n.nextSibling, parent = n.parentNode;
+    while (!x && parent && !parent.classList.contains('td-c')) { x = avant ? parent.previousSibling : parent.nextSibling; parent = parent.parentNode; }
+    while (x && x.nodeType === 1 && !x.matches('input')) x = avant ? x.lastChild : x.firstChild;
+    return x && x.nodeType === 3 ? x : null;
+  }
+  function collerCase(input) {
+    var colle = el('span', { class: 'td-colle' });
+    input.parentNode.insertBefore(colle, input);
+    var a = texteVoisin(colle, true);
+    // le morceau déplacé garde sa coloration (la boîte tk-… qui l'entoure est recopiée)
+    var habille = function (t, src) { var p = src.parentNode; if (p && p.nodeType === 1 && /\btk-/.test(p.className)) { var c = p.cloneNode(false); c.appendChild(t); return c; } return t; };
+    // seulement le mot qui touche la case : après la dernière coupure possible (« append( » dans « liste.append( »)
+    if (a) { var m = a.nodeValue.match(/(?:[^\s,(\[.]*[,(\[.]|[^\s,(\[.]+)$/); if (m && m[0]) { a.nodeValue = a.nodeValue.slice(0, -m[0].length); colle.appendChild(habille(document.createTextNode(m[0]), a)); } }
+    colle.appendChild(input);
+    var b = texteVoisin(colle, false);
+    if (b) { var n = b.nodeValue.match(/^[^\s,(\[]*[,(\[]?/); if (n && n[0]) { b.nodeValue = b.nodeValue.slice(n[0].length); colle.appendChild(habille(document.createTextNode(n[0]), b)); } }
+  }
   function structurerLignes(pre, source) {
     var aligne = pre.getAttribute('data-retour-ligne') === 'non';
     if (aligne) pre.classList.add('td-aligne');
@@ -478,9 +497,12 @@
         if (!x || x.nodeType !== 1 || !x.classList.contains('td-ind')) break;
         l.insertBefore(x, c);
       }
+      // une case de code à trous reste avec le mot qui la touche, avant et après (T207 : « rechercher( » et sa case,
+      // la case et « , v) » ne se séparent pas en passant à la ligne)
+      Array.prototype.forEach.call(c.querySelectorAll('input.td-trou'), collerCase);
       if (aligne || fige) return;
       // des occasions de coupure juste après , ( [ et . devant un nom (dans le texte, jamais dans une case)
-      var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), textes = [];
+      var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (x) { return x.parentNode.closest('.td-colle') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), textes = [];
       for (var t = w.nextNode(); t; t = w.nextNode()) if (COUPE.test(t.nodeValue)) textes.push(t);
       textes.forEach(function (t) {
         var morceaux = t.nodeValue.split(COUPE), f = document.createDocumentFragment();
@@ -1270,7 +1292,8 @@
      « h = 3 », « h=3 », « la hauteur est 3 », « hauteur vaut 3 ». Un article seul devant la valeur (« le 10 ») est
      accepté dès que data-avant ou data-unite est posé. La valeur elle-même est toujours comparée comme sans ces mots :
      aucune réponse fausse ne passe. */
-  var ARTICLE = /^(?:le|la|les|l'|un|une|du|de la|des)\s*/;
+  // l'article devant la valeur : « l' » collé, ou un mot entier suivi d'une espace (« les » avant « le » : T207)
+  var ARTICLE = /^(?:l'\s*|(?:les|la|le|une|un|du|de la|des)\s+)/;
   Question.prototype.avecMots = function (v) {
     var u = this.s.getAttribute('data-unite'), a = this.s.getAttribute('data-avant');
     if (!u && !a) return false;
@@ -1613,6 +1636,20 @@
       this.zone.appendChild(el('div', { class: 'td-ligne-champ' }, [el('label', { for: id }, this.erreurRetrait ? ['Écris cette ligne corrigée', el('span', { class: 'td-ecran-seul', text: ', avec ses espaces de début de ligne' }), ' :'] : ['Écris cette ligne corrigée :']), this.champ]));
     }
     if (this.s.getAttribute('data-cote') === 'oui') this.mettreDeCote();     // « trouve l'erreur » : sur demande seulement (T123c)
+    if (this.s.classList.contains('td-cote')) this.erreurACote();
+  };
+  /* « Trouve l'erreur » au code étroit (data-cote="oui"), sur papier (T207), réglages à déclarer (rien d'automatique :
+     la mise en page des TD existants ne change pas) :
+     - data-proportions="3/5" (comme un côte à côte : la part du CODE ; 1/2 par défaut) : les deux colonnes ;
+     - data-erreur="dessous" : le message d'erreur SOUS le code, sur toute la largeur (ses lignes ne se coupent plus),
+       la zone de réponse à droite du code ;
+     - data-cote-reponse="dessous" : la zone de réponse sous le code et le message, sur toute la largeur.
+     imprimer-td.py signale un message d'erreur dont une ligne se coupe sur papier. */
+  Question.prototype.erreurACote = function () {
+    var s = this.s, p = PROPORTIONS[s.getAttribute('data-proportions') || ''] || null;
+    if (p) s.style.setProperty('--td-cote-d', 'calc((100% - 6mm) * ' + (p[1] / (p[0] + p[1])).toFixed(4) + ')');
+    if (s.getAttribute('data-erreur') === 'dessous') s.classList.add('td-erreur-dessous');
+    if (s.getAttribute('data-cote-reponse') === 'dessous') s.classList.add('td-reponse-dessous');
   };
   Question.prototype.verifier_erreur = function () {
     var choisie = this.radios.filter(function (r) { return r.checked; })[0];
@@ -2201,7 +2238,10 @@
     var barre = el('div', { class: 'td-barre', role: 'region', 'aria-label': 'Avancement' }, [
       el('div', { class: 'td-barre-jauge' }, [this.texteJauge, this.jauge])
     ]);
-    var outils = el('div', { class: 'td-barre-outils' }, [bTheme, bImp, bEff, confirmer]);
+    // data-papier="non" sur <main> : une feuille faite sur machine seule (TP sans papier, décision du 1/12) n'offre pas
+    // « Imprimer la feuille » (T207). Ctrl+P reste possible : la feuille vierge s'imprime comme avant.
+    var sansPapier = this.r.getAttribute('data-papier') === 'non';
+    var outils = el('div', { class: 'td-barre-outils' }, [bTheme, sansPapier ? null : bImp, bEff, confirmer]);
     var entete = this.r.querySelector('.td-entete');
     var apres = entete ? entete.nextSibling : this.r.firstChild;
     this.r.insertBefore(outils, apres); this.r.insertBefore(barre, outils);

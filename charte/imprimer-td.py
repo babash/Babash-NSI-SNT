@@ -123,6 +123,14 @@ MESURES = r"""() => { const BANDEAU = (BANDEAU_SRC);
     const h = parseFloat(getComputedStyle(l).lineHeight) || 20;
     if (l.getBoundingClientRect().height > h * 1.5) coupees.push(l.textContent.replace(/^[0-9]+/, '').trim().slice(0, 40));
   });
+  // T207 : un message d'erreur dont une ligne se coupe sur papier (« in / <module> ») : signalé, sans bloquer
+  const tracesCoupees = [];
+  document.querySelectorAll('.td pre.td-erreur').forEach(pr => {
+    if (!vus(pr)) return;
+    const h = parseFloat(getComputedStyle(pr).lineHeight) || 16, q = pr.closest('.td-q');
+    pr.querySelectorAll(':scope > .td-l').forEach(l => { if (l.getBoundingClientRect().height > h * 1.5)
+      tracesCoupees.push((q ? q.id : '?') + ' : « ' + l.textContent.trim().slice(0, 40) + ' »'); });
+  });
   // tout ce que l'élève remplit : un trait d'au moins 0,5 pt (0,67 px) et de contraste 7:1 au moins sur le papier blanc
   const lum = c => { const v = (c.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(x => { x = x / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; });
     return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
@@ -149,7 +157,7 @@ MESURES = r"""() => { const BANDEAU = (BANDEAU_SRC);
     const mauvais = traits.filter(t => !(t.w >= 0.66 && t.st !== 'dotted' && rapport(t.c) >= 7));
     if (!bons.length || mauvais.length) faibles.push(nom + ' : ' + (traits.map(t => t.w.toFixed(2) + 'px ' + t.st + ' ' + t.c + ' (' + rapport(t.c).toFixed(1) + ':1)').join(' / ') || 'aucun trait'));
   });
-  return { petit, coupees, deborde, saisies: saisies.length, faibles, bandeau: !!document.querySelector('.td-bandeau'), pied: !!document.querySelector('.td-pied .td-ia'), ...BANDEAU() };
+  return { petit, coupees, deborde, tracesCoupees, saisies: saisies.length, faibles, bandeau: !!document.querySelector('.td-bandeau'), pied: !!document.querySelector('.td-pied .td-ia'), ...BANDEAU() };
 }"""
 
 
@@ -213,6 +221,9 @@ def corriger_compact(b, urls, sortie):
     m = blancs.mesurer(sortie)
     print(f'{sortie} : corrigé compact de {len(urls)} feuille(s), {n} question(s) imprimée(s) corrigée(s), {len(m)} page(s) A4')
     print('  blancs : ' + blancs.resume(m))
+    # la dernière page d'un corrigé peut rester en partie vide (enseignant, 1/12) : son bas n'est pas signalé
+    if m:
+        m[-1] = dict(m[-1], bas=0)
     alertes = blancs.alertes(m)
     if len(m) % 2 and len(m) > 1:
         alertes.append(f'{len(m)} pages : un corrigé fait un nombre pair de pages (recto verso)')
@@ -252,6 +263,8 @@ def corriger(b, urls, sortie):
             m = blancs.mesurer(sortie)
             print(f'{sortie} : corrigé, {len(m)} page(s) A4')
             print('  blancs : ' + blancs.resume(m))
+            if m:
+                m[-1] = dict(m[-1], bas=0)      # la dernière page d'un corrigé peut rester en partie vide (1/12)
             for a in blancs.alertes(m):
                 print('  Attention : corrigé, blanc, ' + a)
     finally:
@@ -584,6 +597,9 @@ def controler(b, url, sortie, html=None, analyser=True):
         erreurs.append('requête hors du site : ' + ', '.join(sorted(set(externes))[:3]))
     if mesures['petit']:
         erreurs.append(f"texte sous 10 pt : {mesures['petit'][:4]}")
+    for x in mesures.get('tracesCoupees', []):
+        print(f"  Attention : ligne d'un message d'erreur coupée sur papier, {x} : data-erreur=\"dessous\" (le message sous le code) "
+              "ou data-proportions sur la question (voir LISEZMOI, « Trouve l'erreur » au code étroit)")
     if mesures['coupees']:
         erreurs.append(f"ligne(s) de code trop longue(s) pour la page : {mesures['coupees'][:4]}")
     if mesures['deborde']:

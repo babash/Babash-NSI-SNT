@@ -135,6 +135,9 @@ CAS = [
     ('essais', 'e5', ['-1 4 -3', '-1, 4, -3', '[-1, 4, -3]', '-1 ; 4 ; -3', '-1, 4 et -3'], ['1 4 3', '-1 4 3', '-1-4-3', '-1 -4 -3']),
     ('essais', 'e6', ['20 10 15 30 25', '20, 10, 15, 30 et 25'], ['2010153025', '20 10 15 25 30']),
     ('essais', 'e7', ['Python', 'python', 'Python.'], ['Pyhton', 'Python 3']),
+    # T207 : « les » avant « le » ; un article est un mot entier
+    ('essais', 'e12', ['Mammifères', 'les Mammifères', 'les mammifères', 'la Mammifères', "l'Mammifères", 'groupe : Mammifères', 'le groupe : Mammifères'],
+     ['les Oiseaux', 'lesMammifères', 'Oiseaux', 's Mammifères', 'les Mammifères et les Oiseaux']),
 ]
 
 
@@ -365,6 +368,34 @@ def main():
             os.remove(temoin)
             if os.path.exists(pdf): os.remove(pdf)
         ok('dans la figure « ' in rc.stdout, 'imprimer-td.py : un texte de figure sous 10 pt nomme sa figure')
+        print("10. T207 : « Trouve l'erreur » au code étroit, cases à 320 px, feuille sans papier")
+        p.emulate_media(media='print'); p.goto(pages['essais']); p.wait_for_timeout(300)
+        r = p.evaluate("""() => { const b = (q, s) => document.querySelector('#' + q + ' > ' + s).getBoundingClientRect();
+          const q = id => document.getElementById(id).getBoundingClientRect();
+          return { r2_trace_sous: b('r2', '.td-erreur-bloc').top >= b('r2', 'pre.td-code').bottom - 1, r2_large: b('r2', '.td-erreur-bloc').width / q('r2').width,
+                   r2_rep_droite: b('r2', '.td-reponse').left > b('r2', 'pre.td-code').right - 1,
+                   r3_rep_sous: b('r3', '.td-reponse').top >= Math.max(b('r3', '.td-erreur-bloc').bottom, b('r3', 'pre.td-code').bottom) - 1,
+                   r3_part: b('r3', '.td-erreur-bloc').width / q('r3').width }; }""")
+        ok(r['r2_trace_sous'] and r['r2_large'] > 0.95 and r['r2_rep_droite'], f'data-erreur="dessous" : le message sous le code, toute la largeur ; la réponse à droite du code ({r})')
+        ok(r['r3_rep_sous'] and 0.35 < r['r3_part'] < 0.42, f'data-cote-reponse="dessous" et data-proportions="3/5" : la réponse sous tout, le message sur 2/5 ({r})')
+        p.emulate_media(media='screen'); p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(300)
+        r = p.evaluate("""() => { const out = []; document.querySelectorAll('pre.td-code .td-trou').forEach(i => { const c = i.closest('.td-colle');
+            const t = c && [...c.childNodes].find(n => n !== i && n.textContent.trim()); const ri = i.getBoundingClientRect();
+            const rt = t ? (t.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect(); })() : t.getBoundingClientRect()) : null;
+            out.push({ large: ri.width, colle: !!c, meme_rangee: rt ? Math.abs(rt.top - ri.top) < ri.height : true }); }); return out; }""")
+        ok(r and all(x['large'] >= 30 and x['colle'] and x['meme_rangee'] for x in r), f'320 px : chaque case de code à trous fait 5 caractères au moins et reste sur la rangée de son mot ({r[:3]})')
+        p.set_viewport_size({'width': 1280, 'height': 900})
+        source = open(os.path.join(RACINE, 'charte', 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
+        temoin = os.path.join(RACINE, 'charte', 'gabarit-td', '.temoin-sans-papier.html')
+        open(temoin, 'w', encoding='utf-8').write(source.replace('<main class="td"', '<main class="td" data-papier="non"', 1))
+        try:
+            p.goto(base + '/charte/gabarit-td/.temoin-sans-papier.html'); p.wait_for_timeout(200)
+            sans = p.evaluate("[...document.querySelectorAll('.td-barre-outils button')].map(b => b.textContent)")
+        finally:
+            os.remove(temoin)
+        p.goto(pages['demo']); p.wait_for_timeout(200)
+        avec = p.evaluate("[...document.querySelectorAll('.td-barre-outils button')].map(b => b.textContent)")
+        ok('Imprimer la feuille' not in sans and 'Imprimer la feuille' in avec, f'data-papier="non" : pas de bouton « Imprimer la feuille » ({sans}) ; sans l\'attribut, il reste')
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()
