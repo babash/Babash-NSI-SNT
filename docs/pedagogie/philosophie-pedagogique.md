@@ -65,7 +65,7 @@ Les cours sont des récapitulatifs brefs. En SNT, ce sont des textes à trous. E
 
 ### 2.4 Lire une erreur s'apprend
 
-Les essais sont illimités, les coups de pouce gradués, la correction accessible tout de suite. Le message d'erreur n'est pas caché : on apprend à le lire.
+Les essais sont illimités, les coups de pouce gradués, la correction accessible. Dans les TD en ligne, l'aide descend peu à peu (l'échelle d'aide de l'enseignant, depuis le 1er décembre 2026) : on essaie d'abord, seul·e ou à deux ; après une erreur, un coup de pouce, au clic ; la correction après deux essais faux, ou une fois les coups de pouce lus. Le message d'erreur n'est pas caché : on apprend à le lire.
 
 - **Les ressources.** La fiche [« Déboguer en Python »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=deboguer-en-python) montre comment lire un message d'erreur et donne un protocole pour le corriger. Le notebook [« Faire des erreurs, c'est cool ! »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=nsi-faire-des-erreurs) retourne l'exercice : l'élève doit écrire le code le plus court qui provoque une erreur donnée.
 

@@ -37,7 +37,13 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
 - pour les TD en ligne (style « Signal pirate »), en plus de `charte/verifier-td.py` (qui exécute aussi les tests cachés),
   de `charte/imprimer-td.py`, de `charte/tester-outils.py` (les outils doivent voir une correction, une sortie attendue ou un
   coup de pouce imprimés sur des témoins, et une correction partielle doit être posée à sa place sur le code de départ)
-  et de `charte/numeroter-feuilles.py --tout --verifier` (numéros des feuilles 2, 3…) ;
+  et de `charte/numeroter-feuilles.py --tout --verifier` (numéros des feuilles 2, 3…) ; depuis le 1er décembre 2026
+  (T177), `charte/tester-moteur.py --tout` joue le moteur dans Chromium (réponses acceptées et refusées, échelle
+  d'aide, automatismes, corrigé, « Pour aller plus loin ») et mesure, sur toutes les pages de TD à 320, 360, 390 et
+  414 px, qu'aucune ligne de code passée à la ligne ne fausse son retrait, ne coupe un nom ni ne décale les carets
+  d'un message d'erreur ; `charte/imprimer-td.py` mesure le blanc de chaque page (`charte/mesurer-blancs.py`) ;
+  un changement du moteur se contrôle en rejouant, sur les mêmes saisies, le moteur de `main` et celui de la branche
+  (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir) ;
   depuis le 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la réponse, codes coupables,
   robot à côté de sa grille), **aucun PDF de TD publié n'est encore fait avec le moteur publié** : la feuille régénérée par
   `charte/imprimer-td.py` en diffère. D'ici la prochaine régénération, on compare un PDF publié au PDF régénéré avec le
@@ -45,7 +51,10 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   sont identiques en texte et en pages (dont les 8 des TD type bac publiés le 24/11) ; les 8 autres (`golden-sac`,
   `dm-cryptographie`, `exercices-liste-ou-dictionnaire`, `dm-conversion-binaire-liste`, `dm-poo-fraction`, `dm-poo-itineraire`,
   `dm-recherche-lineaire-dict`, `dm-trouver-max`) n'ont pas encore eu leur passe finale et se comparent au moteur d'avant le
-  21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Le moteur du 1er décembre 2026
+  (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
+  lignes pour une réponse longue) : les PDF figés n'ont pas été régénérés (plus de 10 auraient changé ; la liste
+  est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
