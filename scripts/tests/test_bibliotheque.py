@@ -261,6 +261,67 @@ def main():
         titres = page.evaluate("[...document.querySelectorAll('.res .titre')].map(a => a.textContent)")
         norm = [t.lower() for t in titres]
         cas("tri par titre", len(titres) < 2 or norm[0] <= norm[-1], titres[:3])
+        cas("sans recherche ni filtre, pas de choix « Pertinence »",
+            page.locator("#tri option[value=pertinence]").count() == 0)
+
+        print("Pertinence (T218)")
+
+        def ids(p):
+            return p.evaluate("""[...document.querySelectorAll('.res')].map(li => {
+                const a = li.querySelector('.lien-fiche[href*="r="]');
+                const m = a && /[?&]r=([^&#]+)/.exec(a.getAttribute('href'));
+                return m ? decodeURIComponent(m[1]) : ''; })""")
+
+        par_id = {f["id"]: f for f in fiches}
+        types = {}
+        for f in fiches:
+            for t in f.get("types") or []:
+                types[t] = types.get(t, 0) + 1
+        tri_types = sorted(types, key=lambda t: -types[t])
+        if len(tri_types) >= 2:
+            commun_, rare = tri_types[0], tri_types[-1]
+            ouvrir(page, f"?type={commun_},{rare}")
+            cas("un filtre choisi : « Pertinence » par défaut, sans « tri= » dans l'adresse",
+                page.input_value("#tri") == "pertinence" and "tri=" not in page.url, page.url)
+            vus = ids(page)
+            nb = [len({commun_, rare} & set(par_id[i].get("types") or [])) for i in vus]
+            deux = sum(1 for f in fiches if {commun_, rare} <= set(f.get("types") or []))
+            cas(f"plus de critères satisfaits ne fait jamais descendre (types « {commun_} » ou « {rare} »)",
+                nb == sorted(nb, reverse=True) and all(x == 2 for x in nb[:min(deux, len(nb))]), nb[:12])
+            ouvrir(page, f"?type={commun_},{rare}")
+            cas("stable : la même adresse donne le même ordre", ids(page) == vus)
+            ouvrir(page, f"?type={commun_}&tri=titre")
+            titres = [par_id[i]["titre"] for i in ids(page)]
+            cas("un ancien lien avec « tri=titre » garde le tri par titre",
+                page.input_value("#tri") == "titre" and len(titres) >= 1, titres[:3])
+            niv = next((n for f in fiches for n in f.get("niveaux") or []), None)
+            if niv:
+                ouvrir(page, f"?type={commun_}&sans-niv={niv}")
+                fautifs = [i for i in ids(page) if niv in (par_id[i].get("niveaux") or [])]
+                cas(f"un critère exclu (sans « {niv} ») exclut : aucune ressource de ce niveau", not fautifs, fautifs[:3])
+                ouvrir(page, f"?sans-niv={niv}")
+                cas("une valeur seulement exclue ne classe pas : tri par titre, sans « Pertinence »",
+                    page.locator("#tri option[value=pertinence]").count() == 0 and page.input_value("#tri") == "titre")
+        # L'ordre attendu sur les requêtes du pilote (scripts/pilote_pertinence.py), avec les fiches réelles
+        ATTENDUS = [
+            ("?niv=terminale&notion=donnees.arbre.abr", "controle-notions-arbres", "calendrier-des-vacances",
+             "une fiche de 2 notions passe devant une fiche de toutes les notions"),
+            ("?niv=terminale&notion=donnees.arbre.abr", "fiche-abr", "calendrier-des-vacances", "idem pour la fiche « ABR »"),
+            ("?niv=seconde&type=exerciseur", "alien-python", "court-circuit", "une fiche de seconde seule passe devant une fiche de trois niveaux"),
+            ("?q=sql%20bac", "td-bac-sql-1", "operation-ghost", "« bac » ne trouve plus « backup » : le TD SQL passe devant le TP Linux"),
+            ("?usage=en-autonomie,debranche", "fiche-python-compute-it", "alien-python", "le critère rare (débranché) pèse plus que le répandu"),
+        ]
+        for adresse, a, b, pourquoi in ATTENDUS:
+            if a not in par_id or b not in par_id:
+                print(f"  sans objet : {a} ou {b} absent de la bibliothèque")
+                continue
+            ouvrir(page, adresse)
+            page.wait_for_timeout(400)
+            v = ids(page)
+            ok = a in v and (b not in v or v.index(a) < v.index(b))
+            cas(f"{adresse} : {a} avant {b} ({pourquoi})", ok, v[:10])
+
+        ouvrir(page, "?tri=titre")
         page.locator(".mode-btn", has_text="Cartes").click()
         page.wait_for_timeout(200)
         cas("vue en cartes, gardée dans l'adresse", page.locator(".carte").count() >= 1 and "vue=cartes" in page.url)

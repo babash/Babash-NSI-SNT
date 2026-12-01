@@ -344,7 +344,8 @@
   Index.prototype.variantes = function (x) {
     var r = x.racine, out = [], self = this;
     if (this.vocabulaire[r]) out.push({ suite: [r], valeur: VALEUR.exact, sorte: 'exact' });
-    var debut = x.forme.length >= 2 ? (x.forme.length <= 4 ? x.forme : r) : null;
+    /* T218 : un mot court déjà connu (« bac », « td ») n'est pas un début de mot : « bac » ne trouve plus « backup » */
+    var debut = x.forme.length >= 2 && !(this.vocabulaire[r] && x.forme.length <= 3) ? (x.forme.length <= 4 ? x.forme : r) : null;
     if (debut) {
       this.racines.forEach(function (v) {
         if (v !== r && v.indexOf(debut) === 0) out.push({ suite: [v], valeur: VALEUR.debut, sorte: 'debut' });
@@ -671,9 +672,84 @@
     };
   }
 
+  /* ── La pertinence des filtres (T218) ───────────────────────────
+     Une sorte de tf-idf sur les critères choisis (les « + » des filtres), demandée par l'enseignant le 1/12 :
+     - idf : un critère rare dans la bibliothèque pèse plus, log(1 + N / df), N fiches dont df le portent
+       (le « 1 + » le garde toujours positif : un critère porté par toutes les fiches compte encore un peu) ;
+     - tf : un critère pèse plus dans une fiche qui porte peu de valeurs du même filtre, 1 / racine(n), n ses
+       valeurs propres de ce filtre (sans les notions plus larges qu'elle hérite : « arbres » et « ABR » font 1) ;
+     - la clé de tri : d'abord le nombre de critères satisfaits (mots trouvés compris), puis le poids, ramené
+       entre 0 et 1 pour les filtres comme pour le texte, puis le départage de la page (jamais un score affiché).
+     Pur calcul : la page donne les filtres (id, valeurs d'une fiche, valeurs propres) ; une autre entrée de
+     recherche (les notions du bac, T171) s'y branche en ajoutant un filtre. */
+  function Pertinence(fiches, filtres) {
+    var self = this;
+    this.N = fiches.length;
+    this.filtres = dico();
+    this.df = dico();
+    (filtres || []).forEach(function (F) {
+      self.filtres[F.id] = F;
+      var df = self.df[F.id] = dico();
+      fiches.forEach(function (f) {
+        var vus = dico();
+        (F.valeurs(f) || []).forEach(function (v) { if (!vus[v]) { vus[v] = true; df[v] = (df[v] || 0) + 1; } });
+      });
+    });
+  }
+
+  Pertinence.prototype.idf = function (filtre, v) {
+    var df = (this.df[filtre] || {})[v] || 0;
+    return df ? Math.log(1 + this.N / df) : 0;
+  };
+
+  /* Les critères choisis ({ filtre: [valeurs] }) qu'une fiche satisfait : { nombre, poids, maximum } */
+  Pertinence.prototype.noter = function (f, choisis) {
+    var self = this, out = { nombre: 0, poids: 0, maximum: 0 };
+    Object.keys(choisis || {}).forEach(function (id) {
+      var F = self.filtres[id];
+      if (!F) return;
+      var vals = F.valeurs(f) || [];
+      var n = F.propres ? F.propres(f) : vals.length;
+      var tf = 1 / Math.sqrt(Math.max(1, n));
+      choisis[id].forEach(function (v) {
+        var idf = self.idf(id, v);
+        out.maximum += idf;
+        if (vals.indexOf(v) >= 0) { out.nombre += 1; out.poids += idf * tf; }
+      });
+    });
+    return out;
+  };
+
+  /* La clé de tri d'une fiche : texte = { couverture, score, max } (le résultat de chercher) ou null */
+  Pertinence.prototype.cle = function (f, choisis, texte) {
+    var n = this.noter(f, choisis);
+    return {
+      nombre: n.nombre + (texte ? texte.couverture : 0),
+      valeur: (n.maximum ? n.poids / n.maximum : 0) + (texte && texte.max > 0 ? texte.score / texte.max : 0)
+    };
+  };
+
+  /* Comparer deux clés : plus de critères, puis plus de poids ; 0 à égalité (à 1e-9 près), pour le départage */
+  function comparerCles(a, b) {
+    if (a.nombre !== b.nombre) return b.nombre - a.nombre;
+    if (Math.abs(a.valeur - b.valeur) > 1e-9) return b.valeur - a.valeur;
+    return 0;
+  }
+
+  /* Les valeurs propres d'une liste d'identifiants rangés en arbre : sans celles qui sont plus larges qu'une autre
+     de la liste (ascendance(id) rend l'identifiant et tous ses parents) */
+  function feuilles(ids, ascendance) {
+    var plusLarges = dico();
+    (ids || []).forEach(function (id) {
+      ascendance(id).forEach(function (a) { if (a !== id) plusLarges[a] = true; });
+    });
+    return (ids || []).filter(function (id, i) { return !plusLarges[id] && ids.indexOf(id) === i; });
+  }
+
   var Recherche = {
     references: references, groupesSynonymes: groupesSynonymes, champsFiche: champsFiche,
     Index: Index, Thesaurus: Thesaurus, CHAMPS: CHAMPS,
+    Pertinence: Pertinence, comparerCles: comparerCles, feuilles: feuilles,
     normaliser: normaliser, racine: racine, decouper: decouper, distance: distance,
     surligner: surligner, extrait: extrait
   };
