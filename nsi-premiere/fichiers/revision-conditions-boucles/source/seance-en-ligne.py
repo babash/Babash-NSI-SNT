@@ -269,7 +269,7 @@ def mini():
     o.append(libre('m2-papier', 'b) Robot. Que veut dire ce code ? Dis-le en français.', b['code'], 2, E(b['rep'])))
     o.append('  <h2 class="td-partie">2. Trouve l\'erreur (3 points)</h2>')
     q = R.M2[0]
-    o.append(f'''  <section class="td-q" data-type="erreur" id="m3" data-fichier="{q['fichier']}" data-ligne="2" data-reponse="{E(q['fix'].strip())}">
+    o.append(f'''  <section class="td-q" data-type="erreur" id="m3" data-fichier="{q['fichier']}" data-ligne="2" data-reponse="{E(q['fix'])}">
     <p class="td-consigne">a) Ce programme ne se lance pas. Trouve la ligne fautive et corrige-la.</p>
     <script type="text/x-python" class="td-preambule">
 age = 20
@@ -340,7 +340,7 @@ def atelier():
         <li>écrire des boucles, à la suite ou imbriquées ;</li>
         <li>tester mon programme sur plusieurs grilles.</li>
       </ul>
-      <p class="td-duree">Feuille 3 sur 3 · 40 minutes · 4 défis et 1 bonus ★ · à deux</p>
+      <p class="td-duree">Feuille 3 sur 3 · 40 minutes · 3 défis et 1 bonus ★, puis deux grilles à inventer · à deux</p>
     </div>''', '@@CORPS']
     o.append('''  <h2 class="td-partie">La méthode : du dessin au code</h2>
   <p>1. <b>Trace</b> le trajet au crayon sur les trois grilles. 2. <b>Dis-le en français</b> avec « tant que » ou « répéter … fois ». 3. <b>Repère</b> ce qui se répète d'une grille à l'autre, et ce qui change. 4. <b>Écris le code</b>, puis teste-le sur les trois grilles.</p>
