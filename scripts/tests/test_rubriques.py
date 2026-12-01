@@ -98,6 +98,44 @@ def attendu(d, rub):
     return out
 
 
+def ids_distincts(d, rub, section=None):
+    """Les identifiants distincts des ressources visibles d'une rubrique (ou d'une de ses sections) : ce que comptent
+    les nombres affichés (T211 : une ressource citée deux fois ne compte qu'une fois)."""
+    out = []
+    for s in ([section] if section else rub["sections"]):
+        for rid in s["ressources"] + [x for ss in s.get("sous_sections", []) for x in ss["ressources"]]:
+            f = lire(d, "donnees", "ressources", rid + ".json")
+            if any(doc.get("visible", {}).get("exterieur") for doc in f["documents"]) and rid not in out:
+                out.append(rid)
+    return out
+
+
+def nombres_affiches(nav, base, d, v, verifier_, quoi):
+    """T211 : chaque nombre de ressources affiché (accueil, en-tête de rubrique, sommaire des thèmes) égale le nombre
+    d'identifiants distincts."""
+    ctx, page, _ = ouvrir(nav, f"{base}/")
+    cartes = page.evaluate("[...document.querySelectorAll('.noeuds .noeud')].map(c => [c.querySelector('.noeud-nom').getAttribute('href'), c.querySelector('.noeud-meta').innerText])")
+    ctx.close()
+    for rub in v["rubriques"]:
+        n = len(ids_distincts(d, rub))
+        carte = [m for h, m in cartes if re.sub(r"/(index\.html)?$", "", h).endswith("/" + rub["id"])]
+        txt = carte[0] if carte else ""
+        m = re.search(r"(\d+) ressources?", txt, re.I)
+        verifier_(f"{quoi} accueil, {rub['id']} : {n} ressources distinctes", (int(m.group(1)) if m else 0) == n, txt)
+        ctx, page, _ = ouvrir(nav, f"{base}/{rub['id']}/")
+        tete = page.inner_text(".bandeau")
+        m = re.search(r"(\d+) ressources?", tete, re.I)
+        verifier_(f"{quoi} en-tête de {rub['id']} : {n} ressources distinctes", (int(m.group(1)) if m else 0) == n, tete)
+        som = page.evaluate("Object.fromEntries([...document.querySelectorAll('.sommaire a[data-theme-id]')].map(a => [a.dataset.themeId, +a.querySelector('.nb').textContent]))")
+        ids_sec = page.evaluate("[...document.querySelectorAll('section.theme')].map(s => s.id)")
+        ecarts = []
+        for s, sid in zip(rub["sections"], ids_sec):
+            if sid in som and som[sid] != len(ids_distincts(d, rub, s)):
+                ecarts.append((sid, som[sid], len(ids_distincts(d, rub, s))))
+        verifier_(f"{quoi} sommaire de {rub['id']} : chaque thème compte ses ressources distinctes", not ecarts, ecarts)
+        ctx.close()
+
+
 # Les étiquettes des onglets, comme ETIQUETTES dans assets/site.js (T51b, T85)
 ETIQUETTES = [("usages", "en-ligne", "En ligne"), ("usages", "a-imprimer", "À imprimer"), ("usages", "debranche", "Débranché"),
               ("usages", "compte-ent", "Connexion ENT"), ("types", "cours", "Cours"), ("types", "jeu", "Jeu"),
@@ -157,6 +195,8 @@ def main():
                      len(ids) == len(rub["sections"]) and all(x in ids for x in ancres), ids)
             verifier(f"{rub['id']} : ni erreur affichée ni erreur JavaScript", page.locator(".alerte").count() == 0 and not erreurs, erreurs)
             ctx.close()
+        print("Nombres affichés (T211)")
+        nombres_affiches(nav, srv.base, d, v, verifier, "")
         print("« En savoir plus »")
         CONTRASTE = r"""(a) => {
           const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
@@ -274,6 +314,40 @@ def main():
         verifier("section libre renommée : nouveau titre", any("Section renommée dans l'admin" in x for x in h2), h2)
         ctx.close()
         srv.fermer()
+
+        print("Une ressource citée deux fois (T211)")
+
+        def doubler(dd):
+            vv = lire(dd, "donnees", "vitrine.json")
+            rub = next(r for r in vv["rubriques"] if len([s for s in r["sections"] if s["ressources"]]) >= 2)
+            pleines = [s for s in rub["sections"] if s["ressources"]]
+            pleines[1]["ressources"].append(pleines[0]["ressources"][0])
+            ecrire(dd, vv, "donnees", "vitrine.json")
+        d3 = copie(racine, travail, doubler)
+        srv3 = Serveur(d3)
+        v3 = lire(d3, "donnees", "vitrine.json")
+        nombres_affiches(nav, srv3.base, d3, v3, verifier, "doublon :")
+        rub3 = next(r for r in v3["rubriques"] if len([s for s in r["sections"] if s["ressources"]]) >= 2)
+        ctx, page, _ = ouvrir(nav, f"{srv3.base}/{rub3['id']}/")
+        vus = titres(page)
+        verifier("doublon : la ressource reste affichée dans ses deux groupes", vus == attendu(d3, rub3), (len(vus), len(attendu(d3, rub3))))
+        ctx.close()
+        # La recherche de l'accueil liste chaque ressource une fois, autant de cartes que le nombre annoncé
+        pleines = [s for s in rub3["sections"] if s["ressources"]]
+        f_double = lire(d3, "donnees", "ressources", pleines[0]["ressources"][0] + ".json")
+        mot = max(re.findall(r"[^\W\d_]{5,}", f_double["titre"]) or [f_double["titre"]], key=len)
+        ctx, page, _ = ouvrir(nav, f"{srv3.base}/")
+        page.fill("#recherche", mot)
+        page.wait_for_timeout(500)
+        cartes = page.locator(".resultats li.res").count()
+        st = page.text_content(".cherche .statut") or ""
+        m = re.search(r"(\d+)", st)
+        annonce = int(m.group(1)) if m else 0
+        meme = page.evaluate("t => [...document.querySelectorAll('.resultats li.res .titre')].filter(a => a.textContent.trim() === t).length", f_double["titre"])
+        verifier(f"doublon : la recherche « {mot} » de l'accueil annonce autant que ses cartes ({annonce})", annonce == cartes and annonce > 0, (annonce, cartes, st))
+        verifier("doublon : la ressource citée deux fois n'a qu'une carte dans la recherche de l'accueil", meme == 1, meme)
+        ctx.close()
+        srv3.fermer()
 
         print("Rien à installer")
         cible_rai = {}

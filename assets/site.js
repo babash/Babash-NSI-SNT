@@ -478,8 +478,21 @@
     return tout;
   }
 
+  /* T211 : un nombre affiché compte les ressources distinctes. Une ressource citée dans deux groupes (ou deux
+     thèmes) reste affichée dans les deux, mais ne compte qu'une fois. */
+  function distinctes(liste_) {
+    var vus = {}, n = 0;
+    liste_.forEach(function (r) {
+      var cle = r && r.id ? r.id : r;
+      if (!vus[cle]) { vus[cle] = true; n++; }
+    });
+    return n;
+  }
+
   function compterTheme(t) {
-    return t.blocs.reduce(function (n, b) { return n + b.ressources.length; }, 0);
+    var tout = [];
+    t.blocs.forEach(function (b) { tout = tout.concat(b.ressources); });
+    return distinctes(tout);
   }
 
   function texteCherche(r) {
@@ -724,14 +737,16 @@
     var s = el('section', { class: 'theme', id: t.id });
     if (t.nom) s.appendChild(el('h2', null, el('span', { class: 'surligne' }, t.nom)));
     if (t.programme.length && !filtre) s.appendChild(lignePrograme(t));
-    var n = 0;
+    var n = 0, montrees = [];
     t.blocs.forEach(function (b) {
       var res = filtre ? b.ressources.filter(filtre) : b.ressources;
       if (!res.length) return;
       if (b.groupe) s.appendChild(el('h3', { id: idGroupe(t, b.groupe) }, b.groupe));
       s.appendChild(el('ul', { class: 'ressources' }, res.map(function (r) { return blocRessource(r); })));
       n += res.length;
+      montrees = montrees.concat(res);
     });
+    s._montrees = montrees;
     if (!n) {
       s.className += ' est-vide';
       s.appendChild(el('p', { class: 'vide' }, 'Rien ici pour l\'instant.'));
@@ -1013,7 +1028,7 @@
   /* ── Accueil ──────────────────────────────────────────────────── */
 
   function carteRubrique(r) {
-    var n = ressourcesDe(r).length;
+    var n = distinctes(ressourcesDe(r));
     var themes = r.themes.filter(function (t) { return t.nom; });
     var infos = [r.niveau, n ? pluriel(n, 'ressource', 'ressources') : 'à venir'].filter(Boolean).join(', ');
     /* T126b : le niveau se lit dans une puce de texte (SNT, 1re, Tle, PP, Tous), plus dans une couleur */
@@ -1058,8 +1073,15 @@
     var vue = el('main', { id: 'contenu' });
     page.appendChild(vue);
 
-    var toutes = [];
-    ordreRubriques().forEach(function (r) { toutes = toutes.concat(ressourcesDe(r)); });
+    /* T211 : chaque ressource une seule fois (sa première place, dans l'ordre des rubriques) : la liste de la
+       recherche n'a pas de doublon, et le nombre annoncé égale les cartes listées */
+    var toutes = [], vues = {};
+    ordreRubriques().forEach(function (r) {
+      ressourcesDe(r).forEach(function (x) {
+        var k = x && x.id ? x.id : x;
+        if (!vues[k]) { vues[k] = true; toutes.push(x); }
+      });
+    });
 
     function maj(q) {
       vider(vue);
@@ -1070,7 +1092,8 @@
         return;
       }
       var trouvees = toutes.filter(filtre);
-      recherche.statut.textContent = trouvees.length ? pluriel(trouvees.length, 'ressource trouvée', 'ressources trouvées') : '';
+      var nbTrouvees = distinctes(trouvees);
+      recherche.statut.textContent = nbTrouvees ? pluriel(nbTrouvees, 'ressource trouvée', 'ressources trouvées') : '';
       if (trouvees.length) {
         vue.appendChild(el('ul', { class: 'ressources resultats' }, trouvees.map(function (r) { return blocRessource(r, true); })));
       } else {
@@ -1104,7 +1127,7 @@
     racine.appendChild(page);
 
     var nommes = rub.themes.filter(function (t) { return t.nom; });
-    var total = ressourcesDe(rub).length;
+    var total = distinctes(ressourcesDe(rub));
 
     page.appendChild(bandeau({
       puce: rub.puce || puceDe(''),
@@ -1132,13 +1155,14 @@
     function rendre(q) {
       vider(zone);
       var filtre = filtreRecherche(q || '');
-      var trouvees = 0;
+      var vues = [];
       rub.themes.forEach(function (t) {
         var s = sectionTheme(t, filtre);
         if (filtre && !s._n) return;
-        trouvees += s._n;
+        vues = vues.concat(s._montrees);
         zone.appendChild(s);
       });
+      var trouvees = distinctes(vues);
       if (recherche) {
         recherche.statut.textContent = filtre && trouvees ? pluriel(trouvees, 'ressource trouvée', 'ressources trouvées') : '';
       }
