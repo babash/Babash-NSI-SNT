@@ -239,7 +239,10 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
 - Pour ta propre copie : lance `supabase/schema.sql` dans *SQL Editor* d'un projet neuf, avant le
   script d'une application. Il ne se modifie pas à la main : `python3 scripts/supabase_schema.py`
   le fabrique à partir des migrations, et `python3 scripts/supabase_schema.py --verifier` dit
-  s'il est à jour.
+  s'il est à jour. Le catalogue (`0010`) n'y est pas, ni les migrations du socle qui le
+  supposent et s'arrêtent sans lui (`0011`, `0012`, `0014`) : `0010` n'est pas encore dans le
+  dépôt, et elles entreront dans `schema.sql` à sa suite. C'est une exception à la règle « le
+  script complet change dans le même commit », admise à la relecture de `0014` (1er décembre 2026).
 
 Les règles communes des bases sont dans `CLAUDE.md`, § 6, « Les bases Supabase » : une seule
 base pour toutes les applications, un schéma par application, l'accès par des fonctions, des
@@ -277,3 +280,12 @@ le margouillat. Relus par un Gardien et pas encore collés, dans cet ordre : Ali
 `0011` (les séances de QuizzNSI), `vacances_0003` (le Calendrier relié au compte commun), puis
 Alien Python `0003` et `0004`. La remise à zéro des comptes (tous, sauf ceux de Hello GO) n'est
 pas appliquée : « pas encore » (20 novembre 2026).
+
+**Le haut à gagner** (la migration `0014`, relue par un Gardien le 1er décembre 2026, pas encore
+collée à cette date) : elle fait du tee-shirt noir à tête de mort un trophée de la classe, que la
+base refuse à qui ne l'a pas reçu ; les autres hauts restent gratuits. Elle se colle juste après `0010` et sa
+vérification : l'ordre devient Alien Python `0002`, `0010`, `0014`, `0012`, `0011`,
+`vacances_0003`, puis Alien Python `0003` et `0004`. Juste avant le collage, le chef d'orchestre
+compte en lecture les comptes qui portent déjà ce haut (attendu : 0 ; sinon, on ne colle pas et
+l'enseignant décide). Le moteur d'avatars 2.3 et les pages du haut à gagner se publient
+ensemble après `0014`, et le tee-shirt ne s'offre qu'ensuite.
