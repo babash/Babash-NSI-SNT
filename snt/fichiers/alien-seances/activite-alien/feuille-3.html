@@ -124,18 +124,26 @@
 </g><circle cx="208.0" cy="208.0" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
 <text x="208.0" y="212.5" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="-1" font-weight="700" text-anchor="middle">H8</text>
 </svg></figure>
+  <!-- Mécanique de correction des questions 18 à 20 (cachée : ni à l'écran ni sur papier, règle R1) :
+       l'alien part de H8 ; x = colonne (1 à 15), y = ligne (1 = A, 15 = O). -->
+  <script type="text/x-python" class="td-preambule">
+x, y = 8, 8
+def droite(n=1):
+    global x
+    x = x + n
+def gauche(n=1):
+    global x
+    x = x - n
+def bas(n=1):
+    global y
+    y = y + n
+def haut(n=1):
+    global y
+    y = y - n
+</script>
   <h2 class="td-partie">Exercice 3. Guider l'alien</h2>
-  <section class="td-q" data-type="code" id="e3-1" data-fichier="alien.py" data-lignes="7">
+  <section class="td-q" data-type="code" id="e3-1" data-fichier="alien.py" data-lignes="4">
     <p class="td-consigne">C'est à toi maintenant de guider le robot pour essayer de lui trouver une sortie. Donne les instructions pour aller en <b>O15</b>.</p>
-    <pre class="td-depart">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
-</pre>
     <script type="text/x-python" class="td-tests">
 lettres = "ABCDEFGHIJKLMNO"
 assert 1 <= y <= 15 and 1 <= x <= 15, "L'alien est sorti de la grille."
@@ -144,28 +152,12 @@ print("L'alien est bien arrivé en O15 !")
 </script>
     <p class="td-aide">Compte les lignes à descendre ou à monter (de H à O), puis les colonnes (de 8 à 15).</p>
     <div class="td-correction"><p>Par exemple (d'autres chemins sont justes) :</p><pre class="td-code" data-verifier="correction">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
 bas(7)
 droite(7)</pre></div>
   </section>
 
-  <section class="td-q" data-type="code" id="e3-2" data-fichier="alien.py" data-lignes="7">
+  <section class="td-q" data-type="code" id="e3-2" data-fichier="alien.py" data-lignes="4">
     <p class="td-consigne">Donne les instructions pour aller en <b>K4</b>.</p>
-    <pre class="td-depart">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
-</pre>
     <script type="text/x-python" class="td-tests">
 lettres = "ABCDEFGHIJKLMNO"
 assert 1 <= y <= 15 and 1 <= x <= 15, "L'alien est sorti de la grille."
@@ -174,28 +166,12 @@ print("L'alien est bien arrivé en K4 !")
 </script>
     <p class="td-aide">Compte les lignes à descendre ou à monter (de H à K), puis les colonnes (de 8 à 4).</p>
     <div class="td-correction"><p>Par exemple (d'autres chemins sont justes) :</p><pre class="td-code" data-verifier="correction">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
 bas(3)
 gauche(4)</pre></div>
   </section>
 
-  <section class="td-q" data-type="code" id="e3-3" data-fichier="alien.py" data-lignes="7">
+  <section class="td-q" data-type="code" id="e3-3" data-fichier="alien.py" data-lignes="4">
     <p class="td-consigne">Donne les instructions pour aller en <b>C5</b>.</p>
-    <pre class="td-depart">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
-</pre>
     <script type="text/x-python" class="td-tests">
 lettres = "ABCDEFGHIJKLMNO"
 assert 1 <= y <= 15 and 1 <= x <= 15, "L'alien est sorti de la grille."
@@ -204,20 +180,13 @@ print("L'alien est bien arrivé en C5 !")
 </script>
     <p class="td-aide">Compte les lignes à descendre ou à monter (de H à C), puis les colonnes (de 8 à 5).</p>
     <div class="td-correction"><p>Par exemple (d'autres chemins sont justes) :</p><pre class="td-code" data-verifier="correction">
-# L&#x27;alien (ne modifie pas ces lignes) : il part de H8.
-x, y = 8, 8    # colonne (1 à 15), ligne (1 = A, 15 = O)
-def droite(n=1): global x; x = x + n
-def gauche(n=1): global x; x = x - n
-def bas(n=1): global y; y = y + n
-def haut(n=1): global y; y = y - n
-# Tes instructions, à partir d&#x27;ici :
 haut(5)
 gauche(3)</pre></div>
   </section>
 
   <h2 class="td-partie">Exercice 4. Pour aller plus loin</h2>
   <p>La fonction <code>colonne()</code> donne le numéro de la colonne où se trouve l'alien. Pour chacun des scripts suivants, donne la position finale du robot.</p>
-  <section class="td-q" data-type="courte" id="e4-1" data-reponse="G12|G 12" data-etiquette="La position finale est :">
+  <section class="td-q" data-type="courte" id="e4-1" data-reponse="G12|G 12|en G12|en G 12|case G12|case G 12|la case G12|la case G 12|en case G12|en case G 12|dans la case G12|dans la case G 12|c'est G12|c'est G 12|c'est en G12|c'est en G 12" data-etiquette="La position finale est :">
     <pre class="td-code">
 a = 13
 b = 10
@@ -241,7 +210,7 @@ bas(2)</pre>
     <div class="td-correction"><p>L'alien finit en <b>G12</b>. Son chemin, instruction par instruction : H8 → H2 → E2 → E3 → F3 → F4 → F5 → G5 → G6 → G7 → C7 → C8 → C9 → D9 → D10 → D11 → E11 → E12 → G12.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="e4-2" data-reponse="G12|G 12" data-etiquette="La position finale est :">
+  <section class="td-q" data-type="courte" id="e4-2" data-reponse="G12|G 12|en G12|en G 12|case G12|case G 12|la case G12|la case G 12|en case G12|en case G 12|dans la case G12|dans la case G 12|c'est G12|c'est G 12|c'est en G12|c'est en G 12" data-etiquette="La position finale est :">
     <pre class="td-code">
 gauche(6)
 bas(5)
@@ -259,7 +228,7 @@ for loop in range(8):
     <div class="td-correction"><p>L'alien finit en <b>G12</b>. Son chemin, instruction par instruction : H8 → H2 → M2 → M3 → N3 → N4 → M4 → M5 → N5 → N6 → M6 → M7 → L7 → L8 → K8 → K9 → J9 → J10 → I10 → I11 → H11 → H12 → G12.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="e4-3" data-reponse="D7|D 7" data-etiquette="La position finale est :">
+  <section class="td-q" data-type="courte" id="e4-3" data-reponse="D7|D 7|en D7|en D 7|case D7|case D 7|la case D7|la case D 7|en case D7|en case D 7|dans la case D7|dans la case D 7|c'est D7|c'est D 7|c'est en D7|c'est en D 7" data-etiquette="La position finale est :">
     <pre class="td-code">
 gauche(6)
 haut(5)
