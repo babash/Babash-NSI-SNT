@@ -1,0 +1,600 @@
+<!doctype html>
+<!-- TD créé par charte/nouveau-td.py ; mode d'emploi : charte/gabarit-td/LISEZMOI.md -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbre phylogénétique&#xa0;: TP en ligne</title>
+  <meta name="description" content="TP en ligne auto-correctif : Arbre phylogénétique (Tle NSI, Arbres binaires).">
+  <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <!-- les polices sont hébergées sur le site (assets/fonts/) : aucun lien vers un serveur de polices -->
+  <link rel="stylesheet" href="../../../assets/td-en-ligne.css">
+  <script src="../../../assets/td-en-ligne.js" defer></script>
+</head>
+<body class="td-page">
+<!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
+     data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré).
+     data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
+     data-code="obligatoire" : «&#xa0;Écris le programme&#xa0;» compte pour valider la feuille (data-bonus pour un bonus).
+     data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
+<main class="td" data-pages-max="8" data-td="tle-tp-phylogenie" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi">
+
+  <header class="td-entete">
+    <!-- BANDEAU : paysage n° 2 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
+         QR code du cours-quiz à droite (absent si le chapitre n'a pas de cours-quiz).
+         Le margouillat est caché à une place qui dépend de l'identifiant (data-cachette). -->
+    <div class="td-bandeau" data-bandeau="2">
+      <div class="td-bandeau-decor" aria-hidden="true"><span class="td-margouillat" data-cachette="b4" style="--x:58.1%;--y:82.14%;--r:-88deg;--l:2.8%;--s:-1"></span></div>
+      <div class="td-bandeau-texte">
+        <p class="td-sur-titre"><span class="td-puce">TP</span> <span class="td-niveau">Tle NSI</span> <span aria-hidden="true">·</span> <span class="td-chapitre">Arbres binaires</span></p>
+        <h1>Arbre phylogénétique</h1>
+        <p class="td-accroche">Qui est parent de qui&#xa0;?</p>
+      </div>
+      <a class="td-qr" href="https://babash.github.io/quizz-nsi/revision.html?cours=arbres-binaires" aria-label="Le cours-quiz du chapitre (QR code)"><svg viewBox="-2 -2 41 41" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h2v1h-2zM15 0h1v1h-1zM17 0h1v1h-1zM22 0h2v1h-2zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM13 1h5v1h-5zM21 1h5v1h-5zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h1v1h-1zM14 2h2v1h-2zM18 2h2v1h-2zM25 2h4v1h-4zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM15 3h1v1h-1zM17 3h2v1h-2zM22 3h6v1h-6zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h6v1h-6zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h2v1h-2zM19 7h2v1h-2zM24 7h1v1h-1zM26 7h3v1h-3zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM13 8h3v1h-3zM18 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM33 8h1v1h-1zM35 8h2v1h-2zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h9v1h-9zM17 9h2v1h-2zM20 9h2v1h-2zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h2v1h-2zM31 9h1v1h-1zM33 9h3v1h-3zM1 10h2v1h-2zM5 10h7v1h-7zM16 10h1v1h-1zM18 10h3v1h-3zM23 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM0 11h1v1h-1zM3 11h2v1h-2zM8 11h3v1h-3zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM25 11h4v1h-4zM30 11h1v1h-1zM32 11h3v1h-3zM2 12h1v1h-1zM4 12h4v1h-4zM10 12h2v1h-2zM14 12h2v1h-2zM17 12h1v1h-1zM19 12h2v1h-2zM22 12h1v1h-1zM24 12h4v1h-4zM29 12h2v1h-2zM32 12h1v1h-1zM34 12h3v1h-3zM4 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h1v1h-1zM15 13h5v1h-5zM22 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM29 13h5v1h-5zM35 13h2v1h-2zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h3v1h-3zM19 14h1v1h-1zM24 14h3v1h-3zM28 14h2v1h-2zM32 14h1v1h-1zM34 14h2v1h-2zM0 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h4v1h-4zM24 15h1v1h-1zM26 15h2v1h-2zM29 15h4v1h-4zM0 16h4v1h-4zM5 16h3v1h-3zM10 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM33 16h2v1h-2zM36 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM8 17h4v1h-4zM13 17h1v1h-1zM18 17h2v1h-2zM23 17h5v1h-5zM29 17h2v1h-2zM33 17h4v1h-4zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h3v1h-3zM14 18h1v1h-1zM17 18h2v1h-2zM20 18h3v1h-3zM24 18h1v1h-1zM26 18h3v1h-3zM30 18h4v1h-4zM35 18h2v1h-2zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h3v1h-3zM12 19h1v1h-1zM14 19h4v1h-4zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM32 19h2v1h-2zM35 19h1v1h-1zM2 20h2v1h-2zM5 20h2v1h-2zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h8v1h-8zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM36 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h2v1h-2zM8 21h2v1h-2zM12 21h3v1h-3zM16 21h6v1h-6zM23 21h1v1h-1zM28 21h1v1h-1zM33 21h1v1h-1zM0 22h4v1h-4zM6 22h1v1h-1zM10 22h2v1h-2zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM25 22h2v1h-2zM28 22h2v1h-2zM31 22h1v1h-1zM35 22h1v1h-1zM0 23h1v1h-1zM3 23h3v1h-3zM8 23h2v1h-2zM11 23h2v1h-2zM14 23h4v1h-4zM19 23h2v1h-2zM23 23h6v1h-6zM30 23h1v1h-1zM32 23h3v1h-3zM36 23h1v1h-1zM2 24h1v1h-1zM5 24h3v1h-3zM9 24h1v1h-1zM13 24h4v1h-4zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h3v1h-3zM27 24h1v1h-1zM29 24h2v1h-2zM32 24h1v1h-1zM34 24h2v1h-2zM1 25h2v1h-2zM5 25h1v1h-1zM7 25h2v1h-2zM10 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM24 25h5v1h-5zM30 25h7v1h-7zM1 26h4v1h-4zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h2v1h-2zM18 26h1v1h-1zM22 26h1v1h-1zM24 26h2v1h-2zM32 26h4v1h-4zM0 27h1v1h-1zM3 27h2v1h-2zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM19 27h4v1h-4zM24 27h1v1h-1zM27 27h2v1h-2zM31 27h2v1h-2zM2 28h2v1h-2zM5 28h2v1h-2zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h5v1h-5zM25 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM8 29h3v1h-3zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM26 29h3v1h-3zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM0 30h7v1h-7zM8 30h1v1h-1zM10 30h2v1h-2zM14 30h3v1h-3zM18 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h3v1h-3zM17 31h5v1h-5zM27 31h2v1h-2zM32 31h1v1h-1zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM9 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM20 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h2v1h-2zM12 33h5v1h-5zM23 33h1v1h-1zM29 33h2v1h-2zM32 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM29 34h2v1h-2zM32 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM12 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM22 35h2v1h-2zM25 35h3v1h-3zM31 35h2v1h-2zM34 35h1v1h-1zM0 36h7v1h-7zM8 36h2v1h-2zM11 36h4v1h-4zM17 36h1v1h-1zM20 36h1v1h-1zM22 36h1v1h-1zM24 36h4v1h-4zM29 36h1v1h-1zM32 36h1v1h-1zM34 36h3v1h-3z" fill="#121016"/></svg><span>Cours-quiz</span></a>
+    </div>
+    <!-- sur papier seulement (la feuille se rend à l'enseignant·e) ; la page en ligne ne demande rien -->
+    <p class="td-nom td-papier-seul" aria-hidden="true"><span>Nom et prénom&#xa0;:</span><span>Classe&#xa0;:</span></p>
+
+    <div class="td-objectifs">
+      <p class="td-objectif"><b>Objectif&#xa0;:</b> lire des parentés dans un arbre phylogénétique, puis les calculer avec des fonctions récursives.</p>
+      <p class="td-duree">30 à 35 minutes · 13 questions, puis 12 pour aller plus loin · en salle, sur ordinateur (Python tourne dans la page), seul·e ou en binôme</p>
+    </div>
+    <noscript><p><b>JavaScript est désactivé&#xa0;:</b> la page se lit, mais ne se corrige pas.</p></noscript>
+  </header>
+
+  <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+
+sauro = Noeud("Sauropsidés", Noeud("margouillat"), Noeud("poule"))
+primates = Noeud("Primates", Noeud("humain"), Noeud("maki"))
+cetartio = Noeud("Cétartiodactyles", Noeud("zébu"), Noeud("baleine"))
+mammiferes = Noeud("Mammifères", primates, cetartio)
+amniotes = Noeud("Amniotes", sauro, mammiferes)
+tetrapodes = Noeud("Tétrapodes", Noeud("grenouille"), amniotes)
+osteich = Noeud("Ostéichthyens", Noeud("thon"), tetrapodes)
+arbre = Noeud("Vertébrés", Noeud("requin"), osteich)
+</script>
+
+  <div class="td-encadre" data-genre="retenir">
+    <p>Un <b>arbre phylogénétique</b> montre des <b>parentés</b>. Ses <b>feuilles</b> sont des espèces d'aujourd'hui. Chaque <b>nœud interne</b> est un <b>ancêtre commun</b>, déduit (jamais observé)&#xa0;: ses descendants forment un <b>groupe</b> et ont hérité d'un <b>caractère</b> qu'il avait déjà (des os, des mamelles…).</p>
+    <p>Pour une même espèce, plus son ancêtre commun avec une autre est <b>bas</b>, plus cette autre lui est <b>proche</b>.</p>
+    <p>On y lit des parentés, <b>pas un progrès</b>&#xa0;: aucune espèce actuelle n'est l'ancêtre d'une autre, et échanger la gauche et la droite d'un nœud ne change aucune parenté. Quand les biologistes savent trancher, l'arbre est <b>binaire</b>.</p>
+  </div>
+
+  <h2 class="td-partie">1. Lire l'arbre</h2>
+  <div class="td-cote-a-cote" data-proportions="3/5">
+    <div class="td-col">
+      <figure class="td-schema"><!--arbre:arbre--><svg class="td-arbre" id="arbre-vertebres" viewBox="0 0 355 232" width="497" height="325" role="img" aria-label="Arbre phylogénétique de racine Vertébrés : Vertébrés (vertèbres) a pour enfant gauche requin et pour enfant droit Ostéichthyens (os) ; Ostéichthyens (os) a pour enfant gauche thon et pour enfant droit Tétrapodes (4 membres) ; Tétrapodes (4 membres) a pour enfant gauche grenouille et pour enfant droit Amniotes (amnios) ; Amniotes (amnios) a pour enfant gauche Sauropsidés (écailles soudées) et pour enfant droit Mammifères (mamelles) ; Sauropsidés (écailles soudées) a pour enfant gauche margouillat et pour enfant droit poule ; Mammifères (mamelles) a pour enfant gauche Primates (ongles plats) et pour enfant droit Cétartiodactyles (double poulie) ; Primates (ongles plats) a pour enfant gauche humain et pour enfant droit maki ; Cétartiodactyles (double poulie) a pour enfant gauche zébu et pour enfant droit baleine. Espèces (feuilles) : requin, thon, grenouille, margouillat, poule, humain, maki, zébu, baleine."><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M71.1 25.0L49.0 37.0"/><path d="M71.1 25.0L93.2 37.0"/><path d="M93.2 59.0L60.1 71.0"/><path d="M93.2 59.0L126.3 71.0"/><path d="M126.3 93.0L90.4 105.0"/><path d="M126.3 93.0L162.2 105.0"/><path d="M162.2 127.0L82.1 139.0"/><path d="M162.2 127.0L242.2 139.0"/><path d="M82.1 161.0L46.0 173.0"/><path d="M82.1 161.0L118.3 173.0"/><path d="M242.2 161.0L190.1 173.0"/><path d="M242.2 161.0L294.4 173.0"/><path d="M190.1 195.0L161.8 207.0"/><path d="M190.1 195.0L218.3 207.0"/><path d="M294.4 195.0L266.3 207.0"/><path d="M294.4 195.0L322.4 207.0"/></g><g fill="none" stroke="currentColor"><rect x="37.2" y="3.0" width="67.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="23.0" y="37.0" width="51.9" height="22" stroke-width="1.6"/><rect x="81.0" y="37.0" width="24.4" height="22" rx="11.0" stroke-width="1.2"/><rect x="40.4" y="71.0" width="39.3" height="22" stroke-width="1.6"/><rect x="85.7" y="71.0" width="81.1" height="22" rx="11.0" stroke-width="1.2"/><rect x="52.1" y="105.0" width="76.6" height="22" stroke-width="1.6"/><rect x="134.7" y="105.0" width="55.0" height="22" rx="11.0" stroke-width="1.2"/><rect x="25.8" y="139.0" width="112.6" height="22" rx="11.0" stroke-width="1.2"/><rect x="3.0" y="173.0" width="86.0" height="22" stroke-width="1.6"/><rect x="95.0" y="173.0" width="46.7" height="22" stroke-width="1.6"/><rect x="207.2" y="139.0" width="70.1" height="22" rx="11.0" stroke-width="1.2"/><rect x="147.6" y="173.0" width="84.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="132.5" y="207.0" width="58.6" height="22" stroke-width="1.6"/><rect x="197.1" y="207.0" width="42.5" height="22" stroke-width="1.6"/><rect x="247.4" y="173.0" width="93.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="245.6" y="207.0" width="41.5" height="22" stroke-width="1.6"/><rect x="293.1" y="207.0" width="58.7" height="22" stroke-width="1.6"/></g><g fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle"><text x="71.1" y="19.0" font-style="italic">vertèbres</text><text x="49.0" y="53.0" font-weight="700">requin</text><text x="93.2" y="53.0" font-style="italic">os</text><text x="60.1" y="87.0" font-weight="700">thon</text><text x="126.3" y="87.0" font-style="italic">4 membres</text><text x="90.4" y="121.0" font-weight="700">grenouille</text><text x="162.2" y="121.0" font-style="italic">amnios</text><text x="82.1" y="155.0" font-style="italic">écailles soudées</text><text x="46.0" y="189.0" font-weight="700">margouillat</text><text x="118.3" y="189.0" font-weight="700">poule</text><text x="242.2" y="155.0" font-style="italic">mamelles</text><text x="190.1" y="189.0" font-style="italic">ongles plats</text><text x="161.8" y="223.0" font-weight="700">humain</text><text x="218.3" y="223.0" font-weight="700">maki</text><text x="294.4" y="189.0" font-style="italic">double poulie</text><text x="266.3" y="223.0" font-weight="700">zébu</text><text x="322.4" y="223.0" font-weight="700">baleine</text></g><g fill="currentColor" font-family="inherit" font-size="14"><rect x="193.7" y="7.0" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="225.7" y="19.0" font-style="italic">une espèce</text><rect x="193.7" y="33.0" width="24" height="14" rx="7.0" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="225.7" y="45.0" font-style="italic">un ancêtre commun,</text><text x="193.7" y="71.0" font-style="italic">avec un caractère</text></g></svg><!--/arbre--><figcaption>L'arbre <code>arbre</code>&#xa0;: neuf espèces, de la cour, de l'assiette, du lagon et d'ailleurs. Un nœud porte le nom du groupe que forment ses espèces <b>dans ce petit arbre</b>&#xa0;: l'ancêtre commun de nos quatre mammifères n'est pas le premier mammifère.</figcaption></figure>
+      <details class="td-arbre-texte" data-support="ecran">
+        <summary>L'arbre en texte (les mêmes caractères)</summary>
+        <pre class="td-code" data-langage="texte" data-numeros="non">
+vertèbres
+├─&#xa0;requin
+└─&#xa0;os
+    ├─&#xa0;thon
+    └─&#xa0;4&#xa0;membres
+        ├─&#xa0;grenouille
+        └─&#xa0;amnios
+            ├─&#xa0;écailles&#xa0;soudées
+            │   ├─&#xa0;margouillat
+            │   └─&#xa0;poule
+            └─&#xa0;mamelles
+                ├─&#xa0;ongles&#xa0;plats
+                │   ├─&#xa0;humain
+                │   └─&#xa0;maki
+                └─&#xa0;double&#xa0;poulie
+                    ├─&#xa0;zébu
+                    └─&#xa0;baleine</pre>
+      </details>
+      <p><b>Caractères et groupes</b>&#xa0;:</p>
+      <ul>
+        <li>vertèbres&#xa0;: <i>Vertébrés</i>. Le requin a un squelette en cartilage, vertèbres comprises&#xa0;;</li>
+        <li>os&#xa0;: <i>Ostéichthyens</i> (les vertébrés osseux)&#xa0;;</li>
+        <li>4 membres&#xa0;: <i>Tétrapodes</i> («&#xa0;quatre pieds&#xa0;»)&#xa0;;</li>
+        <li>amnios, une membrane autour de l'embryon&#xa0;: <i>Amniotes</i>&#xa0;;</li>
+        <li>écailles soudées (cornées, qui ne se détachent pas une à une&#xa0;; chez la poule, sur les pattes)&#xa0;: <i>Sauropsidés</i>&#xa0;;</li>
+        <li>mamelles&#xa0;: <i>Mammifères</i>&#xa0;;</li>
+        <li>ongles plats&#xa0;: <i>Primates</i>. Le maki a des ongles plats, sauf une griffe de toilette au deuxième orteil de chaque pied&#xa0;;</li>
+        <li>double poulie, un os de la cheville en forme de double poulie&#xa0;: <i>Cétartiodactyles</i> (cétacés et ongulés à doigts pairs).</li>
+      </ul>
+      <p>Un caractère peut se perdre&#xa0;: la baleine descend d'ancêtres à quatre membres et à double poulie, mais elle n'a plus de pattes arrière. Ces caractères sont des indices&#xa0;: aujourd'hui, les biologistes construisent ces arbres surtout en comparant l'ADN. L'arbre ne porte aucune date.</p>
+      <p><b>Exemple résolu.</b> Le margouillat et la poule ont pour plus récent ancêtre commun «&#xa0;écailles soudées&#xa0;» (les <i>Sauropsidés</i>)&#xa0;; le margouillat et l'humain, «&#xa0;amnios&#xa0;» (les <i>Amniotes</i>). Pour le margouillat, «&#xa0;écailles soudées&#xa0;» est plus bas&#xa0;: il est plus proche de la poule que de l'humain.</p>
+    </div>
+    <div class="td-col">
+      <div class="td-automatismes">
+        <section class="td-q" data-type="courte" id="q1" data-reponse="9|neuf" data-unite="espèces|especes|feuilles|espèces actuelles" data-avant="il y a|il y en a">
+          <p class="td-consigne">Nombre d'espèces&#xa0;?</p>
+          <p class="td-retour" data-si="17">17, c'est la taille&#xa0;: tous les nœuds. Une espèce est une feuille.</p>
+          <div class="td-correction"><p><b>9</b>&#xa0;: une espèce par feuille (un rectangle).</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q2" data-reponse="8|huit" data-unite="ancêtres|ancetres|ancêtres communs|ancetres communs|nœuds|noeuds|nœuds internes|noeuds internes" data-avant="il y a|il y en a">
+          <p class="td-consigne">Nombre d'ancêtres communs&#xa0;?</p>
+          <p class="td-retour" data-si="9">9, ce sont les espèces. Les ancêtres sont les étiquettes arrondies.</p>
+          <div class="td-correction"><p><b>8</b> nœuds internes, un par caractère.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q3" data-reponse="17|dix-sept|dix sept" data-unite="nœuds|noeuds" data-avant="taille|la taille|il y a">
+          <p class="td-consigne">Taille de l'arbre&#xa0;?</p>
+          <p class="td-retour" data-si="9">Tu as compté les feuilles. La taille compte tous les nœuds.</p>
+          <div class="td-correction"><p>9 espèces et 8 ancêtres&#xa0;: <b>17</b> nœuds.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q4" data-reponse="6|six" data-unite="arêtes|aretes" data-avant="hauteur|h">
+          <p class="td-consigne">Hauteur de l'arbre&#xa0;?</p>
+          <p class="td-retour" data-si="7">Tu as compté des nœuds. La hauteur compte les arêtes du plus long chemin.</p>
+          <div class="td-correction"><p>De la racine à humain (ou maki, zébu, baleine)&#xa0;: <b>6</b> arêtes.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q5" data-reponse="2|deux" data-unite="arêtes|aretes" data-avant="profondeur">
+          <p class="td-consigne">Profondeur du nœud thon&#xa0;?</p>
+          <p class="td-retour" data-si="3">Tu as compté des nœuds. La racine est à la profondeur 0.</p>
+          <div class="td-correction"><p>vertèbres → os → thon&#xa0;: <b>2</b> arêtes.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q6" data-reponse="Mammifères|mamelles|Mammifères (mamelles)|mamelles (Mammifères)|«mamelles»|« mamelles »" data-avant="nœud|noeud|groupe|le groupe des|les|le nœud|le noeud" data-tolerer="accord">
+          <p class="td-consigne">Enfant droit du nœud «&#xa0;amnios&#xa0;»&#xa0;?</p>
+          <p class="td-retour" data-si="Sauropsidés|écailles soudées|écailles soudées (Sauropsidés)|Sauropsidés (écailles soudées)">C'est son enfant gauche.</p>
+          <div class="td-correction"><p>Le nœud «&#xa0;mamelles&#xa0;», les <b>Mammifères</b> (à gauche&#xa0;: les Sauropsidés).</p></div>
+        </section>
+      </div>
+      <p><b>À ton tour.</b> Le plus récent ancêtre commun (le caractère ou le groupe)…</p>
+      <div class="td-automatismes">
+        <section class="td-q" data-type="courte" id="q7" data-reponse="Ostéichthyens|os|os (Ostéichthyens)|Ostéichthyens (os)|«os»|« os »" data-avant="nœud|noeud|groupe|les|le nœud|le noeud|le groupe des" data-tolerer="accord">
+          <p class="td-consigne">… du thon et de l'humain&#xa0;?</p>
+          <p class="td-retour" data-si="Vertébrés|vertèbres|racine|la racine|vertèbres (Vertébrés)|Vertébrés (vertèbres)|la racine (Vertébrés)">La racine a bien les deux sous elle. Un nœud plus bas les a-t-il aussi tous les deux&#xa0;?</p>
+          <p class="td-retour" data-si="Tétrapodes|4 membres|4 membres (Tétrapodes)|Tétrapodes (4 membres)">Le thon est-il sous ce nœud&#xa0;?</p>
+          <div class="td-correction"><p>Le nœud «&#xa0;os&#xa0;», les <b>Ostéichthyens</b>&#xa0;: le thon est son enfant gauche, l'humain est sous son enfant droit.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="q8" data-reponse="Vertébrés|vertèbres|racine|la racine|la racine (Vertébrés)|Vertébrés (vertèbres)|vertèbres (Vertébrés)|«vertèbres»|« vertèbres »" data-avant="nœud|noeud|groupe|les|le nœud|le noeud|le groupe des" data-tolerer="accord">
+          <p class="td-consigne">… du thon et du requin&#xa0;?</p>
+          <p class="td-retour" data-si="Ostéichthyens|os|os (Ostéichthyens)|Ostéichthyens (os)">Le requin est-il sous ce nœud&#xa0;?</p>
+          <div class="td-correction"><p>La racine, «&#xa0;vertèbres&#xa0;», les <b>Vertébrés</b>&#xa0;: le requin est à gauche, le thon à droite.</p></div>
+        </section>
+      </div>
+      <section class="td-q" data-type="qcu" id="q9">
+        <p class="td-consigne">Le thon est-il plus proche du requin ou de l'humain&#xa0;?</p>
+        <ul class="td-options">
+          <li data-juste>De l'humain&#xa0;: leur ancêtre commun est plus bas.</li>
+          <li data-retour="« Poisson » n'est pas un groupe de cet arbre : compare les ancêtres communs, pas les ressemblances.">Du requin&#xa0;: ce sont deux poissons qui nagent.</li>
+          <li data-retour="Ils sont tous des vertébrés, mais leurs plus récents ancêtres communs sont-ils les mêmes ?">Autant des deux&#xa0;: ce sont tous des vertébrés.</li>
+          <li data-retour="L'ancêtre commun du thon et du requin est la racine. Peut-on être plus haut ?">Du requin&#xa0;: leur ancêtre commun est plus bas.</li>
+        </ul>
+        <p class="td-aide">Compare tes réponses aux questions 7 et 8&#xa0;: lequel des deux ancêtres est le plus bas&#xa0;?</p>
+        <div class="td-correction"><p><b>De l'humain.</b> Pour le thon, son ancêtre commun avec l'humain, les <i>Ostéichthyens</i> (des os), est plus bas que son ancêtre commun avec le requin, la racine. On lit des parentés, pas des ressemblances.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="td-q" data-type="qcu" id="q10">
+    <p class="td-consigne">Sur le dessin, le requin est en haut à gauche et la baleine tout en bas à droite. Que peut-on en conclure&#xa0;?</p>
+    <ul class="td-options">
+      <li data-juste>Rien de plus&#xa0;: deux espèces d'aujourd'hui.</li>
+      <li data-retour="Un ancêtre est un nœud interne. Le requin est une feuille : une espèce d'aujourd'hui.">Le requin est un ancêtre lointain de la baleine.</li>
+      <li data-retour="Depuis leur ancêtre commun, les deux lignées ont évolué pendant la même durée.">La baleine, tout en bas, est la plus évoluée.</li>
+      <li data-retour="L'arbre ne porte aucune date : il dit qui est parent de qui, pas quand une espèce est apparue.">Le requin, tout en haut, est apparu avant elle.</li>
+    </ul>
+    <p class="td-aide">Que représente une feuille&#xa0;: une espèce d'hier, ou d'aujourd'hui&#xa0;?</p>
+    <div class="td-correction"><p>Le requin est en haut parce qu'il est seul sur sa branche dans ce petit arbre&#xa0;; avec dix requins, il serait plus bas. La hauteur d'une feuille ne dit ni son âge ni un progrès&#xa0;: le requin et la baleine vivent aujourd'hui, et aucune espèce actuelle n'est l'ancêtre d'une autre.</p></div>
+  </section>
+
+  <h2 class="td-partie">2. L'arbre en Python</h2>
+  <p>La classe <code>Noeud</code> du cours sert à construire l'arbre, des petits groupes vers la racine. Une espèce est une feuille&#xa0;; un ancêtre a pour valeur le nom de son groupe&#xa0;; l'arbre vide est <code>None</code>.</p>
+  <pre class="td-code" data-compact data-numeros="non">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g  # sous-arbre gauche
+        self.droit = d   # sous-arbre droit</pre>
+  <details class="td-construction">
+    <summary>Le code qui construit <code>arbre</code> (les variables <code>sauro</code>, <code>mammiferes</code>, <code>amniotes</code>…)</summary>
+  <pre class="td-code" data-compact>
+sauro = Noeud("Sauropsidés", Noeud("margouillat"), Noeud("poule"))
+primates = Noeud("Primates", Noeud("humain"), Noeud("maki"))
+cetartio = Noeud("Cétartiodactyles", Noeud("zébu"), Noeud("baleine"))
+mammiferes = Noeud("Mammifères", primates, cetartio)
+amniotes = Noeud("Amniotes", sauro, mammiferes)
+tetrapodes = Noeud("Tétrapodes", Noeud("grenouille"), amniotes)
+osteich = Noeud("Ostéichthyens", Noeud("thon"), tetrapodes)
+arbre = Noeud("Vertébrés", Noeud("requin"), osteich)</pre>
+  </details>
+
+  <h2 class="td-partie">3. Chercher une espèce</h2>
+  <p>Les fonctions de ce TP suivent la définition <b>récursive</b> d'un arbre&#xa0;: un <b>cas de base</b>, puis un ou deux appels sur <code>a.gauche</code> et <code>a.droit</code>.</p>
+  <p>Cet arbre n'est pas rangé comme un ABR&#xa0;: rien ne dit de quel côté est une espèce. <code>contient(a, nom)</code> cherche donc <b>des deux côtés</b>.</p>
+  <div class="td-cote-a-cote" data-proportions="3/5" data-collant="non">
+    <div class="td-col">
+      <pre class="td-code" data-langage="texte" data-numeros="non">
+contient(sauro, "poule")
+    racine "Sauropsidés" : pas "poule"
+    contient(margouillat, "poule")
+        racine "margouillat" : pas "poule"
+        contient(None, "poule") → False
+        contient(None, "poule") → False
+        renvoie False or False = False
+    contient(poule, "poule") → True
+    renvoie False or True = True</pre>
+    </div>
+    <div class="td-col">
+      <p><b>Exemple résolu.</b> Le déroulé de <code>contient(sauro, "poule")</code>, chaque appel décalé sous celui qui l'a lancé. Trois cas&#xa0;: l'arbre vide ne contient rien (<code>False</code>)&#xa0;; la racine est l'espèce cherchée (<code>True</code>)&#xa0;; sinon, on cherche à gauche <b>ou</b> à droite (<code>or</code>).</p>
+    </div>
+  </div>
+  <section class="td-q" data-type="code" id="q11" data-fichier="contient.py" data-a-ton-tour>
+    <p class="td-consigne">Complète <code>contient(a, nom)</code>&#xa0;: remplace chaque <code>...</code>, en suivant les trois cas du déroulé.</p>
+    <pre class="td-depart">
+def contient(a, nom):
+    """True si nom est la valeur d'un nœud de a, False sinon."""
+    if a is None:
+        return ...
+    if a.valeur == nom:
+        return ...
+    return ...
+
+print(contient(arbre, "maki"), contient(sauro, "maki"))
+</pre>
+    <pre class="td-attendu">
+True False</pre>
+    <script type="text/x-python" class="td-tests">
+assert contient(None, "thon") is not ... and contient(Noeud("thon"), "thon") is not ..., "Il reste des ... : remplace chacun par ce que renvoie ce cas dans le déroulé."
+assert 'contient' in contient.__code__.co_names, "La fonction doit rester récursive : la dernière ligne cherche-t-elle dans les sous-arbres ?"
+assert contient(None, "thon") is False, "Que doit renvoyer contient(None, 'thon') : l'arbre vide contient-il une espèce ?"
+assert contient(Noeud("thon"), "thon") is True, "L'espèce cherchée est à la racine : que doit renvoyer la fonction ?"
+assert contient(Noeud("thon"), "requin") is False, "Un nœud seul, qui n'est pas l'espèce cherchée : que doit renvoyer la fonction ?"
+assert contient(Noeud("X", Noeud("a"), Noeud("b")), "a") is True, "L'espèce est à gauche seulement : quel mot relie les deux appels dans le déroulé ?"
+assert contient(Noeud("X", Noeud("a"), Noeud("b")), "b") is True, "L'espèce est dans le sous-arbre droit : le regardes-tu aussi ?"
+assert contient(Noeud("X", Noeud("Y", Noeud("a"), Noeud("b")), Noeud("c")), "b") is True, "L'espèce est profonde, à gauche puis à droite : cherches-tu dans les deux sous-arbres de chaque nœud ?"
+assert contient(Noeud("X", Noeud("a"), Noeud("b")), "c") is False, "L'espèce n'est nulle part : la fonction doit renvoyer False."
+assert contient(arbre, "Primates") is True, "Primates est la valeur d'un nœud interne : contient(arbre, 'Primates') doit renvoyer True."
+assert contient(arbre, "baleine") is True and contient(arbre, "dugong") is False, "Essaie contient(arbre, 'baleine') et contient(arbre, 'dugong')."
+</script>
+    <p class="td-aide">Dans le déroulé, que renvoie un appel sur <code>None</code>&#xa0;? Et l'appel sur la poule elle-même&#xa0;?</p>
+    <p class="td-aide">Pour le dernier cas, le déroulé écrit <code>False or True</code>&#xa0;: quels sont les deux appels qui donnent ces deux valeurs&#xa0;?</p>
+    <div class="td-correction">
+      <pre class="td-code" data-verifier="correction">
+def contient(a, nom):
+    if a is None:
+        return False
+    if a.valeur == nom:
+        return True
+    return contient(a.gauche, nom) or contient(a.droit, nom)
+
+print(contient(arbre, "maki"), contient(sauro, "maki"))</pre>
+      <p>Trois cas&#xa0;: l'arbre vide (faux), la racine (vrai), sinon l'un <b>ou</b> l'autre sous-arbre. Pour trouver la baleine, <code>contient</code> visite les 17 nœuds de l'arbre&#xa0;: 33 appels, dont 16 sur un arbre vide.</p>
+    </div>
+  </section>
+
+  <h2 class="td-partie">4. Le plus récent ancêtre commun</h2>
+  <div class="td-cote-a-cote" data-proportions="3/5">
+    <div class="td-col">
+      <figure class="td-schema"><!--arbre:arbre-descente--><svg class="td-arbre" id="arbre-descente" viewBox="0 0 355 232" width="497" height="325" role="img" aria-label="Le même arbre. En trait épais, le chemin de la racine au nœud mamelles (Mammifères) : vertèbres, os, 4 membres, amnios, mamelles. C&#x27;est la descente pour le maki et le zébu."><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M71.1 25.0L49.0 37.0"/><path d="M93.2 59.0L60.1 71.0"/><path d="M126.3 93.0L90.4 105.0"/><path d="M162.2 127.0L82.1 139.0"/><path d="M82.1 161.0L46.0 173.0"/><path d="M82.1 161.0L118.3 173.0"/><path d="M242.2 161.0L190.1 173.0"/><path d="M242.2 161.0L294.4 173.0"/><path d="M190.1 195.0L161.8 207.0"/><path d="M190.1 195.0L218.3 207.0"/><path d="M294.4 195.0L266.3 207.0"/><path d="M294.4 195.0L322.4 207.0"/></g><g fill="none" stroke="currentColor" stroke-width="3.6"><path d="M71.1 25.0L93.2 37.0"/><path d="M93.2 59.0L126.3 71.0"/><path d="M126.3 93.0L162.2 105.0"/><path d="M162.2 127.0L242.2 139.0"/></g><g fill="none" stroke="currentColor"><rect x="37.2" y="3.0" width="67.9" height="22" rx="11.0" stroke-width="3"/><rect x="23.0" y="37.0" width="51.9" height="22" stroke-width="1.6"/><rect x="81.0" y="37.0" width="24.4" height="22" rx="11.0" stroke-width="3"/><rect x="40.4" y="71.0" width="39.3" height="22" stroke-width="1.6"/><rect x="85.7" y="71.0" width="81.1" height="22" rx="11.0" stroke-width="3"/><rect x="52.1" y="105.0" width="76.6" height="22" stroke-width="1.6"/><rect x="134.7" y="105.0" width="55.0" height="22" rx="11.0" stroke-width="3"/><rect x="25.8" y="139.0" width="112.6" height="22" rx="11.0" stroke-width="1.2"/><rect x="3.0" y="173.0" width="86.0" height="22" stroke-width="1.6"/><rect x="95.0" y="173.0" width="46.7" height="22" stroke-width="1.6"/><rect x="207.2" y="139.0" width="70.1" height="22" rx="11.0" stroke-width="3"/><rect x="147.6" y="173.0" width="84.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="132.5" y="207.0" width="58.6" height="22" stroke-width="1.6"/><rect x="197.1" y="207.0" width="42.5" height="22" stroke-width="1.6"/><rect x="247.4" y="173.0" width="93.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="245.6" y="207.0" width="41.5" height="22" stroke-width="1.6"/><rect x="293.1" y="207.0" width="58.7" height="22" stroke-width="1.6"/></g><g fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle"><text x="71.1" y="19.0" font-style="italic">vertèbres</text><text x="49.0" y="53.0" font-weight="700">requin</text><text x="93.2" y="53.0" font-style="italic">os</text><text x="60.1" y="87.0" font-weight="700">thon</text><text x="126.3" y="87.0" font-style="italic">4 membres</text><text x="90.4" y="121.0" font-weight="700">grenouille</text><text x="162.2" y="121.0" font-style="italic">amnios</text><text x="82.1" y="155.0" font-style="italic">écailles soudées</text><text x="46.0" y="189.0" font-weight="700">margouillat</text><text x="118.3" y="189.0" font-weight="700">poule</text><text x="242.2" y="155.0" font-style="italic">mamelles</text><text x="190.1" y="189.0" font-style="italic">ongles plats</text><text x="161.8" y="223.0" font-weight="700">humain</text><text x="218.3" y="223.0" font-weight="700">maki</text><text x="294.4" y="189.0" font-style="italic">double poulie</text><text x="266.3" y="223.0" font-weight="700">zébu</text><text x="322.4" y="223.0" font-weight="700">baleine</text></g><g fill="currentColor" font-family="inherit" font-size="14"><text x="239.5" y="36.0" font-style="italic">En trait épais :</text><text x="239.5" y="62.0" font-style="italic">la descente pour</text><text x="239.5" y="88.0" font-style="italic">le maki et le zébu.</text></g></svg><!--/arbre--></figure>
+    </div>
+    <div class="td-col">
+      <p><b>Exemple résolu.</b> Pour le maki et le zébu, on part de la racine et on descend tant que les deux sont <b>du même côté</b>&#xa0;: ici à droite, jusqu'au nœud «&#xa0;mamelles&#xa0;». Là, le maki est à gauche et le zébu à droite&#xa0;: on s'arrête, c'est leur plus récent ancêtre commun.</p>
+      <section class="td-q" data-type="courte" id="q12" data-comparer="liste" data-reponse="Vertébrés Ostéichthyens Tétrapodes Amniotes Mammifères Primates|Vertébrés Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats|Vertébrés Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats (Primates)|Vertébrés Ostéichthyens Tétrapodes Amniotes Mammifères Primates (ongles plats)|Vertébrés Ostéichthyens Tétrapodes Amniotes mamelles Primates|Vertébrés Ostéichthyens Tétrapodes Amniotes mamelles ongles plats|Vertébrés Ostéichthyens Tétrapodes Amniotes mamelles ongles plats (Primates)|Vertébrés Ostéichthyens Tétrapodes Amniotes mamelles Primates (ongles plats)|Vertébrés Ostéichthyens Tétrapodes amnios Mammifères Primates|Vertébrés Ostéichthyens Tétrapodes amnios Mammifères ongles plats|Vertébrés Ostéichthyens Tétrapodes amnios Mammifères ongles plats (Primates)|Vertébrés Ostéichthyens Tétrapodes amnios Mammifères Primates (ongles plats)|Vertébrés Ostéichthyens Tétrapodes amnios mamelles Primates|Vertébrés Ostéichthyens Tétrapodes amnios mamelles ongles plats|Vertébrés Ostéichthyens Tétrapodes amnios mamelles ongles plats (Primates)|Vertébrés Ostéichthyens Tétrapodes amnios mamelles Primates (ongles plats)|Vertébrés Ostéichthyens 4 membres Amniotes Mammifères Primates|Vertébrés Ostéichthyens 4 membres Amniotes Mammifères ongles plats|Vertébrés Ostéichthyens 4 membres Amniotes Mammifères ongles plats (Primates)|Vertébrés Ostéichthyens 4 membres Amniotes Mammifères Primates (ongles plats)|Vertébrés Ostéichthyens 4 membres Amniotes mamelles Primates|Vertébrés Ostéichthyens 4 membres Amniotes mamelles ongles plats|Vertébrés Ostéichthyens 4 membres Amniotes mamelles ongles plats (Primates)|Vertébrés Ostéichthyens 4 membres Amniotes mamelles Primates (ongles plats)|Vertébrés Ostéichthyens 4 membres amnios Mammifères Primates|Vertébrés Ostéichthyens 4 membres amnios Mammifères ongles plats|Vertébrés Ostéichthyens 4 membres amnios Mammifères ongles plats (Primates)|Vertébrés Ostéichthyens 4 membres amnios Mammifères Primates (ongles plats)|Vertébrés Ostéichthyens 4 membres amnios mamelles Primates|Vertébrés Ostéichthyens 4 membres amnios mamelles ongles plats|Vertébrés Ostéichthyens 4 membres amnios mamelles ongles plats (Primates)|Vertébrés Ostéichthyens 4 membres amnios mamelles Primates (ongles plats)|Vertébrés os Tétrapodes Amniotes Mammifères Primates|Vertébrés os Tétrapodes Amniotes Mammifères ongles plats|Vertébrés os Tétrapodes Amniotes Mammifères ongles plats (Primates)|Vertébrés os Tétrapodes Amniotes Mammifères Primates (ongles plats)|Vertébrés os Tétrapodes Amniotes mamelles Primates|Vertébrés os Tétrapodes Amniotes mamelles ongles plats|Vertébrés os Tétrapodes Amniotes mamelles ongles plats (Primates)|Vertébrés os Tétrapodes Amniotes mamelles Primates (ongles plats)|Vertébrés os Tétrapodes amnios Mammifères Primates|Vertébrés os Tétrapodes amnios Mammifères ongles plats|Vertébrés os Tétrapodes amnios Mammifères ongles plats (Primates)|Vertébrés os Tétrapodes amnios Mammifères Primates (ongles plats)|Vertébrés os Tétrapodes amnios mamelles Primates|Vertébrés os Tétrapodes amnios mamelles ongles plats|Vertébrés os Tétrapodes amnios mamelles ongles plats (Primates)|Vertébrés os Tétrapodes amnios mamelles Primates (ongles plats)|Vertébrés os 4 membres Amniotes Mammifères Primates|Vertébrés os 4 membres Amniotes Mammifères ongles plats|Vertébrés os 4 membres Amniotes Mammifères ongles plats (Primates)|Vertébrés os 4 membres Amniotes Mammifères Primates (ongles plats)|Vertébrés os 4 membres Amniotes mamelles Primates|Vertébrés os 4 membres Amniotes mamelles ongles plats|Vertébrés os 4 membres Amniotes mamelles ongles plats (Primates)|Vertébrés os 4 membres Amniotes mamelles Primates (ongles plats)|Vertébrés os 4 membres amnios Mammifères Primates|Vertébrés os 4 membres amnios Mammifères ongles plats|Vertébrés os 4 membres amnios Mammifères ongles plats (Primates)|Vertébrés os 4 membres amnios Mammifères Primates (ongles plats)|Vertébrés os 4 membres amnios mamelles Primates|Vertébrés os 4 membres amnios mamelles ongles plats|Vertébrés os 4 membres amnios mamelles ongles plats (Primates)|Vertébrés os 4 membres amnios mamelles Primates (ongles plats)|vertèbres Ostéichthyens Tétrapodes Amniotes Mammifères Primates|vertèbres Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats|vertèbres Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats (Primates)|vertèbres Ostéichthyens Tétrapodes Amniotes Mammifères Primates (ongles plats)|vertèbres Ostéichthyens Tétrapodes Amniotes mamelles Primates|vertèbres Ostéichthyens Tétrapodes Amniotes mamelles ongles plats|vertèbres Ostéichthyens Tétrapodes Amniotes mamelles ongles plats (Primates)|vertèbres Ostéichthyens Tétrapodes Amniotes mamelles Primates (ongles plats)|vertèbres Ostéichthyens Tétrapodes amnios Mammifères Primates|vertèbres Ostéichthyens Tétrapodes amnios Mammifères ongles plats|vertèbres Ostéichthyens Tétrapodes amnios Mammifères ongles plats (Primates)|vertèbres Ostéichthyens Tétrapodes amnios Mammifères Primates (ongles plats)|vertèbres Ostéichthyens Tétrapodes amnios mamelles Primates|vertèbres Ostéichthyens Tétrapodes amnios mamelles ongles plats|vertèbres Ostéichthyens Tétrapodes amnios mamelles ongles plats (Primates)|vertèbres Ostéichthyens Tétrapodes amnios mamelles Primates (ongles plats)|vertèbres Ostéichthyens 4 membres Amniotes Mammifères Primates|vertèbres Ostéichthyens 4 membres Amniotes Mammifères ongles plats|vertèbres Ostéichthyens 4 membres Amniotes Mammifères ongles plats (Primates)|vertèbres Ostéichthyens 4 membres Amniotes Mammifères Primates (ongles plats)|vertèbres Ostéichthyens 4 membres Amniotes mamelles Primates|vertèbres Ostéichthyens 4 membres Amniotes mamelles ongles plats|vertèbres Ostéichthyens 4 membres Amniotes mamelles ongles plats (Primates)|vertèbres Ostéichthyens 4 membres Amniotes mamelles Primates (ongles plats)|vertèbres Ostéichthyens 4 membres amnios Mammifères Primates|vertèbres Ostéichthyens 4 membres amnios Mammifères ongles plats|vertèbres Ostéichthyens 4 membres amnios Mammifères ongles plats (Primates)|vertèbres Ostéichthyens 4 membres amnios Mammifères Primates (ongles plats)|vertèbres Ostéichthyens 4 membres amnios mamelles Primates|vertèbres Ostéichthyens 4 membres amnios mamelles ongles plats|vertèbres Ostéichthyens 4 membres amnios mamelles ongles plats (Primates)|vertèbres Ostéichthyens 4 membres amnios mamelles Primates (ongles plats)|vertèbres os Tétrapodes Amniotes Mammifères Primates|vertèbres os Tétrapodes Amniotes Mammifères ongles plats|vertèbres os Tétrapodes Amniotes Mammifères ongles plats (Primates)|vertèbres os Tétrapodes Amniotes Mammifères Primates (ongles plats)|vertèbres os Tétrapodes Amniotes mamelles Primates|vertèbres os Tétrapodes Amniotes mamelles ongles plats|vertèbres os Tétrapodes Amniotes mamelles ongles plats (Primates)|vertèbres os Tétrapodes Amniotes mamelles Primates (ongles plats)|vertèbres os Tétrapodes amnios Mammifères Primates|vertèbres os Tétrapodes amnios Mammifères ongles plats|vertèbres os Tétrapodes amnios Mammifères ongles plats (Primates)|vertèbres os Tétrapodes amnios Mammifères Primates (ongles plats)|vertèbres os Tétrapodes amnios mamelles Primates|vertèbres os Tétrapodes amnios mamelles ongles plats|vertèbres os Tétrapodes amnios mamelles ongles plats (Primates)|vertèbres os Tétrapodes amnios mamelles Primates (ongles plats)|vertèbres os 4 membres Amniotes Mammifères Primates|vertèbres os 4 membres Amniotes Mammifères ongles plats|vertèbres os 4 membres Amniotes Mammifères ongles plats (Primates)|vertèbres os 4 membres Amniotes Mammifères Primates (ongles plats)|vertèbres os 4 membres Amniotes mamelles Primates|vertèbres os 4 membres Amniotes mamelles ongles plats|vertèbres os 4 membres Amniotes mamelles ongles plats (Primates)|vertèbres os 4 membres Amniotes mamelles Primates (ongles plats)|vertèbres os 4 membres amnios Mammifères Primates|vertèbres os 4 membres amnios Mammifères ongles plats|vertèbres os 4 membres amnios Mammifères ongles plats (Primates)|vertèbres os 4 membres amnios Mammifères Primates (ongles plats)|vertèbres os 4 membres amnios mamelles Primates|vertèbres os 4 membres amnios mamelles ongles plats|vertèbres os 4 membres amnios mamelles ongles plats (Primates)|vertèbres os 4 membres amnios mamelles Primates (ongles plats)|racine Ostéichthyens Tétrapodes Amniotes Mammifères Primates|racine Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats|racine Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats (Primates)|racine Ostéichthyens Tétrapodes Amniotes Mammifères Primates (ongles plats)|racine Ostéichthyens Tétrapodes Amniotes mamelles Primates|racine Ostéichthyens Tétrapodes Amniotes mamelles ongles plats|racine Ostéichthyens Tétrapodes Amniotes mamelles ongles plats (Primates)|racine Ostéichthyens Tétrapodes Amniotes mamelles Primates (ongles plats)|racine Ostéichthyens Tétrapodes amnios Mammifères Primates|racine Ostéichthyens Tétrapodes amnios Mammifères ongles plats|racine Ostéichthyens Tétrapodes amnios Mammifères ongles plats (Primates)|racine Ostéichthyens Tétrapodes amnios Mammifères Primates (ongles plats)|racine Ostéichthyens Tétrapodes amnios mamelles Primates|racine Ostéichthyens Tétrapodes amnios mamelles ongles plats|racine Ostéichthyens Tétrapodes amnios mamelles ongles plats (Primates)|racine Ostéichthyens Tétrapodes amnios mamelles Primates (ongles plats)|racine Ostéichthyens 4 membres Amniotes Mammifères Primates|racine Ostéichthyens 4 membres Amniotes Mammifères ongles plats|racine Ostéichthyens 4 membres Amniotes Mammifères ongles plats (Primates)|racine Ostéichthyens 4 membres Amniotes Mammifères Primates (ongles plats)|racine Ostéichthyens 4 membres Amniotes mamelles Primates|racine Ostéichthyens 4 membres Amniotes mamelles ongles plats|racine Ostéichthyens 4 membres Amniotes mamelles ongles plats (Primates)|racine Ostéichthyens 4 membres Amniotes mamelles Primates (ongles plats)|racine Ostéichthyens 4 membres amnios Mammifères Primates|racine Ostéichthyens 4 membres amnios Mammifères ongles plats|racine Ostéichthyens 4 membres amnios Mammifères ongles plats (Primates)|racine Ostéichthyens 4 membres amnios Mammifères Primates (ongles plats)|racine Ostéichthyens 4 membres amnios mamelles Primates|racine Ostéichthyens 4 membres amnios mamelles ongles plats|racine Ostéichthyens 4 membres amnios mamelles ongles plats (Primates)|racine Ostéichthyens 4 membres amnios mamelles Primates (ongles plats)|racine os Tétrapodes Amniotes Mammifères Primates|racine os Tétrapodes Amniotes Mammifères ongles plats|racine os Tétrapodes Amniotes Mammifères ongles plats (Primates)|racine os Tétrapodes Amniotes Mammifères Primates (ongles plats)|racine os Tétrapodes Amniotes mamelles Primates|racine os Tétrapodes Amniotes mamelles ongles plats|racine os Tétrapodes Amniotes mamelles ongles plats (Primates)|racine os Tétrapodes Amniotes mamelles Primates (ongles plats)|racine os Tétrapodes amnios Mammifères Primates|racine os Tétrapodes amnios Mammifères ongles plats|racine os Tétrapodes amnios Mammifères ongles plats (Primates)|racine os Tétrapodes amnios Mammifères Primates (ongles plats)|racine os Tétrapodes amnios mamelles Primates|racine os Tétrapodes amnios mamelles ongles plats|racine os Tétrapodes amnios mamelles ongles plats (Primates)|racine os Tétrapodes amnios mamelles Primates (ongles plats)|racine os 4 membres Amniotes Mammifères Primates|racine os 4 membres Amniotes Mammifères ongles plats|racine os 4 membres Amniotes Mammifères ongles plats (Primates)|racine os 4 membres Amniotes Mammifères Primates (ongles plats)|racine os 4 membres Amniotes mamelles Primates|racine os 4 membres Amniotes mamelles ongles plats|racine os 4 membres Amniotes mamelles ongles plats (Primates)|racine os 4 membres Amniotes mamelles Primates (ongles plats)|racine os 4 membres amnios Mammifères Primates|racine os 4 membres amnios Mammifères ongles plats|racine os 4 membres amnios Mammifères ongles plats (Primates)|racine os 4 membres amnios Mammifères Primates (ongles plats)|racine os 4 membres amnios mamelles Primates|racine os 4 membres amnios mamelles ongles plats|racine os 4 membres amnios mamelles ongles plats (Primates)|racine os 4 membres amnios mamelles Primates (ongles plats)|la racine Ostéichthyens Tétrapodes Amniotes Mammifères Primates|la racine Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats|la racine Ostéichthyens Tétrapodes Amniotes Mammifères ongles plats (Primates)|la racine Ostéichthyens Tétrapodes Amniotes Mammifères Primates (ongles plats)|la racine Ostéichthyens Tétrapodes Amniotes mamelles Primates|la racine Ostéichthyens Tétrapodes Amniotes mamelles ongles plats|la racine Ostéichthyens Tétrapodes Amniotes mamelles ongles plats (Primates)|la racine Ostéichthyens Tétrapodes Amniotes mamelles Primates (ongles plats)|la racine Ostéichthyens Tétrapodes amnios Mammifères Primates|la racine Ostéichthyens Tétrapodes amnios Mammifères ongles plats|la racine Ostéichthyens Tétrapodes amnios Mammifères ongles plats (Primates)|la racine Ostéichthyens Tétrapodes amnios Mammifères Primates (ongles plats)|la racine Ostéichthyens Tétrapodes amnios mamelles Primates|la racine Ostéichthyens Tétrapodes amnios mamelles ongles plats|la racine Ostéichthyens Tétrapodes amnios mamelles ongles plats (Primates)|la racine Ostéichthyens Tétrapodes amnios mamelles Primates (ongles plats)|la racine Ostéichthyens 4 membres Amniotes Mammifères Primates|la racine Ostéichthyens 4 membres Amniotes Mammifères ongles plats|la racine Ostéichthyens 4 membres Amniotes Mammifères ongles plats (Primates)|la racine Ostéichthyens 4 membres Amniotes Mammifères Primates (ongles plats)|la racine Ostéichthyens 4 membres Amniotes mamelles Primates|la racine Ostéichthyens 4 membres Amniotes mamelles ongles plats|la racine Ostéichthyens 4 membres Amniotes mamelles ongles plats (Primates)|la racine Ostéichthyens 4 membres Amniotes mamelles Primates (ongles plats)|la racine Ostéichthyens 4 membres amnios Mammifères Primates|la racine Ostéichthyens 4 membres amnios Mammifères ongles plats|la racine Ostéichthyens 4 membres amnios Mammifères ongles plats (Primates)|la racine Ostéichthyens 4 membres amnios Mammifères Primates (ongles plats)|la racine Ostéichthyens 4 membres amnios mamelles Primates|la racine Ostéichthyens 4 membres amnios mamelles ongles plats|la racine Ostéichthyens 4 membres amnios mamelles ongles plats (Primates)|la racine Ostéichthyens 4 membres amnios mamelles Primates (ongles plats)|la racine os Tétrapodes Amniotes Mammifères Primates|la racine os Tétrapodes Amniotes Mammifères ongles plats|la racine os Tétrapodes Amniotes Mammifères ongles plats (Primates)|la racine os Tétrapodes Amniotes Mammifères Primates (ongles plats)|la racine os Tétrapodes Amniotes mamelles Primates|la racine os Tétrapodes Amniotes mamelles ongles plats|la racine os Tétrapodes Amniotes mamelles ongles plats (Primates)|la racine os Tétrapodes Amniotes mamelles Primates (ongles plats)|la racine os Tétrapodes amnios Mammifères Primates|la racine os Tétrapodes amnios Mammifères ongles plats|la racine os Tétrapodes amnios Mammifères ongles plats (Primates)|la racine os Tétrapodes amnios Mammifères Primates (ongles plats)|la racine os Tétrapodes amnios mamelles Primates|la racine os Tétrapodes amnios mamelles ongles plats|la racine os Tétrapodes amnios mamelles ongles plats (Primates)|la racine os Tétrapodes amnios mamelles Primates (ongles plats)|la racine os 4 membres Amniotes Mammifères Primates|la racine os 4 membres Amniotes Mammifères ongles plats|la racine os 4 membres Amniotes Mammifères ongles plats (Primates)|la racine os 4 membres Amniotes Mammifères Primates (ongles plats)|la racine os 4 membres Amniotes mamelles Primates|la racine os 4 membres Amniotes mamelles ongles plats|la racine os 4 membres Amniotes mamelles ongles plats (Primates)|la racine os 4 membres Amniotes mamelles Primates (ongles plats)|la racine os 4 membres amnios Mammifères Primates|la racine os 4 membres amnios Mammifères ongles plats|la racine os 4 membres amnios Mammifères ongles plats (Primates)|la racine os 4 membres amnios Mammifères Primates (ongles plats)|la racine os 4 membres amnios mamelles Primates|la racine os 4 membres amnios mamelles ongles plats|la racine os 4 membres amnios mamelles ongles plats (Primates)|la racine os 4 membres amnios mamelles Primates (ongles plats)" data-a-ton-tour>
+        <p class="td-consigne">Pour l'humain et le maki, quels nœuds visite-t-on, de la racine au résultat&#xa0;? Dans l'ordre, séparés par des virgules&#xa0;: chaque nœud par son caractère ou par son groupe, au choix.</p>
+        <p class="td-retour" data-si="Vertébrés Ostéichthyens Tétrapodes Amniotes Mammifères|Vertébrés Ostéichthyens Tétrapodes Amniotes mamelles|Vertébrés Ostéichthyens Tétrapodes amnios Mammifères|Vertébrés Ostéichthyens Tétrapodes amnios mamelles|Vertébrés Ostéichthyens 4 membres Amniotes Mammifères|Vertébrés Ostéichthyens 4 membres Amniotes mamelles|Vertébrés Ostéichthyens 4 membres amnios Mammifères|Vertébrés Ostéichthyens 4 membres amnios mamelles|Vertébrés os Tétrapodes Amniotes Mammifères|Vertébrés os Tétrapodes Amniotes mamelles|Vertébrés os Tétrapodes amnios Mammifères|Vertébrés os Tétrapodes amnios mamelles|Vertébrés os 4 membres Amniotes Mammifères|Vertébrés os 4 membres Amniotes mamelles|Vertébrés os 4 membres amnios Mammifères|Vertébrés os 4 membres amnios mamelles|vertèbres Ostéichthyens Tétrapodes Amniotes Mammifères|vertèbres Ostéichthyens Tétrapodes Amniotes mamelles|vertèbres Ostéichthyens Tétrapodes amnios Mammifères|vertèbres Ostéichthyens Tétrapodes amnios mamelles|vertèbres Ostéichthyens 4 membres Amniotes Mammifères|vertèbres Ostéichthyens 4 membres Amniotes mamelles|vertèbres Ostéichthyens 4 membres amnios Mammifères|vertèbres Ostéichthyens 4 membres amnios mamelles|vertèbres os Tétrapodes Amniotes Mammifères|vertèbres os Tétrapodes Amniotes mamelles|vertèbres os Tétrapodes amnios Mammifères|vertèbres os Tétrapodes amnios mamelles|vertèbres os 4 membres Amniotes Mammifères|vertèbres os 4 membres Amniotes mamelles|vertèbres os 4 membres amnios Mammifères|vertèbres os 4 membres amnios mamelles|racine Ostéichthyens Tétrapodes Amniotes Mammifères|racine Ostéichthyens Tétrapodes Amniotes mamelles|racine Ostéichthyens Tétrapodes amnios Mammifères|racine Ostéichthyens Tétrapodes amnios mamelles|racine Ostéichthyens 4 membres Amniotes Mammifères|racine Ostéichthyens 4 membres Amniotes mamelles|racine Ostéichthyens 4 membres amnios Mammifères|racine Ostéichthyens 4 membres amnios mamelles|racine os Tétrapodes Amniotes Mammifères|racine os Tétrapodes Amniotes mamelles|racine os Tétrapodes amnios Mammifères|racine os Tétrapodes amnios mamelles|racine os 4 membres Amniotes Mammifères|racine os 4 membres Amniotes mamelles|racine os 4 membres amnios Mammifères|racine os 4 membres amnios mamelles|la racine Ostéichthyens Tétrapodes Amniotes Mammifères|la racine Ostéichthyens Tétrapodes Amniotes mamelles|la racine Ostéichthyens Tétrapodes amnios Mammifères|la racine Ostéichthyens Tétrapodes amnios mamelles|la racine Ostéichthyens 4 membres Amniotes Mammifères|la racine Ostéichthyens 4 membres Amniotes mamelles|la racine Ostéichthyens 4 membres amnios Mammifères|la racine Ostéichthyens 4 membres amnios mamelles|la racine os Tétrapodes Amniotes Mammifères|la racine os Tétrapodes Amniotes mamelles|la racine os Tétrapodes amnios Mammifères|la racine os Tétrapodes amnios mamelles|la racine os 4 membres Amniotes Mammifères|la racine os 4 membres Amniotes mamelles|la racine os 4 membres amnios Mammifères|la racine os 4 membres amnios mamelles">Au nœud «&#xa0;mamelles&#xa0;», l'humain et le maki sont-ils de deux côtés différents, ou du même côté&#xa0;?</p>
+        <p class="td-retour" data-si="Primates|ongles plats|ongles plats (Primates)|Primates (ongles plats)">Écris aussi les nœuds visités avant lui, depuis la racine.</p>
+        <div class="td-correction"><p>vertèbres, os, 4 membres, amnios, mamelles, ongles plats (ou leurs groupes)&#xa0;: l'humain et le maki restent du même côté jusqu'au nœud «&#xa0;ongles plats&#xa0;».</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="td-q" data-type="code" id="q13" data-fichier="ancetre.py">
+    <p class="td-consigne">Complète <code>ancetre_commun(a, e1, e2)</code>&#xa0;: le nom du plus récent ancêtre commun de <code>e1</code> et <code>e2</code>. Écris le cas «&#xa0;les deux à droite&#xa0;», puis ce que renvoie la fonction quand elles se séparent.</p>
+    <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+
+def contient(a, nom):
+    if a is None:
+        return False
+    if a.valeur == nom:
+        return True
+    return contient(a.gauche, nom) or contient(a.droit, nom)
+
+sauro = Noeud("Sauropsidés", Noeud("margouillat"), Noeud("poule"))
+primates = Noeud("Primates", Noeud("humain"), Noeud("maki"))
+cetartio = Noeud("Cétartiodactyles", Noeud("zébu"), Noeud("baleine"))
+mammiferes = Noeud("Mammifères", primates, cetartio)
+amniotes = Noeud("Amniotes", sauro, mammiferes)
+tetrapodes = Noeud("Tétrapodes", Noeud("grenouille"), amniotes)
+osteich = Noeud("Ostéichthyens", Noeud("thon"), tetrapodes)
+arbre = Noeud("Vertébrés", Noeud("requin"), osteich)
+</script>
+    <pre class="td-depart">
+def ancetre_commun(a, e1, e2):
+    """e1 et e2 sont deux espèces de l'arbre a."""
+    if contient(a.gauche, e1) and contient(a.gauche, e2):
+        return ancetre_commun(a.gauche, e1, e2)
+    # les deux à droite ?
+    ...
+    # sinon, elles se séparent ici
+    return ...
+
+print(ancetre_commun(arbre, "maki", "zébu"))
+print(ancetre_commun(arbre, "poule", "baleine"))
+</pre>
+    <pre class="td-attendu">
+Mammifères
+Amniotes</pre>
+    <script type="text/x-python" class="td-tests">
+assert 'ancetre_commun' in ancetre_commun.__code__.co_names, "La fonction doit rester récursive : garde l'appel du cas « à gauche »."
+t = Noeud("R", Noeud("P", Noeud("a"), Noeud("b")), Noeud("Q", Noeud("c"), Noeud("d")))
+assert ancetre_commun(t, "a", "d") is not ... and ancetre_commun(t, "c", "d") is not ..., "Il reste des ... : remplace-les par le cas « à droite » et par ce que renvoie la fonction."
+assert isinstance(ancetre_commun(t, "a", "d"), str), "Ta fonction renvoie-t-elle un nom, ou un nœud ? Que vaut le nom d'un nœud a ?"
+assert ancetre_commun(t, "a", "d") == "R", "Une espèce de chaque côté : faut-il encore descendre ? On ne descend que si les deux espèces sont du même côté."
+assert ancetre_commun(t, "a", "b") == "P", "Deux espèces du sous-arbre gauche : le cas « à gauche » est-il resté tel qu'il était ?"
+assert ancetre_commun(t, "c", "d") == "Q", "Deux espèces du sous-arbre droit : ta fonction renvoie-t-elle ce que trouve l'appel à droite, comme à gauche ?"
+assert ancetre_commun(t, "d", "c") == "Q", "Et si on échange e1 et e2 ?"
+assert ancetre_commun(arbre, "humain", "maki") == "Primates", "Essaie ancetre_commun(arbre, 'humain', 'maki') : compare avec le dessin."
+assert ancetre_commun(arbre, "grenouille", "zébu") == "Tétrapodes", "Essaie ancetre_commun(arbre, 'grenouille', 'zébu') : compare avec le dessin."
+assert ancetre_commun(arbre, "requin", "baleine") == "Vertébrés", "Essaie ancetre_commun(arbre, 'requin', 'baleine') : compare avec le dessin."
+</script>
+    <p class="td-aide">Le cas «&#xa0;à droite&#xa0;»&#xa0;: recopie le cas «&#xa0;à gauche&#xa0;»&#xa0;; que faut-il changer&#xa0;?</p>
+    <p class="td-aide">Quand les deux espèces se séparent, c'est le nœud <code>a</code> lui-même&#xa0;: comment obtenir son nom&#xa0;?</p>
+    <div class="td-correction">
+      <pre class="td-code" data-verifier="correction">
+def ancetre_commun(a, e1, e2):
+    if contient(a.gauche, e1) and contient(a.gauche, e2):
+        return ancetre_commun(a.gauche, e1, e2)
+    if contient(a.droit, e1) and contient(a.droit, e2):
+        return ancetre_commun(a.droit, e1, e2)
+    return a.valeur
+
+print(ancetre_commun(arbre, "maki", "zébu"))
+print(ancetre_commun(arbre, "poule", "baleine"))</pre>
+      <p>On descend du côté des deux espèces&#xa0;; quand elles se séparent, le nœud <code>a</code> est leur plus récent ancêtre commun. C'est coûteux&#xa0;: à chaque nœud, <code>contient</code> reparcourt les sous-arbres (171 appels pour le maki et le zébu)&#xa0;; <code>chemin</code> (question 25) parcourt l'arbre une fois par espèce.</p>
+    </div>
+  </section>
+
+  <h2 class="td-partie">Je sais…</h2>
+  <ul class="td-criteres">
+    <li>lire le plus récent ancêtre commun de deux espèces&#xa0;;</li>
+    <li>dire pourquoi l'arbre n'est pas une échelle du progrès&#xa0;;</li>
+    <li>dérouler à la main une fonction récursive sur un arbre&#xa0;;</li>
+    <li>compléter une recherche dans un arbre qui n'est pas rangé&#xa0;;</li>
+    <li>compléter une fonction récursive qui descend dans l'arbre.</li>
+  </ul>
+
+  <section class="td-aller-plus-loin">
+  <h2 class="td-partie">Pour aller plus loin</h2>
+  <section class="td-q" data-type="courte" id="q14" data-reponse="grenouille|'grenouille'" data-avant="espèce|espece|feuille">
+    <p class="td-consigne">Que vaut <code>arbre.droit.droit.gauche.valeur</code>&#xa0;?</p>
+    <p class="td-retour" data-si="thon">Que vaut <code>arbre.droit.droit</code>&#xa0;? Relis le dernier attribut.</p>
+    <p class="td-retour" data-si="Amniotes|amnios">Que vaut <code>arbre.droit.droit</code>&#xa0;? Relis le dernier attribut.</p>
+    <div class="td-correction"><p><code>arbre.droit</code> est Ostéichthyens, son enfant droit Tétrapodes, dont l'enfant gauche est <b>grenouille</b>.</p></div>
+  </section>
+  <div class="td-cote-a-cote" data-proportions="3/5" data-collant="non">
+    <div class="td-col">
+      <pre class="td-code">
+def nb_feuilles(a):
+    if a is None:
+        return 0
+    if a.gauche is None and a.droit is None:
+        return 1
+    g = nb_feuilles(a.gauche)
+    d = nb_feuilles(a.droit)
+    return g + d</pre>
+    </div>
+    <div class="td-col">
+      <p><b>Exemple résolu.</b> <code>nb_feuilles</code> est la fonction du TD «&#xa0;Un arbre est récursif&#xa0;», écrite ici avec <code>g</code> et <code>d</code>&#xa0;: elle compte les espèces. Trois cas&#xa0;: l'arbre vide n'en a aucune&#xa0;; une feuille est une espèce&#xa0;; sinon, on compte à gauche (<code>g</code>), à droite (<code>d</code>), et on additionne.</p>
+      <section class="td-q" data-type="courte" id="q15" data-reponse="4|quatre" data-unite="espèces|especes|feuilles">
+        <p class="td-consigne">Que renvoie <code>nb_feuilles(mammiferes)</code>&#xa0;?</p>
+        <p class="td-retour" data-si="7">7, c'est la taille du sous-arbre des Mammifères. Ne compte que les feuilles.</p>
+        <div class="td-correction"><p><b>4</b>&#xa0;: humain, maki, zébu, baleine.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="td-q" data-type="trous" id="q16">
+    <p class="td-consigne">Complète <code>especes(a)</code>&#xa0;: la liste des espèces de l'arbre <code>a</code>, de gauche à droite. Même forme que <code>nb_feuilles</code>.</p>
+    <pre class="td-code">
+def especes(a):
+    if a is None:
+        return [[[]]]
+    if a.gauche is None and a.droit is None:
+        return [[[a.valeur]]]
+    g = especes(a.gauche)
+    d = especes(a.droit)
+    return [[g + d|(g + d)]]
+
+print(especes(mammiferes))</pre>
+    <pre class="td-attendu">
+['humain', 'maki', 'zébu', 'baleine']</pre>
+    <p class="td-aide">Quelle liste pour l'arbre vide&#xa0;? Et pour une feuille, qui est une seule espèce&#xa0;?</p>
+    <p class="td-aide">Pour un autre nœud, tu as deux listes, à gauche et à droite&#xa0;: comment les mettre bout à bout&#xa0;?</p>
+    <div class="td-correction"><pre class="td-code">
+def especes(a):
+    if a is None:
+        return []
+    if a.gauche is None and a.droit is None:
+        return [a.valeur]
+    g = especes(a.gauche)
+    d = especes(a.droit)
+    return g + d</pre>
+      <p>Comme <code>nb_feuilles</code>, avec des listes&#xa0;; <code>g + d</code> met la gauche d'abord.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q17" data-comparer="liste" data-reponse="margouillat poule humain maki zébu baleine">
+    <p class="td-consigne">Que renvoie <code>especes(amniotes)</code>&#xa0;?</p>
+    <p class="td-retour" data-si="humain maki zébu baleine">Ce sont les Mammifères. Les Amniotes ont aussi un sous-arbre gauche.</p>
+    <p class="td-retour" data-si="Sauropsidés Mammifères">Ce sont ses enfants. La fonction ne garde que les feuilles.</p>
+    <div class="td-correction"><p>Les espèces du groupe des Amniotes, de gauche à droite.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q18" data-comparer="liste" data-reponse="maki humain">
+    <p class="td-consigne">Si la dernière ligne de <code>especes</code> était <code>return d + g</code>, que renverrait <code>especes(primates)</code>&#xa0;?</p>
+    <p class="td-retour" data-si="humain maki">C'est le résultat avec <code>g + d</code>. Avec <code>d + g</code>, quelle liste vient en premier&#xa0;?</p>
+    <div class="td-correction"><p>La liste de droite d'abord&#xa0;: en Python l'ordre compte&#xa0;; pour les parentés, non.</p></div>
+  </section>
+  <section class="td-q" data-type="code" id="q19" data-fichier="contient2.py">
+    <p class="td-consigne">Sans regarder ta réponse à la question 11, écris en entier la fonction récursive <code>contient(a, nom)</code>.</p>
+    <pre class="td-depart">
+def contient(a, nom):
+    ...
+
+print(contient(arbre, "maki"), contient(sauro, "maki"))
+</pre>
+    <pre class="td-attendu">
+True False</pre>
+    <script type="text/x-python" class="td-tests">
+assert 'contient' in contient.__code__.co_names, "La fonction doit être récursive : s'appelle-t-elle sur les sous-arbres ?"
+assert contient(None, "thon") is False, "Que doit renvoyer contient(None, 'thon') ?"
+assert contient(Noeud("thon"), "thon") is True, "L'espèce cherchée est à la racine : que doit renvoyer la fonction ?"
+assert contient(Noeud("X", Noeud("a"), Noeud("b")), "b") is True, "L'espèce est dans le sous-arbre droit : le regardes-tu aussi ?"
+assert contient(Noeud("X", Noeud("Y", Noeud("a"), Noeud("b")), Noeud("c")), "b") is True, "L'espèce est profonde : cherches-tu dans les deux sous-arbres de chaque nœud ?"
+assert contient(Noeud("X", Noeud("a"), Noeud("b")), "c") is False, "L'espèce n'est nulle part : la fonction doit renvoyer False."
+assert contient(arbre, "baleine") is True and contient(arbre, "dugong") is False, "Essaie contient(arbre, 'baleine') et contient(arbre, 'dugong')."
+</script>
+    <p class="td-aide">Combien de cas&#xa0;? Lesquels&#xa0;?</p>
+    <div class="td-correction">
+      <pre class="td-code" data-verifier="correction">
+def contient(a, nom):
+    if a is None:
+        return False
+    if a.valeur == nom:
+        return True
+    return contient(a.gauche, nom) or contient(a.droit, nom)
+
+print(contient(arbre, "maki"), contient(sauro, "maki"))</pre>
+      <p>La fonction de la question 11.</p>
+    </div>
+  </section>
+  <div class="td-cote-a-cote" data-proportions="3/5" data-collant="non">
+    <div class="td-col">
+      <section class="td-q" data-type="sortie" id="q20" data-espaces="exact">
+        <p class="td-consigne">Qu'affiche ce programme&#xa0;? Écris les espaces du début de chaque ligne.</p>
+        <pre class="td-code">
+def afficher(a, prof=0):
+    if a is None:
+        return
+    # 4 espaces par niveau de profondeur
+    print("    " * prof + a.valeur)
+    afficher(a.gauche, prof + 1)
+    afficher(a.droit, prof + 1)
+
+afficher(mammiferes)</pre>
+        <pre class="td-attendu">
+Mammifères
+    Primates
+        humain
+        maki
+    Cétartiodactyles
+        zébu
+        baleine</pre>
+        <p class="td-aide">Que vaut <code>prof</code> pour la racine&#xa0;? Et pour ses enfants&#xa0;? Combien d'espaces cela fait-il&#xa0;?</p>
+        <div class="td-correction"><p>4 espaces par niveau&#xa0;: la racine, puis le sous-arbre gauche, puis le droit.</p></div>
+      </section>
+    </div>
+    <div class="td-col">
+      <figure class="td-schema"><!--arbre:mammiferes--><svg class="td-arbre" id="arbre-mammiferes" viewBox="0 0 225 96" width="225" height="96" role="img" aria-label="Arbre phylogénétique de racine Mammifères : Mammifères (mamelles) a pour enfant gauche Primates (ongles plats) et pour enfant droit Cétartiodactyles (double poulie) ; Primates (ongles plats) a pour enfant gauche humain et pour enfant droit maki ; Cétartiodactyles (double poulie) a pour enfant gauche zébu et pour enfant droit baleine. Espèces (feuilles) : humain, maki, zébu, baleine."><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M112.7 25.0L60.5 37.0"/><path d="M112.7 25.0L164.8 37.0"/><path d="M60.5 59.0L32.3 71.0"/><path d="M60.5 59.0L88.8 71.0"/><path d="M164.8 59.0L136.8 71.0"/><path d="M164.8 59.0L192.9 71.0"/></g><g fill="none" stroke="currentColor"><rect x="77.6" y="3.0" width="70.1" height="22" rx="11.0" stroke-width="1.2"/><rect x="18.1" y="37.0" width="84.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="3.0" y="71.0" width="58.6" height="22" stroke-width="1.6"/><rect x="67.6" y="71.0" width="42.5" height="22" stroke-width="1.6"/><rect x="117.9" y="37.0" width="93.9" height="22" rx="11.0" stroke-width="1.2"/><rect x="116.0" y="71.0" width="41.5" height="22" stroke-width="1.6"/><rect x="163.5" y="71.0" width="58.7" height="22" stroke-width="1.6"/></g><g fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle"><text x="112.7" y="19.0" font-style="italic">mamelles</text><text x="60.5" y="53.0" font-style="italic">ongles plats</text><text x="32.3" y="87.0" font-weight="700">humain</text><text x="88.8" y="87.0" font-weight="700">maki</text><text x="164.8" y="53.0" font-style="italic">double poulie</text><text x="136.8" y="87.0" font-weight="700">zébu</text><text x="192.9" y="87.0" font-weight="700">baleine</text></g></svg><!--/arbre--><figcaption>Le sous-arbre <code>mammiferes</code> (sur le dessin, les caractères&#xa0;; en Python, les groupes).</figcaption></figure>
+      <section class="td-q" data-type="qcu" id="q21" data-ordre="fixe">
+        <p class="td-consigne">Quel parcours fait <code>afficher</code>&#xa0;?</p>
+        <ul class="td-options">
+          <li data-juste>parcours préfixe</li>
+          <li data-retour="En infixe, humain viendrait avant Primates.">parcours infixe</li>
+          <li data-retour="En suffixe, Mammifères viendrait en dernier.">parcours suffixe</li>
+          <li data-retour="En largeur, Cétartiodactyles viendrait juste après Primates.">parcours en largeur</li>
+        </ul>
+        <div class="td-correction"><p><b>Préfixe</b>&#xa0;: la racine, puis le sous-arbre gauche, puis le sous-arbre droit.</p></div>
+      </section>
+    </div>
+  </div>
+  <section class="td-q" data-type="qcu" id="q22">
+    <p class="td-consigne">Pourquoi <code>contient</code> cherche-t-elle des deux côtés, et la recherche dans un ABR d'un seul&#xa0;?</p>
+    <ul class="td-options">
+      <li data-juste>Rien ne dit où est une espèce.</li>
+      <li data-retour="Python compare bien deux textes, dans l'ordre alphabétique. Mais l'arbre est-il rangé dans cet ordre ?">Les noms ne se comparent pas.</li>
+      <li data-retour="Il l'est : chaque ancêtre a deux enfants. Ce qui manque, c'est un ordre.">L'arbre n'est pas binaire.</li>
+      <li data-retour="Les deux sont récursives. La différence est dans l'arbre.">L'ABR n'est pas récursif.</li>
+    </ul>
+    <div class="td-correction"><p>L'arbre n'est pas <b>ordonné</b>&#xa0;: le margouillat pourrait être à droite de la poule, ce serait le même arbre. Pour trouver la baleine, <code>contient</code> visite les 17 nœuds (33 appels, dont 16 sur un arbre vide)&#xa0;; dans un ABR de hauteur 6, une recherche visite 7 nœuds au plus.</p></div>
+  </section>
+  <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non">
+    <div class="td-col">
+      <p>Les biologistes ont longtemps discuté de la place de la tortue parmi les reptiles. Tant qu'on ne sait pas trancher, on dessine un nœud à trois enfants&#xa0;: l'arbre n'est plus binaire. Chaque nœud a alors une <b>liste</b> d'enfants (<code>[]</code> pour une feuille).</p>
+      <figure class="td-schema"><!--arbre:polytomie--><svg class="td-arbre" id="arbre-polytomie" viewBox="0 0 234 96" width="234" height="96" role="img" aria-label="Amniotes a pour enfants Sauropsidés et humain ; Sauropsidés a trois enfants : margouillat, tortue et poule. Ce n&#x27;est plus un arbre binaire."><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M155.8 25.0L110.0 37.0"/><path d="M155.8 25.0L201.6 37.0"/><path d="M110.0 59.0L46.0 71.0"/><path d="M110.0 59.0L119.8 71.0"/><path d="M110.0 59.0L174.0 71.0"/></g><g fill="none" stroke="currentColor"><rect x="128.3" y="3.0" width="55.0" height="22" rx="11.0" stroke-width="1.2"/><rect x="53.7" y="37.0" width="112.6" height="22" rx="11.0" stroke-width="1.2"/><rect x="3.0" y="71.0" width="86.0" height="22" stroke-width="1.6"/><rect x="95.0" y="71.0" width="49.7" height="22" stroke-width="1.6"/><rect x="150.7" y="71.0" width="46.7" height="22" stroke-width="1.6"/><rect x="172.3" y="37.0" width="58.6" height="22" stroke-width="1.6"/></g><g fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle"><text x="155.8" y="19.0" font-style="italic">amnios</text><text x="110.0" y="53.0" font-style="italic">écailles soudées</text><text x="46.0" y="87.0" font-weight="700">margouillat</text><text x="119.8" y="87.0" font-weight="700">tortue</text><text x="174.0" y="87.0" font-weight="700">poule</text><text x="201.6" y="53.0" font-weight="700">humain</text></g></svg><!--/arbre--><figcaption>Le nœud «&#xa0;écailles soudées&#xa0;» (Sauropsidés) a trois enfants.</figcaption></figure>
+    </div>
+    <div class="td-col">
+  <section class="td-q" data-type="trous" id="q23" data-largeur="16">
+    <p class="td-consigne">Complète <code>nb_feuilles_n</code>, pour un arbre dont chaque nœud a une liste d'enfants.</p>
+    <pre class="td-code">
+class NoeudN:
+    def __init__(self, valeur, enfants):
+        self.valeur = valeur
+        self.enfants = enfants   # une liste
+
+def nb_feuilles_n(a):
+    if a.enfants == []:
+        return 1
+    total = 0
+    for e in a.enfants:
+        total = total + [[nb_feuilles_n(e)]]
+    return total</pre>
+    <p class="td-aide">Chaque enfant <code>e</code> est lui-même un arbre&#xa0;: combien de feuilles a-t-il&#xa0;?</p>
+    <div class="td-correction"><p><code>total = total + nb_feuilles_n(e)</code>&#xa0;: un appel récursif par enfant, autant qu'il y en a, au lieu de deux.</p></div>
+  </section>
+    </div>
+  </div>
+  <section class="td-q" data-type="courte" id="q24" data-reponse="3|trois" data-unite="appels|appel|appels récursifs|appels recursifs">
+    <p class="td-consigne">Sur le nœud «&#xa0;écailles soudées&#xa0;» à trois enfants, combien d'appels récursifs fait <code>nb_feuilles_n</code>&#xa0;?</p>
+    <p class="td-retour" data-si="2">Deux appels, c'est pour un arbre binaire. Combien d'enfants a ce nœud&#xa0;?</p>
+    <div class="td-correction"><p><b>3</b>&#xa0;: un appel par enfant (margouillat, tortue, poule).</p></div>
+  </section>
+  <section class="td-q" data-type="code" id="q25" data-fichier="chemin.py">
+    <p class="td-consigne">Écris la fonction récursive <code>chemin(a, nom)</code>, qui renvoie la liste des valeurs des nœuds de la racine de <code>a</code> jusqu'au nœud <code>nom</code>, et <code>None</code> si <code>nom</code> n'est pas dans <code>a</code>. Le chemin d'une espèce, c'est sa classification dans ce petit arbre&#xa0;: les groupes auxquels elle appartient.</p>
+    <pre class="td-depart">
+def chemin(a, nom):
+    ...
+
+print(chemin(arbre, "humain"))
+print(chemin(arbre, "dugong"))
+</pre>
+    <pre class="td-attendu">
+['Vertébrés', 'Ostéichthyens', 'Tétrapodes', 'Amniotes', 'Mammifères', 'Primates', 'humain']
+None</pre>
+    <script type="text/x-python" class="td-tests">
+assert 'chemin' in chemin.__code__.co_names, "La fonction doit être récursive : s'appelle-t-elle sur les sous-arbres ?"
+assert chemin(None, "a") is None, "Dans l'arbre vide, il n'y a aucun chemin : que doit renvoyer chemin(None, 'a') ?"
+assert chemin(Noeud("a"), "a") == ["a"], "Le nœud cherché est la racine : le chemin ne contient qu'elle."
+assert chemin(Noeud("R", Noeud("a")), "a") == ["R", "a"], "Le chemin part-il de la racine ? Qu'ajoute-t-on devant le chemin trouvé dans un sous-arbre ?"
+t = Noeud("R", Noeud("P", Noeud("a"), Noeud("b")), Noeud("c"))
+assert chemin(t, "c") == ["R", "c"], "Un nœud dans le sous-arbre droit : le regardes-tu quand il n'est pas à gauche ?"
+assert chemin(t, "b") == ["R", "P", "b"], "Un nœud à gauche puis à droite : le chemin part de la racine et finit par le nœud cherché."
+assert chemin(t, "z") is None, "Un nom absent : la fonction doit renvoyer None, pas une liste."
+assert chemin(arbre, "baleine")[-2] == "Cétartiodactyles", "Essaie chemin(arbre, 'baleine') : compare avec le dessin."
+</script>
+    <p class="td-aide">Que renvoyer pour l'arbre vide&#xa0;? Et quand le nom est celui de la racine&#xa0;?</p>
+    <p class="td-aide">Sinon, cherche le chemin dans le sous-arbre gauche&#xa0;: s'il n'est pas <code>None</code>, que faut-il ajouter devant&#xa0;? Et sinon, où chercher&#xa0;?</p>
+    <div class="td-correction">
+      <pre class="td-code" data-verifier="correction">
+def chemin(a, nom):
+    if a is None:
+        return None
+    if a.valeur == nom:
+        return [a.valeur]
+    c = chemin(a.gauche, nom)
+    if c is None:
+        c = chemin(a.droit, nom)
+    if c is None:
+        return None
+    return [a.valeur] + c
+
+print(chemin(arbre, "humain"))
+print(chemin(arbre, "dugong"))</pre>
+      <p>Si un sous-arbre trouve un chemin, on met la racine devant. Le plus récent ancêtre commun est le dernier nœud commun à deux chemins&#xa0;: deux parcours suffisent.</p>
+    </div>
+  </section>
+  </section>
+
+  <p>Sources de l'arbre et des caractères&#xa0;: G. Lecointre et G. Camus, Planet-Vie (ENS), 2007&#xa0;; G. Lecointre et coll., <i>Pour la Science</i> n° 390, 2010&#xa0;; D. Casane et P. Laurenti, <i>médecine/sciences</i>, 2012&#xa0;; J. G. M. Thewissen et coll., <i>Evolution: Education and Outreach</i>, 2009 (la baleine, le zébu, la double poulie)&#xa0;; C. Ohlendorf et E. W. Heymann, <i>Primate Biology</i>, 2020 (la griffe du maki)&#xa0;; Conseil scientifique du patrimoine naturel de Mayotte, avis 2020-07 (le maki, <i>Eulemur fulvus</i>)&#xa0;; Y. Chiari et coll., <i>BMC Biology</i>, 2012 (la tortue)&#xa0;; Understanding Evolution, université de Californie (le nœud à plusieurs enfants)&#xa0;; T. R. Gregory, <i>Evolution: Education and Outreach</i>, 2008 (lire un arbre)&#xa0;; livret enseignant du zoo de Montpellier (les écailles). Le détail et les liens&#xa0;: <a href="source/LISEZMOI.md">source/LISEZMOI.md</a>.</p>
+
+  <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
+  <footer class="td-pied">
+    <p>Babash - NSI Tani Malandi · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-terminale/fichiers/tp-arbre-phylogenetique">Code source sur GitHub</a></p>
+  </footer>
+</main>
+</body>
+</html>
