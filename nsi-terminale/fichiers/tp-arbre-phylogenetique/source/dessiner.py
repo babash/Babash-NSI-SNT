@@ -29,9 +29,9 @@ PAGES = [os.path.join(ICI, '..', 'index.html')]
 
 FONTE = 14          # px
 H = 22              # hauteur d'une étiquette
-PAD = 7             # marge intérieure d'une étiquette
+PAD = 5             # marge intérieure d'une étiquette
 DY = 34             # écart vertical entre deux profondeurs
-ECART = 8           # écart horizontal minimal entre deux étiquettes d'une même profondeur
+ECART = 6           # écart horizontal minimal entre deux étiquettes d'une même profondeur
 BORD = 3            # marge autour du dessin
 
 try:
@@ -76,11 +76,21 @@ def lire(s):
     return a
 
 
+# Sur le dessin, un ancêtre commun porte un caractère que partagent toutes les espèces placées sous lui, et
+# elles seules parmi les neuf (sources : source/LISEZMOI.md) ; le nom du groupe est dans la légende de la page.
+CARACTERES = {
+    'Vertébrés': 'vertèbres', 'Ostéichthyens': 'os', 'Tétrapodes': '4 membres', 'Amniotes': 'amnios',
+    'Sauropsidés': 'écailles soudées', 'Mammifères': 'mamelles', 'Primates': 'ongles plats',
+    'Cétartiodactyles': 'cheville',
+}
+
+
 def mesurer(n, p=0):
     v, enfants = n
     feuille = not enfants
-    largeur = (LARGEUR_GRAS(v) if feuille else LARGEUR_ITAL(v)) + 2 * PAD
-    return {'v': v, 'feuille': feuille, 'w': largeur, 'p': p, 'enf': [mesurer(e, p + 1) for e in enfants]}
+    texte = v if feuille else CARACTERES.get(v, v)
+    largeur = (LARGEUR_GRAS(texte) if feuille else LARGEUR_ITAL(texte)) + 2 * PAD
+    return {'v': v, 't': texte, 'feuille': feuille, 'w': largeur, 'p': p, 'enf': [mesurer(e, p + 1) for e in enfants]}
 
 
 def placer(n):
@@ -137,11 +147,12 @@ def decrire(n):
     def visite(m):
         if not m['enf']:
             return
+        nom = lambda x: x['v'] if x['feuille'] else f"{x['v']} ({x['t']})"
         if len(m['enf']) == 2:
             g, d = m['enf']
-            phrases.append(f"{m['v']} a pour enfant gauche {g['v']} et pour enfant droit {d['v']}")
+            phrases.append(f"{nom(m)} a pour enfant gauche {nom(g)} et pour enfant droit {nom(d)}")
         else:
-            phrases.append(f"{m['v']} a {len(m['enf'])} enfants : " + ', '.join(e['v'] for e in m['enf']))
+            phrases.append(f"{nom(m)} a {len(m['enf'])} enfants : " + ', '.join(nom(e) for e in m['enf']))
         for e in m['enf']:
             visite(e)
 
@@ -186,13 +197,13 @@ def svg(spec, ident, gras=(), titre=None, dy=DY, legende=False, coin=(), dy_coin
             textes.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" font-weight="700">{html.escape(n["v"])}</text>')
         else:
             cadres.append(f'<rect x="{x - w / 2:.1f}" y="{y:.1f}" width="{w:.1f}" height="{H}" rx="{H / 2}" stroke-width="{sw}"/>')
-            textes.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" font-style="italic">{html.escape(n["v"])}</text>')
+            textes.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" font-style="italic">{html.escape(n["t"])}</text>')
     out.append('<g fill="none" stroke="currentColor">' + ''.join(cadres) + '</g>')
     out.append(f'<g fill="currentColor" font-family="inherit" font-size="{FONTE}" text-anchor="middle">' + ''.join(textes) + '</g>')
     # la légende et le texte du coin, en haut à droite : jamais sur un nœud
     lignes = []
     if legende:
-        lignes += [('feuille', 'une espèce'), ('interne', 'un ancêtre commun')]
+        lignes += [('feuille', 'une espèce'), ('interne', 'un ancêtre commun,'), ('texte', 'avec un caractère')]
     lignes += [('texte', t) for t in coin]
     if lignes:
         larg = max((24 + 8 + LARGEUR_ITAL(t)) if k != 'texte' else LARGEUR_ITAL(t) for k, t in lignes)
@@ -223,7 +234,7 @@ AMNIOTES = 'Amniotes(Sauropsidés(margouillat, poule), Mammifères(Primates(huma
 POLYTOMIE = 'Amniotes(Sauropsidés(margouillat, tortue, poule), humain)'
 
 FIGURES = {
-    'arbre': lambda: svg(ARBRE, 'arbre-vertebres', legende=True, dy_coin=DY),
+    'arbre': lambda: svg(ARBRE, 'arbre-vertebres', legende=True),
     'arbre-descente': lambda: svg(ARBRE, 'arbre-descente', gras={'Vertébrés', 'Ostéichthyens', 'Tétrapodes', 'Amniotes', 'Mammifères'},
                                   coin=('En trait épais :', 'la descente pour', 'le maki et le zébu.'), dy_coin=DY // 2),
     'mammiferes': lambda: svg(MAMMIFERES, 'arbre-mammiferes'),

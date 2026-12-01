@@ -252,11 +252,11 @@ def verifier():
         'q6': R['enfant_droit_amniotes'],
         'q7': R['thon_humain'],
         'q8': R['thon_requin'],
-        'q12': R['droit_droit_gauche'],
-        'q13': str(R['nb_feuilles_mammiferes']),
-        'q15': ' '.join(R['especes_amniotes']),
-        'q16': ' '.join(R['especes_dg_primates']),
-        'q18': ' '.join(R['descente_poule_baleine']),
+        'q11': R['droit_droit_gauche'],
+        'q12': str(R['nb_feuilles_mammiferes']),
+        'q15': ' '.join(R['descente_poule_baleine']),
+        'q17': ' '.join(R['especes_amniotes']),
+        'q18': ' '.join(R['especes_dg_primates']),
         'q23': str(R['polytomie_appels_sauro']),
     }
     ecarts = 0
@@ -273,10 +273,10 @@ def verifier():
             ecarts += 1
     # sorties attendues (pre.td-attendu) des questions de code et de sortie
     sorties = {
-        'q14': repr(especes(mammiferes)),
-        'q17': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
-        'q19': f"{R['ancetre_maki_zebu']}\n{R['ancetre_poule_baleine']}",
-        'q19-papier': f"{R['ancetre_maki_zebu']}\n{R['ancetre_poule_baleine']}",
+        'q13': repr(especes(mammiferes)),
+        'q14': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
+        'q16': f"{R['ancetre_maki_zebu']}\n{R['ancetre_poule_baleine']}",
+        'q19': f"{R['contient_arbre_maki']} {R['contient_sauro_maki']}",
         'q20': R['afficher_mammiferes'],
         'q25': f"{R['chemin_humain']}\n{R['chemin_dugong']}",
     }
