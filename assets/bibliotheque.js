@@ -24,7 +24,8 @@
   var textes = { etat: 'absent' };
   var PAR_PAGE = 30;
 
-  var etat = { q: '', filtres: {}, tri: '', vue: 'liste', r: '', nombre: PAR_PAGE };
+  /* T192 : « sans » garde les valeurs exclues de chaque filtre (un « − » à côté de la case : « sans les évaluations ») */
+  var etat = { q: '', filtres: {}, sans: {}, tri: '', vue: 'liste', r: '', nombre: PAR_PAGE };
   var ui = {};                // éléments de la page
   var ouverts = {};           // branches dépliées des filtres en arbre
   var minuterie = null;
@@ -169,6 +170,31 @@
       { id: 'statut', titre: 'Statut de la fiche', valeurs: function (f) { return f.statut ? [f.statut] : []; },
         libelle: function (v) { return libelle('statuts', v); }, ordre: ordreReferentiel('statuts') }
     ];
+    /* T192 : toute valeur d'un filtre en liste peut être exclue (« − ») ; pas celles des arbres (programme, notions),
+       où exclure une branche entière serait plus déroutant qu'utile */
+    FILTRES.forEach(function (F) { if (!F.arbre) F.exclure = true; });
+  }
+
+  /* T192 : le style du « − » (provisoire, à reprendre par le Designer dans assets/style.css) */
+  function injecterStyleExclure() {
+    if (document.getElementById('style-exclure')) return;
+    var s = document.createElement('style');
+    s.id = 'style-exclure';
+    /* « sans » est écrit, et pas seulement montré par la couleur ; la valeur exclue est aussi barrée */
+    s.textContent = [
+      '.filtre-ligne-plate { align-items: center; gap: .3rem; }',
+      '.exclure { appearance: none; flex: none; min-width: 2.6rem; height: 1.6rem; margin: 0; padding: 0 .3rem; cursor: pointer;',
+      '  border: 1px solid var(--td-trait); background: var(--td-fond); color: var(--td-encre-douce); font: 400 .74rem/1 var(--td-mono); }',
+      '.exclure:hover { border-color: var(--td-encre); box-shadow: 2px 2px 0 var(--td-neon-2); }',
+      '.exclure:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 1px; }',
+      '.exclure[aria-pressed="true"] { background: var(--td-principal-fond); color: var(--td-principal-encre); border-color: var(--td-encre); }',
+      '.filtre-case.est-exclue .filtre-nom { text-decoration: line-through; text-decoration-thickness: 2px; }',
+      '.filtre-case.est-exclue .filtre-sans { text-decoration: none; display: inline-block; margin-right: .3em; font-weight: 700; }',
+      '.puce-sans .filtre-sans { font-weight: 700; }',
+      '.exclure[aria-pressed="true"] { font-weight: 700; }',
+      '@media (pointer: coarse) { .exclure { min-width: 2.75rem; height: 2.75rem; } .filtre-case { min-height: 2.75rem; align-items: center; } }'
+    ].join('\n');
+    document.head.appendChild(s);
   }
 
   /* Ce qu'on calcule une fois par ressource : programme et notions avec leurs ancêtres, durées */
@@ -194,11 +220,31 @@
     return (etat.filtres[id] || []).length > 0;
   }
 
+  function exclus(id) {
+    return etat.sans[id] || [];
+  }
+
+  /* Le nombre de filtres actifs : les valeurs choisies (+) et les valeurs exclues (−) */
+  function nbFiltresActifs() {
+    var n = 0;
+    Object.keys(etat.filtres).forEach(function (k) { n += etat.filtres[k].length; });
+    Object.keys(etat.sans).forEach(function (k) { n += etat.sans[k].length; });
+    return n;
+  }
+
+  function viderFiltres() {
+    etat.filtres = {};
+    etat.sans = {};
+  }
+
   /* Les ressources qui passent la recherche et tous les filtres, sauf celui qu'on excepte */
   function passe(f, sauf) {
+    /* Les « + » d'un filtre s'ajoutent (l'un ou l'autre) ; un « − » retire toujours (T192) */
     return FILTRES.every(function (F) {
-      if (F.id === sauf || !filtreActif(F.id)) return true;
+      if (F.id === sauf) return true;
       var vals = F.valeurs(f);
+      if (exclus(F.id).some(function (v) { return vals.indexOf(v) >= 0; })) return false;
+      if (!filtreActif(F.id)) return true;
       return etat.filtres[F.id].some(function (v) { return vals.indexOf(v) >= 0; });
     });
   }
@@ -219,10 +265,13 @@
     etat.r = p.get('r') || '';
     etat.vue = p.get('vue') === 'cartes' ? 'cartes' : 'liste';
     etat.tri = TRIS.some(function (t) { return t.id === p.get('tri'); }) ? p.get('tri') : '';
-    etat.filtres = {};
+    viderFiltres();
     FILTRES.forEach(function (F) {
       var v = p.get(F.id);
       if (v) etat.filtres[F.id] = unique(v.split(',').filter(Boolean));
+      var s = F.exclure ? p.get('sans-' + F.id) : null;
+      if (s) etat.sans[F.id] = unique(s.split(',').filter(function (x) { return x && (etat.filtres[F.id] || []).indexOf(x) < 0; }));
+      if (etat.sans[F.id] && !etat.sans[F.id].length) delete etat.sans[F.id];
     });
     etat.nombre = PAR_PAGE;
   }
@@ -230,7 +279,10 @@
   function requeteAdresse(sans) {
     var p = new URLSearchParams();
     if (etat.q) p.set('q', etat.q);
-    FILTRES.forEach(function (F) { if (filtreActif(F.id)) p.set(F.id, etat.filtres[F.id].join(',')); });
+    FILTRES.forEach(function (F) {
+      if (filtreActif(F.id)) p.set(F.id, etat.filtres[F.id].join(','));
+      if (exclus(F.id).length) p.set('sans-' + F.id, exclus(F.id).join(','));
+    });
     if (etat.tri) p.set('tri', etat.tri);
     if (etat.vue !== 'liste') p.set('vue', etat.vue);
     if (etat.r && sans !== 'r') p.set('r', etat.r);
@@ -384,10 +436,25 @@
 
   /* ── Les filtres : rendu ────────────────────────────────────── */
 
+  /* Une valeur prend l'un des trois états : rien, choisie (+), exclue (−) */
+  function mettre(liste, F, v, oui) {
+    var t = (liste[F.id] || []).filter(function (x) { return x !== v; });
+    if (oui) t.push(v);
+    if (t.length) liste[F.id] = t; else delete liste[F.id];
+  }
+
   function basculer(F, v, coche) {
-    var t = (etat.filtres[F.id] || []).filter(function (x) { return x !== v; });
-    if (coche) t.push(v);
-    if (t.length) etat.filtres[F.id] = t; else delete etat.filtres[F.id];
+    mettre(etat.filtres, F, v, coche);
+    if (coche) mettre(etat.sans, F, v, false);
+    etat.nombre = PAR_PAGE;
+    etat.r = '';
+    ecrireAdresse(false);
+    rendre();
+  }
+
+  function exclure(F, v, oui) {
+    mettre(etat.sans, F, v, oui);
+    if (oui) mettre(etat.filtres, F, v, false);
     etat.nombre = PAR_PAGE;
     etat.r = '';
     ecrireAdresse(false);
@@ -397,6 +464,7 @@
   function caseFiltre(F, v, texte, n) {
     var id = 'f-' + F.id + '-' + O.slug(v);
     var coche = (etat.filtres[F.id] || []).indexOf(v) >= 0;
+    var sans = exclus(F.id).indexOf(v) >= 0;
     var input = el('input', { type: 'checkbox', id: id, checked: coche ? true : null });
     input.addEventListener('change', function () {
       var focus = id;
@@ -404,9 +472,23 @@
       var x = document.getElementById(focus);
       if (x) x.focus();
     });
-    return el('label', { class: 'filtre-case' + (n || coche ? '' : ' est-vide'), for: id }, [
-      input, el('span', { class: 'filtre-nom' }, texte), el('span', { class: 'nb' }, String(n))
+    var label = el('label', { class: 'filtre-case' + (n || coche || sans ? '' : ' est-vide') + (sans ? ' est-exclue' : ''), for: id }, [
+      input, el('span', { class: 'filtre-nom' }, [sans ? el('span', { class: 'filtre-sans' }, 'sans') : null, texte]),
+      el('span', { class: 'nb' }, String(n))
     ]);
+    if (!F.exclure) return label;
+    /* T192 : le bouton « sans » exclut la valeur ; un second appui la rend. Pas de « − » : les arbres des filtres
+       l'emploient déjà pour replier une branche. */
+    var idMoins = 'x-' + F.id + '-' + O.slug(v);
+    var moins = el('button', { type: 'button', class: 'exclure', id: idMoins, 'aria-pressed': sans ? 'true' : 'false',
+      'aria-label': 'Exclure : ' + texte, title: sans ? 'Ne plus exclure « ' + texte + ' »' : 'Exclure « ' + texte + ' » des résultats' },
+      'sans');
+    moins.addEventListener('click', function () {
+      exclure(F, v, !sans);
+      var x = document.getElementById(idMoins);
+      if (x) x.focus();
+    });
+    return el('div', { class: 'filtre-ligne filtre-ligne-plate' }, [label, moins]);
   }
 
   /* Les nombres d'un filtre : pour chaque valeur, les ressources qui passent la recherche et les autres filtres */
@@ -421,7 +503,7 @@
   }
 
   function filtreSimple(F, n) {
-    var choisis = etat.filtres[F.id] || [];
+    var choisis = (etat.filtres[F.id] || []).concat(exclus(F.id));
     var vals = Object.keys(n).concat(choisis.filter(function (v) { return !n[v]; }));
     vals = unique(vals);
     if (F.ordre) vals.sort(F.ordre);
@@ -498,7 +580,7 @@
     FILTRES.forEach(function (F) {
       var n = compter(F);
       var contenu = F.arbre ? filtreArbre(F, n) : filtreSimple(F, n);
-      var nbActifs = (etat.filtres[F.id] || []).length;
+      var nbActifs = (etat.filtres[F.id] || []).length + exclus(F.id).length;
       actifs += nbActifs;
       if (!contenu && !F.aide) return;
       var cle = 'facette:' + F.id;
@@ -512,6 +594,7 @@
       ui.filtres.appendChild(d);
     });
     ui.nbFiltres.textContent = actifs ? '(' + actifs + ' actif' + (actifs > 1 ? 's' : '') + ')' : '';
+    injecterStyleExclure();
   }
 
   /* ── Les résultats ──────────────────────────────────────────── */
@@ -528,10 +611,19 @@
         b.addEventListener('click', function () { basculer(F, v, false); ui.main.focus(); });
         out.push(b);
       });
+      exclus(F.id).forEach(function (v) {
+        var texte = F.libelle(v);
+        var b = el('button', { type: 'button', class: 'puce puce-sans', 'aria-label': 'Retirer le filtre ' + F.titre + ' : sans ' + texte }, [
+          el('span', { class: 'puce-quoi' }, F.titre + ' : '), el('span', { class: 'filtre-sans' }, 'sans'), ' ', texte,
+          el('span', { 'aria-hidden': 'true' }, ' ×')
+        ]);
+        b.addEventListener('click', function () { exclure(F, v, false); ui.main.focus(); });
+        out.push(b);
+      });
     });
     if (out.length > 1) {
       var tout = el('button', { type: 'button', class: 'lien-bouton' }, 'Retirer tous les filtres');
-      tout.addEventListener('click', function () { etat.filtres = {}; ecrireAdresse(false); rendre(); ui.main.focus(); });
+      tout.addEventListener('click', function () { viderFiltres(); ecrireAdresse(false); rendre(); ui.main.focus(); });
       out.push(tout);
     }
     return out.length ? el('div', { class: 'puces' }, out) : null;
@@ -688,7 +780,7 @@
     var out = el('div', { class: 'vide-bloc' });
     var brut = resultat && resultat.brut;
     out.appendChild(el('p', { class: 'vide' }, etat.q ? 'Aucune ressource ne correspond à « ' + etat.q + ' »' +
-      (Object.keys(etat.filtres).length ? ' avec ces filtres.' : '.') : 'Aucune ressource ne correspond à ces filtres.'));
+      (nbFiltresActifs() ? ' avec ces filtres.' : '.') : 'Aucune ressource ne correspond à ces filtres.'));
     if (brut && brut.suggestion) {
       out.appendChild(el('p', null, ['Vouliez-vous dire ', lienRequete(brut.suggestion, brut.suggestion), ' ?']));
     }
@@ -706,7 +798,7 @@
     }
     if (sansFiltres) {
       var b = el('button', { type: 'button', class: 'lien-bouton' }, 'Retirer les filtres (' + O.pluriel(sansFiltres, 'ressource', 'ressources') + ' sans eux)');
-      b.addEventListener('click', function () { etat.filtres = {}; ecrireAdresse(false); rendre(); ui.main.focus(); });
+      b.addEventListener('click', function () { viderFiltres(); ecrireAdresse(false); rendre(); ui.main.focus(); });
       out.appendChild(el('p', null, b));
     }
     return out;
@@ -733,7 +825,7 @@
       main.appendChild(el('p', { class: 'note' }, 'La recherche dans le texte des documents n\'est pas disponible pour le moment (' + textes.erreur + ').'));
     }
     if (!liste.length) {
-      var sans = Object.keys(etat.filtres).length ? fiches.filter(function (f) { return !resultat || resultat.parId[f.id]; }).length : 0;
+      var sans = nbFiltresActifs() ? fiches.filter(function (f) { return !resultat || resultat.parId[f.id]; }).length : 0;
       main.appendChild(blocVide(sans));
     } else {
       var montrees = liste.slice(0, etat.nombre);
@@ -786,15 +878,15 @@
 
   /* Un lien qui applique un filtre (programme, notion…) */
   function lienFiltre(F, v, texte) {
-    var garde = { filtres: etat.filtres, r: etat.r, q: etat.q };
-    etat.filtres = {}; etat.filtres[F] = [v]; etat.r = ''; etat.q = '';
+    var garde = { filtres: etat.filtres, sans: etat.sans, r: etat.r, q: etat.q };
+    viderFiltres(); etat.filtres[F] = [v]; etat.r = ''; etat.q = '';
     var href = location.pathname + requeteAdresse();
-    etat.filtres = garde.filtres; etat.r = garde.r; etat.q = garde.q;
+    etat.filtres = garde.filtres; etat.sans = garde.sans; etat.r = garde.r; etat.q = garde.q;
     var a = el('a', { href: href }, texte);
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      etat.filtres = {}; etat.filtres[F] = [v]; etat.r = ''; etat.q = ''; ui.input.value = '';
+      viderFiltres(); etat.filtres[F] = [v]; etat.r = ''; etat.q = ''; ui.input.value = '';
       chercher();
       ecrireAdresse(true);
       rendre();

@@ -156,6 +156,51 @@ def main():
         page.wait_for_timeout(300)
         cas("retirer la puce rend toutes les ressources", compte(page) == len(fiches))
 
+        # T192 : exclure une valeur (« − »), seule ou avec un « + », et l'adresse qui garde les deux
+        types = {}
+        for f in fiches:
+            for x in f.get("types") or []:
+                types[x] = types.get(x, 0) + 1
+        if len(types) >= 2:
+            par_nombre = sorted(types.items(), key=lambda x: -x[1])
+            tx, ntx = par_nombre[0]
+            ty = par_nombre[1][0]
+            sans_tx = sum(1 for f in fiches if tx not in (f.get("types") or []))
+            page.locator(".facette summary", has_text="Type").first.scroll_into_view_if_needed()
+            moins = page.locator(f"#x-type-{tx}")
+            moins.click()
+            page.wait_for_timeout(300)
+            cas(f"exclure le type « {tx} » : {sans_tx} ressources", compte(page) == sans_tx, compte(page))
+            cas("l'exclusion est dans l'adresse", f"sans-type={tx}" in page.url, page.url)
+            cas("le « − » est annoncé enfoncé, avec un intitulé", page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "true"
+                and (page.get_attribute(f"#x-type-{tx}", "aria-label") or "").startswith("Exclure : "))
+            cas("la valeur exclue est écrite « sans … », pas seulement en couleur",
+                "sans" in (page.text_content(f"label[for='f-type-{tx}'] .filtre-nom") or ""))
+            cas("la puce dit « sans »", page.locator(".puces .puce-sans").count() == 1
+                and "sans" in page.text_content(".puces .puce-sans"))
+            cas("le focus reste sur le « − »", page.evaluate("document.activeElement.id") == f"x-type-{tx}")
+            avec_ty = sum(1 for f in fiches if ty in (f.get("types") or []) and tx not in (f.get("types") or []))
+            page.locator(f"#f-type-{ty}").check()
+            page.wait_for_timeout(300)
+            cas(f"« {ty} » sans « {tx} » : {avec_ty} ressources", compte(page) == avec_ty, compte(page))
+            url = page.url
+            ouvrir(page, url[url.index("?"):])
+            cas("l'adresse relue redonne la même vue", compte(page) == avec_ty
+                and page.is_checked(f"#f-type-{ty}") and page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "true", page.url)
+            page.locator(f"#f-type-{tx}").check()
+            page.wait_for_timeout(300)
+            cas("cocher une valeur exclue la rend (plus de « sans »)", "sans-type" not in page.url
+                and page.get_attribute(f"#x-type-{tx}", "aria-pressed") == "false", page.url)
+            ouvrir(page, f"?type={ty}")
+            cas("un ancien lien (sans « sans-… ») marche toujours",
+                compte(page) == types[ty], compte(page))
+            ouvrir(page, f"?sans-type={tx}&sans-orig=externe")
+            attendu = sum(1 for f in fiches if tx not in (f.get("types") or []) and f.get("origine") != "externe")
+            cas("deux exclusions dans deux filtres", compte(page) == attendu, compte(page))
+            page.locator(".puces .lien-bouton", has_text="Retirer tous les filtres").click()
+            page.wait_for_timeout(300)
+            cas("« Retirer tous les filtres » retire aussi les « sans »", compte(page) == len(fiches) and "sans-" not in page.url, page.url)
+
         if any(f.get("programme") for f in fiches):
             page.locator(".facette summary", has_text="Programme officiel").click()
             premier = page.locator(".facette:has(summary:has-text('Programme officiel')) .filtre-case input").first
