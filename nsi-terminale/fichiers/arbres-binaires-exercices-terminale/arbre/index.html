@@ -39,7 +39,7 @@
 
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> lire un arbre binaire&nbsp;: le reconnaître dans une situation, nommer ses parties, mesurer sa taille, sa hauteur et la profondeur d'un nœud, passer du code Python au dessin et du dessin au code.</p>
-      <p><b>Dans la séance&nbsp;:</b> avant, le cours-quiz (QR code)&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, la feuille 2.</p>
+      <p><b>Dans la séance&nbsp;:</b> avant, le cours-quiz (QR code)&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, la feuille 2. ★&nbsp;: en plus, pour aller plus loin.</p>
       <p class="td-duree">30 minutes environ · 19 questions, puis 22 en plus (21 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
@@ -271,17 +271,17 @@ enfants de K : [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à gauche, [[C
       <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f1-dessin--><svg class="td-arbre" viewBox="0 0 144 136" width="144" height="136" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">1</text><text x="54.0" y="73.0" font-size="14">3</text><text x="126.0" y="73.0" font-size="14">8</text><text x="90.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--></figure>
     </div>
     <div class="td-col">
-      <p><b>Exemple résolu.</b> L'arbre ci-contre s'écrit&nbsp;:</p>
+      <p><b>Exemple résolu.</b> L'arbre <span style="white-space: nowrap">ci-contre</span> s'écrit&nbsp;:</p>
       <pre class="td-code">
 a = Noeud(5, Noeud(3, Noeud(1)), Noeud(8))</pre>
       <p>La racine, puis tout le sous-arbre gauche, puis tout le droit. Un enfant droit absent s'omet&nbsp;: <code>Noeud(3, Noeud(1))</code>&nbsp;; un enfant gauche absent s'écrit <code>None</code>.</p>
       <div data-regrouper="non">
-      <section class="td-q" data-type="courte" id="q12a" data-comparer="code" data-reponse="Noeud(3, None, Noeud(1))|Noeud(3, None, Noeud(1, None, None))|Noeud(3, None, Noeud(1, None))|Noeud(3, g=None, d=Noeud(1))|Noeud(3, d=Noeud(1))|Noeud(3, g=None, d=Noeud(1, None, None))|Noeud(3, d=Noeud(1, None, None))|Noeud(3, None, d=Noeud(1))|n = Noeud(3, None, Noeud(1))|a = Noeud(3, None, Noeud(1))|arbre = Noeud(3, None, Noeud(1))|noeud = Noeud(3, None, Noeud(1))|nœud = Noeud(3, None, Noeud(1))|n3 = Noeud(3, None, Noeud(1))|n8 = Noeud(3, None, Noeud(1))|racine = Noeud(3, None, Noeud(1))|n = Noeud(3, None, Noeud(1, None, None))|a = Noeud(3, None, Noeud(1, None, None))|n = Noeud(3, None, Noeud(1, None))|a = Noeud(3, None, Noeud(1, None))|arbre = Noeud(3, None, Noeud(1, None))|noeud = Noeud(3, None, Noeud(1, None))|nœud = Noeud(3, None, Noeud(1, None))|n3 = Noeud(3, None, Noeud(1, None))|n8 = Noeud(3, None, Noeud(1, None))|racine = Noeud(3, None, Noeud(1, None))|n = Noeud(3, g=None, d=Noeud(1))|a = Noeud(3, g=None, d=Noeud(1))|arbre = Noeud(3, g=None, d=Noeud(1))|noeud = Noeud(3, g=None, d=Noeud(1))|nœud = Noeud(3, g=None, d=Noeud(1))|n3 = Noeud(3, g=None, d=Noeud(1))|n8 = Noeud(3, g=None, d=Noeud(1))|racine = Noeud(3, g=None, d=Noeud(1))|n = Noeud(3, d=Noeud(1))|a = Noeud(3, d=Noeud(1))|arbre = Noeud(3, d=Noeud(1))|noeud = Noeud(3, d=Noeud(1))|nœud = Noeud(3, d=Noeud(1))|n3 = Noeud(3, d=Noeud(1))|n8 = Noeud(3, d=Noeud(1))|racine = Noeud(3, d=Noeud(1))|n = Noeud(3, d=Noeud(1, None, None))|a = Noeud(3, d=Noeud(1, None, None))|arbre = Noeud(3, d=Noeud(1, None, None))|noeud = Noeud(3, d=Noeud(1, None, None))|nœud = Noeud(3, d=Noeud(1, None, None))|n3 = Noeud(3, d=Noeud(1, None, None))|n8 = Noeud(3, d=Noeud(1, None, None))|n = Noeud(3, None, d=Noeud(1))|a = Noeud(3, None, d=Noeud(1))|arbre = Noeud(3, None, d=Noeud(1))|noeud = Noeud(3, None, d=Noeud(1))|nœud = Noeud(3, None, d=Noeud(1))|n3 = Noeud(3, None, d=Noeud(1))|n8 = Noeud(3, None, d=Noeud(1))|racine = Noeud(3, None, d=Noeud(1))">
+      <section class="td-q" data-type="courte" id="q12a" data-comparer="code" data-reponse="Noeud(3, None, Noeud(1))|Noeud(3, None, Noeud(1, None, None))|Noeud(3, None, Noeud(1, None))|Noeud(3, g=None, d=Noeud(1))|Noeud(3, d=Noeud(1))|Noeud(3, g=None, d=Noeud(1, None, None))|Noeud(3, d=Noeud(1, None, None))|Noeud(3, None, d=Noeud(1))|n = Noeud(3, None, Noeud(1))|a = Noeud(3, None, Noeud(1))|arbre = Noeud(3, None, Noeud(1))|noeud = Noeud(3, None, Noeud(1))|nœud = Noeud(3, None, Noeud(1))|n3 = Noeud(3, None, Noeud(1))|n8 = Noeud(3, None, Noeud(1))|racine = Noeud(3, None, Noeud(1))|n = Noeud(3, None, Noeud(1, None, None))|a = Noeud(3, None, Noeud(1, None, None))|nœud = Noeud(3, None, Noeud(1, None, None))|n3 = Noeud(3, None, Noeud(1, None, None))|n8 = Noeud(3, None, Noeud(1, None, None))|n = Noeud(3, None, Noeud(1, None))|a = Noeud(3, None, Noeud(1, None))|arbre = Noeud(3, None, Noeud(1, None))|noeud = Noeud(3, None, Noeud(1, None))|nœud = Noeud(3, None, Noeud(1, None))|n3 = Noeud(3, None, Noeud(1, None))|n8 = Noeud(3, None, Noeud(1, None))|racine = Noeud(3, None, Noeud(1, None))|n = Noeud(3, g=None, d=Noeud(1))|a = Noeud(3, g=None, d=Noeud(1))|arbre = Noeud(3, g=None, d=Noeud(1))|noeud = Noeud(3, g=None, d=Noeud(1))|nœud = Noeud(3, g=None, d=Noeud(1))|n3 = Noeud(3, g=None, d=Noeud(1))|n8 = Noeud(3, g=None, d=Noeud(1))|racine = Noeud(3, g=None, d=Noeud(1))|n = Noeud(3, d=Noeud(1))|a = Noeud(3, d=Noeud(1))|arbre = Noeud(3, d=Noeud(1))|noeud = Noeud(3, d=Noeud(1))|nœud = Noeud(3, d=Noeud(1))|n3 = Noeud(3, d=Noeud(1))|n8 = Noeud(3, d=Noeud(1))|racine = Noeud(3, d=Noeud(1))|n = Noeud(3, d=Noeud(1, None, None))|a = Noeud(3, d=Noeud(1, None, None))|arbre = Noeud(3, d=Noeud(1, None, None))|noeud = Noeud(3, d=Noeud(1, None, None))|nœud = Noeud(3, d=Noeud(1, None, None))|n3 = Noeud(3, d=Noeud(1, None, None))|n8 = Noeud(3, d=Noeud(1, None, None))|racine = Noeud(3, d=Noeud(1, None, None))|n = Noeud(3, None, d=Noeud(1))|a = Noeud(3, None, d=Noeud(1))|arbre = Noeud(3, None, d=Noeud(1))|noeud = Noeud(3, None, d=Noeud(1))|nœud = Noeud(3, None, d=Noeud(1))|n3 = Noeud(3, None, d=Noeud(1))|n8 = Noeud(3, None, d=Noeud(1))|racine = Noeud(3, None, d=Noeud(1))">
       <p class="td-consigne">Écris le nœud 3 qui a un seul enfant, 1, <b>à droite</b>.</p>
       <p class="td-retour" data-si="Noeud(3, Noeud(1))|Noeud(3, Noeud(1), None)">Ici, 1 est à gauche&nbsp;: le deuxième paramètre est le sous-arbre gauche.</p>
       <div class="td-correction"><p><code>Noeud(3, None, Noeud(1))</code>&nbsp;: le sous-arbre gauche est vide, il faut l'écrire.</p></div>
       </section>
-      <section class="td-q" data-type="courte" id="q12d" data-bonus data-comparer="code" data-reponse="Noeud(8, Noeud(7))|Noeud(8, Noeud(7), None)|Noeud(8, Noeud(7, None))|Noeud(8, Noeud(7, None), None)|Noeud(8, Noeud(7, None, None))|Noeud(8, Noeud(7, None, None), None)|Noeud(8, g=Noeud(7))|Noeud(8, g=Noeud(7), d=None)|Noeud(8, g=Noeud(7, None, None))|Noeud(8, g=Noeud(7, None, None), d=None)|Noeud(8, Noeud(7), d=None)|n = Noeud(8, Noeud(7))|a = Noeud(8, Noeud(7))|arbre = Noeud(8, Noeud(7))|noeud = Noeud(8, Noeud(7))|nœud = Noeud(8, Noeud(7))|n3 = Noeud(8, Noeud(7))|n8 = Noeud(8, Noeud(7))|racine = Noeud(8, Noeud(7))|n = Noeud(8, Noeud(7), None)|a = Noeud(8, Noeud(7), None)|arbre = Noeud(8, Noeud(7), None)|noeud = Noeud(8, Noeud(7), None)|nœud = Noeud(8, Noeud(7), None)|n3 = Noeud(8, Noeud(7), None)|n8 = Noeud(8, Noeud(7), None)|racine = Noeud(8, Noeud(7), None)|n = Noeud(8, Noeud(7, None))|a = Noeud(8, Noeud(7, None))|arbre = Noeud(8, Noeud(7, None))|noeud = Noeud(8, Noeud(7, None))|nœud = Noeud(8, Noeud(7, None))|n3 = Noeud(8, Noeud(7, None))|n8 = Noeud(8, Noeud(7, None))|racine = Noeud(8, Noeud(7, None))|n = Noeud(8, Noeud(7, None), None)|a = Noeud(8, Noeud(7, None), None)|arbre = Noeud(8, Noeud(7, None), None)|noeud = Noeud(8, Noeud(7, None), None)|nœud = Noeud(8, Noeud(7, None), None)|n3 = Noeud(8, Noeud(7, None), None)|n8 = Noeud(8, Noeud(7, None), None)|racine = Noeud(8, Noeud(7, None), None)|n = Noeud(8, Noeud(7, None, None))|a = Noeud(8, Noeud(7, None, None))|arbre = Noeud(8, Noeud(7, None, None))|noeud = Noeud(8, Noeud(7, None, None))|nœud = Noeud(8, Noeud(7, None, None))|n3 = Noeud(8, Noeud(7, None, None))|n8 = Noeud(8, Noeud(7, None, None))|racine = Noeud(8, Noeud(7, None, None))|n = Noeud(8, Noeud(7, None, None), None)|a = Noeud(8, Noeud(7, None, None), None)|n = Noeud(8, g=Noeud(7))|a = Noeud(8, g=Noeud(7))|arbre = Noeud(8, g=Noeud(7))|noeud = Noeud(8, g=Noeud(7))|nœud = Noeud(8, g=Noeud(7))|n3 = Noeud(8, g=Noeud(7))|n8 = Noeud(8, g=Noeud(7))|racine = Noeud(8, g=Noeud(7))|n = Noeud(8, g=Noeud(7), d=None)|a = Noeud(8, g=Noeud(7), d=None)|arbre = Noeud(8, g=Noeud(7), d=None)|noeud = Noeud(8, g=Noeud(7), d=None)|nœud = Noeud(8, g=Noeud(7), d=None)|n3 = Noeud(8, g=Noeud(7), d=None)|n8 = Noeud(8, g=Noeud(7), d=None)|racine = Noeud(8, g=Noeud(7), d=None)|n = Noeud(8, g=Noeud(7, None, None))|a = Noeud(8, g=Noeud(7, None, None))|arbre = Noeud(8, g=Noeud(7, None, None))|noeud = Noeud(8, g=Noeud(7, None, None))|nœud = Noeud(8, g=Noeud(7, None, None))|n3 = Noeud(8, g=Noeud(7, None, None))|n8 = Noeud(8, g=Noeud(7, None, None))|n = Noeud(8, Noeud(7), d=None)|a = Noeud(8, Noeud(7), d=None)|arbre = Noeud(8, Noeud(7), d=None)|noeud = Noeud(8, Noeud(7), d=None)|nœud = Noeud(8, Noeud(7), d=None)|n3 = Noeud(8, Noeud(7), d=None)|n8 = Noeud(8, Noeud(7), d=None)|racine = Noeud(8, Noeud(7), d=None)">
+      <section class="td-q" data-type="courte" id="q12d" data-bonus data-comparer="code" data-reponse="Noeud(8, Noeud(7))|Noeud(8, Noeud(7), None)|Noeud(8, Noeud(7, None))|Noeud(8, Noeud(7, None), None)|Noeud(8, Noeud(7, None, None))|Noeud(8, Noeud(7, None, None), None)|Noeud(8, g=Noeud(7))|Noeud(8, g=Noeud(7), d=None)|Noeud(8, g=Noeud(7, None, None))|Noeud(8, g=Noeud(7, None, None), d=None)|Noeud(8, Noeud(7), d=None)|n = Noeud(8, Noeud(7))|a = Noeud(8, Noeud(7))|arbre = Noeud(8, Noeud(7))|noeud = Noeud(8, Noeud(7))|nœud = Noeud(8, Noeud(7))|n3 = Noeud(8, Noeud(7))|n8 = Noeud(8, Noeud(7))|racine = Noeud(8, Noeud(7))|n = Noeud(8, Noeud(7), None)|a = Noeud(8, Noeud(7), None)|arbre = Noeud(8, Noeud(7), None)|noeud = Noeud(8, Noeud(7), None)|nœud = Noeud(8, Noeud(7), None)|n3 = Noeud(8, Noeud(7), None)|n8 = Noeud(8, Noeud(7), None)|racine = Noeud(8, Noeud(7), None)|n = Noeud(8, Noeud(7, None))|a = Noeud(8, Noeud(7, None))|arbre = Noeud(8, Noeud(7, None))|noeud = Noeud(8, Noeud(7, None))|nœud = Noeud(8, Noeud(7, None))|n3 = Noeud(8, Noeud(7, None))|n8 = Noeud(8, Noeud(7, None))|racine = Noeud(8, Noeud(7, None))|n = Noeud(8, Noeud(7, None), None)|a = Noeud(8, Noeud(7, None), None)|arbre = Noeud(8, Noeud(7, None), None)|noeud = Noeud(8, Noeud(7, None), None)|nœud = Noeud(8, Noeud(7, None), None)|n3 = Noeud(8, Noeud(7, None), None)|n8 = Noeud(8, Noeud(7, None), None)|racine = Noeud(8, Noeud(7, None), None)|n = Noeud(8, Noeud(7, None, None))|a = Noeud(8, Noeud(7, None, None))|arbre = Noeud(8, Noeud(7, None, None))|noeud = Noeud(8, Noeud(7, None, None))|nœud = Noeud(8, Noeud(7, None, None))|n3 = Noeud(8, Noeud(7, None, None))|n8 = Noeud(8, Noeud(7, None, None))|racine = Noeud(8, Noeud(7, None, None))|n = Noeud(8, Noeud(7, None, None), None)|a = Noeud(8, Noeud(7, None, None), None)|nœud = Noeud(8, Noeud(7, None, None), None)|n3 = Noeud(8, Noeud(7, None, None), None)|n8 = Noeud(8, Noeud(7, None, None), None)|n = Noeud(8, g=Noeud(7))|a = Noeud(8, g=Noeud(7))|arbre = Noeud(8, g=Noeud(7))|noeud = Noeud(8, g=Noeud(7))|nœud = Noeud(8, g=Noeud(7))|n3 = Noeud(8, g=Noeud(7))|n8 = Noeud(8, g=Noeud(7))|racine = Noeud(8, g=Noeud(7))|n = Noeud(8, g=Noeud(7), d=None)|a = Noeud(8, g=Noeud(7), d=None)|arbre = Noeud(8, g=Noeud(7), d=None)|noeud = Noeud(8, g=Noeud(7), d=None)|nœud = Noeud(8, g=Noeud(7), d=None)|n3 = Noeud(8, g=Noeud(7), d=None)|n8 = Noeud(8, g=Noeud(7), d=None)|racine = Noeud(8, g=Noeud(7), d=None)|n = Noeud(8, g=Noeud(7, None, None))|a = Noeud(8, g=Noeud(7, None, None))|arbre = Noeud(8, g=Noeud(7, None, None))|noeud = Noeud(8, g=Noeud(7, None, None))|nœud = Noeud(8, g=Noeud(7, None, None))|n3 = Noeud(8, g=Noeud(7, None, None))|n8 = Noeud(8, g=Noeud(7, None, None))|racine = Noeud(8, g=Noeud(7, None, None))|n = Noeud(8, Noeud(7), d=None)|a = Noeud(8, Noeud(7), d=None)|arbre = Noeud(8, Noeud(7), d=None)|noeud = Noeud(8, Noeud(7), d=None)|nœud = Noeud(8, Noeud(7), d=None)|n3 = Noeud(8, Noeud(7), d=None)|n8 = Noeud(8, Noeud(7), d=None)|racine = Noeud(8, Noeud(7), d=None)">
       <p class="td-consigne">Écris le nœud 8 qui a un seul enfant, 7, <b>à gauche</b>.</p>
       <p class="td-retour" data-si="Noeud(8, None, Noeud(7))">Ici, 7 est à droite&nbsp;: le troisième paramètre est le sous-arbre droit.</p>
       <p class="td-aide">Quel paramètre vient juste après la valeur&nbsp;? Faut-il écrire le droit, qui est vide&nbsp;?</p>
@@ -331,7 +331,7 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
       </div>
     </div>
     <div class="td-col">
-      <p><b>Exemple résolu.</b> Avec 3 nœuds (ci-contre), le plus bas a une hauteur 1&nbsp;; le plus haut est <b>filiforme</b>, une seule branche&nbsp;: hauteur 2.</p>
+      <p><b>Exemple résolu.</b> Avec 3 nœuds (<span style="white-space: nowrap">ci-contre</span>), le plus bas a une hauteur 1&nbsp;; le plus haut est <b>filiforme</b>, une seule branche&nbsp;: hauteur 2.</p>
       <div class="td-automatismes">
   <section class="td-q" data-type="courte" id="q13" data-reponse="6" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
     <p class="td-consigne">À ton tour&nbsp;: un arbre de 7 nœuds, sa plus grande hauteur possible&nbsp;?</p>
@@ -352,10 +352,10 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
   <div class="td-cote-a-cote" data-proportions="1/4" data-equilibre>
     <div class="td-col"><figure class="td-schema"><!--arbre:f1-r2-pp--><svg class="td-arbre" viewBox="0 0 136 156" width="136" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M78.0 112.0L58.0 124.0"/><path d="M38.0 72.0L18.0 84.0"/><path d="M38.0 72.0L78.0 84.0"/><path d="M98.0 32.0L38.0 44.0"/><path d="M98.0 32.0L118.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="58.0" cy="138.0" r="14"/><circle cx="78.0" cy="98.0" r="14"/><circle cx="38.0" cy="58.0" r="14"/><circle cx="118.0" cy="58.0" r="14"/><circle cx="98.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="58.0" y="143.0" font-size="14">4</text><text x="78.0" y="103.0" font-size="14">5</text><text x="38.0" y="63.0" font-size="14">3</text><text x="118.0" y="63.0" font-size="14">9</text><text x="98.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure></div>
     <div class="td-col">
-      <p><b>Exemple résolu.</b> Un sujet dit&nbsp;: « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin&nbsp;: l'arbre filiforme ci-dessus a alors une hauteur 3 (1, 2, 3) au lieu de 2.</p>
+      <p><b>Exemple résolu.</b> Un sujet dit&nbsp;: « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin&nbsp;: l'arbre filiforme <span style="white-space: nowrap">ci-dessus</span> a alors une hauteur 3 (1, 2, 3) au lieu de 2.</p>
       <div class="td-automatismes">
       <section class="td-q" data-type="courte" id="q18" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
-        <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 ci-contre&nbsp;?</p>
+        <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 <span style="white-space: nowrap">ci-contre</span>&nbsp;?</p>
         <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
         <div class="td-correction"><p>7, 3, 5, 4&nbsp;: <b>4</b> nœuds sur le plus long chemin (3 arêtes, plus 1).</p></div>
       </section>
@@ -467,24 +467,6 @@ I = Noeud("I", D, E)</pre>
       </div>
     </div>
   </div>
-  <section class="td-q" data-type="erreur" id="q11f" data-cote="oui" data-fichier="lettres.py" data-ligne="3" data-reponse="print(I.gauche.gauche.valeur)">
-    <p class="td-consigne">Ce programme doit afficher la valeur de B. L'arbre est juste&nbsp;: corrige la ligne fausse.</p>
-    <pre class="td-code">
-D = Noeud("D", Noeud("B"), None)
-I = Noeud("I", D, Noeud("E"))
-print(I.gauche.droit.valeur)</pre>
-    <pre class="td-erreur">
-Traceback (most recent call last):
-  File "lettres.py", line 3, in &lt;module&gt;
-    print(I.gauche.droit.valeur)
-          ^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
-    <p class="td-aide">« 'NoneType' object has no attribute 'valeur' »&nbsp;: on a demandé la valeur de <code>None</code>, l'arbre vide. Lequel des sous-arbres suivis est vide&nbsp;?</p>
-    <div class="td-correction">
-      <p>Ligne 3&nbsp;: <code>print(I.gauche.gauche.valeur)</code>.</p>
-      <p><code>I.gauche</code> est D&nbsp;; D n'a pas d'enfant droit&nbsp;: <code>I.gauche.droit</code> vaut <code>None</code>, qui n'a pas de valeur (<code>AttributeError</code>, « l'objet None n'a pas d'attribut valeur »). B est l'enfant <b>gauche</b> de D.</p>
-    </div>
-  </section>
   <section class="td-q" data-type="trous" id="q12b">
     <p class="td-consigne">Complète pour écrire cet arbre <code>I</code> en <b>une seule instruction</b>.</p>
     <pre class="td-code">
@@ -501,6 +483,24 @@ I = Noeud("I",
                 Noeud("K", None, Noeud("C")),
                 Noeud("Z")))</pre>
       <p>K a un enfant droit, C, et pas d'enfant gauche&nbsp;: <code>None</code> est obligatoire, sinon C passerait à gauche.</p>
+    </div>
+  </section>
+  <section class="td-q" data-type="erreur" id="q11f" data-cote="oui" data-fichier="lettres.py" data-ligne="3" data-reponse="print(I.gauche.gauche.valeur)">
+    <p class="td-consigne">Ce programme doit afficher la valeur de B. L'arbre est juste&nbsp;: corrige la ligne fausse.</p>
+    <pre class="td-code">
+D = Noeud("D", Noeud("B"), None)
+I = Noeud("I", D, Noeud("E"))
+print(I.gauche.droit.valeur)</pre>
+    <pre class="td-erreur">
+Traceback (most recent call last):
+  File "lettres.py", line 3, in &lt;module&gt;
+    print(I.gauche.droit.valeur)
+          ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
+    <p class="td-aide">« 'NoneType' object has no attribute 'valeur' »&nbsp;: on a demandé la valeur de <code>None</code>, l'arbre vide. Lequel des sous-arbres suivis est vide&nbsp;?</p>
+    <div class="td-correction">
+      <p>Ligne 3&nbsp;: <code>print(I.gauche.gauche.valeur)</code>.</p>
+      <p><code>I.gauche</code> est D&nbsp;; D n'a pas d'enfant droit&nbsp;: <code>I.gauche.droit</code> vaut <code>None</code>, qui n'a pas de valeur (<code>AttributeError</code>, « l'objet None n'a pas d'attribut valeur »). B est l'enfant <b>gauche</b> de D.</p>
     </div>
   </section>
   <div class="td-cote-a-cote" data-proportions="3/5" data-equilibre>
