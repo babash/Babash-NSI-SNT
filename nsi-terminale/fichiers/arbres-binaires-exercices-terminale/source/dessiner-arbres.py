@@ -281,18 +281,27 @@ FIGURES = {
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
     'f2-trace-g': lambda: svg('5(3,8)', dy=40),
-    'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=104),
+    'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=72),
+    'f2-nf': lambda: svg('6(5(4,_),8)', dx=44, dy=40),   # T249c : la trace de nb_feuilles (bonus)
+    'f2-trace-q': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté des questions 63 et 64 (bonus)
+    'f2-trace-v': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté de l'exemple résolu de la partie 2
     'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
     'f2-r2': lambda: svg(R2, dy=30),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
-    'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=34),
+    'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=46),
     'f3-r2': lambda: svg(R2, dy=36),
+    'f3-lettres-pp': lambda: svg(R1, dx=18, dy=30),   # T249c : l'arbre des lettres, très petit, à côté de l'exemple du préfixe
+    'f3-r2-p': lambda: svg(R2, dx=24, dy=40),        # T249c : l'arbre 7, petit, à côté des questions du bonus
+    'f3-auto-p': lambda: svg('M(L,R(N(_,P),S))', dx=26, dy=40),   # T249c : l'arbre des automatismes, rappelé dans le bonus
     'f3-i': lambda: svg(I, dy=34),
     'f3-sortie': lambda: svg('2(1,3)'),
+    'f3-sortie-p': lambda: svg('2(1,3)', dx=22, dy=40),   # T249c : à côté de l'exemple de la file
+    'f3-auto-l': lambda: svg('M(L,R(N(_,P),S))', dx=34, dy=20),   # T249c : à la largeur de sa colonne (bonus)
+    'f3-r2-l': lambda: svg(R2, dx=30, dy=40),
     'f3-calcul-b': lambda: svg('+(2,×(3,4))', dx=30, dy=34, titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f3-tolurs': lambda: svg('T(O(L,_),U(R,S))'),
-    'f3-calcul': lambda: svg('×(+(2,3),4)', titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
+    'f3-calcul': lambda: svg('×(+(2,3),4)', dy=40, titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
     # F4
     'f4-retenir': lambda: svg(R3, boites=[('5', 'clés < 12', 'bas'), ('18', 'clés > 12', 'bas')], notes=[('12', 'racine', 'h')],
                               titre="L'ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."),
