@@ -43,11 +43,14 @@ Le script :
    dont la consigne et la place pour répondre tombent sur deux pages, un titre (partie, exercice, encadré) orphelin
    en bas de page, une page (sauf la dernière) avec plus d'un tiers de blanc en bas, une dernière page remplie à
    moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5) ;
-8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 ») avec charte/mesurer-blancs.py, sur un PDF de
-   contrôle identique où les lignes, les cases et les cadres à remplir sont grisés (la place pour répondre n'est pas
-   un blanc) : le blanc en bas de chaque page (dernière comprise) et les rectangles vides d'au moins 50 × 20 mm à
-   l'intérieur des pages ; « Attention : blanc » au-delà de 15 mm en bas, pour chaque rectangle vide, et pour un
-   nombre de pages différent de data-pages-cible="N" (sur <main>). Une ligne « blancs : » résume chaque feuille.
+8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 » ; T250, C20 « une page dense partout ») avec
+   charte/mesurer-blancs.py, sur un PDF de contrôle identique où les lignes, les cases et les cadres à remplir sont
+   grisés (la place pour répondre n'est pas un blanc) : le blanc en bas de chaque page (dernière comprise), la densité
+   de chaque page (alerte sous 80 %) et les TROUS à l'intérieur des pages (15 × 13 mm à côté d'un bloc ou sous une
+   colonne courte, 8 mm de haut entre deux blocs, 40 mm de large dans un cadre trop large ; seuils et calibrage :
+   LISEZMOI § 3) ; « Attention : blanc » pour chacun, avec la page, la position et ce qui le borde, et pour un nombre
+   de pages différent de data-pages-cible="N" (sur <main>) ; « Remarque » pour un petit blanc dans un cadre un peu
+   plus large que son contenu. Une ligne « blancs : » résume chaque feuille.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util
@@ -474,6 +477,8 @@ def defauts_de_page(p, sortie, pages, cible=None):
         if (m['page'] + 1) in voulues:
             m['bas'] = 0
     att += ['blanc, ' + a for a in blancs.alertes(mesures, cible=cible)]
+    for a in blancs.remarques(mesures):
+        print('  Remarque : blanc dans un cadre, ' + a)
     # une feuille = 2 pages A4 pleines (recto verso), ou 4, jamais 3 (cible fixée par le chef d'orchestre, 30/11)
     if len(mesures) % 2 and len(mesures) > 1 and not cible:
         att.append(f'{len(mesures)} pages : une feuille fait 2 ou 4 pages pleines (recto verso) ; data-pages-cible="2" ou "4" sur <main>')

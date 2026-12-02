@@ -445,7 +445,8 @@ def verifier(chemin):
 
 
 # ── Mise en page déclarée (T140) : attributs bien écrits, et code qui tient dans sa colonne sur papier ──
-PROPORTIONS = {'1/2': (1, 1), '1/3': (1, 2), '2/3': (2, 1), '2/5': (2, 3), '3/5': (3, 2), '1/4': (1, 3), '3/4': (3, 1)}
+# « auto » (T250) : le premier bloc à sa largeur, 60 % au plus ; compté 3/5 pour la place des codes
+PROPORTIONS = {'1/2': (1, 1), '1/3': (1, 2), '2/3': (2, 1), '2/5': (2, 3), '3/5': (3, 2), '1/4': (1, 3), '3/4': (3, 1), 'auto': (3, 2)}
 GENRES = {'retenir', 'rappel', 'methode', 'attention', 'exemple'}
 PAGE_MM, ECART_MM, MM_CAR = 186, 6, 2.117          # largeur utile A4 ; entre deux colonnes ; un caractère de code à 10 pt
 CADRE_NUM_MM, CADRE_MM = 14.3, 4.1                 # cadre d'un code, avec ou sans ses numéros de ligne
@@ -540,7 +541,7 @@ def controler_mise_en_page(lu):
         for nom, permis in (('data-erreur', ('dessous',)), ('data-cote-reponse', ('gauche', 'dessous'))):
             if nom in q.attrs and q.attrs[nom] not in permis:
                 err.append(f'{q.attrs.get("id", "")} : {nom}="{q.attrs[nom]}" (permis : {", ".join(permis)})')
-        if 'data-proportions' in q.attrs and q.attrs['data-proportions'] not in PROPORTIONS:
+        if 'data-proportions' in q.attrs and (q.attrs['data-proportions'] not in PROPORTIONS or q.attrs['data-proportions'] == 'auto'):
             err.append(f'{q.attrs.get("id", "")} : data-proportions="{q.attrs["data-proportions"]}" inconnu')
     for b in r.tous(classe('td-automatismes')):
         for q in b.enfants:

@@ -2053,7 +2053,8 @@
   /* largeur d'écriture sur papier (mm) à l'endroit d'un élément : 186 mm (A4 moins les marges), ou la part de sa
      colonne dans une mise en page déclarée (T140) ; 6 mm entre deux colonnes */
   var PAGE_UTILE_MM = 186, ECART_COL_MM = 6;
-  var PROPORTIONS = { '1/2': [1, 1], '1/3': [1, 2], '2/3': [2, 1], '2/5': [2, 3], '3/5': [3, 2], '1/4': [1, 3], '3/4': [3, 1] };
+  // « auto » (T250) : le premier bloc à sa largeur, 60 % au plus ; compté 3/5 (le cas le plus étroit pour chacun des deux)
+  var PROPORTIONS = { '1/2': [1, 1], '1/3': [1, 2], '2/3': [2, 1], '2/5': [2, 3], '3/5': [3, 2], '1/4': [1, 3], '3/4': [3, 1], 'auto': [3, 2] };
   function largeurPapierMm(e) {
     var w = PAGE_UTILE_MM, chaine = [];
     for (var x = e; x && !(x.matches && x.matches('[data-td]')); x = x.parentElement) chaine.unshift(x);
@@ -2157,6 +2158,7 @@
       if (!figs.length) return;
       var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });
       if (bloc.hasAttribute('data-coupable')) cote.setAttribute('data-coupable', '');
+      if (bloc.hasAttribute('data-equilibre')) cote.setAttribute('data-equilibre', '');   // T250 : colonnes de même hauteur
       var c1 = el('div', { class: 'td-col' }), c2 = el('div', { class: 'td-col' });
       bloc.parentNode.insertBefore(cote, bloc);
       figs.forEach(function (x) { c1.appendChild(x); });
