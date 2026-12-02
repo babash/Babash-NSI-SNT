@@ -21,7 +21,7 @@ Conventions (les mêmes que le cours-quiz, les fiches de révision et les TD typ
 ## Les outils
 
 - `dessiner-arbres.py` : dessine tous les arbres (SVG originaux, une colonne par nœud dans l'ordre infixe, `currentColor`) et les range dans les pages entre `<!--arbre:nom-->` et `<!--/arbre-->`. Les écritures acceptées sont celles du moteur (T177) : `data-comparer="liste"` pour une suite de valeurs, `data-avant` pour le mot de la consigne, `data-unite` pour l'unité.
-- `verifier.py` : recalcule par exécution 119 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, exécutée) et les compare aux pages.
+- `verifier.py` : recalcule par exécution 241 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, exécutée) et les compare aux pages.
 - `chercher-mots-vides.py` (T249) : cherche dans toutes les pages de TD du site les questions dont la consigne dit quel mot écrire quand il n'y a rien (« rien », « aucun », « None »…) et dont la correction refuse ce mot ou ses majuscules.
 - `messages-erreur.py` : exécute (Python 3.13) les programmes des questions « Trouve l'erreur » et compare chaque message d'erreur à celui de la page, mot pour mot.
 
