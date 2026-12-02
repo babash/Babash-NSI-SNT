@@ -87,8 +87,8 @@ def somme_produit(a,b):
   <section class="td-q" data-type="trous" id="q1">
     <p class="td-consigne">Pour chaque fonction, écris le nom de ses paramètres, séparés par des virgules (écris <code>aucun</code> s'il n'y en a pas).</p>
     <pre class="td-code">
-# compteur3          paramètres : [[aucun|aucune|-|rien|0]]
-# double_compteur3   paramètres : [[aucun|aucune|-|rien|0]]
+# compteur3          paramètres : [[aucun|Aucun|AUCUN|aucune|Aucune|AUCUNE|rien|Rien|RIEN|-|0]]
+# double_compteur3   paramètres : [[aucun|Aucun|AUCUN|aucune|Aucune|AUCUNE|rien|Rien|RIEN|-|0]]
 # compteur           paramètres : [[stop]]
 # compteur_complet   paramètres : [[start, stop, step]]
 # calcule_cube       paramètres : [[a]]
@@ -101,12 +101,12 @@ def somme_produit(a,b):
   <section class="td-q" data-type="trous" id="q2">
     <p class="td-consigne">Pour chaque fonction, écris ses variables locales (<code>aucune</code> s'il n'y en a pas), puis le nombre de valeurs qu'elle renvoie.</p>
     <pre class="td-code">
-# compteur3          locales : [[i]]  renvoie [[0|aucune|aucun|zéro]] valeur(s)
-# double_compteur3   locales : [[aucune|aucun|-|rien|0|None]]  renvoie [[0|aucune|aucun|zéro]] valeur(s)
-# compteur           locales : [[i]]  renvoie [[0|aucune|aucun|zéro]] valeur(s)
-# compteur_complet   locales : [[i]]  renvoie [[0|aucune|aucun|zéro]] valeur(s)
-# calcule_cube       locales : [[cube]]  renvoie [[1|une|un]] valeur(s)
-# somme_produit      locales : [[s, p|p, s]]  renvoie [[2|deux]] valeur(s)</pre>
+# compteur3          locales : [[i]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
+# double_compteur3   locales : [[aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|rien|Rien|RIEN|-|0|None]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
+# compteur           locales : [[i]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
+# compteur_complet   locales : [[i]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
+# calcule_cube       locales : [[cube]]  renvoie [[1|une|Une|UNE|un|Un|UN]] valeur(s)
+# somme_produit      locales : [[s, p|p, s]]  renvoie [[2|deux|Deux|DEUX]] valeur(s)</pre>
     <p class="td-aide">Une variable locale reçoit une valeur <b>dans</b> la fonction, avec <code>=</code>. Les paramètres ne comptent pas.</p>
     <p class="td-aide">Compte les valeurs écrites après <code>return</code>. Sans <code>return</code>, la fonction ne renvoie rien d'utile (Python renvoie <code>None</code>).</p>
     <div class="td-correction"><p>Les quatre compteurs ne renvoient rien : ils <b>affichent</b> avec <code>print</code>. <code>i</code> est leur variable locale (<code>double_compteur3</code> n'en a pas : elle appelle seulement <code>compteur3</code>). <code>calcule_cube</code> renvoie 1 valeur (<code>cube</code>) ; <code>somme_produit</code> en renvoie 2 (<code>s</code> et <code>p</code>).</p></div>
