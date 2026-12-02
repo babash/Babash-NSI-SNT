@@ -43,6 +43,7 @@ Ajouts du 21/11, T123c :
   dans la sortie comparée : pre.td-attendu ne contient que ce qu'affiche print.
 """
 import html.parser
+import math
 import os
 import re
 import sqlite3
@@ -448,9 +449,160 @@ def verifier(chemin):
 PROPORTIONS = {'1/2': (1, 1), '1/3': (1, 2), '2/3': (2, 1), '2/5': (2, 3), '3/5': (3, 2), '1/4': (1, 3), '3/4': (3, 1)}
 GENRES = {'retenir', 'rappel', 'methode', 'attention', 'exemple'}
 PAGE_MM, ECART_MM, MM_CAR = 186, 6, 2.117          # largeur utile A4 ; entre deux colonnes ; un caractère de code à 10 pt
-CADRE_NUM_MM, CADRE_MM = 14.3, 4.1                 # cadre d'un code, avec ou sans ses numéros de ligne
+CADRE_NUM_MM, CADRE_MM = 14.3, 7.0                 # cadre d'un code, avec ou sans ses numéros de ligne (7.0 : mesuré le 2/12, T261 ; 4.1 avant, faux)
 CADRE_CONSOLE_MM = 6.0                              # cadre d'une console (trait gauche, marges)
 CONTENEURS = {'td-cote-a-cote', 'td-colonnes', 'td-grille-reponses'}
+
+
+# ── Une colonne à la largeur de son contenu (T261) : data-largeur-papier="contenu" sur un div.td-col. La même règle que
+# le moteur (assets/td-en-ligne.js, largeurContenuMm, largeurColContenuMm, largeursContenu) : à garder identiques.
+CADRE_SANS_NUM_MM = 7.0                             # un code sans numéros (mesuré : 39 caractères dans 1/2, 2/12)
+TROU_MIN_MM, TROU_MARGES_MM, TROU_COM_MM = 12, 1.2, 2
+PX_MM = 25.4 / 96
+BORDS_IND = [1.6, 1.6, 2.6, 1]                      # filets d'indentation (px), un par niveau
+COL_CONTENU_MIN_MM, COL_AUTRE_MIN_MM = 30, 50
+HORS_PAPIER = {'td-correction', 'td-attendu', 'td-options', 'td-ecran-seul', 'td-aide'}
+
+
+def lignes_de(pre):
+    t = pre.texte()
+    t = t[1:] if t.startswith('\n') else t
+    return t.rstrip().replace('\t', '    ').split('\n')
+
+
+def bords_mm(l):
+    n = (len(l) - len(l.lstrip(' '))) // 4
+    return sum(BORDS_IND[j % 4] for j in range(n)) * PX_MM
+
+
+def debut_commentaire(t):
+    """La colonne d'un « # » de fin de ligne (hors d'une chaîne, précédé de 2 espaces au moins), ou -1 (comme le moteur)."""
+    dans = None
+    for i, c in enumerate(t):
+        if dans:
+            if c == dans:
+                dans = None
+        elif c in '"\'':
+            dans = c
+        elif c == '#':
+            return i if re.search(r'\S {2,}$', t[:i]) else -1
+    return -1
+
+
+def alternatives(m):
+    return m.split('|')
+
+
+def largeurs_trous(lignes, reglee):
+    """La largeur de chaque case d'un code à trous, en caractères (comme le moteur, largeurTrous)."""
+    longueur = max([len(r.strip()) for l in lignes for k, m in enumerate(decouper_trous(l)) if k % 2 for r in alternatives(m)] or [0])
+    commune = reglee if reglee > 0 else next((x for x in (6, 10, 16, 24, 32, 48) if x >= longueur), longueur)
+    par_trou = False
+    if not reglee > 0:
+        for l in lignes:
+            m = decouper_trous(l)
+            n = (len(m) - 1) // 2
+            if not n:
+                continue
+            texte = len(''.join(x for k, x in enumerate(m) if k % 2 == 0))
+            propre = max(max(len(r.strip()) for r in alternatives(x)) for k, x in enumerate(m) if k % 2)
+            place = (72 - texte) // n - 4
+            if place < commune:
+                commune = max(place, propre, 4)
+            if texte + n * (commune + 5) > 76:
+                par_trou = True
+    return lambda m: (max(len(r) for r in alternatives(m)) + 2) if par_trou else commune + 2
+
+
+def largeur_contenu_mm(x):
+    """Largeur sur papier (mm) d'un cadre (code, code à trous, console) ou d'un dessin ; 0 si elle n'est pas connue."""
+    q = next((a for a in ancetres(x, None) if isinstance(a, Noeud) and 'td-q' in a.classes()), None)
+    if 'td-q' in x.classes():
+        q = x
+    typ = q.attrs.get('data-type', '') if q is not None else ''
+    if x.tag == 'svg':
+        try:
+            return max(float(x.attrs.get('width', '')), 0) * PX_MM
+        except ValueError:
+            return 0
+    if 'td-q' in x.classes():
+        try:
+            return float(x.attrs.get('data-largeur', '')) if x.attrs.get('data-zone') == 'cadre' else 0
+        except ValueError:
+            return 0
+    cl = set(x.classes())
+    if x.tag != 'pre':
+        return 0
+    if cl & {'td-console', 'td-sortie-exemple', 'td-erreur'}:
+        return max(len(l) for l in lignes_de(x)) * MM_CAR + CADRE_CONSOLE_MM
+    if not cl & {'td-code', 'td-depart'}:
+        return 0
+    lignes = lignes_de(x)
+    texte = attribut_herite(x, 'data-langage', 'python') == 'texte' or x.attrs.get('data-numeros') == 'non'
+    premier = next(q.tous(lambda e: e.tag == 'pre' and 'td-code' in e.classes()), None) if q is not None else None
+    if typ == 'trous' and premier is x:
+        try:
+            reglee = int(attribut_herite(q, 'data-largeur', '') or 0)
+        except ValueError:
+            reglee = 0
+        largeur_de = largeurs_trous(lignes, reglee)
+        avant_com = com = 0
+        mesures = []
+        for l in lignes:
+            mm, k0 = 0, -1
+            for k, t in enumerate(decouper_trous(l)):
+                if k % 2:
+                    mm += max((largeur_de(t) + 1) * MM_CAR, TROU_MIN_MM) + TROU_MARGES_MM
+                    continue
+                c = debut_commentaire(t) if k0 < 0 else -1
+                if c >= 0:
+                    k0 = k
+                    mm += c * MM_CAR
+                    com = max(com, (len(t) - c) * MM_CAR)
+                else:
+                    mm += (len(t) if k0 < 0 else 0) * MM_CAR
+            mm += bords_mm(l)
+            if k0 >= 0:
+                avant_com = max(avant_com, mm)
+            mesures.append(0 if k0 >= 0 else mm)
+        return max(max(mesures), avant_com + com + TROU_COM_MM if avant_com else 0) + (CADRE_SANS_NUM_MM if texte else CADRE_NUM_MM)
+    sans_num = texte or len(lignes) < 2
+    return max(len(l) * MM_CAR + bords_mm(l) for l in lignes) + (CADRE_SANS_NUM_MM if sans_num else CADRE_NUM_MM)
+
+
+def largeur_col_contenu_mm(col):
+    """La plus grande largeur connue dans une colonne (ce qui s'imprime : ni correction, ni sortie attendue, ni écran seul)."""
+    w = 0
+    cands = col.tous(lambda e: (e.tag == 'pre' and set(e.classes()) & {'td-code', 'td-depart', 'td-console', 'td-sortie-exemple', 'td-erreur'})
+                     or e.tag == 'svg' or ('td-q' in e.classes() and e.attrs.get('data-zone') == 'cadre' and 'data-largeur' in e.attrs))
+    for x in cands:
+        anc = [a for a in ancetres(x, col) if isinstance(a, Noeud)]
+        if any(HORS_PAPIER & set(a.classes()) or a.attrs.get('data-support') == 'ecran' or 'hidden' in a.attrs
+               or a.tag in ('template', 'script', 'svg', 'pre') for a in anc) or HORS_PAPIER & set(x.classes()) or 'hidden' in x.attrs:
+            continue
+        if x.attrs.get('data-support') == 'ecran':
+            continue
+        q = next((a for a in anc if 'td-q' in a.classes()), None)
+        if 'td-depart' in x.classes() and q is not None and q.attrs.get('data-depart-papier') == 'non':
+            continue
+        w = max(w, largeur_contenu_mm(x))
+    return w
+
+
+def largeurs_contenu(c, place):
+    """Les deux largeurs (mm) d'un côte à côte dont une colonne est à la largeur de son contenu, ou None."""
+    cols = [e for e in c.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
+    if len(cols) != 2:
+        return None
+    k = 0 if cols[0].attrs.get('data-largeur-papier') == 'contenu' else 1 if cols[1].attrs.get('data-largeur-papier') == 'contenu' else -1
+    if k < 0:
+        return None
+    w = largeur_col_contenu_mm(cols[k])
+    if not w:
+        return None
+    place -= ECART_MM
+    w = min(max(math.ceil(w + 1), COL_CONTENU_MIN_MM), place - COL_AUTRE_MIN_MM)
+    return (w, place - w) if k == 0 else (place - w, w)
 
 
 def largeur_mm(n):
@@ -461,7 +613,12 @@ def largeur_mm(n):
         if not isinstance(x, Noeud):
             continue
         par = x.parent
-        if 'td-col' in x.classes() and par is not None and 'td-cote-a-cote' in par.classes():
+        lc = largeurs_contenu(par, w) if 'td-col' in x.classes() and par is not None and 'td-cote-a-cote' in par.classes() else None
+        if lc:
+            # une colonne à la largeur de son contenu (T261)
+            cols = [e for e in par.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
+            w = lc[0 if cols.index(x) == 0 else 1]
+        elif 'td-col' in x.classes() and par is not None and 'td-cote-a-cote' in par.classes():
             # sur papier, data-proportions-papier l'emporte (T250)
             p = PROPORTIONS.get(par.attrs.get('data-proportions-papier') or par.attrs.get('data-proportions', '1/2'), (1, 1))
             cols = [e for e in par.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
@@ -491,6 +648,44 @@ def controler_mise_en_page(lu):
             v = c.attrs.get(nom)
             if v is not None and v not in PROPORTIONS:
                 err.append(f'{nom}="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+    # data-largeur-papier (T250, T261) : « pleine » sur une figure ; « contenu » sur une colonne (une seule des deux, sans
+    # data-proportions-papier), sur un cadre de code ou une console
+    for x in r.tous(lambda e: 'data-largeur-papier' in e.attrs):
+        v, cl = x.attrs['data-largeur-papier'], set(x.classes())
+        if v == 'pleine' and x.tag == 'figure' and 'td-schema' in cl:
+            continue
+        if v == 'contenu' and x.tag == 'pre' and cl & {'td-code', 'td-console', 'td-sortie-exemple'}:
+            continue
+        if v == 'contenu' and 'td-col' in cl and x.parent is not None and 'td-cote-a-cote' in x.parent.classes():
+            par = x.parent
+            cols = [e for e in par.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
+            if all(e.attrs.get('data-largeur-papier') == 'contenu' for e in cols):
+                err.append('data-largeur-papier="contenu" sur les deux colonnes d\'un côte à côte : une seule prend la largeur de son contenu')
+            elif 'data-proportions-papier' in par.attrs:
+                err.append('data-largeur-papier="contenu" et data-proportions-papier sur le même côte à côte : choisir l\'un ou l\'autre')
+            elif not largeur_col_contenu_mm(x):
+                err.append('data-largeur-papier="contenu" sur une colonne sans code, console ni dessin de largeur connue '
+                           '(svg à width en px, cadre à data-largeur) : rien à mesurer')
+            continue
+        err.append(f'data-largeur-papier="{v}" sur {x.tag}.{".".join(x.classes())} : « pleine » sur figure.td-schema ; « contenu » '
+                   'sur un div.td-col de côte à côte, un pre.td-code ou une console')
+    # data-equilibre (T250) : la dernière zone qui grandit a cinq blocs au plus entre sa consigne et sa réponse (T261)
+    for c in r.tous(lambda e: 'data-equilibre' in e.attrs):
+        for col in ([e for e in c.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()] or [c]):
+            imprimes = [e for e in col.enfants if isinstance(e, Noeud) and e.tag not in ('script', 'template')
+                        and e.attrs.get('data-support') != 'ecran' and 'hidden' not in e.attrs and not HORS_PAPIER & set(e.classes())]
+            if not imprimes or imprimes[-1].attrs.get('data-type') != 'libre':
+                continue
+            q = imprimes[-1]
+            enf = [e for e in q.enfants if isinstance(e, Noeud)]
+            i = next((k for k, e in enumerate(enf) if 'td-consigne' in e.classes()), None)
+            if i is None:
+                continue
+            blocs = [e for e in enf[i + 1:] if e.tag not in ('script', 'template') and not HORS_PAPIER & set(e.classes())
+                     and e.attrs.get('data-support') != 'ecran' and 'hidden' not in e.attrs]
+            if len(blocs) > 5:
+                err.append(f'{q.attrs.get("id", "")} : {len(blocs)} blocs entre la consigne et la réponse, dans la zone que data-equilibre '
+                           'fait grandir : 5 au plus (le 6e passerait sous la réponse) ; regrouper deux paragraphes, ou un bloc avant la question')
     for c in r.tous(lambda x: 'data-proportions-papier' in x.attrs and 'td-cote-a-cote' not in x.classes()):
         if 'td-automatismes' not in c.classes() or c.attrs['data-proportions-papier'] not in PROPORTIONS:
             err.append(f'data-proportions-papier="{c.attrs["data-proportions-papier"]}" : sur un div.td-cote-a-cote (ou un bloc '
@@ -566,7 +761,9 @@ def controler_mise_en_page(lu):
             continue                    # les cases d'un code à trous s'élargissent : imprimer-td.py le mesure
         if q is not None and 'td-depart' in pre.classes() and q.attrs.get('data-depart-papier') == 'non':
             continue
-        cap = capacite(pre, pre.attrs.get('data-numeros') != 'non')
+        # sans numéros de ligne : data-numeros="non", un texte (data-langage="texte") ou une seule ligne (comme le moteur)
+        cap = capacite(pre, not (pre.attrs.get('data-numeros') == 'non' or attribut_herite(pre, 'data-langage', 'python') == 'texte'
+                                 or len(code_de(pre.texte()).rstrip().split('\n')) < 2))
         for i, l in enumerate(code_de(pre.texte()).rstrip().split('\n'), 1):
             if len(l.rstrip()) > cap:
                 err.append(f'ligne {i} de code ({len(l.rstrip())} caractères) trop longue pour sa colonne : {cap} au plus sur papier '

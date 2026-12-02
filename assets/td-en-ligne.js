@@ -186,6 +186,31 @@
     out.push(l.slice(debut));
     return out;
   }
+  // la largeur de chaque case d'un code à trous, en caractères (T123b, T123c ; sortie de monter_trous en T261 pour servir
+  // aussi à la largeur du cadre sur papier, comme verifier-td.py, largeurs_trous) : commune à toutes les cases de la
+  // question (data-largeur de la question ou de la page ; sinon la plus longue réponse, arrondie au palier supérieur :
+  // 6, 10, 16, 24, 32, 48) ; une ligne qui a plusieurs cases doit tenir sur la page (80 caractères, numéros compris) :
+  // la largeur commune est réduite s'il le faut, sans descendre sous la plus longue réponse de cette ligne ; une ligne
+  // trop chargée : chaque case garde sa propre largeur (comme avant le 21/11). Renvoie la fonction case -> largeur.
+  function reglageLargeurTrous(s) {
+    return parseInt((s.closest('[data-largeur]') || { getAttribute: function () { return ''; } }).getAttribute('data-largeur'), 10);
+  }
+  function largeurTrous(lignes, reglee) {
+    var longueur = 0;
+    lignes.forEach(function (l) { decouperTrous(l).forEach(function (m, k) { if (k % 2) alternatives(m).forEach(function (r) { longueur = Math.max(longueur, r.trim().length); }); }); });
+    var largeurCommune = reglee > 0 ? reglee : [6, 10, 16, 24, 32, 48].filter(function (x) { return x >= longueur; })[0] || longueur;
+    var parTrou = false;
+    if (!(reglee > 0)) lignes.forEach(function (l) {
+      var m = decouperTrous(l), n = (m.length - 1) / 2;
+      if (!n) return;
+      var texte = m.filter(function (_, k) { return k % 2 === 0; }).join('').length;
+      var propre = Math.max.apply(null, m.filter(function (_, k) { return k % 2; }).map(function (x) { return Math.max.apply(null, alternatives(x).map(function (r) { return r.trim().length; })); }));
+      var place = Math.floor((72 - texte) / n) - 4;
+      if (place < largeurCommune) largeurCommune = Math.max(place, propre, 4);
+      if (texte + n * (largeurCommune + 5) > 76) parTrou = true;
+    });
+    return function (m) { return parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) + 2 : largeurCommune + 2; };
+  }
   // code à trous (T123c) : des commentaires alignés en fin de ligne restent alignés malgré les cases.
   // Un groupe = des lignes avec un commentaire précédé de 2 espaces au moins, qui se suivent ou dont le commentaire
   // commence à la même colonne dans la source ; l'une au moins a une case avant son commentaire, une au moins
@@ -628,7 +653,9 @@
   // console compacte : une ligne de sortie par ligne de texte
   function console_(texte, classe) {
     var lignes = String(texte).replace(/\s+$/, '').split('\n');
-    return el('pre', { class: 'td-console ' + (classe || ''), html: lignes.map(function (l) { return '<span class="td-l">' + (esc(l) || ' ') + '</span>'; }).join('') });
+    var c = el('pre', { class: 'td-console ' + (classe || ''), html: lignes.map(function (l) { return '<span class="td-l">' + (esc(l) || ' ') + '</span>'; }).join('') });
+    c.tdSource = lignes.join('\n');      // le texte, pour la largeur sur papier (T261)
+    return c;
   }
 
   /* ── Python à la demande, dans un Worker (on peut l'arrêter) ── */
@@ -1346,24 +1373,8 @@
     var lang = langue(pre);
     // largeur commune à toutes les cases de la question (elle ne trahit pas la réponse) : data-largeur (en caractères)
     // sur la question ou la page ; sinon la plus longue réponse, arrondie au palier supérieur (6, 10, 16, 24, 32, 48)
-    var reglee = parseInt((this.s.closest('[data-largeur]') || { getAttribute: function () { return ''; } }).getAttribute('data-largeur'), 10);
-    var plusLongue = 0;
-    lignes.forEach(function (l) { decouperTrous(l).forEach(function (m, k) { if (k % 2) alternatives(m).forEach(function (r) { plusLongue = Math.max(plusLongue, r.trim().length); }); }); });
-    var largeurCommune = reglee > 0 ? reglee : [6, 10, 16, 24, 32, 48].filter(function (x) { return x >= plusLongue; })[0] || plusLongue;
-    // une ligne qui a plusieurs cases doit tenir sur la page (80 caractères, numéros compris) : la largeur commune
-    // est réduite s'il le faut, sans descendre sous la plus longue réponse de cette ligne
-    var parTrou = false;      // ligne trop chargée : chaque case garde sa propre largeur (comme avant le 21/11)
-    if (!(reglee > 0)) lignes.forEach(function (l) {
-      var m = decouperTrous(l), n = (m.length - 1) / 2;
-      if (!n) return;
-      var texte = m.filter(function (_, k) { return k % 2 === 0; }).join('').length;
-      var propre = Math.max.apply(null, m.filter(function (_, k) { return k % 2; }).map(function (x) { return Math.max.apply(null, alternatives(x).map(function (r) { return r.trim().length; })); }));
-      var place = Math.floor((72 - texte) / n) - 4;
-      if (place < largeurCommune) largeurCommune = Math.max(place, propre, 4);
-      if (texte + n * (largeurCommune + 5) > 76) parTrou = true;
-    });
+    var largeurDe = largeurTrous(lignes, reglageLargeurTrous(this.s));
     pre.innerHTML = '';
-    function largeurDe(m) { return parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) + 2 : largeurCommune + 2; }
     var alignes = lang === 'python' ? commentairesAlignes(lignes, largeurDe) : {};
     lignes.forEach(function (l, n) {
       var span = el('span', { class: 'td-l' });
@@ -1832,6 +1843,7 @@
       return q;
     });
     this.auteurs();
+    this.largeursContenu();
     // la réponse modèle de chaque question, lue avant le montage (T123e : la place sur papier)
     this.questions.forEach(function (q) { try { q.modele = q.lireModele(); } catch (e) { q.modele = null; } });
     this.questions.forEach(function (q) {
@@ -1848,10 +1860,33 @@
     // le code affiché hors des questions (mémo, exemples)
     this.r.querySelectorAll('pre.td-code:not(.td-code-pret)').forEach(function (p) { afficherCode(p); });
     this.r.querySelectorAll('pre.td-erreur:not(.td-code-pret)').forEach(function (p) { p.parentNode.replaceChild(blocErreur(p.textContent.replace(/^\n/, '')), p); });
-    this.r.querySelectorAll('pre.td-sortie-exemple').forEach(function (p) { p.parentNode.replaceChild(console_(p.textContent.replace(/^\n/, '')), p); });
+    this.r.querySelectorAll('pre.td-sortie-exemple').forEach(function (p) {
+      var c = console_(p.textContent.replace(/^\n/, ''));
+      if (p.hasAttribute('data-largeur-papier')) c.setAttribute('data-largeur-papier', p.getAttribute('data-largeur-papier'));   // T261
+      p.parentNode.replaceChild(c, p);
+    });
+    this.espacesInsecables();
     this.monterBarre();
     this.maj(false);
     this.ajusterCodes();
+  };
+  /* T261 : « ? », « ! », « : », « ; » et « » » jamais seuls en début de ligne, « « » jamais seul en fin de ligne (67 pages
+     avaient « ? » seul à la ligne à 320 px). L'espace ordinaire qui les sépare du mot devient une espace insécable
+     (U+00A0), posée à l'affichage, dans le texte de la feuille (consignes, paragraphes, tableaux, encadrés, corrections),
+     jamais dans le code (pre, code, kbd, samp), les champs ni les dessins. Pas d'espace FINE insécable (U+202F) : la
+     police Atkinson Hyperlegible ne l'a pas, le PDF passerait à une police de remplacement ; l'espace insécable a la
+     largeur d'une espace ordinaire, la mise en page ne bouge donc que là où la ligne se coupait devant le signe. Une
+     page n'a rien à écrire. Pour un mot à trait d'union (« ci-contre ») : <span class="td-insecable">ci-contre</span>
+     (le trait d'union insécable U+2011 n'est pas non plus dans la police). */
+  var INSECABLE = String.fromCharCode(0xA0);
+  Feuille.prototype.espacesInsecables = function () {
+    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, kbd, samp, textarea, script, style, svg, .td-code, .td-mono') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [];
+    while (w.nextNode()) if (/[ \t\n\r]+[?!:;»]|«[ \t\n\r]+/.test(w.currentNode.nodeValue)) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      n.nodeValue = n.nodeValue.replace(/[ \t\n\r]+([?!:;»])/g, INSECABLE + '$1').replace(/«[ \t\n\r]+/g, '«' + INSECABLE);
+    });
   };
   // sur un écran large (769 px et plus), un code qui ne dépasse que de quelques pixels (8 % au plus) est un peu réduit
   // au lieu de défiler (T123c) ; un code bien plus large, ou sur téléphone, garde son défilement. Papier inchangé.
@@ -1895,7 +1930,7 @@
      Les numéros restent ceux de la suite papier. À l'écran, rien ne change : le tableau est papier seul, et les
      questions regroupées sont cachées à l'impression seulement.
      T123e : la réponse modèle doit tenir dans sa case, écrite à la main. Place demandée : 2,5 mm par caractère de la
-     réponse modèle (la variante acceptée la plus longue ; pour une « libre », sa jumelle d'écran ou sa correction),
+     réponse modèle (la première réponse permise, T261 ; pour une « libre », sa jumelle d'écran ou sa correction),
      20 mm au moins. Place d'une étiquette imprimée (10 pt) : 1,9 mm par caractère, plus 1 mm. La case « Réponse »
      fait 58 mm (64 mm avec une réponse rédigée) et s'élargit jusqu'à 100 mm pour la plus longue réponse du tableau ;
      une question qui ne tiendrait pas dans 100 mm reste hors tableau, avec sa ligne pleine. L'étiquette passe
@@ -1909,15 +1944,17 @@
   var CASE_MM = 58, CASE_REDIGE_MM = 64, CASE_MAX_MM = 100, CASE2_MM = 30, CASE2_REDIGE_MM = 40, CASE2_MAX_MM = 44, RANGEE_MM = 64, RANGEE_MAX_MM = 110;
   // la réponse modèle d'une question, lue avant le montage (les options sont encore dans la page) : null si aucune
   function texteNet(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
-  function plusLongue(s) { return alternatives(s).map(function (x) { return x.trim(); }).reduce(function (a, b) { return b.length > a.length ? b : a; }, ''); }
+  // la réponse modèle d'une « courte » : la PREMIÈRE réponse permise (T261 ; avant, la plus longue des variantes acceptées,
+  // qui donnait une place d'écriture faite pour une variante que l'élève n'écrit pas)
+  function premiere(s) { return alternatives(s)[0].trim(); }
   Question.prototype.lireModele = function () {
-    if (this.type === 'courte') return plusLongue(this.s.getAttribute('data-reponse'));
+    if (this.type === 'courte') return premiere(this.s.getAttribute('data-reponse'));
     if (this.type !== 'libre') return null;
     // la jumelle d'écran : la question data-support="ecran" qui la précède (sans autre question entre elles)
     var p = this.s.previousElementSibling;
     while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
     if (p) {
-      if (p.getAttribute('data-type') === 'courte') return plusLongue(p.getAttribute('data-reponse'));
+      if (p.getAttribute('data-type') === 'courte') return premiere(p.getAttribute('data-reponse'));
       var justes = p.querySelectorAll('.td-options > li[data-juste]');
       if (justes.length) return Array.prototype.map.call(justes, texteNet).join(' ; ');
       if (p.querySelector('.td-correction')) return texteNet(p.querySelector('.td-correction'));
@@ -2004,7 +2041,7 @@
           var cons = el('td', { class: 'td-groupe-q' });
           if (l.c) Array.prototype.forEach.call(l.c.childNodes, function (n) { cons.appendChild(n.cloneNode(true)); });
           insecables(cons);
-          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: ' ★' }) : null]));
+          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: '★' }) : null]));
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
           if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
@@ -2058,7 +2095,10 @@
     var w = PAGE_UTILE_MM, chaine = [];
     for (var x = e; x && !(x.matches && x.matches('[data-td]')); x = x.parentElement) chaine.unshift(x);
     chaine.forEach(function (x) {
-      if (x.matches('.td-cote-a-cote > .td-col')) {
+      if (x.matches('.td-cote-a-cote > .td-col') && x.parentElement.tdLargeurs) {
+        // une colonne à la largeur de son contenu (T261) : les deux largeurs sont calculées, en mm
+        w = x.parentElement.tdLargeurs[Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x) === 0 ? 0 : 1];
+      } else if (x.matches('.td-cote-a-cote > .td-col')) {
         // sur papier, data-proportions-papier l'emporte (T250)
         var p = PROPORTIONS[x.parentElement.getAttribute('data-proportions-papier') || x.parentElement.getAttribute('data-proportions') || '1/2'] || [1, 1];
         var k = Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x);
@@ -2070,6 +2110,95 @@
     });
     return w;
   }
+  /* ── Une colonne à la largeur de son contenu, sur papier (T261) ──
+     data-largeur-papier="contenu" sur l'un des deux div.td-col d'un côte à côte : sur papier, cette colonne prend la
+     largeur de son plus large cadre (code, code à trous, code de départ, console, message d'erreur) ou dessin (un svg
+     dont l'attribut width est un nombre de px, un cadre à dessiner à data-largeur en mm) ; l'autre colonne prend le
+     reste. La largeur est CALCULÉE à partir du texte, avant le montage, par la même règle que verifier-td.py
+     (largeur_contenu_mm) : le moteur (place des réponses), l'outil (longueur des lignes de code) et l'impression
+     comptent la même largeur. Bornes : 30 mm au moins, et 50 mm au moins pour l'autre colonne. L'écran ne change pas
+     (il garde data-proportions). Mesures (papier, 10 pt) : un caractère de code 2,117 mm ; le cadre d'un code 14,3 mm
+     avec ses numéros de ligne, 7 mm sans ; d'une console 6 mm ; une case 12 mm au moins, plus 1,2 mm de marges ; les
+     filets d'indentation. Vérifié sur les 131 pages de TD du dépôt (2/12) : la largeur calculée n'est jamais sous la
+     largeur imprimée de plus de 0,3 mm, sauf d'un commentaire aligné (d'où TROU_COM_MM) ; +1 mm de jeu à l'arrondi. */
+  var MM_CAR_CODE = 2.117, CADRE_NUM_MM = 14.3, CADRE_SANS_NUM_MM = 7.0, CADRE_CONSOLE_MM = 6.0;
+  var TROU_MIN_MM = 12, TROU_MARGES_MM = 1.2, PX_MM = 25.4 / 96, COL_CONTENU_MIN_MM = 30, COL_AUTRE_MIN_MM = 50;
+  var TROU_COM_MM = 2;      // un commentaire aligné dans un code à trous : 2 mm de jeu (l'alignement se calcule en CSS)
+  function lignesDe(pre) { return (pre.tdSource !== undefined ? pre.tdSource : pre.textContent).replace(/^\n/, '').replace(/\s+$/, '').replace(/\t/g, '    ').split('\n'); }
+  // la colonne d'un commentaire de fin de ligne (« # » hors d'une chaîne, précédé de 2 espaces au moins), ou -1
+  function debutCommentaire(t) {
+    var dans = null;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (dans) { if (c === dans) dans = null; } else if (c === '"' || c === "'") dans = c;
+      else if (c === '#') return /\S {2,}$/.test(t.slice(0, i)) ? i : -1;
+    }
+    return -1;
+  }
+  // largeur sur papier (mm) d'un cadre ou d'un dessin, 0 s'il n'en a pas de connue
+  function largeurContenuMm(x) {
+    var q = x.closest('.td-q'), type = q ? q.getAttribute('data-type') : '';
+    if (x.matches('svg')) { var px = Number(x.getAttribute('width')); return px > 0 ? px * PX_MM : 0; }
+    if (x.matches('.td-q[data-zone="cadre"][data-largeur]')) return parseFloat(x.getAttribute('data-largeur')) || 0;
+    if (x.matches('pre.td-console, pre.td-sortie-exemple, pre.td-erreur')) {
+      return Math.max.apply(null, lignesDe(x).map(function (l) { return l.length; })) * MM_CAR_CODE + CADRE_CONSOLE_MM;
+    }
+    if (!x.matches('pre.td-code, pre.td-depart')) return 0;
+    var lignes = lignesDe(x), texte = langue(x) === 'texte' || x.getAttribute('data-numeros') === 'non';
+    if (type === 'trous' && q.querySelector('pre.td-code') === x) {
+      // un code à trous : le texte, plus chaque case (sa largeur en caractères, 12 mm au moins, et ses marges) ; un
+      // commentaire de fin de ligne compté au plus loin (comme s'il était aligné sur la plus longue ligne qui en a un)
+      var largeurDe = largeurTrous(lignes, reglageLargeurTrous(q)), avantCom = 0, com = 0;
+      var mesures = lignes.map(function (l) {
+        var m = decouperTrous(l), mm = 0, k0 = -1;
+        m.forEach(function (t, k) {
+          if (k % 2) { mm += Math.max((largeurDe(t) + 1) * MM_CAR_CODE, TROU_MIN_MM) + TROU_MARGES_MM; return; }
+          var c = k0 < 0 ? debutCommentaire(t) : -1;
+          if (c >= 0) { k0 = k; mm += c * MM_CAR_CODE; com = Math.max(com, (t.length - c) * MM_CAR_CODE); }
+          else mm += (k0 < 0 ? t.length : 0) * MM_CAR_CODE;
+        });
+        mm += bordsMm(l);
+        if (k0 >= 0) avantCom = Math.max(avantCom, mm);
+        return k0 >= 0 ? 0 : mm;
+      });
+      return Math.max(Math.max.apply(null, mesures), avantCom ? avantCom + com + TROU_COM_MM : 0) + (texte ? CADRE_SANS_NUM_MM : CADRE_NUM_MM);
+    }
+    var sansNum = texte || lignes.length < 2;
+    return Math.max.apply(null, lignes.map(function (l) { return l.length * MM_CAR_CODE + bordsMm(l); })) + (sansNum ? CADRE_SANS_NUM_MM : CADRE_NUM_MM);
+  }
+  // les filets d'indentation s'ajoutent à la largeur des caractères (BORDS_IND, en px, un par niveau)
+  function bordsMm(l) { var n = Math.floor(decalage(l) / 4), b = 0; for (var j = 0; j < n; j++) b += BORDS_IND[j % 4]; return b * PX_MM; }
+  // ce qui compte dans une colonne : ce qui s'imprime (ni correction, ni sortie attendue, ni écran seul, ni choix)
+  var HORS_PAPIER = '.td-correction, .td-attendu, .td-options, [data-support="ecran"], .td-ecran-seul, [hidden], template, script, .td-aide';
+  function largeurColContenuMm(col) {
+    var w = 0;
+    col.querySelectorAll('pre.td-code, pre.td-depart, pre.td-console, pre.td-sortie-exemple, pre.td-erreur, svg, .td-q[data-zone="cadre"][data-largeur]').forEach(function (x) {
+      if (x.closest(HORS_PAPIER) || x.parentElement.closest('svg, pre')) return;
+      var q = x.closest('.td-q');
+      if (x.matches('pre.td-depart') && q && q.getAttribute('data-depart-papier') === 'non') return;
+      w = Math.max(w, largeurContenuMm(x));
+    });
+    return w;
+  }
+  Feuille.prototype.largeursContenu = function () {
+    // le texte de chaque cadre avant le montage (numéros de ligne, cases) : la largeur se calcule sur la source
+    this.r.querySelectorAll('pre').forEach(function (p) { p.tdSource = p.textContent; });
+    this.r.querySelectorAll('.td-cote-a-cote').forEach(function (c) {
+      var cols = c.querySelectorAll(':scope > .td-col');
+      if (cols.length !== 2) return;
+      var k = cols[0].getAttribute('data-largeur-papier') === 'contenu' ? 0 : cols[1].getAttribute('data-largeur-papier') === 'contenu' ? 1 : -1;
+      if (k < 0) return;
+      var w = largeurColContenuMm(cols[k]);
+      if (!w) { if (window.console) console.warn('data-largeur-papier="contenu" : rien de largeur connue dans la colonne', cols[k]); return; }
+      var place = largeurPapierMm(c) - ECART_COL_MM;
+      w = Math.min(Math.max(Math.ceil(w + 1), COL_CONTENU_MIN_MM), place - COL_AUTRE_MIN_MM);
+      c.tdLargeurs = k === 0 ? [w, place - w] : [place - w, w];
+      c.classList.add('td-largeur-contenu');
+      c.style.setProperty('--td-cols-papier', k === 0 ? w + 'mm minmax(0, 1fr)' : 'minmax(0, 1fr) ' + w + 'mm');
+    });
+  };
+  // pour les essais (charte/tester-moteur.py) : la largeur calculée d'un cadre ou d'une colonne, en mm
+  window.tdLargeurPapier = function (x) { return x.matches('.td-col') ? largeurColContenuMm(x) : largeurContenuMm(x); };
   // dans une case étroite, un code de la consigne ne se coupe qu'à une espace, jamais au milieu d'une expression
   // (pokemons[1] / ["types"]) ; un mot de code de plus de 24 caractères peut encore se couper (sinon il déborderait)
   function insecables(cellule) {
