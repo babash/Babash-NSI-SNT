@@ -21,11 +21,24 @@ Conventions (les mêmes que le cours-quiz, les fiches de révision et les TD typ
 ## Les outils
 
 - `dessiner-arbres.py` : dessine tous les arbres (SVG originaux, une colonne par nœud dans l'ordre infixe, `currentColor`) et les range dans les pages entre `<!--arbre:nom-->` et `<!--/arbre-->`. Les écritures acceptées sont celles du moteur (T177) : `data-comparer="liste"` pour une suite de valeurs, `data-avant` pour le mot de la consigne, `data-unite` pour l'unité.
-- `verifier.py` : recalcule par exécution 249 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, exécutée) et les compare aux pages.
-- `chercher-mots-vides.py` (T249) : cherche dans toutes les pages de TD du site les questions dont la consigne dit quel mot écrire quand il n'y a rien (« rien », « aucun », « None »…) et dont la correction refuse ce mot ou ses majuscules.
+- `verifier.py` : recalcule par exécution 253 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, exécutée) et les compare aux pages.
+- `chercher-mots-vides.py` (T249 ; `python3 -I nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py .`) : cherche dans toutes les pages de TD du site les questions dont la consigne dit quel mot écrire quand il n'y a rien (« rien », « aucun », « None »…) et dont la correction refuse ce mot ou ses majuscules.
 - `messages-erreur.py` : exécute (Python 3.13) les programmes des questions « Trouve l'erreur » et compare chaque message d'erreur à celui de la page, mot pour mot.
 
 Après une modification : `dessiner-arbres.py`, `charte/verifier-td.py` (chaque page), `verifier.py`, `messages-erreur.py`, `charte/numeroter-feuilles.py` (dossiers `arbre` et `abr`), puis les PDF.
+
+## Composer une feuille dense (T249, T256 ; C20 et C21 : les règles suivies pour les feuilles 1 à 3)
+
+1. Une question a sous les yeux ce dont elle a besoin : l'arbre, le code ou la fonction est dessiné ou rappelé dans le même côte à côte ; jamais « partie 2 », « feuille 1 », « (« À retenir ») ». « ci-contre » ne désigne qu'un dessin en première colonne (il reste au-dessus sur téléphone).
+2. Un arbre qui est la réponse d'une question n'est dessiné nulle part ailleurs sur la feuille ; une question qui suivrait une page de sa donnée porte la donnée dans sa consigne.
+3. Une figure est à côté de ses questions (`td-cote-a-cote` ou `td-automatismes` avec figure), en 1/3 ou 1/4, `data-largeur-papier="pleine"` si elle laisse du blanc ; un arbre n'est jamais écrasé : pas vertical d'au moins 40, pour que les arêtes penchent.
+4. `data-equilibre` sur chaque côte à côte : les deux colonnes finissent ensemble (un tableau de questions ou un cadre grandit, jusqu'à 1,5 fois pour un cadre).
+5. Un code étroit ne prend pas toute la largeur : à côté de ses questions, d'un dessin ou d'un texte ; un « Trouve l'erreur » prend `data-proportions` pour que son message réel tienne sans ligne coupée.
+6. Les cadres à la taille de la réponse (un arbre de 3 niveaux : 30 à 45 mm ; une fonction de 6 lignes : 7 ou 8 lignes) ; les phrases courtes en deux colonnes.
+7. Les blocs du bonus sont ordonnés pour remplir les fins de page (le bloc qui tient dans le blanc restant passe devant), sans qu'une question donne la réponse d'une autre placée avant elle.
+8. Le tronc garde sa durée (30 min au barème commun) : on remplit par des questions bonus (`data-bonus`, « ★ », à côté de leur dessin, ou dans « Pour aller plus loin »), chacune vérifiée par `verifier.py` et essayée avec l'erreur que son coup de pouce peut provoquer.
+9. On mesure avec `charte/imprimer-td.py` (densité, trous) et on regarde chaque page : 4 pages, bas de page sous 15 mm ; le recueil `arbre.pdf` met les PDF des feuilles bout à bout (`pdfunite`) ; le corrigé garde son nombre de pages.
+10. On raccourcit l'explication, jamais la question (le mot qui porte le sens reste ; une abréviation s'écrit en entier : « sous-arbre droit (SAD) ») ; une fonction récursive s'écrit partout sous la même forme, `g = f(a.gauche)`, `d = f(a.droit)`, puis la combinaison ; espaces insécables devant « ? » et « : » ; `chercher-mots-vides.py` passe sur toutes les pages.
 
 ## Les sources d'origine (LaTeX)
 

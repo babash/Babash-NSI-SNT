@@ -3,7 +3,8 @@
 rien (« écris rien », « aucun », « vide », « None »…) ou dit de laisser une case vide, et contrôle que la correction
 du moteur accepte ce mot (mêmes comparaisons que assets/td-en-ligne.js : texte, code, casse).
 
-Usage : python3 -I chercher_mots_vides.py <racine du dépôt> [chemins…]
+Usage (à la racine du dépôt) :
+    python3 -I nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py . [chemins…]
 """
 import re, sys, unicodedata, pathlib
 from bs4 import BeautifulSoup
