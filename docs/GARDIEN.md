@@ -52,7 +52,21 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   ligne alignée et celle qu'elle continue, ou un code `data-retour-ligne="non"`, défile dans son cadre par
   construction et n'est pas compté) ; `charte/imprimer-td.py` mesure le blanc de chaque page (`charte/mesurer-blancs.py`),
   signale (T207) chaque ligne d'un message d'erreur coupée sur papier et ne signale plus le bas de la dernière page
-  d'un corrigé ; `charte/verifier-td.py` refuse une valeur inconnue de `data-papier` (seulement `non`, sur `<main>`),
+  d'un corrigé ; depuis le 2 décembre 2026 (T250, critique C20 de l'enseignant : « une page dense partout »),
+  `charte/mesurer-blancs.py` mesure aussi la densité de chaque page (alerte sous 80 %) et les trous à l'intérieur de
+  la page (15 × 13 mm à côté d'un bloc ou sous une colonne courte, 8 mm de haut entre deux blocs, 40 mm de large ou
+  1000 mm² dans un cadre plus large que son contenu ; ni la prose, ni la ligne d'un titre de partie, ni les 7 mm
+  au-dessus d'une ligne d'écriture), et la ligne « blancs : » s'écrit « p. 1 : bas 8 mm, densité 86 %, trous 41×30 » ;
+  `--image <dossier>` surligne les trous, `--tableau` fait l'état des lieux ; ses témoins figés (`charte/essais/` :
+  page trouée, page dense, intertitres, fins de paragraphes, long code, arbre étiqueté) sont rejoués par
+  `charte/tester-outils.py`, et un changement de l'outil se contrôle en regardant, sur l'image, les pages qu'il
+  signale de plus ou de moins (mesurée seule, sans le PDF de contrôle d'`imprimer-td.py`, la place pour écrire n'est
+  reconnue qu'à un trait foncé : limites dites dans `charte/gabarit-td/LISEZMOI.md`) ; le moteur a trois réglages
+  pour remplir la feuille, sur papier seulement (`data-proportions-papier`, `data-equilibre`, qui agrandit la
+  dernière zone imprimée de la colonne courte, un cadre ou des lignes jusqu'à 1,5 fois, et
+  `data-largeur-papier="pleine"`) ; `charte/verifier-td.py` refuse une valeur inconnue de `data-papier` (seulement
+  `non`, sur `<main>`), de `data-proportions-papier` (les valeurs de `data-proportions`, sur un côte à côte ou un bloc
+  d'automatismes qui porte sa figure, et il compte la place du code avec elle),
   de `data-erreur`, de `data-cote-reponse` ou de `data-proportions` dans un « Trouve l'erreur » ;
   un changement du moteur se contrôle en rejouant, sur les mêmes saisies, le moteur de `main` et celui de la branche
   (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir) ;

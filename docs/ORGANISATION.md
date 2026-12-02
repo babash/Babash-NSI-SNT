@@ -81,8 +81,10 @@ charte/                     les pages de démonstration du Designer, sans lien d
                             d'une feuille à l'autre (numeroter-feuilles.py), celui qui essaie les
                             outils des TD sur des témoins de fuite (tester-outils.py), celui qui
                             joue le moteur des TD dans Chromium (tester-moteur.py, --tout pour
-                            toutes les pages), celui qui mesure le blanc des pages d'un PDF
-                            (mesurer-blancs.py), le guide de mise en page au cas par cas
+                            toutes les pages), celui qui mesure le blanc, la densité et les
+                            trous des pages d'un PDF (mesurer-blancs.py, ses témoins figés dans
+                            essais/, et essais/essai-remplir.py, l'essai des réglages papier
+                            sur la feuille 1 des arbres), le guide de mise en page au cas par cas
                             (gabarit-td/MISE-EN-PAGE.md, avec mise-en-page.html, l'exemple de
                             chaque moyen, et demonstration.html, celle du moteur du 1/12/2026),
                             trois TD remis en page comme modèles (exemples-mise-en-page/), la page
