@@ -6,6 +6,80 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
+## Nouveautés du 03/12 (T261) : ce qui empêchait de remplir les pages de code
+
+Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessins montent à 85-90 %, les pages de code plafonnent à 69-75 %. Ce qu'ils ont signalé, vérifié puis levé dans le moteur et les outils. Essais : `charte/tester-moteur.py`, essai 11 (page `charte/essais/moteur.html`, partie « Remplir la page (T261) »), et `charte/tester-outils.py`.
+
+### Le mode d'emploi en cinq lignes
+
+1. Un code, une console ou un dessin plus étroit que sa colonne : `data-largeur-papier="contenu"` sur **sa** colonne (`div.td-col`) ; elle prend la largeur du cadre, l'autre colonne prend le reste. Sur un `pre` seul : le cadre s'arrête à sa plus longue ligne.
+2. Puis **remplir** la place gagnée : la figure à côté de son exemple (un côte à côte imbriqué), une question courte à côté de son code. Un cadre plus étroit ne remplit rien à lui seul.
+3. Plusieurs petits dessins : `data-disposition="ligne"` sur leur `figure.td-schema` (côte à côte, centrés).
+4. La réponse attendue **en premier** dans `data-reponse` : elle donne la place pour écrire.
+5. Rien à écrire pour « ? » ou « : » seuls à la ligne, ni pour le « ★ » des tableaux : le moteur s'en charge ; « ci-contre » : `<span class="td-insecable">ci-contre</span>`.
+
+### Une colonne, un cadre à la largeur de leur contenu
+
+```html
+<div class="td-cote-a-cote" data-proportions="2/3">
+  <div class="td-col" data-largeur-papier="contenu">
+    <pre class="td-code">…</pre>
+  </div>
+  <div class="td-col">… les questions qui lisent le code …</div>
+</div>
+```
+
+- **Sur papier seulement** : l'écran garde `data-proportions` (à 1000 px et plus) et sa colonne unique en dessous.
+- **Ce qui compte** dans la colonne : ses cadres de code (et de code à trous, de code de départ), ses consoles, ses messages d'erreur, ses dessins (`svg` dont `width` est un nombre de px) et ses cadres à dessiner (`data-largeur` en mm), ce qui s'imprime seulement (ni correction, ni sortie attendue, ni bloc d'écran, ni choix). Le plus large donne la largeur, plus 1 mm, arrondie au mm ; 30 mm au moins ; l'autre colonne garde 50 mm au moins (40 % de la place dans un côte à côte imbriqué). Une colonne où rien n'a de largeur connue est refusée par `verifier-td.py`.
+- **La même largeur partout** : elle est **calculée** à partir du texte (pas mesurée à l'écran), par la même règle dans le moteur (`assets/td-en-ligne.js`, `largeurContenuMm`) et dans `verifier-td.py` (`largeur_contenu_mm`) : 2,117 mm par caractère de code, le cadre (14,3 mm avec les numéros de ligne, 7 mm sans, 6 mm pour une console), chaque case d'un code à trous (sa largeur en caractères, 12 mm au moins, plus 1,2 mm), le filet de chaque niveau d'indentation. Le moteur s'en sert pour la place des réponses, `verifier-td.py` pour la longueur des lignes de l'autre colonne, et l'impression pour la grille. Essais : sur les ZZPAGES pages de TD du dépôt, les ZZCADRES cadres et dessins ont la même largeur dans le moteur et dans `verifier-td.py` ; comparée à la largeur imprimée (le cadre à `max-content`), la largeur calculée n'est jamais plus petite de plus de 0,3 mm, sauf un code à trous à commentaires alignés (2 mm de jeu ajoutés) ; et, sur la page d'essai, les colonnes imprimées ont la largeur calculée, à 0,3 mm près, sans ligne coupée.
+- **Refusé** par `verifier-td.py` : `contenu` sur les deux colonnes, avec `data-proportions-papier` sur le même côte à côte, ou sur une colonne sans rien de largeur connue ; `data-largeur-papier` ailleurs que sur une figure (`pleine`), une colonne, un `pre.td-code` ou une console (`contenu`).
+- **Ce qui ne change pas** : une page sans l'attribut. L'ancien « auto » (la grille qui mesurait seule son contenu) reste écarté : l'outil et le moteur ne pouvaient pas savoir sa largeur.
+
+**L'essai sur la feuille 3 des arbres, page 2** (une copie de `atelier/t249c-arbres-f2-f3`, hors de toute branche ; script et PDF dans le rapport) :
+
+ZZESSAI
+
+### Les capacités des colonnes (MISE-EN-PAGE.md, § 3)
+
+Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-td.py` acceptait 40 caractères dans une colonne 1/2, il n'en tient que 39 ; et chaque niveau d'indentation ajoute son filet (0,3 à 0,7 mm), d'où les lignes de 38 ou 39 caractères coupées que les Ateliers ont vues. `verifier-td.py` compte maintenant le cadre juste et les filets, ligne par ligne ; il compte aussi sans numéros un texte (`data-langage="texte"`) et un code d'une seule ligne, comme le moteur. Le tableau est écrit par `python3 -I charte/verifier-td.py --capacites` et essayé dans le navigateur (essai 11). Les 131 pages de TD du dépôt passent toujours `verifier-td.py`.
+
+### Un côte à côte imbriqué
+
+`data-proportions="1/2"` (et son absence) a maintenant sa règle : un côte à côte placé dans une colonne, sans `data-proportions`, est en 1/2 ; avant, il prenait les proportions de son parent. C'est aussi le moyen de mettre une figure **à côté** d'un bloc d'automatismes placé dans une colonne étroite (le moteur ne le fait seul qu'hors d'un côte à côte) :
+
+```html
+<div class="td-col">
+  <div class="td-cote-a-cote">
+    <div class="td-col" data-largeur-papier="contenu"><figure class="td-schema">…</figure></div>
+    <div class="td-col"><div class="td-automatismes">…</div></div>
+  </div>
+</div>
+```
+
+À l'écran large (1000 px et plus), un côte à côte imbriqué fait deux colonnes dans la colonne : à regarder à 1440 px.
+
+### Les autres corrections
+
+| Défaut signalé | Ce qui change | Où |
+|---|---|---|
+| Dans un tableau de questions, la rangée d'une question bonus deux fois plus haute (le « ★ » sous le numéro) | le « ★ » à droite du numéro, sur la même rangée ; la colonne des numéros passe de 17 à 20 mm (de 12 ou 10 à 15 mm dans un tableau à deux colonnes de questions ou dans une colonne étroite), dans un tableau qui a une question bonus seulement | papier |
+| À 320 px, une question « ★ bonus » et « À ton tour » d'un bloc d'automatismes : la consigne serrée à côté du titre débordait, la page défilait | sous 560 px, le titre d'une telle question prend sa rangée, la consigne passe dessous | écran |
+| Plusieurs `svg` d'une figure empilés dans une colonne | `data-disposition="ligne"` sur la figure : côte à côte (sans lui, rien ne change) | écran et papier |
+| La place pour écrire d'une `courte` (et la colonne « Réponse » de son tableau) suivait la plus longue écriture acceptée | elle suit la **première** réponse permise de `data-reponse`, la réponse modèle (aussi dans la mesure « réponse à l'étroit » d'`imprimer-td.py`) | papier |
+| « ? », « : » seuls à la ligne (67 pages à 320 px) | le moteur pose une espace insécable (U+00A0) à l'affichage devant « ? », « ! », « : », « ; », « » » et après « « », jamais dans le code ni les champs. Pas d'espace **fine** insécable (U+202F) : la police Atkinson Hyperlegible ne l'a pas, le PDF passerait à une police de remplacement ; l'espace insécable a la largeur d'une espace ordinaire | écran et papier |
+| « ci-contre » coupé à son trait d'union | `<span class="td-insecable">ci-contre</span>` (le trait d'union insécable U+2011 n'est pas dans la police non plus) | écran et papier |
+| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : ZZCOMPACT % de hauteur en moins pour un code de 4 lignes (essai 11) ; une seule page l'emploie (le TP « Arbre phylogénétique », sans papier) | papier |
+| `data-erreur="dessous"` : un vide à droite d'un code court (le code prenait la moitié de la largeur) | le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend le reste ; aucune page publiée ne l'emploie | papier |
+| `verifier-td.py` ne contrôlait ni `data-largeur-papier`, ni `data-equilibre` | il refuse une valeur ou une place inconnue, et un 6e bloc entre la consigne et la réponse de la zone que `data-equilibre` fait grandir (le 6e passait sous la réponse) | outil |
+
+### Les images des trous : `imprimer-td.py --image dossier/`
+
+`imprimer-td.py --image dossier/ adresse feuille.pdf` écrit chaque page de la feuille avec ses trous surlignés, **mesurés sur le PDF de contrôle** : les mêmes que la ligne « blancs : » et les alertes. Dans ce PDF de contrôle, la boîte de chaque dessin (`svg`) est maintenant grisée, comme la place pour répondre : le blanc entre les cases d'un arbre de dossiers ou de prénoms (des cases rectangulaires reliées par des traits droits) n'est plus compté comme un trou ; le blanc **autour** d'un dessin, si. `mesurer-blancs.py --image`, lancé seul sur un PDF publié, ne voit ni la place pour répondre grisée ni la boîte des dessins à traits droits : ZZECART. Pour les images, utiliser `imprimer-td.py --image`. (Un essai pour reconnaître ces dessins dans le PDF seul a été écarté : il prenait aussi pour des dessins les cases d'un code à trous et des tableaux.)
+
+### Ce qui change pour les TD existants
+
+ZZCHANGE
+
 ## Nouveautés du 02/12 (T250) : une page dense partout (critique C20)
 
 L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont plutôt bien, mais la version papier, quand on l'imprime, il y a des trous partout : c'est vraiment quelque chose à vérifier. On avait dit que tout devait être tassé, et là ce n'est pas du tout le cas. » Les pages allaient jusqu'en bas (C14), mais elles étaient trouées **à l'intérieur**. L'ancienne mesure ne voyait que le bas de page et les vides de 50 × 20 mm. Règle C20 : **une page imprimée est dense partout, pas seulement en bas.**
@@ -23,7 +97,7 @@ L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont pl
 
 Ne sont pas des trous : une gouttière (6 mm), un interligne, l'espace ordinaire entre deux blocs (2 à 5 mm) ; la ligne d'un titre de partie, posé sur son filet (seul compte le blanc au-dessus du titre) ; les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts : pas le haut ni le bas d'un cadre ou d'un tableau) ; la fin de lignes courtes d'un paragraphe contre la marge droite ; un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
 
-Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait, si ce trait est foncé (moteur actuel) : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Deux limites : les lignes claires d'un PDF ancien ne sont pas reconnues (« Exercices sur les variables », page 1, question 3 : un trou de 189 × 27 mm) ; et un cadre de code à écrire dont le code de départ est imprimé en tête compte comme un trou (« TP boucles, sapin, juste prix, dés », `tp-boucles-sapin-juste-prix-des.pdf`, page 2, question 3 : 120 × 9 mm à droite de `from random import randint`, 187 × 10 mm au bas du cadre). `imprimer-td.py`, lui, mesure un PDF de contrôle où toute la place pour répondre est grisée : ces deux limites ne le touchent pas. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
+Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait, si ce trait est foncé (moteur actuel) : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Deux limites : les lignes claires d'un PDF ancien ne sont pas reconnues (« Exercices sur les variables », page 1, question 3 : un trou de 189 × 27 mm) ; et un cadre de code à écrire dont le code de départ est imprimé en tête compte comme un trou (« TP boucles, sapin, juste prix, dés », `nsi-premiere/fichiers/tp-python-premiere/tp-boucles-sapin-juste-prix-des.pdf`, page 2, question 3 : 120 × 9 mm à droite de `from random import randint`, 187 × 10 mm au bas du cadre). `imprimer-td.py`, lui, mesure un PDF de contrôle où toute la place pour répondre est grisée (et, depuis le 03/12, la boîte de chaque dessin : T261) : ces deux limites ne le touchent pas. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
 
 **Calibrage, en regardant les pages** (2/12) :
 - les cinq PDF des arbres, jugés troués par l'enseignant : les 20 pages sont signalées (densité 61 à 89 %, 60 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
@@ -131,7 +205,7 @@ Démonstration de tout ce qui suit : [`demonstration.html`](demonstration.html) 
 
 ### 1. La figure à côté de ses questions, même avec un tableau d'automatismes
 
-Un côte à côte (T140) accepte maintenant les questions courtes que le moteur regroupe sur papier en tableau « N° | Consigne | Réponse » : le tableau se construit **dans la colonne**, à la largeur de la colonne (numéro de 10 mm, case « Réponse » de 30 mm au moins, élargie pour la plus longue réponse). Avant, un tableau empêchait la mise côte à côte.
+Un côte à côte (T140) accepte maintenant les questions courtes que le moteur regroupe sur papier en tableau « N° | Consigne | Réponse » : le tableau se construit **dans la colonne**, à la largeur de la colonne (numéro de 10 mm, 15 mm si le tableau a une question bonus depuis le 03/12 ; case « Réponse » de 30 mm au moins, élargie pour la plus longue réponse). Avant, un tableau empêchait la mise côte à côte.
 
 ```html
 <div class="td-cote-a-cote" data-proportions="1/3">
@@ -337,7 +411,7 @@ Rien ne change **à l'écran** (comparé au pixel sur toutes les pages de TD, à
 
 | Mesure | Règle |
 |---|---|
-| **Place demandée** par une réponse | **2,5 mm par caractère** de la réponse modèle (écriture d'un·e élève, prévue large), **20 mm au moins**. Réponse modèle : pour une `courte`, la variante acceptée **la plus longue** de `data-reponse` ; pour une `libre`, sa jumelle d'écran (la question `data-support="ecran"` qui la précède : `data-reponse`, options justes ou correction), sinon sa propre correction. Une `libre` sans réponse modèle n'entre jamais dans un tableau. |
+| **Place demandée** par une réponse | **2,5 mm par caractère** de la réponse modèle (écriture d'un·e élève, prévue large), **20 mm au moins**. Réponse modèle : pour une `courte`, la **première** réponse permise de `data-reponse` (depuis le 03/12, T261 ; avant : la variante acceptée la plus longue) ; pour une `libre`, sa jumelle d'écran (la question `data-support="ecran"` qui la précède : `data-reponse`, options justes ou correction), sinon sa propre correction. Une `libre` sans réponse modèle n'entre jamais dans un tableau. |
 | Place d'une **étiquette** imprimée (10 pt) | 1,9 mm par caractère, plus 1 mm. |
 | **Tableau** « N° \| Consigne \| Réponse » | Une question n'y entre que si sa réponse tient dans la case. La case fait 58 mm (64 mm avec une réponse rédigée) et **s'élargit jusqu'à 100 mm** pour la plus longue réponse du tableau ; une question qui ne tiendrait pas dans 100 mm reste hors tableau, et coupe le groupe. |
 | **Étiquette** dans une case | sur la ligne d'écriture si elle en prend **un tiers au plus** et laisse la place de la réponse ; sinon **au-dessus**, avec une ligne d'écriture entière dessous. |
