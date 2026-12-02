@@ -15,8 +15,11 @@ Usage (à la racine du dépôt, un serveur sur le port donné) :
 3. Dans la zone imprimable (12 à 198 mm de large ; de la marge du haut au pied de page), le script donne :
    - **vide %** : la part de la zone qui n'est pas couverte (le blanc « perdu ») ;
    - **bas** : le blanc sous la dernière encre (mm) ;
-   - **les plus grands rectangles vides** d'au moins --rect (20 × 10 mm par défaut), leur taille réelle (marge
-     rendue) et leur place (x, y en mm depuis le coin haut gauche).
+   - **les trous** : les rectangles vides d'au moins --rect (20 × 10 mm par défaut), pris du plus grand au plus
+     petit (12 au plus par page), leur nombre et leur surface totale (cm²), et les cinq plus grands avec leur taille
+     réelle (marge rendue) et leur place (x, y en mm depuis le coin haut gauche).
+   La première page est mesurée sous le bandeau (33 mm). Le blanc à l'intérieur d'un dessin (entre les nœuds d'un
+   arbre) compte dans « vide % » : comparer deux versions d'une même feuille, pas deux feuilles différentes.
    Avec --png, une image de chaque page où le vide est teinté (pour regarder ce qui est mesuré).
 """
 import os
@@ -28,7 +31,8 @@ import numpy as np
 import pymupdf
 
 GAUCHE, DROITE = 12, 198
-HAUT, HAUT_PREMIERE, BAS = 8, 5, 297 - 12
+HAUT, BAS = 8, 297 - 12
+HAUT_PREMIERE = 5 + 28          # la première page : sous le bandeau (28 mm), qui n'est pas mesuré
 GRIS = (' :is(textarea, input.td-champ, .td-trou, .td-editeur, td.td-vide, .td-cadre, .td-depart-papier):not(#x-densite)'
         ' { background: #999 !important; }')
 
@@ -82,7 +86,7 @@ def plus_grand_rectangle(vide):
     return best
 
 
-def mesurer(pdf, marge=3, rect=(20, 10), maxi=5, png=None):
+def mesurer(pdf, marge=3, rect=(20, 10), maxi=12, png=None):
     out = []
     doc = pymupdf.open(pdf)
     for k, page in enumerate(doc):
@@ -114,7 +118,8 @@ def mesurer(pdf, marge=3, rect=(20, 10), maxi=5, png=None):
                 break
             rects.append((GAUCHE + x - marge, y0 + y - marge, LL, HH))
             v[y:y + h, x:x + l] = False
-        out.append({'page': k + 1, 'vide': part, 'bas': bas, 'rects': rects})
+        trous = sum(l * h for _, _, l, h in rects) / 100          # cm²
+        out.append({'page': k + 1, 'vide': part, 'bas': bas, 'rects': rects, 'trous': trous})
         if png:
             from PIL import Image
             rgb = np.stack([g, g, g], -1).copy()
@@ -130,9 +135,9 @@ def resume(m):
     tot = 0
     for x in m:
         tot += x['vide']
-        r = ', '.join(f"{l}×{h} à ({x0}, {y})" for x0, y, l, h in x['rects']) or 'aucun'
-        lignes.append(f"p. {x['page']} : vide {x['vide'] * 100:.1f} % ; bas {x['bas']} mm ; rectangles vides : {r}")
-    lignes.append(f"moyenne : vide {tot / len(m) * 100:.1f} %")
+        r = ', '.join(f"{l}×{h} à ({x0}, {y})" for x0, y, l, h in x['rects'][:5]) or 'aucun'
+        lignes.append(f"p. {x['page']} : vide {x['vide'] * 100:.1f} % ; bas {x['bas']} mm ; trous {len(x['rects'])}, {x['trous']:.0f} cm² ; les plus grands : {r}")
+    lignes.append(f"moyenne : vide {tot / len(m) * 100:.1f} % ; trous en tout : {sum(len(x['rects']) for x in m)}, {sum(x['trous'] for x in m):.0f} cm²")
     return '\n'.join(lignes)
 
 

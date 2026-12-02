@@ -189,6 +189,7 @@ K = Noeud("K", None, C)
 Z = Noeud("Z")
 E = Noeud("E", K, Z)
 I = Noeud("I", D, E)</pre>
+      <p>Le sous-arbre d'un nœud, c'est lui et tous ses descendants.</p>
     </div>
     <div class="td-col">
       <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="44">
@@ -214,9 +215,8 @@ enfants de K : [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à gauche, [[C
   </div>
   <div class="td-cote-a-cote" data-proportions="1/3">
     <div class="td-col">
-      <p>Le sous-arbre d'un nœud, c'est lui et tous ses descendants.</p>
-      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="30">
-        <p class="td-consigne">Dessine le sous-arbre droit (SAD) de <code>I</code>.</p>
+      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="38">
+        <p class="td-consigne">Dessine le SAD de <code>I</code>.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f1-sad-i--><svg class="td-arbre" viewBox="0 0 144 136" width="144" height="136" role="img" aria-label="Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 82.0L54.0 104.0"/><path d="M90.0 32.0L18.0 54.0"/><path d="M90.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="118.0" r="14"/><circle cx="18.0" cy="68.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="123.0" font-size="14">C</text><text x="18.0" y="73.0" font-size="14">K</text><text x="126.0" y="73.0" font-size="14">Z</text><text x="90.0" y="23.0" font-size="14">E</text></g></svg><!--/arbre--></figure></div>
       </section>
       <section class="td-q" data-type="courte" id="q11b" data-support="ecran" data-comparer="liste" data-reponse="E K Z C">
@@ -383,8 +383,8 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
       </div>
     </div>
     <div class="td-col">
-  <section class="td-q" data-type="libre" id="q15d" data-lignes="2">
-    <p class="td-consigne">Justifie en une phrase : un arbre de 10 nœuds ne peut pas avoir une hauteur 2.</p>
+  <section class="td-q" data-type="libre" id="q15d" data-lignes="3">
+    <p class="td-consigne">Justifie en une phrase : un arbre de 10 nœuds n'a jamais une hauteur 2.</p>
     <div class="td-correction"><p>Un arbre de hauteur 2 a au plus 1 + 2 + 4 = 7 nœuds : 10 nœuds n'y tiennent pas.</p></div>
   </section>
     </div>
