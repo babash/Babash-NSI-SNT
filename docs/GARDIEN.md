@@ -87,6 +87,14 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   l'erreur » d'indentation (`IndentationError`, `TabError`) : une réponse déclarée avec son retrait exige ce retrait
   (une tabulation vaut 4 espaces ; 2 ou 8 espaces sont refusés, comme dans les TD Python de première) ; sans retrait,
   tout retrait valide passe, mais le corrigé imprimé (`tdCorrige`) montrerait la ligne fautive (T237).
+  Une case à trous, et une réponse courte comparée en code (`data-comparer="code"`), tiennent compte des majuscules :
+  un mot que la consigne fait écrire quand il n'y a rien (« écris `rien` », « `aucun` ») y est refusé avec une
+  majuscule tant que ni `data-tolerer="casse"` ni ses variantes (« aucun|Aucun ») ne sont déclarées, et une case
+  laissée vide n'est pas lue comme « rien » (T249, T252 : arbres binaires, feuille 1, q6 et q8b).
+  `nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py` (T249) cherche ce défaut
+  dans toutes les pages de TD quand le mot suit le verbe (« écris `aucun` ») ; il ne voit ni « écris ses variables
+  locales (`aucune` s'il n'y en a pas) », ni une réponse « rien » qu'aucune consigne n'annonce : chaque soupçon est
+  à relire, et ces deux cas se cherchent à la main.
   `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
