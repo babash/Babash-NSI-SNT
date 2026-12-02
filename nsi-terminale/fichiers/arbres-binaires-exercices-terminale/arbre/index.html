@@ -172,14 +172,14 @@ I = Noeud("I", D, E)</pre>
         <p class="td-consigne">Dessine l'arbre <code>I</code> dans le cadre.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:i--><svg class="td-arbre" viewBox="0 0 252 186" width="252" height="186" role="img" aria-label="Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M126.0 132.0L162.0 154.0"/><path d="M198.0 82.0L126.0 104.0"/><path d="M198.0 82.0L234.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="234.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">B</text><text x="54.0" y="73.0" font-size="14">D</text><text x="162.0" y="173.0" font-size="14">C</text><text x="126.0" y="123.0" font-size="14">K</text><text x="234.0" y="123.0" font-size="14">Z</text><text x="198.0" y="73.0" font-size="14">E</text><text x="90.0" y="23.0" font-size="14">I</text></g></svg><!--/arbre--></figure></div>
       </section>
-      <section class="td-q" data-type="trous" id="q6" data-support="ecran" data-largeur="6">
-        <p class="td-consigne">Pour dessiner l'arbre <code>I</code>, donne sa racine, puis les deux enfants de chaque nœud (écris <code>rien</code> s'il n'y en a pas).</p>
+      <section class="td-q" data-type="trous" id="q6" data-support="ecran" data-largeur="6" data-tolerer="casse">
+        <p class="td-consigne">Pour dessiner l'arbre <code>I</code>, donne sa racine, puis les deux enfants de chaque nœud. Quand un enfant manque, écris <code>rien</code> : aucune case ne reste vide.</p>
         <pre class="td-code" data-langage="texte">
 racine : [[I|i]]
 enfants de I : [[D|d]] à gauche, [[E|e]] à droite
-enfants de D : [[B|b]] à gauche, [[rien|None|vide|aucun|-|_|0]] à droite
+enfants de D : [[B|b]] à gauche, [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à droite
 enfants de E : [[K|k]] à gauche, [[Z|z]] à droite
-enfants de K : [[rien|None|vide|aucun|-|_|0]] à gauche, [[C|c]] à droite</pre>
+enfants de K : [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à gauche, [[C|c]] à droite</pre>
         <p class="td-aide">Dans <code>Noeud("D", B, None)</code>, quel est le sous-arbre gauche de D ? et le droit ?</p>
         <p class="td-aide">Quel nœud est créé en dernier, et contient tous les autres ?</p>
         <div class="td-correction">
@@ -347,7 +347,7 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
       <p class="td-retour" data-si="3">Tu as compté des niveaux (des nœuds). La hauteur compte les arêtes.</p>
       <div class="td-correction"><p>De la finale à une équipe du départ : 2 arêtes, hauteur <b>2</b>. C'est aussi le nombre de matchs que joue l'équipe championne.</p></div>
     </section>
-    <section class="td-q" data-type="courte" id="q8b" data-comparer="code" data-reponse="None|none|rien|vide|l'arbre vide|arbre vide">
+    <section class="td-q" data-type="courte" id="q8b" data-comparer="code" data-tolerer="casse" data-reponse="None|rien|vide|l'arbre vide|arbre vide|aucun">
       <p class="td-consigne">Que vaut <code>I.gauche.droit</code> ?</p>
       <p class="td-retour" data-si="B">B est à gauche de D, pas à droite.</p>
       <p class="td-aide">D a-t-il un enfant droit ?</p>
