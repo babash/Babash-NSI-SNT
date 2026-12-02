@@ -2,13 +2,16 @@
 
 *Les applications du site qui utilisent une base, et le socle commun de la base. Retour au [README](../README.md).*
 
-Quatre ressources passent par **Supabase** :
+Cinq ressources passent par **Supabase** :
 - Alien Python y enregistre la progression des élèves ;
 - Court-circuit y garde le code élève, les programmes (« Mes codes ») et la liste des challenges
   réussis à l'entraînement des élèves qui le veulent, et passe par son temps réel pour les duels,
   qui ne sont pas enregistrés ;
 - QuizzNSI, dans son propre dépôt depuis le 19 novembre 2026, ne passe que par son temps réel,
   pour les séances en classe, qui ne sont pas enregistrées ;
+- l'escape game de première « Le Margouillat a parlé », publié le 2 décembre 2026 dans son propre
+  dépôt ([babash/escape-nsi](https://github.com/babash/escape-nsi)), ne passe que par son temps réel, pour le lien en direct entre les
+  postes des groupes et l'écran de l'enseignant·e, qui n'est pas enregistré ;
 - le Calendrier des vacances, en service depuis le 20 novembre 2026, y garde le compte de l'élève
   (un prénom ou un pseudo, et son code) et ses résultats, case par case.
 
@@ -20,6 +23,7 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
 | Alien Python (SNT, Programmation) | `snt/fichiers/alien-python/` | « Babash - applications », la base commune des applications (nommée « SNT-1er Jour » jusqu'au 20 novembre 2026) | `alien_classes`, `alien_students`, `alien_progress` |
 | Court-circuit (SNT, Programmation ; NSI Première, Constructions élémentaires) | `snt/fichiers/court-circuit/` | la même base commune | le schéma `court_circuit` du code élève, depuis le 13 novembre 2026 : `eleves` (avec, depuis le 19 novembre 2026, la liste des challenges réussis) et `programmes` (données d'élèves), `mots` et `menage` ; les duels passent par les canaux temps réel (diffusion et présence), sans table |
 | QuizzNSI (NSI Première et Terminale : 22 cours-quiz d'introduction depuis le 20 novembre 2026, et 3 quiz de révision, dont « POO, piles, files et rappels » depuis le 24 novembre 2026) | le dépôt [babash/quizz-nsi](https://github.com/babash/quizz-nsi) (l'ancien dossier `nsi-terminale/fichiers/quizz-nsi/` redirige vers [babash.github.io/quizz-nsi](https://babash.github.io/quizz-nsi/)) | la même base commune | aucune : les séances passent par les canaux temps réel (diffusion et présence), sans table ni fonction |
+| Escape NSI : « Le Margouillat a parlé » (NSI Première, représentation des données ; depuis le 2 décembre 2026, dans la bibliothèque seulement) | le dépôt [babash/escape-nsi](https://github.com/babash/escape-nsi) | la même base commune | aucune : le lien en direct passe par les canaux temps réel (diffusion et présence), sans table ni fonction |
 | Calendrier des vacances (NSI et SNT : des thèmes cochés par l'enseignant·e) | `calendrier/` | la même base commune | le schéma `vacances` depuis le 20 novembre 2026 : `eleves`, `inscriptions`, `resultats` et `sessions` (données d'élèves), `enseignants`, `calendriers`, `cases`, `mots` et `menage` |
 
 **Alien Python**
@@ -138,6 +142,28 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   `config.js`, ou laisse l'adresse vide pour le mode démo (entre les onglets d'un même navigateur).
   Le [README de QuizzNSI](https://github.com/babash/quizz-nsi#readme) donne le détail.
 
+**Escape NSI** (le dépôt [babash/escape-nsi](https://github.com/babash/escape-nsi), depuis le
+2 décembre 2026 ; un seul jeu pour l'instant, « Le Margouillat a parlé », en NSI Première)
+
+- **Rien n'est enregistré en ligne.** Le lien en direct entre l'écran de l'enseignant·e et les
+  postes des groupes passe par les canaux temps réel de la base commune (diffusion et présence),
+  avec la clé « publishable » de son
+  [fichier de configuration](https://github.com/babash/escape-nsi/blob/main/commun/config.js),
+  sans aucune table ni fonction. Il n'a pas pu être essayé avec le vrai service depuis les
+  sessions des agents, dont le réseau refuse l'accès : le mode d'emploi du jeu demande de l'essayer
+  sur deux postes de la salle avant la première classe.
+- **Ce qui circule** : de chaque poste, un identifiant tiré au hasard à l'ouverture de la page, le
+  numéro du groupe, l'étape où il en est et les morceaux rendus ; de l'écran de l'enseignant·e, le
+  chrono, l'avancement de la classe et les empreintes des codes de passage (jamais les codes). Ni
+  nom, ni pseudo, ni réponse.
+- **Sur l'appareil** : au poste, l'avancement du groupe (étape, morceaux rendus, saisies en cours,
+  indices ouverts) et le dernier code et numéro de groupe, effacés au premier chargement après
+  12 heures ; sur l'écran de l'enseignant·e, l'état de la partie, effacé après 6 heures ou par
+  « Nouvelle partie ».
+- Le détail : le [README du dépôt](https://github.com/babash/escape-nsi#readme) (« Données des élèves ») et le
+  [mode d'emploi du socle commun](https://github.com/babash/escape-nsi/blob/main/commun/LISEZMOI.md) (« Ce qui
+  circule, exactement »).
+
 **Le Calendrier des vacances** (dossier `calendrier/`)
 
 - **La base** : le schéma `vacances`, avec 9 tables et 22 fonctions d'entrée `cv_`, créé par la
@@ -204,7 +230,8 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   19 novembre 2026, Lagon Arena (schéma `lagon`, fonctions `public.lagon_…` ; son dépôt
   [babash/lagon-arena](https://github.com/babash/lagon-arena) garde ses migrations et la page
   publiée l'utilise depuis le 20 novembre 2026), et, depuis le 20 novembre 2026, le Calendrier des
-  vacances (schéma `vacances`, fonctions `public.cv_…`) ; elle porte aussi Hello GO (schéma
+  vacances (schéma `vacances`, fonctions `public.cv_…`), et, depuis le 2 décembre 2026, le temps
+  réel d'Escape NSI (canaux `escape-nsi:…`, sans table) ; elle porte aussi Hello GO (schéma
   `grand_oral`, fonctions `public.go_…`), suivi par une autre session. SNT 1er jour, Gombessa et
   Alien Python ont encore leurs tables dans `public`, sans commentaire. L'ancien projet de Lagon
   Arena garde encore ses tables de Lagon Arena : l'enseignant a approuvé leur retrait (SQL vu le
