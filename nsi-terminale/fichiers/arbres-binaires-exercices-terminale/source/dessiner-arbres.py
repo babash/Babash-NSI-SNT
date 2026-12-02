@@ -312,7 +312,7 @@ FIGURES = {
         ('50(30,70)', "Étape 3 : 70 à droite de 50."),
         ('50(30(20,_),70)', "Étape 4 : 20 à gauche de 30."),
         ('50(30(20,40),70)', "Étape 5 : 40 à droite de 30.")]),
-    'f1-dossiers': lambda: prenoms('Téléphone(Photos(Plage,Lycée),Documents(_,Cours(NSI,Maths)))', "Dossiers d'un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.", L=78, PX=42, PY=36),
+    'f1-dossiers': lambda: prenoms('Téléphone(Photos(Plage,Lycée),Documents(_,Cours(NSI,Maths)))', "Dossiers d'un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.", L=80, PX=42, PY=36),
     'f4-prenoms': lambda: prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
         "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite."),
     'f4-filiforme': lambda: svg('1(_,2(_,3(_,4(_,5(_,6(_,7))))))', dx=28, dy=16, titre="L'ABR filiforme des clés 1 à 7 insérées dans l'ordre croissant : 1, puis 2 à sa droite, 3 à droite de 2, et ainsi de suite jusqu'à 7 : une seule branche, hauteur 6."),

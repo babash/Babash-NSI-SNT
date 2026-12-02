@@ -284,6 +284,7 @@ REPONSES = {
          'q5': R2.gauche.droit.valeur, 'q7': I.droit.gauche.valeur, 'q9': taille(I), 'q10': hauteur(I), 'q11': suite(feuilles(I)),
          'q13': 7 - 1, 'q14': 2, 'q15': 2 ** 4 - 1, 'q18': hauteur(R2) + 1, 'q19': hauteur(I) + 1,
          'qt1': taille(TOURNOI) - len(feuilles(TOURNOI)), 'qt2': hauteur(TOURNOI),
+         'q18b': hauteur(lire('1(2,3)')) + 1, 'qe3': len(feuilles(CALCUL_B)),
          'qt3': matchs_de(TOURNOI, TOURNOI.valeur), 'qt4': taille(TOURNOI_8) - len(feuilles(TOURNOI_8)), 'q5b': taille(R2.gauche),
          'qd1': taille(DOSSIERS), 'qd2': hauteur(DOSSIERS), 'qd3': len(feuilles(DOSSIERS)),
          'q9b': I.droit.droit.valeur, 'q11b': suite(largeur(I.droit)), 'q11c': hauteur(I.droit), 'q11d': taille(I.droit),
@@ -349,6 +350,20 @@ def premiere(page, qid):
 
 erreurs = 0
 n = 0
+# T249 : les écritures en code acceptées pour un nœud, chacune exécutée : elle doit construire l'arbre demandé
+CODES = {F1: {'q12a': '3(_,1)', 'q12d': '8(7,_)'}}
+for page, qs in CODES.items():
+    t = open(os.path.join(RACINE, page), encoding='utf-8').read()
+    for qid, spec in qs.items():
+        tag = re.search(r'<section class="td-q"[^>]*\bid="%s"[^>]*>' % re.escape(qid), t).group(0)
+        for alt in html.unescape(re.search(r'data-reponse="([^"]*)"', tag).group(1)).split('|'):
+            n += 1
+            env = {'Noeud': Noeud}
+            exec(alt if '=' in alt.split('(')[0] else '_r = ' + alt, env)
+            val = [v for k, v in env.items() if isinstance(v, Noeud)]
+            if not val or structure(val[-1]) != structure(lire(spec)):
+                erreurs += 1
+                print(f'ÉCART {page} {qid} : « {alt} » ne construit pas {spec}')
 for page, qs in REPONSES.items():
     for qid, calcul in qs.items():
         ecrit = premiere(page, qid)
