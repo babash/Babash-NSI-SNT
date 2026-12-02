@@ -268,11 +268,11 @@ FIGURES = {
     'i': lambda: svg(I),
     'f1-sad-i': lambda: svg('E(K(_,C),Z)'),
     'f1-auto': lambda: svg(R2, dy=42),
-    'f1-calcul': lambda: svg('×(+(2,3),4)', titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
+    'f1-calcul': lambda: svg('×(+(2,3),4)', dy=40, titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
     'f1-calcul-b': lambda: svg('+(2,×(3,4))', titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f1-dessin': lambda: svg('5(3(1,_),8)'),
     'f1-cinq': lambda: ''.join(svg(x, dx=24, dy=34, titre=f"Arbre de 3 nœuds, forme {k + 1} sur 5.") for k, x in enumerate(['•(•,•)', '•(•(•,_),_)', '•(•(_,•),_)', '•(_,•(•,_))', '•(_,•(_,•))'])),
-    'f1-trois-a': lambda: svg('1(2,3)', dy=36, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
+    'f1-trois-a': lambda: svg('1(2,3)', dx=30, dy=36, titre="Trois nœuds : une racine et ses deux enfants. Hauteur 1."),
     'f1-trois-b': lambda: svg('1(2(3,_),_)', dy=36, titre="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l'enfant gauche de 2, 3. Hauteur 2."),
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],

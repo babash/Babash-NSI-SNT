@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif :</b> lire un arbre binaire : le reconnaître dans une situation, nommer ses parties, mesurer sa taille, sa hauteur et la profondeur d'un nœud, passer du code Python au dessin et du dessin au code.</p>
       <p><b>Dans la séance :</b> avant, le cours-quiz (QR code) ; cette feuille sur papier, puis en ligne ; ensuite, la feuille 2.</p>
-      <p class="td-duree">30 minutes environ · 22 questions, puis 16 en plus (15 corrigées en ligne)</p>
+      <p class="td-duree">30 minutes environ · 23 questions, puis 17 en plus (16 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -78,7 +78,7 @@ def structure(a):
 
   <h2 class="td-partie">1. Automatismes</h2>
   <p>Sur cet arbre (l'<b>arbre 7</b>), dont la racine s'appelle <code>a</code>, réponds vite : environ 5 minutes.</p>
-  <div class="td-automatismes" data-proportions="1/3">
+  <div class="td-automatismes" data-proportions="1/3" data-equilibre>
   <figure class="td-schema"><!--arbre:f1-auto--><svg class="td-arbre" viewBox="0 0 216 162" width="216" height="162" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 116.0L90.0 130.0"/><path d="M54.0 74.0L18.0 88.0"/><path d="M54.0 74.0L126.0 88.0"/><path d="M162.0 32.0L54.0 46.0"/><path d="M162.0 32.0L198.0 46.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="102.0" r="14"/><circle cx="90.0" cy="144.0" r="14"/><circle cx="126.0" cy="102.0" r="14"/><circle cx="54.0" cy="60.0" r="14"/><circle cx="198.0" cy="60.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="107.0" font-size="14">1</text><text x="90.0" y="149.0" font-size="14">4</text><text x="126.0" y="107.0" font-size="14">5</text><text x="54.0" y="65.0" font-size="14">3</text><text x="198.0" y="65.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7, de racine <code>a</code>.</figcaption></figure>
   <section class="td-q" data-type="courte" id="q1" data-comparer="liste" data-reponse="1 4 9">
     <p class="td-consigne">Ses feuilles, de gauche à droite ?</p>
@@ -120,7 +120,7 @@ def structure(a):
   </div>
 
   <h2 class="td-partie">2. Un arbre dans un tournoi</h2>
-  <div class="td-cote-a-cote" data-proportions="2/5">
+  <div class="td-cote-a-cote" data-proportions="2/5" data-equilibre>
     <div class="td-col">
       <figure class="td-schema"><!--arbre:tournoi--><svg class="td-arbre" viewBox="0 0 220 110" width="220" height="110" role="img" aria-label="Tournoi de foot entre quatre classes, dessiné comme un arbre binaire. En bas, les quatre équipes : 2de 1, 2de 2, 1re 1, Tle 1. Au-dessus, les demi-finales, gagnées par 2de 2 et 1re 1 ; en haut, la finale, gagnée par 1re 1."><title>Tournoi de foot entre quatre classes, dessiné comme un arbre binaire. En bas, les quatre équipes : 2de 1, 2de 2, 1re 1, Tle 1. Au-dessus, les demi-finales, gagnées par 2de 2 et 1re 1 ; en haut, la finale, gagnée par 1re 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M56.0 67.0L29.0 83.0"/><path d="M56.0 67.0L83.0 83.0"/><path d="M164.0 67.0L137.0 83.0"/><path d="M164.0 67.0L191.0 83.0"/><path d="M110.0 27.0L56.0 43.0"/><path d="M110.0 27.0L164.0 43.0"/><rect x="4.0" y="83.0" width="50" height="24" rx="5"/><rect x="58.0" y="83.0" width="50" height="24" rx="5"/><rect x="112.0" y="83.0" width="50" height="24" rx="5"/><rect x="166.0" y="83.0" width="50" height="24" rx="5"/><rect x="31.0" y="43.0" width="50" height="24" rx="5"/><rect x="139.0" y="43.0" width="50" height="24" rx="5"/><rect x="85.0" y="3.0" width="50" height="24" rx="5" stroke-width="2.6"/></g><g fill="currentColor" font-family="inherit" font-size="15" font-weight="700" text-anchor="middle"><text x="29.0" y="100.0">2de 1</text><text x="83.0" y="100.0">2de 2</text><text x="137.0" y="100.0">1re 1</text><text x="191.0" y="100.0">Tle 1</text><text x="56.0" y="60.0">2de 2</text><text x="164.0" y="60.0">1re 1</text><text x="110.0" y="20.0">1re 1</text></g></svg><!--/arbre--><figcaption>Le tournoi de foot inter-classes.</figcaption></figure>
       <p>C'est un arbre binaire : chaque case reliée à deux cases du dessous est un <b>match</b>, où l'on écrit l'équipe gagnante.</p>
@@ -171,14 +171,14 @@ a = Noeud("A",
           Noeud("B", Noeud("D"),
                      Noeud("E", Noeud("G"))),
           Noeud("C", None, Noeud("F")))</pre>
+      <p>L'appel le plus extérieur est la racine, A ; <code>a.droit</code> est C, et <code>a.droit.droit.valeur</code> vaut <code>"F"</code>.</p>
     </div>
     <div class="td-col">
       <figure class="td-schema"><!--arbre:f1-lettres-p--><svg class="td-arbre" viewBox="0 0 192 126" width="192" height="126" role="img" aria-label="Arbre binaire de racine A : A a pour enfant gauche B et pour enfant droit C ; B a pour enfant gauche D et pour enfant droit E ; E a seulement un enfant gauche, G ; C a seulement un enfant droit, F."><title>Arbre binaire de racine A : A a pour enfant gauche B et pour enfant droit C ; B a pour enfant gauche D et pour enfant droit E ; E a seulement un enfant gauche, G ; C a seulement un enfant droit, F.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M96.0 92.0L70.0 94.0"/><path d="M44.0 62.0L18.0 64.0"/><path d="M44.0 62.0L96.0 64.0"/><path d="M148.0 62.0L174.0 64.0"/><path d="M122.0 32.0L44.0 34.0"/><path d="M122.0 32.0L148.0 34.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="78.0" r="14"/><circle cx="70.0" cy="108.0" r="14"/><circle cx="96.0" cy="78.0" r="14"/><circle cx="44.0" cy="48.0" r="14"/><circle cx="174.0" cy="78.0" r="14"/><circle cx="148.0" cy="48.0" r="14"/><circle cx="122.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="83.0" font-size="14">D</text><text x="70.0" y="113.0" font-size="14">G</text><text x="96.0" y="83.0" font-size="14">E</text><text x="44.0" y="53.0" font-size="14">B</text><text x="174.0" y="83.0" font-size="14">F</text><text x="148.0" y="53.0" font-size="14">C</text><text x="122.0" y="23.0" font-size="14">A</text></g></svg><!--/arbre--></figure>
-      <p>On lit chaque <code>Noeud(…)</code> dans l'ordre : la valeur, le sous-arbre gauche, le droit. <code>Noeud("E", Noeud("G"))</code> : G à gauche de E, rien à droite. <code>Noeud("C", None, Noeud("F"))</code> : rien à gauche de C.</p>
+      <p>On lit chaque <code>Noeud(…)</code> dans l'ordre : la valeur, le sous-arbre gauche, le droit. <code>Noeud("E", Noeud("G"))</code> : G à gauche de E, rien à droite. <code>Noeud("C", None, Noeud("F"))</code> : rien à gauche de C. <code>Noeud("D")</code> est une feuille.</p>
     </div>
   </div>
-  <p>L'appel le plus extérieur est la racine, A. <code>Noeud("D")</code> est une feuille. <code>a.droit</code> est C, <code>a.droit.droit</code> est F : <code>a.droit.droit.valeur</code> vaut <code>"F"</code>.</p>
-  <div class="td-cote-a-cote" data-proportions="1/3">
+  <div class="td-cote-a-cote" data-proportions="1/3" data-equilibre>
     <div class="td-col">
       <p><b>À ton tour.</b> L'arbre <code>I</code>, construit nœud par nœud, du bas vers le haut :</p>
       <pre class="td-code" data-numeros="non">
@@ -189,10 +189,9 @@ K = Noeud("K", None, C)
 Z = Noeud("Z")
 E = Noeud("E", K, Z)
 I = Noeud("I", D, E)</pre>
-      <p>Le sous-arbre d'un nœud, c'est lui et tous ses descendants.</p>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="44">
+      <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="48">
         <p class="td-consigne">Dessine l'arbre <code>I</code> dans le cadre.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:i--><svg class="td-arbre" viewBox="0 0 252 186" width="252" height="186" role="img" aria-label="Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine I : I a pour enfant gauche D et pour enfant droit E ; D a seulement un enfant gauche, B ; E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M126.0 132.0L162.0 154.0"/><path d="M198.0 82.0L126.0 104.0"/><path d="M198.0 82.0L234.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L198.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="168.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="234.0" cy="118.0" r="14"/><circle cx="198.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">B</text><text x="54.0" y="73.0" font-size="14">D</text><text x="162.0" y="173.0" font-size="14">C</text><text x="126.0" y="123.0" font-size="14">K</text><text x="234.0" y="123.0" font-size="14">Z</text><text x="198.0" y="73.0" font-size="14">E</text><text x="90.0" y="23.0" font-size="14">I</text></g></svg><!--/arbre--></figure></div>
       </section>
@@ -213,9 +212,10 @@ enfants de K : [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à gauche, [[C
       </section>
     </div>
   </div>
-  <div class="td-cote-a-cote" data-proportions="1/3">
+  <div class="td-cote-a-cote" data-proportions="1/3" data-equilibre>
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="38">
+      <p>Le sous-arbre d'un nœud, c'est lui et tous ses descendants.</p>
+      <section class="td-q" data-type="libre" id="q11b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="40">
         <p class="td-consigne">Dessine le SAD de <code>I</code>.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f1-sad-i--><svg class="td-arbre" viewBox="0 0 144 136" width="144" height="136" role="img" aria-label="Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C."><title>Arbre binaire de racine E : E a pour enfant gauche K et pour enfant droit Z ; K a seulement un enfant droit, C.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18.0 82.0L54.0 104.0"/><path d="M90.0 32.0L18.0 54.0"/><path d="M90.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="118.0" r="14"/><circle cx="18.0" cy="68.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="123.0" font-size="14">C</text><text x="18.0" y="73.0" font-size="14">K</text><text x="126.0" y="73.0" font-size="14">Z</text><text x="90.0" y="23.0" font-size="14">E</text></g></svg><!--/arbre--></figure></div>
       </section>
@@ -264,7 +264,7 @@ enfants de K : [[rien|None|vide|aucun|aucune|néant|neant|-|_|0]] à gauche, [[C
   </div>
 
   <h2 class="td-partie">4. Du dessin au code</h2>
-  <div class="td-cote-a-cote" data-proportions="1/4" data-collant="non">
+  <div class="td-cote-a-cote" data-proportions="1/4" data-collant="non" data-equilibre>
     <div class="td-col">
       <figure class="td-schema"><!--arbre:f1-dessin--><svg class="td-arbre" viewBox="0 0 144 136" width="144" height="136" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">1</text><text x="54.0" y="73.0" font-size="14">3</text><text x="126.0" y="73.0" font-size="14">8</text><text x="90.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--></figure>
     </div>
@@ -282,7 +282,7 @@ a = Noeud(5, Noeud(3, Noeud(1)), Noeud(8))</pre>
   </div>
   <div class="td-cote-a-cote" data-proportions="1/4">
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f1-r2-p--><svg class="td-arbre" viewBox="0 0 156 156" width="156" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M90.0 112.0L66.0 124.0"/><path d="M42.0 72.0L18.0 84.0"/><path d="M42.0 72.0L90.0 84.0"/><path d="M114.0 32.0L42.0 44.0"/><path d="M114.0 32.0L138.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="66.0" cy="138.0" r="14"/><circle cx="90.0" cy="98.0" r="14"/><circle cx="42.0" cy="58.0" r="14"/><circle cx="138.0" cy="58.0" r="14"/><circle cx="114.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="66.0" y="143.0" font-size="14">4</text><text x="90.0" y="103.0" font-size="14">5</text><text x="42.0" y="63.0" font-size="14">3</text><text x="138.0" y="63.0" font-size="14">9</text><text x="114.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
+      <figure class="td-schema"><!--arbre:f1-r2-pp--><svg class="td-arbre" viewBox="0 0 136 126" width="136" height="126" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M78.0 92.0L58.0 94.0"/><path d="M38.0 62.0L18.0 64.0"/><path d="M38.0 62.0L78.0 64.0"/><path d="M98.0 32.0L38.0 34.0"/><path d="M98.0 32.0L118.0 34.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="78.0" r="14"/><circle cx="58.0" cy="108.0" r="14"/><circle cx="78.0" cy="78.0" r="14"/><circle cx="38.0" cy="48.0" r="14"/><circle cx="118.0" cy="48.0" r="14"/><circle cx="98.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="83.0" font-size="14">1</text><text x="58.0" y="113.0" font-size="14">4</text><text x="78.0" y="83.0" font-size="14">5</text><text x="38.0" y="53.0" font-size="14">3</text><text x="118.0" y="53.0" font-size="14">9</text><text x="98.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
     </div>
     <div class="td-col">
   <section class="td-q" data-type="code" id="q12" data-fichier="arbre7.py" data-lignes="4">
@@ -312,41 +312,48 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
   </div>
 
   <h2 class="td-partie">5. La hauteur : l'encadrer, lire une convention</h2>
-  <div class="td-cote-a-cote" data-proportions="1/2">
+  <div class="td-cote-a-cote" data-proportions="2/5" data-equilibre>
     <div class="td-col">
-      <p><b>Exemple résolu.</b> Avec 3 nœuds, l'arbre le plus bas a une hauteur 1 (une racine et ses deux enfants) ; le plus haut est <b>filiforme</b>, une seule branche : hauteur 2.</p>
       <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
-        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-a--><svg class="td-arbre" viewBox="0 0 108 72" width="108" height="72" role="img" aria-label="Trois nœuds : une racine et ses deux enfants. Hauteur 1."><title>Trois nœuds : une racine et ses deux enfants. Hauteur 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 32.0L18.0 40.0"/><path d="M54.0 32.0L90.0 40.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="54.0" r="14"/><circle cx="90.0" cy="54.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="59.0" font-size="14">2</text><text x="90.0" y="59.0" font-size="14">3</text><text x="54.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Le plus bas : une racine et ses deux enfants, hauteur 1.</figcaption></figure></div>
-        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-b--><svg class="td-arbre" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2."><title>Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 68.0L18.0 76.0"/><path d="M90.0 32.0L54.0 40.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="90.0" r="14"/><circle cx="54.0" cy="54.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="95.0" font-size="14">3</text><text x="54.0" y="59.0" font-size="14">2</text><text x="90.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Le plus haut, filiforme : hauteur 2.</figcaption></figure></div>
+        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-a--><svg class="td-arbre" viewBox="0 0 96 72" width="96" height="72" role="img" aria-label="Trois nœuds : une racine et ses deux enfants. Hauteur 1."><title>Trois nœuds : une racine et ses deux enfants. Hauteur 1.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M48.0 32.0L18.0 40.0"/><path d="M48.0 32.0L78.0 40.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="54.0" r="14"/><circle cx="78.0" cy="54.0" r="14"/><circle cx="48.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="59.0" font-size="14">2</text><text x="78.0" y="59.0" font-size="14">3</text><text x="48.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Le plus bas : hauteur 1.</figcaption></figure></div>
+        <div class="td-col"><figure class="td-schema"><!--arbre:f1-trois-b--><svg class="td-arbre" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2."><title>Trois nœuds en une seule branche : 1, son enfant gauche 2, et l&#x27;enfant gauche de 2, 3. Hauteur 2.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 68.0L18.0 76.0"/><path d="M90.0 32.0L54.0 40.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="90.0" r="14"/><circle cx="54.0" cy="54.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="95.0" font-size="14">3</text><text x="54.0" y="59.0" font-size="14">2</text><text x="90.0" y="23.0" font-size="14">1</text></g></svg><!--/arbre--><figcaption>Filiforme : hauteur 2.</figcaption></figure></div>
       </div>
-      <p><b>Exemple résolu.</b> Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin : l'arbre filiforme ci-dessus a alors une hauteur 3 (1, 2, 3) au lieu de 2.</p>
     </div>
     <div class="td-col">
+      <p><b>Exemple résolu.</b> Avec 3 nœuds (ci-contre), le plus bas a une hauteur 1 ; le plus haut est <b>filiforme</b>, une seule branche : hauteur 2.</p>
       <div class="td-automatismes">
   <section class="td-q" data-type="courte" id="q13" data-reponse="6" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">À ton tour : un arbre de 7 nœuds, sa plus grande hauteur possible ?</p>
+    <p class="td-consigne">À ton tour : 7 nœuds, la plus grande hauteur possible ?</p>
     <p class="td-retour" data-si="7">Tu as compté des nœuds. Combien d'arêtes relient 7 nœuds en une seule branche ?</p>
     <p class="td-aide">À quoi ressemble l'arbre le plus haut ? Combien a-t-il d'arêtes ?</p>
     <div class="td-correction"><p>Filiforme : 7 nœuds l'un sous l'autre, <b>6</b> arêtes. En général, n − 1.</p></div>
   </section>
   <section class="td-q" data-type="courte" id="q14" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
-    <p class="td-consigne">Un arbre de 7 nœuds, sa plus petite hauteur possible ?</p>
+    <p class="td-consigne">7 nœuds, la plus petite hauteur possible ?</p>
     <p class="td-retour" data-si="3">On peut faire plus bas : remplis chaque niveau avant de descendre.</p>
     <p class="td-aide">Remplis les niveaux : combien de nœuds tiennent aux profondeurs 0, 1 et 2 ?</p>
     <div class="td-correction"><p>1 + 2 + 4 = 7 : l'arbre complet de hauteur <b>2</b> a 7 nœuds.</p></div>
   </section>
       </div>
-      <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
-        <div class="td-col"><figure class="td-schema"><!--arbre:f1-r2-pp--><svg class="td-arbre" viewBox="0 0 136 126" width="136" height="126" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M78.0 92.0L58.0 94.0"/><path d="M38.0 62.0L18.0 64.0"/><path d="M38.0 62.0L78.0 64.0"/><path d="M98.0 32.0L38.0 34.0"/><path d="M98.0 32.0L118.0 34.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="78.0" r="14"/><circle cx="58.0" cy="108.0" r="14"/><circle cx="78.0" cy="78.0" r="14"/><circle cx="38.0" cy="48.0" r="14"/><circle cx="118.0" cy="48.0" r="14"/><circle cx="98.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="83.0" font-size="14">1</text><text x="58.0" y="113.0" font-size="14">4</text><text x="78.0" y="83.0" font-size="14">5</text><text x="38.0" y="53.0" font-size="14">3</text><text x="118.0" y="53.0" font-size="14">9</text><text x="98.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure></div>
-        <div class="td-col">
+    </div>
+  </div>
+  <div class="td-cote-a-cote" data-proportions="3/4" data-equilibre>
+    <div class="td-col">
+      <p><b>Exemple résolu.</b> Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Il compte les <b>nœuds</b> du plus long chemin : l'arbre filiforme ci-dessus a alors une hauteur 3 (1, 2, 3) au lieu de 2.</p>
+      <div class="td-automatismes">
       <section class="td-q" data-type="courte" id="q18" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
         <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 ci-contre ?</p>
         <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
         <div class="td-correction"><p>7, 3, 5, 4 : <b>4</b> nœuds sur le plus long chemin (3 arêtes, plus 1).</p></div>
       </section>
-        </div>
+      <section class="td-q" data-type="courte" id="q18b" data-reponse="2" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
+          <p class="td-consigne">Avec cette convention, une racine et ses deux enfants : la hauteur ?</p>
+          <p class="td-retour" data-si="1">1, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+          <div class="td-correction"><p>Le plus long chemin, de la racine à un enfant, a <b>2</b> nœuds.</p></div>
+          </section>
       </div>
     </div>
+    <div class="td-col"><figure class="td-schema"><!--arbre:f1-r2-pp--><svg class="td-arbre" viewBox="0 0 136 126" width="136" height="126" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M78.0 92.0L58.0 94.0"/><path d="M38.0 62.0L18.0 64.0"/><path d="M38.0 62.0L78.0 64.0"/><path d="M98.0 32.0L38.0 34.0"/><path d="M98.0 32.0L118.0 34.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="78.0" r="14"/><circle cx="58.0" cy="108.0" r="14"/><circle cx="78.0" cy="78.0" r="14"/><circle cx="38.0" cy="48.0" r="14"/><circle cx="118.0" cy="48.0" r="14"/><circle cx="98.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="83.0" font-size="14">1</text><text x="58.0" y="113.0" font-size="14">4</text><text x="78.0" y="83.0" font-size="14">5</text><text x="38.0" y="53.0" font-size="14">3</text><text x="118.0" y="53.0" font-size="14">9</text><text x="98.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure></div>
   </div>
 
   <h2 class="td-partie">Je sais…</h2>
@@ -360,7 +367,7 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
   <section class="td-aller-plus-loin">
   <h2 class="td-partie">Pour aller plus loin</h2>
   <p class="td-loin-note">Tu as fini la feuille : bravo. Ces exercices sont en plus : tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
-  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
+  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non" data-equilibre>
     <div class="td-col">
       <div class="td-automatismes">
     <section class="td-q" data-type="courte" id="q15" data-reponse="15" data-unite="nœuds|noeuds|nœud|noeud">
@@ -407,7 +414,7 @@ AttributeError: 'NoneType' object has no attribute 'valeur'</pre>
       <p><code>I.gauche</code> est D ; D n'a pas d'enfant droit : <code>I.gauche.droit</code> vaut <code>None</code>, qui n'a pas de valeur (<code>AttributeError</code>, « l'objet None n'a pas d'attribut valeur »). B est l'enfant <b>gauche</b> de D.</p>
     </div>
   </section>
-  <div class="td-cote-a-cote" data-proportions="1/3">
+  <div class="td-cote-a-cote" data-proportions="1/3" data-equilibre>
     <div class="td-col">
       <p>Encore l'arbre <code>I</code> :</p>
       <pre class="td-code" data-numeros="non">
@@ -464,9 +471,9 @@ I = Noeud("I",
       <p>K a un enfant droit, C, et pas d'enfant gauche : <code>None</code> est obligatoire, sinon C passerait à gauche.</p>
     </div>
   </section>
-  <div class="td-cote-a-cote" data-proportions="3/5">
+  <div class="td-cote-a-cote" data-proportions="3/5" data-equilibre>
     <div class="td-col">
-      <figure class="td-schema"><!--arbre:f1-dossiers--><svg class="td-arbre" viewBox="0 0 376 138" width="376" height="138" role="img" aria-label="Dossiers d&#x27;un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths."><title>Dossiers d&#x27;un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.</title><g stroke="currentColor" stroke-width="1.6"><path d="M83.0 63.0L41.0 75.0"/><path d="M83.0 63.0L125.0 75.0"/><path d="M293.0 99.0L251.0 111.0"/><path d="M293.0 99.0L335.0 111.0"/><path d="M209.0 63.0L293.0 75.0"/><path d="M167.0 27.0L83.0 39.0"/><path d="M167.0 27.0L209.0 39.0"/></g><g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6"><rect x="2.0" y="75.0" width="78" height="24" rx="8"/><rect x="86.0" y="75.0" width="78" height="24" rx="8"/><rect x="44.0" y="39.0" width="78" height="24" rx="8"/><rect x="212.0" y="111.0" width="78" height="24" rx="8"/><rect x="296.0" y="111.0" width="78" height="24" rx="8"/><rect x="254.0" y="75.0" width="78" height="24" rx="8"/><rect x="170.0" y="39.0" width="78" height="24" rx="8"/><rect x="128.0" y="3.0" width="78" height="24" rx="8"/></g><g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle"><text x="41.0" y="92.0">Plage</text><text x="125.0" y="92.0">Lycée</text><text x="83.0" y="56.0">Photos</text><text x="251.0" y="128.0">NSI</text><text x="335.0" y="128.0">Maths</text><text x="293.0" y="92.0">Cours</text><text x="209.0" y="56.0">Documents</text><text x="167.0" y="20.0">Téléphone</text></g></svg><!--/arbre--><figcaption>Les dossiers d'un téléphone (au plus deux par dossier).</figcaption></figure>
+      <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f1-dossiers--><svg class="td-arbre" viewBox="0 0 376 138" width="376" height="138" role="img" aria-label="Dossiers d&#x27;un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths."><title>Dossiers d&#x27;un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.</title><g stroke="currentColor" stroke-width="1.6"><path d="M83.0 63.0L41.0 75.0"/><path d="M83.0 63.0L125.0 75.0"/><path d="M293.0 99.0L251.0 111.0"/><path d="M293.0 99.0L335.0 111.0"/><path d="M209.0 63.0L293.0 75.0"/><path d="M167.0 27.0L83.0 39.0"/><path d="M167.0 27.0L209.0 39.0"/></g><g style="fill: var(--td-fond, #fff)" stroke="currentColor" stroke-width="1.6"><rect x="2.0" y="75.0" width="78" height="24" rx="8"/><rect x="86.0" y="75.0" width="78" height="24" rx="8"/><rect x="44.0" y="39.0" width="78" height="24" rx="8"/><rect x="212.0" y="111.0" width="78" height="24" rx="8"/><rect x="296.0" y="111.0" width="78" height="24" rx="8"/><rect x="254.0" y="75.0" width="78" height="24" rx="8"/><rect x="170.0" y="39.0" width="78" height="24" rx="8"/><rect x="128.0" y="3.0" width="78" height="24" rx="8"/></g><g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle"><text x="41.0" y="92.0">Plage</text><text x="125.0" y="92.0">Lycée</text><text x="83.0" y="56.0">Photos</text><text x="251.0" y="128.0">NSI</text><text x="335.0" y="128.0">Maths</text><text x="293.0" y="92.0">Cours</text><text x="209.0" y="56.0">Documents</text><text x="167.0" y="20.0">Téléphone</text></g></svg><!--/arbre--><figcaption>Les dossiers d'un téléphone (au plus deux par dossier).</figcaption></figure>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
@@ -489,13 +496,13 @@ I = Noeud("I",
       </div>
     </div>
   </div>
-  <div class="td-cote-a-cote" data-proportions="1/3">
+  <div class="td-cote-a-cote" data-proportions="1/3" data-equilibre>
     <div class="td-col">
       <p><b>Exemple résolu.</b> Dans l'arbre d'un calcul, les opérations sont aux nœuds, les nombres aux feuilles.</p>
-      <figure class="td-schema"><!--arbre:f1-calcul--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M54.0 82.0L90.0 104.0"/><path d="M126.0 32.0L54.0 54.0"/><path d="M126.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="54.0" y="73.0" font-size="14">+</text><text x="162.0" y="73.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
+      <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f1-calcul--><svg class="td-arbre" viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 72.0L18.0 84.0"/><path d="M54.0 72.0L90.0 84.0"/><path d="M126.0 32.0L54.0 44.0"/><path d="M126.0 32.0L162.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="90.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="162.0" cy="58.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">2</text><text x="90.0" y="103.0" font-size="14">3</text><text x="54.0" y="63.0" font-size="14">+</text><text x="162.0" y="63.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2 + 3) × 4.</figcaption></figure>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="libre" id="qe1-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="32">
+      <section class="td-q" data-type="libre" id="qe1-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="28">
         <p class="td-consigne">Dessine l'arbre du calcul 2 + 3 × 4 (la multiplication se fait d'abord).</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
       </section>
@@ -508,16 +515,23 @@ enfants de × : [[3]] à gauche, [[4]] à droite</pre>
         <p class="td-aide">Quelle opération fait-on en dernier ? Elle est en haut.</p>
         <div class="td-correction"><figure class="td-schema"><!--arbre:f1-calcul-b--><svg class="td-arbre" viewBox="0 0 180 136" width="180" height="136" role="img" aria-label="L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."><title>L&#x27;arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 82.0L90.0 104.0"/><path d="M126.0 82.0L162.0 104.0"/><path d="M54.0 32.0L18.0 54.0"/><path d="M54.0 32.0L126.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="68.0" r="14"/><circle cx="90.0" cy="118.0" r="14"/><circle cx="162.0" cy="118.0" r="14"/><circle cx="126.0" cy="68.0" r="14"/><circle cx="54.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="73.0" font-size="14">2</text><text x="90.0" y="123.0" font-size="14">3</text><text x="162.0" y="123.0" font-size="14">4</text><text x="126.0" y="73.0" font-size="14">×</text><text x="54.0" y="23.0" font-size="14">+</text></g></svg><!--/arbre--></figure><p>On calcule d'abord 3 × 4 : il est en bas. La racine est l'opération faite en dernier, +.</p></div>
       </section>
+      <div class="td-automatismes">
       <section class="td-q" data-type="courte" id="qe2" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
         <p class="td-consigne">La hauteur de l'arbre de 2 + 3 × 4 ?</p>
         <p class="td-retour" data-si="3">Tu as compté des nœuds. La hauteur compte les arêtes.</p>
         <div class="td-correction"><p>+ → × → 3 : <b>2</b> arêtes.</p></div>
       </section>
+      <section class="td-q" data-type="courte" id="qe3" data-reponse="3" data-unite="feuilles|feuille|nombres|nombre">
+        <p class="td-consigne">Combien de feuilles a l'arbre de 2 + 3 × 4 ?</p>
+        <p class="td-retour" data-si="5">5, c'est la taille. Les feuilles sont les nœuds sans enfant : ici, les nombres.</p>
+        <div class="td-correction"><p><b>3</b> feuilles : 2, 3 et 4, les nombres du calcul. Les opérations ont des enfants.</p></div>
+        </section>
+      </div>
     </div>
   </div>
-  <p data-avec-suivant>Une classe peut prendre ses paramètres dans un autre ordre, comme celle-ci, sans valeur par défaut. Lis toujours la classe donnée par le sujet.</p>
-  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
+  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non" data-equilibre>
     <div class="td-col">
+      <p>Une classe peut prendre ses paramètres dans un autre ordre, sans valeur par défaut : lis toujours celle du sujet.</p>
       <pre class="td-code" data-numeros="non">
 class Noeud:
     def __init__(self, g, v, d):
