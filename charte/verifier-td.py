@@ -462,7 +462,8 @@ def largeur_mm(n):
             continue
         par = x.parent
         if 'td-col' in x.classes() and par is not None and 'td-cote-a-cote' in par.classes():
-            p = PROPORTIONS.get(par.attrs.get('data-proportions', '1/2'), (1, 1))
+            # sur papier, data-proportions-papier l'emporte (T250)
+            p = PROPORTIONS.get(par.attrs.get('data-proportions-papier') or par.attrs.get('data-proportions', '1/2'), (1, 1))
             cols = [e for e in par.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
             k = cols.index(x) if x in cols else 0
             w = (w - ECART_MM) * p[0 if k == 0 else 1] / sum(p)
@@ -486,9 +487,14 @@ def controler_mise_en_page(lu):
         if len(cols) != 2 or not all(e.tag == 'div' and 'td-col' in e.classes() for e in cols):
             err.append("td-cote-a-cote : il faut exactement deux blocs div.td-col (et rien d'autre) ; trouvé : "
                        + ', '.join(e.tag + '.' + '.'.join(e.classes()) for e in cols))
-        v = c.attrs.get('data-proportions')
-        if v is not None and v not in PROPORTIONS:
-            err.append(f'data-proportions="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+        for nom in ('data-proportions', 'data-proportions-papier'):
+            v = c.attrs.get(nom)
+            if v is not None and v not in PROPORTIONS:
+                err.append(f'{nom}="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+    for c in r.tous(lambda x: 'data-proportions-papier' in x.attrs and 'td-cote-a-cote' not in x.classes()):
+        if 'td-automatismes' not in c.classes() or c.attrs['data-proportions-papier'] not in PROPORTIONS:
+            err.append(f'data-proportions-papier="{c.attrs["data-proportions-papier"]}" : sur un div.td-cote-a-cote (ou un bloc '
+                       f'd\'automatismes qui porte sa figure), avec une valeur de data-proportions ({", ".join(PROPORTIONS)})')
     for c in r.tous(lambda x: 'td-colonnes' in x.classes() or 'td-grille-reponses' in x.classes()):
         nom = 'td-colonnes' if 'td-colonnes' in c.classes() else 'td-grille-reponses'
         v = c.attrs.get('data-colonnes')

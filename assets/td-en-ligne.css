@@ -1188,3 +1188,49 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse .td-ligne-champ > label { flex: none; }
   .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous > .td-reponse input.td-champ { flex: 1 1 auto; }
 }
+
+/* ══ Remplir la feuille (T250, critique C20 du 2/12) ══════════════════════════════════════════════════════════════
+   Trois moyens que la page DÉCLARE (mode d'emploi : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 02/12 ») ; sur
+   papier seulement : l'écran ne change pas, et une page qui ne les emploie pas ne change pas non plus.
+   - data-proportions-papier="1/4" (mêmes valeurs que data-proportions) sur un côte à côte : la proportion sur papier ;
+     l'écran garde data-proportions. Le moteur et verifier-td.py comptent la place du code avec elle ;
+   - data-equilibre sur un côte à côte : les deux colonnes finissent à la même hauteur ; dans la colonne la plus courte,
+     la DERNIÈRE zone IMPRIMÉE grandit si c'est une question libre (cadre à dessiner ou lignes : jusqu'à 1,5 fois sa
+     taille, pas plus) ou un tableau de questions (aussi celui que le moteur construit avec des courtes qui se suivent,
+     et le bloc d'automatismes : ses rangées grandissent, sans plafond). Une jumelle d'écran qui la suit n'y fait rien.
+     Les blocs de la question restent dans leur ordre (cinq au plus entre la consigne et la réponse) ;
+   - data-largeur-papier="pleine" sur une figure (figure.td-schema) : le dessin prend toute la largeur de sa colonne. */
+@media print {
+  .td-cote-a-cote[data-proportions-papier="1/2"] { --td-p1: 1fr; --td-p2: 1fr; }
+  .td-cote-a-cote[data-proportions-papier="1/3"] { --td-p1: 1fr; --td-p2: 2fr; }
+  .td-cote-a-cote[data-proportions-papier="2/3"] { --td-p1: 2fr; --td-p2: 1fr; }
+  .td-cote-a-cote[data-proportions-papier="2/5"] { --td-p1: 2fr; --td-p2: 3fr; }
+  .td-cote-a-cote[data-proportions-papier="3/5"] { --td-p1: 3fr; --td-p2: 2fr; }
+  .td-cote-a-cote[data-proportions-papier="1/4"] { --td-p1: 1fr; --td-p2: 3fr; }
+  .td-cote-a-cote[data-proportions-papier="3/4"] { --td-p1: 3fr; --td-p2: 1fr; }
+  .td-cote-a-cote[data-equilibre] { align-items: stretch; }
+  /* seule une colonne qui finit par une zone qui peut grandir devient flexible (ailleurs, les marges fusionnent comme avant) */
+  .td-cote-a-cote[data-equilibre] > .td-col:has(> .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)),
+      > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul))) { display: flex; flex-direction: column; }
+  .td-cote-a-cote[data-equilibre] > .td-col > * { flex: none; }
+  /* la question : une grille qui garde l'ordre de ses blocs (titre | consigne ; jusqu'à cinq blocs ; la réponse, qui
+     prend la hauteur qui reste ; ce qui suit la réponse) */
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) {
+    flex: 1 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto 1fr auto; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) > * { grid-column: 1 / -1; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) > .td-q-titre { grid-column: 1; grid-row: 1; float: none; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) > .td-q-titre + .td-consigne { grid-column: 2; grid-row: 1; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) > .td-reponse { grid-row: 7; display: flex; flex-direction: column; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) > .td-reponse ~ * { grid-row: 8; }
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) .td-reponse > .td-bloc-champ { flex: 1 1 auto; display: flex; flex-direction: column; }
+  /* plafond (chef d'orchestre, 2/12) : 1,5 fois la taille écrite ; au-delà, le blanc reste et l'outil le signale */
+  .td-cote-a-cote[data-equilibre] > .td-col > .td-q[data-type="libre"]:not(.td-courte-ligne):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) textarea.td-libre {
+    flex: 1 1 auto; height: auto !important; min-height: var(--td-cadre-h, calc(var(--td-lignes, 2) * 7mm));
+    max-height: calc(1.5 * var(--td-cadre-h, calc(var(--td-lignes, 2) * 7mm))); }
+  /* un tableau de questions (ou le bloc d'automatismes) : ses rangées grandissent (cases de réponse plus hautes) */
+  .td-cote-a-cote[data-equilibre] > .td-col > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .td-cote-a-cote[data-equilibre] > .td-col > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)).td-automatismes > .td-table { flex: 1 1 auto; display: flex; flex-direction: column; margin-bottom: 0; }
+  .td-cote-a-cote[data-equilibre] > .td-col > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) table { flex: 1 1 auto; }
+  /* une figure à la largeur de sa colonne */
+  .td-schema[data-largeur-papier="pleine"] > svg { width: 100% !important; height: auto; margin-left: 0; margin-right: 0; }
+}

@@ -42,7 +42,7 @@ Puis : imprimer (`imprimer-td.py`), **regarder chaque page**, corriger. Les « A
 
 | Moyen | Écriture | Écran | Papier |
 |---|---|---|---|
-| Côte à côte | `<div class="td-cote-a-cote" data-proportions="3/5"><div class="td-col">…</div><div class="td-col">…</div></div>` (proportion du **premier** bloc : `1/2` par défaut, `1/3`, `2/3`, `2/5`, `3/5`, `1/4`, `3/4`) | 1000 px et plus : deux colonnes, élargies jusqu'à 72rem ; le premier bloc reste visible (collant) s'il tient dans la fenêtre (`data-collant="non"` l'empêche). En dessous : une colonne, le premier bloc d'abord | deux colonnes, 6 mm entre elles ; le bloc reste sur une page (`data-coupable` pour le laisser passer d'une page à l'autre) |
+| Côte à côte | `<div class="td-cote-a-cote" data-proportions="3/5"><div class="td-col">…</div><div class="td-col">…</div></div>` (proportion du **premier** bloc : `1/2` par défaut, `1/3`, `2/3`, `2/5`, `3/5`, `1/4`, `3/4` ; depuis le 02/12, sur papier seulement : `data-proportions-papier` (mêmes valeurs), la proportion du papier, l'écran gardant `data-proportions` ; `data-equilibre`, les deux colonnes finissent ensemble, la dernière zone imprimée de la plus courte (cadre, lignes, tableau) grandit, 1,5 fois au plus pour un cadre ou des lignes ; LISEZMOI, « Nouveautés du 02/12 ») | 1000 px et plus : deux colonnes, élargies jusqu'à 72rem ; le premier bloc reste visible (collant) s'il tient dans la fenêtre (`data-collant="non"` l'empêche). En dessous : une colonne, le premier bloc d'abord | deux colonnes, 6 mm entre elles ; le bloc reste sur une page (`data-coupable` pour le laisser passer d'une page à l'autre) |
 | Colonnes | `<div class="td-colonnes" data-colonnes="2">` (2 par défaut, ou 3) autour de petites questions | 1000 px et plus : une grille, de gauche à droite (une question qui grandit ne saute pas de colonne) ; en dessous, une colonne | colonnes de journal : la première colonne, puis la deuxième ; `data-sens="lignes"` : de gauche à droite ; filet entre les colonnes ; entier sur une page (`data-coupable`) |
 | Grille de réponses | `<div class="td-grille-reponses" data-colonnes="4" data-brouillon="2" data-etiquette-papier="non">` autour de questions `courte` | des cartes en grille (640 px et plus) | des cases : numéro et consigne en haut, place pour le calcul (`data-brouillon` lignes de 7 mm), une case fermée pour le résultat, alignées d'une case à l'autre ; un nombre ne se coupe jamais au milieu |
 | Encadré | `<div class="td-encadre" data-genre="retenir">` (aussi `rappel`, `methode`, `attention`, `exemple`) ; un titre à soi : `<p class="td-encadre-titre">L'essentiel 1</p>` ; `data-colonnes="2"` | le titre (« À retenir », « Rappel »…) est un vrai mot, précédé d'un symbole (★ ■ ◆ ▲ →) ; le genre se lit au trait (double, épais, tirets), jamais à la seule couleur | trait noir fin, fond blanc ; entier sur une page, sauf s'il porte un code ou une figure |
@@ -50,7 +50,8 @@ Puis : imprimer (`imprimer-td.py`), **regarder chaque page**, corriger. Les « A
 | Exercice | `<section class="td-exercice"><h3 class="td-exercice-titre">Exercice 1 · …<span class="td-exercice-points">4 points</span></h3>…</section>` | un niveau entre la partie et la question (les questions deviennent des titres de niveau 4) | titre de 12 pt, souligné d'un filet, jamais seul en bas de page |
 | Saut de page | `data-saut="avant"` ou `"apres"` sur n'importe quel bloc | rien | une nouvelle page, voulue |
 | Garder ensemble | `data-ensemble` sur un bloc ; `data-avec-suivant` sur un paragraphe d'introduction | rien | le bloc reste sur une page ; le paragraphe reste avec ce qui le suit |
-| Cadre à dessiner | `data-zone="cadre"` sur une `libre` (avec `data-lignes`) | rien (brouillon) | un cadre vide de `data-lignes` × 7 mm |
+| Cadre à dessiner | `data-zone="cadre"` sur une `libre` (avec `data-lignes`, ou `data-hauteur` et `data-largeur` en mm) | rien (brouillon) | un cadre vide à la taille du dessin attendu |
+| Figure pleine largeur | `data-largeur-papier="pleine"` sur `figure.td-schema` (02/12) | rien | le dessin prend la largeur de sa colonne |
 | Code compact | `data-numeros="non"` sur `pre.td-code` ; `data-compact` | sans numéros de ligne | environ 5 caractères de plus par ligne ; interligne serré (10 pt toujours) |
 | Typographie revue | `data-mise-en-page="2"` sur `<main>` | rien | numéro court « 7 » dans un cadre, consigne en graisse normale et en retrait suspendu, filets fins entre les questions |
 
@@ -92,6 +93,7 @@ Automatique, sans rien écrire :
 - **Réimprimer un code** dans chaque question : un seul code, lu à côté.
 - **Des lignes pour dessiner** : un cadre (`data-zone="cadre"`).
 - **Un TP sur machine avec de grands cadres pour écrire le programme à la main** : sur papier, un TP donne les consignes et la place des réponses courtes ; le code s'écrit sur l'ordinateur (à voir avec l'enseignant·e, `data-support="ecran"` sur la question `code`).
+- **Boucher un trou en gonflant** une marge, un interligne, ou un cadre à dessiner deux fois plus grand que le dessin attendu : on déplace un bloc, on change une proportion.
 - **Croire l'outil vert** : il ne voit ni un déséquilibre, ni une figure trop petite, ni une page laide. Regardez.
 
 ## 6. La liste de contrôle, page rendue sous les yeux
@@ -100,8 +102,8 @@ Imprimer la feuille (`imprimer-td.py`), ouvrir le PDF et le regarder **page par 
 
 - [ ] Chaque question est sur la même page que sa place pour répondre (outil : « sont séparées »).
 - [ ] Aucun titre, aucune phrase d'introduction seul·e en bas de page (outil : « titre orphelin » ; une phrase : `data-avec-suivant`).
-- [ ] **Des pleines pages A4 (C14, 30/11)** : aucune page, la dernière comprise, avec plus de 15 mm de blanc en bas, aucun rectangle vide d'au moins 50 × 20 mm dans la page (outil : la ligne « blancs : » et les « Attention : mise en page, blanc » ; `data-pages-cible` sur `<main>`). Sinon : changer une proportion, mettre la figure ou le code à côté de ses questions, passer deux petites questions en colonnes, `data-coupable` sur un côte à côte trop haut pour la fin de page.
-- [ ] Aucun grand blanc à côté d'une figure, d'un code ou d'une console étroite.
+- [ ] **Des pleines pages A4 (C14, 30/11)** : aucune page, la dernière comprise, avec plus de 15 mm de blanc en bas (outil : la ligne « blancs : » et les « Attention : mise en page, blanc » ; `data-pages-cible` sur `<main>`). Sinon : changer une proportion, mettre la figure ou le code à côté de ses questions, passer deux petites questions en colonnes, `data-coupable` sur un côte à côte trop haut pour la fin de page.
+- [ ] **Une page dense partout (C20, 02/12)** : aucun « trou » signalé, une densité de 80 % au moins (outil : `mesurer-blancs.py --image` les surligne) ; aucun grand blanc à côté d'une figure, d'un code ou d'une console étroite, aucune colonne à moitié vide, aucun vide entre deux blocs, aucun cadre plus grand que le dessin attendu.
 - [ ] Le code est entier sur sa ligne (outil : « trop longue pour sa colonne »), avec ses guides d'indentation.
 - [ ] Chaque place pour répondre a la taille de la réponse écrite à la main (outil : « réponse à l'étroit ») ; un dessin a un cadre.
 - [ ] La hiérarchie se lit en un coup d'œil : partie, exercice, question ; « À retenir » en tête.
