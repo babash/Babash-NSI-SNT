@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/ressource.schema.json",
+  "id": "escape-margouillat-a-parle",
+  "titre": "Le Margouillat a parlé : escape game sur la représentation des données",
+  "accroche": "Un escape game à jouer en classe entière, en groupes, sur les ordinateurs de la salle : chaque groupe a ses valeurs à trouver, et certains verrous ne s'ouvrent qu'avec les morceaux de toute la classe.",
+  "resume": "Escape game en ligne de première NSI sur la représentation des données (écriture binaire et hexadécimale, entiers relatifs, texte, image), en classe entière : un poste par groupe, 50 minutes de jeu dans une séance de 55. Chaque groupe a ses valeurs aux premiers verrous ; d'autres verrous demandent les morceaux de tous. L'enseignant·e prépare et suit la partie sur son écran.",
+  "presentation": "**Les élèves**, par groupes de 2 à 4 sur un poste, ouvrent le lien de la partie, entrent le code et le numéro de leur groupe. La séance commence par une courte activité sur les unités d'information (bits, octets et préfixes) ; la suite se découvre en jouant : lire, convertir et décoder des valeurs écrites en binaire, en hexadécimal, en texte ou en complément à deux. Les élèves doivent avoir les idées eux-mêmes : le jeu ne donne jamais la solution, seulement des indices de plus en plus précis à mesure des essais, et l'entraide entre groupes. Tout est permis pendant le jeu : calculatrice, convertisseurs en ligne, recherche. Les énigmes ne se réduisent pas à une conversion : il faut avoir l'idée et s'organiser.\n**L'enseignant·e** prépare la partie sur son écran (nombre de groupes de 1 à 16, durée du jeu de 20 à 60 minutes, 50 par défaut, lien en direct entre les postes ou sans réseau) et donne le code aux groupes. Pendant la partie, il ou elle suit l'avancement par numéro de groupe, sans classement, valide à la main l'étape d'un poste en panne, retire un groupe, ajoute du temps ou met en pause. Un poste rechargé reprend où il en était. L'écran de l'enseignant·e peut aussi se projeter, sans les numéros de groupe, au moment que le mode d'emploi indique.\n**Pour la préparer** : rien à installer, pas de compte ; un ordinateur par groupe avec un navigateur dont l'inspecteur n'est pas bloqué, et un ordinateur pour l'écran de l'enseignant·e. Deux essais à faire avant la séance, sur un poste de la salle : l'inspecteur du navigateur, et le lien en direct entre deux postes (le réseau de l'établissement peut le bloquer). Le mode d'emploi donne le déroulé, le minutage et les essais à faire, dont une démonstration seul·e dans plusieurs onglets.",
+  "objectif": "Convertir entre les bases 2, 10 et 16, lire un entier relatif en complément à deux, décoder un texte en ASCII et en UTF-8, lire une image et une couleur écrites en hexadécimal, et s'organiser en équipe pour assembler les morceaux de toute la classe.",
+  "criteres_reussite": [
+    "Je sais convertir un nombre entre le binaire, le décimal et l'hexadécimal.",
+    "Je sais lire un entier relatif écrit sur un octet en complément à deux.",
+    "Je sais décoder un texte écrit en octets, en ASCII et en UTF-8.",
+    "Je sais lire une couleur et une image écrites en hexadécimal.",
+    "Je sais répartir le travail dans mon groupe et mettre en commun les résultats de la classe."
+  ],
+  "duree": "1 séance de 55 minutes (50 minutes de jeu)",
+  "enseignements": [
+    "nsi"
+  ],
+  "niveaux": [
+    "premiere"
+  ],
+  "programme": [
+    "nsi-1re-2019.types-de-base.entiers-base-b",
+    "nsi-1re-2019.types-de-base.entiers-relatifs",
+    "nsi-1re-2019.types-de-base.texte"
+  ],
+  "types": [
+    "jeu"
+  ],
+  "usages": [
+    "en-ligne",
+    "en-groupe",
+    "ordinateur",
+    "a-projeter",
+    "sans-installation"
+  ],
+  "origine": "ma-creation",
+  "auteurs": [
+    {
+      "nom": "Babash - NSI Tani Malandi",
+      "role": "conception et développement, avec l'aide de l'IA (Claude)"
+    }
+  ],
+  "licence": "MIT pour le code, CC BY-SA 4.0 pour les contenus",
+  "credits": "Babash - NSI Tani Malandi ; conçu avec l'aide de l'IA (Claude Code). Client temps réel de Supabase et qrcode-generator de Kazuhiko Arase, sous licence MIT ; polices Atkinson Hyperlegible, JetBrains Mono, Anton et VT323 sous licence SIL OFL 1.1.",
+  "notions": {
+    "travaillees": [
+      "donnees.binaire",
+      "donnees.entiers-relatifs",
+      "donnees.texte",
+      "donnees.image.pixel",
+      "donnees.image.couleur"
+    ]
+  },
+  "mots_cles": [
+    "escape game",
+    "binaire",
+    "hexadécimal",
+    "complément à deux",
+    "ASCII",
+    "UTF-8",
+    "octet",
+    "bits, octets et préfixes",
+    "classe entière",
+    "jeu en groupe",
+    "inspecteur du navigateur"
+  ],
+  "liees": [
+    {
+      "ressource": "binaire-hexadecimal-logique-premiere",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "quizznsi-binaire",
+      "relation": "voir-aussi"
+    }
+  ],
+  "donnees_eleves": {
+    "collecte": false,
+    "detail": "Rien n'est enregistré en ligne (aucune table). Pendant la partie, un canal temps réel transmet seulement, de chaque poste, un identifiant tiré au hasard à l'ouverture de la page, le numéro du groupe et son avancement (l'étape en cours et les morceaux rendus), et, de l'écran de l'enseignant·e, le chrono, l'avancement de la classe et les empreintes des codes de passage : ni nom, ni pseudo, ni réponse. Sur le poste, l'avancement du groupe (étape, morceaux rendus, saisies en cours, indices ouverts) et le dernier code et numéro de groupe sont gardés pour reprendre après un rechargement ou une coupure, puis effacés au premier chargement après 12 heures ; sur l'écran de l'enseignant·e, l'état de la partie est gardé 6 heures, ou jusqu'à « Nouvelle partie »."
+  },
+  "statut": "prete",
+  "dates": {
+    "ajout": "2026-12-02",
+    "modification": "2026-12-02"
+  },
+  "notes": [
+    {
+      "date": "2026-12-02",
+      "texte": "Fiche écrite par le Bibliothécaire (T245) d'après le dépôt babash/escape-nsi, branche main, commit 71d11dc, et non d'après le brouillon de l'Atelier (T228). Le lien en direct entre les postes n'a pas été essayé avec le vrai service (binaire/LISEZMOI.md, « Le lien en direct : l'essai réel ») : à essayer par l'enseignant avant la première classe."
+    }
+  ],
+  "documents": [
+    {
+      "role": "page",
+      "titre": "Le jeu : la page des groupes (le code de la partie est demandé)",
+      "url": "https://babash.github.io/escape-nsi/binaire/",
+      "principal": true,
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "espace-professeur",
+      "titre": "L'écran de l'enseignant·e : préparer et suivre la partie",
+      "url": "https://babash.github.io/escape-nsi/binaire/enseignant.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "code-source",
+      "titre": "Mode d'emploi pour l'enseignant·e (LISEZMOI du jeu, sur GitHub)",
+      "url": "https://github.com/babash/escape-nsi/blob/main/binaire/LISEZMOI.md",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "code-source",
+      "titre": "Code source sur GitHub (dépôt escape-nsi)",
+      "url": "https://github.com/babash/escape-nsi",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    }
+  ]
+}
