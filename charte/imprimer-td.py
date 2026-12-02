@@ -52,6 +52,10 @@ Le script :
    page, la position et ce qui le borde, et pour un nombre de pages différent de data-pages-cible="N" (sur <main>) ;
    « Remarque » pour un petit blanc dans un cadre un peu plus large que son contenu. Une ligne « blancs : » résume
    chaque feuille.
+   Avec --image DOSSIER (T261) : chaque page de la feuille, les trous surlignés en rouge et numérotés comme les
+   alertes (les mêmes mesures que la ligne « blancs : », faites sur le PDF de contrôle ; mesurer-blancs.py --image,
+   lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 2 à 6
+   points de densité de moins, mesuré le 2/12 sur les feuilles des arbres).
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util
@@ -298,6 +302,11 @@ def main():
     dossier = sys.argv[sys.argv.index('--polices') + 1] if '--polices' in sys.argv else None
     if dossier in args:
         args.remove(dossier)
+    global IMAGE
+    if '--image' in sys.argv:
+        IMAGE = sys.argv[sys.argv.index('--image') + 1]
+        if IMAGE in args:
+            args.remove(IMAGE)
     if len(args) < 2 or not args[-1].endswith('.pdf'):
         sys.exit(__doc__)
     urls, sortie = args[:-1], args[-1]
@@ -331,14 +340,14 @@ def main():
 
 # T123e : les réponses à l'étroit sur papier. Pour chaque « courte » et chaque « libre » à data-lignes="1" imprimées :
 # la place pour écrire (case d'un tableau de questions, moins l'étiquette si elle est sur la ligne ; rangée ; ligne
-# pleine) et la réponse modèle (variante acceptée la plus longue ; pour une « libre », sa jumelle d'écran ou sa
+# pleine) et la réponse modèle (la première réponse permise, T261 ; pour une « libre », sa jumelle d'écran ou sa
 # correction), à 2,5 mm par caractère écrit à la main. Le moteur règle les tableaux et les rangées ; une ligne
 # pleine trop courte se règle dans la page (data-lignes="2" sur une « libre »).
 ETROIT = r"""async () => {
   const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
   const mm = px => Math.round(px * 25.4 / 96 * 10) / 10, norm = s => (s || '').replace(/\s+/g, ' ').trim();
   const vis = e => !!(e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
-  const longue = s => (s || '').split('|').map(x => x.trim()).reduce((a, b) => b.length > a.length ? b : a, '');
+  const longue = s => (s || '').split('|')[0].trim();      // la première réponse permise (T261)
   function modele(so) {
     if (!so) return '';
     if (so.dataset.type === 'courte') return longue(so.dataset.reponse);
@@ -397,6 +406,10 @@ REPERES_POSER = r"""() => {
   // (:not(#td-mep-x) : la plus forte spécificité, devant les règles d'impression en !important)
   st.textContent += ' :is(textarea, input.td-champ, .td-trou, .td-editeur, td.td-vide, .td-cadre, .td-depart-papier):not(#td-mep-x)'
     + ' { background: #999 !important; }';
+  // T261 : la boîte d'un dessin (svg) est grisée aussi : le blanc entre ses cases ou ses branches n'est pas un trou, même
+  // pour un dessin tout en traits droits (arbre de dossiers à cases rectangulaires), que mesurer-blancs.py seul ne
+  // reconnaît pas ; le blanc AUTOUR du dessin (une figure étroite dans une colonne large) reste un trou
+  st.textContent += ' .td :is(.td-schema, .td-q, .td-col, .td-encadre, .td-automatismes, p) svg:not(.td-qr svg):not(#td-mep-x) { background: #ddd !important; }';
   document.head.appendChild(st);
   let k = 0; const liste = [];
   const libre = e => getComputedStyle(e, '::after').content === 'none';
@@ -434,6 +447,9 @@ REPERES_RETIRER = r"""() => { document.querySelectorAll('[data-td-mep]').forEach
   const st = document.getElementById('td-mep-style'); if (st) st.remove(); }"""
 
 
+IMAGE = None      # --image DOSSIER (T261) : les images des trous, écrites à partir du PDF de contrôle
+
+
 def pages_des_reperes(pdf):
     """{code: page} des repères dans un PDF (pdftotext -bbox)."""
     x = subprocess.run(['pdftotext', '-bbox', pdf, '-'], capture_output=True, text=True).stdout
@@ -457,6 +473,10 @@ def defauts_de_page(p, sortie, pages, cible=None):
         p.pdf(path=tmp, format='A4', print_background=True, prefer_css_page_size=True)
         pg = pages_des_reperes(tmp)
         mesures = blancs.mesurer(tmp)
+        if IMAGE:
+            # T261 : les images des trous, mesurés sur ce PDF de contrôle, surlignés sur la feuille elle-même
+            blancs.surligner(sortie, mesures, IMAGE)
+            print(f'  images des trous : {IMAGE}/')
     finally:
         p.evaluate(REPERES_RETIRER)
         if os.path.exists(tmp):
