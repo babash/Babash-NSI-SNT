@@ -26,8 +26,11 @@ Le moteur ne décide plus seul. Il donne des **moyens** ; l'Atelier **regarde la
 ```
 Le bloc est…
 ├─ un code de 35 caractères ou moins (ou 44, 49, 57)  → côte à côte : le code | ses questions   (data-proportions 1/2, 3/5, 2/3, 3/4)
+│                                                        ou la colonne du code à sa largeur : data-largeur-papier="contenu" (T261)
 ├─ un code plus large, ou une console longue           → toute la largeur ; ses questions dessous, en colonnes si elles sont courtes
-├─ une figure étroite (arbre, grille, schéma)          → côte à côte : la figure | le texte et les questions qui la lisent (2/5, 1/3)
+├─ une figure étroite (arbre, grille, schéma)          → côte à côte : la figure | le texte et les questions qui la lisent (2/5, 1/3,
+│                                                        ou la colonne de la figure à sa largeur : data-largeur-papier="contenu")
+├─ deux ou trois petits dessins                        → côte à côte dans une même figure : data-disposition="ligne" (T261)
 ├─ un exemple résolu avant une question nouvelle       → à côté (exemple 2/5 | question) si la question est étroite ; au-dessus sinon
 ├─ 2 à 6 petites questions indépendantes               → td-colonnes (2 ou 3 colonnes)
 ├─ des conversions, des valeurs, des mots à trouver    → td-grille-reponses (cases, place pour le calcul : data-brouillon)
@@ -52,20 +55,31 @@ Puis : imprimer (`imprimer-td.py`), **regarder chaque page**, corriger. Les « A
 | Garder ensemble | `data-ensemble` sur un bloc ; `data-avec-suivant` sur un paragraphe d'introduction | rien | le bloc reste sur une page ; le paragraphe reste avec ce qui le suit |
 | Cadre à dessiner | `data-zone="cadre"` sur une `libre` (avec `data-lignes`, ou `data-hauteur` et `data-largeur` en mm) | rien (brouillon) | un cadre vide à la taille du dessin attendu |
 | Figure pleine largeur | `data-largeur-papier="pleine"` sur `figure.td-schema` (02/12) | rien | le dessin prend la largeur de sa colonne |
-| Code compact | `data-numeros="non"` sur `pre.td-code` ; `data-compact` | sans numéros de ligne | environ 5 caractères de plus par ligne ; interligne serré (10 pt toujours) |
+| Code compact | `data-numeros="non"` sur `pre.td-code` ; `data-compact` | sans numéros de ligne | 3 ou 4 caractères de plus par ligne (tableau ci-dessous) ; `data-compact` : interligne serré, le code est plus court d'environ ZZCOMPACT % (10 pt toujours ; sans effet avant le 03/12, corrigé en T261) |
+| Colonne à la largeur de son contenu (T261) | `data-largeur-papier="contenu"` sur **l'un** des deux `div.td-col` d'un côte à côte (pas avec `data-proportions-papier`) | rien (l'écran garde `data-proportions`) | la colonne prend la largeur de son plus large cadre (code, code à trous, console) ou dessin (svg à `width` en px, cadre à `data-largeur`) ; l'autre colonne prend le reste. Calculée par le moteur, la même dans `verifier-td.py` ; 30 mm au moins, 50 mm au moins pour l'autre colonne |
+| Cadre à sa largeur (T261) | `data-largeur-papier="contenu"` sur `pre.td-code` (aussi code à trous) ou sur une console | rien | le cadre s'arrête à sa plus longue ligne (au lieu de toute la largeur de sa colonne) |
+| Dessins en ligne (T261) | `data-disposition="ligne"` sur une `figure.td-schema` à plusieurs `svg` | côte à côte, centrés, alignés en bas ; à la ligne s'ils ne tiennent pas | idem (sans lui, dans une colonne, ils s'empilent) |
+| Mot insécable (T261) | `<span class="td-insecable">ci-contre</span>` | le mot ne se coupe pas à son trait d'union | idem |
 | Typographie revue | `data-mise-en-page="2"` sur `<main>` | rien | numéro court « 7 » dans un cadre, consigne en graisse normale et en retrait suspendu, filets fins entre les questions |
 
 Automatique, sans rien écrire :
 - une question placée dans des colonnes ou une grille n'entre pas dans le tableau automatique « N° | Consigne | Réponse » ; dans un côte à côte, les questions courtes qui se suivent forment ce tableau à la largeur de leur colonne (depuis le 30/11, T177) ; dans les trois cas, une question ne se coupe plus elle-même en deux (code | réponse) : l'Atelier a choisi sa place ;
 - une `courte` dont la réponse modèle dépasse une ligne pleine reçoit deux lignes d'écriture, ou plus (`data-lignes="2"` le demande aussi) ;
 - la numérotation suit l'ordre de la page : c'est l'ordre de lecture à l'écran, sur papier, au clavier et au lecteur d'écran.
+- « ? », « ! », « : », « ; » et « » » ne commencent jamais une ligne, « « » n'en finit jamais une : le moteur pose une espace insécable à l'affichage (T261), sauf dans le code. Inutile d'écrire `&nbsp;` dans la page ;
+- dans un tableau de questions, le « ★ » d'une question bonus est à droite de son numéro (T261 ; avant, dessous : la rangée doublait) ;
+- la place pour écrire une réponse courte suit sa **première** réponse permise (T261 ; avant, la plus longue des variantes acceptées) : écrire la réponse attendue en premier dans `data-reponse`.
 
 ### Combien de caractères de code tiennent dans une colonne (papier, 10 pt)
 
-| Colonne | toute la largeur | 3/4 | 2/3 | 3/5 | 1/2 | 2/5 | 1/3 |
-|---|---|---|---|---|---|---|---|
-| avec numéros de ligne | 80 | 57 | 49 | 44 | 35 | 27 | 21 |
-| `data-numeros="non"` | 85 | 61 | 54 | 49 | 40 | 32 | 26 |
+Tableau écrit par `python3 -I charte/verifier-td.py --capacites` (les constantes du contrôle des lignes) ; `charte/tester-moteur.py` (essai 11) imprime une ligne de chaque longueur dans le navigateur : elle tient sur une rangée, et une ligne de 2 caractères de plus passe à la ligne. Revu le 03/12 (T261) : le cadre d'un code sans numéros fait 7 mm, et non 4 ; une ligne de 40 caractères sans numéros se coupait donc dans une colonne 1/2, où le tableau en annonçait 40.
+
+| Colonne | toute la largeur | 3/4 | 2/3 | 3/5 | 1/2 | 2/5 | 1/3 | 1/4 |
+|---|---|---|---|---|---|---|---|---|
+| avec numéros de ligne | 80 | 57 | 49 | 44 | 35 | 27 | 21 | 14 |
+| sans numéros (`data-numeros="non"`, texte, une seule ligne) | 80 | 60 | 53 | 47 | 39 | 30 | 25 | 17 |
+
+Sans numéros : `data-numeros="non"`, un texte (`data-langage="texte"`) ou un code d'une seule ligne. Toute la largeur : 80 caractères au plus (règle du code affiché), même si un ou quatre de plus tiendraient. Pas de proportion intermédiaire (11/20…) : une colonne à la largeur de son code (`data-largeur-papier="contenu"`) donne la largeur juste.
 
 `verifier-td.py` refuse une ligne de code ou de console trop longue pour sa colonne (elle passerait à la ligne) ; `imprimer-td.py` la mesure aussi dans le PDF.
 
@@ -94,6 +108,7 @@ Automatique, sans rien écrire :
 - **Des lignes pour dessiner** : un cadre (`data-zone="cadre"`).
 - **Un TP sur machine avec de grands cadres pour écrire le programme à la main** : sur papier, un TP donne les consignes et la place des réponses courtes ; le code s'écrit sur l'ordinateur (à voir avec l'enseignant·e, `data-support="ecran"` sur la question `code`).
 - **Boucher un trou en gonflant** une marge, un interligne, ou un cadre à dessiner deux fois plus grand que le dessin attendu : on déplace un bloc, on change une proportion.
+- **Croire qu'un cadre plus étroit remplit la page** : `data-largeur-papier="contenu"` libère de la largeur, il ne la remplit pas. La place gagnée va à l'autre colonne ; si c'est elle la plus haute, le côte à côte raccourcit, sinon le blanc change seulement de place (essai sur la feuille 3 des arbres, LISEZMOI, « Nouveautés du 03/12 »). Mettre à côté ce qui se lit avec (la figure à côté de son exemple, une question courte à côté de son code).
 - **Croire l'outil vert** : il ne voit ni un déséquilibre, ni une figure trop petite, ni une page laide. Regardez.
 
 ## 6. La liste de contrôle, page rendue sous les yeux
