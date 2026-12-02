@@ -808,10 +808,15 @@ textarea.td-libre { width: 100%; resize: vertical; }
    L'ordre de lecture est TOUJOURS celui de la page (DOM) : au clavier, au lecteur d'écran, sur téléphone
    (une colonne) et dans la numérotation des questions. */
 
+/* un mot à trait d'union qui ne se coupe pas (« ci-contre ») : <span class="td-insecable">ci-contre</span> (T261) */
+.td .td-insecable { white-space: nowrap; }
+
 /* ── Côte à côte ── */
 .td-cote-a-cote { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; margin: .4rem 0 .6rem; align-items: start; }
 .td-cote-a-cote > .td-col { min-width: 0; }
 .td-cote-a-cote > .td-col > :first-child { margin-top: 0; }
+/* 1/2 (le défaut) est écrit : sans lui, un côte à côte imbriqué héritait des proportions de son parent (T261) */
+.td-cote-a-cote:not([data-proportions]), .td-cote-a-cote[data-proportions="1/2"] { --td-p1: 1fr; --td-p2: 1fr; }
 .td-cote-a-cote[data-proportions="1/3"] { --td-p1: 1fr; --td-p2: 2fr; }
 .td-cote-a-cote[data-proportions="2/3"] { --td-p1: 2fr; --td-p2: 1fr; }
 .td-cote-a-cote[data-proportions="2/5"] { --td-p1: 2fr; --td-p2: 3fr; }
@@ -1008,7 +1013,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td [data-ensemble] { break-inside: avoid; }
   .td [data-avec-suivant] { break-after: avoid; }
   /* code compact : interligne serré (10 pt toujours) */
-  .td pre.td-code[data-compact] { line-height: 1.18; }
+  /* T261 : la variable aussi (les lignes et les bandes d'indentation en dépendent : sans elle, le gain était nul) */
+  .td pre.td-code[data-compact] { --td-interligne-code: 1.18; line-height: 1.18; }
   /* une réponse courte plus longue que sa ligne : deux lignes (ou plus) d'écriture de 7 mm (T140) */
   .td-q.td-courte-multi .td-ligne-champ { align-items: flex-start; flex-wrap: nowrap; }
   .td-q.td-courte-multi .td-ligne-champ > label { line-height: 7mm; white-space: nowrap; }
@@ -1067,6 +1073,11 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 .td-auto-actions { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: .55rem .7rem .6rem; }
 .td-auto-etat { margin: 0; font-weight: 700; }
 .td-auto-etat:empty { display: none; }
+/* T261 : sous 560 px, un titre chargé (« ★ bonus », « À ton tour », « non corrigée en ligne ») prend toute sa rangée et la
+   consigne passe dessous (avant : la consigne, serrée à côté du titre, débordait du bloc et la page défilait) */
+@media screen and (max-width: 559.98px) {
+  .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
+}
 /* à partir de 560 px : la consigne et la case sur une même rangée */
 @media screen and (min-width: 560px) {
   .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
@@ -1086,6 +1097,13 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: static; width: auto; height: auto; clip: auto; }
   /* tableau « N° | Consigne | Réponse » dans une colonne étroite (côte à côte) : un numéro plus étroit */
   .td table.td-groupe.td-groupe-etroit .td-groupe-n { width: 10mm; padding-left: .8mm; padding-right: .8mm; }
+  /* T261 : le « ★ » d'une question bonus reste sur la rangée de son numéro (avant : dessous, la rangée doublait de
+     hauteur) ; la colonne des numéros s'élargit d'autant, dans un tableau qui a une question bonus seulement */
+  .td table.td-groupe th.td-groupe-n:has(> .td-groupe-bonus) { white-space: nowrap; }
+  .td table.td-groupe .td-groupe-bonus { margin-left: .8mm; }
+  .td table.td-groupe:has(.td-groupe-bonus) .td-groupe-n { width: var(--td-groupe-n-bonus, 20mm); }
+  .td table.td-groupe.td-groupe-2:has(.td-groupe-bonus) .td-groupe-n,
+  .td table.td-groupe.td-groupe-etroit:has(.td-groupe-bonus) .td-groupe-n { width: var(--td-groupe-n-bonus, 15mm); }
 
   /* « Je sais… » : de vraies cases vides, à cocher au stylo (et non des carrés noirs pleins) */
   .td-criteres { list-style: none; }
@@ -1101,6 +1119,12 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 /* une figure seule dans sa colonne (côte à côte) : centrée dans la colonne */
 .td-cote-a-cote > .td-col > figure.td-schema { text-align: center; }
 .td-cote-a-cote > .td-col > figure.td-schema > svg { display: block; margin-left: auto; margin-right: auto; }
+/* T261 : data-disposition="ligne" sur une figure à plusieurs dessins : côte à côte, centrés, alignés en bas, à la ligne
+   s'ils ne tiennent pas (la légende dessous) ; sans lui, dans une colonne, ils s'empilent (comme avant) */
+.td .td-schema[data-disposition="ligne"] { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .4rem 1rem; }
+.td .td-schema[data-disposition="ligne"] > svg { display: block; margin: 0; flex: 0 1 auto; min-width: 0; }
+.td .td-schema[data-disposition="ligne"] > figcaption { flex: 1 1 100%; }
+@media print { .td .td-schema[data-disposition="ligne"] { gap: 1mm 4mm; } }
 
 /* commentaire de fin de ligne au-dessus de sa ligne, sur téléphone seulement (T177, R23) ; jamais sur papier */
 .td-l.td-l-com { display: none; }
@@ -1178,6 +1202,10 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
    toute la largeur (la zone de réponse monte à droite du code) ; data-cote-reponse="dessous" : la réponse sous tout */
 @media print {
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > pre.td-code { grid-column: 1 / 3; grid-row: 2; }
+  /* T261 : le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend tout le reste (avant : le code
+     sur la moitié de la largeur, quelle que soit sa longueur, et un vide à sa droite dans son cadre) */
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) { grid-template-columns: auto minmax(0, max-content) minmax(60mm, 1fr); }
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > pre.td-code { width: max-content; min-width: 35mm; max-width: 100%; }
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 3; grid-row: 2; margin: 0; align-self: start; }
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-erreur-bloc { grid-column: 1 / -1; grid-row: 3; margin: .6mm 0 0; }
   .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 1 / -1; grid-row: 4; margin: .6mm 0 0; }
@@ -1233,4 +1261,9 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-cote-a-cote[data-equilibre] > .td-col > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) table { flex: 1 1 auto; }
   /* une figure à la largeur de sa colonne */
   .td-schema[data-largeur-papier="pleine"] > svg { width: 100% !important; height: auto; margin-left: 0; margin-right: 0; }
+  /* T261 : data-largeur-papier="contenu" sur un div.td-col : la colonne à la largeur de son plus large cadre ou dessin,
+     calculée par le moteur (largeursContenu, la même règle que verifier-td.py) ; l'autre colonne prend le reste */
+  .td-cote-a-cote.td-largeur-contenu { grid-template-columns: var(--td-cols-papier); }
+  /* data-largeur-papier="contenu" sur un cadre (pre.td-code, code à trous, console) : le cadre à la largeur de son contenu */
+  .td pre:is(.td-code, .td-console)[data-largeur-papier="contenu"] { width: max-content; max-width: 100%; }
 }
