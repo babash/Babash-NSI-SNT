@@ -90,11 +90,15 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   Une case à trous, et une réponse courte comparée en code (`data-comparer="code"`), tiennent compte des majuscules :
   un mot que la consigne fait écrire quand il n'y a rien (« écris `rien` », « `aucun` ») y est refusé avec une
   majuscule tant que ni `data-tolerer="casse"` ni ses variantes (« aucun|Aucun ») ne sont déclarées, et une case
-  laissée vide n'est pas lue comme « rien » (T249, T252 : arbres binaires, feuille 1, q6 et q8b).
+  laissée vide n'est pas lue comme « rien » (T249, T252 : arbres binaires, feuille 1, q6 et q8b). Quand les autres
+  cases de la question attendent des noms Python (`stop`, `a`, `i`, `cube`), les variantes se déclarent dans la case
+  (`[[aucun|Aucun|AUCUN|…]]`), et non par `data-tolerer="casse"`, qui ferait accepter `Stop` ou `A` (T253, T254 :
+  exercices sur les fonctions de première, q1 et q2 ; Golden Sac, feuille 2, q4, où `none` reste refusé).
   `nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py` (T249) cherche ce défaut
   dans toutes les pages de TD quand le mot suit le verbe (« écris `aucun` ») ; il ne voit ni « écris ses variables
   locales (`aucune` s'il n'y en a pas) », ni une réponse « rien » qu'aucune consigne n'annonce : chaque soupçon est
-  à relire, et ces deux cas se cherchent à la main.
+  à relire, et ces deux cas se cherchent à la main. Le 2 décembre 2026, après T254, il ne trouve plus aucun défaut
+  (132 pages).
   `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
