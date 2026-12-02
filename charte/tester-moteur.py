@@ -28,9 +28,17 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    options sur deux colonnes (ou quatre), jamais trois puis une ; les cases de « Je sais… » sont vides et à
    bord noir ; le cadre de dessin a la taille déclarée ; les lignes d'écriture sont des couches pleines (pas de
    dégradé répété) ; « À retenir » est imprimé.
+11. T261 (remplir la page imprimée, C20) : le tableau des capacités des colonnes (verifier-td.py --capacites) essayé
+   dans le navigateur ; une colonne à la largeur de son contenu (data-largeur-papier="contenu") : la même largeur dans le
+   moteur, dans verifier-td.py et à l'impression, sans ligne coupée, et la même largeur de chaque cadre et dessin dans
+   le moteur et verifier-td.py sur toutes les pages de TD du dépôt ; un cadre de code à sa largeur ; un côte à côte
+   imbriqué sans data-proportions en 1/2 ; deux dessins en ligne (papier, 1440 et 320 px) ; data-compact ; « ★ » sur la
+   rangée du numéro ; data-erreur="dessous" ; la réponse modèle (la première) ; les espaces insécables (jamais dans le
+   code) ; à 320 px, une question « ★ bonus » et « À ton tour » sans débordement ; ce que verifier-td.py refuse.
 Code de sortie : 0 si tout est conforme.
 """
 import functools
+import importlib.util
 import http.server
 import os
 import subprocess
@@ -146,6 +154,146 @@ CAS = [
     ('essais', 'e12', ['Mammifères', 'les Mammifères', 'les mammifères', 'la Mammifères', "l'Mammifères", 'groupe : Mammifères', 'le groupe : Mammifères'],
      ['les Oiseaux', 'lesMammifères', 'Oiseaux', 's Mammifères', 'les Mammifères et les Oiseaux']),
 ]
+
+
+def verificateur():
+    """charte/verifier-td.py, importé (son nom a un tiret) : ses constantes et sa règle de largeur, à comparer au moteur."""
+    spec = importlib.util.spec_from_file_location('verifier_td', os.path.join(RACINE, 'charte', 'verifier-td.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def lire(v, html):
+    lu = v.Lecteur()
+    lu.feed(html)
+    return lu
+
+
+def essais_t261(p, base, pages):
+    """T261 : remplir la page imprimée (critique C20). Chaque nouveauté du LISEZMOI et de MISE-EN-PAGE.md, essayée."""
+    print('11. T261 : colonne et cadre à la largeur du contenu, capacités des colonnes, 1/2 imbriqué, ★ sur la rangée du '
+          'numéro, réponse modèle, espaces insécables, data-compact, figures en ligne, data-erreur="dessous", outils')
+    v = verificateur()
+    nbsp = chr(0xA0)
+    # 11a. le tableau des capacités (verifier-td.py --capacites, recopié dans MISE-EN-PAGE.md) : dans le navigateur, une
+    # ligne de cette longueur tient sur une rangée, et une ligne de 2 caractères de plus passe à la ligne
+    cas = []
+    for prop, pp in [(None, None)] + list(v.PROPORTIONS.items()):
+        w = v.PAGE_MM if pp is None else (v.PAGE_MM - v.ECART_MM) * pp[0] / sum(pp)
+        for num in (True, False):
+            cas.append((prop, num, min(int((w - (v.CADRE_NUM_MM if num else v.CADRE_MM)) / v.MM_CAR), 80)))
+    source = open(os.path.join(RACINE, 'charte', 'essais', 'moteur.html'), encoding='utf-8').read()
+    tete = source[:source.index('<h2 class="td-partie">')]
+    corps = ''
+    for k, (prop, num, cap) in enumerate(cas):
+        lignes = ['x = ' + '7' * (cap - 4), 'y = ' + '7' * (cap - 2), 'z']
+        pre = f'<pre class="td-code" id="cap{k}"{"" if num else " data-numeros=\"non\""}>\n' + '\n'.join(lignes) + '</pre>'
+        corps += pre if prop is None else f'<div class="td-cote-a-cote" data-proportions="{prop}"><div class="td-col">{pre}</div><div class="td-col"><p>.</p></div></div>'
+    temoin = os.path.join(RACINE, 'charte', 'essais', '.temoin-capacites.html')
+    open(temoin, 'w', encoding='utf-8').write(tete + corps + '</main></body></html>')
+    try:
+        p.set_viewport_size({'width': 794, 'height': 1123}); p.emulate_media(media='screen')
+        p.goto(base + '/charte/essais/.temoin-capacites.html'); p.wait_for_timeout(300); p.emulate_media(media='print'); p.wait_for_timeout(200)
+        h = p.evaluate("""n => [...Array(n).keys()].map(k => [...document.querySelectorAll('#cap' + k + ' > .td-l')].map(l => l.getBoundingClientRect().height))""", len(cas))
+    finally:
+        os.remove(temoin)
+    for (prop, num, cap), (h1, h2, h3) in zip(cas, h):
+        nom = f'{prop or "toute la largeur"}, {"avec" if num else "sans"} numéros'
+        ok(h1 < 1.5 * h3, f'capacité {nom} : une ligne de {cap} caractères tient sur une rangée ({h1:.0f} px, une rangée : {h3:.0f} px)')
+        if cap < 80:
+            ok(h2 > 1.5 * h3, f'capacité {nom} : une ligne de {cap + 2} caractères passe à la ligne (le tableau n\'est pas trop prudent)')
+
+    # 11b. une colonne à la largeur de son contenu : le moteur, verifier-td.py et l'impression comptent la même largeur
+    p.emulate_media(media='screen'); p.goto(pages['essais']); p.wait_for_timeout(300); p.emulate_media(media='print'); p.wait_for_timeout(200)
+    lu = lire(v, source)
+    noeud = lambda i: next(lu.racine.tous(lambda e: e.attrs.get('id') == i))
+    for cid in ('m1', 'm4'):
+        r = p.evaluate("""id => { const mm = 25.4 / 96, c = document.getElementById(id);
+            const rangs = [...c.querySelectorAll('pre .td-l')].map(l => l.getBoundingClientRect().height);
+            return { calc: c.tdLargeurs, reel: [...c.querySelectorAll(':scope > .td-col')].map(x => x.getBoundingClientRect().width * mm),
+                     rangs: Math.max(...rangs) / Math.min(...rangs) }; }""", cid)
+        py = v.largeurs_contenu(noeud(cid), v.PAGE_MM)
+        ok(r['calc'] and py and all(abs(a - b) < 0.01 for a, b in zip(r['calc'], py)), f'{cid} : la même largeur dans le moteur ({r["calc"]}) et dans verifier-td.py ({py})')
+        ok(r['calc'] and all(abs(a - b) < 0.3 for a, b in zip(r['calc'], r['reel'])), f'{cid} : imprimées, les colonnes ont la largeur calculée ({[round(x, 1) for x in r["reel"]]} mm)')
+        ok(r['rangs'] < 1.4, f'{cid} : aucune ligne de code ou de console ne passe à la ligne dans sa colonne')
+    r = p.evaluate("""() => { const mm = 25.4 / 96, x = document.getElementById('m5'); return [x.getBoundingClientRect().width * mm, x.parentElement.getBoundingClientRect().width * mm]; }""")
+    ok(r[0] < 40 and r[1] > 150, f'm5 : un cadre de code à la largeur de ses lignes ({r[0]:.1f} mm, dans {r[1]:.1f} mm)')
+    # 11c. un côte à côte imbriqué sans data-proportions est en 1/2 (avant : les proportions de son parent)
+    r = p.evaluate("""() => [...document.querySelectorAll('#m7 > .td-col')].map(x => x.getBoundingClientRect().width)""")
+    ok(abs(r[0] - r[1]) < 1, f'm7 (imprimé) : imbriqué dans un 1/3, ses deux colonnes sont égales ({[round(x) for x in r]} px)')
+    # 11d. deux dessins côte à côte (data-disposition="ligne")
+    hauts = lambda: p.evaluate("""() => [...document.querySelectorAll('#m8 > svg')].map(s => { const b = s.getBoundingClientRect(); return [b.top, b.left]; })""")
+    r = hauts()
+    ok(abs(r[0][0] - r[1][0]) < 1 and r[1][1] > r[0][1], f'm8 (imprimé) : les deux dessins côte à côte ({r})')
+    # 11e. data-compact : un interligne serré pour de bon
+    r = p.evaluate("""() => ['m9', 'm10'].map(i => document.getElementById(i).getBoundingClientRect().height)""")
+    ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court ({r[0]:.0f} px contre {r[1]:.0f} px)')
+    # 11f. « ★ » sur la rangée du numéro, dans un tableau de questions (colonne étroite et bloc d'automatismes)
+    r = p.evaluate("""() => [...document.querySelectorAll('table.td-groupe th.td-groupe-n')].filter(t => t.querySelector('.td-groupe-bonus')).map(t => {
+        const a = t.querySelector('.td-q-num').getBoundingClientRect(), b = t.querySelector('.td-groupe-bonus').getBoundingClientRect(); return Math.abs(a.top - b.top) < a.height / 2 && b.left > a.right - 1; })""")
+    ok(len(r) >= 2 and all(r), f'★ d\'une question bonus à droite de son numéro, sur la même rangée ({r})')
+    # 11g. data-erreur="dessous" : le code à la largeur de ses lignes, la zone de réponse prend le reste
+    r = p.evaluate("""() => { const b = s => document.querySelector('#r2 > ' + s).getBoundingClientRect(), q = document.getElementById('r2').getBoundingClientRect();
+        return { code: b('pre.td-code').width / q.width, rep: b('.td-reponse').width / q.width }; }""")
+    ok(r['code'] < 0.4 and r['rep'] > 0.55, f'data-erreur="dessous" : le code étroit à sa largeur, la réponse à côté prend le reste ({r})')
+    # 11h. la réponse modèle d'une courte : la première réponse permise
+    r = p.evaluate("""() => document.querySelector('[data-td]').tdFeuille.questions.find(q => q.id === 'm11').modele""")
+    ok(r == '3', f'm11 : la réponse modèle est la première réponse permise (« {r} »), pas la plus longue')
+    # 11i. espaces insécables à l'affichage, jamais dans le code
+    t = p.evaluate("""() => document.getElementById('m13').textContent""")
+    ok(f'«{nbsp}entre' in t and f'guillemets{nbsp}»' in t and f'phrase{nbsp}«' not in t and f'{nbsp}:' in t and f'question{nbsp}?' in t,
+       f'm13 : espace insécable devant « : », « ? », « » » et après « « » (« {t} »)')
+    ok(p.evaluate("""() => [...document.querySelectorAll('pre, code')].every(x => !x.textContent.includes(String.fromCharCode(0xA0)))"""),
+       'aucune espace insécable posée dans un code')
+    ok(p.evaluate("""() => getComputedStyle(document.getElementById('m14')).whiteSpace""") == 'nowrap', 'td-insecable : le mot ne se coupe pas')
+    p.emulate_media(media='screen')
+    for w in (1440, 320):
+        p.set_viewport_size({'width': w, 'height': 900}); p.wait_for_timeout(200)
+        r = hauts()
+        ok(abs(r[0][0] - r[1][0]) < 1, f'm8 à {w} px : les deux dessins côte à côte')
+        if w == 1440:
+            r = p.evaluate("""() => [...document.querySelectorAll('#m7 > .td-col')].map(x => x.getBoundingClientRect().width)""")
+            ok(abs(r[0] - r[1]) < 1, f'm7 à 1440 px : colonnes égales ({[round(x) for x in r]})')
+    # 11j. à 320 px, une question « ★ bonus » et « À ton tour » d'un bloc d'automatismes : la consigne sous le titre, rien ne déborde
+    r = p.evaluate("""() => { const q = document.getElementById('m11'); return { defile: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        dessous: q.querySelector('.td-consigne').getBoundingClientRect().top >= q.querySelector('.td-q-titre').getBoundingClientRect().bottom - 1,
+        dedans: q.querySelector('.td-consigne').scrollWidth <= q.querySelector('.td-consigne').clientWidth + 1 }; }""")
+    ok(r['defile'] <= 0 and r['dessous'] and r['dedans'], f'm11 à 320 px : la consigne sous le titre, la page ne défile pas ({r})')
+    p.set_viewport_size({'width': 1280, 'height': 900})
+
+    # 11k. toutes les pages de TD du dépôt : la largeur de chaque cadre et dessin, la même dans le moteur et dans verifier-td.py
+    liste = [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . | sort") if l.strip()]
+    ecarts, n = [], 0
+    for u in liste:
+        js = p.evaluate("""async u => window.tdLargeursPapier(new DOMParser().parseFromString(await (await fetch(u)).text(), 'text/html'))""", base + '/' + u)
+        py = [v.largeur_contenu_mm(x) for x in v.candidats_papier(lire(v, open(os.path.join(RACINE, u), encoding='utf-8').read()).racine)]
+        n += len(py)
+        if len(js) != len(py) or any(abs(a - b) > 0.01 for a, b in zip(js, py)):
+            ecarts.append(u)
+    ok(not ecarts, f'{len(liste)} pages, {n} cadres et dessins : la même largeur dans le moteur et dans verifier-td.py ({ecarts[:3]})')
+
+    # 11l. verifier-td.py refuse ce qui est mal écrit
+    def erreurs(corps):
+        return v.controler_mise_en_page(lire(v, '<main class="td">' + corps + '</main>'))
+    code = '<pre class="td-code">x = 1\ny = 2</pre>'
+    e = erreurs(f'<div class="td-cote-a-cote"><div class="td-col" data-largeur-papier="contenu">{code}</div><div class="td-col" data-largeur-papier="contenu">{code}</div></div>')
+    ok(any('les deux colonnes' in x for x in e), 'verifier-td.py : « contenu » sur les deux colonnes est refusé')
+    e = erreurs(f'<div class="td-cote-a-cote" data-proportions-papier="1/3"><div class="td-col" data-largeur-papier="contenu">{code}</div><div class="td-col"></div></div>')
+    ok(any('choisir' in x for x in e), 'verifier-td.py : « contenu » avec data-proportions-papier est refusé')
+    e = erreurs('<div class="td-cote-a-cote"><div class="td-col" data-largeur-papier="contenu"><p>texte</p></div><div class="td-col"></div></div>')
+    ok(any('rien à mesurer' in x for x in e), 'verifier-td.py : « contenu » sur une colonne sans rien de largeur connue est refusé')
+    e = erreurs('<figure class="td-schema" data-largeur-papier="contenu"></figure><figure class="td-schema" data-disposition="colonne"></figure>')
+    ok(len(e) == 2, f'verifier-td.py : data-largeur-papier="contenu" sur une figure et data-disposition inconnu sont refusés ({len(e)})')
+    six = ''.join(f'<p>bloc {k}</p>' for k in range(6))
+    e = erreurs(f'<div class="td-cote-a-cote" data-equilibre><div class="td-col"><p>.</p></div><div class="td-col"><section class="td-q" data-type="libre" id="z1"><p class="td-consigne">C</p>{six}</section></div></div>')
+    ok(any('6 blocs' in x for x in e), 'verifier-td.py : un 6e bloc entre la consigne et la réponse, avec data-equilibre, est signalé')
+    e = erreurs(f'<div class="td-cote-a-cote" data-equilibre><div class="td-col"><p>.</p></div><div class="td-col"><section class="td-q" data-type="libre" id="z1"><p class="td-consigne">C</p>{six[:-12]}</section></div></div>')
+    ok(not e, f'verifier-td.py : cinq blocs, accepté ({e})')
+    # une ligne de 39 caractères sans numéros dans 1/2 : acceptée ; 40 : refusée (le cadre sans numéros fait 7 mm)
+    for n_car, attendu in ((39, True), (40, False)):
+        e = erreurs(f'<div class="td-cote-a-cote"><div class="td-col"><pre class="td-code" data-numeros="non">{"x" * n_car}\ny</pre></div><div class="td-col"></div></div>')
+        ok((not e) == attendu, f'verifier-td.py : {n_car} caractères sans numéros dans 1/2 {"acceptés" if attendu else "refusés"} ({e[:1]})')
 
 
 def main():
@@ -407,6 +555,7 @@ def main():
         p.goto(pages['demo']); p.wait_for_timeout(200)
         avec = p.evaluate("[...document.querySelectorAll('.td-barre-outils button')].map(b => b.textContent)")
         ok('Imprimer la feuille' not in sans and 'Imprimer la feuille' in avec, f'data-papier="non" : pas de bouton « Imprimer la feuille » ({sans}) ; sans l\'attribut, il reste')
+        essais_t261(p, base, pages)
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()

@@ -3,6 +3,7 @@
 
 Usage : python3 -I charte/verifier-td.py chemin/vers/td.html [autre.html…]
         python3 -I charte/verifier-td.py --erreur taxi.py   (le message à copier)
+        python3 -I charte/verifier-td.py --capacites        (caractères de code par colonne, pour MISE-EN-PAGE.md)
 
 Ce qui est contrôlé, question par question (attribut data-type) :
 - sortie   : la sortie réelle du code est celle de pre.td-attendu ;
@@ -34,6 +35,9 @@ Ajouts du 21/11 (mêmes attributs que le moteur) :
 Mise en page déclarée (T140) : td-cote-a-cote (deux div.td-col), data-proportions, data-colonnes,
 data-genre des encadrés, data-saut, section.td-exercice et son titre sont bien écrits ; et, dans une
 colonne, chaque ligne de code tient sur papier (la largeur de la colonne, à 10 pt).
+T261 : data-largeur-papier (« pleine » sur une figure, « contenu » sur une colonne, un cadre de code ou une console),
+une colonne à la largeur de son contenu comptée comme le moteur (largeur_contenu_mm), data-disposition="ligne" sur
+une figure, et cinq blocs au plus entre la consigne et la réponse de la zone que data-equilibre fait grandir.
 
 Ajouts du 21/11, T123c :
 - les tests cachés (script.td-tests) d'une question « code » sont exécutés après chaque correction,
@@ -570,9 +574,10 @@ def largeur_contenu_mm(x):
     return max(len(l) * MM_CAR + bords_mm(l) for l in lignes) + (CADRE_SANS_NUM_MM if sans_num else CADRE_NUM_MM)
 
 
-def largeur_col_contenu_mm(col):
-    """La plus grande largeur connue dans une colonne (ce qui s'imprime : ni correction, ni sortie attendue, ni écran seul)."""
-    w = 0
+def candidats_papier(col):
+    """Les cadres et dessins qui comptent dans une colonne (ce qui s'imprime : ni correction, ni sortie attendue, ni
+    écran seul), dans l'ordre de la page (comme le moteur, candidatsPapier)."""
+    out = []
     cands = col.tous(lambda e: (e.tag == 'pre' and set(e.classes()) & {'td-code', 'td-depart', 'td-console', 'td-sortie-exemple', 'td-erreur'})
                      or e.tag == 'svg' or ('td-q' in e.classes() and e.attrs.get('data-zone') == 'cadre' and 'data-largeur' in e.attrs))
     for x in cands:
@@ -585,8 +590,13 @@ def largeur_col_contenu_mm(col):
         q = next((a for a in anc if 'td-q' in a.classes()), None)
         if 'td-depart' in x.classes() and q is not None and q.attrs.get('data-depart-papier') == 'non':
             continue
-        w = max(w, largeur_contenu_mm(x))
-    return w
+        out.append(x)
+    return out
+
+
+def largeur_col_contenu_mm(col):
+    """La plus grande largeur connue dans une colonne."""
+    return max([largeur_contenu_mm(x) for x in candidats_papier(col)] or [0])
 
 
 def largeurs_contenu(c, place):
@@ -601,7 +611,7 @@ def largeurs_contenu(c, place):
     if not w:
         return None
     place -= ECART_MM
-    w = min(max(math.ceil(w + 1), COL_CONTENU_MIN_MM), place - COL_AUTRE_MIN_MM)
+    w = min(max(math.ceil(w + 1), COL_CONTENU_MIN_MM), place - min(COL_AUTRE_MIN_MM, 0.4 * place))
     return (w, place - w) if k == 0 else (place - w, w)
 
 
@@ -669,6 +679,9 @@ def controler_mise_en_page(lu):
             continue
         err.append(f'data-largeur-papier="{v}" sur {x.tag}.{".".join(x.classes())} : « pleine » sur figure.td-schema ; « contenu » '
                    'sur un div.td-col de côte à côte, un pre.td-code ou une console')
+    for x in r.tous(lambda e: 'data-disposition' in e.attrs):
+        if x.attrs['data-disposition'] != 'ligne' or 'td-schema' not in x.classes():
+            err.append(f'data-disposition="{x.attrs["data-disposition"]}" : seulement « ligne », sur une figure.td-schema à plusieurs dessins')
     # data-equilibre (T250) : la dernière zone qui grandit a cinq blocs au plus entre sa consigne et sa réponse (T261)
     for c in r.tous(lambda e: 'data-equilibre' in e.attrs):
         for col in ([e for e in c.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()] or [c]):
@@ -762,11 +775,14 @@ def controler_mise_en_page(lu):
         if q is not None and 'td-depart' in pre.classes() and q.attrs.get('data-depart-papier') == 'non':
             continue
         # sans numéros de ligne : data-numeros="non", un texte (data-langage="texte") ou une seule ligne (comme le moteur)
-        cap = capacite(pre, not (pre.attrs.get('data-numeros') == 'non' or attribut_herite(pre, 'data-langage', 'python') == 'texte'
-                                 or len(code_de(pre.texte()).rstrip().split('\n')) < 2))
-        for i, l in enumerate(code_de(pre.texte()).rstrip().split('\n'), 1):
-            if len(l.rstrip()) > cap:
-                err.append(f'ligne {i} de code ({len(l.rstrip())} caractères) trop longue pour sa colonne : {cap} au plus sur papier '
+        num = not (pre.attrs.get('data-numeros') == 'non' or attribut_herite(pre, 'data-langage', 'python') == 'texte'
+                   or len(code_de(pre.texte()).rstrip().split('\n')) < 2)
+        place = largeur_mm(pre) - (CADRE_NUM_MM if num else CADRE_MM)
+        for i, l in enumerate(code_de(pre.texte()).rstrip().replace('\t', '    ').split('\n'), 1):
+            # T261 : chaque niveau d'indentation ajoute son filet (0,3 à 0,7 mm) à la largeur des caractères
+            if len(l.rstrip()) * MM_CAR + bords_mm(l) > place:
+                cap = int((place - bords_mm(l)) / MM_CAR)
+                err.append(f'ligne {i} de code ({len(l.rstrip())} caractères) trop longue pour sa colonne : {cap} au plus sur papier, à ce retrait '
                            f'(« {l.strip()[:40]} ») ; élargir la colonne (data-proportions), data-numeros="non", ou couper la ligne')
     # une console (sortie, extrait de terminal) dans une colonne passe à la ligne si elle est trop large : illisible
     for pre in r.tous(lambda x: x.tag == 'pre' and ('td-sortie-exemple' in x.classes() or 'td-console' in x.classes()) and dans(x)):
@@ -785,7 +801,25 @@ def ancetres(n, jusqua):
         a = a.parent
 
 
+def tableau_capacites():
+    """Le tableau « Combien de caractères de code tiennent dans une colonne » de MISE-EN-PAGE.md, écrit par l'outil
+    (les mêmes constantes que le contrôle des lignes ; vérifié dans le navigateur par tester-moteur.py, T261)."""
+    cols = [('toute la largeur', None)] + [(k, v) for k, v in sorted(PROPORTIONS.items(), key=lambda kv: -kv[1][0] / sum(kv[1]))]
+    lignes = ['| Colonne | ' + ' | '.join(c for c, _ in cols) + ' |', '|---' * (len(cols) + 1) + '|']
+    for nom, num in (('avec numéros de ligne', True), ('sans numéros (`data-numeros="non"`, texte, une seule ligne)', False)):
+        cases = []
+        for _, p in cols:
+            w = PAGE_MM if p is None else (PAGE_MM - ECART_MM) * p[0] / sum(p)
+            n = int((w - (CADRE_NUM_MM if num else CADRE_MM)) / MM_CAR)
+            cases.append(str(min(n, 80)))      # 80 caractères au plus par ligne en A4 (CLAUDE.md, § 5), même si davantage tiennent
+        lignes.append(f'| {nom} | ' + ' | '.join(cases) + ' |')
+    return '\n'.join(lignes)
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 2 and sys.argv[1] == '--capacites':
+        print(tableau_capacites())
+        sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == '--erreur':
         # le message à copier dans pre.td-erreur, au format du moteur
         rc, out, err = lancer(open(sys.argv[2], encoding='utf-8').read(), os.path.basename(sys.argv[2]))

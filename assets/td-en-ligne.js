@@ -1422,7 +1422,7 @@
     // largeur du code sur papier (chaque case compte pour sa largeur) : code étroit = réponse à côté
     commentairesAuDessus(pre);
     structurerLignes(pre, texte);
-    this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array((parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) : largeurCommune) + 6).join('x') : m; }).join(''); }).join('\n');
+    this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array(largeurDe(m) + 4).join('x') : m; }).join(''); }).join('\n');
     this.mettreDeCote();
   };
   /* cases liées (T140b, Critique T150 ; retour du Gardien 45). Dans une question à trous qui donne sa sortie attendue
@@ -2116,7 +2116,8 @@
      dont l'attribut width est un nombre de px, un cadre à dessiner à data-largeur en mm) ; l'autre colonne prend le
      reste. La largeur est CALCULÉE à partir du texte, avant le montage, par la même règle que verifier-td.py
      (largeur_contenu_mm) : le moteur (place des réponses), l'outil (longueur des lignes de code) et l'impression
-     comptent la même largeur. Bornes : 30 mm au moins, et 50 mm au moins pour l'autre colonne. L'écran ne change pas
+     comptent la même largeur. Bornes : 30 mm au moins, et 50 mm au moins pour l'autre colonne (40 % de la place dans une colonne
+     étroite : un côte à côte imbriqué). L'écran ne change pas
      (il garde data-proportions). Mesures (papier, 10 pt) : un caractère de code 2,117 mm ; le cadre d'un code 14,3 mm
      avec ses numéros de ligne, 7 mm sans ; d'une console 6 mm ; une case 12 mm au moins, plus 1,2 mm de marges ; les
      filets d'indentation. Vérifié sur les 131 pages de TD du dépôt (2/12) : la largeur calculée n'est jamais sous la
@@ -2170,15 +2171,15 @@
   function bordsMm(l) { var n = Math.floor(decalage(l) / 4), b = 0; for (var j = 0; j < n; j++) b += BORDS_IND[j % 4]; return b * PX_MM; }
   // ce qui compte dans une colonne : ce qui s'imprime (ni correction, ni sortie attendue, ni écran seul, ni choix)
   var HORS_PAPIER = '.td-correction, .td-attendu, .td-options, [data-support="ecran"], .td-ecran-seul, [hidden], template, script, .td-aide';
-  function largeurColContenuMm(col) {
-    var w = 0;
-    col.querySelectorAll('pre.td-code, pre.td-depart, pre.td-console, pre.td-sortie-exemple, pre.td-erreur, svg, .td-q[data-zone="cadre"][data-largeur]').forEach(function (x) {
-      if (x.closest(HORS_PAPIER) || x.parentElement.closest('svg, pre')) return;
+  function candidatsPapier(col) {
+    return Array.prototype.filter.call(col.querySelectorAll('pre.td-code, pre.td-depart, pre.td-console, pre.td-sortie-exemple, pre.td-erreur, svg, .td-q[data-zone="cadre"][data-largeur]'), function (x) {
+      if (x.closest(HORS_PAPIER) || x.parentElement.closest('svg, pre')) return false;
       var q = x.closest('.td-q');
-      if (x.matches('pre.td-depart') && q && q.getAttribute('data-depart-papier') === 'non') return;
-      w = Math.max(w, largeurContenuMm(x));
+      return !(x.matches('pre.td-depart') && q && q.getAttribute('data-depart-papier') === 'non');
     });
-    return w;
+  }
+  function largeurColContenuMm(col) {
+    return candidatsPapier(col).reduce(function (w, x) { return Math.max(w, largeurContenuMm(x)); }, 0);
   }
   Feuille.prototype.largeursContenu = function () {
     // le texte de chaque cadre avant le montage (numéros de ligne, cases) : la largeur se calcule sur la source
@@ -2191,7 +2192,8 @@
       var w = largeurColContenuMm(cols[k]);
       if (!w) { if (window.console) console.warn('data-largeur-papier="contenu" : rien de largeur connue dans la colonne', cols[k]); return; }
       var place = largeurPapierMm(c) - ECART_COL_MM;
-      w = Math.min(Math.max(Math.ceil(w + 1), COL_CONTENU_MIN_MM), place - COL_AUTRE_MIN_MM);
+      // l'autre colonne garde 50 mm, ou 40 % de la place dans une colonne étroite (un côte à côte imbriqué)
+      w = Math.min(Math.max(Math.ceil(w + 1), COL_CONTENU_MIN_MM), place - Math.min(COL_AUTRE_MIN_MM, 0.4 * place));
       c.tdLargeurs = k === 0 ? [w, place - w] : [place - w, w];
       c.classList.add('td-largeur-contenu');
       c.style.setProperty('--td-cols-papier', k === 0 ? w + 'mm minmax(0, 1fr)' : 'minmax(0, 1fr) ' + w + 'mm');
@@ -2199,6 +2201,8 @@
   };
   // pour les essais (charte/tester-moteur.py) : la largeur calculée d'un cadre ou d'une colonne, en mm
   window.tdLargeurPapier = function (x) { return x.matches('.td-col') ? largeurColContenuMm(x) : largeurContenuMm(x); };
+  // (et, pour une page entière lue par DOMParser : la largeur de chaque cadre ou dessin compté, dans l'ordre de la page)
+  window.tdLargeursPapier = function (racine) { return candidatsPapier(racine).map(largeurContenuMm); };
   // dans une case étroite, un code de la consigne ne se coupe qu'à une espace, jamais au milieu d'une expression
   // (pokemons[1] / ["types"]) ; un mot de code de plus de 24 caractères peut encore se couper (sinon il déborderait)
   function insecables(cellule) {

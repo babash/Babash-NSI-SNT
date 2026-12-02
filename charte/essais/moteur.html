@@ -160,6 +160,80 @@ IndentationError: expected an indented block after 'for' statement on line 1</pr
   <section class="td-q" data-type="libre" id="d2" data-support="papier" data-lignes="3">
     <p class="td-consigne">Trois lignes d'écriture.</p>
   </section>
+  <h2 class="td-partie">Remplir la page (T261)</h2>
+  <!-- une colonne à la largeur de son code (33 caractères, numéros de ligne) ; l'autre prend le reste -->
+  <div class="td-cote-a-cote" data-proportions="2/3" id="m1">
+    <div class="td-col" data-largeur-papier="contenu">
+      <pre class="td-code">
+def compter(a):
+    if a is None:
+        return 0
+    return 1 + compter(a.gauche)</pre>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-type="courte" id="m2" data-reponse="0">
+        <p class="td-consigne">Que renvoie <code>compter(None)</code> ?</p>
+        <div class="td-correction"><p>0.</p></div>
+      </section>
+      <section class="td-q" data-type="courte" id="m3" data-bonus data-reponse="1">
+        <p class="td-consigne">Et pour une feuille ?</p>
+        <div class="td-correction"><p>1.</p></div>
+      </section>
+    </div>
+  </div>
+  <!-- le même code, la colonne à droite -->
+  <div class="td-cote-a-cote" id="m4">
+    <div class="td-col"><p>Un paragraphe à gauche, qui prend toute la place que le code laisse.</p></div>
+    <div class="td-col" data-largeur-papier="contenu">
+      <pre class="td-sortie-exemple">
+&gt;&gt;&gt; compter(None)
+0</pre>
+    </div>
+  </div>
+  <!-- un cadre de code à la largeur de ses lignes -->
+  <pre class="td-code" data-largeur-papier="contenu" id="m5">
+x = 1
+print(x)</pre>
+  <!-- un côte à côte imbriqué sans data-proportions : 1/2, pas les proportions de son parent (1/3) -->
+  <div class="td-cote-a-cote" data-proportions="1/3" id="m6">
+    <div class="td-col"><p>Gauche.</p></div>
+    <div class="td-col">
+      <div class="td-cote-a-cote" id="m7">
+        <div class="td-col"><p>Un.</p></div>
+        <div class="td-col"><p>Deux.</p></div>
+      </div>
+    </div>
+  </div>
+  <!-- deux dessins côte à côte -->
+  <figure class="td-schema" data-disposition="ligne" id="m8">
+    <svg viewBox="0 0 60 40" width="60" height="40" role="img" aria-label="Un rond."><title>Un rond.</title><circle cx="30" cy="20" r="15" fill="none" stroke="currentColor"/></svg>
+    <svg viewBox="0 0 60 40" width="60" height="40" role="img" aria-label="Un carré."><title>Un carré.</title><rect x="15" y="5" width="30" height="30" fill="none" stroke="currentColor"/></svg>
+    <figcaption>Deux dessins.</figcaption>
+  </figure>
+  <!-- un code compact -->
+  <pre class="td-code" data-compact id="m9">
+a = 1
+b = 2
+c = 3
+d = 4</pre>
+  <pre class="td-code" id="m10">
+a = 1
+b = 2
+c = 3
+d = 4</pre>
+  <!-- une question bonus et « À ton tour » dans un bloc d'automatismes (320 px) ; la réponse modèle est la première -->
+  <div class="td-automatismes">
+    <section class="td-q" data-type="courte" id="m11" data-bonus data-a-ton-tour data-reponse="3|trois nœuds, la racine et ses deux enfants">
+      <p class="td-consigne">Combien de nœuds a <code>Noeud(2, Noeud(1), Noeud(3))</code> ?</p>
+      <div class="td-correction"><p>3.</p></div>
+    </section>
+    <section class="td-q" data-type="courte" id="m12" data-reponse="1">
+      <p class="td-consigne">Et <code>Noeud(4)</code> ?</p>
+      <div class="td-correction"><p>1.</p></div>
+    </section>
+  </div>
+  <p id="m13">Une phrase « entre guillemets » : avec ses deux-points, et sa question ?</p>
+  <p>Le mot <span class="td-insecable" id="m14">ci-contre</span> ne se coupe pas.</p>
   <section class="td-aller-plus-loin">
     <h2 class="td-partie">Pour aller plus loin</h2>
     <section class="td-q" data-type="courte" id="b1" data-reponse="7">
