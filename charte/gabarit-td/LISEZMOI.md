@@ -8,59 +8,81 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 
 ## Nouveautés du 02/12 (T250) : une page dense partout (critique C20)
 
-L'enseignant, sur le TD des arbres imprimé (2/12) : « la version papier, quand on l'imprime, il y a des trous partout : c'est vraiment quelque chose à vérifier. On avait dit que tout devait être tassé. » Les pages allaient jusqu'en bas (C14), mais elles étaient trouées **à l'intérieur** : blanc à côté d'un dessin, à gauche ou sous un tableau, colonne à moitié vide, marges entre deux blocs. L'outil ne mesurait que le bas de page et les vides de 50 × 20 mm : il ne voyait pas ces trous. Règle C20 : **une page imprimée est dense partout, pas seulement en bas.**
+L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont plutôt bien, mais la version papier, quand on l'imprime, il y a des trous partout : c'est vraiment quelque chose à vérifier. On avait dit que tout devait être tassé, et là ce n'est pas du tout le cas. » Les pages allaient jusqu'en bas (C14), mais elles étaient trouées **à l'intérieur**. L'ancienne mesure ne voyait que le bas de page et les vides de 50 × 20 mm. Règle C20 : **une page imprimée est dense partout, pas seulement en bas.**
 
 ### Ce que l'outil mesure, et ses seuils
 
-`charte/mesurer-blancs.py` (appelé par `imprimer-td.py`, ligne « blancs : » et alertes « Attention : mise en page, blanc ») lit chaque page en grille de 1 mm. Pour chaque page :
+`charte/mesurer-blancs.py` (appelé par `imprimer-td.py` : ligne « blancs : » et alertes « Attention : mise en page, blanc ») lit chaque page en grille de 1 mm. Pour chaque page :
 
-- **la densité** (en %) : la part de la zone imprimée qui est occupée. Comptent comme occupés : l'encre et ce qui l'entoure de près (un blanc de moins de 10 mm dans un sens : interligne, fin de paragraphe, gouttière, marge entre deux blocs) ; **la place pour écrire** (l'intérieur d'un cadre vide, d'une case de tableau à remplir, l'espace entre deux lignes d'écriture) ; **la boîte d'un dessin** (le blanc entre les branches d'un arbre). Alerte **sous 80 %** ;
-- **les trous**, un par alerte, avec la page, la position (x, y en mm depuis le coin haut gauche), la taille, et ce qui les borde (« à droite de « L'arbre 7… » », « sous un dessin… : une colonne plus courte ? ») :
+- **la densité** (en %) : la part occupée de la zone imprimée. Comptent comme occupés : l'encre et ce qui l'entoure de près (un blanc de moins de 10 mm dans un sens) ; **la place pour écrire** (l'intérieur d'un cadre vide, une case de tableau à remplir, l'espace entre deux lignes d'écriture) ; **la boîte d'un dessin** (le blanc entre les branches d'un arbre). Alerte **sous 80 %** ;
+- **les trous**, un par alerte, avec la page, la position (x, y en mm depuis le coin haut gauche), la taille et ce qui les borde :
   - **à côté d'un bloc** (dessin, tableau, code, texte), **sous une colonne plus courte que sa voisine**, ou **à côté d'un bloc étroit laissé seul** : 15 mm de large et 13 mm de haut au moins ;
-  - **entre deux blocs**, sur 60 % de la largeur au moins : 8 mm de haut au moins (la ligne d'un titre de partie, posée sur son filet, n'est pas un vide) ;
-  - **dans un cadre plus large que son contenu** (un code court dans un cadre pleine largeur) : 40 mm de large ou 1000 mm² au moins ; plus petit, c'est une « Remarque », qui ne fait pas de la page une page trouée ; un blanc à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit, n'est rien ;
+  - **entre deux blocs**, sur 60 % de la largeur au moins : 8 mm de haut au moins, que le bloc du dessous soit du texte, un encadré ou un tableau ;
+  - **dans un cadre plus large que son contenu** (un code court dans un cadre pleine largeur, quand même sa plus longue ligne s'arrête à 40 mm ou plus du bord) : 40 mm de large ou 1000 mm² au moins ; plus petit, c'est une « Remarque », qui ne fait pas de la page une page trouée ;
 - **le bas de page** : 15 mm au plus (C14, inchangé).
 
-Une marge normale est étroite dans un sens : une gouttière fait 6 mm, un interligne quelques millimètres, l'espace entre deux blocs 2 à 5 mm. Rien de cela n'est signalé, ni la fin de lignes courtes d'un paragraphe contre la marge droite (de la prose), ni un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
+Ne sont pas des trous : une gouttière (6 mm), un interligne, l'espace ordinaire entre deux blocs (2 à 5 mm) ; la ligne d'un titre de partie, posé sur son filet (seul compte le blanc au-dessus du titre) ; les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts : pas le haut ni le bas d'un cadre ou d'un tableau) ; la fin de lignes courtes d'un paragraphe contre la marge droite ; un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
 
-**Calibrage, en regardant les pages** (2/12) : dans les cinq PDF des arbres, jugés troués par l'enseignant, 19 pages sur 20 sont signalées (densité 61 à 84 %, 56 trous, vérifiés un par un sur l'image) ; la vingtième, la page 1 de « Parcourir un arbre » (89 %, aucun trou), est dense à l'œil. Les pages denses du dépôt (« Commandes Linux » page 2 : 92 % ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %) n'ont aucune alerte de trou ni de densité. Les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
+Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
 
-**Voir les trous** : `python3 -I charte/mesurer-blancs.py feuille.pdf --image dossier/` écrit chaque page avec ses trous surlignés en rouge et numérotés (les numéros des alertes), les petits blancs dans un cadre en tirets orange. `--tableau` donne une ligne par PDF (pages, pages trouées, trous, blancs dans un cadre, densité la plus basse, densité moyenne).
+**Calibrage, en regardant les pages** (2/12) :
+- les cinq PDF des arbres, jugés troués par l'enseignant : les 20 pages sont signalées (densité 61 à 89 %, 63 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
+- les pages denses du dépôt : « Commandes Linux » (terminale) page 2 : 92 %, aucune alerte ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %, aucun trou ni alerte de densité (la page 2 a 33 mm de blanc en bas, signalés par C14) ;
+- les témoins du Gardien T255 : un blanc de 12 mm entre deux paragraphes, au-dessus d'un encadré ou d'un tableau, à côté d'un dessin, avec ou sans trait dessous, un code court dans un cadre pleine largeur : tous signalés ;
+- les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, et leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
 
-L'outil ne remplace pas le regard : il ne voit ni une figure trop petite, ni un cadre trop grand pour ce qu'on y dessine (un cadre vide compte comme occupé), ni une page laide. **Regardez chaque page.**
+**Voir les trous** : `python3 -I charte/mesurer-blancs.py feuille.pdf --image dossier/` écrit chaque page avec ses trous surlignés en rouge, numérotés comme les alertes, et les petits blancs dans un cadre en tirets orange. `--tableau` donne une ligne par PDF (pages, pages trouées, trous, remarques, densité la plus basse, densité moyenne).
+
+L'outil ne remplace pas le regard : il compte un cadre vide comme occupé, et ne voit donc pas un cadre trop grand pour ce qu'on y dessine ; il ne voit ni une figure trop petite, ni une page laide. **Regardez chaque page.**
 
 ### Remplir la page : ce que le gabarit offre
 
 | Le trou | Le moyen | Écriture |
 |---|---|---|
-| Blanc de part et d'autre d'une figure ou d'un code étroit, centré dans une colonne trop large | la colonne à la largeur de la figure ou du code, le reste pour les questions | **nouveau** : `data-proportions="auto"` sur le côte à côte (le premier bloc à sa largeur, 60 % au plus) ; sinon une proportion plus étroite (`1/4`, `1/3`, `2/5`) |
-| Une colonne plus courte que sa voisine (tableau de questions à côté d'un grand arbre, cadre à côté d'un long code) | les deux colonnes finissent ensemble : la **dernière zone de réponse** de la colonne courte grandit (cadre à dessiner, lignes d'écriture, tableau de questions ou d'automatismes, dont les cases deviennent plus hautes) | **nouveau** : `data-equilibre` sur le côte à côte (ou sur `div.td-automatismes` qui porte sa figure) ; mieux encore : passer une question d'une colonne à l'autre, dans l'ordre de lecture |
-| Une petite figure seule dans une colonne large, et rien à mettre à côté | le dessin à la largeur de sa colonne (plus lisible ; il grandit aussi en hauteur) | **nouveau** : `data-largeur-papier="pleine"` sur `figure.td-schema` |
+| Blanc de part et d'autre d'une figure ou d'un code étroit, dans une colonne trop large | une proportion plus étroite pour cette colonne | `data-proportions` (`1/4`, `1/3`, `2/5`…) ; **nouveau** : `data-proportions-papier="1/4"`, la proportion sur papier seulement (l'écran garde `data-proportions`) |
+| Une colonne plus courte que sa voisine (tableau de questions à côté d'un grand arbre, cadre à côté d'un long code) | les deux colonnes finissent ensemble : la **dernière zone imprimée** de la colonne courte grandit | **nouveau** : `data-equilibre` sur le côte à côte (ou sur un `div.td-automatismes` qui porte sa figure) ; mieux encore : passer une question d'une colonne à l'autre, dans l'ordre de lecture |
+| Une petite figure seule dans une colonne large, et rien à mettre à côté | le dessin à la largeur de sa colonne (il grandit aussi en hauteur) | **nouveau** : `data-largeur-papier="pleine"` sur `figure.td-schema` |
 | Une question courte seule sur toute la largeur, ou deux petites questions l'une sous l'autre | deux colonnes, ou le tableau « N° \| Consigne \| Réponse » | `div.td-colonnes`, ou des `courte` qui se suivent (le moteur fait le tableau) |
 | Une figure, puis ses questions dessous | côte à côte : la figure \| ses questions | `div.td-cote-a-cote` (MISE-EN-PAGE.md, § 3) |
-| Un cadre à dessiner trop grand (C20) ou trop petit | un cadre à la taille du dessin attendu : un arbre de 7 nœuds tient dans 60 × 40 mm | `data-hauteur` et `data-largeur` (en mm) sur la question `libre` à `data-zone="cadre"` |
+| Un cadre à dessiner trop grand ou trop petit | un cadre à la taille du dessin attendu | `data-hauteur` et `data-largeur` (en mm) sur la question `libre` à `data-zone="cadre"` |
 | Des lignes d'écriture en trop | autant de lignes que la réponse modèle en demande à la main | `data-lignes` |
 | Un vide en bas de page après un bloc insécable | « Pour aller plus loin », une question remontée, ou `data-coupable` sur un côte à côte trop haut | `section.td-aller-plus-loin` |
 
-Les trois moyens nouveaux n'agissent **que sur papier**, et **que sur une page qui les déclare** : l'écran ne change pas, et les PDF publiés non plus (sept TD regénérés avec le moteur de la branche et celui de `main` : aucun pixel ne change). `verifier-td.py` accepte `data-proportions="auto"` sur un côte à côte (il compte la place du code comme en `3/5`, le cas le plus étroit pour chaque colonne).
+Les trois moyens nouveaux n'agissent **que sur papier**, et **que sur une page qui les déclare**. Vérifié le 2/12 : huit TD imprimés avec le moteur de la branche et celui de `main` donnent des PDF identiques au pixel près (dont la feuille 1 des arbres, la feuille 2 de l'ABR et la démonstration du gabarit) ; trois pages ont le même écran à 320, 768 et 1440 px, en clair et en obscur (sauf une petite zone de « TD type bac, processus », feuille 3, qui change d'une capture à l'autre sur le même moteur) ; et, sur un témoin, l'écran est le même avec et sans les attributs.
 
-`data-equilibre`, ce qui grandit et ce qui ne grandit pas : seule la **dernière** zone d'une colonne grandit, et seulement si c'est une question `libre` (cadre ou lignes, hors rangée), un tableau de questions (`.td-table`) ou le bloc d'automatismes. Un code, une figure, une `courte`, un paragraphe ne grandissent pas : le blanc reste, et l'outil le signale. **Ne laissez pas un cadre doubler de taille** pour boucher un trou (C20 : « cadres de réponse trop grands ») : si la zone qui grandit devient trop grande pour ce qu'on y écrit, déplacez plutôt une question.
+**`data-proportions-papier`** prend les valeurs de `data-proportions`. Le moteur (place des réponses) et `verifier-td.py` (longueur des lignes de code) comptent la colonne papier avec elle. Essai : une ligne de code de 27 caractères, dans le premier bloc, est refusée par `verifier-td.py` et coupée à l'impression en `1/4` ; elle est acceptée et imprimée entière en `1/2`.
 
-![Avant / après : la feuille 1 des arbres, pages 1 et 2, avec data-equilibre et data-proportions="auto" seulement (essai, la page n'a pas été modifiée)](images-mise-en-page/remplir-avant-apres.jpg)
+**`data-equilibre`** :
+- ce qui grandit : la **dernière zone imprimée** de la colonne la plus courte, si c'est une question `libre` (cadre à dessiner ou lignes d'écriture, hors rangée) ou un tableau de questions (aussi celui que le moteur construit avec des `courte` qui se suivent, et le bloc d'automatismes). Une jumelle d'écran (`data-support="ecran"`) placée après elle n'y change rien ;
+- **plafond** (chef d'orchestre, 2/12) : un cadre à dessiner ou des lignes grandissent jusqu'à **1,5 fois** leur taille écrite, pas plus ; le blanc qui reste est signalé comme un trou. Un tableau n'a pas de plafond : ses rangées grandissent jusqu'au bas de la colonne voisine ;
+- ce qui ne grandit pas : un code, une figure, une `courte` en rangée, un paragraphe. Le blanc reste, et l'outil le signale ;
+- l'ordre ne change pas : les blocs d'une question (consigne, code, paragraphe, réponse) restent dans l'ordre de la page, cinq blocs au plus entre la consigne et la réponse ;
+- essais (`tester-outils.py`) : un cadre de 20 mm suivi de sa jumelle d'écran passe à 30 mm ; un tableau de trois `courte` passe de 27 à 67 mm, jusqu'au bas de l'arbre voisin ; deux lignes d'écriture sous un code et un paragraphe passent de 14 à 21 mm, l'ordre étant gardé.
 
-Essai sur la feuille 1 des arbres (copie de travail, sans toucher au texte) : `data-equilibre` sur tous les côte à côte et sur les automatismes, `data-proportions="auto"` sur ceux qui commencent par une figure. Les tableaux de questions descendent jusqu'au bas des arbres voisins, le cadre de la question 8 et son tableau finissent ensemble : **14 trous → 9**, densité **+3 à +5 points**, toujours **4 pages**. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
+![Avant / après : la feuille 1 des arbres, pages 1 et 2, avec data-equilibre et data-proportions-papier (essai, la page n'a pas été modifiée)](images-mise-en-page/remplir-avant-apres.jpg)
+
+**L'essai sur la feuille 1 des arbres** (script `charte/essais/essai-remplir.py`, sur une copie de travail ; la page n'est pas modifiée). Attributs posés : `data-equilibre` sur les dix côte à côte de premier niveau de la feuille et sur le bloc d'automatismes de la partie 1 ; `data-proportions-papier="1/3"` sur le côte à côte du tournoi (partie 2). La copie passe `verifier-td.py` (« tout est juste »), son PDF est vierge, toujours en 4 pages. Mesure d'`imprimer-td.py`, avant → après :
+
+| Page | Trous | Densité | Ce qui change |
+|---|---|---|---|
+| 1 | 3 → 3 | 78 → 81 % | le tableau des automatismes descend jusqu'au bas de l'arbre 7 ; le tournoi passe dans une colonne de 60 mm et sa question s'élargit ; les trois trous qui restent sont autour de la question 6 |
+| 2 | 2 → 2 | 77 → 82 % | le tableau des questions 9 à 13 finit avec le cadre de la question 8 ; le blanc sous le code de la partie 3 reste |
+| 3 | 5 → 3 | 74 → 80 % | les tableaux de « Pour aller plus loin » finissent avec la figure voisine |
+| 4 | 4 → 3 | 78 → 81 % | un trou de 115 × 14 mm disparaît ; les trois autres restent, dont celui à côté de l'arbre du calcul (17 × 47 mm) |
+
+En tout, **15 trous → 12**, densité **+3 à +6 points**. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
 
 ### Pourquoi les pages des arbres sont trouées (et le remède, pour l'Atelier)
 
 Mesuré sur `arbre-1.pdf` à `abr-2.pdf` ; les numéros sont ceux de l'outil (`--image`).
 
-1. **Figures à leur taille fixe, centrées dans une colonne plus large** (le tournoi, l'arbre 7, les arbres de la partie 5) : `width` du SVG en pixels (57 mm pour un arbre de 216 px), colonne de 90 mm, et la règle « une figure seule dans sa colonne : centrée ». Remède : `data-proportions="auto"`, ou une proportion plus étroite ; ou la figure à la largeur de sa colonne.
-2. **Colonnes déséquilibrées** : un tableau de 5 questions (41 mm) à côté d'un arbre de 49 mm ; une `courte` (« Combien de matchs ? ») à côté d'un tournoi de 30 mm ; un code de 7 lignes à côté d'un cadre de 50 mm. Le côte à côte aligne ses colonnes en haut (`align-items: start`) : la plus courte laisse un blanc dessous. Remède : `data-equilibre`, ou une question de plus dans la colonne courte.
-3. **Cadres de code pleine largeur pour un code étroit** : un `pre.td-code` prend toute sa colonne, même pour 25 caractères. Remède : le code dans un côte à côte (`data-proportions="auto"` le met à sa largeur), ses questions à côté.
+1. **Figures à leur taille fixe, centrées dans une colonne plus large** (le tournoi, l'arbre 7, les arbres de la partie 5) : la largeur du SVG est fixée en pixels (57 mm pour un arbre de 216 px), la colonne fait 90 mm, et une figure seule dans sa colonne est centrée. Remède : une proportion plus étroite (`data-proportions` ou `data-proportions-papier`), ou la figure à la largeur de sa colonne.
+2. **Colonnes déséquilibrées** : un tableau de 5 questions (41 mm) à côté d'un arbre de 49 mm ; une `courte` (« Combien de matchs ? ») à côté d'un tournoi de 30 mm ; un code de 7 lignes à côté d'un cadre de 50 mm. Le côte à côte aligne ses colonnes en haut : la plus courte laisse un blanc dessous. Remède : `data-equilibre`, ou une question de plus dans la colonne courte.
+3. **Cadres de code pleine largeur pour un code étroit** : un `pre.td-code` prend toute sa colonne, même pour 25 caractères. Remède : le code dans un côte à côte à sa mesure, ses questions à côté.
 4. **Cadres à dessiner à hauteur fixe** (`data-hauteur="50"`), choisis avant la mise en page : ils fixent la hauteur de la colonne et creusent la voisine. Remède : la taille du dessin attendu, puis l'équilibre.
-5. **Exemples résolus et paragraphes sur toute la largeur après un bloc en colonnes** : le paragraphe suit la plus haute des deux colonnes, la plus courte reste vide (« vide entre deux blocs »). Remède : mettre le paragraphe dans la colonne courte.
+5. **Paragraphes sur toute la largeur après un bloc en colonnes** : le paragraphe suit la plus haute des deux colonnes, la plus courte reste vide (« vide entre deux blocs »). Remède : mettre le paragraphe dans la colonne courte.
 
-Ce que le moteur ne fait pas, volontairement : il ne déplace aucun bloc et n'agrandit rien sans qu'on le demande (l'ordre de lecture est celui de la page, C5 : la mise en page se pense feuille par feuille).
+Le moteur ne déplace aucun bloc ; il n'agrandit que ce qu'une page lui demande d'agrandir, et dans la limite du plafond (C5 : la mise en page se pense feuille par feuille).
 
 ## Nouveautés du 01/12 (T207) : petites suites, toutes à déclarer ou sans effet sur les TD existants
 

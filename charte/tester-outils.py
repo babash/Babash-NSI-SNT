@@ -37,9 +37,14 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
      page 1 de la feuille 1 des arbres publiée le 1/12) et sa densité sous 80 % ;
    - ne signale rien sur une page dense (charte/essais/blancs-dense.pdf : une page du TD des commandes Linux) ;
    - ne compte pas la place pour répondre comme un trou : un témoin (cadre à dessiner de 60 mm, six lignes
-     d'écriture, tableau à remplir) n'a aucun trou ; le même, cadre sans trait, a son trou ;
-   - data-equilibre : la dernière zone de réponse de la colonne courte grandit jusqu'au bas de la colonne voisine
-     (papier), rien ne change à l'écran ; data-proportions="auto" : la figure à sa largeur.
+     d'écriture) n'a aucun grand trou ; le même, cadre sans trait, a son trou ;
+   - voit un code court dans un cadre pleine largeur (« dans un cadre plus large que son contenu ») et un blanc de
+     12 mm au-dessus d'un encadré (« entre deux blocs ») ;
+   - data-equilibre (papier) : un cadre à dessiner grandit, jusqu'à 1,5 fois sa taille et pas plus, même suivi de sa
+     jumelle d'écran ; le tableau que le moteur construit avec des courtes grandit ; les blocs d'une question restent
+     dans leur ordre ; data-proportions-papier : la largeur de la proportion ; rien ne change à l'écran ;
+   - data-proportions-papier : verifier-td.py et l'impression disent la même chose d'un code trop long pour la
+     colonne papier (refusé et coupé), et d'un code qui y tient (accepté, entier).
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -282,35 +287,69 @@ def essayer_mise_en_page(noter, base, pdf):
         noter(rc == 0 and not etroit, 'GHOST q7 et q8 : deux lignes d\'écriture, plus de réponse à l\'étroit')
 
 
-# T250 (C20) : la densité de la page. Un témoin : un cadre à dessiner, des lignes d'écriture, un tableau à remplir (la
-# place pour répondre), puis un côte à côte figure | cadre, avec data-equilibre
-TEMOIN_DENSE = """
+# T250 (C20) : la densité de la page. Un témoin : la place pour répondre (un cadre à dessiner, des lignes d'écriture),
+# un code court dans un cadre pleine largeur, un blanc de 12 mm au-dessus d'un encadré, et les trois options du moteur
+ARBRE_T250 = ('<svg viewBox="0 0 200 260" width="200" height="260" role="img" aria-label="Un arbre"><g fill="none" stroke="currentColor" '
+              'stroke-width="1.6"><path d="M100 30L40 120M100 30L160 120M40 120L20 220M40 120L70 220M160 120L180 220"/><circle cx="100" '
+              'cy="30" r="14"/><circle cx="40" cy="120" r="14"/><circle cx="160" cy="120" r="14"/><circle cx="20" cy="220" r="14"/>'
+              '<circle cx="70" cy="220" r="14"/><circle cx="180" cy="220" r="14"/></g></svg>')
+PROSE_T250 = ('<p>Une phrase qui prend toute la largeur de la page imprimée, pour que la zone mesurée soit bien bornée à gauche '
+              'et à droite, comme un paragraphe ordinaire d\'une feuille de TD.</p>')
+TEMOIN_DENSE = PROSE_T250 + """
   <h2 class="td-partie">Témoin de la place pour répondre</h2>
-  <p>Une phrase d'introduction qui prend toute la largeur de la page, pour que la zone imprimée soit bien bornée à droite.</p>
   <section class="td-q" data-type="libre" id="qa-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="60">
     <p class="td-consigne">Dessine l'arbre dans le cadre.</p>
   </section>
   <section class="td-q" data-type="libre" id="qb-papier" data-support="papier" data-lignes="6">
     <p class="td-consigne">Explique en quelques phrases.</p>
   </section>
-  <div class="td-cote-a-cote" data-proportions="auto" data-equilibre id="cc-equilibre">
+""" + PROSE_T250 + PROSE_T250
+TEMOIN_TROUS = PROSE_T250 + """
+  <pre class="td-code" id="code-court">x = 3
+y = x + 1
+print(x, y)</pre>
+""" + PROSE_T250 + """
+  <div style="height: 12mm"></div>
+  <div class="td-encadre" data-genre="rappel"><p>Un encadré qui prend toute la largeur de la page, sous un blanc de 12 mm.</p></div>
+""" + PROSE_T250
+TEMOIN_OPTIONS = f"""
+  <div class="td-cote-a-cote" data-proportions="1/2" data-proportions-papier="1/4" id="o-prop">
+    <div class="td-col"><figure class="td-schema">{ARBRE_T250.replace('width="200" height="260"', 'width="120" height="156"')}</figure></div>
+    <div class="td-col"><p>Une question à côté d'une figure étroite.</p></div></div>
+  <div class="td-cote-a-cote" data-proportions="1/2" data-equilibre id="o-jumelle">
+    <div class="td-col"><figure class="td-schema">{ARBRE_T250}</figure></div>
+    <div class="td-col"><section class="td-q" data-type="libre" id="qj-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="20">
+      <p class="td-consigne">Dessine son sous-arbre gauche.</p></section>
+      <section class="td-q" data-type="courte" id="qj" data-support="ecran" data-reponse="40">
+      <p class="td-consigne">À l'écran : la racine du sous-arbre gauche ?</p></section></div></div>
+  <div class="td-cote-a-cote" data-proportions="1/2" data-equilibre id="o-groupe">
+    <div class="td-col"><figure class="td-schema">{ARBRE_T250}</figure></div>
     <div class="td-col">
-      <figure class="td-schema"><svg viewBox="0 0 200 260" width="200" height="260" role="img" aria-label="Un arbre"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M100 30L40 120M100 30L160 120M40 120L20 220M40 120L70 220M160 120L180 220"/><circle cx="100" cy="30" r="14"/><circle cx="40" cy="120" r="14"/><circle cx="160" cy="120" r="14"/><circle cx="20" cy="220" r="14"/><circle cx="70" cy="220" r="14"/><circle cx="180" cy="220" r="14"/></g></svg><figcaption>Un grand arbre.</figcaption></figure>
-    </div>
-    <div class="td-col">
-      <section class="td-q" data-type="libre" id="qc-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="20">
-        <p class="td-consigne">Dessine son sous-arbre gauche.</p>
-      </section>
-    </div>
-  </div>
-  <p>Une phrase de fin qui prend, elle aussi, toute la largeur de la page imprimée, pour borner la zone mesurée.</p>
+      <section class="td-q" data-type="courte" id="qg1" data-reponse="1"><p class="td-consigne">Sa racine ?</p></section>
+      <section class="td-q" data-type="courte" id="qg2" data-reponse="2"><p class="td-consigne">Sa taille ?</p></section>
+      <section class="td-q" data-type="courte" id="qg3" data-reponse="3"><p class="td-consigne">Sa hauteur ?</p></section></div></div>
+  <div class="td-cote-a-cote" data-proportions="1/2" data-equilibre id="o-ordre">
+    <div class="td-col"><figure class="td-schema">{ARBRE_T250}</figure></div>
+    <div class="td-col"><section class="td-q" data-type="libre" id="qo" data-support="papier" data-lignes="2">
+      <p class="td-consigne">Lis ce code.</p>
+      <pre class="td-code" id="qo-code">def f(a):
+    return a</pre>
+      <p id="qo-suite">Puis explique ce que renvoie f(3).</p></section></div></div>
 """
-EQUILIBRE_JS = r"""() => { const cc = document.getElementById('cc-equilibre'); if (!cc) return null;
-  const cols = [...cc.querySelectorAll(':scope > .td-col')].map(c => c.getBoundingClientRect());
-  const t = document.querySelector('#qc-papier textarea').getBoundingClientRect();
-  const fig = cc.querySelector('svg').getBoundingClientRect();
-  return { bas_col1: cols[0].bottom, bas_cadre: t.bottom, haut_cadre: t.height, larg_col1: cols[0].width, larg_fig: fig.width,
-           grille: getComputedStyle(cc).gridTemplateColumns }; }"""
+OPTIONS_JS = r"""() => { const mm = 25.4 / 96, R = e => e.getBoundingClientRect();
+  const cols = id => [...document.querySelectorAll('#' + id + ' > .td-col')].map(c => ({ l: R(c).width * mm, bas: R(c).bottom * mm }));
+  const tab = document.querySelector('#o-groupe .td-table');
+  return { prop: cols('o-prop'), jumelle: cols('o-jumelle'), cadre: R(document.querySelector('#qj-papier textarea')).height * mm,
+    groupe: cols('o-groupe'), table: tab ? R(tab).height * mm : 0, tableBas: tab ? R(tab).bottom * mm : 0,
+    ordre: ['#qo .td-consigne', '#qo-code', '#qo-suite', '#qo .td-reponse'].map(s => R(document.querySelector(s)).top * mm),
+    lignes: R(document.querySelector('#qo textarea')).height * mm }; }"""
+
+
+def temoin_page(contenu):
+    source = open(os.path.join(ICI, 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
+    debut = source.index('</header>') + len('</header>')
+    fin = source.index('<footer class="td-pied">')
+    return (source[:debut] + contenu + source[fin:]).replace('data-pages-cible="2"', '')
 
 
 def essayer_densite(noter, base, pdf):
@@ -327,54 +366,85 @@ def essayer_densite(noter, base, pdf):
     al = mb.alertes(m)
     noter(not al and m[0]['densite'] >= 80, f'page dense (commandes Linux) : aucune alerte, densité {m[0]["densite"]} %'
           + (f' ({al[0][:90]})' if al else ''))
-    # la place pour répondre n'est pas un trou ; le même cadre sans trait en est un
-    source = open(os.path.join(ICI, 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
-    debut = source.index('</header>') + len('</header>')
-    fin = source.index('<footer class="td-pied">')
-    page = source[:debut] + TEMOIN_DENSE + source[fin:]
-    page = page.replace('data-pages-cible="2"', '')
-    for nom, regle, attendu in (('avec son trait', '', 0), ('sans trait', '<style>@media print { #qa-papier textarea { border: 0 !important; } }</style>', 1)):
-        temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
-        open(temoin, 'w', encoding='utf-8').write(page.replace('</head>', regle + '</head>', 1))
+    temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
+    adresse = base + 'charte/gabarit-td/.temoin-dense.html'
+
+    def imprimer_et_mesurer(contenu, regle=''):
+        open(temoin, 'w', encoding='utf-8').write(temoin_page(contenu).replace('</head>', regle + '</head>', 1))
         try:
-            lancer('charte/imprimer-td.py', base + 'charte/gabarit-td/.temoin-dense.html', pdf)
-            m = mb.mesurer(pdf)
+            rc, out = lancer('charte/imprimer-td.py', adresse, pdf)
+            return mb.mesurer(pdf), out
         finally:
             os.remove(temoin)
+    # la place pour répondre n'est pas un trou ; le même cadre sans trait en est un (mesuré sur le PDF publié)
+    for nom, regle, attendu in (('avec son trait', '', 0), ('sans trait', '<style>@media print { #qa-papier textarea { border: 0 !important; } }</style>', 1)):
+        m, _ = imprimer_et_mesurer(TEMOIN_DENSE, regle)
         tr = [t for x in m for t in mb.vrais_trous(x) if t['l'] >= 50 and t['h'] >= 40]
         if attendu:
             noter(len(tr) >= 1, f'cadre à dessiner {nom} : un trou de {tr[0]["l"]} × {tr[0]["h"]} mm' if tr else f'cadre à dessiner {nom} : AUCUN trou vu')
         else:
-            tous = [t for x in m for t in mb.vrais_trous(x)]
-            noter(not tr, f'cadre à dessiner, lignes d\'écriture {nom} : pas un trou ({len(tous)} petit(s) trou(s) ailleurs)')
-    # data-equilibre et data-proportions="auto" : papier seulement
+            noter(not tr, f"cadre à dessiner, lignes d'écriture {nom} : pas un trou")
+    # un code court dans un cadre pleine largeur ; un blanc de 12 mm au-dessus d'un encadré
+    m, _ = imprimer_et_mesurer(TEMOIN_TROUS)
+    tous = [t for x in m for t in mb.vrais_trous(x)]
+    cadre = [t for t in tous if t['genre'] == 'dans un cadre' and t['l'] >= 100]
+    bande = [t for t in tous if t['genre'] == 'entre deux blocs' and t['h'] >= 10]
+    noter(bool(cadre), 'code court dans un cadre pleine largeur : ' + (f"trou de {cadre[0]['l']} × {cadre[0]['h']} mm, « {cadre[0]['ou'][:40]} »" if cadre else 'AUCUN trou'))
+    noter(bool(bande), 'blanc de 12 mm au-dessus d\'un encadré : ' + (f"trou de {bande[0]['l']} × {bande[0]['h']} mm, entre deux blocs" if bande else 'AUCUN trou'))
+    # les options du moteur, sur papier et à l'écran
     from playwright.sync_api import sync_playwright
-    temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
-    open(temoin, 'w', encoding='utf-8').write(page)
+    page = temoin_page(TEMOIN_OPTIONS)
+    sans = re.sub(r' data-proportions-papier="[^"]*"| data-equilibre', '', page)
+    res, ecrans = {}, {}
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
-            p = b.new_page(viewport={'width': 794, 'height': 1123})
-            p.goto(base + 'charte/gabarit-td/.temoin-dense.html')
-            p.wait_for_selector('.td-pret', state='attached')
-            ecran = p.evaluate(EQUILIBRE_JS)
-            p.evaluate("document.getElementById('cc-equilibre').removeAttribute('data-equilibre')")
-            p.evaluate("document.getElementById('cc-equilibre').removeAttribute('data-proportions')")
-            ecran_sans = p.evaluate(EQUILIBRE_JS)
-            p.emulate_media(media='print')
-            sans = p.evaluate(EQUILIBRE_JS)
-            p.evaluate("document.getElementById('cc-equilibre').setAttribute('data-equilibre', '')")
-            p.evaluate("document.getElementById('cc-equilibre').setAttribute('data-proportions', 'auto')")
-            avec = p.evaluate(EQUILIBRE_JS)
+            for nom, contenu in (('avec', page), ('sans', sans)):
+                open(temoin, 'w', encoding='utf-8').write(contenu)
+                p = b.new_page(viewport={'width': 794, 'height': 1123})
+                p.goto(adresse)
+                p.wait_for_selector('.td-pret', state='attached')
+                p.emulate_media(media='print')
+                res[nom] = p.evaluate(OPTIONS_JS)
+                p.close()
+                for largeur in (320, 1440):
+                    p = b.new_page(viewport={'width': largeur, 'height': 900})
+                    p.goto(adresse)
+                    p.wait_for_selector('.td-pret', state='attached')
+                    p.evaluate('document.fonts.ready')
+                    ecrans[(nom, largeur)] = p.screenshot(full_page=True)
+                    p.close()
             b.close()
     finally:
-        os.remove(temoin)
-    mm = 25.4 / 96
-    noter(abs(avec['bas_cadre'] - avec['bas_col1']) < 3 / mm and avec['haut_cadre'] > sans['haut_cadre'] + 20 / mm,
-          f"data-equilibre : le cadre grandit de {(avec['haut_cadre'] - sans['haut_cadre']) * mm:.0f} mm, jusqu'au bas de la colonne voisine")
-    noter(abs(avec['larg_col1'] - avec['larg_fig']) < 2 / mm and sans['larg_col1'] > sans['larg_fig'] + 10 / mm,
-          f"data-proportions=\"auto\" : la colonne de la figure à sa largeur ({avec['larg_col1'] * mm:.0f} mm, au lieu de {sans['larg_col1'] * mm:.0f})")
-    noter(ecran == ecran_sans, "data-equilibre et data-proportions=\"auto\" : rien ne change à l'écran")
+        if os.path.exists(temoin):
+            os.remove(temoin)
+    a, z = res['avec'], res['sans']
+    noter(abs(a['prop'][0]['l'] - 45) < 1 and abs(z['prop'][0]['l'] - 90) < 1,
+          f"data-proportions-papier=\"1/4\" : {a['prop'][0]['l']:.0f} mm sur papier (90 mm sans)")
+    noter(abs(a['cadre'] - 30) < .6 and z['cadre'] < 20.6 and abs(a['jumelle'][1]['bas'] - a['jumelle'][0]['bas']) < 1,
+          f"data-equilibre, cadre suivi de sa jumelle d'écran : {z['cadre']:.0f} → {a['cadre']:.0f} mm (1,5 fois, pas plus) ; colonnes de même hauteur")
+    noter(a['table'] > z['table'] + 10 and abs(a['tableBas'] - a['groupe'][0]['bas']) < 3,
+          f"data-equilibre, tableau construit par le moteur : {z['table']:.0f} → {a['table']:.0f} mm, jusqu'au bas de la colonne voisine")
+    noter(a['ordre'] == sorted(a['ordre']) and a['lignes'] > z['lignes'] + 3 and a['lignes'] <= z['lignes'] * 1.5 + .6,
+          f"data-equilibre, question à deux blocs : ordre gardé ({', '.join(f'{v:.0f}' for v in a['ordre'])} mm) ; lignes {z['lignes']:.0f} → {a['lignes']:.0f} mm")
+    noter(all(ecrans[('avec', l)] == ecrans[('sans', l)] for l in (320, 1440)), "les options : rien ne change à l'écran (320 et 1440 px)")
+    # data-proportions-papier : verifier-td.py et l'impression disent la même chose
+    code = 'une_variable = [1, 2, 3, 4]'          # 28 caractères : tient en 1/2 (35), pas en 1/4
+    for papier, tient in (('1/4', False), ('1/2', True)):
+        contenu = (f'<div class="td-cote-a-cote" data-proportions="1/2" data-proportions-papier="{papier}"><div class="td-col">'
+                   f'<pre class="td-code">{code}</pre></div><div class="td-col"><p>Une colonne de texte.</p></div></div>')
+        chemin = os.path.join(ICI, 'gabarit-td', '.temoin-prop.html')
+        open(chemin, 'w', encoding='utf-8').write(temoin_page(contenu))
+        try:
+            rcv, outv = lancer('charte/verifier-td.py', 'charte/gabarit-td/.temoin-prop.html')
+            rci, outi = lancer('charte/imprimer-td.py', base + 'charte/gabarit-td/.temoin-prop.html', pdf)
+        finally:
+            os.remove(chemin)
+        refuse_v = 'trop longue pour sa colonne' in outv
+        coupe_i = 'trop longue(s) pour la page' in outi
+        noter(refuse_v == coupe_i == (not tient),
+              f'data-proportions-papier="{papier}", code de {len(code)} caractères : verifier-td.py '
+              f'{"refuse" if refuse_v else "accepte"}, imprimer-td.py {"le coupe" if coupe_i else "le garde entier"}')
 
 
 def main():

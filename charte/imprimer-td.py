@@ -47,10 +47,11 @@ Le script :
    charte/mesurer-blancs.py, sur un PDF de contrôle identique où les lignes, les cases et les cadres à remplir sont
    grisés (la place pour répondre n'est pas un blanc) : le blanc en bas de chaque page (dernière comprise), la densité
    de chaque page (alerte sous 80 %) et les TROUS à l'intérieur des pages (15 × 13 mm à côté d'un bloc ou sous une
-   colonne courte, 8 mm de haut entre deux blocs, 40 mm de large dans un cadre trop large ; seuils et calibrage :
-   LISEZMOI § 3) ; « Attention : blanc » pour chacun, avec la page, la position et ce qui le borde, et pour un nombre
-   de pages différent de data-pages-cible="N" (sur <main>) ; « Remarque » pour un petit blanc dans un cadre un peu
-   plus large que son contenu. Une ligne « blancs : » résume chaque feuille.
+   colonne courte, 8 mm de haut entre deux blocs, 40 mm de large ou 1000 mm² dans un cadre trop large ; seuils et
+   calibrage : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 02/12 ») ; « Attention : blanc » pour chacun, avec la
+   page, la position et ce qui le borde, et pour un nombre de pages différent de data-pages-cible="N" (sur <main>) ;
+   « Remarque » pour un petit blanc dans un cadre un peu plus large que son contenu. Une ligne « blancs : » résume
+   chaque feuille.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util

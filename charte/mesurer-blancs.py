@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Mesure le blanc de chaque page d'un PDF de TD : le bas de page (T177, règle C14 de l'enseignant, 30/11 :
 « Toutes les feuilles produites doivent être des pleines feuilles A4, pas d'espaces vacants laissés ») et les TROUS
-à l'intérieur de la page (T250, règle C20, 2/12 : « la version papier, quand on l'imprime, il y a des trous
-partout […] On avait dit que tout devait être tassé »).
+à l'intérieur de la page (T250, règle C20, 2/12 : « […] la version papier, quand on l'imprime, il y a des trous
+partout : c'est vraiment quelque chose à vérifier. On avait dit que tout devait être tassé, et là ce n'est pas du tout
+le cas. »). Mode d'emploi, seuils et calibrage : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 02/12 ».
 
 Usage (à la racine du dépôt) :
-    python3 -I charte/mesurer-blancs.py feuille.pdf [autre.pdf…] [--bas 15] [--cible 2] [--dense 78]
+    python3 -I charte/mesurer-blancs.py feuille.pdf [autre.pdf…] [--bas 15] [--cible 2] [--dense 80]
                                         [--image dossier/] [--tableau]
 
 La page est lue en grille de 1 mm (encre : gris < 250), dans la zone imprimée (du bord gauche au bord droit de
@@ -16,18 +17,21 @@ l'encre du document, de la première encre de la page au pied de page). Pour cha
   LA PLACE POUR ÉCRIRE (l'intérieur d'un cadre vide : cadre de dessin, case de tableau, cadre de code à écrire ;
   l'espace entre deux lignes d'écriture) et la boîte d'un dessin (arbre, graphe : le blanc entre ses branches).
   Est vide : tout carré blanc de 10 mm au moins, bas de page compris. Repère (calibré en regardant les pages, voir
-  LISEZMOI § 3) : une page dense fait 88 % ou plus ; les pages trouées des arbres, 61 à 78 % ; alerte sous 80 % (--dense) ;
+  le LISEZMOI) : les pages denses du dépôt font 88 à 92 % ; les pages des arbres, 61 à 89 % ; alerte sous 80 % (--dense) ;
 - « trous » : les rectangles blancs à l'intérieur de la page qui ne sont ni une marge normale ni une place pour
   écrire. Une marge normale est étroite dans un sens : gouttière entre colonnes (moins de 15 mm de large),
   interligne et espace entre deux blocs (moins de 8 mm de haut). Un trou :
     · à côté d'un bloc (dessin, tableau, code, texte), ou sous une colonne plus courte que sa voisine, ou à côté
       d'un bloc étroit laissé seul sur la largeur : au moins 15 mm de large et 13 mm de haut (plus haut que la dernière
       ligne d'un paragraphe et l'espace qui la suit) ;
-    · entre deux blocs, sur presque toute la largeur (au moins 60 % de la zone) : au moins 8 mm de haut.
-    · dans un cadre plus large que son contenu (code court dans un cadre pleine largeur) : au moins 40 mm de large
-      ou 1000 mm² (en dessous, c'est une « Remarque », qui ne fait pas de la page une page trouée).
-  N'est pas un trou : la fin de lignes courtes d'un paragraphe, contre la marge droite (de la prose), ni le blanc à
-  droite de lignes courtes dans un cadre que sa plus longue ligne remplit.
+    · entre deux blocs, sur presque toute la largeur (au moins 60 % de la zone) : au moins 8 mm de haut, que le bloc
+      du dessous soit du texte, un encadré ou un tableau ;
+    · dans un cadre plus large que son contenu (code court dans un cadre pleine largeur, quand même sa plus longue
+      ligne s'arrête à 40 mm ou plus du bord) : au moins 40 mm de large ou 1000 mm² (en dessous, c'est une
+      « Remarque », qui ne fait pas de la page une page trouée).
+  N'est pas un trou : la ligne d'un titre de partie posé sur son filet (seul compte le blanc au-dessus du titre) ;
+  les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts) ; la fin de lignes courtes d'un
+  paragraphe contre la marge droite (de la prose) ; un petit écart à l'intérieur d'un cadre (un commentaire aligné).
   Chaque trou a son alerte : la page, la position (x, y en mm depuis le coin haut gauche de la feuille), la taille,
   et ce qui le borde (« à droite de « L'arbre 7… » », « sous un dessin »…), pour le retrouver sur la feuille.
 La place pour répondre n'est jamais un trou : imprimer-td.py mesure un PDF de contrôle où les lignes, les cases et les
@@ -36,7 +40,7 @@ reconnus à leur trait.
 
 --image dossier/ : écrit, pour chaque page, l'image de la page avec les trous surlignés en rouge et numérotés comme
 les alertes, les petits blancs dans un cadre en tirets orange (PNG, 75 ppp).
---tableau : une ligne par PDF (pages, pages trouées, trous, blancs dans un cadre, densité la plus basse, densité
+--tableau : une ligne par PDF (pages, pages trouées, trous, remarques, densité la plus basse, densité
 moyenne), pour un état des lieux.
 Avec --cible N (ou data-pages-cible="N" sur <main>, lu par imprimer-td.py) : alerte pour un nombre de pages ≠ N.
 
@@ -52,7 +56,7 @@ PIED_MM = 12                       # @page margin-bottom des TD : le pied de pag
 CARRE_MM = 10                      # densité : un blanc plus étroit que 10 mm dans un sens n'est pas compté vide
 TROU_L, TROU_H = 15, 13            # un trou à côté d'un bloc : 15 mm de large et 13 mm de haut au moins
 BANDE_H, BANDE_PART = 8, 0.6       # un trou entre deux blocs : 8 mm de haut, sur 60 % de la largeur au moins
-DENSE = 80                         # en dessous (en %), la page est signalée peu dense (calibré, LISEZMOI § 3)
+DENSE = 80                         # en dessous (en %), la page est signalée peu dense (calibré : LISEZMOI, 02/12)
 CADRE_TROU_L, CADRE_TROU_A = 40, 1000   # dans un cadre (code plus étroit que son cadre) : un trou à 40 mm de large ou 1000 mm²
 TROUS_MAX = 12                     # au plus 12 trous par page (les plus grands d'abord)
 
@@ -90,7 +94,8 @@ def lignes_de_texte(pdf):
         elif '<word ' in l and ligne is not None:
             ligne[4].append(re.sub(r'<[^>]+>', '', l).strip())
         elif '</line>' in l and ligne is not None:
-            mots = ' '.join(ligne[4]).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"').replace('&#39;', "'").replace('&apos;', "'")
+            # (les repères invisibles du PDF de contrôle d'imprimer-td.py, « QXM12Q », ne sont pas du texte)
+            mots = ' '.join(x for x in (re.sub(r'QXM\d+Q', '', w) for w in ligne[4]) if x).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"').replace('&#39;', "'").replace('&apos;', "'")
             out[page].append((ligne[0], ligne[1], ligne[2], ligne[3], mots))
             ligne = None
     return out
@@ -342,13 +347,13 @@ def dans_un_cadre(g, x, y, l, h):
     def plein(xx):
         return all(g[yy][xx] == 1 for yy in range(y, y + h))
     droite, contre = None, True
-    for xx in range(x + l, min(W, x + l + 150)):
+    for xx in range(x + l, W):
         if plein(xx):
             droite = xx
             break
         if any(g[yy][xx] in (1, 2) for yy in range(y, y + h)):
             contre = False
-    gauche = next((xx for xx in range(x - 1, max(0, x - 150) - 1, -1) if plein(xx)), None)
+    gauche = next((xx for xx in range(x - 1, -1, -1) if plein(xx)), None)
     if droite is None or gauche is None:
         return False
     def trait(yy):
@@ -363,7 +368,11 @@ def dans_un_cadre(g, x, y, l, h):
     # code dont la ligne la plus longue fixe la largeur), pas un cadre trop large
     pleine = any(g[yy][xx] == 1 for yy in range(dessus + 2, dessous - 1) if not y - 1 <= yy <= y + h
                  for xx in range(x + l // 2, x + l - 2))
-    return 'fin de lignes' if pleine else True
+    if not pleine:
+        return True
+    # … sauf si même la plus longue ligne du cadre s'arrête à 40 mm ou plus de son bord droit : le cadre est trop large
+    plus_a_droite = max((xx for yy in range(dessus + 1, dessous) for xx in range(gauche + 1, droite) if g[yy][xx] == 1), default=droite)
+    return 'fin de lignes' if droite - plus_a_droite < CADRE_TROU_L else True
 
 
 def fin_de_prose(g, texte, x, y, l, h, x0, x1):
@@ -377,18 +386,62 @@ def fin_de_prose(g, texte, x, y, l, h, x0, x1):
         return False
     rangs = set()
     for a, b, c, d, t in texte:
-        if c <= x + 1 and t.strip():
+        # une vraie ligne de texte (20 mm au moins, hors d'un dessin : pas l'étiquette d'un nœud)
+        dans_dessin = g[min(len(g) - 1, int((b + d) / 2))][min(len(g[0]) - 1, int((a + c) / 2))] == 2
+        if c <= x + 1 and c - a >= 20 and t.strip() and not dans_dessin:
             rangs.update(range(max(y, int(b)), min(y + h, int(d) + 1)))
     bons = sum(1 for yy in range(y, y + h) if yy in rangs or not any(g[yy][x0:x]))
     # (des lignes de texte sur au moins un tiers de sa hauteur : un blanc sans rien à sa gauche est un vide, pas de la prose)
     return bons >= .9 * h and len(rangs) >= h / 3
 
 
+def ligne_d_ecriture(g, x, y, l, h):
+    """Le blanc est-il posé sur une ligne d'écriture : un trait continu sous lui, qui n'est ni le haut ni le bas d'un cadre
+    ou d'un tableau (aucun montant ne part de ses deux bouts) ?"""
+    H, W = len(g), len(g[0])
+    yl = y + h
+    if yl + 3 >= H or sum(1 for xx in range(x, x + l) if g[yl][xx] == 1) < .9 * l:
+        return False
+    a, b = x, x + l - 1
+    while a > 0 and g[yl][a - 1] == 1:
+        a -= 1
+    while b < W - 1 and g[yl][b + 1] == 1:
+        b += 1
+    def montant(xx, dedans):
+        # un trait vertical FIN qui part de ce bout, vers le bas (haut d'un cadre) ou vers le haut (bas d'un cadre) ;
+        # l'étiquette pleine « QUESTION 7 », accrochée sous le filet d'une question, n'en est pas un
+        for c in range(max(0, xx - 1), min(W, xx + 2)):
+            for sens in (1, -1):
+                if all(0 <= yl + sens * k < H and g[yl + sens * k][c] == 1 for k in (1, 2, 3)):
+                    # fin : sur l'une des trois rangées, l'encre ne s'étend pas à plus de 2 mm vers l'intérieur
+                    def largeur(r):
+                        n = 0
+                        while 0 <= c + dedans * (n + 1) < W and g[r][c + dedans * (n + 1)] == 1 and n < 8:
+                            n += 1
+                        return n
+                    if min(largeur(yl + sens * k) for k in (1, 2, 3)) <= 2:
+                        return True
+        return False
+    return not montant(a, 1) and not montant(b, -1)
+
+
+def titre_de_partie(g, texte, x, y, l, h, x0):
+    """Le blanc est-il la ligne d'un titre de partie (h2 : texte de 14 pt, 7,4 mm de haut, contre la marge gauche, posé
+    sur son filet continu sous le blanc) ? Renvoie le haut du titre (mm), ou None."""
+    if y + h >= len(g) or sum(1 for xx in range(x, x + l) if g[y + h][xx] == 1) < .9 * l:
+        return None
+    for a, b, c, d, t in texte:
+        if d - b >= 6.8 and a <= x0 + 3 and c <= x + 2 and y + h - 4 <= d <= y + h + 1.5 and b < y + h:
+            return max(y, int(b))
+    return None
+
+
 def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None):
     """Ce qui borde le trou, en mots : le genre et le voisin."""
-    if x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1):
-        return 'fin de lignes', 'à droite de lignes de texte courtes (la fin d\'un paragraphe)'
+    # d'abord le cadre (un code court dans un cadre pleine largeur touche aussi la marge droite), puis la prose
     cadre = dans_un_cadre(g, x, y, l, h)
+    if not cadre and x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1):
+        return 'fin de lignes', 'à droite de lignes de texte courtes (la fin d\'un paragraphe)'
     if cadre == 'fin de lignes':
         return 'fin de lignes', 'à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit'
     if cadre == 'interne':
@@ -407,12 +460,16 @@ def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None):
     d_ = encre_a_cote(g, x, y, l, h, 'droite') >= .3
     def nom(cote):
         return voisin(texte, x, y, l, h, cote) or 'un dessin, un cadre ou un tableau'
+
+    def de(cote):
+        v = voisin(texte, x, y, l, h, cote)
+        return f'de {v}' if v else "d'un dessin, d'un cadre ou d'un tableau"
     if g_ and d_:
         return 'entre deux colonnes', f'entre {nom("gauche")} et {nom("droite")} : une colonne plus courte que sa voisine ?'
     if g_:
-        return 'à côté', f'à droite de {nom("gauche")}'
+        return 'à côté', f'à droite {de("gauche")}'
     if d_:
-        return 'à côté', f'à gauche de {nom("droite")}'
+        return 'à côté', f'à gauche {de("droite")}'
     haut = voisin(texte, x, y, l, h, 'haut')
     return 'sous un bloc', f'sous {haut or "un dessin, un cadre ou un tableau"} : une colonne plus courte, un bloc étroit seul sur la largeur ?'
 
@@ -453,7 +510,8 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
     out = []
     for k, (g, W, H, (haut, bas, derniere)) in enumerate(grilles, 1):
         x1k = min(x1, W)
-        cadres = remplir_cadres(g, x0, x1k, haut, bas)
+        # (les cadres sont cherchés un peu au-delà de la zone : le bord d'un tableau pleine largeur est sur sa limite)
+        cadres = remplir_cadres(g, max(0, x0 - 3), min(W, x1k + 3), haut, bas)
         figures = remplir_figures(g, texte.get(k, []), x0, x1k, haut, bas)
         surface = max(1, (x1k - x0) * (bas - haut))
         vide = blanc_ouvert(g, x0, x1k, haut, bas)
@@ -470,13 +528,23 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
                 if not r:
                     break
                 x, y, l, h = r
-                # posé sur un filet continu (le trait d'un titre de partie) : les 8 mm du titre ne sont pas un vide
-                if y + h < len(g) and sum(1 for xx in range(x, x + l) if g[y + h][xx] == 1) >= .9 * l and h - 8 < hmin \
-                        and not (l >= BANDE_PART * Z and h - 8 >= BANDE_H):
-                    for yy in range(y, y + h):
-                        for xx in range(x, x + l):
-                            g[yy][xx] = 4
-                    continue
+                # la ligne d'un titre de partie (texte de 14 pt, posé sur son filet continu) n'est pas un vide : seul compte
+                # le blanc au-dessus du titre ; de même, les 7 mm au-dessus d'une ligne d'écriture sont la place pour écrire
+                titre = titre_de_partie(g, texte.get(k, []), x, y, l, h, x0)
+                if titre is None and ligne_d_ecriture(g, x, y, l, h):
+                    titre = max(y, y + h - 7)
+                if titre is not None:
+                    hh = titre - y
+                    if hh >= hmin and (lmin == TROU_L or l >= BANDE_PART * Z):
+                        for yy in range(titre, y + h):
+                            for xx in range(x, x + l):
+                                g[yy][xx] = 4
+                        h = hh
+                    else:
+                        for yy in range(y, y + h):
+                            for xx in range(x, x + l):
+                                g[yy][xx] = 4
+                        continue
                 genre, ou = decrire(g, texte.get(k, []), x, y, l, h, Z, x0, x1k)
                 trous.append({'x': x, 'y': y, 'l': l, 'h': h, 'genre': genre, 'ou': ou})
                 for yy in range(y, y + h):
@@ -491,14 +559,26 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
     return out
 
 
+def police_image(taille):
+    """Une police qui a les lettres accentuées (DejaVu, si elle est installée), sinon celle de Pillow."""
+    from PIL import ImageFont
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/TTF/DejaVuSans.ttf', 'DejaVuSans.ttf'):
+        try:
+            return ImageFont.truetype(f, taille)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+
 def surligner(pdf, mesures, dossier):
     """Une image par page (75 ppp), les trous surlignés (cadre rouge épais et hachures), leur numéro dans un coin."""
     try:
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         print('  (--image : Pillow manque, aucune image écrite)')
         return
     os.makedirs(dossier, exist_ok=True)
+    police = police_image(14)
     base = os.path.join(dossier, os.path.splitext(os.path.basename(pdf))[0])
     subprocess.run(['pdftoppm', '-r', '75', '-png', pdf, base], check=True)
     mm = 75 / 25.4
@@ -516,7 +596,7 @@ def surligner(pdf, mesures, dossier):
             c, e = (t['x'] + t['l']) * mm, (t['y'] + t['h']) * mm
             d.rectangle([a, b, c, e], fill=(230, 0, 60, 60), outline=(200, 0, 40, 255), width=3)
             d.rectangle([a, b, a + 26, b + 16], fill=(200, 0, 40, 255))
-            d.text((a + 4, b + 2), str(i), fill=(255, 255, 255, 255))
+            d.text((a + 4, b + 1), str(i), fill=(255, 255, 255, 255), font=police)
         for t in m['trous']:
             if vrai_trou(t) or t['genre'] == 'fin de lignes':
                 continue
@@ -528,7 +608,7 @@ def surligner(pdf, mesures, dossier):
             for k in range(int(b), int(e), 12):
                 d.line([a, k, a, min(k + 6, e)], fill=(230, 120, 0, 255), width=2)
                 d.line([c, k, c, min(k + 6, e)], fill=(230, 120, 0, 255), width=2)
-        d.text((10, im.size[1] - 18), f"page {m['page']} : densité {m['densite']} % ; {len(vrais_trous(m))} trou(s) ; bas {m['bas']} mm", fill=(200, 0, 40, 255))
+        d.text((10, im.size[1] - 18), f"page {m['page']} : densité {m['densite']} % ; {len(vrais_trous(m))} trou(s) ; bas {m['bas']} mm", fill=(200, 0, 40, 255), font=police)
         Image.alpha_composite(im.convert('RGBA'), calque).convert('RGB').save(os.path.join(dossier, f))
 
 

@@ -2053,14 +2053,14 @@
   /* largeur d'écriture sur papier (mm) à l'endroit d'un élément : 186 mm (A4 moins les marges), ou la part de sa
      colonne dans une mise en page déclarée (T140) ; 6 mm entre deux colonnes */
   var PAGE_UTILE_MM = 186, ECART_COL_MM = 6;
-  // « auto » (T250) : le premier bloc à sa largeur, 60 % au plus ; compté 3/5 (le cas le plus étroit pour chacun des deux)
-  var PROPORTIONS = { '1/2': [1, 1], '1/3': [1, 2], '2/3': [2, 1], '2/5': [2, 3], '3/5': [3, 2], '1/4': [1, 3], '3/4': [3, 1], 'auto': [3, 2] };
+  var PROPORTIONS = { '1/2': [1, 1], '1/3': [1, 2], '2/3': [2, 1], '2/5': [2, 3], '3/5': [3, 2], '1/4': [1, 3], '3/4': [3, 1] };
   function largeurPapierMm(e) {
     var w = PAGE_UTILE_MM, chaine = [];
     for (var x = e; x && !(x.matches && x.matches('[data-td]')); x = x.parentElement) chaine.unshift(x);
     chaine.forEach(function (x) {
       if (x.matches('.td-cote-a-cote > .td-col')) {
-        var p = PROPORTIONS[x.parentElement.getAttribute('data-proportions') || '1/2'] || [1, 1];
+        // sur papier, data-proportions-papier l'emporte (T250)
+        var p = PROPORTIONS[x.parentElement.getAttribute('data-proportions-papier') || x.parentElement.getAttribute('data-proportions') || '1/2'] || [1, 1];
         var k = Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x);
         w = (w - ECART_COL_MM) * p[k === 0 ? 0 : 1] / (p[0] + p[1]);
       } else if (x.parentElement && x.parentElement.matches('.td-colonnes, .td-grille-reponses')) {
@@ -2114,6 +2114,7 @@
       var cols = c.querySelectorAll(':scope > .td-col');
       if (cols.length !== 2 && window.console) console.warn('td-cote-a-cote : deux blocs div.td-col attendus, ' + cols.length + ' trouvé(s)', c);
       if (c.hasAttribute('data-proportions') && !PROPORTIONS[c.getAttribute('data-proportions')] && window.console) console.warn('data-proportions inconnu : ' + c.getAttribute('data-proportions'));
+      if (c.hasAttribute('data-proportions-papier') && !PROPORTIONS[c.getAttribute('data-proportions-papier')] && window.console) console.warn('data-proportions-papier inconnu : ' + c.getAttribute('data-proportions-papier'));
     });
     var premiers = Array.prototype.map.call(r.querySelectorAll('.td-cote-a-cote:not([data-collant="non"]) > .td-col:first-child'), function (x) { return x; });
     if (!premiers.length) return;
@@ -2159,6 +2160,7 @@
       var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });
       if (bloc.hasAttribute('data-coupable')) cote.setAttribute('data-coupable', '');
       if (bloc.hasAttribute('data-equilibre')) cote.setAttribute('data-equilibre', '');   // T250 : colonnes de même hauteur
+      if (bloc.hasAttribute('data-proportions-papier')) cote.setAttribute('data-proportions-papier', bloc.getAttribute('data-proportions-papier'));
       var c1 = el('div', { class: 'td-col' }), c2 = el('div', { class: 'td-col' });
       bloc.parentNode.insertBefore(cote, bloc);
       figs.forEach(function (x) { c1.appendChild(x); });

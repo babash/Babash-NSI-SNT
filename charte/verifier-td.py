@@ -445,8 +445,7 @@ def verifier(chemin):
 
 
 # ── Mise en page déclarée (T140) : attributs bien écrits, et code qui tient dans sa colonne sur papier ──
-# « auto » (T250) : le premier bloc à sa largeur, 60 % au plus ; compté 3/5 pour la place des codes
-PROPORTIONS = {'1/2': (1, 1), '1/3': (1, 2), '2/3': (2, 1), '2/5': (2, 3), '3/5': (3, 2), '1/4': (1, 3), '3/4': (3, 1), 'auto': (3, 2)}
+PROPORTIONS = {'1/2': (1, 1), '1/3': (1, 2), '2/3': (2, 1), '2/5': (2, 3), '3/5': (3, 2), '1/4': (1, 3), '3/4': (3, 1)}
 GENRES = {'retenir', 'rappel', 'methode', 'attention', 'exemple'}
 PAGE_MM, ECART_MM, MM_CAR = 186, 6, 2.117          # largeur utile A4 ; entre deux colonnes ; un caractère de code à 10 pt
 CADRE_NUM_MM, CADRE_MM = 14.3, 4.1                 # cadre d'un code, avec ou sans ses numéros de ligne
@@ -463,7 +462,8 @@ def largeur_mm(n):
             continue
         par = x.parent
         if 'td-col' in x.classes() and par is not None and 'td-cote-a-cote' in par.classes():
-            p = PROPORTIONS.get(par.attrs.get('data-proportions', '1/2'), (1, 1))
+            # sur papier, data-proportions-papier l'emporte (T250)
+            p = PROPORTIONS.get(par.attrs.get('data-proportions-papier') or par.attrs.get('data-proportions', '1/2'), (1, 1))
             cols = [e for e in par.enfants if isinstance(e, Noeud) and 'td-col' in e.classes()]
             k = cols.index(x) if x in cols else 0
             w = (w - ECART_MM) * p[0 if k == 0 else 1] / sum(p)
@@ -487,9 +487,14 @@ def controler_mise_en_page(lu):
         if len(cols) != 2 or not all(e.tag == 'div' and 'td-col' in e.classes() for e in cols):
             err.append("td-cote-a-cote : il faut exactement deux blocs div.td-col (et rien d'autre) ; trouvé : "
                        + ', '.join(e.tag + '.' + '.'.join(e.classes()) for e in cols))
-        v = c.attrs.get('data-proportions')
-        if v is not None and v not in PROPORTIONS:
-            err.append(f'data-proportions="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+        for nom in ('data-proportions', 'data-proportions-papier'):
+            v = c.attrs.get(nom)
+            if v is not None and v not in PROPORTIONS:
+                err.append(f'{nom}="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+    for c in r.tous(lambda x: 'data-proportions-papier' in x.attrs and 'td-cote-a-cote' not in x.classes()):
+        if 'td-automatismes' not in c.classes() or c.attrs['data-proportions-papier'] not in PROPORTIONS:
+            err.append(f'data-proportions-papier="{c.attrs["data-proportions-papier"]}" : sur un div.td-cote-a-cote (ou un bloc '
+                       f'd\'automatismes qui porte sa figure), avec une valeur de data-proportions ({", ".join(PROPORTIONS)})')
     for c in r.tous(lambda x: 'td-colonnes' in x.classes() or 'td-grille-reponses' in x.classes()):
         nom = 'td-colonnes' if 'td-colonnes' in c.classes() else 'td-grille-reponses'
         v = c.attrs.get('data-colonnes')
@@ -541,7 +546,7 @@ def controler_mise_en_page(lu):
         for nom, permis in (('data-erreur', ('dessous',)), ('data-cote-reponse', ('gauche', 'dessous'))):
             if nom in q.attrs and q.attrs[nom] not in permis:
                 err.append(f'{q.attrs.get("id", "")} : {nom}="{q.attrs[nom]}" (permis : {", ".join(permis)})')
-        if 'data-proportions' in q.attrs and (q.attrs['data-proportions'] not in PROPORTIONS or q.attrs['data-proportions'] == 'auto'):
+        if 'data-proportions' in q.attrs and q.attrs['data-proportions'] not in PROPORTIONS:
             err.append(f'{q.attrs.get("id", "")} : data-proportions="{q.attrs["data-proportions"]}" inconnu')
     for b in r.tous(classe('td-automatismes')):
         for q in b.enfants:
