@@ -113,6 +113,22 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   locales (`aucune` s'il n'y en a pas) », ni une réponse « rien » qu'aucune consigne n'annonce : chaque soupçon est
   à relire, et ces deux cas se cherchent à la main. Le 2 décembre 2026, après T254, il ne trouve plus aucun défaut
   (132 pages).
+  Le recueil d'un TD dont chaque feuille fait une séance (`arbre.pdf`, `abr.pdf` des arbres binaires) met bout à bout
+  les PDF de ses feuilles (`pdfunite arbre-1.pdf arbre-2.pdf arbre-3.pdf arbre.pdf`) : chaque feuille y garde « Nom et
+  prénom », son pied de page et sa ligne « Code source » ; on le compare page à page à cette mise bout à bout.
+  `imprimer-td.py`, avec plusieurs adresses, fait au contraire un PDF d'un seul tenant, avec « Nom et prénom » une
+  seule fois (T256, T258). Un corrigé réuni (`--corrige`) se compare à sa version publiée : il garde son nombre de
+  pages, ou la fiche change dans la même publication. Pour essayer une question « Écris le programme » quand Python
+  ne se charge pas depuis jsDelivr (injoignable depuis les sessions le 2 et le 3/12) : le paquet npm
+  `pyodide@0.29.3` (registry.npmjs.org) contient `pyodide.js` et les fichiers qu'il charge ; servi en local par un
+  petit serveur qui ajoute l'en-tête
+  `Access-Control-Allow-Origin`, il se déclare par `add_init_script` (`window.TD_PYODIDE`, jamais dans la page),
+  comme dit `charte/gabarit-td/LISEZMOI.md` (T258 : la question 20 de la feuille 1 des arbres, jugée par
+  Python 3.13 : trois réponses justes acceptées, cinq fausses refusées avec leur message). Sur une page de TD,
+  `pages_depot.py --contrastes` mesure à 1:1 le numéro blanc d'une pastille de question, et parfois le texte d'un
+  bouton « Vérifier », avant comme après une branche, alors que les pixels de la capture donnent 18,9:1 (chiffre
+  blanc sur pastille presque noire, feuille 1 des arbres, 3/12) : un numéro ou un bouton nouveau y est donc signalé
+  comme nouveau, et on le regarde sur la capture.
   `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
