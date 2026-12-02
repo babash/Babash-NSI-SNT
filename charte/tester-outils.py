@@ -32,6 +32,14 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
      page presque vide) et n'en signale aucun sur un modèle soigné (charte/exemples-mise-en-page/conversions) ;
    - une « courte » plus longue qu'une ligne pleine a deux lignes d'écriture (GHOST q7 et q8 : plus de réponse à
      l'étroit).
+9. Une page dense partout (T250, C20) : mesurer-blancs.py
+   - signale, trou par trou (page, position et taille en mm), une page trouée (charte/essais/blancs-troue.pdf : la
+     page 1 de la feuille 1 des arbres publiée le 1/12) et sa densité sous 80 % ;
+   - ne signale rien sur une page dense (charte/essais/blancs-dense.pdf : une page du TD des commandes Linux) ;
+   - ne compte pas la place pour répondre comme un trou : un témoin (cadre à dessiner de 60 mm, six lignes
+     d'écriture, tableau à remplir) n'a aucun trou ; le même, cadre sans trait, a son trou ;
+   - data-equilibre : la dernière zone de réponse de la colonne courte grandit jusqu'au bas de la colonne voisine
+     (papier), rien ne change à l'écran ; data-proportions="auto" : la figure à sa largeur.
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -274,6 +282,101 @@ def essayer_mise_en_page(noter, base, pdf):
         noter(rc == 0 and not etroit, 'GHOST q7 et q8 : deux lignes d\'écriture, plus de réponse à l\'étroit')
 
 
+# T250 (C20) : la densité de la page. Un témoin : un cadre à dessiner, des lignes d'écriture, un tableau à remplir (la
+# place pour répondre), puis un côte à côte figure | cadre, avec data-equilibre
+TEMOIN_DENSE = """
+  <h2 class="td-partie">Témoin de la place pour répondre</h2>
+  <p>Une phrase d'introduction qui prend toute la largeur de la page, pour que la zone imprimée soit bien bornée à droite.</p>
+  <section class="td-q" data-type="libre" id="qa-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="60">
+    <p class="td-consigne">Dessine l'arbre dans le cadre.</p>
+  </section>
+  <section class="td-q" data-type="libre" id="qb-papier" data-support="papier" data-lignes="6">
+    <p class="td-consigne">Explique en quelques phrases.</p>
+  </section>
+  <div class="td-cote-a-cote" data-proportions="auto" data-equilibre id="cc-equilibre">
+    <div class="td-col">
+      <figure class="td-schema"><svg viewBox="0 0 200 260" width="200" height="260" role="img" aria-label="Un arbre"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M100 30L40 120M100 30L160 120M40 120L20 220M40 120L70 220M160 120L180 220"/><circle cx="100" cy="30" r="14"/><circle cx="40" cy="120" r="14"/><circle cx="160" cy="120" r="14"/><circle cx="20" cy="220" r="14"/><circle cx="70" cy="220" r="14"/><circle cx="180" cy="220" r="14"/></g></svg><figcaption>Un grand arbre.</figcaption></figure>
+    </div>
+    <div class="td-col">
+      <section class="td-q" data-type="libre" id="qc-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="20">
+        <p class="td-consigne">Dessine son sous-arbre gauche.</p>
+      </section>
+    </div>
+  </div>
+  <p>Une phrase de fin qui prend, elle aussi, toute la largeur de la page imprimée, pour borner la zone mesurée.</p>
+"""
+EQUILIBRE_JS = r"""() => { const cc = document.getElementById('cc-equilibre'); if (!cc) return null;
+  const cols = [...cc.querySelectorAll(':scope > .td-col')].map(c => c.getBoundingClientRect());
+  const t = document.querySelector('#qc-papier textarea').getBoundingClientRect();
+  const fig = cc.querySelector('svg').getBoundingClientRect();
+  return { bas_col1: cols[0].bottom, bas_cadre: t.bottom, haut_cadre: t.height, larg_col1: cols[0].width, larg_fig: fig.width,
+           grille: getComputedStyle(cc).gridTemplateColumns }; }"""
+
+
+def essayer_densite(noter, base, pdf):
+    spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(ICI, 'mesurer-blancs.py'))
+    mb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mb)
+    m = mb.mesurer(os.path.join(ICI, 'essais', 'blancs-troue.pdf'))
+    al = mb.alertes(m)
+    trous = [a for a in al if ' : trou ' in a]
+    noter(len(trous) >= 4 and all(re.search(r'page 1 : trou \d+, \d+ × \d+ mm \(à \d+ mm du bord gauche, \d+ mm du haut\)', a) for a in trous)
+          and any('densité' in a for a in al),
+          f'page trouée (arbres, feuille 1, page 1) : {len(trous)} trous signalés, avec position et taille, densité {m[0]["densite"]} %')
+    m = mb.mesurer(os.path.join(ICI, 'essais', 'blancs-dense.pdf'))
+    al = mb.alertes(m)
+    noter(not al and m[0]['densite'] >= 80, f'page dense (commandes Linux) : aucune alerte, densité {m[0]["densite"]} %'
+          + (f' ({al[0][:90]})' if al else ''))
+    # la place pour répondre n'est pas un trou ; le même cadre sans trait en est un
+    source = open(os.path.join(ICI, 'gabarit-td', 'demonstration.html'), encoding='utf-8').read()
+    debut = source.index('</header>') + len('</header>')
+    fin = source.index('<footer class="td-pied">')
+    page = source[:debut] + TEMOIN_DENSE + source[fin:]
+    page = page.replace('data-pages-cible="2"', '')
+    for nom, regle, attendu in (('avec son trait', '', 0), ('sans trait', '<style>@media print { #qa-papier textarea { border: 0 !important; } }</style>', 1)):
+        temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
+        open(temoin, 'w', encoding='utf-8').write(page.replace('</head>', regle + '</head>', 1))
+        try:
+            lancer('charte/imprimer-td.py', base + 'charte/gabarit-td/.temoin-dense.html', pdf)
+            m = mb.mesurer(pdf)
+        finally:
+            os.remove(temoin)
+        tr = [t for x in m for t in mb.vrais_trous(x) if t['l'] >= 50 and t['h'] >= 40]
+        if attendu:
+            noter(len(tr) >= 1, f'cadre à dessiner {nom} : un trou de {tr[0]["l"]} × {tr[0]["h"]} mm' if tr else f'cadre à dessiner {nom} : AUCUN trou vu')
+        else:
+            tous = [t for x in m for t in mb.vrais_trous(x)]
+            noter(not tr, f'cadre à dessiner, lignes d\'écriture {nom} : pas un trou ({len(tous)} petit(s) trou(s) ailleurs)')
+    # data-equilibre et data-proportions="auto" : papier seulement
+    from playwright.sync_api import sync_playwright
+    temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
+    open(temoin, 'w', encoding='utf-8').write(page)
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            p = b.new_page(viewport={'width': 794, 'height': 1123})
+            p.goto(base + 'charte/gabarit-td/.temoin-dense.html')
+            p.wait_for_selector('.td-pret', state='attached')
+            ecran = p.evaluate(EQUILIBRE_JS)
+            p.evaluate("document.getElementById('cc-equilibre').removeAttribute('data-equilibre')")
+            p.evaluate("document.getElementById('cc-equilibre').removeAttribute('data-proportions')")
+            ecran_sans = p.evaluate(EQUILIBRE_JS)
+            p.emulate_media(media='print')
+            sans = p.evaluate(EQUILIBRE_JS)
+            p.evaluate("document.getElementById('cc-equilibre').setAttribute('data-equilibre', '')")
+            p.evaluate("document.getElementById('cc-equilibre').setAttribute('data-proportions', 'auto')")
+            avec = p.evaluate(EQUILIBRE_JS)
+            b.close()
+    finally:
+        os.remove(temoin)
+    mm = 25.4 / 96
+    noter(abs(avec['bas_cadre'] - avec['bas_col1']) < 3 / mm and avec['haut_cadre'] > sans['haut_cadre'] + 20 / mm,
+          f"data-equilibre : le cadre grandit de {(avec['haut_cadre'] - sans['haut_cadre']) * mm:.0f} mm, jusqu'au bas de la colonne voisine")
+    noter(abs(avec['larg_col1'] - avec['larg_fig']) < 2 / mm and sans['larg_col1'] > sans['larg_fig'] + 10 / mm,
+          f"data-proportions=\"auto\" : la colonne de la figure à sa largeur ({avec['larg_col1'] * mm:.0f} mm, au lieu de {sans['larg_col1'] * mm:.0f})")
+    noter(ecran == ecran_sans, "data-equilibre et data-proportions=\"auto\" : rien ne change à l'écran")
+
+
 def main():
     serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencieux, directory=RACINE))
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -308,6 +411,7 @@ def main():
     essayer_correction_posee_fausse(noter)
     essayer_etroit(noter, base, pdf)
     essayer_mise_en_page(noter, base, pdf)
+    essayer_densite(noter, base, pdf)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):

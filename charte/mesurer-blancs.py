@@ -25,7 +25,7 @@ l'encre du document, de la première encre de la page au pied de page). Pour cha
       ligne d'un paragraphe et l'espace qui la suit) ;
     · entre deux blocs, sur presque toute la largeur (au moins 60 % de la zone) : au moins 8 mm de haut.
     · dans un cadre plus large que son contenu (code court dans un cadre pleine largeur) : au moins 40 mm de large
-      (en dessous, il est signalé comme « blanc », sans faire de la page une page trouée).
+      ou 1000 mm² (en dessous, c'est une « Remarque », qui ne fait pas de la page une page trouée).
   Chaque trou a son alerte : la page, la position (x, y en mm depuis le coin haut gauche de la feuille), la taille,
   et ce qui le borde (« à droite de « L'arbre 7… » », « sous un dessin »…), pour le retrouver sur la feuille.
 La place pour répondre n'est jamais un trou : imprimer-td.py mesure un PDF de contrôle où les lignes, les cases et les
@@ -50,7 +50,7 @@ CARRE_MM = 10                      # densité : un blanc plus étroit que 10 mm 
 TROU_L, TROU_H = 15, 13            # un trou à côté d'un bloc : 15 mm de large et 13 mm de haut au moins
 BANDE_H, BANDE_PART = 8, 0.6       # un trou entre deux blocs : 8 mm de haut, sur 60 % de la largeur au moins
 DENSE = 80                         # en dessous (en %), la page est signalée peu dense (calibré, LISEZMOI § 3)
-CADRE_TROU_L = 40                  # un blanc de 40 mm de large dans un cadre (code plus étroit que son cadre) est un trou
+CADRE_TROU_L, CADRE_TROU_A = 40, 1000   # dans un cadre (code plus étroit que son cadre) : un trou à 40 mm de large ou 1000 mm²
 TROUS_MAX = 12                     # au plus 12 trous par page (les plus grands d'abord)
 
 
@@ -383,8 +383,8 @@ def decrire(g, texte, x, y, l, h, Z):
 
 
 def pleine_largeur(r, W):
-    """Une rangée dont l'encre touche les deux bords de la feuille (un bandeau à fond perdu)."""
-    return any(r[:3]) and any(r[W - 3:])
+    """Une rangée dont l'encre touche un bord de la feuille (un bandeau à fond perdu)."""
+    return any(r[:3]) or any(r[W - 3:])
 
 
 def zone_x(grilles):
@@ -520,10 +520,10 @@ def resume(mesures):
 
 
 def vrai_trou(t):
-    """Un trou, ou seulement un blanc dans un cadre plus large que son contenu (moins de 40 mm de large) ?"""
+    """Un trou, ou seulement un blanc dans un cadre plus large que son contenu (moins de 40 mm de large et de 1000 mm²) ?"""
     if t['genre'] == 'fin de lignes':
         return False
-    return t['genre'] != 'dans un cadre' or t['l'] >= CADRE_TROU_L
+    return t['genre'] != 'dans un cadre' or t['l'] >= CADRE_TROU_L or t['l'] * t['h'] >= CADRE_TROU_A
 
 
 def vrais_trous(m):
@@ -561,7 +561,7 @@ def main():
         m = mesurer(pdf, image=image)
         if tableau:
             tr = [x for x in m if troue(x, dense)]
-            print(f"{pdf}\t{len(m)}\t{len(tr)}\t{sum(len(vrais_trous(x)) for x in m)}\t{sum(len(x['trous']) - len(vrais_trous(x)) for x in m)}\t"
+            print(f"{pdf}\t{len(m)}\t{len(tr)}\t{sum(len(vrais_trous(x)) for x in m)}\t{len(remarques([x for x in m]))}\t"
                   f"{min((x['densite'] for x in m), default=100)}\t{round(sum(x['densite'] for x in m) / max(1, len(m)))}")
             continue
         print(f'{pdf} : {len(m)} page(s) ; {resume(m)}')
