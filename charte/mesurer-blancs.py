@@ -26,13 +26,16 @@ l'encre du document, de la première encre de la page au pied de page). Pour cha
     · entre deux blocs, sur presque toute la largeur (au moins 60 % de la zone) : au moins 8 mm de haut.
     · dans un cadre plus large que son contenu (code court dans un cadre pleine largeur) : au moins 40 mm de large
       ou 1000 mm² (en dessous, c'est une « Remarque », qui ne fait pas de la page une page trouée).
+  N'est pas un trou : la fin de lignes courtes d'un paragraphe, contre la marge droite (de la prose), ni le blanc à
+  droite de lignes courtes dans un cadre que sa plus longue ligne remplit.
   Chaque trou a son alerte : la page, la position (x, y en mm depuis le coin haut gauche de la feuille), la taille,
   et ce qui le borde (« à droite de « L'arbre 7… » », « sous un dessin »…), pour le retrouver sur la feuille.
 La place pour répondre n'est jamais un trou : imprimer-td.py mesure un PDF de contrôle où les lignes, les cases et les
 cadres à remplir sont grisés ; sur un PDF publié (appelé seul), les cadres vides et les lignes d'écriture sont
 reconnus à leur trait.
 
---image dossier/ : écrit, pour chaque page, l'image de la page avec les trous surlignés (PNG, 75 ppp).
+--image dossier/ : écrit, pour chaque page, l'image de la page avec les trous surlignés en rouge et numérotés comme
+les alertes, les petits blancs dans un cadre en tirets orange (PNG, 75 ppp).
 --tableau : une ligne par PDF (pages, pages trouées, trous, blancs dans un cadre, densité la plus basse, densité
 moyenne), pour un état des lieux.
 Avec --cible N (ou data-pages-cible="N" sur <main>, lu par imprimer-td.py) : alerte pour un nombre de pages ≠ N.
@@ -329,19 +332,24 @@ def voisin(texte, x, y, l, h, cote):
 
 
 def dans_un_cadre(g, x, y, l, h):
-    """Le blanc est-il à l'intérieur d'un cadre (cadre de code, encadré, case d'un tableau) : à sa droite, la première
-    encre rencontrée (au-delà des autres blancs déjà trouvés) est un trait vertical continu sur toute sa hauteur (le bord
-    du cadre), et un trait horizontal continu passe au-dessus et au-dessous de lui (à moins de 80 mm) ?"""
+    """Le blanc est-il à l'intérieur d'un cadre (cadre de code, encadré, case d'un tableau) : un trait vertical continu
+    sur toute sa hauteur à sa gauche et à sa droite (les bords du cadre), un trait horizontal continu au-dessus et
+    au-dessous (à moins de 80 mm) ? Renvoie False (pas dans un cadre) ; True (le blanc va jusqu'au bord droit : le cadre
+    est plus large que son contenu) ; 'fin de lignes' (une autre ligne du cadre couvre plus de la moitié du blanc : la
+    fin courte de lignes de code ou de texte) ; 'interne' (un blanc entre deux contenus du cadre : un commentaire aligné,
+    une figure à côté d'un texte)."""
     H, W = len(g), len(g[0])
-    droite = False
-    for xx in range(x + l, W):
-        col = [g[yy][xx] for yy in range(y, y + h)]
-        if all(v == 1 for v in col):
-            droite = True
+    def plein(xx):
+        return all(g[yy][xx] == 1 for yy in range(y, y + h))
+    droite, contre = None, True
+    for xx in range(x + l, min(W, x + l + 150)):
+        if plein(xx):
+            droite = xx
             break
-        if any(v in (1, 2) for v in col):
-            break
-    if not droite:
+        if any(g[yy][xx] in (1, 2) for yy in range(y, y + h)):
+            contre = False
+    gauche = next((xx for xx in range(x - 1, max(0, x - 150) - 1, -1) if plein(xx)), None)
+    if droite is None or gauche is None:
         return False
     def trait(yy):
         return all(g[yy][xx] == 1 for xx in range(x, x + l))
@@ -349,6 +357,8 @@ def dans_un_cadre(g, x, y, l, h):
     dessous = next((yy for yy in range(y + h, min(H, y + h + 80)) if trait(yy)), None)
     if dessus is None or dessous is None:
         return False
+    if not contre:
+        return 'interne'
     # une autre ligne du cadre couvre plus de la moitié du blanc : c'est la fin courte de lignes de code ou de texte (un
     # code dont la ligne la plus longue fixe la largeur), pas un cadre trop large
     pleine = any(g[yy][xx] == 1 for yy in range(dessus + 2, dessous - 1) if not y - 1 <= yy <= y + h
@@ -356,11 +366,36 @@ def dans_un_cadre(g, x, y, l, h):
     return 'fin de lignes' if pleine else True
 
 
-def decrire(g, texte, x, y, l, h, Z):
+def fin_de_prose(g, texte, x, y, l, h, x0, x1):
+    """Le blanc touche la marge droite, et chacune de ses rangées (ou presque) est soit à droite de la fin d'une ligne de
+    texte, soit l'espace entre deux paragraphes (une rangée sans encre sur toute la largeur) ; aucun trait (bord de
+    tableau ou de cadre, dessin) ne le borde à gauche : c'est la fin de lignes courtes de paragraphes (de la prose),
+    pas un trou."""
+    if x + l < x1 - 2:
+        return False
+    if any(sum(1 for yy in range(y, y + h) if g[yy][xx] == 1) >= .6 * h for xx in range(max(x0, x - 3), x)):
+        return False
+    rangs = set()
+    for a, b, c, d, t in texte:
+        if c <= x + 1 and t.strip():
+            rangs.update(range(max(y, int(b)), min(y + h, int(d) + 1)))
+    bons = sum(1 for yy in range(y, y + h) if yy in rangs or not any(g[yy][x0:x]))
+    # (des lignes de texte sur au moins un tiers de sa hauteur : un blanc sans rien à sa gauche est un vide, pas de la prose)
+    return bons >= .9 * h and len(rangs) >= h / 3
+
+
+def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None):
     """Ce qui borde le trou, en mots : le genre et le voisin."""
+    if x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1):
+        return 'fin de lignes', 'à droite de lignes de texte courtes (la fin d\'un paragraphe)'
     cadre = dans_un_cadre(g, x, y, l, h)
     if cadre == 'fin de lignes':
         return 'fin de lignes', 'à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit'
+    if cadre == 'interne':
+        if l < CADRE_TROU_L and l * h < CADRE_TROU_A:
+            return 'fin de lignes', 'entre deux contenus d\'un cadre (un commentaire aligné, un petit écart)'
+        gauche = voisin(texte, x, y, l, h, 'gauche')
+        return 'à côté', 'dans un cadre' + (f', à droite de {gauche}' if gauche else '') + ' : un bloc de plus, ou un cadre plus étroit ?'
     if cadre:
         gauche = voisin(texte, x, y, l, h, 'gauche')
         return 'dans un cadre', ('dans un cadre plus large que son contenu' + (f', à droite de {gauche}' if gauche else '')
@@ -442,7 +477,7 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
                         for xx in range(x, x + l):
                             g[yy][xx] = 4
                     continue
-                genre, ou = decrire(g, texte.get(k, []), x, y, l, h, Z)
+                genre, ou = decrire(g, texte.get(k, []), x, y, l, h, Z, x0, x1k)
                 trous.append({'x': x, 'y': y, 'l': l, 'h': h, 'genre': genre, 'ou': ou})
                 for yy in range(y, y + h):
                     for xx in range(x, x + l):
@@ -475,13 +510,25 @@ def surligner(pdf, mesures, dossier):
         im = Image.open(os.path.join(dossier, f)).convert('RGB')
         calque = Image.new('RGBA', im.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(calque)
-        for i, t in enumerate(m['trous'], 1):
+        # les trous en rouge, numérotés comme les alertes ; les remarques (petit blanc dans un cadre) en orange, en tirets
+        for i, t in enumerate(vrais_trous(m), 1):
             a, b = t['x'] * mm, t['y'] * mm
             c, e = (t['x'] + t['l']) * mm, (t['y'] + t['h']) * mm
             d.rectangle([a, b, c, e], fill=(230, 0, 60, 60), outline=(200, 0, 40, 255), width=3)
             d.rectangle([a, b, a + 26, b + 16], fill=(200, 0, 40, 255))
             d.text((a + 4, b + 2), str(i), fill=(255, 255, 255, 255))
-        d.text((10, im.size[1] - 18), f"page {m['page']} : densité {m['densite']} % ; {len(m['trous'])} trou(s) ; bas {m['bas']} mm", fill=(200, 0, 40, 255))
+        for t in m['trous']:
+            if vrai_trou(t) or t['genre'] == 'fin de lignes':
+                continue
+            a, b = t['x'] * mm, t['y'] * mm
+            c, e = (t['x'] + t['l']) * mm, (t['y'] + t['h']) * mm
+            for k in range(int(a), int(c), 12):
+                d.line([k, b, min(k + 6, c), b], fill=(230, 120, 0, 255), width=2)
+                d.line([k, e, min(k + 6, c), e], fill=(230, 120, 0, 255), width=2)
+            for k in range(int(b), int(e), 12):
+                d.line([a, k, a, min(k + 6, e)], fill=(230, 120, 0, 255), width=2)
+                d.line([c, k, c, min(k + 6, e)], fill=(230, 120, 0, 255), width=2)
+        d.text((10, im.size[1] - 18), f"page {m['page']} : densité {m['densite']} % ; {len(vrais_trous(m))} trou(s) ; bas {m['bas']} mm", fill=(200, 0, 40, 255))
         Image.alpha_composite(im.convert('RGBA'), calque).convert('RGB').save(os.path.join(dossier, f))
 
 

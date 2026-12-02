@@ -320,7 +320,7 @@ def essayer_densite(noter, base, pdf):
     m = mb.mesurer(os.path.join(ICI, 'essais', 'blancs-troue.pdf'))
     al = mb.alertes(m)
     trous = [a for a in al if ' : trou ' in a]
-    noter(len(trous) >= 4 and all(re.search(r'page 1 : trou \d+, \d+ × \d+ mm \(à \d+ mm du bord gauche, \d+ mm du haut\)', a) for a in trous)
+    noter(len(trous) >= 3 and all(re.search(r'page 1 : trou \d+, \d+ × \d+ mm \(à \d+ mm du bord gauche, \d+ mm du haut\)', a) for a in trous)
           and any('densité' in a for a in al),
           f'page trouée (arbres, feuille 1, page 1) : {len(trous)} trous signalés, avec position et taille, densité {m[0]["densite"]} %')
     m = mb.mesurer(os.path.join(ICI, 'essais', 'blancs-dense.pdf'))

@@ -21,11 +21,11 @@ L'enseignant, sur le TD des arbres imprimé (2/12) : « la version papier, quand
   - **dans un cadre plus large que son contenu** (un code court dans un cadre pleine largeur) : 40 mm de large ou 1000 mm² au moins ; plus petit, c'est une « Remarque », qui ne fait pas de la page une page trouée ; un blanc à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit, n'est rien ;
 - **le bas de page** : 15 mm au plus (C14, inchangé).
 
-Une marge normale est étroite dans un sens : une gouttière fait 6 mm, un interligne quelques millimètres, l'espace entre deux blocs 2 à 5 mm. Rien de cela n'est signalé.
+Une marge normale est étroite dans un sens : une gouttière fait 6 mm, un interligne quelques millimètres, l'espace entre deux blocs 2 à 5 mm. Rien de cela n'est signalé, ni la fin de lignes courtes d'un paragraphe contre la marge droite (de la prose), ni un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
 
-**Calibrage, en regardant les pages** (2/12) : dans les cinq PDF des arbres, jugés troués par l'enseignant, 19 pages sur 20 sont signalées (densité 61 à 84 %, 70 trous, vérifiés sur l'image) ; la vingtième, la page 1 de « Parcourir un arbre » (89 %, aucun trou), est dense à l'œil. Les pages denses du dépôt (« Commandes Linux » page 2 : 92 % ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %) n'ont aucune alerte de trou ni de densité. Les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
+**Calibrage, en regardant les pages** (2/12) : dans les cinq PDF des arbres, jugés troués par l'enseignant, 19 pages sur 20 sont signalées (densité 61 à 84 %, 56 trous, vérifiés un par un sur l'image) ; la vingtième, la page 1 de « Parcourir un arbre » (89 %, aucun trou), est dense à l'œil. Les pages denses du dépôt (« Commandes Linux » page 2 : 92 % ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %) n'ont aucune alerte de trou ni de densité. Les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
 
-**Voir les trous** : `python3 -I charte/mesurer-blancs.py feuille.pdf --image dossier/` écrit chaque page avec ses trous surlignés et numérotés (les numéros des alertes). `--tableau` donne une ligne par PDF (pages, pages trouées, trous, blancs dans un cadre, densité la plus basse, densité moyenne).
+**Voir les trous** : `python3 -I charte/mesurer-blancs.py feuille.pdf --image dossier/` écrit chaque page avec ses trous surlignés en rouge et numérotés (les numéros des alertes), les petits blancs dans un cadre en tirets orange. `--tableau` donne une ligne par PDF (pages, pages trouées, trous, blancs dans un cadre, densité la plus basse, densité moyenne).
 
 L'outil ne remplace pas le regard : il ne voit ni une figure trop petite, ni un cadre trop grand pour ce qu'on y dessine (un cadre vide compte comme occupé), ni une page laide. **Regardez chaque page.**
 
@@ -48,7 +48,7 @@ Les trois moyens nouveaux n'agissent **que sur papier**, et **que sur une page q
 
 ![Avant / après : la feuille 1 des arbres, pages 1 et 2, avec data-equilibre et data-proportions="auto" seulement (essai, la page n'a pas été modifiée)](images-mise-en-page/remplir-avant-apres.jpg)
 
-Essai sur la feuille 1 des arbres (copie de travail, sans toucher au texte) : `data-equilibre` sur tous les côte à côte et sur les automatismes, `data-proportions="auto"` sur ceux qui commencent par une figure. Les tableaux de questions descendent jusqu'au bas des arbres voisins, le cadre de la question 8 et son tableau finissent ensemble : **17 trous → 12**, densité **+3 à +5 points**, toujours **4 pages**. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
+Essai sur la feuille 1 des arbres (copie de travail, sans toucher au texte) : `data-equilibre` sur tous les côte à côte et sur les automatismes, `data-proportions="auto"` sur ceux qui commencent par une figure. Les tableaux de questions descendent jusqu'au bas des arbres voisins, le cadre de la question 8 et son tableau finissent ensemble : **14 trous → 9**, densité **+3 à +5 points**, toujours **4 pages**. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
 
 ### Pourquoi les pages des arbres sont trouées (et le remède, pour l'Atelier)
 
