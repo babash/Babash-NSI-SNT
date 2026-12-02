@@ -23,10 +23,10 @@ L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont pl
 
 Ne sont pas des trous : une gouttière (6 mm), un interligne, l'espace ordinaire entre deux blocs (2 à 5 mm) ; la ligne d'un titre de partie, posé sur son filet (seul compte le blanc au-dessus du titre) ; les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts : pas le haut ni le bas d'un cadre ou d'un tableau) ; la fin de lignes courtes d'un paragraphe contre la marge droite ; un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
 
-Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
+Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait, si ce trait est foncé (moteur actuel) : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Deux limites : les lignes claires d'un PDF ancien ne sont pas reconnues (« Exercices sur les variables », page 1, question 3 : un trou de 189 × 27 mm) ; et un cadre de code à écrire dont le code de départ est imprimé en tête compte comme un trou (le TD pilote des boucles, `charte/td-pilote/td-boucles.pdf`, page 2). `imprimer-td.py`, lui, mesure un PDF de contrôle où toute la place pour répondre est grisée : ces deux limites ne le touchent pas. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
 
 **Calibrage, en regardant les pages** (2/12) :
-- les cinq PDF des arbres, jugés troués par l'enseignant : les 20 pages sont signalées (densité 61 à 89 %, 63 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
+- les cinq PDF des arbres, jugés troués par l'enseignant : les 20 pages sont signalées (densité 61 à 89 %, 60 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
 - les pages denses du dépôt : « Commandes Linux » (terminale) page 2 : 92 %, aucune alerte ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %, aucun trou ni alerte de densité (la page 2 a 33 mm de blanc en bas, signalés par C14) ;
 - les témoins du Gardien T255 : un blanc de 12 mm entre deux paragraphes, au-dessus d'un encadré ou d'un tableau, à côté d'un dessin, avec ou sans trait dessous, un code court dans un cadre pleine largeur : tous signalés ;
 - les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, et leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
@@ -63,14 +63,17 @@ Les trois moyens nouveaux n'agissent **que sur papier**, et **que sur une page q
 
 **L'essai sur la feuille 1 des arbres** (script `charte/essais/essai-remplir.py`, sur une copie de travail ; la page n'est pas modifiée). Attributs posés : `data-equilibre` sur les dix côte à côte de premier niveau de la feuille et sur le bloc d'automatismes de la partie 1 ; `data-proportions-papier="1/3"` sur le côte à côte du tournoi (partie 2). La copie passe `verifier-td.py` (« tout est juste »), son PDF est vierge, toujours en 4 pages. Mesure d'`imprimer-td.py`, avant → après :
 
-| Page | Trous | Densité | Ce qui change |
-|---|---|---|---|
-| 1 | 3 → 3 | 78 → 81 % | le tableau des automatismes descend jusqu'au bas de l'arbre 7 ; le tournoi passe dans une colonne de 60 mm et sa question s'élargit ; les trois trous qui restent sont autour de la question 6 |
-| 2 | 2 → 2 | 77 → 82 % | le tableau des questions 9 à 13 finit avec le cadre de la question 8 ; le blanc sous le code de la partie 3 reste |
-| 3 | 5 → 3 | 74 → 80 % | les tableaux de « Pour aller plus loin » finissent avec la figure voisine |
-| 4 | 4 → 3 | 78 → 81 % | un trou de 115 × 14 mm disparaît ; les trois autres restent, dont celui à côté de l'arbre du calcul (17 × 47 mm) |
+Tableau écrit par le script (« remarques » : les petits blancs dans un cadre, comptés à part) :
 
-En tout, **15 trous → 12**, densité **+3 à +6 points**. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
+| Page | Trous | Remarques | Densité |
+|---|---|---|---|
+| 1 | 3 → 3 | 0 → 0 | 78 → 81 % |
+| 2 | 2 → 2 | 1 → 1 | 77 → 82 % |
+| 3 | 5 → 3 | 0 → 0 | 74 → 80 % |
+| 4 | 3 → 2 | 1 → 1 | 78 → 81 % |
+| en tout | 13 → 10 | 2 → 2 | |
+
+Ce qu'on voit sur les pages : en page 1, le tableau des automatismes descend jusqu'au bas de l'arbre 7 et le tournoi passe dans une colonne de 60 mm ; en page 2, le tableau des questions 9 à 13 finit avec le cadre de la question 8 ; en page 3, les tableaux de « Pour aller plus loin » finissent avec la figure voisine. Densité : +3 à +6 points selon la page. Le reste demande une vraie remise en page (ci-dessous) : les attributs ne remplacent pas la composition.
 
 ### Pourquoi les pages des arbres sont trouées (et le remède, pour l'Atelier)
 
@@ -82,7 +85,7 @@ Mesuré sur `arbre-1.pdf` à `abr-2.pdf` ; les numéros sont ceux de l'outil (`-
 4. **Cadres à dessiner à hauteur fixe** (`data-hauteur="50"`), choisis avant la mise en page : ils fixent la hauteur de la colonne et creusent la voisine. Remède : la taille du dessin attendu, puis l'équilibre.
 5. **Paragraphes sur toute la largeur après un bloc en colonnes** : le paragraphe suit la plus haute des deux colonnes, la plus courte reste vide (« vide entre deux blocs »). Remède : mettre le paragraphe dans la colonne courte.
 
-Le moteur ne déplace aucun bloc ; il n'agrandit que ce qu'une page lui demande d'agrandir, et dans la limite du plafond (C5 : la mise en page se pense feuille par feuille).
+Le moteur ne déplace aucun bloc ; il n'agrandit que ce qu'une page lui demande d'agrandir (un cadre ou des lignes jusqu'à 1,5 fois, un tableau sans plafond) (C5 : la mise en page se pense feuille par feuille).
 
 ## Nouveautés du 01/12 (T207) : petites suites, toutes à déclarer ou sans effet sur les TD existants
 

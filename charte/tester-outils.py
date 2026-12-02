@@ -38,6 +38,8 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
    - ne signale rien sur une page dense (charte/essais/blancs-dense.pdf : une page du TD des commandes Linux) ;
    - ne compte pas la place pour répondre comme un trou : un témoin (cadre à dessiner de 60 mm, six lignes
      d'écriture) n'a aucun grand trou ; le même, cadre sans trait, a son trou ;
+   - ne voit aucun trou dans de la prose (intertitres, fins courtes de paragraphes, long code plein : trois pages
+     figées dans charte/essais/prose-*.pdf), mais voit le blanc à droite d'un arbre étiqueté (arbre-etiquete.pdf) ;
    - voit un code court dans un cadre pleine largeur (« dans un cadre plus large que son contenu ») et un blanc de
      12 mm au-dessus d'un encadré (« entre deux blocs ») ;
    - data-equilibre (papier) : un cadre à dessiner grandit, jusqu'à 1,5 fois sa taille et pas plus, même suivi de sa
@@ -366,6 +368,17 @@ def essayer_densite(noter, base, pdf):
     al = mb.alertes(m)
     noter(not al and m[0]['densite'] >= 80, f'page dense (commandes Linux) : aucune alerte, densité {m[0]["densite"]} %'
           + (f' ({al[0][:90]})' if al else ''))
+    # de la prose n'est pas un trou (Gardien T255, tour 2) ; l'étiquette d'un nœud, dans la boîte de son dessin, n'en est pas
+    def trous_de(nom):
+        return mb.vrais_trous(mb.mesurer(os.path.join(ICI, 'essais', nom))[0])
+    t = trous_de('prose-intertitres.pdf')
+    noter(not t, f'intertitres « Partie A », « Partie B » (TD type bac, processus, p. 1) : aucun trou ({len(t)})')
+    t = [x for x in trous_de('prose-fins-de-paragraphe.pdf') if x['x'] + x['l'] >= 195]
+    noter(not t, f'fins courtes de paragraphes (« (PDF). », « pile. », TD type bac, piles et files 2, p. 1) : aucun trou contre la marge ({len(t)})')
+    t = [x for x in trous_de('prose-code-long.pdf') if x['l'] >= 80]
+    noter(not t, f'un long code plein (DM POO cartes, p. 1) : aucun trou dans le code ({len(t)})')
+    t = [x for x in trous_de('arbre-etiquete.pdf') if '« 18 »' in x['ou']]
+    noter(bool(t), 'arbre étiqueté (ABR 2, p. 2) : le blanc à droite de l\'arbre est un trou' + (f" ({t[0]['l']} × {t[0]['h']} mm)" if t else ' : AUCUN'))
     temoin = os.path.join(ICI, 'gabarit-td', '.temoin-dense.html')
     adresse = base + 'charte/gabarit-td/.temoin-dense.html'
 
@@ -429,7 +442,7 @@ def essayer_densite(noter, base, pdf):
           f"data-equilibre, question à deux blocs : ordre gardé ({', '.join(f'{v:.0f}' for v in a['ordre'])} mm) ; lignes {z['lignes']:.0f} → {a['lignes']:.0f} mm")
     noter(all(ecrans[('avec', l)] == ecrans[('sans', l)] for l in (320, 1440)), "les options : rien ne change à l'écran (320 et 1440 px)")
     # data-proportions-papier : verifier-td.py et l'impression disent la même chose
-    code = 'une_variable = [1, 2, 3, 4]'          # 28 caractères : tient en 1/2 (35), pas en 1/4
+    code = 'une_variable = [1, 2, 3, 4]'          # 27 caractères : tient en 1/2 (35), pas en 1/4
     for papier, tient in (('1/4', False), ('1/2', True)):
         contenu = (f'<div class="td-cote-a-cote" data-proportions="1/2" data-proportions-papier="{papier}"><div class="td-col">'
                    f'<pre class="td-code">{code}</pre></div><div class="td-col"><p>Une colonne de texte.</p></div></div>')

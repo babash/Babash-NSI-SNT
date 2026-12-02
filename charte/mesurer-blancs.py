@@ -207,7 +207,7 @@ def remplir_cadres(g, x0, x1, y0, y1):
     return n
 
 
-def remplir_figures(g, texte, x0, x1, y0, y1):
+def remplir_figures(g, texte, x0, x1, y0, y1, boites=None):
     """Un dessin (arbre, graphe, schéma) occupe toute sa boîte : le blanc entre ses branches ou entre ses
     nœuds n'est pas un trou. On regroupe l'encre qui n'est pas du texte (pdftotext) en blocs de traits qui se touchent ;
     un bloc d'au moins 8 × 8 mm qui a des traits obliques ou courbes (un dessin, pas un cadre de code, un encadré ou
@@ -266,6 +266,8 @@ def remplir_figures(g, texte, x0, x1, y0, y1):
                 for x in range(ax, bx + 1):
                     if not r[x]:
                         r[x] = 2
+            if boites is not None:
+                boites.append((ax, ay, bx, by))
             n += 1
     return n
 
@@ -375,7 +377,7 @@ def dans_un_cadre(g, x, y, l, h):
     return 'fin de lignes' if droite - plus_a_droite < CADRE_TROU_L else True
 
 
-def fin_de_prose(g, texte, x, y, l, h, x0, x1):
+def fin_de_prose(g, texte, x, y, l, h, x0, x1, boites=()):
     """Le blanc touche la marge droite, et chacune de ses rangées (ou presque) est soit à droite de la fin d'une ligne de
     texte, soit l'espace entre deux paragraphes (une rangée sans encre sur toute la largeur) ; aucun trait (bord de
     tableau ou de cadre, dessin) ne le borde à gauche : c'est la fin de lignes courtes de paragraphes (de la prose),
@@ -386,9 +388,10 @@ def fin_de_prose(g, texte, x, y, l, h, x0, x1):
         return False
     rangs = set()
     for a, b, c, d, t in texte:
-        # une vraie ligne de texte (20 mm au moins, hors d'un dessin : pas l'étiquette d'un nœud)
-        dans_dessin = g[min(len(g) - 1, int((b + d) / 2))][min(len(g[0]) - 1, int((a + c) / 2))] == 2
-        if c <= x + 1 and c - a >= 20 and t.strip() and not dans_dessin:
+        # une ligne de texte, sauf une étiquette située dans la boîte d'un dessin (l'étiquette d'un nœud n'est pas de la prose)
+        cx, cy = (a + c) / 2, (b + d) / 2
+        dans_dessin = any(ax <= cx <= bx and ay <= cy <= by for ax, ay, bx, by in boites)
+        if c <= x + 1 and t.strip() and not dans_dessin:
             rangs.update(range(max(y, int(b)), min(y + h, int(d) + 1)))
     bons = sum(1 for yy in range(y, y + h) if yy in rangs or not any(g[yy][x0:x]))
     # (des lignes de texte sur au moins un tiers de sa hauteur : un blanc sans rien à sa gauche est un vide, pas de la prose)
@@ -436,11 +439,11 @@ def titre_de_partie(g, texte, x, y, l, h, x0):
     return None
 
 
-def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None):
+def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None, boites=()):
     """Ce qui borde le trou, en mots : le genre et le voisin."""
     # d'abord le cadre (un code court dans un cadre pleine largeur touche aussi la marge droite), puis la prose
     cadre = dans_un_cadre(g, x, y, l, h)
-    if not cadre and x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1):
+    if not cadre and x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1, boites):
         return 'fin de lignes', 'à droite de lignes de texte courtes (la fin d\'un paragraphe)'
     if cadre == 'fin de lignes':
         return 'fin de lignes', 'à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit'
@@ -512,7 +515,8 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
         x1k = min(x1, W)
         # (les cadres sont cherchés un peu au-delà de la zone : le bord d'un tableau pleine largeur est sur sa limite)
         cadres = remplir_cadres(g, max(0, x0 - 3), min(W, x1k + 3), haut, bas)
-        figures = remplir_figures(g, texte.get(k, []), x0, x1k, haut, bas)
+        boites = []
+        figures = remplir_figures(g, texte.get(k, []), x0, x1k, haut, bas, boites)
         surface = max(1, (x1k - x0) * (bas - haut))
         vide = blanc_ouvert(g, x0, x1k, haut, bas)
         densite = round(100 * (1 - vide / surface))
@@ -545,7 +549,7 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
                             for xx in range(x, x + l):
                                 g[yy][xx] = 4
                         continue
-                genre, ou = decrire(g, texte.get(k, []), x, y, l, h, Z, x0, x1k)
+                genre, ou = decrire(g, texte.get(k, []), x, y, l, h, Z, x0, x1k, boites)
                 trous.append({'x': x, 'y': y, 'l': l, 'h': h, 'genre': genre, 'ou': ou})
                 for yy in range(y, y + h):
                     for xx in range(x, x + l):
