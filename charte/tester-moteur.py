@@ -500,11 +500,12 @@ def main():
         print('9. « Pour aller plus loin », case sur deux lignes, corrigé compact, figure au texte trop petit')
         p.emulate_media(media='screen'); p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais']); p.wait_for_timeout(200)
         jauge = p.inner_text('.td-jauge-texte')
-        ok(jauge.endswith(', et 0 sur 1 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
+        # (3 : la question de la section, et les deux questions data-bonus de la partie T261, m3 et m11)
+        ok(jauge.endswith(', et 0 sur 3 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
         ok(p.evaluate("getComputedStyle(document.querySelector('.td-aller-plus-loin h2'), '::before').content") == '"★ "' and 'ne comptent pas' in p.inner_text('.td-loin-note'),
            '« Pour aller plus loin » : titre marqué ★ et mention en mots')
         p.fill('#b1 input.td-champ', '7'); p.press('#b1 input.td-champ', 'Enter')
-        ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 1 pour aller plus loin'),
+        ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 3 pour aller plus loin'),
            'une question « pour aller plus loin » juste ne valide pas la feuille')
         p.emulate_media(media='print'); p.wait_for_timeout(200)
         h = p.evaluate("(() => { const c = document.querySelector('td.td-groupe-2l'); return c ? c.getBoundingClientRect().height * 25.4 / 96 : 0; })()")
