@@ -104,6 +104,7 @@ def svg(spec, vides=False, niveaux=False, boites=(), notes=(), gras=(), marge_g=
     notes : [(valeur, texte, 'g'|'d'|'h'|'b')] : une étiquette reliée au nœud par un trait fin ;
     gras : valeurs des nœuds à cercle épais (un chemin de recherche, par exemple)."""
     DX_, DY_ = dx or DX, dy or DY
+    PAS_VUS.append(DY_)
     racine, noeuds = placer(lire(spec))
     par_val = {n['v']: n for n in noeuds}
     hmax = max(n['p'] for n in noeuds)
@@ -226,6 +227,7 @@ def prenoms(spec, titre, L=66, PX=56, PY=46):
     """Un ABR de prénoms (ordre alphabétique) : des cases arrondies au lieu des cercles, rangées en colonnes dans
     l'ordre infixe comme les autres arbres."""
     H = 24
+    PAS_VUS.append(PY)
     racine, noeuds = placer(lire(spec))
     X = lambda n: L / 2 + 2 + n['col'] * PX
     Y = lambda n: H / 2 + 3 + n['p'] * PY
@@ -286,18 +288,16 @@ FIGURES = {
     'f2-trace-q': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté des questions 63 et 64 (bonus)
     'f2-trace-v': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté de l'exemple résolu de la partie 2
     'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
-    'f2-r2': lambda: svg(R2, dy=30),
+    'f2-r2': lambda: svg(R2, dy=40),
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=46),
     'f3-r2': lambda: svg(R2, dy=36),
-    'f3-lettres-pp': lambda: svg(R1, dx=18, dy=30),   # T249c : l'arbre des lettres, très petit, à côté de l'exemple du préfixe
     'f3-r2-p': lambda: svg(R2, dx=24, dy=40),        # T249c : l'arbre 7, petit, à côté des questions du bonus
     'f3-auto-p': lambda: svg('M(L,R(N(_,P),S))', dx=26, dy=40),   # T249c : l'arbre des automatismes, rappelé dans le bonus
-    'f3-i': lambda: svg(I, dy=34),
+    'f3-i': lambda: svg(I, dy=40),
     'f3-sortie': lambda: svg('2(1,3)'),
     'f3-sortie-p': lambda: svg('2(1,3)', dx=22, dy=40),   # T249c : à côté de l'exemple de la file
-    'f3-auto-l': lambda: svg('M(L,R(N(_,P),S))', dx=34, dy=20),   # T249c : à la largeur de sa colonne (bonus)
     'f3-r2-l': lambda: svg(R2, dx=30, dy=40),
     'f3-calcul-b': lambda: svg('+(2,×(3,4))', dx=30, dy=34, titre="L'arbre du calcul 2 + 3 × 4 : la racine est +, son enfant gauche 2, son enfant droit × ; les enfants de × sont 3 et 4."),
     'f3-tolurs': lambda: svg('T(O(L,_),U(R,S))'),
@@ -340,6 +340,15 @@ FIGURES = {
 }
 
 
+# T259 (N14) : un arbre placé dans une page a un pas vertical d'au moins 40, pour que ses arêtes penchent (N1).
+# Exceptions : les dessins d'autres feuilles qui n'ont pas encore été repris (ABR, Atelier T257), et ceux de la
+# feuille 1, publiée, laissés tels quels ici ; un nouveau dessin sous 40 arrête le script.
+PAS_MIN = 40
+PAS_VUS = []
+PAS_EXCEPTIONS = {'f1-dossiers', 'f4-qa', 'f4-qb', 'f4-qc', 'f4-filiforme', 'f5-pas-abr', 'f5-r3-s', 'f5-r3-7'}
+TROP_PLATS = []
+
+
 def ranger(page):
     texte = open(page, encoding='utf-8').read()
     vus = []
@@ -347,7 +356,11 @@ def ranger(page):
     def remplacer(m):
         nom = m.group(1)
         vus.append(nom)
-        return f'<!--arbre:{nom}-->' + FIGURES[nom]() + '<!--/arbre-->'
+        del PAS_VUS[:]
+        dessin = FIGURES[nom]()
+        if PAS_VUS and min(PAS_VUS) < PAS_MIN and nom not in PAS_EXCEPTIONS:
+            TROP_PLATS.append(f'{nom} (pas vertical {min(PAS_VUS)})')
+        return f'<!--arbre:{nom}-->' + dessin + '<!--/arbre-->'
 
     neuf = re.sub(r'<!--arbre:([\w-]+)-->.*?<!--/arbre-->', remplacer, texte, flags=re.S)
     if neuf != texte:
@@ -363,3 +376,5 @@ if __name__ == '__main__':
     for p in pages:
         if os.path.exists(p):
             print(os.path.relpath(p, racine), ':', ', '.join(ranger(p)) or 'aucun dessin')
+    if TROP_PLATS:
+        sys.exit('Arbres écrasés (pas vertical sous ' + str(PAS_MIN) + ', N1) : ' + ', '.join(sorted(set(TROP_PLATS))))
