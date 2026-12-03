@@ -21,7 +21,7 @@ Conventions (les mêmes que le cours-quiz, les fiches de révision et les TD typ
 ## Les outils
 
 - `dessiner-arbres.py` : dessine tous les arbres (SVG originaux, une colonne par nœud dans l'ordre infixe, `currentColor`) et les range dans les pages entre `<!--arbre:nom-->` et `<!--/arbre-->`. Les écritures acceptées sont celles du moteur (T177) : `data-comparer="liste"` pour une suite de valeurs, `data-avant` pour le mot de la consigne, `data-unite` pour l'unité.
-- `verifier.py` : recalcule par exécution 253 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, exécutée) et les compare aux pages.
+- `verifier.py` : recalcule par exécution 256 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, de la dernière ligne de `suffixe` et des cases de `taille` dans le style du bac, exécutée, et le tableau de la file de la feuille 3, refait avec la vraie file du code) et les compare aux pages.
 - `chercher-mots-vides.py` (T249 ; `python3 -I nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py .`) : cherche dans toutes les pages de TD du site les questions dont la consigne dit quel mot écrire quand il n'y a rien (« rien », « aucun », « None »…) et dont la correction refuse ce mot ou ses majuscules.
 - `messages-erreur.py` : exécute (Python 3.13) les programmes des questions « Trouve l'erreur » et compare chaque message d'erreur à celui de la page, mot pour mot.
 
@@ -37,8 +37,9 @@ Après une modification : `dessiner-arbres.py`, `charte/verifier-td.py` (chaque 
 6. Les cadres à la taille de la réponse (un arbre de 3 niveaux : 30 à 45 mm ; une fonction de 6 lignes : 7 ou 8 lignes) ; les phrases courtes en deux colonnes.
 7. Les blocs du bonus sont ordonnés pour remplir les fins de page (le bloc qui tient dans le blanc restant passe devant), sans qu'une question donne la réponse d'une autre placée avant elle.
 8. Le tronc garde sa durée (30 min au barème commun) : on remplit par des questions bonus (`data-bonus`, « ★ », à côté de leur dessin, ou dans « Pour aller plus loin »), chacune vérifiée par `verifier.py` et essayée avec l'erreur que son coup de pouce peut provoquer.
-9. On mesure avec `charte/imprimer-td.py` (densité, trous) et on regarde chaque page : 4 pages, bas de page sous 15 mm ; le recueil `arbre.pdf` met les PDF des feuilles bout à bout (`pdfunite`) ; le corrigé garde son nombre de pages.
-10. On raccourcit l'explication, jamais la question (le mot qui porte le sens reste ; une abréviation s'écrit en entier : « sous-arbre droit (SAD) ») ; une fonction récursive s'écrit partout sous la même forme, `g = f(a.gauche)`, `d = f(a.droit)`, puis la combinaison ; espaces insécables devant « ? » et « : » ; `chercher-mots-vides.py` passe sur toutes les pages.
+9. Une question qui change (consigne, cases, réponse) fait monter `data-td-version` de sa feuille : l'avancement gardé d'avant est alors ignoré (essai : réussir la question sur l'ancienne page, ouvrir la nouvelle, elle n'est plus « réussie »). `dessiner-arbres.py` refuse un pas vertical sous 40 (exceptions nommées : les dessins des ABR et `f1-dossiers`, à reprendre par leur Atelier).
+10. On mesure avec `charte/imprimer-td.py` (densité, trous) et on regarde chaque page : 4 pages, bas de page sous 15 mm ; le recueil `arbre.pdf` met les PDF des feuilles bout à bout (`pdfunite`) ; le corrigé garde son nombre de pages.
+11. On raccourcit l'explication, jamais la question (le mot qui porte le sens reste ; une abréviation s'écrit en entier : « sous-arbre droit (SAD) ») ; une fonction récursive a deux écritures, dites équivalentes dans « À retenir » ou l'exemple résolu (décision de l'enseignant, 3/12) : `g = f(a.gauche)`, `d = f(a.droit)`, puis la combinaison, et la ligne unique du bac (`return 1 + f(a.gauche) + f(a.droit)`) ; chaque code prend celle qui convient à sa question (le bac la voit au moins dans la rangée « style du bac ») ; là où l'élève écrit, les deux sont acceptées, la place est celle de la plus longue, et le corrigé donne les deux ; espaces insécables devant « ? » et « : » ; `chercher-mots-vides.py` passe sur toutes les pages.
 
 ## Les sources d'origine (LaTeX)
 

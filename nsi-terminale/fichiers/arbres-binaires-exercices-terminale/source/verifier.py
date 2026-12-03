@@ -312,9 +312,9 @@ REPONSES = {
          'q19b': hauteur(construire(range(7))) + 1, 'q19d': hauteur(CALCUL) + 1},
     F2: {'q1': suite(feuilles(A1)), 'q2': taille(A1), 'q3': hauteur(A1), 'q4': A1.droit.gauche.valeur, 'q5': taille(None),
          'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1),
-         'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q8c': appels_nb_feuilles(R2), 'q13u': nb_feuilles(None), 'q13v': nb_feuilles(lire('4')), 'q13w': nb_feuilles(lire('5(4,_)')), 'q10b': taille(A1), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
+         'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q8c': appels_nb_feuilles(R2), 'q10b': taille(A1), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
          'q13b': positifs(Noeud(4, Noeud(-2)))},
-    F3: {'q11w': tours_largeur(lire('2(1,3)')), 'q10p': '[]', 'q10r': suite(infixe(lire('2(1,_)'))), 'q4c': profondeur(A2, 'P'), 'q4d': taille(A2.droit.gauche), 'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
+    F3: {'q11w': tours_largeur(lire('2(1,3)')), 'q10p': suite(infixe(lire('2(_,3)'))), 'q10r': suite(infixe(lire('2(1,_)'))), 'q4c': profondeur(A2, 'P'), 'q4d': taille(A2.droit.gauche), 'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
          'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2)),
          'q4b': suite(largeur(A2)), 'q9b': suite(largeur(T)), 'q9c': hauteur(T), 'q9d': suite(suffixe(T)),
@@ -406,6 +406,55 @@ n += 1
 if cases != [str(x) for x in attendu]:
     erreurs += 1
     print(f'ÉCART {F2} q13x : page {cases}, calcul {attendu}')
+
+# T259 : le tableau de la file (feuille 3, exemple résolu du parcours en largeur), recalculé avec la vraie file du code
+t = open(os.path.join(RACINE, F3), encoding='utf-8').read()
+bloc = re.search(r'<pre class="td-code"[^>]*>\nfile +sort\n(.*?)</pre>', t, re.S).group(1)
+lignes = [re.split(r'\s{2,}|(?<=\]) (?=\S)', l.strip()) for l in bloc.strip().split('\n')]
+file, calc = [lire('2(1,3)')], []
+while len(file) > 0:
+    montre = '[' + ', '.join('None' if x is None else str(x.valeur) for x in file) + ']'
+    x = file.pop(0)
+    calc.append([montre, 'None' if x is None else str(x.valeur)])
+    if x is not None:
+        file.append(x.gauche)
+        file.append(x.droit)
+calc.append(['[]', 'fin'])
+n += 1
+page_l = [[c.strip() for c in l] for l in lignes]
+if page_l != calc:
+    erreurs += 1
+    print(f'ÉCART {F3} tableau de la file : page {page_l}, calcul {calc}')
+if len(calc) - 1 != int(premiere(F3, 'q11w')):
+    erreurs += 1
+    print(f'ÉCART {F3} q11w : {premiere(F3, "q11w")} tours, le tableau en montre {len(calc) - 1}')
+
+# T259 : la dernière ligne de suffixe (feuille 3, q12), chaque écriture acceptée posée dans la fonction
+tag = re.search(r'<section class="td-q"[^>]*\bid="q12"[^>]*>', t).group(0)
+for alt in html.unescape(re.search(r'data-reponse="([^"]*)"', tag).group(1)).split('|'):
+    n += 1
+    env = {'Noeud': Noeud}
+    exec("def suffixe(a):\n    if a is None:\n        return []\n    g = suffixe(a.gauche)\n    d = suffixe(a.droit)\n    " + alt + "\n", env)
+    if env['suffixe'](I) != suffixe(I):
+        erreurs += 1
+        print(f'ÉCART {F3} q12 : « {alt} » ne donne pas le suffixe')
+
+# T259 : taille dans le style du bac (feuille 2, q11b), chaque case remplie de ses réponses acceptées, exécutée
+t2 = open(os.path.join(RACINE, F2), encoding='utf-8').read()
+code = html.unescape(re.search(r'id="q11b".*?<pre class="td-code">\n(.*?)</pre>', t2, re.S).group(1))
+cases = re.findall(r'\[\[(.*?)\]\]', code)
+import itertools
+for choix in itertools.product(*[c.split('|') for c in cases]):
+    src = code
+    for c, v in zip(cases, choix):
+        src = src.replace('[[' + c + ']]', v, 1)
+    env = {'est_vide': lambda a: a is None, 'valeur_racine': lambda a: a.valeur,
+           'arbre_gauche': lambda a: a.gauche, 'arbre_droit': lambda a: a.droit}
+    exec(src, env)
+    n += 1
+    if env['taille'](I) != taille(I):
+        erreurs += 1
+        print(f'ÉCART {F2} q11b : {choix} ne donne pas la taille')
 
 for page, qs in REPONSES.items():
     for qid, calcul in qs.items():

@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="42" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="42" data-td-version="2" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -39,8 +39,8 @@
 
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> comprendre qu'un arbre est récursif&nbsp;: dérouler à la main, corriger et écrire une fonction récursive sur un arbre (taille, hauteur, feuilles).</p>
-      <p><b>Dans la séance&nbsp;:</b> après la feuille 1&nbsp;; les parties 1 à 3 sur papier, les parties 4 et 5 sur écran (on lance le code)&nbsp;; ensuite, la feuille 3.</p>
-      <p class="td-duree">30 minutes environ · 12 questions, puis 15 en plus (14 corrigées en ligne)</p>
+      <p><b>Dans la séance&nbsp;:</b> après la feuille 1&nbsp;; parties 1 à 3 sur papier, 4 et 5 sur écran&nbsp;; puis la feuille 3.</p>
+      <p class="td-duree">30 minutes environ · 12 questions, puis 12 en plus (11 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -54,7 +54,7 @@ class Noeud:
 </script>
 
   <div class="td-encadre" data-genre="retenir">
-    <p>Un arbre est <b>vide</b> (<code>None</code>), ou un <b>nœud</b> avec deux sous-arbres, eux-mêmes des <b>arbres</b>&nbsp;: la définition est <b>récursive</b>. Une fonction sur un arbre la suit&nbsp;: le <b>cas de base</b> est l'arbre vide&nbsp;; sinon, elle <b>s'appelle sur les deux sous-arbres</b>, plus petits, et combine leurs résultats avec la racine.</p>
+    <p>Un arbre est <b>vide</b> (<code>None</code>), ou un <b>nœud</b> avec deux sous-arbres, eux-mêmes des <b>arbres</b>&nbsp;: la définition est <b>récursive</b>. Une fonction sur un arbre la suit&nbsp;: <b>cas de base</b>, l'arbre vide&nbsp;; sinon, elle <b>s'appelle sur les deux sous-arbres</b>.</p>
     <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
       <div class="td-col">
         <pre class="td-code" data-numeros="non">
@@ -75,6 +75,7 @@ def hauteur(a):
     return 1 + max(g, d)</pre>
       </div>
     </div>
+    <p>Au bac, souvent en une ligne&nbsp;: <code>return 1 + taille(a.gauche) + taille(a.droit)</code>, équivalent.</p>
   </div>
 
   <h2 class="td-partie">1. Automatismes</h2>
@@ -116,12 +117,12 @@ def hauteur(a):
   </div>
 
   <h2 class="td-partie">2. Dérouler un appel récursif</h2>
-  <div class="td-cote-a-cote" data-proportions="3/4" data-collant="non">
-    <div class="td-col">
-      <p><b>Exemple résolu.</b> Ci-dessous, le déroulé de <code>taille(a)</code> sur l'arbre <code>a = Noeud(5, Noeud(3), Noeud(8))</code>, dessiné ci-contre avec ses 4 arbres vides. Chaque appel est décalé sous celui qui l'a lancé&nbsp;; on descend jusqu'aux arbres vides (<code>taille(None)</code> renvoie 0), puis on remonte en combinant les résultats.</p>
-    </div>
+  <div class="td-cote-a-cote" data-proportions="1/4" data-collant="non">
     <div class="td-col">
       <figure class="td-schema"><!--arbre:f2-trace-v--><svg class="td-arbre" viewBox="0 0 96 101" width="96" height="101" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M48.0 32.0L18.0 44.0"/><path d="M48.0 32.0L78.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"><path d="M12.0 71.0L5.4 76.8"/><rect x="-0.6" y="76.8" width="12" height="12"/><path d="M24.0 71.0L30.6 76.8"/><rect x="24.6" y="76.8" width="12" height="12"/><path d="M72.0 71.0L65.4 76.8"/><rect x="59.4" y="76.8" width="12" height="12"/><path d="M84.0 71.0L90.6 76.8"/><rect x="84.6" y="76.8" width="12" height="12"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="58.0" r="14"/><circle cx="78.0" cy="58.0" r="14"/><circle cx="48.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="63.0" font-size="14">3</text><text x="78.0" y="63.0" font-size="14">8</text><text x="48.0" y="23.0" font-size="14">5</text></g></svg><!--/arbre--></figure>
+    </div>
+    <div class="td-col">
+      <p><b>Exemple résolu.</b> Ci-dessous, le déroulé de <code>taille(a)</code> sur l'arbre <code>a = Noeud(5, Noeud(3), Noeud(8))</code>, dessiné ci-contre avec ses 4 arbres vides. Chaque appel est décalé sous celui qui l'a lancé&nbsp;; on descend jusqu'aux arbres vides (<code>taille(None)</code> renvoie 0), puis on remonte en combinant les résultats.</p>
     </div>
   </div>
   <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non">
@@ -147,7 +148,7 @@ hauteur(nœud 5)
     hauteur(nœud 3)
         hauteur(None) → [[-1|−1]]
         hauteur(None) → [[-1|−1]]
-        renvoie 1 + max(-1, -1) = [[0]]
+        renvoie 1 + max(…, …) = [[0]]
     hauteur(nœud 8)
         (même calcul) renvoie [[0]]
     renvoie 1 + max([[0]], [[0]]) = [[1]]</pre>
@@ -159,7 +160,7 @@ hauteur(nœud 5)
   </div>
 
   <h2 class="td-partie">3. La même fonction, en méthode</h2>
-  <p>Certains sujets écrivent la fonction comme une <b>méthode</b> de la classe&nbsp;: <code>arbre.mystere()</code>. On ne peut pas appeler une méthode sur <code>None</code>&nbsp;: on teste donc les enfants avant chaque appel, d'où quatre cas.</p>
+  <p>Une <b>méthode</b> de la classe, <code>arbre.mystere()</code>, ne s'appelle pas sur <code>None</code>&nbsp;: on teste ses enfants avant chaque appel.</p>
   <div class="td-cote-a-cote" data-proportions="3/4">
     <div class="td-col">
       <pre class="td-code" data-numeros="non">
@@ -187,7 +188,7 @@ def mystere(self):
     <p class="td-aide">Que renvoie une feuille&nbsp;? Et un nœud qui n'a qu'un enfant, qui est une feuille&nbsp;?</p>
     <div class="td-correction"><p>Les feuilles 5 et 8 renvoient 0&nbsp;; 4 (seulement un enfant droit) renvoie 1&nbsp;+&nbsp;0&nbsp;=&nbsp;1&nbsp;; 9 aussi&nbsp;; la racine 6 renvoie 1 + max(1, 1) = <b>2</b>.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q10b" data-bonus data-reponse="5" data-unite="appels|appel">
+  <section class="td-q" data-type="courte" id="q10b" data-bonus data-reponse="5|cinq" data-unite="appels|appel">
     <p class="td-consigne">Combien d'appels de <code>mystere</code> pour cet arbre, premier appel compris&nbsp;?</p>
     <p class="td-retour" data-si="11"><code>taille</code> ferait 11 appels, car elle s'appelle aussi sur les arbres vides. <code>mystere</code> teste les enfants avant d'appeler.</p>
     <div class="td-correction"><p><b>5</b>&nbsp;: un appel par nœud, aucun sur un arbre vide (<code>taille</code> en ferait 11).</p></div>
@@ -213,33 +214,7 @@ def mystere(self):
 
 
   <h2 class="td-partie">4. Compléter, corriger</h2>
-  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non" data-equilibre>
-    <div class="td-col">
-<section class="td-q" data-type="trous" id="q12b" data-largeur="17">
-  <p class="td-consigne">Complète la fonction <code>somme(a)</code>, qui renvoie la somme des valeurs de l'arbre <code>a</code>, sur le modèle de <code>taille</code> ci-contre.</p>
-  <pre class="td-code">
-def somme(a):
-    if a is None:
-        return [[0]]
-    g = [[somme(a.gauche)]]
-    d = [[somme(a.droit)]]
-    return [[a.valeur + g + d|a.valeur + d + g|g + a.valeur + d|g + d + a.valeur|d + a.valeur + g|d + g + a.valeur|(a.valeur + g + d)]]
-a = Noeud(5, Noeud(3), Noeud(8))
-print(somme(a))</pre>
-  <pre class="td-attendu">
-16</pre>
-  <p class="td-aide">Que vaut la somme des valeurs d'un arbre vide&nbsp;?</p>
-  <p class="td-aide">Dans <code>taille</code>, chaque nœud compte pour 1. Ici, que compte chaque nœud&nbsp;?</p>
-  <div class="td-correction"><pre class="td-code">
-def somme(a):
-    if a is None:
-        return 0
-    g = somme(a.gauche)
-    d = somme(a.droit)
-    return a.valeur + g + d</pre>
-    <p>La même forme que <code>taille</code>&nbsp;: on remplace « 1 + » par la valeur du nœud.</p></div>
-</section>
-    </div>
+  <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non" data-equilibre>
     <div class="td-col">
   <div class="td-encadre" data-genre="methode">
     <p class="td-encadre-titre">Écrire une fonction récursive sur un arbre</p>
@@ -256,6 +231,33 @@ def taille(a):
     d = taille(a.droit)
     return 1 + g + d</pre>
   </div>
+    </div>
+    <div class="td-col">
+<section class="td-q" data-type="trous" id="q12b" data-largeur="17">
+  <p class="td-consigne">Complète la fonction <code>somme(a)</code>, qui renvoie la somme des valeurs de l'arbre <code>a</code>, sur le modèle de <code>taille</code> ci-contre.</p>
+  <pre class="td-code">
+def somme(a):
+    if a is None:
+        return [[0]]
+    g = [[somme(a.gauche)]]
+    d = [[somme(a.droit)]]
+    return [[a.valeur + g + d|a.valeur + d + g|g + a.valeur + d|g + d + a.valeur|d + a.valeur + g|d + g + a.valeur|(a.valeur + g + d)]]
+
+a = Noeud(5, Noeud(3), Noeud(8))
+print(somme(a))</pre>
+  <pre class="td-attendu">
+16</pre>
+  <p class="td-aide">Que vaut la somme des valeurs d'un arbre vide&nbsp;?</p>
+  <p class="td-aide">Dans <code>taille</code>, chaque nœud compte pour 1. Ici, que compte chaque nœud&nbsp;?</p>
+  <div class="td-correction"><pre class="td-code">
+def somme(a):
+    if a is None:
+        return 0
+    g = somme(a.gauche)
+    d = somme(a.droit)
+    return a.valeur + g + d</pre>
+    <p>La même forme que <code>taille</code>&nbsp;: on remplace « 1 + » par la valeur du nœud. Autre écriture juste, en une ligne&nbsp;: <code>return a.valeur + somme(a.gauche) + somme(a.droit)</code>.</p></div>
+</section>
     </div>
   </div>
   <section class="td-q" data-type="erreur" id="q12" data-cote="oui" data-fichier="hauteur.py" data-ligne="4" data-reponse="g = hauteur(a.gauche)" data-proportions="2/5">
@@ -293,16 +295,19 @@ RecursionError: maximum recursion depth exceeded</pre>
 
 
   <h2 class="td-partie">5. Compter les feuilles</h2>
-  <p data-avec-suivant><b>Exemple résolu.</b> <code>nb_feuilles(a)</code>, le nombre de feuilles de <code>a</code>, a la forme de <code>taille</code>, avec un cas de plus&nbsp;: une feuille compte pour 1, un autre nœud ne se compte pas.</p>
-  <div class="td-cote-a-cote" data-proportions="2/3" data-collant="non" data-equilibre>
+  <div class="td-cote-a-cote" data-proportions="1/4" data-collant="non" data-equilibre>
     <div class="td-col">
-  <section class="td-q" data-type="trous" id="q13t" data-largeur="32">
+    <p><b>La méthode&nbsp;:</b> <code>nb_feuilles(a)</code>, le nombre de feuilles de <code>a</code>, a la forme de <code>taille</code>, avec un cas de plus&nbsp;: une feuille compte pour 1, un autre nœud ne se compte pas.</p>
+      <figure class="td-schema"><!--arbre:f2-nf--><svg class="td-arbre" viewBox="0 0 168 116" width="168" height="116" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 5 et pour enfant droit 8 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 5 et pour enfant droit 8 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M62.0 72.0L18.0 84.0"/><path d="M106.0 32.0L62.0 44.0"/><path d="M106.0 32.0L150.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="62.0" cy="58.0" r="14"/><circle cx="150.0" cy="58.0" r="14"/><circle cx="106.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">4</text><text x="62.0" y="63.0" font-size="14">5</text><text x="150.0" y="63.0" font-size="14">8</text><text x="106.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code> du programme.</figcaption></figure>
+    </div>
+    <div class="td-col">
+  <section class="td-q" data-type="trous" id="q13t" data-largeur="38">
     <p class="td-consigne">Complète la fonction <code>nb_feuilles(a)</code>.</p>
     <pre class="td-code" data-numeros="non">
 def nb_feuilles(a):
     if a is None:
         return [[0]]
-    if [[a.gauche is None and a.droit is None|a.droit is None and a.gauche is None|a.gauche == None and a.droit == None|not a.gauche and not a.droit]]:
+    if [[a.gauche is None and a.droit is None|(a.gauche is None) and (a.droit is None)|a.droit is None and a.gauche is None|(a.droit is None) and (a.gauche is None)|a.gauche is None and a.droit == None|(a.gauche is None) and (a.droit == None)|a.droit == None and a.gauche is None|(a.droit == None) and (a.gauche is None)|a.gauche == None and a.droit is None|(a.gauche == None) and (a.droit is None)|a.droit is None and a.gauche == None|(a.droit is None) and (a.gauche == None)|a.gauche == None and a.droit == None|(a.gauche == None) and (a.droit == None)|a.droit == None and a.gauche == None|(a.droit == None) and (a.gauche == None)|not a.gauche and not a.droit|not a.droit and not a.gauche]]:
         return [[1]]
     g = [[nb_feuilles(a.gauche)]]
     d = [[nb_feuilles(a.droit)]]
@@ -322,31 +327,10 @@ def nb_feuilles(a):
     g = nb_feuilles(a.gauche)
     d = nb_feuilles(a.droit)
     return g + d</pre>
-      <p>Pas de « 1 + » à la dernière ligne&nbsp;: un nœud qui a des enfants n'est pas une feuille.</p></div>
+      <p>Pas de « 1 + » à la dernière ligne&nbsp;: un nœud qui a des enfants n'est pas une feuille. Autre écriture juste, en une ligne&nbsp;: <code>return nb_feuilles(a.gauche) + nb_feuilles(a.droit)</code>.</p></div>
   </section>
-    </div>
-    <div class="td-col">
-      <p>Avant de lancer le code, prévois&nbsp;:</p>
-      <div class="td-automatismes">
-  <section class="td-q" data-type="courte" id="q13u" data-bonus data-reponse="0" data-unite="feuilles|feuille">
-    <p class="td-consigne">Que renvoie <code>nb_feuilles(None)</code>&nbsp;?</p>
-    <p class="td-retour" data-si="1">L'arbre vide n'a aucun nœud, donc aucune feuille.</p>
-    <div class="td-correction"><p><b>0</b>&nbsp;: c'est le cas de base.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q13v" data-bonus data-reponse="1" data-unite="feuilles|feuille">
-    <p class="td-consigne">Que renvoie <code>nb_feuilles(Noeud(4))</code>&nbsp;?</p>
-    <p class="td-retour" data-si="0">Un nœud seul n'a pas d'enfant&nbsp;: c'est une feuille.</p>
-    <div class="td-correction"><p><b>1</b>&nbsp;: un nœud sans enfant est une feuille.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q13w" data-bonus data-reponse="1" data-unite="feuilles|feuille">
-    <p class="td-consigne">Que renvoie <code>nb_feuilles(Noeud(5, Noeud(4)))</code>&nbsp;?</p>
-    <p class="td-retour" data-si="2">5 a un enfant (4)&nbsp;: ce n'est pas une feuille. Seul 4 en est une.</p>
-    <div class="td-correction"><p><b>1</b>&nbsp;: 5 a un enfant, il n'est pas une feuille&nbsp;; seul 4 compte.</p></div>
-  </section>
-      </div>
     </div>
   </div>
-
 
 
 
@@ -359,9 +343,9 @@ def nb_feuilles(a):
   <section class="td-aller-plus-loin">
   <h2 class="td-partie">Pour aller plus loin</h2>
   <p class="td-loin-note">Tu as fini la feuille&nbsp;: bravo. Ces exercices sont en plus&nbsp;: tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
-  <div class="td-cote-a-cote" data-proportions="1/3" data-equilibre>
+  <div class="td-cote-a-cote" data-proportions="2/5" data-proportions-papier="1/2" data-equilibre>
     <div class="td-col">
-      <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f2-r2--><svg class="td-arbre" viewBox="0 0 216 126" width="216" height="126" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 92.0L90.0 94.0"/><path d="M54.0 62.0L18.0 64.0"/><path d="M54.0 62.0L126.0 64.0"/><path d="M162.0 32.0L54.0 34.0"/><path d="M162.0 32.0L198.0 34.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="78.0" r="14"/><circle cx="90.0" cy="108.0" r="14"/><circle cx="126.0" cy="78.0" r="14"/><circle cx="54.0" cy="48.0" r="14"/><circle cx="198.0" cy="48.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="83.0" font-size="14">1</text><text x="90.0" y="113.0" font-size="14">4</text><text x="126.0" y="83.0" font-size="14">5</text><text x="54.0" y="53.0" font-size="14">3</text><text x="198.0" y="53.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7 (<code>arbre7</code> dans les programmes).</figcaption></figure>
+      <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f2-r2--><svg class="td-arbre" viewBox="0 0 216 156" width="216" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M126.0 112.0L90.0 124.0"/><path d="M54.0 72.0L18.0 84.0"/><path d="M54.0 72.0L126.0 84.0"/><path d="M162.0 32.0L54.0 44.0"/><path d="M162.0 32.0L198.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="90.0" cy="138.0" r="14"/><circle cx="126.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="198.0" cy="58.0" r="14"/><circle cx="162.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="90.0" y="143.0" font-size="14">4</text><text x="126.0" y="103.0" font-size="14">5</text><text x="54.0" y="63.0" font-size="14">3</text><text x="198.0" y="63.0" font-size="14">9</text><text x="162.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7<span class="td-ecran-seul"> (<code>arbre7</code> dans les programmes)</span>.</figcaption></figure>
     </div>
     <div class="td-col">
       <div class="td-automatismes">
@@ -394,31 +378,11 @@ def nb_feuilles(a):
       </div>
     </div>
   </div>
-  <div class="td-cote-a-cote" data-proportions="1/3" data-collant="non" data-equilibre>
-    <div class="td-col">
-  <p><b>Dans le style du bac</b>, l'arbre est manipulé par des fonctions&nbsp;: <code>est_vide(arbre)</code> renvoie <code>True</code> si l'arbre est vide&nbsp;; <code>valeur_racine(arbre)</code>, <code>arbre_gauche(arbre)</code> et <code>arbre_droit(arbre)</code> renvoient la valeur de la racine et les deux sous-arbres.</p>
-  <p>Avec la classe, on écrivait <code>a is None</code> et <code>a.gauche</code>.</p>
-    </div>
-    <div class="td-col">
-<section class="td-q" data-type="trous" id="q11b" data-largeur="27">
-  <p class="td-consigne">Complète <code>taille</code>, écrite avec ces fonctions.</p>
-  <pre class="td-code">
-def taille(arbre):
-    if est_vide(arbre):
-        return 0
-    g = [[taille(arbre_gauche(arbre))]]
-    d = [[taille(arbre_droit(arbre))]]
-    return 1 + g + d</pre>
-  <p class="td-aide">Avec la classe, on écrit <code>taille(a.gauche)</code>. Comment obtenir le sous-arbre gauche avec ces fonctions&nbsp;?</p>
-  <div class="td-correction"><p><code>g = taille(arbre_gauche(arbre))</code> et <code>d = taille(arbre_droit(arbre))</code>&nbsp;: la même fonction&nbsp;; <code>arbre_gauche(arbre)</code> remplace <code>a.gauche</code>.</p></div>
-</section>
-    </div>
-  </div>
-  <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non" data-equilibre>
+  <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non" data-equilibre>
     <div class="td-col">
       <section class="td-q" data-type="sortie" id="q12a" data-cote="non">
         <p class="td-consigne">Cette fonction <code>taille</code> a une erreur dans son cas de base. Qu'affiche ce programme&nbsp;?</p>
-        <pre class="td-code" data-numeros="non">
+        <pre class="td-code">
 def taille(a):
     if a is None:
         return 1
@@ -426,9 +390,9 @@ def taille(a):
     d = taille(a.droit)
     return 1 + g + d
 
-a = Noeud(5, Noeud(3),
-             Noeud(8))
+a = Noeud(5, Noeud(3), Noeud(8))
 print(taille(a))</pre>
+        <p class="td-retour" data-si="3">3, c'est la taille de l'arbre. Ici, que renvoie chaque arbre vide&nbsp;?</p>
         <pre class="td-attendu">
 7</pre>
         <p class="td-aide">Combien d'appels sur des arbres vides pour cet arbre&nbsp;? Que renvoie chacun d'eux ici&nbsp;?</p>
@@ -449,13 +413,24 @@ print(taille(a))</pre>
         </div>
       </div>
       <section class="td-q" data-type="libre" id="q12g" data-lignes="3">
-        <p class="td-consigne">Explique en une phrase pourquoi le programme affiche 7 et non 3.</p>
+        <p class="td-consigne">Explique en une phrase pourquoi ce programme n'affiche pas 3, la taille de l'arbre.</p>
         <div class="td-correction"><p>Chacun des 4 arbres vides compte pour 1, en plus des 3 nœuds&nbsp;: 3&nbsp;+&nbsp;4&nbsp;=&nbsp;7.</p></div>
       </section>
       </div>
     </div>
   </div>
-  <div class="td-cote-a-cote" data-proportions="2/5" data-collant="non" data-equilibre>
+  <p><b>Dans le style du bac</b>, l'arbre est souvent manipulé par des fonctions&nbsp;: <code>est_vide(arbre)</code> renvoie <code>True</code> si l'arbre est vide&nbsp;; <code>valeur_racine(arbre)</code>, <code>arbre_gauche(arbre)</code> et <code>arbre_droit(arbre)</code> renvoient la valeur de la racine et les deux sous-arbres.</p>
+<section class="td-q" data-type="trous" id="q11b" data-largeur="19">
+  <p class="td-consigne">Complète <code>taille</code>, écrite avec ces fonctions en une ligne, comme au bac.</p>
+  <pre class="td-code">
+def taille(arbre):
+    if est_vide(arbre):
+        return 0
+    return 1 + taille([[arbre_gauche(arbre)]]) + taille([[arbre_droit(arbre)]])</pre>
+  <p class="td-aide">Avec la classe, on écrit <code>taille(a.gauche)</code>. Comment obtenir le sous-arbre gauche avec ces fonctions&nbsp;?</p>
+  <div class="td-correction"><p><code>return 1 + taille(arbre_gauche(arbre)) + taille(arbre_droit(arbre))</code>&nbsp;: la même fonction&nbsp;; <code>arbre_gauche(arbre)</code> remplace <code>a.gauche</code>. Autre écriture juste, un appel par ligne&nbsp;: <code>g = taille(arbre_gauche(arbre))</code>, <code>d = taille(arbre_droit(arbre))</code>, puis <code>return 1 + g + d</code>.</p></div>
+</section>
+  <div class="td-cote-a-cote" data-proportions="1/3" data-collant="non" data-equilibre>
     <div class="td-col">
       <figure class="td-schema" data-largeur-papier="pleine"><!--arbre:f2-nf--><svg class="td-arbre" viewBox="0 0 168 116" width="168" height="116" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 5 et pour enfant droit 8 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 5 et pour enfant droit 8 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M62.0 72.0L18.0 84.0"/><path d="M106.0 32.0L62.0 44.0"/><path d="M106.0 32.0L150.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="62.0" cy="58.0" r="14"/><circle cx="150.0" cy="58.0" r="14"/><circle cx="106.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">4</text><text x="62.0" y="63.0" font-size="14">5</text><text x="150.0" y="63.0" font-size="14">8</text><text x="106.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code>.</figcaption></figure>
     </div>
@@ -475,7 +450,7 @@ nb_feuilles(nœud 6)
       </section>
     </div>
   </div>
-<section class="td-q" data-type="code" id="q13" data-fichier="internes.py" data-lignes="7" data-depart-papier="non">
+<section class="td-q" data-type="code" id="q13" data-fichier="internes.py" data-lignes="9" data-depart-papier="non">
   <p class="td-consigne">Écris la fonction récursive <code>nb_internes(a)</code>, qui renvoie le nombre de nœuds de <code>a</code> qui ne sont <b>pas</b> des feuilles. Trois cas&nbsp;: l'arbre vide, une feuille, les autres nœuds.</p>
   <pre class="td-depart">
 def nb_internes(a):
@@ -508,14 +483,16 @@ def nb_internes(a):
         return 0
     if a.gauche is None and a.droit is None:
         return 0
-    return 1 + nb_internes(a.gauche) + nb_internes(a.droit)
+    g = nb_internes(a.gauche)
+    d = nb_internes(a.droit)
+    return 1 + g + d
 
 arbre7 = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))
 print(nb_internes(arbre7))</pre>
-    <p>La forme de <code>nb_feuilles</code>, inversée&nbsp;: une feuille renvoie 0, un autre nœud compte pour 1. Pour tout arbre, <code>nb_feuilles(a) + nb_internes(a)</code> vaut la taille.</p>
+    <p>Autre écriture juste, en une ligne&nbsp;: <code>return 1 + nb_internes(a.gauche) + nb_internes(a.droit)</code>. La forme de <code>nb_feuilles</code>, inversée&nbsp;: une feuille renvoie 0, un autre nœud compte pour 1. Pour tout arbre, <code>nb_feuilles(a) + nb_internes(a)</code> vaut la taille.</p>
   </div>
 </section>
-<section class="td-q" data-type="code" id="q14" data-fichier="appartient.py" data-lignes="7" data-depart-papier="non">
+<section class="td-q" data-type="code" id="q14" data-fichier="appartient.py" data-lignes="8" data-depart-papier="non">
   <p class="td-consigne">Écris la fonction récursive <code>appartient(a, v)</code>, qui renvoie <code>True</code> si <code>v</code> est dans l'arbre <code>a</code>, et <code>False</code> sinon. Il y a trois cas&nbsp;: l'arbre vide, la racine, l'un <b>ou</b> l'autre sous-arbre.</p>
   <pre class="td-depart">
 def appartient(a, v):
@@ -544,11 +521,13 @@ def appartient(a, v):
         return False
     if a.valeur == v:
         return True
-    return appartient(a.gauche, v) or appartient(a.droit, v)
+    g = appartient(a.gauche, v)
+    d = appartient(a.droit, v)
+    return g or d
 
 arbre7 = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))
 print(appartient(arbre7, 4), appartient(arbre7, 8))</pre>
-    <p>Trois cas&nbsp;: l'arbre vide (faux), la racine (vrai), sinon l'un <b>ou</b> l'autre sous-arbre. Dans un arbre quelconque, il faut regarder les deux côtés&nbsp;; dans un arbre binaire de recherche, un seul suffira.</p>
+    <p>Autre écriture juste, en une ligne&nbsp;: <code>return appartient(a.gauche, v) or appartient(a.droit, v)</code>. Trois cas&nbsp;: l'arbre vide (faux), la racine (vrai), sinon l'un <b>ou</b> l'autre sous-arbre. Dans un arbre quelconque, il faut regarder les deux côtés&nbsp;; dans un arbre binaire de recherche, un seul suffira.</p>
   </div>
 </section>
   </section>
