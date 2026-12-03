@@ -54,8 +54,8 @@ Le script :
    chaque feuille.
    Avec --image DOSSIER (T261) : chaque page de la feuille, les trous surlignés en rouge et numérotés comme les
    alertes (les mêmes mesures que la ligne « blancs : », faites sur le PDF de contrôle ; mesurer-blancs.py --image,
-   lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 2 à 6
-   points de densité de moins, mesuré le 2/12 sur les feuilles des arbres).
+   lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 0 à 5
+   points de densité de moins, mesuré le 3/12 sur la feuille 3 des arbres).
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util

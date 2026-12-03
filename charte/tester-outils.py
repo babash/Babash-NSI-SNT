@@ -497,8 +497,8 @@ def essayer_t261(noter, base, pdf):
         if os.path.isdir(dossier):
             os.rmdir(dossier)
     trous = [l for l in out.splitlines() if ' : trou ' in l]
-    noter(rc == 0 and images and 'images des trous' in out, f'imprimer-td.py --image : {len(images)} image(s) écrite(s), PDF vierge')
-    noter(not trous and seul, f'un arbre de dossiers à cases rectangulaires : aucun trou pour imprimer-td.py (sa boîte est grisée dans le '
+    noter(rc == 0 and bool(images) and 'images des trous' in out, f'imprimer-td.py --image : {len(images)} image(s) écrite(s), PDF vierge')
+    noter(not trous and bool(seul), f'un arbre de dossiers à cases rectangulaires : aucun trou pour imprimer-td.py (sa boîte est grisée dans le '
           f'PDF de contrôle) ; mesurer-blancs.py seul y voit {len(seul)} trou(s) (sa limite, dite dans le LISEZMOI) ({trous[:1]})')
     noter('t1' not in ' '.join(l for l in out.splitlines() if 'étroit' in l),
           'la place pour écrire suit la première réponse permise (« ok ») : pas de « réponse à l\'étroit » pour une variante plus longue')
