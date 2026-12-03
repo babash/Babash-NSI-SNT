@@ -54,7 +54,7 @@ class Noeud:
 </script>
 
   <div class="td-encadre" data-genre="retenir">
-    <p>Un arbre est <b>vide</b> (<code>None</code>), ou un <b>nœud</b> avec deux sous-arbres, eux-mêmes des <b>arbres</b>&nbsp;: la définition est <b>récursive</b>. Une fonction sur un arbre la suit&nbsp;: <b>cas de base</b>, l'arbre vide&nbsp;; sinon, elle <b>s'appelle sur les deux sous-arbres</b>.</p>
+    <p>Un arbre est <b>vide</b> (<code>None</code>), ou un <b>nœud</b> à deux sous-arbres&nbsp;: une définition <b>récursive</b>. Une fonction la suit&nbsp;: <b>cas de base</b>, l'arbre vide&nbsp;; sinon, elle <b>s'appelle sur les deux sous-arbres</b> et combine leurs résultats avec la racine.</p>
     <div class="td-cote-a-cote" data-proportions="1/2" data-collant="non">
       <div class="td-col">
         <pre class="td-code" data-numeros="non">
@@ -75,7 +75,7 @@ def hauteur(a):
     return 1 + max(g, d)</pre>
       </div>
     </div>
-    <p>Au bac, souvent en une ligne&nbsp;: <code>return 1 + taille(a.gauche) + taille(a.droit)</code>, équivalent.</p>
+    <p>Au bac, les trois dernières lignes s'écrivent souvent en une seule, équivalente&nbsp;: <code>return 1 + taille(a.gauche) + taille(a.droit)</code>.</p>
   </div>
 
   <h2 class="td-partie">1. Automatismes</h2>
@@ -241,7 +241,7 @@ def somme(a):
         return [[0]]
     g = [[somme(a.gauche)]]
     d = [[somme(a.droit)]]
-    return [[a.valeur + g + d|a.valeur + d + g|g + a.valeur + d|g + d + a.valeur|d + a.valeur + g|d + g + a.valeur|(a.valeur + g + d)]]
+    return [[a.valeur + g + d|a.valeur + d + g|g + a.valeur + d|g + d + a.valeur|d + a.valeur + g|d + g + a.valeur|(a.valeur + g + d)|a.valeur + somme(a.gauche) + somme(a.droit)|a.valeur + somme(a.droit) + somme(a.gauche)|somme(a.gauche) + a.valeur + somme(a.droit)|somme(a.gauche) + somme(a.droit) + a.valeur|somme(a.droit) + a.valeur + somme(a.gauche)|somme(a.droit) + somme(a.gauche) + a.valeur|(a.valeur + somme(a.gauche) + somme(a.droit))]]
 
 a = Noeud(5, Noeud(3), Noeud(8))
 print(somme(a))</pre>
@@ -311,7 +311,7 @@ def nb_feuilles(a):
         return [[1]]
     g = [[nb_feuilles(a.gauche)]]
     d = [[nb_feuilles(a.droit)]]
-    return [[g + d|d + g|(g + d)]]
+    return [[g + d|d + g|(g + d)|nb_feuilles(a.gauche) + nb_feuilles(a.droit)|nb_feuilles(a.droit) + nb_feuilles(a.gauche)|(nb_feuilles(a.gauche) + nb_feuilles(a.droit))]]
 
 a = Noeud(6, Noeud(5, Noeud(4)), Noeud(8))
 print(nb_feuilles(a))</pre>
