@@ -168,7 +168,11 @@ def prefixe(a):
     g = prefixe(a.gauche)
     d = prefixe(a.droit)
     return [a.valeur] + g + d</pre>
-      <p>Au bac, souvent en une ligne, équivalente&nbsp;: <code>return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)</code>.</p>
+      <p>Au bac, ses trois dernières lignes en une seule instruction, équivalente&nbsp;:</p>
+      <pre class="td-code" data-numeros="non">
+return ([a.valeur]
+       + prefixe(a.gauche)
+       + prefixe(a.droit))</pre>
       <div class="td-cote-a-cote" data-proportions="1/3" data-collant="non">
         <div class="td-col">
       <figure class="td-schema"><!--arbre:f3-sortie-p--><svg class="td-arbre" viewBox="0 0 80 76" width="80" height="76" role="img" aria-label="Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3."><title>Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M40.0 32.0L18.0 44.0"/><path d="M40.0 32.0L62.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="58.0" r="14"/><circle cx="62.0" cy="58.0" r="14"/><circle cx="40.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="63.0" font-size="14">1</text><text x="62.0" y="63.0" font-size="14">3</text><text x="40.0" y="23.0" font-size="14">2</text></g></svg><!--/arbre--></figure>
@@ -262,11 +266,13 @@ file                     sort
 [None, None]             None
 [None]                   None
 []                       fin</pre>
-      <section class="td-q" data-type="courte" id="q11w" data-bonus data-reponse="7" data-unite="tours|tour|fois">
-        <p class="td-consigne">Sur ce petit arbre, combien de tours de boucle&nbsp;?</p>
-        <p class="td-retour" data-si="3">Les arbres vides entrent aussi dans la file&nbsp;: chacun fait un tour, écarté par le <code>if</code>.</p>
-        <p class="td-retour" data-si="4">Un tour par élément sorti de la file&nbsp;: les 3 nœuds, et aussi les arbres vides.</p>
-        <div class="td-correction"><p><b>7</b>&nbsp;: un tour par élément sorti de la file, les 3 nœuds et les 4 arbres vides.</p></div>
+      <section class="td-q" data-type="courte" id="q11w" data-bonus data-reponse="21" data-unite="tours|tour|fois">
+        <p class="td-consigne">Pour un arbre de 10 nœuds, combien de tours fait la boucle&nbsp;?</p>
+        <p class="td-retour" data-si="10">Les arbres vides entrent aussi dans la file&nbsp;: chacun fait un tour, écarté par le <code>if</code>. Ici, 3 nœuds font 7 tours.</p>
+        <p class="td-retour" data-si="7">7 tours, c'est pour l'arbre de 3 nœuds du tableau. Ici, il y a 10 nœuds.</p>
+        <p class="td-retour" data-si="20">Compte les arbres vides dans le tableau&nbsp;: pour 3 nœuds, il y en a 4, un de plus que les nœuds.</p>
+        <p class="td-aide">Dans le tableau, 3 nœuds font 7 tours&nbsp;: combien d'arbres vides sont sortis&nbsp;?</p>
+        <div class="td-correction"><p><b>21</b>&nbsp;: un tour par élément sorti de la file, les 10 nœuds et les 11 arbres vides (un de plus que les nœuds&nbsp;: 3 nœuds, 4 arbres vides, 7 tours dans le tableau).</p></div>
       </section>
     </div>
     <div class="td-col">
@@ -346,7 +352,7 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
       <div class="td-correction"><p><b>M L R N S P</b>&nbsp;: M&nbsp;; puis L, R&nbsp;; puis N, S&nbsp;; puis P.</p></div>
     </section>
     <section class="td-q" data-type="courte" id="q5" data-reponse="13" data-unite="appels|appel">
-      <p class="td-consigne">Pour cet arbre, combien d'appels fait <code>taille(a)</code> (feuille 2, appelée aussi sur les arbres vides)&nbsp;?</p>
+      <p class="td-consigne">Pour cet arbre, combien d'appels fait <code>taille(a)</code> (appelée aussi sur les arbres vides)&nbsp;?</p>
       <p class="td-retour" data-si="6">Il y a aussi les appels sur les arbres vides.</p>
       <p class="td-retour" data-si="7">Tu as compté les appels sur les arbres vides. Et ceux sur les nœuds&nbsp;?</p>
       <div class="td-correction"><p>6 nœuds et 7 arbres vides&nbsp;: 2&nbsp;×&nbsp;6&nbsp;+&nbsp;1 = <b>13</b>.</p></div>
@@ -428,7 +434,7 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
   <p class="td-retour" data-si="S R U L O T">C'est le préfixe à l'envers. Le suffixe commence par le sous-arbre gauche.</p>
   <div class="td-correction"><p><b>L O R S U T</b>&nbsp;: le sous-arbre gauche (L, O), le droit (R, S, U), puis T.</p></div>
 </section>
-  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="infixe.py" data-ligne="6" data-proportions="2/5" data-reponse="return g + [a.valeur] + d|return (g + [a.valeur] + d)">
+  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="infixe.py" data-ligne="6" data-proportions="2/5" data-reponse="return g + [a.valeur] + d|return (g + [a.valeur] + d)|return infixe(a.gauche) + [a.valeur] + infixe(a.droit)|return (infixe(a.gauche) + [a.valeur] + infixe(a.droit))">
     <p class="td-consigne">Ce programme doit afficher le parcours infixe de l'arbre. Trouve la ligne fausse et corrige-la.</p>
     <pre class="td-code">
 def infixe(a):
@@ -458,9 +464,9 @@ TypeError: can only concatenate list (not "str") to list</pre>
       <p><code>g</code> et <code>d</code> sont des listes, mais <code>a.valeur</code> est une valeur seule, ici le texte <code>"A"</code> (<code>TypeError</code>&nbsp;: « on ne peut coller à une liste qu'une autre liste, pas un texte »). Entre crochets, <code>[a.valeur]</code> est une liste d'un élément.</p>
     </div>
   </section>
-  <div class="td-cote-a-cote" data-proportions="2/5" data-equilibre>
+  <div class="td-cote-a-cote" data-proportions="2/5">
     <div class="td-col">
-      <p><b>Un calcul</b> se range dans un arbre&nbsp;: les opérations aux nœuds, les nombres aux feuilles. Ses parcours donnent trois écritures du calcul.</p>
+      <p><b>Un calcul</b> se range dans un arbre&nbsp;: opérations aux nœuds, nombres aux feuilles&nbsp;; ses parcours en donnent trois écritures. Pour le <b>calculer</b>&nbsp;: une feuille est un nombre&nbsp;; sinon, on calcule <code>g</code> et <code>d</code>, puis l'opération de la racine.</p>
       <figure class="td-schema"><!--arbre:f3-calcul--><svg class="td-arbre" viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."><title>L&#x27;arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 72.0L18.0 84.0"/><path d="M54.0 72.0L90.0 84.0"/><path d="M126.0 32.0L54.0 44.0"/><path d="M126.0 32.0L162.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="90.0" cy="98.0" r="14"/><circle cx="54.0" cy="58.0" r="14"/><circle cx="162.0" cy="58.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">2</text><text x="90.0" y="103.0" font-size="14">3</text><text x="54.0" y="63.0" font-size="14">+</text><text x="162.0" y="63.0" font-size="14">4</text><text x="126.0" y="23.0" font-size="14">×</text></g></svg><!--/arbre--><figcaption>L'arbre du calcul (2&nbsp;+&nbsp;3)&nbsp;×&nbsp;4.</figcaption></figure>
       <div class="td-automatismes">
         <section class="td-q" data-type="courte" id="q9e" data-reponse="2 + 3 × 4|2+3×4|2, +, 3, ×, 4|2,+,3,×,4|2 +3 × 4|2+ 3 × 4|2 + 3×4|2 + 3 ×4|2 + 3× 4|2+3 × 4|2 +3×4|2 + 3 * 4|2+3*4|2, +, 3, *, 4|2,+,3,*,4|2 +3 * 4|2+ 3 * 4|2 + 3*4|2 + 3 *4|2 + 3* 4|2+3 * 4|2 +3*4|2 + 3 x 4|2+3x4|2, +, 3, x, 4|2,+,3,x,4|2 +3 x 4|2+ 3 x 4|2 + 3x4|2 + 3 x4|2 + 3x 4|2+3 x 4|2 +3x4">
@@ -482,9 +488,9 @@ TypeError: can only concatenate list (not "str") to list</pre>
       </div>
     </div>
     <div class="td-col">
-      <p><b>Calculer un arbre</b>&nbsp;: <code>g</code> et <code>d</code>, puis l'opération (suffixe).</p>
+      
       <section class="td-q" data-type="trous" id="q9j" data-largeur="6">
-        <p class="td-consigne">Complète <code>evaluer(a)</code>, qui calcule un arbre.</p>
+        <p class="td-consigne">Complète <code>evaluer(a)</code>, qui calcule la valeur de l'arbre d'un calcul.</p>
         <pre class="td-code">
 def evaluer(a):
     if a.gauche is None:
@@ -492,8 +498,8 @@ def evaluer(a):
     g = evaluer(a.gauche)
     d = evaluer(a.droit)
     if a.valeur == "+":
-        return [[g + d|d + g]]
-    return [[g * d|d * g]]
+        return [[g + d|d + g|evaluer(a.gauche) + evaluer(a.droit)|evaluer(a.droit) + evaluer(a.gauche)]]
+    return [[g * d|d * g|evaluer(a.gauche) * evaluer(a.droit)|evaluer(a.droit) * evaluer(a.gauche)]]
 
 somme = Noeud("+", Noeud(2), Noeud(3))
 calcul = Noeud("×", somme, Noeud(4))
@@ -504,7 +510,7 @@ print(evaluer(calcul))</pre>
         <div class="td-correction"><p><code>return g + d</code>, puis <code>return g * d</code>&nbsp;: on calcule d'abord les deux sous-arbres, puis l'opération de la racine, comme dans le parcours suffixe.</p></div>
       </section>
       <section class="td-q" data-type="courte" id="q9k" data-reponse="14">
-        <p class="td-consigne">Que renvoie <code>evaluer</code> pour l'arbre de 2&nbsp;+&nbsp;(3&nbsp;×&nbsp;4)&nbsp;?</p>
+        <p class="td-consigne">Que renvoie <code>evaluer</code> sur l'arbre de 2&nbsp;+&nbsp;(3&nbsp;×&nbsp;4)&nbsp;?</p>
         <p class="td-retour" data-si="20">20, c'est (2&nbsp;+&nbsp;3)&nbsp;×&nbsp;4. Dans l'arbre de 2&nbsp;+&nbsp;(3&nbsp;×&nbsp;4), la racine est +.</p>
         <div class="td-correction"><p>3&nbsp;×&nbsp;4&nbsp;=&nbsp;12, puis 2&nbsp;+&nbsp;12 = <b>14</b>.</p></div>
       </section>

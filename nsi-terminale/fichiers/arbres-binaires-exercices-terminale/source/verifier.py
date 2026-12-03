@@ -314,7 +314,7 @@ REPONSES = {
          'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1),
          'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q8c': appels_nb_feuilles(R2), 'q10b': taille(A1), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
          'q13b': positifs(Noeud(4, Noeud(-2)))},
-    F3: {'q11w': tours_largeur(lire('2(1,3)')), 'q10p': suite(infixe(lire('2(_,3)'))), 'q10r': suite(infixe(lire('2(1,_)'))), 'q4c': profondeur(A2, 'P'), 'q4d': taille(A2.droit.gauche), 'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
+    F3: {'q11w': tours_largeur(lire('5(3(1,4),8(7(6,_),9(_,10(_,11))))')) if taille(lire('5(3(1,4),8(7(6,_),9(_,10(_,11))))')) == 10 else 'arbre de 10 nœuds faux', 'q10p': suite(infixe(lire('2(_,3)'))), 'q10r': suite(infixe(lire('2(1,_)'))), 'q4c': profondeur(A2, 'P'), 'q4d': taille(A2.droit.gauche), 'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
          'q14': suite(largeur(R2)), 'q15': suite(infixe(R2)), 'q15b': suite(suffixe(R2)),
          'q4b': suite(largeur(A2)), 'q9b': suite(largeur(T)), 'q9c': hauteur(T), 'q9d': suite(suffixe(T)),
@@ -425,9 +425,9 @@ page_l = [[c.strip() for c in l] for l in lignes]
 if page_l != calc:
     erreurs += 1
     print(f'ÉCART {F3} tableau de la file : page {page_l}, calcul {calc}')
-if len(calc) - 1 != int(premiere(F3, 'q11w')):
+if len(calc) - 1 != tours_largeur(lire('2(1,3)')):
     erreurs += 1
-    print(f'ÉCART {F3} q11w : {premiere(F3, "q11w")} tours, le tableau en montre {len(calc) - 1}')
+    print(f'ÉCART {F3} tableau de la file : {len(calc) - 1} tours, la boucle en fait {tours_largeur(lire("2(1,3)"))}')
 
 # T259 : la dernière ligne de suffixe (feuille 3, q12), chaque écriture acceptée posée dans la fonction
 tag = re.search(r'<section class="td-q"[^>]*\bid="q12"[^>]*>', t).group(0)
