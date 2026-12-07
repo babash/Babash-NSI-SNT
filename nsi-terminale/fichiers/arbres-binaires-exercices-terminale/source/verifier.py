@@ -359,6 +359,25 @@ assert 'Zoé' not in infixe(PRENOMS) and len(chemin(A3, 27)) == hauteur(A3) + 1
 assert structure(construire([50, 30, 70, 20, 40])) == structure(lire('50(30(20,40),70)'))
 
 
+# T264 (suites de la Critique T260) : à l'écran, les arbres à dessiner se rendent par leur préfixe (une suite qui ne
+# recopie pas l'ordre d'insertion donné) ; la question 19 porte sur d'autres clés que celles de la 13 (son infixe est
+# la réponse de la 14).
+NEUF = [2, 4, 5, 9, 11, 16, 17, 20, 23]
+REPONSES[F4].update({
+    'q9': suite(prefixe(A8)), 'q16b': suite(prefixe(COMPLET)), 'q30': suite(prefixe(BAC)),
+    'q15': hauteur(construire(NEUF)),
+})
+for ordre, arbre in (([8, 3, 6, 10, 1, 14, 7, 4, 13], A8), ([40, 20, 60, 10, 30, 50, 70], COMPLET), ([15, 6, 23, 4, 7, 71, 5, 50], BAC)):
+    assert suite(prefixe(arbre)) != suite(ordre) and suite(prefixe(arbre)) != suite(infixe(arbre))
+assert NEUF == sorted(NEUF) and suite(NEUF) != suite(infixe(A8)) and len(NEUF) == taille(A8)
+assert sorted([11, 5, 17, 2, 9, 16, 20, 4, 23]) == NEUF and hauteur(construire([11, 5, 17, 2, 9, 16, 20, 4, 23])) == 3
+assert suite(infixe(BAC)) == '4 5 6 7 15 23 50 71'                        # la consigne de la question 46
+assert parent_insertion(construire([30, 20, 40, 25, 35]), 22) == 25 and 22 > 20   # la correction de la question 30
+PAS_ABR = lire('6(4(2,5),9(10,12))')
+assert chemin(PAS_ABR, 10) == [6, 9, 12] and PAS_ABR.droit.gauche.valeur == 10    # la correction de la question 62
+assert appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20) == 7 and chemin(R3, 20) == [12, 18]  # question 69
+
+
 def ordres_acceptes(page, qid):
     t = open(os.path.join(RACINE, page), encoding='utf-8').read()
     tag = re.search(r'<section class="td-q"[^>]*\bid="%s"[^>]*>' % re.escape(qid), t).group(0)
