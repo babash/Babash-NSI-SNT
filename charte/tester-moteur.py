@@ -286,7 +286,7 @@ def essais_t261(p, base, pages):
                  dessous: i.getBoundingClientRect().top > q.querySelector('.td-consigne').getBoundingClientRect().bottom - 1,
                  voisine: m.classList.contains('td-groupe-membre') }; }""")
     ok(not r['rangee'] and not r['tableau'] and not r['voisine'] and r['part'] > 0.85 and r['dessous'],
-       f'm15 (imprimé) : data-largeur-papier="pleine", la ligne sous la consigne, sur toute la largeur, hors tableau ({r})')
+       f'm15 (imprimé) : data-largeur-papier="pleine", la ligne sous la consigne, jusqu\'au bord de sa colonne, hors tableau ({r})')
     r = p.evaluate("""() => { const s = document.querySelector('#m19').closest('.td-cote-a-cote').querySelector(':scope > .td-col > svg'),
         t = document.querySelector('#m19 table.td-groupe'); if (!s || !t) return null; const a = s.getBoundingClientRect(), b = t.getBoundingClientRect();
         return { cote: a.right <= b.left + 1, imbrique: !!s.closest('.td-col .td-col'), haut: Math.abs(a.top - b.top) < 60 }; }""")
@@ -344,6 +344,11 @@ def essais_t261(p, base, pages):
     ok(any('rien à mesurer' in x for x in e), 'verifier-td.py : « contenu » sur une colonne sans rien de largeur connue est refusé')
     e = erreurs('<figure class="td-schema" data-largeur-papier="contenu"></figure><figure class="td-schema" data-disposition="colonne"></figure>')
     ok(len(e) == 2, f'verifier-td.py : data-largeur-papier="contenu" sur une figure et data-disposition inconnu sont refusés ({len(e)})')
+    # (T265) « pleine » sur une question courte : accepté ; sur un cadre de code : refusé
+    e = erreurs('<section class="td-q" data-type="courte" id="z2" data-largeur-papier="pleine" data-reponse="1"><p class="td-consigne">C</p></section>')
+    ok(not e, f'verifier-td.py : data-largeur-papier="pleine" sur une courte, accepté ({e})')
+    e = erreurs('<pre class="td-code" data-largeur-papier="pleine">x = 1</pre>')
+    ok(len(e) == 1, f'verifier-td.py : data-largeur-papier="pleine" sur un cadre de code, refusé ({e})')
     six = ''.join(f'<p>bloc {k}</p>' for k in range(6))
     e = erreurs(f'<div class="td-cote-a-cote" data-equilibre><div class="td-col"><p>.</p></div><div class="td-col"><section class="td-q" data-type="libre" id="z1"><p class="td-consigne">C</p>{six}</section></div></div>')
     ok(any('6 blocs' in x for x in e), 'verifier-td.py : un 6e bloc entre la consigne et la réponse, avec data-equilibre, est signalé')
