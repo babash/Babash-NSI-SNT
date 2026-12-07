@@ -1088,7 +1088,7 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
 }
 /* T265 : la largeur minimale de la consigne. Le bloc est un conteneur : la consigne et la case ne se mettent sur une même
-   rangée que si le BLOC a 420 px au moins (la consigne garde alors 170 px au moins) ; plus étroit (un bloc dans une
+   rangée que si le BLOC a 420 px au moins (la consigne a alors 170 px environ, ou plus) ; plus étroit (un bloc dans une
    colonne étroite, à côté de sa figure ; la première colonne d'un côte à côte 1/3 ou 1/4), la case passe sous la consigne,
    comme sur téléphone. Sans effet sur un bloc pleine largeur. */
 @media screen { .td-automatismes.td-auto-pret { container-type: inline-size; } }
