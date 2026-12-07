@@ -87,7 +87,16 @@ Ce que l'essai montre : posé à l'aveugle, l'attribut fait gagner quelques poin
 
 ### Un cadre de code à sa largeur n'est plus compté comme troué (la mesure)
 
-Dans le PDF de contrôle d'`imprimer-td.py`, un cadre de code, de console ou de message d'erreur **dont la plus longue ligne remplit la largeur** (à 3 mm près) est grisé, comme la place pour répondre : le blanc à droite de ses lignes courtes est la forme du code, comme la fin des lignes d'un paragraphe, pas un trou qu'une mise en page pourrait remplir. Un cadre **plus large que son contenu** (un code court dans un cadre pleine largeur) n'est pas grisé : son blanc reste mesuré et signalé, et `data-largeur-papier="contenu"` le resserre. Essai (`tester-outils.py`, essai 11) : un code de 9 lignes dont une seule est longue, dans un cadre à sa largeur, n'a aucun blanc mesuré dans le cadre ; le même code dans un cadre pleine largeur est signalé « dans un cadre plus large que son contenu ». Sur la feuille 3 des arbres (branche `atelier/t249c-arbres-f2-f3`, page 2), la densité passe de 79 à 85 % (le même moteur, l'outil de `main` puis celui-ci), et la page 4 de 81 à 85 %. `mesurer-blancs.py` lancé seul sur un PDF publié ne grise rien : il compte toujours ce blanc.
+Dans le PDF de contrôle d'`imprimer-td.py`, un cadre de code, de console ou de message d'erreur **dont la plus longue ligne remplit la largeur** (à 3 mm près) est grisé, comme la place pour répondre : le blanc à droite de ses lignes courtes est la forme du code, comme la fin des lignes d'un paragraphe, pas un trou qu'une mise en page pourrait remplir. Un cadre **plus large que son contenu** (un code court dans un cadre pleine largeur) n'est pas grisé : son blanc reste mesuré et signalé, et `data-largeur-papier="contenu"` le resserre. Essai (`tester-outils.py`, essai 11) : un code de 9 lignes dont une seule est longue, dans un cadre à sa largeur, n'a aucun blanc mesuré dans le cadre ; le même code dans un cadre pleine largeur est signalé « dans un cadre plus large que son contenu ». Règle gardée par le chef d'orchestre (7/12). Son effet, chiffré par `python3 -I charte/essais/essai-cadre-occupe.py` (7/12, moteur de la branche, pages de `main`) : densité de chaque page avec la règle, sans elle (`imprimer-td.py --cadres-non-occupes`, pour l'essai seulement), et `mesurer-blancs.py` seul :
+
+| Feuille | Page | Avec la règle | Sans | `mesurer-blancs.py` seul |
+|---|---|---|---|---|
+| arbres, feuille 2 | 2 | 83 % | 80 % | 78 %, un trou 27×13 |
+| arbres, feuille 3 | 2 | 77 % | 73 % | 73 % |
+| arbres, feuille 3 | 4 | 83 % | 78 % | 78 %, un trou de plus (23×13) |
+| ABR, feuille 2 | 2 | 76 % | 70 % | 69 % |
+
+Elle ne change aucun trou signalé sur ces trois feuilles (seulement la densité, de 3 à 6 points sur les pages de code) ; les autres pages ne bougent pas. `mesurer-blancs.py` lancé seul sur un PDF publié ne grise rien : il compte toujours ce blanc.
 
 ### Les capacités des colonnes (MISE-EN-PAGE.md, § 3)
 
@@ -134,11 +143,25 @@ Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-
 
 ### Ce qui change pour les TD existants
 
-Mesuré le 7/12 sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (082e23a) contre moteur de la branche, page par page, au pixel (PDF A4 de la feuille vierge ; écran en pleine page à 320, 768 et 1440 px) :
+Mesuré le 7/12 (T268) sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (58a9550) contre moteur de la branche, page par page (PDF A4 de la feuille vierge, imprimé comme `imprimer-td.py`, comparé à 50 ppp ; écran en pleine page à 320, 768 et 1440 px). Pour le rejouer : `python3 -I charte/essais/comparer-moteurs.py --ecran --sortie /tmp/cmp.jsonl` (2 h 30 environ ; reprend là où il s'est arrêté), puis `--resume --sortie /tmp/cmp.jsonl` pour le résumé seul.
 
-- **Papier** : 58 feuilles impriment autrement, dont 3 pages de `charte/` (essai du moteur, deux exemples de mise en page) ; les 55 feuilles publiées qui changent ont 169 pages, dont 76 changent. **Une seule change de nombre de pages** : la feuille 1 des arbres (`arbre/index.html`, 4 → 5), par la règle du côte à côte imbriqué ; `data-proportions="2/5"` sur ce côte à côte lui rend ses 4 pages (ci-dessus). Les causes, lues dans la page imprimée (ce qui diffère entre les deux moteurs), sur les 55 feuilles publiées : la place des réponses, avec ou sans espaces insécables (la réponse modèle est la première réponse permise : des cases « Réponse » plus étroites, des questions courtes qui entrent dans un tableau ou en sortent), 30 feuilles ; les espaces insécables seules (une ligne de texte se coupe ailleurs), 19 ; l'étoile des tableaux seule, 2 ; l'étoile et la place des réponses, 3 ; les trois, et le côte à côte imbriqué, 1 (la feuille 1 des arbres). Rien d'autre : `data-compact`, `data-erreur="dessous"`, `data-largeur-papier` et les automatismes à figure dans une colonne ne touchent aucune page publiée. Contrôle : la même page, imprimée deux fois avec le moteur de `main`, donne le même PDF au pixel (8 feuilles essayées). Les PDF publiés ne changent pas tant qu'on ne les régénère pas ; la liste, PDF par PDF et page par page, est dans le rapport T265 : 50 PDF de feuilles et les corrigés de leurs dossiers, à régénérer en une passe après fusion (le TP « Arbre phylogénétique », sans papier, mis à part).
-- **Écran** (image de la page entière, comparée au pixel) : sur les 122 pages publiées, 108 changent à 320 px, 50 à 768 px, 66 à 1440 px ; 12 ne changent nulle part. Causes : à 320 px, surtout les bandes d'indentation arrêtées à la première rangée (toute page qui a une ligne de code passée à la ligne) et l'espace insécable (« Bonus : » ne se coupe plus devant « : ») ; à 768 et 1440 px, la mesure qui voit enfin les lignes à `<wbr>` (un code qui dépassait de 8 % au plus est réduit au lieu de passer à la ligne ; à 1440 px, un code plus large déborde dans la marge), et la case sous la consigne dans un bloc d'automatismes de moins de 420 px. La place des réponses et l'étoile des tableaux n'ont aucun effet à l'écran (ils sont propres au papier).
-- **Outils** : `imprimer-td.py` grise aussi, dans son PDF de contrôle, les cadres de code à leur largeur (des densités plus hautes sur les pages de code ; sur la feuille 3 des arbres, page 2 : 79 → 85 %) et signale les cases de code à trous à l'étroit ; `mesurer-blancs.py` voit un blanc sous un dessin dans un encadré ; `verifier-td.py` : les 131 pages passent toujours.
+- **Papier** : 97 feuilles impriment autrement, dont 91 publiées (186 de leurs pages changent), dans 72 PDF publiés (le TP « Arbre phylogénétique », sans papier, mis à part). Causes possibles, sur les 91 feuilles publiées (ce qui est présent sur la page ; plusieurs par feuille) : espaces insécables 90, code à trous (lignes sans case plus basses) 64, réponse modèle 56, coffre des bonus 18, légende du coffre 5, côte à côte imbriqué 4, ligne pleine 4, colonne des numéros à 14 mm 3.
+- **Huit feuilles changent de nombre de pages** ; la correction de chacune, essayée (même mesure : la feuille garde ses pages) :
+
+| Feuille | Pages | Cause | Correction dans la page |
+|---|---|---|---|
+| `nsi-terminale/…/arbres-binaires-exercices-terminale/arbre/index.html` | 4 → 5 | côte à côte imbriqué en 1/2 | ligne 328 : `data-proportions="1/2"` → `data-proportions="2/5"` (4 pages) |
+| `nsi-premiere/…/algorithmes-gloutons-premiere/casse-du-siecle/index.html` | 4 → 3 | code à trous | `data-trous-lignes="toutes"` sur `<main>` (4 pages) ; mieux, à terme : recomposer en 2 ou 4 pages pleines |
+| `nsi-premiere/…/dm-flash-premiere/dm-noel/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
+| `nsi-terminale/…/dm-flash-terminale/dm-poo-itineraire/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
+| `nsi-terminale/…/td-bac-recursivite/feuille-2.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
+| `nsi-premiere/…/algorithmes-gloutons-premiere/odyssee-du-livreur/index.html` | 3 → 2 | code à trous | aucune : une feuille de 3 pages (interdit) passe à 2 (densité 87 et 74 %, bas de la page 2 : 16 mm) |
+| `nsi-premiere/…/bases-python/td-recapitulatif-3.html` | 3 → 2 | code à trous | aucune : 3 → 2 (densité 74 et 81 %, bas : 13 et 4 mm) |
+| `nsi-terminale/…/td-bac-processus/feuille-3.html` | 5 → 4 | code à trous | aucune (`data-pages-max="5"`) ; la page 4 a 77 mm de blanc en bas : à remplir à la recomposition (C22, Atelier T270) |
+
+- **Écran** (pleine page, comparée au pixel) : 117 pages changent à 320 px, 66 à 768 px, 88 à 1440 px. Causes : à 320 px, les bandes d'indentation arrêtées à la première rangée et les espaces insécables ; à 768 et 1440 px, le code qui prend toute la largeur de son cadre puis est réduit (jusqu'à 10 pt) au lieu de passer à la suite, et la pastille « [coffre] bonus ».
+- **Corrigés** : non mesurés par `comparer-moteurs.py` ; un corrigé compact change dès qu'une de ses feuilles a une question bonus (le coffre remplace « ★ ») ou un code à trous ; à régénérer avec les feuilles.
+- **Outils** : `verifier-td.py` : les 131 pages passent (12 reçoivent une note : une question bonus du tronc imprimée sans légende ; le moteur écrit alors « bonus » en toutes lettres à côté du coffre).
 
 ## Nouveautés du 02/12 (T250) : une page dense partout (critique C20)
 
