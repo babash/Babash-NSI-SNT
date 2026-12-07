@@ -35,6 +35,10 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    imbriqué sans data-proportions en 1/2 ; deux dessins en ligne (papier, 1440 et 320 px) ; data-compact ; « ★ » sur la
    rangée du numéro ; data-erreur="dessous" ; la réponse modèle (la première) ; les espaces insécables (jamais dans le
    code) ; à 320 px, une question « ★ bonus » et « À ton tour » sans débordement ; ce que verifier-td.py refuse.
+   T265 : « ★ bonus » en toutes lettres en tête de la consigne dans un tableau (rien dans « Pour aller plus loin »), la
+   colonne des numéros inchangée ; data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans
+   une colonne (papier) et la case sous la consigne d'un bloc de moins de 420 px (1000, 1100, 1440 px) ; un code large
+   qui déborde dans la marge à 1440 px ; à 320 px, ses rangées de suite sans bande ni filet.
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -172,8 +176,9 @@ def lire(v, html):
 
 def essais_t261(p, base, pages):
     """T261 : remplir la page imprimée (critique C20). Chaque nouveauté du LISEZMOI et de MISE-EN-PAGE.md, essayée."""
-    print('11. T261 : colonne et cadre à la largeur du contenu, capacités des colonnes, 1/2 imbriqué, ★ sur la rangée du '
-          'numéro, réponse modèle, espaces insécables, data-compact, figures en ligne, data-erreur="dessous", outils')
+    print('11. T261 et T265 : colonne et cadre à la largeur du contenu, capacités des colonnes, 1/2 imbriqué, « ★ bonus » dans les tableaux, '
+          'réponse modèle, ligne pleine, espaces insécables, bandes d\'indentation, code large à l\'écran, automatismes, data-compact, '
+          'figures en ligne, data-erreur="dessous", outils')
     v = verificateur()
     nbsp = chr(0xA0)
     # 11a. le tableau des capacités (verifier-td.py --capacites, recopié dans MISE-EN-PAGE.md) : dans le navigateur, une
@@ -229,10 +234,21 @@ def essais_t261(p, base, pages):
     # 11e. data-compact : un interligne serré pour de bon
     r = p.evaluate("""() => ['m9', 'm10'].map(i => document.getElementById(i).getBoundingClientRect().height)""")
     ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court ({r[0]:.0f} px contre {r[1]:.0f} px)')
-    # 11f. « ★ » sur la rangée du numéro, dans un tableau de questions (colonne étroite et bloc d'automatismes)
-    r = p.evaluate("""() => [...document.querySelectorAll('table.td-groupe th.td-groupe-n')].filter(t => t.querySelector('.td-groupe-bonus')).map(t => {
-        const a = t.querySelector('.td-q-num').getBoundingClientRect(), b = t.querySelector('.td-groupe-bonus').getBoundingClientRect(); return Math.abs(a.top - b.top) < a.height / 2 && b.left > a.right - 1; })""")
-    ok(len(r) >= 2 and all(r), f'★ d\'une question bonus à droite de son numéro, sur la même rangée ({r})')
+    # 11f. (T265) une question bonus du tronc, dans un tableau : « ★ bonus » en toutes lettres en tête de sa consigne, sur sa
+    # première ligne ; la colonne des numéros garde sa largeur ; rien dans un tableau de « Pour aller plus loin »
+    r = p.evaluate("""() => { const mm = 25.4 / 96; return [...document.querySelectorAll('table.td-groupe')].map(t => ({
+        bonus: [...t.querySelectorAll('td.td-groupe-q > .td-groupe-bonus:first-child')].map(b => b.textContent),
+        ligne: [...t.querySelectorAll('td.td-groupe-q > .td-groupe-bonus')].every(b => { const c = b.parentElement, rg = document.createRange();
+          rg.selectNodeContents(c); return Math.abs(rg.getClientRects()[0].top - b.getBoundingClientRect().top) < 3; }),
+        num: Math.round(t.querySelector('tbody th.td-groupe-n').getBoundingClientRect().width * mm * 10) / 10,
+        etroit: t.classList.contains('td-groupe-etroit'), loin: !!t.closest('.td-aller-plus-loin'),
+        etoiles: [...t.querySelectorAll('th')].filter(h => h.textContent.includes(String.fromCharCode(0x2605))).length })); }""")
+    avec = [t for t in r if t['bonus']]
+    ok(len(avec) >= 2 and all(t['bonus'] == ['★ bonus'] and t['ligne'] and t['etoiles'] == 0 for t in avec),
+       f'★ bonus en toutes lettres en tête de la consigne, sur sa première ligne, aucune étoile seule dans la colonne des numéros ({avec})')
+    ok(all(abs(t['num'] - (10 if t['etroit'] else 17)) < 0.6 for t in r), f'la colonne des numéros garde sa largeur (10 ou 17 mm) ({[t["num"] for t in r]})')
+    loin = [t for t in r if t['loin']]
+    ok(len(loin) == 1 and not loin[0]['bonus'] and loin[0]['etoiles'] == 0, f'« Pour aller plus loin » : un tableau sans « ★ bonus » ni étoile ({loin})')
     # 11g. data-erreur="dessous" : le code à la largeur de ses lignes, la zone de réponse prend le reste
     r = p.evaluate("""() => { const b = s => document.querySelector('#r2 > ' + s).getBoundingClientRect(), q = document.getElementById('r2').getBoundingClientRect();
         return { code: b('pre.td-code').width / q.width, rep: b('.td-reponse').width / q.width }; }""")
@@ -260,6 +276,44 @@ def essais_t261(p, base, pages):
         dessous: q.querySelector('.td-consigne').getBoundingClientRect().top >= q.querySelector('.td-q-titre').getBoundingClientRect().bottom - 1,
         dedans: q.querySelector('.td-consigne').scrollWidth <= q.querySelector('.td-consigne').clientWidth + 1 }; }""")
     ok(r['defile'] <= 0 and r['dessous'] and r['dedans'], f'm11 à 320 px : la consigne sous le titre, la page ne défile pas ({r})')
+    p.set_viewport_size({'width': 1280, 'height': 900})
+
+    # 11m. (T265) data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans une colonne
+    p.emulate_media(media='print'); p.set_viewport_size({'width': 794, 'height': 1123}); p.wait_for_timeout(200)
+    r = p.evaluate("""() => { const q = document.getElementById('m15'), i = q.querySelector('input.td-champ'), m = document.getElementById('m16');
+        return { rangee: q.classList.contains('td-courte-ligne'), tableau: q.classList.contains('td-groupe-membre'),
+                 part: i.getBoundingClientRect().width / q.getBoundingClientRect().width,
+                 dessous: i.getBoundingClientRect().top > q.querySelector('.td-consigne').getBoundingClientRect().bottom - 1,
+                 voisine: m.classList.contains('td-groupe-membre') }; }""")
+    ok(not r['rangee'] and not r['tableau'] and not r['voisine'] and r['part'] > 0.85 and r['dessous'],
+       f'm15 (imprimé) : data-largeur-papier="pleine", la ligne sous la consigne, sur toute la largeur, hors tableau ({r})')
+    r = p.evaluate("""() => { const s = document.querySelector('#m19').closest('.td-cote-a-cote').querySelector(':scope > .td-col > svg'),
+        t = document.querySelector('#m19 table.td-groupe'); if (!s || !t) return null; const a = s.getBoundingClientRect(), b = t.getBoundingClientRect();
+        return { cote: a.right <= b.left + 1, imbrique: !!s.closest('.td-col .td-col'), haut: Math.abs(a.top - b.top) < 60 }; }""")
+    ok(r and r['cote'] and r['imbrique'] and r['haut'], f'm19 (imprimé) : dans une colonne, la figure du bloc d\'automatismes à côté de son tableau ({r})')
+    p.emulate_media(media='screen')
+    # à l'écran : le code long déborde dans la marge à 1440 px ; à 320 px, ses rangées de suite n'ont ni bande ni filet
+    p.set_viewport_size({'width': 1440, 'height': 900}); p.wait_for_timeout(400)
+    r = p.evaluate("""() => { const pre = document.getElementById('m17'), lh = parseFloat(getComputedStyle(pre).lineHeight);
+        return { deborde: pre.classList.contains('td-deborde'), droite: innerWidth - pre.getBoundingClientRect().right,
+                 suites: [...pre.querySelectorAll('.td-l > .td-c')].filter(c => c.getBoundingClientRect().height > lh * 1.5).length,
+                 defile: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
+    ok(r['deborde'] and r['suites'] == 0 and r['droite'] >= 31 and r['defile'] <= 0, f'm17 à 1440 px : le code de 80 caractères déborde dans la marge, sans passer à la ligne ({r})')
+    # (le bloc d'automatismes : moins de 420 px, la case sous la consigne ; 420 px et plus, sur sa rangée, la consigne à 170 px au moins)
+    for w in (1000, 1100, 1440):
+        p.set_viewport_size({'width': w, 'height': 900}); p.wait_for_timeout(300)
+        r = p.evaluate("""() => { const b = document.getElementById('m19'), c = b.querySelector('#m20 > .td-consigne'), rep = b.querySelector('#m20 > .td-reponse');
+            return { bloc: Math.round(b.getBoundingClientRect().width), consigne: Math.round(c.getBoundingClientRect().width), dessous: rep.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 }; }""")
+        ok((r['bloc'] < 420 and r['dessous'] and r['consigne'] > 0.6 * r['bloc']) or (r['bloc'] >= 420 and not r['dessous'] and r['consigne'] >= 165),
+           f'm19 à {w} px : bloc d\'automatismes de {r["bloc"]} px, la consigne à {r["consigne"]} px, la case {"dessous" if r["dessous"] else "sur sa rangée"}')
+    p.set_viewport_size({'width': 320, 'height': 900}); p.wait_for_timeout(400)
+    r = p.evaluate("""() => { const pre = document.getElementById('m17'), lh = parseFloat(getComputedStyle(pre).lineHeight);
+        const l = [...pre.querySelectorAll('.td-l')].find(x => x.querySelector('.td-c') && x.querySelector('.td-c').getBoundingClientRect().height > lh * 1.5);
+        return l ? { rangees: Math.round(l.querySelector('.td-c').getBoundingClientRect().height / lh),
+                     bandes: [...l.querySelectorAll(':scope > .td-ind')].map(i => Math.round(i.getBoundingClientRect().height / lh * 10) / 10),
+                     deborde: pre.classList.contains('td-deborde') } : null; }""")
+    ok(r and r['rangees'] >= 2 and r['bandes'] and all(x <= 1.05 for x in r['bandes']) and not r['deborde'],
+       f'm17 à 320 px : la ligne passe à la ligne, ses bandes d\'indentation s\'arrêtent à sa première rangée ({r})')
     p.set_viewport_size({'width': 1280, 'height': 900})
 
     # 11k. toutes les pages de TD du dépôt : la largeur de chaque cadre et dessin, la même dans le moteur et dans verifier-td.py
@@ -500,12 +554,12 @@ def main():
         print('9. « Pour aller plus loin », case sur deux lignes, corrigé compact, figure au texte trop petit')
         p.emulate_media(media='screen'); p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais']); p.wait_for_timeout(200)
         jauge = p.inner_text('.td-jauge-texte')
-        # (3 : la question de la section, et les deux questions data-bonus de la partie T261, m3 et m11)
-        ok(jauge.endswith(', et 0 sur 3 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
+        # (4 : les deux questions de la section, b1 et b2 (T265), et les deux questions data-bonus de la partie T261, m3 et m11)
+        ok(jauge.endswith(', et 0 sur 4 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
         ok(p.evaluate("getComputedStyle(document.querySelector('.td-aller-plus-loin h2'), '::before').content") == '"★ "' and 'ne comptent pas' in p.inner_text('.td-loin-note'),
            '« Pour aller plus loin » : titre marqué ★ et mention en mots')
         p.fill('#b1 input.td-champ', '7'); p.press('#b1 input.td-champ', 'Enter')
-        ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 3 pour aller plus loin'),
+        ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 4 pour aller plus loin'),
            'une question « pour aller plus loin » juste ne valide pas la feuille')
         p.emulate_media(media='print'); p.wait_for_timeout(200)
         h = p.evaluate("(() => { const c = document.querySelector('td.td-groupe-2l'); return c ? c.getBoundingClientRect().height * 25.4 / 96 : 0; })()")
