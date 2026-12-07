@@ -328,7 +328,9 @@ textarea.td-sortie { width: 100%; line-height: var(--td-interligne-code); resize
   .td pre.td-code.td-serre { padding-right: .2rem; }
   .td pre.td-code.td-serre .td-num { width: 1.75em; padding-right: .4em; margin-right: .4em; }
   .td pre.td-code.td-serre:not(.td-aligne):not(.td-sans-num) .td-l > .td-num::after { right: .4em; }
-  .td .td-q > pre.td-code.td-serre, .td .td-q > pre.td-erreur.td-serre { margin-right: -.75rem; }
+  /* la marge intérieure de la question (ou de l'encadré), mesurée par le moteur : le code s'étend jusqu'à 3 px de son
+     bord, à gauche et à droite, sans jamais en sortir */
+  .td pre.td-serre { margin-left: calc(-1 * var(--td-serre-g, 0px)); margin-right: calc(-1 * var(--td-serre-d, 0px)); }
 }
 .td-l { display: block; min-height: calc(var(--td-interligne-code) * 1em); }
 .td-num {
@@ -951,6 +953,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   /* T265 : un <wbr> (posé par le moteur après « , » « ( » « [ ») restait une occasion de coupure, même en white-space: pre :
      la mesure ne voyait jamais déborder une ligne qui en avait un (le code n'était ni réduit, ni élargi) */
   .td pre.td-mesure wbr { display: none; }
+  /* T268 : une case de code à trous se mesure à sa vraie largeur (son plafond « 100 % de la rangée » cachait le débord) */
+  .td pre.td-mesure .td-trou { max-width: none !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
   /* une case de code à trous (T207, revu après le Gardien T210) : 5 caractères au moins (lisible, on y tape), ou toute la
      place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre (hors d'une ligne figée ou d'un code

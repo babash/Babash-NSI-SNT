@@ -245,7 +245,7 @@ d = 4</pre>
     <div class="td-correction"><p>2.</p></div>
   </section>
   <!-- une ligne de code longue (97 caractères, au 2e niveau ; à l'écran seulement, sur papier elle serait coupée) : à 1440 px,
-       le cadre déborde dans la marge ; à 320 px, la ligne passe à la ligne, et ses rangées de suite n'ont ni bande ni filet -->
+       elle ne tient pas même à 10 pt, elle passe à la suite (T268 : plus de débord dans la marge) ; à 320 px, la ligne passe à la ligne, et ses rangées de suite n'ont ni bande ni filet -->
   <div data-support="ecran">
   <pre class="td-code" id="m17">
 def chercher(arbre, cle):
@@ -271,13 +271,16 @@ def chercher(arbre, cle):
       </div>
     </div>
   </div>
+  <!-- T268 : la légende du symbole des bonus, posée par le moteur (un span vide), et une légende déjà écrite avec « ★ » -->
+  <p id="leg1">Légende posée par le moteur : <span class="td-legende-bonus"></span></p>
+  <p id="leg2">Légende déjà écrite : Question marquée&nbsp;&#x2605;&nbsp;: en plus, pour aller plus loin.</p>
   <section class="td-aller-plus-loin">
     <h2 class="td-partie">Pour aller plus loin</h2>
     <section class="td-q" data-type="courte" id="b1" data-reponse="7">
       <p class="td-consigne">Combien de nœuds au plus dans un arbre binaire de hauteur 2 (comptée en arêtes) ?</p>
       <div class="td-correction"><p>1 + 2 + 4 = <b>7</b>.</p></div>
     </section>
-    <!-- (T265 : deux courtes de suite, un tableau sans « ★ bonus » : le titre de la partie le dit déjà) -->
+    <!-- (T265 : deux courtes de suite, un tableau sans symbole des bonus : le titre de la partie le porte déjà) -->
     <section class="td-q" data-type="courte" id="b2" data-reponse="3">
       <p class="td-consigne">Et au moins ?</p>
       <div class="td-correction"><p>Une seule branche : <b>3</b>.</p></div>
