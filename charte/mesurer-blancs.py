@@ -29,6 +29,9 @@ l'encre du document, de la première encre de la page au pied de page). Pour cha
     · dans un cadre plus large que son contenu (code court dans un cadre pleine largeur, quand même sa plus longue
       ligne s'arrête à 40 mm ou plus du bord) : au moins 40 mm de large ou 1000 mm² (en dessous, c'est une
       « Remarque », qui ne fait pas de la page une page trouée).
+    · dans un encadré, sous (ou sur) un dessin qui couvre la moitié du blanc au moins (T265 : « À retenir », le texte à
+      gauche, la figure à droite, rien sous la figure) : un trou, comme à côté d'un bloc ; un dessin est reconnu à ses
+      traits obliques ou courbes, ou à sa boîte grisée dans le PDF de contrôle d'imprimer-td.py.
   N'est pas un trou : la ligne d'un titre de partie posé sur son filet (seul compte le blanc au-dessus du titre) ;
   les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts) ; la fin de lignes courtes d'un
   paragraphe contre la marge droite (de la prose) ; un petit écart à l'intérieur d'un cadre (un commentaire aligné).
