@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-processus-2" data-premiere-question="7" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-processus-2" data-premiere-question="7" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -59,6 +59,10 @@
     <li>si le processus n'est pas terminé au bout de ce temps, son exécution est suspendue et il est mis à la fin de la file d'attente ;</li>
     <li>si le processus est terminé, il sort définitivement de la file d'attente.</li>
   </ul>
+  <!-- C22 (7/12) : sur papier, « Compléter » (le code est imprimé avec ses cases) ; à l'écran, l'énoncé du sujet.
+       Le tableau du sujet, étroit, à côté de la question 1. a) qui le lit ; la 1. b), plus large, dessous. -->
+  <div class="td-cote-a-cote">
+  <div class="td-col">
   <p>1. On considère trois processus soumis à l'ordonnanceur au même instant pour lesquels on donne les informations ci-dessous :</p>
   <table border="1">
     <thead><tr><th scope="col">PID</th><th scope="col">Durée (en cycles CPU)</th><th scope="col">Ordre d'arrivée</th></tr></thead>
@@ -68,30 +72,36 @@
       <tr><td>32</td><td>3</td><td>3</td></tr>
     </tbody>
   </table>
-
-  <section class="td-q" data-type="trous" id="q7">
-    <p class="td-consigne">1. a) Si le quantum du tourniquet est d'un cycle CPU, recopier et compléter la suite des PID des processus dans l'ordre de leur exécution : 11, 20, 32, 11, …</p>
+  </div>
+  <div class="td-col">
+  <section class="td-q" data-type="trous" id="q7" data-largeur="2">
+    <p class="td-consigne">1. a) Si le quantum du tourniquet est d'un cycle CPU, <span class="td-ecran-seul">recopier et compléter</span><span class="td-papier-seul">compléter</span> la suite des PID des processus dans l'ordre de leur exécution : 11, 20, 32, 11, …</p>
     <pre class="td-code">
 ordre = [11, 20, 32, 11, [[20]],
-         [[32]], [[11]], [[32]], [[11]]]</pre>
+         [[32]], [[11]], [[32]],
+         [[11]]]</pre>
     <p class="td-aide">Chaque processus passe un cycle, puis retourne au bout de la file. Tiens à jour, à côté, le nombre de cycles qui reste à chacun.</p>
     <p class="td-aide">Après 11, 20, 32, 11, il reste : 11 → 2 cycles, 20 → 1, 32 → 2. La file est 20, 32, 11.</p>
     <div class="td-correction">
       <p>11, 20, 32, 11, <b>20, 32, 11, 32, 11</b>. Le processus 20 se termine en 5e position ; 32 en 8e ; 11 en dernier (9 cycles en tout = 4 + 2 + 3).</p>
     </div>
   </section>
+  </div>
+  </div>
 
-  <section class="td-q" data-type="trous" id="q8">
+  <section class="td-q" data-type="trous" id="q8" data-largeur="2">
     <p class="td-consigne">1. b) Donner la composition de la suite des PID lorsque le quantum du tourniquet est de deux cycles CPU.</p>
-    <pre class="td-code">
-ordre = [ [[11]], [[11]], [[20]], [[20]], [[32]],
-          [[32]], [[11]], [[11]], [[32]]]</pre>
+    <pre class="td-code" data-numeros="non">
+ordre = [ [[11]], [[11]], [[20]], [[20]], [[32]], [[32]], [[11]], [[11]], [[32]]]</pre>
     <p class="td-aide">Avec un quantum de 2, chaque processus s'exécute 2 cycles de suite (ou moins s'il finit avant), puis va au bout de la file.</p>
     <div class="td-correction">
       <p><b>11, 11, 20, 20, 32, 32, 11, 11, 32</b>. Le processus 20 finit pendant son premier passage ; 11 finit au 2e passage ; 32 a besoin d'un dernier cycle.</p>
     </div>
   </section>
 
+  <!-- à l'écran : l'énoncé tel quel, le code dessous ; sur papier : le texte à gauche, le code « ci-contre » à droite
+       (sans numéros de ligne pour tenir dans les 2/3 : aucune question ne renvoie à ses lignes) -->
+  <div data-support="ecran">
   <p>2. L'objectif de la suite de l'exercice est d'implémenter en langage Python l'algorithme du tourniquet. Nous allons utiliser une liste pour simuler la file d'attente des processus et la classe <code>Processus</code> dont le constructeur est donné ci-dessous. Les états possibles d'un processus sont : « Prêt », « En cours d'exécution », « Suspendu » et « Terminé ».</p>
   <pre class="td-code">
 class Processus:
@@ -101,17 +111,36 @@ class Processus:
         # Le nombre de cycle qui restent à faire :
         self.reste_a_faire = duree
         self.etat = "Prêt"</pre>
+  </div>
+  <p data-support="papier" data-avec-suivant>2. L'objectif de la suite de l'exercice est d'implémenter en langage Python l'algorithme du tourniquet.</p>
+  <div class="td-cote-a-cote" data-proportions="1/3" data-support="papier">
+  <div class="td-col">
+  <p>Nous allons utiliser une liste pour simuler la file d'attente des processus et la classe <code>Processus</code> dont le constructeur est donné ci-contre. Les états possibles d'un processus sont : « Prêt », « En cours d'exécution », « Suspendu » et « Terminé ».</p>
+  </div>
+  <div class="td-col">
+  <pre class="td-code" data-numeros="non" data-compact>
+class Processus:
+    def __init__(self, pid, duree):
+        self.pid = pid
+        self.duree = duree
+        # Le nombre de cycle qui restent à faire :
+        self.reste_a_faire = duree
+        self.etat = "Prêt"</pre>
+  </div>
+  </div>
 
-  <section class="td-q" data-type="trous" id="q9">
-    <p class="td-consigne">2. a) Recopier et compléter l'instruction Python suivante permettant de créer la liste d'attente initiale des processus donnés dans le tableau précédent (le processus PID 11 est à l'indice 0 de la liste d'attente).</p>
-    <pre class="td-code">
+  <section class="td-q" data-type="trous" id="q9" data-largeur="2">
+    <!-- la classe du sujet, imprimée juste au-dessus : exécutée avant le code rempli (verifier-td.py), jamais réimprimée -->
+    <script type="text/x-python" class="td-preambule">
 class Processus:
     def __init__(self, pid, duree):
         self.pid = pid
         self.duree = duree
         self.reste_a_faire = duree
         self.etat = "Prêt"
-
+</script>
+    <p class="td-consigne">2. a) <span class="td-ecran-seul">Recopier et compléter</span><span class="td-papier-seul">Compléter</span> l'instruction Python suivante permettant de créer la liste d'attente initiale des processus donnés dans le tableau précédent (le processus PID 11 est à l'indice 0 de la liste d'attente).</p>
+    <pre class="td-code">
 liste_attente = [Processus([[11]], [[4]]),
                  Processus([[20]], [[2]]),
                  Processus([[32]], [[3]])]</pre>
@@ -122,15 +151,9 @@ liste_attente = [Processus([[11]], [[4]]),
   </section>
 
   <section class="td-q" data-type="trous" id="q10">
-    <p class="td-consigne">2. b) Recopier (sans les commentaires) et compléter les trois méthodes suivantes de la classe <code>Processus</code>.</p>
+    <p class="td-consigne">2. b) <span class="td-ecran-seul">Recopier (sans les commentaires) et compléter</span><span class="td-papier-seul">Compléter</span> les trois méthodes suivantes de la classe <code>Processus</code>.</p>
     <pre class="td-code">
 class Processus:
-    def __init__(self, pid, duree):
-        self.pid = pid
-        self.duree = duree
-        self.reste_a_faire = duree
-        self.etat = "Prêt"
-
     def execute_un_cycle(self):
         """Met à jour le reste à faire après l'exécution d'un cycle."""
         [[self.reste_a_faire = self.reste_a_faire - 1|self.reste_a_faire -= 1|self.reste_a_faire = -1 + self.reste_a_faire]]
@@ -190,7 +213,7 @@ def _td_apres(cadre, evenement, arg):
             _td_essais()
 sys.setprofile(_td_apres)
 </script>
-    <p class="td-consigne">2. c) La fonction <code>tourniquet</code> ci-dessous implémente l'algorithme décrit dans l'exercice. Elle prend en paramètre une liste d'objets <code>Processus</code> donnés par ordre d'arrivée et un nombre entier positif correspondant au quantum. La fonction renvoie la liste des PID dans l'ordre de leur exécution par le processeur. Recopier et compléter sur la copie le code manquant.</p>
+    <p class="td-consigne">2. c) La fonction <code>tourniquet</code> ci-dessous implémente l'algorithme décrit dans l'exercice. Elle prend en paramètre une liste d'objets <code>Processus</code> donnés par ordre d'arrivée et un nombre entier positif correspondant au quantum. La fonction renvoie la liste des PID dans l'ordre de leur exécution par le processeur. <span class="td-ecran-seul">Recopier et compléter sur la copie le code manquant.</span><span class="td-papier-seul">Compléter le code manquant.</span></p>
     <pre class="td-code">
 def tourniquet(liste_attente, quantum):
     ordre_execution = []
@@ -236,7 +259,7 @@ def tourniquet(liste_attente, quantum):
   </section>
   <p class="td-ecran-seul"><b>Suite :</b> <a href="feuille-3.html">feuille 3, simuler un ordonnanceur</a>.</p>
   <footer class="td-pied">
-    <p><b>Énoncé :</b> sujet officiel du baccalauréat, spécialité NSI, épreuve écrite (ministère de l'Éducation nationale) : Polynésie, mars 2023, jour 1 (23-NSIJ1PO1), exercice 2. <a href="https://aeif.fr/wp-content/uploads/2025/07/Polynesie_mars_2023_1.pdf">Le PDF du sujet</a>, diffusé par l'AEIF (<a href="https://aeif.fr/">aeif.fr</a> : CC BY-SA 4.0, relevée sur ses pages annuelles). Aucun corrigé de l'AEIF n'est publié pour ce sujet : corrections de la mise en TD, vérifiées par exécution.</p>
+    <p><b>Énoncé :</b> sujet officiel du baccalauréat, spécialité NSI, épreuve écrite (ministère de l'Éducation nationale) : Polynésie, mars 2023, jour 1 (23-NSIJ1PO1), exercice 2. <a href="https://aeif.fr/wp-content/uploads/2025/07/Polynesie_mars_2023_1.pdf">Le PDF du sujet</a>, diffusé par l'AEIF (<a href="https://aeif.fr/">aeif.fr</a> : CC BY-SA 4.0, relevée sur ses pages annuelles). <span class="td-ecran-seul">Aucun corrigé de l'AEIF n'est publié pour ce sujet : corrections de la mise en TD, vérifiées par exécution.</span></p>
     <p>Babash - NSI Tani Malandi (mise en TD, coups de pouce et corrections) · Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, moteur sous licence MIT · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/tree/main/nsi-terminale/fichiers/td-bac-processus">Code source sur GitHub</a></p>
   </footer>
 </main>
