@@ -66,6 +66,20 @@ CAS = [
     ('abr/feuille-2.html', 'q10b', 'courte', ['7', '7 appels', 'sept'], ['3', '6', '8'], ['12, 5, 18', 'vrai dans']),
     ('abr/feuille-2.html', 'q10d', 'courte', ['13', '13 appels'], ['4', '6', '7'], ["4, c'est", 'rechercher']),
     ('abr/feuille-2.html', 'q7', 'courte', ['4', '4 appels'], ['3', '6'], ['13']),
+    # feuilles 1 et 2 : les retours qui donnaient la réponse d'une autre question (passe de T269)
+    ('arbre/index.html', 'q2', 'courte', ['6'], ['3'], ["c'est la hauteur"]),
+    ('arbre/index.html', 'q3', 'courte', ['3'], ['6'], ["c'est la taille"]),
+    ('arbre/index.html', 'q5b', 'courte', ['4'], ['6'], ["c'est la taille", '6']),
+    ('arbre/index.html', 'qt4', 'courte', ['7'], ['6'], ['4 matchs au premier tour, puis 2']),
+    ('arbre/index.html', 'q13', 'courte', ['6'], ['3'], ["c'est la hauteur", 'arbre 7 dessiné']),
+    ('arbre/index.html', 'q18', 'courte', ['4'], ['3'], ['(les arêtes)']),
+    ('arbre/index.html', 'q18b', 'courte', ['2'], ['1'], ['(les arêtes)']),
+    ('arbre/index.html', 'q11c', 'courte', ['2'], ['3'], ['hauteur de I']),
+    ('arbre/index.html', 'q19', 'courte', ['4'], ['3'], ['(les arêtes)']),
+    ('arbre/feuille-2.html', 'q2', 'courte', ['5'], ['2'], ["c'est la hauteur"]),
+    ('arbre/feuille-2.html', 'q8c', 'courte', ['7'], ['13'], ["c'est taille", '13']),
+    ('arbre/feuille-2.html', 'q8b', 'courte', ['201'], ['200'], ['7 arbres vides', '6 nœuds']),
+    ('arbre/feuille-2.html', 'q11', 'qcu', ['hauteur'], ['profondeur_racine'], ['renvoie 2']),
 ]
 
 
@@ -99,8 +113,10 @@ def poser(p, qid, genre, v):
         p.fill(f'#{qid} input.td-champ', texte)
     if p.is_visible(f'#{qid} .td-actions .td-principal'):
         p.click(f'#{qid} .td-actions .td-principal')
-    else:                                           # une rangée d'un tableau d'automatismes : Entrée
+    elif genre == 'courte':                         # une rangée d'un tableau d'automatismes : Entrée
         p.press(f'#{qid} input.td-champ', 'Enter')
+    else:                                           # un choix dans une rangée : le bouton, par le script
+        p.evaluate(f"document.querySelector('#{qid} .td-actions .td-principal').click()")
     return p.evaluate(f"document.getElementById('{qid}').classList.contains('td-est-juste')")
 
 

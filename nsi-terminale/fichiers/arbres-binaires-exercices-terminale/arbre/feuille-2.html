@@ -90,7 +90,7 @@ def hauteur(a):
   </section>
   <section class="td-q" data-type="courte" id="q2" data-reponse="5" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
     <p class="td-consigne">Sa taille&nbsp;?</p>
-    <p class="td-retour" data-si="2">2, c'est la hauteur. La taille compte tous les nœuds.</p>
+    <p class="td-retour" data-si="2">La taille compte tous les nœuds, feuilles et racine comprises&nbsp;: les as-tu tous comptés&nbsp;?</p>
     <div class="td-correction"><p><b>5</b> nœuds.</p></div>
   </section>
   <section class="td-q" data-type="courte" id="q3" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
@@ -199,7 +199,7 @@ def mystere(self):
       <li data-juste><code>hauteur</code>&nbsp;: 0 pour une feuille, sinon 1 de plus que le plus haut des sous-arbres.</li>
       <li data-retour="La taille additionne les deux côtés. Ici, on garde le plus grand des deux : max."><code>taille</code>&nbsp;: 1 pour une feuille, sinon 1 de plus que la somme des deux sous-arbres.</li>
       <li data-retour="Une feuille renvoie 0 ici ; pour compter les feuilles, elle devrait renvoyer 1."><code>nb_feuilles</code>&nbsp;: le nombre de nœuds qui n'ont ni enfant gauche ni enfant droit.</li>
-      <li data-retour="La profondeur de la racine vaut toujours 0 ; mystere renvoie 2 pour l'arbre ci-contre."><code>profondeur_racine</code>&nbsp;: le nombre d'arêtes entre la racine et elle-même, toujours 0.</li>
+      <li data-retour="La profondeur de la racine vaut toujours 0 ; mystere, elle, ne renvoie pas toujours 0 : essaie-la sur l'arbre ci-contre."><code>profondeur_racine</code>&nbsp;: le nombre d'arêtes entre la racine et elle-même, toujours 0.</li>
     </ul>
     <p class="td-aide">Que fait <code>1 + max(…)</code>&nbsp;: additionner les deux côtés, ou suivre le plus long&nbsp;?</p>
     <div class="td-correction"><p><code>hauteur</code>, avec la convention du cours&nbsp;: la même chose que la fonction <code>hauteur(a)</code>, écrite pour un nœud qui n'est jamais vide.</p></div>
@@ -364,7 +364,7 @@ def nb_feuilles(a):
         </section>
 <section class="td-q" data-type="courte" id="q8c" data-lignes="1" data-reponse="7" data-unite="appels|appel">
       <p class="td-consigne">Combien d'appels fait <code>nb_feuilles</code> sur l'arbre 7&nbsp;?</p>
-      <p class="td-retour" data-si="13">13, c'est <code>taille</code>. <code>nb_feuilles</code> s'arrête sur une feuille sans appeler ses deux arbres vides.</p>
+      <p class="td-retour" data-si="13"><code>nb_feuilles</code> s'arrête sur une feuille, sans appeler ses deux arbres vides&nbsp;: compte de nouveau.</p>
       <p class="td-retour" data-si="6">Il y a aussi un appel sur l'arbre vide sous 5&nbsp;: 5 n'est pas une feuille, il appelle ses deux sous-arbres.</p>
       <p class="td-aide">Une feuille renvoie 1 sans rien appeler. Un autre nœud appelle ses deux sous-arbres, même vides.</p>
       <div class="td-correction"><p>Un appel par nœud (6), plus l'arbre vide sous 5&nbsp;: <b>7</b>. Les feuilles 1, 4 et 9 n'appellent rien.</p></div>
@@ -372,7 +372,7 @@ def nb_feuilles(a):
 <section class="td-q" data-type="courte" id="q8b" data-lignes="1" data-reponse="201" data-unite="appels|appel">
       <p class="td-consigne">Combien d'appels fait <code>taille</code> sur un arbre de 100 nœuds&nbsp;?</p>
       <p class="td-retour" data-si="100">Il y a aussi les appels sur les arbres vides&nbsp;: combien sont-ils&nbsp;?</p>
-      <p class="td-retour" data-si="200">Compare avec l'arbre 7&nbsp;: 6 nœuds et 7 arbres vides. Avec 100 nœuds, combien d'arbres vides&nbsp;?</p>
+      <p class="td-retour" data-si="200">Il y a aussi un appel par arbre vide. Sous un arbre de 100 nœuds, combien y a-t-il d'arbres vides&nbsp;?</p>
       <div class="td-correction"><p>100 appels sur les nœuds et 101 sur les arbres vides&nbsp;: <b>201</b> (2n + 1).</p></div>
     </section>
       </div>
