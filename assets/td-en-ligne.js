@@ -25,22 +25,18 @@
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js';   // Python 3.13
   var DELAI_PYTHON = 6000;                // au-delà : boucle infinie probable
 
-  /* La marque des questions bonus (T268, décision de l'enseignant du 7/12 : plus l'étoile ★, qui reste celle
-     d'« À retenir », ni « ★ bonus » en toutes lettres). UN réglage : SYMBOLE_BONUS, le nom d'un des dessins de
-     SYMBOLES_BONUS (changer de symbole = changer cette ligne). Le moteur pose ce dessin partout : à côté du numéro
-     d'une question bonus (titre, tableau sur papier, corrigé compact), dans le titre « Pour aller plus loin », dans la
-     pastille « bonus » à l'écran et dans la légende (span.td-legende-bonus, ou « Question marquée ★ » déjà écrit).
+  /* La marque des questions bonus (T268, choix de l'enseignant du 7/12 : le coffre ; ★ ne marque que « À retenir »,
+     et plus de « ★ bonus » en toutes lettres). UN réglage : SYMBOLE_BONUS, le nom d'un dessin de SYMBOLES_BONUS (les
+     deux autres dessins proposés, le cadeau et la pastille « + », sont dans l'historique : commit 9f0dd21). Le moteur
+     pose ce dessin partout : à côté du numéro d'une question bonus (titre, tableau sur papier, corrigé compact), dans
+     le titre « Pour aller plus loin », dans la pastille « bonus » à l'écran et dans la légende (span.td-legende-bonus,
+     ou « Question marquée ★ » déjà écrit).
      Un petit SVG au trait, de la couleur du texte (aucune police, aucun emoji : le PDF ne le remplace jamais). */
   var SYMBOLE_BONUS = 'coffre';
   var SYMBOLES_BONUS = {
     // un coffre au trait : couvercle bombé, deux ferrures, le fermoir plein
     coffre: '<path d="M1.6 8h12.8v6H1.6z"/><path d="M1.6 8V6.6C1.6 4.6 3 3 5 3h6c2 0 3.4 1.6 3.4 3.6V8"/>' +
-      '<path d="M4.4 3.4V14M11.6 3.4V14"/><path d="M7 6.8h2v2.8H7z" fill="currentColor"/>',
-    // un paquet cadeau au trait : boîte, couvercle, ruban et nœud
-    cadeau: '<path d="M2.6 8h10.8v5.6H2.6z"/><path d="M1.6 5.4h12.8V8H1.6z"/><path d="M8 5.4v8.2"/>' +
-      '<path d="M8 5.4C7.2 3 4.6 2.2 4.4 3.8 4.3 5 6.6 5.4 8 5.4 9.4 5.4 11.7 5 11.6 3.8 11.4 2.2 8.8 3 8 5.4z"/>',
-    // une pastille pleine, le « + » évidé (pas un ⊕ au trait : c'est le « ou exclusif » des cours de logique)
-    pastille: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 1 0 1 8zM6.9 4.2h2.2v2.7h2.7v2.2H9.1v2.7H6.9V9.1H4.2V6.9h2.7z"/>'
+      '<path d="M4.4 3.4V14M11.6 3.4V14"/><path d="M7 6.8h2v2.8H7z" fill="currentColor"/>'
   };
   var SVG_NS = 'http://www.w3.org/2000/svg';
   function symboleBonus(cls) {
@@ -1926,30 +1922,43 @@
       n.nodeValue = n.nodeValue.replace(/[ \t\n\r]+([?!:;»])/g, INSECABLE + '$1').replace(/«[ \t\n\r]+/g, '«' + INSECABLE);
     });
   };
-  // sur un écran large (769 px et plus), un code qui ne dépasse que de quelques pixels (8 % au plus) est un peu réduit
-  // au lieu de défiler (T123c) ; un code bien plus large, ou sur téléphone, garde son défilement. Papier inchangé.
+  // Un code trop large pour son cadre, sur un écran de 769 px et plus (T268, décision de l'enseignant du 7/12 : « couper
+  // la ligne, mais éviter au maximum » ; plus aucun débord hors du cadre) : le moteur essaie, dans l'ordre,
+  //   1. toute la largeur du cadre (classe td-serre) : la marge des numéros resserrée (2,6 em → 1,75 em, assez pour deux
+  //      chiffres), presque plus de blanc à droite, et, pour un code posé dans une question, la marge intérieure de droite
+  //      de la question (le code reste dans le cadre de la question) ;
+  //   2. une police plus petite (classe td-ajuste), jamais sous CODE_MIN_PX = 10 pt (13,33 px), la taille minimale de la
+  //      charte (« 10 pt au moins ») ; à 1440 px, le code passe de 15,2 px à 13,33 px au plus (12 % de moins) ;
+  //   3. sinon, la ligne passe à la suite, avec « → » (comme avant), à la taille normale et cadre resserré.
+  // Un téléphone (moins de 769 px) garde sa règle : la ligne passe à la suite. Le papier a ses propres règles.
+  // tester-moteur.py --lignes-coupees relève, page par page, les lignes qui passent encore à la suite à 1440 et 1000 px.
+  var CODE_MIN_PX = 40 / 3;               // 10 pt
   Feuille.prototype.ajusterCodes = function () {
     var r = this.r, minuterie = null;
+    function deborde(p) {
+      p.classList.add('td-mesure');
+      var w = p.clientWidth, sw = p.scrollWidth;
+      p.classList.remove('td-mesure');
+      return { w: w, sw: sw, trop: sw > w + 0.5 };
+    }
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
-        p.classList.remove('td-ajuste', 'td-deborde'); p.style.removeProperty('--td-reduc'); p.style.removeProperty('--td-deborde');
+        p.classList.remove('td-ajuste', 'td-serre'); p.style.removeProperty('--td-reduc');
         if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
-        // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne) : un code qui ne
-        // dépasse que de 8 % au plus est un peu réduit plutôt que coupé
-        p.classList.add('td-mesure');
-        var w = p.clientWidth, sw = p.scrollWidth;
-        p.classList.remove('td-mesure');
-        if (sw > w + 0.5 && sw - w <= 0.08 * w) {
-          p.style.setProperty('--td-reduc', String(Math.floor((w - 2) / sw * 1000) / 1000));
+        // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne)
+        var m = deborde(p);
+        if (!m.trop) return;
+        // 1. toute la largeur du cadre (pas pour plus de 99 lignes : trois chiffres de numéro)
+        if (p.querySelectorAll('.td-num').length < 100) { p.classList.add('td-serre'); m = deborde(p); if (!m.trop) return; }
+        // 2. une police plus petite, jusqu'à 10 pt
+        var px = parseFloat(getComputedStyle(p).fontSize), f = Math.floor((m.w - 2) / m.sw * 1000) / 1000;
+        if (f * px >= CODE_MIN_PX - 0.01) {
+          p.style.setProperty('--td-reduc', String(f));
           p.classList.add('td-ajuste');
-        } else if (sw > w + 0.5 && window.innerWidth >= 1100 && !p.closest('.td-cote-a-cote, .td-colonnes, .td-grille-reponses, .td-options')) {
-          // T265 : sur un grand écran, un code pleine largeur plus large que la colonne déborde dans la marge de droite,
-          // à sa taille (avant : ses lignes passaient à la ligne, avec « → », même à 1440 px) ; s'il n'y a pas la place
-          // (32 px gardés au bord de la fenêtre), il passe à la ligne comme avant
-          var place = window.innerWidth - p.getBoundingClientRect().right - 32;
-          // (une variable, appliquée par une règle d'écran seulement : imprimée, la page n'en garde rien)
-          if (sw - w + 2 <= place) { p.style.setProperty('--td-deborde', (sw - w + 2) + 'px'); p.classList.add('td-deborde'); }
+          // les marges en em rétrécissent avec la police : une dernière vérification
+          if (deborde(p).trop) { p.style.setProperty('--td-reduc', String(Math.max(CODE_MIN_PX / px, f - 0.01))); }
         }
+        // 3. sinon : la ligne passe à la suite, avec « → »
       });
       // une case et le mot qui la touche : gardés ensemble seulement s'ils tiennent sur une rangée (sinon, coupure entre eux)
       r.querySelectorAll('pre.td-code .td-colle').forEach(function (c) { c.classList.remove('td-colle-tient'); });

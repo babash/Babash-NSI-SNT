@@ -322,9 +322,14 @@ textarea.td-sortie { width: 100%; line-height: var(--td-interligne-code); resize
 .td pre.td-code:not(.td-code-pret) { padding-left: .7rem; }
 /* à l'écran, un code qui dépassait de quelques pixels est réduit d'autant par le moteur (T123c) */
 @media screen { .td pre.td-code.td-ajuste, .td pre.td-erreur.td-ajuste { font-size: calc(var(--td-taille-code) * var(--td-reduc, 1)); } }
-/* T265 : à partir de 1100 px, un code pleine largeur plus large que sa colonne déborde dans la marge de droite (le moteur
-   mesure la place) ; jamais sur papier */
-@media screen and (min-width: 1100px) { .td pre.td-deborde { margin-right: calc(-1 * var(--td-deborde, 0px)); } }
+/* T268 : un code trop large pour son cadre (écran de 769 px et plus) prend toute la largeur du cadre avant d'être réduit
+   (jusqu'à 10 pt) ou de passer à la suite (moteur, ajusterCodes) ; plus de débord hors du cadre (T265 retiré) */
+@media screen {
+  .td pre.td-code.td-serre { padding-right: .2rem; }
+  .td pre.td-code.td-serre .td-num { width: 1.75em; padding-right: .4em; margin-right: .4em; }
+  .td pre.td-code.td-serre:not(.td-aligne):not(.td-sans-num) .td-l > .td-num::after { right: .4em; }
+  .td .td-q > pre.td-code.td-serre, .td .td-q > pre.td-erreur.td-serre { margin-right: -.75rem; }
+}
 .td-l { display: block; min-height: calc(var(--td-interligne-code) * 1em); }
 .td-num {
   display: inline-block; width: 2.6em; padding-right: .7em; margin-right: .6em;
@@ -924,8 +929,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
    elles. Coupure aux espaces et après , ( [ ou un « . » devant un nom (<wbr> posés par le moteur), jamais au milieu
    d'un nom : un nom trop long fait défiler la ligne dans son cadre. Un code aligné en colonnes (td-aligne), un
    message d'erreur et une console ne passent jamais à la ligne : ils défilent dans leur cadre (les carets restent
-   sous le bon mot). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (classe td-ajuste, mesurée
-   sans retour à la ligne : td-mesure). Le papier a ses propres règles (@media print). ── */
+   sous le bon mot). Un code trop large prend d'abord toute la largeur du cadre (td-serre), puis est réduit jusqu'à 10 pt
+   (td-ajuste ; mesure sans retour à la ligne : td-mesure), et seulement ensuite passe à la suite (T268). Le papier a ses propres règles (@media print). ── */
 @media screen {
   .td pre.td-code:not(.td-aligne) .td-l:not(.td-l-com):has(> .td-c) { display: flex; align-items: stretch; }
   .td pre.td-code:not(.td-aligne) .td-l > .td-num, .td pre.td-code:not(.td-aligne) .td-l > .td-ind { flex: none; height: auto; min-height: calc(var(--td-interligne-code) * 1em); }
