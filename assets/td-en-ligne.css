@@ -1097,13 +1097,9 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: static; width: auto; height: auto; clip: auto; }
   /* tableau « N° | Consigne | Réponse » dans une colonne étroite (côte à côte) : un numéro plus étroit */
   .td table.td-groupe.td-groupe-etroit .td-groupe-n { width: 10mm; padding-left: .8mm; padding-right: .8mm; }
-  /* T261 : le « ★ » d'une question bonus reste sur la rangée de son numéro (avant : dessous, la rangée doublait de
-     hauteur) ; la colonne des numéros s'élargit d'autant, dans un tableau qui a une question bonus seulement */
-  .td table.td-groupe th.td-groupe-n:has(> .td-groupe-bonus) { white-space: nowrap; }
-  .td table.td-groupe .td-groupe-bonus { margin-left: .8mm; }
-  .td table.td-groupe:has(.td-groupe-bonus) .td-groupe-n { width: var(--td-groupe-n-bonus, 20mm); }
-  .td table.td-groupe.td-groupe-2:has(.td-groupe-bonus) .td-groupe-n,
-  .td table.td-groupe.td-groupe-etroit:has(.td-groupe-bonus) .td-groupe-n { width: var(--td-groupe-n-bonus, 15mm); }
+  /* T265 : une question bonus du tronc, dans un tableau : « ★ bonus » (comme son titre hors tableau) en tête de sa consigne,
+     sur la même ligne ; la colonne des numéros ne change pas */
+  .td table.td-groupe .td-groupe-bonus { display: inline-block; padding: 0 1mm; margin-right: 1.4mm; line-height: 1.25; white-space: nowrap; }
 
   /* « Je sais… » : de vraies cases vides, à cocher au stylo (et non des carrés noirs pleins) */
   .td-criteres { list-style: none; }
