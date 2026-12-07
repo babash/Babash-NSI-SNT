@@ -1441,6 +1441,11 @@
             'aria-label': 'Case ' + (num + 1) + ', ligne ' + (n + 1)
           });
           input.style.width = (largeur + 1) + 'ch';
+          // T268 (C22) : data-trous-papier="reponse" (sur la question, son code ou la page) : sur papier, chaque case a sa
+          // propre largeur, la place de sa réponse modèle (la première permise) écrite à la main, à 2,5 mm par caractère,
+          // plus 2 mm (12 mm au moins) ; à l'écran, la largeur commune ne change pas (elle ne trahit pas la réponse)
+          if ((q.s.closest('[data-trous-papier]') || { getAttribute: function () { return ''; } }).getAttribute('data-trous-papier') === 'reponse')
+            input.style.setProperty('--td-trou-papier', trouPapierMm(m) + 'mm');
           input.value = (q.etat.valeur || [])[num] || '';
           input.addEventListener('input', function () { q.etat.valeur = q.trous.map(function (t) { return t.input.value; }); q.enregistrer(); });
           input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.verifier(); } });
@@ -1857,6 +1862,15 @@
   Feuille.prototype.monter = function () {
     var f = this;
     this.r.classList.add('td-pret');
+    // T268 (C22) : une consigne qui change sur papier, sans écrire deux span : data-consigne-papier="…" (du texte) sur
+    // p.td-consigne. Le moteur en fait les deux span habituels (td-ecran-seul : la consigne écrite ; td-papier-seul : le
+    // texte de l'attribut), avant de lire les questions : les tableaux de questions et les outils les voient comme écrits.
+    this.r.querySelectorAll('p.td-consigne[data-consigne-papier]').forEach(function (c) {
+      var ecran = el('span', { class: 'td-ecran-seul' });
+      while (c.firstChild) ecran.appendChild(c.firstChild);
+      c.appendChild(ecran);
+      c.appendChild(el('span', { class: 'td-papier-seul', text: c.getAttribute('data-consigne-papier') }));
+    });
     // titre long : réduction mesurée (26 caractères tiennent à la taille normale, 31 à la taille réduite)
     var h1 = this.r.querySelector('.td-bandeau h1');
     if (h1) { var lg = h1.textContent.replace(/\s+/g, ' ').trim().length; if (lg > 31) h1.classList.add('td-titre-tres-long'); else if (lg > 26) h1.classList.add('td-titre-long'); }
@@ -2114,6 +2128,8 @@
           insecables(cons);
           tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' + (l.q.bonus && !l.q.loin ? ' td-groupe-n-bonus' : '') },
             [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus && !l.q.loin ? symboleBonus('td-groupe-bonus') : null]));
+          // (« bonus » en toutes lettres en tête de la consigne, montré seulement sur une feuille sans légende)
+          if (l.q.bonus && !l.q.loin) cons.insertBefore(el('span', { class: 'td-groupe-bonus-mot', text: 'bonus' }), cons.firstChild);
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
           if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
@@ -2195,6 +2211,8 @@
      filets d'indentation. Vérifié sur les 131 pages de TD du dépôt (2/12) : la largeur calculée n'est jamais sous la
      largeur imprimée de plus de 0,3 mm, sauf d'un commentaire aligné (d'où TROU_COM_MM) ; +1 mm de jeu à l'arrondi. */
   var MM_CAR_CODE = 2.117, CADRE_NUM_MM = 14.3, CADRE_SANS_NUM_MM = 7.0, CADRE_CONSOLE_MM = 6.0;
+  // data-trous-papier="reponse" (T268) : la case, sur papier, à la place de sa réponse modèle (comme verifier-td.py)
+  function trouPapierMm(m) { return Math.max(12, Math.ceil(alternatives(m)[0].trim().length * 2.5 + 2)); }
   var TROU_MIN_MM = 12, TROU_MARGES_MM = 1.2, PX_MM = 25.4 / 96, COL_CONTENU_MIN_MM = 30, COL_AUTRE_MIN_MM = 50;
   var TROU_COM_MM = 2;      // un commentaire aligné dans un code à trous : 2 mm de jeu (l'alignement se calcule en CSS)
   function lignesDe(pre) { return (pre.tdSource !== undefined ? pre.tdSource : pre.textContent).replace(/^\n/, '').replace(/\s+$/, '').replace(/\t/g, '    ').split('\n'); }
@@ -2222,10 +2240,11 @@
       // un code à trous : le texte, plus chaque case (sa largeur en caractères, 12 mm au moins, et ses marges) ; un
       // commentaire de fin de ligne compté au plus loin (comme s'il était aligné sur la plus longue ligne qui en a un)
       var largeurDe = largeurTrous(lignes, reglageLargeurTrous(q)), avantCom = 0, com = 0;
+      var papierRep = (q.closest('[data-trous-papier]') || { getAttribute: function () { return ''; } }).getAttribute('data-trous-papier') === 'reponse';
       var mesures = lignes.map(function (l) {
         var m = decouperTrous(l), mm = 0, k0 = -1;
         m.forEach(function (t, k) {
-          if (k % 2) { mm += Math.max((largeurDe(t) + 1) * MM_CAR_CODE, TROU_MIN_MM) + TROU_MARGES_MM; return; }
+          if (k % 2) { mm += (papierRep ? trouPapierMm(t) : Math.max((largeurDe(t) + 1) * MM_CAR_CODE, TROU_MIN_MM)) + TROU_MARGES_MM; return; }
           var c = k0 < 0 ? debutCommentaire(t) : -1;
           if (c >= 0) { k0 = k; mm += c * MM_CAR_CODE; com = Math.max(com, (t.length - c) * MM_CAR_CODE); }
           else mm += (k0 < 0 ? t.length : 0) * MM_CAR_CODE;
@@ -2365,6 +2384,10 @@
      y met « Question marquée [symbole] : en plus, pour aller plus loin. ». Un texte déjà écrit « Question marquée ★ »
      (les cinq feuilles des arbres, 7/12) est lu de même : son « ★ » devient le symbole (la légende reste vraie). */
   Feuille.prototype.legendesBonus = function () {
+    // une feuille sans légende (ni span.td-legende-bonus, ni « Question marquée ★ ») : sur papier, « bonus » est écrit en
+    // toutes lettres à côté du coffre (classe td-sans-legende-bonus ; aucune page ne porte alors un symbole inexpliqué)
+    var legende = !!this.r.querySelector('.td-legende-bonus') || /Question marquée[ \u00a0]*\u2605/.test(this.r.textContent);
+    this.r.classList.toggle('td-sans-legende-bonus', !legende);
     this.r.querySelectorAll('.td-legende-bonus').forEach(function (s) {
       if (s.querySelector('.td-symbole-bonus')) return;
       s.textContent = '';

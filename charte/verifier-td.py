@@ -445,7 +445,9 @@ def verifier(chemin):
                 ko(q, 'une option devait s\'arrêter : ' + (err or 'elle tourne encore après 2 s'))
             if v == 'infini' and rc is not None:
                 ko(q, 'une option devait tourner sans fin, elle s\'arrête')
-    erreurs += ['mise en page : ' + e for e in controler_mise_en_page(lu)]
+    mep = controler_mise_en_page(lu)
+    erreurs += ['mise en page : ' + e for e in mep if not e.startswith('note : ')]
+    notes += [e[len('note : '):] for e in mep if e.startswith('note : ')]
     return n, erreurs, notes
 
 
@@ -495,6 +497,12 @@ def debut_commentaire(t):
 
 def alternatives(m):
     return m.split('|')
+
+
+def trou_papier_mm(m):
+    """data-trous-papier="reponse" (T268) : la case, sur papier, à 2,5 mm par caractère de sa réponse modèle (la première
+    permise), plus 2 mm ; 12 mm au moins (comme le moteur, TROU_PAPIER_MM)."""
+    return max(TROU_MIN_MM, math.ceil(len(alternatives(m)[0].strip()) * 2.5 + 2))
 
 
 def largeurs_trous(lignes, reglee):
@@ -550,13 +558,15 @@ def largeur_contenu_mm(x):
         except ValueError:
             reglee = 0
         largeur_de = largeurs_trous(lignes, reglee)
+        papier_rep = attribut_herite(q, 'data-trous-papier', '') == 'reponse'
         avant_com = com = 0
         mesures = []
         for l in lignes:
             mm, k0 = 0, -1
             for k, t in enumerate(decouper_trous(l)):
                 if k % 2:
-                    mm += max((largeur_de(t) + 1) * MM_CAR, TROU_MIN_MM) + TROU_MARGES_MM
+                    # T268 : data-trous-papier="reponse" : chaque case à la place de sa réponse modèle écrite à la main
+                    mm += (trou_papier_mm(t) if papier_rep else max((largeur_de(t) + 1) * MM_CAR, TROU_MIN_MM)) + TROU_MARGES_MM
                     continue
                 c = debut_commentaire(t) if k0 < 0 else -1
                 if c >= 0:
@@ -681,6 +691,18 @@ def controler_mise_en_page(lu):
             continue
         err.append(f'data-largeur-papier="{v}" sur {x.tag}.{".".join(x.classes())} : « pleine » sur figure.td-schema ou une question courte ; « contenu » '
                    'sur un div.td-col de côte à côte, un pre.td-code ou une console')
+    # T268 : une question bonus du tronc imprimée porte le coffre à côté de son numéro ; la feuille doit dire ce qu'il veut
+    # dire : <span class="td-legende-bonus"></span> (le moteur la remplit) ou « Question marquée ★ » déjà écrit
+    def bonus_papier(e):
+        if 'td-q' not in e.classes() or e.attrs.get('data-support') == 'ecran' or 'data-bonus' not in e.attrs:
+            return False
+        return not any('td-aller-plus-loin' in a.classes() for a in ancetres(e, None) if isinstance(a, Noeud))
+    if any(True for _ in r.tous(bonus_papier)):
+        legende = any(True for _ in r.tous(classe('td-legende-bonus'))) or re.search('Question marquée[\\s' + chr(0xA0) + ']*' + chr(0x2605), r.texte())
+        if not legende:
+            err.append('note : question bonus du tronc imprimée (data-bonus) sans légende du coffre : le moteur écrit alors « bonus » '
+                       'en toutes lettres à côté du coffre sur papier ; pour le coffre seul, poser <span class="td-legende-bonus"></span> '
+                       '(dans « Dans la séance », par exemple), que le moteur remplit')
     for x in r.tous(lambda e: 'data-disposition' in e.attrs):
         if x.attrs['data-disposition'] != 'ligne' or 'td-schema' not in x.classes():
             err.append(f'data-disposition="{x.attrs["data-disposition"]}" : seulement « ligne », sur une figure.td-schema à plusieurs dessins')

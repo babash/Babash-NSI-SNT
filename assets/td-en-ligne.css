@@ -611,6 +611,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   /* T268 : sur papier, le symbole seul à côté du numéro (ni cadre ni mot : la légende de la feuille le dit) */
   .td-q-marque-bonus { border: 0; padding: 0; }
   .td-q-marque-bonus .td-q-bonus-mot { display: none; }
+  /* une feuille sans légende du coffre : « bonus » en toutes lettres à côté du coffre (titre et tableau) */
+  .td-sans-legende-bonus .td-q-marque-bonus .td-q-bonus-mot { display: inline; }
   .td-symbole-bonus { color: #121016; }
   .td-q-marque-bonus .td-symbole-bonus { width: 4.4mm; height: 4.4mm; vertical-align: middle; }
   .td-q p { margin: .5mm 0; }
@@ -628,8 +630,12 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-champ, .td-trou { color: #121016 !important; background: #fff !important; border: 0 !important; border-bottom: var(--td-saisie-ep) solid var(--td-saisie) !important; border-radius: 0; }
   /* case à compléter dans le code : cadre noir net, assez large pour écrire à la main */
   .td-trou { border: var(--td-saisie-ep) solid var(--td-saisie) !important; min-width: 12mm; height: 5.4mm; margin: .2mm .6mm; vertical-align: middle; }
-  .td pre.td-code-trous .td-l { min-height: 6.2mm; line-height: 6.2mm; }
-  .td pre.td-code-trous .td-ind, .td pre.td-code-trous .td-num { height: 6.2mm; vertical-align: top; }
+  /* la hauteur d'écriture (6,2 mm) seulement pour les lignes qui ont une case ; les autres lignes d'un code à trous
+     gardent la hauteur d'un code ordinaire (T268, pilote C22 de l'Atelier T270 : 11 à 14 mm gagnés sur une feuille) */
+  /* data-trous-papier="reponse" (T268, C22) : chaque case à la place de sa réponse modèle écrite à la main */
+  .td input.td-trou[style*="--td-trou-papier"] { width: var(--td-trou-papier) !important; min-width: 0; }
+  .td pre.td-code-trous .td-l:has(.td-trou) { min-height: 6.2mm; line-height: 6.2mm; }
+  .td pre.td-code-trous .td-l:has(.td-trou) > :is(.td-ind, .td-num) { height: 6.2mm; vertical-align: top; }
   input.td-champ { min-height: 6mm; padding: 0 1mm; }
   .td-ligne-champ { margin: .6mm 0; }
   /* lignes à remplir : autant que data-lignes (sinon, que de lignes attendues), 7 mm chacune */
@@ -854,6 +860,10 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td :is(.td-encadre, .td-col, .td-colonnes) :is(.td-cote-a-cote, .td-colonnes) { width: auto; margin-left: 0; margin-right: 0; }
   .td-cote-a-cote { grid-template-columns: minmax(0, var(--td-p1, 1fr)) minmax(0, var(--td-p2, 1fr)); }
   .td-cote-a-cote > .td-col.td-collant { position: sticky; top: var(--td-haut-collant, 3.5rem); }
+  /* T268 (C22) : un côte à côte « papier seulement » (data-ecran="pile") : à l'écran, les deux colonnes l'une sous
+     l'autre, à la largeur du texte ; sur papier, côte à côte comme les autres */
+  .td .td-cote-a-cote[data-ecran="pile"] { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; margin-right: 0; }
+  .td-cote-a-cote[data-ecran="pile"] > .td-col.td-collant { position: static; }
   /* dans une colonne de questions, le code des questions garde sa largeur (pas de réduction) */
 }
 
@@ -1138,6 +1148,9 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   /* T268 : une question bonus du tronc, dans un tableau : le symbole des bonus à côté du numéro, sur la même ligne ; la
      colonne des numéros ne change pas de largeur (10, 12 ou 17 mm) et la rangée garde sa hauteur */
   .td table.td-groupe th.td-groupe-n-bonus { white-space: nowrap; padding-left: .4mm; padding-right: .4mm; }
+  .td table.td-groupe .td-groupe-bonus-mot { display: none; }
+  .td-sans-legende-bonus table.td-groupe .td-groupe-bonus-mot { display: inline-block; margin-right: 1.4mm; padding: 0 1mm; font: 700 10pt/1.25 var(--td-mono);
+    border: 1px solid #121016; white-space: nowrap; }
   .td table.td-groupe .td-groupe-bonus { width: 4mm; height: 4mm; margin-left: .9mm; vertical-align: middle; position: relative; top: -.2mm; }
   /* une colonne des numéros étroite (10 ou 12 mm) n'a pas la place d'un numéro à deux chiffres et du symbole : elle passe
      à 14 mm, seulement dans un tableau qui a une question bonus du tronc (la colonne d'un tableau de 17 mm ne change pas) */
