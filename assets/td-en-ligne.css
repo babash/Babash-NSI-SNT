@@ -231,6 +231,11 @@ body.td-page {
 /* une question des deux supports dont le numéro diffère sur papier (T123c) : les deux numéros, un seul visible */
 .td-num-papier { display: none; }
 .td-q-bonus { font-family: var(--td-mono); font-size: .85rem; font-weight: 700; padding: 0 .45rem; border: var(--td-trait-ep) solid var(--td-encre); }
+/* T268 : le symbole des bonus (SYMBOLE_BONUS du moteur), un petit SVG au trait de la couleur du texte (aucun néon : à
+   cette taille, un néon décalé brouille le dessin) */
+.td-symbole-bonus { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; flex: none; }
+.td-q-marque-bonus { display: inline-flex; align-items: center; gap: .3em; }
 .td-q-etat { margin-left: auto; font-family: var(--td-texte); font-size: .88rem; font-weight: 700; }
 .td-est-juste .td-q-etat { color: var(--td-juste); }
 .td-est-encore .td-q-etat { color: var(--td-encore); }
@@ -596,6 +601,11 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-q > .td-consigne:first-of-type { min-height: 5.2mm; }
   .td-q-num { font-size: 11pt; padding: 0 1.6mm; box-shadow: .6mm .6mm 0 var(--td-neon-2); }
   .td-q-bonus { font-size: 10pt; }
+  /* T268 : sur papier, le symbole seul à côté du numéro (ni cadre ni mot : la légende de la feuille le dit) */
+  .td-q-marque-bonus { border: 0; padding: 0; }
+  .td-q-marque-bonus .td-q-bonus-mot { display: none; }
+  .td-symbole-bonus { color: #121016; }
+  .td-q-marque-bonus .td-symbole-bonus { width: 4.4mm; height: 4.4mm; vertical-align: middle; }
   .td-q p { margin: .5mm 0; }
   .td-consigne { margin: 0 0 .8mm; }
   .td-reponse { margin-top: .8mm; }
@@ -1116,9 +1126,13 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: static; width: auto; height: auto; clip: auto; }
   /* tableau « N° | Consigne | Réponse » dans une colonne étroite (côte à côte) : un numéro plus étroit */
   .td table.td-groupe.td-groupe-etroit .td-groupe-n { width: 10mm; padding-left: .8mm; padding-right: .8mm; }
-  /* T265 : une question bonus du tronc, dans un tableau : « ★ bonus » (comme son titre hors tableau) en tête de sa consigne,
-     sur la même ligne ; la colonne des numéros ne change pas */
-  .td table.td-groupe .td-groupe-bonus { display: inline-block; padding: 0 1mm; margin-right: 1.4mm; line-height: 1.25; white-space: nowrap; }
+  /* T268 : une question bonus du tronc, dans un tableau : le symbole des bonus à côté du numéro, sur la même ligne ; la
+     colonne des numéros ne change pas de largeur (10, 12 ou 17 mm) et la rangée garde sa hauteur */
+  .td table.td-groupe th.td-groupe-n-bonus { white-space: nowrap; padding-left: .4mm; padding-right: .4mm; }
+  .td table.td-groupe .td-groupe-bonus { width: 4mm; height: 4mm; margin-left: .9mm; vertical-align: middle; position: relative; top: -.2mm; }
+  /* une colonne des numéros étroite (10 ou 12 mm) n'a pas la place d'un numéro à deux chiffres et du symbole : elle passe
+     à 14 mm, seulement dans un tableau qui a une question bonus du tronc (la colonne d'un tableau de 17 mm ne change pas) */
+  .td table.td-groupe.td-groupe-avec-bonus.td-groupe-etroit .td-groupe-n, .td table.td-groupe.td-groupe-avec-bonus.td-groupe-2 .td-groupe-n { width: 14mm; }
 
   /* « Je sais… » : de vraies cases vides, à cocher au stylo (et non des carrés noirs pleins) */
   .td-criteres { list-style: none; }
@@ -1173,10 +1187,10 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 }
 
 /* ── « Pour aller plus loin » (section.td-aller-plus-loin, T177, décision du 01/12) : la partie bonus d'une feuille,
-   après le tronc. Le titre porte « ★ » et un trait en tirets ; la mention est écrite en mots (jamais la couleur
+   après le tronc. Le titre porte le symbole des bonus (T268 ; avant : « ★ ») et un trait en tirets ; la mention est écrite en mots (jamais la couleur
    seule) ; imprimée, comme le reste de la feuille ── */
 .td-aller-plus-loin { margin-top: 1.6rem; padding-top: .3rem; border-top: 2px dashed var(--td-encre); }
-.td h2.td-titre-loin::before { content: "★ "; }
+.td h2.td-titre-loin > .td-symbole-bonus { width: 1em; height: 1em; vertical-align: -.12em; }
 .td-loin-note { font-style: italic; color: var(--td-encre-douce); margin: .2rem 0 .6rem; }
 @media print {
   .td-aller-plus-loin { margin-top: 3mm; padding-top: 1mm; border-top: 1.2px dashed #121016; }
@@ -1202,6 +1216,7 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-cc-tete { margin: 0 !important; }
   .td-cc-n { display: inline-block; min-width: 6mm; margin-right: 1.6mm; padding: 0 1mm; text-align: center; font-family: var(--td-titres); font-size: 11pt; color: #fff; background: #121016; }
   .td-cc-bonus { margin-right: 1.2mm; font-weight: 700; }
+  .td-cc-bonus .td-symbole-bonus { width: 3.8mm; height: 3.8mm; vertical-align: -.8mm; }
   .td-cc-rep { font-weight: 700; }
   code.td-cc-rep { font-family: var(--td-mono); font-size: 10pt; white-space: pre-wrap; }
   .td-cc-bloc { margin: .6mm 0 .4mm; padding: .4mm 2mm; font: 700 10pt/1.25 var(--td-mono); white-space: pre-wrap; border-left: 2px solid #121016; }

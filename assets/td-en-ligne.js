@@ -25,6 +25,38 @@
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js';   // Python 3.13
   var DELAI_PYTHON = 6000;                // au-delà : boucle infinie probable
 
+  /* La marque des questions bonus (T268, décision de l'enseignant du 7/12 : plus l'étoile ★, qui reste celle
+     d'« À retenir », ni « ★ bonus » en toutes lettres). UN réglage : SYMBOLE_BONUS, le nom d'un des dessins de
+     SYMBOLES_BONUS (changer de symbole = changer cette ligne). Le moteur pose ce dessin partout : à côté du numéro
+     d'une question bonus (titre, tableau sur papier, corrigé compact), dans le titre « Pour aller plus loin », dans la
+     pastille « bonus » à l'écran et dans la légende (span.td-legende-bonus, ou « Question marquée ★ » déjà écrit).
+     Un petit SVG au trait, de la couleur du texte (aucune police, aucun emoji : le PDF ne le remplace jamais). */
+  var SYMBOLE_BONUS = 'coffre';
+  var SYMBOLES_BONUS = {
+    // un coffre au trait : couvercle bombé, deux ferrures, le fermoir plein
+    coffre: '<path d="M1.6 8h12.8v6H1.6z"/><path d="M1.6 8V6.6C1.6 4.6 3 3 5 3h6c2 0 3.4 1.6 3.4 3.6V8"/>' +
+      '<path d="M4.4 3.4V14M11.6 3.4V14"/><path d="M7 6.8h2v2.8H7z" fill="currentColor"/>',
+    // un paquet cadeau au trait : boîte, couvercle, ruban et nœud
+    cadeau: '<path d="M2.6 8h10.8v5.6H2.6z"/><path d="M1.6 5.4h12.8V8H1.6z"/><path d="M8 5.4v8.2"/>' +
+      '<path d="M8 5.4C7.2 3 4.6 2.2 4.4 3.8 4.3 5 6.6 5.4 8 5.4 9.4 5.4 11.7 5 11.6 3.8 11.4 2.2 8.8 3 8 5.4z"/>',
+    // une pastille pleine, le « + » évidé (pas un ⊕ au trait : c'est le « ou exclusif » des cours de logique)
+    pastille: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 1 0 1 8zM6.9 4.2h2.2v2.7h2.7v2.2H9.1v2.7H6.9V9.1H4.2V6.9h2.7z"/>'
+  };
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function symboleBonus(cls) {
+    var s = document.createElementNS(SVG_NS, 'svg');
+    s.setAttribute('class', 'td-symbole-bonus' + (cls ? ' ' + cls : ''));
+    s.setAttribute('viewBox', '0 0 16 16');
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    s.setAttribute('data-symbole', SYMBOLE_BONUS);
+    s.innerHTML = SYMBOLES_BONUS[SYMBOLE_BONUS] || SYMBOLES_BONUS.coffre;
+    return s;
+  }
+  // la légende, posée par le moteur : « Question marquée [symbole] : en plus, pour aller plus loin. » (espaces insécables
+  // autour du symbole : il ne commence ni ne finit jamais une ligne seul)
+  var LEGENDE_BONUS = ['Question marquée' + String.fromCharCode(0xA0), String.fromCharCode(0xA0) + ': en plus, pour aller plus loin.'];
+
   /* ── Petits outils ─────────────────────────── */
 
   function el(tag, attrs, enfants) {
@@ -1065,7 +1097,9 @@
     var titre = el(s.closest('.td-exercice') ? 'h4' : 'h3', { class: 'td-q-titre', id: idTitre }, [
       num,
       this.type === 'libre' && this.support !== 'papier' ? el('span', { class: 'td-q-bonus td-ecran-seul', text: 'non corrigée en ligne' }) : null,
-      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
+      // une question bonus du tronc : à l'écran, la pastille « [symbole] bonus » ; sur papier, le symbole seul, à côté du
+      // numéro (T268 ; la légende de la feuille le dit)
+      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus td-q-marque-bonus' }, [symboleBonus(), el('span', { class: 'td-q-bonus-mot', text: 'bonus' })]) : null,
       // après un exemple résolu (encadré « Exemple » juste avant, ou à côté) : « À ton tour » (T140, goût G5)
       s.hasAttribute('data-a-ton-tour') ? el('span', { class: 'td-q-tour', text: 'À ton tour' }) : null,
       el('span', { class: 'td-q-etat', 'aria-hidden': 'true' })
@@ -1855,6 +1889,7 @@
     this.questions.forEach(function (q) { if (q.courteSimple()) q.s.classList.add('td-courte-ligne'); });
     this.tableauxARemplir();
     this.allerPlusLoin();
+    this.legendesBonus();
     this.automatismesFigure();
     this.miseEnPage();
     this.automatismes();
@@ -2037,7 +2072,8 @@
         Math.ceil(Math.max.apply(null, (uneLigne.length ? uneLigne : lignes).map(function (l) { return Math.min(maxi - MM_MARGES, utileMin(l.besoin, l.etiqMm, maxi)); })) + MM_MARGES)));
       lignes.forEach(function (l) { l.deuxLignes = etroit && !deux && l.besoin > largeur - MM_MARGES - (l.etiqMm && l.etiqMm <= (largeur - MM_MARGES) / 3 ? l.etiqMm + 1 : 0); });
       var parCol = deux ? Math.ceil(g.length / 2) : g.length, cols = deux ? 2 : 1;
-      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') });
+      var avecBonus = lignes.some(function (l) { return l.q.bonus && !l.q.loin; });
+      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') + (avecBonus ? ' td-groupe-avec-bonus' : '') });
       if (largeur !== (deux ? base2 : (redige ? CASE_REDIGE_MM : CASE_MM))) table.style.setProperty('--td-groupe-r', Math.round(largeur * 10) / 10 + 'mm');
       var tete = el('tr');
       for (var k = 0; k < cols; k++) ['N°', 'Consigne', 'Réponse'].forEach(function (t, i) { tete.appendChild(el('th', { scope: 'col', class: ['td-groupe-n', 'td-groupe-q', 'td-groupe-r'][i], text: t })); });
@@ -2049,13 +2085,14 @@
           var l = lignes[k2 * parCol + r];
           if (!l) { tr.appendChild(el('td', { colspan: '3', class: 'td-groupe-rien' })); continue; }
           var cons = el('td', { class: 'td-groupe-q' });
-          // une question bonus du tronc : « ★ bonus » en toutes lettres en tête de sa consigne, comme dans le titre d'une
-          // question hors tableau (T265 ; avant : « ★ » seul sous le numéro, la rangée doublait de hauteur, et « ★ » seul
-          // marque aussi « À retenir »). Dans « Pour aller plus loin », rien : le titre de la partie le dit déjà.
-          if (l.q.bonus && !l.q.loin) cons.appendChild(el('span', { class: 'td-q-bonus td-groupe-bonus', text: '★ bonus' }));
+          // une question bonus du tronc : le symbole des bonus (SYMBOLE_BONUS) à côté du numéro, sur la même ligne, sans
+          // élargir la colonne ni doubler la rangée (T268 ; avant : « ★ » sous le numéro (la rangée doublait), puis, en
+          // T265, « ★ bonus » en tête de la consigne ; « ★ » marque « À retenir »). Dans « Pour aller plus loin », rien :
+          // le titre de la partie porte le symbole.
           if (l.c) Array.prototype.forEach.call(l.c.childNodes, function (n) { cons.appendChild(n.cloneNode(true)); });
           insecables(cons);
-          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) })]));
+          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' + (l.q.bonus && !l.q.loin ? ' td-groupe-n-bonus' : '') },
+            [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus && !l.q.loin ? symboleBonus('td-groupe-bonus') : null]));
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
           if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
@@ -2291,13 +2328,40 @@
   // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct) : le moteur le met côte à côte,
   // la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177) ; depuis T265, aussi dans une colonne d'un
   // côte à côte (un côte à côte imbriqué : ses proportions sont les siennes, plus celles de son parent, T261)
-  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte « ★ » et la mention, en mots
+  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte le symbole des bonus et la mention, en mots
   Feuille.prototype.allerPlusLoin = function () {
     this.r.querySelectorAll('.td-aller-plus-loin').forEach(function (sec) {
       var h = sec.querySelector(':scope > h2');
       if (!h) { h = el('h2', { class: 'td-partie' }, ['Pour aller plus loin']); sec.insertBefore(h, sec.firstChild); }
       h.classList.add('td-titre-loin');
+      // T268 : le symbole des bonus en tête du titre (avant : « ★ » par la feuille de style, l'étoile d'« À retenir »)
+      if (!h.querySelector(':scope > .td-symbole-bonus')) { h.insertBefore(document.createTextNode(' '), h.firstChild); h.insertBefore(symboleBonus(), h.firstChild); }
       if (!sec.querySelector(':scope > .td-loin-note')) h.insertAdjacentElement('afterend', el('p', { class: 'td-loin-note', text: 'Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille.' }));
+    });
+  };
+  /* La légende du symbole des bonus (T268) : le moteur l'écrit, aucune page n'écrit le symbole. Une page pose
+     <span class="td-legende-bonus"></span> là où la légende doit être (dans « Dans la séance », par exemple) : le moteur
+     y met « Question marquée [symbole] : en plus, pour aller plus loin. ». Un texte déjà écrit « Question marquée ★ »
+     (les cinq feuilles des arbres, 7/12) est lu de même : son « ★ » devient le symbole (la légende reste vraie). */
+  Feuille.prototype.legendesBonus = function () {
+    this.r.querySelectorAll('.td-legende-bonus').forEach(function (s) {
+      if (s.querySelector('.td-symbole-bonus')) return;
+      s.textContent = '';
+      s.appendChild(document.createTextNode(LEGENDE_BONUS[0])); s.appendChild(symboleBonus()); s.appendChild(document.createTextNode(LEGENDE_BONUS[1]));
+    });
+    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, svg, textarea, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [], motif = /(Question marquée[ \u00a0]*)\u2605/;
+    while (w.nextNode()) if (motif.test(w.currentNode.nodeValue)) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      var m;
+      while ((m = motif.exec(n.nodeValue))) {
+        var apres = n.splitText(m.index + m[1].length);      // apres commence par « ★ »
+        apres.nodeValue = apres.nodeValue.slice(1);
+        n.nodeValue = n.nodeValue.replace(/[ \u00a0]*$/, String.fromCharCode(0xA0));
+        n.parentNode.insertBefore(symboleBonus(), apres);
+        n = apres;
+      }
     });
   };
   Feuille.prototype.automatismesFigure = function () {
@@ -2541,7 +2605,7 @@
         var jumelle = p && f.questions.filter(function (x) { return x.s === p; })[0];
         if (jumelle) { rep = rep || f.reponseDe(jumelle); corr = corr || jumelle.correction; }
       }
-      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus', text: '★' }) : null]);
+      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus' }, [symboleBonus()]) : null]);
       if (rep && rep.texte) tete.appendChild(el(rep.code ? 'code' : 'b', { class: 'td-cc-rep', text: rep.texte }));
       var item = el('div', { class: 'td-cc-q' }, [tete]);
       var large = false;
