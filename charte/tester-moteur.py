@@ -39,7 +39,16 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    colonne des numéros inchangée ; data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans
    une colonne (papier) et la case sous la consigne d'un bloc de moins de 420 px (1000, 1100, 1440 px) ; un code large
    qui déborde dans la marge à 1440 px ; à 320 px, ses rangées de suite sans bande ni filet.
+T268 : plus de débord hors du cadre ; un code trop large prend toute la largeur du cadre (td-serre), puis est réduit
+   jusqu'à 10 pt (td-ajuste), et seulement ensuite passe à la suite ; le symbole des bonus (SYMBOLE_BONUS) à côté du
+   numéro, sans rangée plus haute, dans « Pour aller plus loin », la pastille d'écran et la légende posée par le moteur.
 Code de sortie : 0 si tout est conforme.
+
+Relevé des lignes de code qui passent encore à la suite (T268, la liste de ce que les Ateliers raccourcissent) :
+  python3 -I charte/tester-moteur.py --lignes-coupees [page.html …] [--json fichier.json]
+  (sans page : toutes les pages de TD du dépôt) ; à 1440 et 1000 px, page par page : la question, le numéro de la
+  ligne dans son cadre, sa longueur, le nombre de rangées et le début de la ligne ; aussi les cadres qui défilent
+  (code aligné en colonnes, message d'erreur, console). Ce relevé ne fait pas échouer : il informe.
 """
 import functools
 import importlib.util
@@ -360,7 +369,61 @@ def essais_t261(p, base, pages):
         ok((not e) == attendu, f'verifier-td.py : {n_car} caractères sans numéros dans 1/2 {"acceptés" if attendu else "refusés"} ({e[:1]})')
 
 
+RELEVE = r"""() => { const out = [];
+  document.querySelectorAll('pre.td-code, pre.td-erreur').forEach(pre => {
+    if (!pre.getClientRects().length) return;
+    const lh = parseFloat(getComputedStyle(pre).lineHeight), q = pre.closest('.td-q');
+    const t = q && q.querySelector('.td-q-titre .td-q-num');
+    const ou = t ? 'question ' + (t.querySelector('.td-num-ecran') || t).textContent.replace(/[^0-9]/g, '') : (q && q.id ? '#' + q.id : 'hors question');
+    const taille = getComputedStyle(pre).fontSize;
+    let k = 0;
+    pre.querySelectorAll('.td-l').forEach(l => { k++; const c = l.querySelector(':scope > .td-c'); if (!c) return;
+      const h = c.getBoundingClientRect().height;
+      if (h > lh * 1.5) { const n = l.querySelector(':scope > .td-num'); const txt = l.textContent.slice(n ? n.textContent.length : 0).replace(/\s+$/, '');
+        out.push({ ou, ligne: k, longueur: txt.length, rangees: Math.round(h / lh), taille, debut: txt.trim().slice(0, 50), genre: 'suite' }); } });
+    if (pre.scrollWidth > pre.clientWidth + 1 && !pre.querySelector('.td-l > .td-c'))
+      out.push({ ou, ligne: 0, longueur: Math.max(...pre.textContent.split('\n').map(x => x.length)), rangees: 1, taille, debut: pre.textContent.trim().split('\n')[0].slice(0, 50), genre: 'défile' });
+  });
+  return out; }"""
+
+
+def lignes_coupees():
+    """Relevé, page par page, des lignes de code qui passent encore à la suite (ou qui défilent) à 1440 et 1000 px."""
+    import json
+    args = [a for a in sys.argv[1:] if a != '--lignes-coupees']
+    sortie = None
+    if '--json' in args:
+        i = args.index('--json'); sortie = args[i + 1]; del args[i:i + 2]
+    liste = args or [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . | sort") if l.strip()]
+    liste = [os.path.relpath(os.path.abspath(u), RACINE) if os.path.exists(u) else u for u in liste]
+    s = serveur(); base = f'http://127.0.0.1:{s.server_address[1]}'
+    releve = {}
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); p = b.new_page()
+        for w in (1440, 1000):
+            p.set_viewport_size({'width': w, 'height': 900})
+            for u in liste:
+                p.goto(base + '/' + u); p.evaluate('document.fonts.ready'); p.wait_for_timeout(250)
+                for x in p.evaluate(RELEVE):
+                    releve.setdefault(u, []).append(dict(x, largeur=w))
+        b.close()
+    s.shutdown()
+    n = {1440: 0, 1000: 0}
+    for u in sorted(releve):
+        print(u)
+        for x in releve[u]:
+            n[x['largeur']] += 1
+            quoi = f"ligne {x['ligne']}, {x['longueur']} caractères, {x['rangees']} rangées" if x['genre'] == 'suite' else f"défile ({x['longueur']} caractères)"
+            print(f"  {x['largeur']} px · {x['ou']} · {quoi} · {x['taille']} · {x['debut']}")
+    print(f"{len(liste)} pages ; lignes qui passent à la suite ou cadres qui défilent : {n[1440]} à 1440 px, {n[1000]} à 1000 px, sur {len(releve)} pages.")
+    if sortie:
+        json.dump(releve, open(sortie, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return 0
+
+
 def main():
+    if '--lignes-coupees' in sys.argv:
+        return lignes_coupees()
     s = serveur()
     base = f'http://127.0.0.1:{s.server_address[1]}'
     pages = {'demo': base + '/charte/gabarit-td/demonstration.html', 'essais': base + '/charte/essais/moteur.html'}
