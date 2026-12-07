@@ -66,9 +66,9 @@ CAS = [
     (F3, 'q12', None, 'return g + d + [a.valeur]', 'return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]',
      "def suffixe(a):\n    if a is None:\n        return []\n    g = suffixe(a.gauche)\n    d = suffixe(a.droit)\n    @\n",
      'suffixe', A, [1, 4, 3, 9, 8, 5]),
-    (F3, 'q12e', None, 'return g + [a.valeur] + d', 'return infixe(a.gauche) + [a.valeur] + infixe(a.droit)',
-     "def infixe(a):\n    if a is None:\n        return []\n    g = infixe(a.gauche)\n    d = infixe(a.droit)\n    @\n",
-     'infixe', A, [1, 3, 4, 5, 8, 9]),
+    (F3, 'q12e', None, 'return [a.valeur] + g + d', 'return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)',
+     "def prefixe(a):\n    if a is None:\n        return []\n    g = prefixe(a.gauche)\n    d = prefixe(a.droit)\n    @\n",
+     'prefixe', A, [5, 3, 1, 4, 8, 9]),
     (F3, 'q9j', 0, 'g + d', 'evaluer(a.gauche) + evaluer(a.droit)',
      "def evaluer(a):\n    if a.gauche is None:\n        return a.valeur\n    g = evaluer(a.gauche)\n    d = evaluer(a.droit)\n"
      "    if a.valeur == '+':\n        return @\n    return g * d\n",

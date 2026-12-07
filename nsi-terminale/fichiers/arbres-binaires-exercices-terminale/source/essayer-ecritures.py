@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Essais réels dans le navigateur (Chromium, Playwright) des questions changées par T269 : chaque écriture juste est
+acceptée, chaque réponse fausse refusée, et les retours et coups de pouce lus ne donnent pas la réponse d'une autre
+question (on cherche dans leur texte des réponses interdites, données pour chaque question).
+
+Usage : python3 -I source/essayer-ecritures.py   (depuis le dossier du TD ou d'ailleurs ; un serveur local est lancé)
+Sortie : une ligne par essai ; code de retour 1 si un essai échoue.
+"""
+import functools, http.server, os, sys, threading
+from playwright.sync_api import sync_playwright
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+TD = os.path.dirname(ICI)
+RACINE = os.path.abspath(os.path.join(TD, '..', '..', '..'))
+CHEMIN = os.path.relpath(TD, RACINE).replace(os.sep, '/')
+echecs = []
+
+# Les écritures de « l'enfant de quel nœud » (T269, T2) : celles d'un·e élève, le nœud N et le côté S (gauche ou droit).
+def enfant(n, s):
+    a = 'à gauche' if s == 'gauche' else 'à droite'
+    return [f'{n}', f'de {n}', f'le nœud {n}', f'noeud {n}', f'nœud {n}', f'du nœud {n}', f'la clé {n}', f'clé {n}',
+            f'enfant de {n}', f"l'enfant de {n}", f'fils de {n}', f'le fils de {n}', f'fille de {n}',
+            f'enfant {s} de {n}', f"l'enfant {s} de {n}", f'enfant {s} du nœud {n}', f"l'enfant {s} du noeud {n}",
+            f'fils {s} de {n}', f'le fils {s} de {n}', f'fils {s} du nœud {n}', f'{a} de {n}', f'{a} du {n}',
+            f'{a} du nœud {n}', f'{s} de {n}', f'{n}, {a}', f'{n} {a}', f'{n} ({a})', f'{n}, enfant {s}',
+            f'{n} (enfant {s})', f'{n}, fils {s}', f"c'est l'enfant {s} de {n}", f"il devient l'enfant {s} de {n}",
+            f"elle devient l'enfant {s} de {n}", f'sous {n}', f'sous {n}, {a}', f'Enfant {s.capitalize()} de {n}.',
+            f'{n} à {s}', f'le {n}']
+
+
+def fausses_enfant(n, autre_n, s):
+    t = 'droit' if s == 'gauche' else 'gauche'
+    at = 'à droite' if s == 'gauche' else 'à gauche'
+    return [f'{autre_n}', f'enfant {s} de {autre_n}', f'enfant {t} de {n}', f'fils {t} de {n}', f'{at} de {n}',
+            f'{n}, {at}', f'{n} ({at})', f'{n}{n}', f'nœud {autre_n}', f'{n} et {autre_n}']
+
+
+# (page, question, type, justes, fausses, interdits dans ce que lit l'élève après une réponse fausse)
+CAS = [
+    # feuille 3
+    ('arbre/feuille-3.html', 'q12', 'courte',
+     ['return g + d + [a.valeur]', 'return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]', 'return (g + d + [a.valeur])'],
+     ['return g + d + a.valeur', 'return d + g + [a.valeur]', 'return [a.valeur] + g + d', 'g + d + [a.valeur]'], []),
+    ('arbre/feuille-3.html', 'q13c', 'courte', ['7 9 3 5 4 1', '7, 9, 3, 5, 4, 1', '[7, 9, 3, 5, 4, 1]'],
+     ['7 3 9 1 5 4', '7 3 1 5 4 9', '7 9 5 4 3 1', '7 9 3 1 5 4'], ['7 9 3 5 4 1', 'n.gauche']),
+    ('arbre/feuille-3.html', 'q13b', 'qcu', ['Les nœuds sortent dans l'], ["On évite ainsi", 'La file range', 'La file permet'],
+     ['dernier entré sort', 'dernier ajouté', 'pile']),
+    ('arbre/feuille-3.html', 'q12e', 'erreur', [(6, 'return [a.valeur] + g + d'), (6, 'return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)')],
+     [(6, 'return a.valeur + g + d'), (3, 'return []'), (6, 'return g + [a.valeur] + d')], []),
+    ('arbre/feuille-3.html', 'q5', 'courte', ['13', '13 appels'], ['6', '7', '12'], []),
+]
+
+
+def serveur():
+    class Silencieux(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencieux, directory=RACINE))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s
+
+
+def ok(cond, quoi):
+    print(('  ok    ' if cond else '  ÉCHEC ') + quoi)
+    if not cond:
+        echecs.append(quoi)
+
+
+def poser(p, qid, genre, v):
+    if genre == 'courte':
+        p.fill(f'#{qid} input.td-champ', v)
+    elif genre == 'qcu':
+        n = p.evaluate("""([q, t]) => { const net = x => x.replace(/\\s+/g, ' ');
+            for (const i of document.querySelectorAll('#' + q + ' input[type=radio], #' + q + ' input[type=checkbox]')) {
+              const l = i.closest('label, li') || i.parentElement;
+              if (net(l.textContent).includes(net(t))) { i.click(); return 1; } } return 0; }""", [qid, v])
+        ok(n == 1, f'option « {v} » trouvée')
+    elif genre == 'erreur':
+        ligne, texte = v
+        p.locator(f'#{qid} input[type=radio]').nth(ligne - 1).check(force=True)
+        p.fill(f'#{qid} input.td-champ', texte)
+    if p.is_visible(f'#{qid} .td-actions .td-principal'):
+        p.click(f'#{qid} .td-actions .td-principal')
+    else:                                           # une rangée d'un tableau d'automatismes : Entrée
+        p.press(f'#{qid} input.td-champ', 'Enter')
+    return p.evaluate(f"document.getElementById('{qid}').classList.contains('td-est-juste')")
+
+
+def lu_apres_erreur(p, qid):
+    """après un essai faux : chaque clic sur « Un coup de pouce » (retour ciblé, puis coups de pouce un par un)"""
+    textes = []
+    for _ in range(4):
+        b = p.locator(f'#{qid} .td-actions button:has-text("coup de pouce")')
+        if not b.count() or not b.first.is_visible():
+            break
+        b.first.click()
+        textes.append(p.evaluate(f"""(() => {{ const s = document.getElementById('{qid}');
+            return [...s.querySelectorAll('.td-retour-zone, .td-aide')].filter(e => e.offsetParent).map(e => e.innerText).join(' | '); }})()"""))
+    return ' | '.join(textes)
+
+
+def main():
+    s = serveur()
+    base = f'http://127.0.0.1:{s.server_address[1]}/{CHEMIN}/'
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        p = b.new_context(viewport={'width': 1280, 'height': 900}).new_page()
+        erreurs_js = []
+        p.on('pageerror', lambda e: erreurs_js.append(str(e)))
+        for page, qid, genre, justes, fausses, interdits in CAS:
+            print(f'{page} #{qid}')
+            for v in justes:
+                p.goto(base + page); p.evaluate('localStorage.clear()'); p.goto(base + page)
+                ok(poser(p, qid, genre, v), f'accepte « {v} »')
+            for v in fausses:
+                p.goto(base + page); p.evaluate('localStorage.clear()'); p.goto(base + page)
+                juste = poser(p, qid, genre, v)
+                ok(not juste, f'refuse « {v} »')
+                lu = lu_apres_erreur(p, qid)
+                print('        lu : ' + ' '.join(lu.split())[:240])
+                for x in interdits:
+                    ok(x.lower() not in lu.lower(), f'après « {v} », rien ne dit « {x} »')
+        ok(not erreurs_js, 'aucune erreur JavaScript' + (f' : {erreurs_js[:2]}' if erreurs_js else ''))
+        b.close()
+    s.shutdown()
+    print(f'{len(echecs)} échec(s).')
+    sys.exit(1 if echecs else 0)
+
+
+if __name__ == '__main__':
+    main()
