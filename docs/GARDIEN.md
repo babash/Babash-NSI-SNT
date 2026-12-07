@@ -132,7 +132,20 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   `pages_depot.py --contrastes` mesure à 1:1 le numéro blanc d'une pastille de question, et parfois le texte d'un
   bouton « Vérifier », avant comme après une branche, alors que les pixels de la capture donnent 18,9:1 (chiffre
   blanc sur pastille presque noire, feuille 1 des arbres, 3/12) : un numéro ou un bouton nouveau y est donc signalé
-  comme nouveau, et on le regarde sur la capture.
+  comme nouveau, et on le regarde sur la capture. Deux branches d'une même ressource qui touchent ses scripts de
+  contrôle (T267 : les feuilles 2 et 3 des arbres, puis les feuilles ABR) : la seconde se fusionne sur le `main` qui
+  contient déjà la première ; un conflit fait de deux blocs juxtaposés (deux contrôles du pas vertical dans
+  `dessiner-arbres.py`) se résout en gardant les deux, puis on rejoue les scripts (aucune page ne doit changer) ; un
+  nombre que le LISEZMOI de la ressource donne pour un script (« `verifier.py` recalcule 275 réponses ») se refait sur
+  la fusion, car aucune des deux branches ne compte les ajouts de l'autre. Pour trouver une réponse imprimée ailleurs sur la
+  même feuille (C21), on cherche la première réponse acceptée de chaque question courte et de chaque case dans le texte
+  du PDF vierge (`pdftotext`) ; chaque occurrence se relit : un « À retenir » peut la contenir sans la donner, une
+  consigne non (T267 : la consigne de la question 90 de la feuille 3 donne les deux cases de la question 81).
+  `impression.py` (étape 6 de `controler.py`) imprime sans l'événement `beforeprint` : sur une page de TD, l'éditeur
+  d'une question « Écris le programme » dont le code de départ n'est pas imprimé (`data-depart-papier="non"`) reste
+  alors en place, invisible, et peut y être dit « trop large » (T267 : feuille ABR 2, question 71, `pre.td-ed-rendu`,
+  20 px de trop à 1200 px) ; avec `beforeprint`, comme à l'impression réelle, plus rien ne dépasse, et
+  `imprimer-td.py` (rien hors de la page) fait foi.
   `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
