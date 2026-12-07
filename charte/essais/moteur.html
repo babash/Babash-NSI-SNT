@@ -234,11 +234,53 @@ d = 4</pre>
   </div>
   <p id="m13">Une phrase « entre guillemets » : avec ses deux-points, et sa question ?</p>
   <p>Le mot <span class="td-insecable" id="m14">ci-contre</span> ne se coupe pas.</p>
+  <h2 class="td-partie">Remplir la page, suites (T265)</h2>
+  <!-- une courte à la ligne pleine (data-largeur-papier="pleine") : ni rangée, ni tableau, même suivie d'une autre courte -->
+  <section class="td-q" data-type="courte" id="m16" data-reponse="4">
+    <p class="td-consigne">Combien de feuilles a l'arbre ?</p>
+    <div class="td-correction"><p>4.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="m15" data-largeur-papier="pleine" data-reponse="2">
+    <p class="td-consigne">Et combien de nœuds internes ?</p>
+    <div class="td-correction"><p>2.</p></div>
+  </section>
+  <!-- une ligne de code longue (97 caractères, au 2e niveau ; à l'écran seulement, sur papier elle serait coupée) : à 1440 px,
+       le cadre déborde dans la marge ; à 320 px, la ligne passe à la ligne, et ses rangées de suite n'ont ni bande ni filet -->
+  <div data-support="ecran">
+  <pre class="td-code" id="m17">
+def chercher(arbre, cle):
+    if arbre is not None:
+        return (cle == arbre.valeur or chercher(arbre.gauche, cle) or chercher(arbre.droit, cle))
+    return False</pre>
+  </div>
+  <!-- un bloc d'automatismes qui porte sa figure, dans une colonne : la figure à côté, sur papier ; à l'écran, un bloc
+       étroit met la case sous la consigne -->
+  <div class="td-cote-a-cote" data-proportions="1/3" id="m18">
+    <div class="td-col"><p>Un paragraphe dans la première colonne, pour que le bloc d'automatismes soit dans une colonne étroite.</p></div>
+    <div class="td-col">
+      <div class="td-automatismes" id="m19">
+        <svg viewBox="0 0 60 40" width="60" height="40" role="img" aria-label="Un rond."><title>Un rond.</title><circle cx="30" cy="20" r="15" fill="none" stroke="currentColor"/></svg>
+        <section class="td-q" data-type="courte" id="m20" data-reponse="1">
+          <p class="td-consigne">Combien de ronds dans le dessin ci-contre ?</p>
+          <div class="td-correction"><p>1.</p></div>
+        </section>
+        <section class="td-q" data-type="courte" id="m21" data-reponse="0">
+          <p class="td-consigne">Et de carrés ?</p>
+          <div class="td-correction"><p>0.</p></div>
+        </section>
+      </div>
+    </div>
+  </div>
   <section class="td-aller-plus-loin">
     <h2 class="td-partie">Pour aller plus loin</h2>
     <section class="td-q" data-type="courte" id="b1" data-reponse="7">
       <p class="td-consigne">Combien de nœuds au plus dans un arbre binaire de hauteur 2 (comptée en arêtes) ?</p>
       <div class="td-correction"><p>1 + 2 + 4 = <b>7</b>.</p></div>
+    </section>
+    <!-- (T265 : deux courtes de suite, un tableau sans « ★ bonus » : le titre de la partie le dit déjà) -->
+    <section class="td-q" data-type="courte" id="b2" data-reponse="3">
+      <p class="td-consigne">Et au moins ?</p>
+      <div class="td-correction"><p>Une seule branche : <b>3</b>.</p></div>
     </section>
   </section>
   <footer class="td-pied">
