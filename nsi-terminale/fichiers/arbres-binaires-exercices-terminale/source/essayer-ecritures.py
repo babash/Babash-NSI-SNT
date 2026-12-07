@@ -25,7 +25,7 @@ def enfant(n, s):
             f'{a} du nœud {n}', f'{s} de {n}', f'{n}, {a}', f'{n} {a}', f'{n} ({a})', f'{n}, enfant {s}',
             f'{n} (enfant {s})', f'{n}, fils {s}', f"c'est l'enfant {s} de {n}", f"il devient l'enfant {s} de {n}",
             f"elle devient l'enfant {s} de {n}", f'sous {n}', f'sous {n}, {a}', f'Enfant {s.capitalize()} de {n}.',
-            f'{n} à {s}', f'le {n}']
+            f'{n} {s}', f'le {n}', f'Nœud {n}, {a}']
 
 
 def fausses_enfant(n, autre_n, s):
@@ -48,6 +48,24 @@ CAS = [
     ('arbre/feuille-3.html', 'q12e', 'erreur', [(6, 'return [a.valeur] + g + d'), (6, 'return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)')],
      [(6, 'return a.valeur + g + d'), (3, 'return []'), (6, 'return g + [a.valeur] + d')], []),
     ('arbre/feuille-3.html', 'q5', 'courte', ['13', '13 appels'], ['6', '7', '12'], []),
+    # ABR 1 : « de quel nœud devient-il l'enfant » (T2), et les retours qui donnaient une autre réponse (T3)
+    ('abr/index.html', 'q5b', 'courte', enfant('25', 'gauche'), fausses_enfant('25', '27', 'gauche'), []),
+    ('abr/index.html', 'q9d', 'courte', enfant('15', 'droit'), fausses_enfant('15', '18', 'droit'), []),
+    ('abr/index.html', 'qi2', 'courte', enfant('25', 'gauche'), fausses_enfant('25', '20', 'gauche'), []),
+    ('abr/index.html', 'qp2', 'courte', enfant('Ibrahim', 'droit') + ["d'Ibrahim", "l'enfant droit d'Ibrahim", "fils droit d'Ibrahim",
+     "le fils d'Ibrahim", "à droite d'Ibrahim", 'ibrahim', 'IBRAHIM'], fausses_enfant('Ibrahim', 'Faïza', 'droit') + ["enfant gauche d'Ibrahim"], []),
+    ('abr/index.html', 'q32b', 'courte', enfant('50', 'droit'), fausses_enfant('50', '71', 'droit'), []),
+    ('abr/index.html', 'q8b', 'qcu', ["C'est un ABR : pour chaque nœud, les clés"],
+     ["C'est un ABR : pour chaque nœud, son enfant", 'Ce n\'est pas un ABR : 7', 'Ce n\'est pas un ABR : son parcours'],
+     ['arbre C', "l'arbre B", 'Arbre C']),
+    ('abr/index.html', 'q33', 'courte', ['5 7 50', '5, 7 et 50'], ['5 7 71', '5 50'], ['(50)']),
+    ('abr/index.html', 'q16f', 'courte', ['10 20 30 40 50 60 70', '70 60 50 40 30 20 10'], ['40 20 60 10 30 50 70', '10 20 30 40 50 70 60 x'],
+     ['hauteur 2', 'de hauteur 2']),
+    ('abr/index.html', 'q16d', 'courte', ['3', '3 comparaisons'], ['2', '4'], ["2, c'est la hauteur", 'hauteur 2']),
+    # ABR 2 : les retours des 63 et 67 ne donnent plus les réponses des 55 et 68 (T3)
+    ('abr/feuille-2.html', 'q10b', 'courte', ['7', '7 appels', 'sept'], ['3', '6', '8'], ['12, 5, 18', 'vrai dans']),
+    ('abr/feuille-2.html', 'q10d', 'courte', ['13', '13 appels'], ['4', '6', '7'], ["4, c'est", 'rechercher']),
+    ('abr/feuille-2.html', 'q7', 'courte', ['4', '4 appels'], ['3', '6'], ['13']),
 ]
 
 
