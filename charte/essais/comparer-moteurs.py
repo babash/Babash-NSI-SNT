@@ -3,6 +3,7 @@
 
 Usage (à la racine du dépôt) :
   python3 -I charte/essais/comparer-moteurs.py [--ref origin/main] [--ecran] [--sortie fichier.jsonl] [page.html …]
+  python3 -I charte/essais/comparer-moteurs.py --resume --sortie fichier.jsonl   (le résumé seul, sans rien rendre)
 
 Les pages de TD de la copie de travail (toutes, sans argument) sont rendues deux fois : avec le moteur de REF
 (assets/td-en-ligne.js et .css lus par « git show REF:… », les pages restant celles de la copie) et avec le moteur de
@@ -132,6 +133,14 @@ def causes_source(chemin):
                 modele += 1
     if modele:
         c['réponse modèle = la première'] = modele
+    # T268 : dans un code à trous imprimé, 6,2 mm seulement pour les lignes à case (sauf data-trous-lignes="toutes")
+    trous = 0
+    if 'data-trous-lignes="toutes"' not in t:
+        for m in re.finditer(r'<section class="td-q"[^>]*data-type="trous"[^>]*>.*?<pre class="td-code[^"]*"[^>]*>(.*?)</pre>', t, flags=re.S):
+            if 'data-support="ecran"' not in m.group(0)[:300] and any('[[' not in l for l in m.group(1).strip('\n').split('\n') if l.strip()):
+                trous += 1
+    if trous:
+        c['code à trous : lignes sans case plus basses'] = trous
     corps = re.sub(r'<(pre|code|script|style|svg|textarea)\b.*?</\1>', '', t, flags=re.S)
     corps = re.sub(r'<[^>]+>', '', corps)
     insec = len(re.findall(r'[ \t\n\r]+[?!:;»]|«[ \t\n\r]+', corps))
@@ -156,13 +165,26 @@ def pdf_publie(pg):
     if not trouve:
         d, b = os.path.split(pg)
         base = re.sub(r'-\d+$', '', b[:-5]) if b != 'index.html' and not b.startswith('feuille') else os.path.basename(d)
-        for cand in (os.path.join(d, base + '.pdf'), os.path.join(os.path.dirname(d), base + '.pdf')):
+        n = '1' if b == 'index.html' else (re.findall(r'-(\d+)\.html$', b) or ['1'])[0]
+        for cand in (os.path.join(d, base + '.pdf'), os.path.join(os.path.dirname(d), base + '.pdf'),
+                     os.path.join(d, os.path.basename(d) + '-' + n + '.pdf')):
             if os.path.exists(os.path.join(RACINE, cand)):
                 trouve.add(cand)
     return sorted(trouve)
 
 
 def main():
+    if '--resume' in sys.argv:          # le résumé seul, d'après --sortie (sans rien rendre ; causes de la source recalculées)
+        fait = {}
+        for l in open(SORTIE, encoding='utf-8'):
+            x = json.loads(l)
+            if 'pa' in x and os.path.exists(os.path.join(RACINE, x['page'])):
+                x['causes'] = dict({k: v for k, v in (x.get('causes') or {}).items() if k not in ('réponse modèle = la première', 'espaces insécables')},
+                                   **causes_source(x['page']))
+                x['publie'] = pdf_publie(x['page'])
+            fait[x['page']] = x
+        resume(fait, list(fait))
+        return 0
     pages = PAGES or sorted(l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . ")
                             if l.strip() and 'modele.html' not in l)
     pages = [os.path.relpath(os.path.abspath(p), RACINE) if os.path.exists(p) else p for p in pages]

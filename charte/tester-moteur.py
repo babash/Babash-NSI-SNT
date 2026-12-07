@@ -278,6 +278,10 @@ def essais_t261(p, base, pages):
     ok(r['cases'] == [12, 40], f'data-trous-papier="reponse" : chaque case à la place de sa réponse modèle (12 et 40 mm attendus : {r["cases"]})')
     ok(r['consigne'] == 'Complète la fonction dans les cases.', f'data-consigne-papier : la consigne papier imprimée (« {r["consigne"]} »)')
     ok(r['cote'], 'data-ecran="pile" : côte à côte sur papier')
+    r = p.evaluate("""() => { const q = document.getElementById('t1'); q.setAttribute('data-trous-lignes', 'toutes');
+        const v = [...q.querySelectorAll('pre.td-code .td-l')].map(l => Math.round(l.getBoundingClientRect().height * 25.4 / 96 * 10) / 10);
+        q.removeAttribute('data-trous-lignes'); return v; }""")
+    ok(all(5.9 <= x <= 6.6 for x in r), f'data-trous-lignes="toutes" : l\'ancien rendu, 6,2 mm pour toutes les lignes ({r})')
     # 11g. data-erreur="dessous" : le code à la largeur de ses lignes, la zone de réponse prend le reste
     r = p.evaluate("""() => { const b = s => document.querySelector('#r2 > ' + s).getBoundingClientRect(), q = document.getElementById('r2').getBoundingClientRect();
         return { code: b('pre.td-code').width / q.width, rep: b('.td-reponse').width / q.width }; }""")

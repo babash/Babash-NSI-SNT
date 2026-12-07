@@ -634,8 +634,12 @@ textarea.td-libre { width: 100%; resize: vertical; }
      gardent la hauteur d'un code ordinaire (T268, pilote C22 de l'Atelier T270 : 11 à 14 mm gagnés sur une feuille) */
   /* data-trous-papier="reponse" (T268, C22) : chaque case à la place de sa réponse modèle écrite à la main */
   .td input.td-trou[style*="--td-trou-papier"] { width: var(--td-trou-papier) !important; min-width: 0; }
-  .td pre.td-code-trous .td-l:has(.td-trou) { min-height: 6.2mm; line-height: 6.2mm; }
-  .td pre.td-code-trous .td-l:has(.td-trou) > :is(.td-ind, .td-num) { height: 6.2mm; vertical-align: top; }
+  .td pre.td-code-trous .td-l:has(.td-trou), [data-trous-lignes="toutes"] pre.td-code-trous .td-l { min-height: 6.2mm; line-height: 6.2mm; }
+  .td pre.td-code-trous .td-l:has(.td-trou) > :is(.td-ind, .td-num),
+  [data-trous-lignes="toutes"] pre.td-code-trous .td-l > :is(.td-ind, .td-num) { height: 6.2mm; vertical-align: top; }
+  /* data-trous-lignes="toutes" (sur la question ou <main>) : l'ancien rendu, 6,2 mm pour toutes les lignes ; seulement pour
+     garder le nombre de pages d'une feuille publiée en attendant sa recomposition (T268 : quatre feuilles passeraient de
+     4 à 3 pages) ; jamais pour remplir une page */
   input.td-champ { min-height: 6mm; padding: 0 1mm; }
   .td-ligne-champ { margin: .6mm 0; }
   /* lignes à remplir : autant que data-lignes (sinon, que de lignes attendues), 7 mm chacune */
