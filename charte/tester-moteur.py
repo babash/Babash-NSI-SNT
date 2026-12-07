@@ -233,7 +233,7 @@ def essais_t261(p, base, pages):
     ok(abs(r[0][0] - r[1][0]) < 1 and r[1][1] > r[0][1], f'm8 (imprimé) : les deux dessins côte à côte ({r})')
     # 11e. data-compact : un interligne serré pour de bon
     r = p.evaluate("""() => ['m9', 'm10'].map(i => document.getElementById(i).getBoundingClientRect().height)""")
-    ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court ({r[0]:.0f} px contre {r[1]:.0f} px)')
+    ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court de {round(100 * (1 - r[0] / r[1]))} % ({r[0]:.0f} px contre {r[1]:.0f} px)')
     # 11f. (T265) une question bonus du tronc, dans un tableau : « ★ bonus » en toutes lettres en tête de sa consigne, sur sa
     # première ligne ; la colonne des numéros garde sa largeur ; rien dans un tableau de « Pour aller plus loin »
     r = p.evaluate("""() => { const mm = 25.4 / 96; return [...document.querySelectorAll('table.td-groupe')].map(t => ({
@@ -298,7 +298,12 @@ def essais_t261(p, base, pages):
         return { deborde: pre.classList.contains('td-deborde'), droite: innerWidth - pre.getBoundingClientRect().right,
                  suites: [...pre.querySelectorAll('.td-l > .td-c')].filter(c => c.getBoundingClientRect().height > lh * 1.5).length,
                  defile: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
-    ok(r['deborde'] and r['suites'] == 0 and r['droite'] >= 31 and r['defile'] <= 0, f'm17 à 1440 px : le code de 80 caractères déborde dans la marge, sans passer à la ligne ({r})')
+    ok(r['deborde'] and r['suites'] == 0 and r['droite'] >= 31 and r['defile'] <= 0, f'm17 à 1440 px : le code de 97 caractères déborde dans la marge, sans passer à la ligne ({r})')
+    # (imprimée depuis une fenêtre de 1440 px, sans changement de taille : la règle est d'écran seulement, aucune marge négative)
+    p.emulate_media(media='print'); p.wait_for_timeout(100)
+    r = p.evaluate("""() => { const pre = document.getElementById('m17'); return [pre.classList.contains('td-deborde'), getComputedStyle(pre).marginRight]; }""")
+    p.emulate_media(media='screen')
+    ok(r[1] == '0px', f'm17 imprimé depuis 1440 px : aucune marge négative sur papier ({r})')
     # (le bloc d'automatismes : moins de 420 px, la case sous la consigne ; 420 px et plus, sur sa rangée, la consigne à 170 px au moins)
     for w in (1000, 1100, 1440):
         p.set_viewport_size({'width': w, 'height': 900}); p.wait_for_timeout(300)

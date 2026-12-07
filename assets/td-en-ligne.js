@@ -1897,7 +1897,7 @@
     var r = this.r, minuterie = null;
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
-        p.classList.remove('td-ajuste', 'td-deborde'); p.style.removeProperty('--td-reduc'); p.style.removeProperty('margin-right');
+        p.classList.remove('td-ajuste', 'td-deborde'); p.style.removeProperty('--td-reduc'); p.style.removeProperty('--td-deborde');
         if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
         // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne) : un code qui ne
         // dépasse que de 8 % au plus est un peu réduit plutôt que coupé
@@ -1912,7 +1912,8 @@
           // à sa taille (avant : ses lignes passaient à la ligne, avec « → », même à 1440 px) ; s'il n'y a pas la place
           // (32 px gardés au bord de la fenêtre), il passe à la ligne comme avant
           var place = window.innerWidth - p.getBoundingClientRect().right - 32;
-          if (sw - w + 2 <= place) { p.style.marginRight = -(sw - w + 2) + 'px'; p.classList.add('td-deborde'); }
+          // (une variable, appliquée par une règle d'écran seulement : imprimée, la page n'en garde rien)
+          if (sw - w + 2 <= place) { p.style.setProperty('--td-deborde', (sw - w + 2) + 'px'); p.classList.add('td-deborde'); }
         }
       });
       // une case et le mot qui la touche : gardés ensemble seulement s'ils tiennent sur une rangée (sinon, coupure entre eux)

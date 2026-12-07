@@ -45,7 +45,9 @@ Le script :
    moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5) ;
 8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 » ; T250, C20 « une page dense partout ») avec
    charte/mesurer-blancs.py, sur un PDF de contrôle identique où les lignes, les cases et les cadres à remplir sont
-   grisés (la place pour répondre n'est pas un blanc) : le blanc en bas de chaque page (dernière comprise), la densité
+   grisés (la place pour répondre n'est pas un blanc), ainsi que la boîte des dessins (T261) et les cadres de code, de
+   console ou d'erreur à la largeur de leur contenu (T265 : le blanc à droite de leurs lignes courtes est la forme du
+   code ; un cadre plus large que son contenu n'est pas grisé) : le blanc en bas de chaque page (dernière comprise), la densité
    de chaque page (alerte sous 80 %) et les TROUS à l'intérieur des pages (15 × 13 mm à côté d'un bloc ou sous une
    colonne courte, 8 mm de haut entre deux blocs, 40 mm de large ou 1000 mm² dans un cadre trop large ; seuils et
    calibrage : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 02/12 ») ; « Attention : blanc » pour chacun, avec la

@@ -35,7 +35,7 @@ Ajouts du 21/11 (mêmes attributs que le moteur) :
 Mise en page déclarée (T140) : td-cote-a-cote (deux div.td-col), data-proportions, data-colonnes,
 data-genre des encadrés, data-saut, section.td-exercice et son titre sont bien écrits ; et, dans une
 colonne, chaque ligne de code tient sur papier (la largeur de la colonne, à 10 pt).
-T261 : data-largeur-papier (« pleine » sur une figure, « contenu » sur une colonne, un cadre de code ou une console),
+T261 : data-largeur-papier (« pleine » sur une figure ou, T265, une question courte ; « contenu » sur une colonne, un cadre de code ou une console),
 une colonne à la largeur de son contenu comptée comme le moteur (largeur_contenu_mm), data-disposition="ligne" sur
 une figure, et cinq blocs au plus entre la consigne et la réponse de la zone que data-equilibre fait grandir.
 
