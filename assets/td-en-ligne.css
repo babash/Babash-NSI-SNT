@@ -921,7 +921,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-code:not(.td-aligne) .td-l > .td-num, .td pre.td-code:not(.td-aligne) .td-l > .td-ind { flex: none; height: auto; min-height: calc(var(--td-interligne-code) * 1em); }
   /* T265 : les bandes et filets d'indentation s'arrêtent à la première rangée de la ligne : sur les rangées de suite
      (une ligne passée à la ligne), ni bande grise ni filet, qu'on aurait pris pour un niveau de plus ; « → » marque la suite */
-  .td pre.td-code:not(.td-aligne) .td-l > .td-ind { align-self: flex-start; height: calc(var(--td-interligne-code) * 1em); }
+  .td pre.td-code:not(.td-aligne) .td-l:has(> .td-c) > .td-ind { align-self: flex-start; height: calc(var(--td-interligne-code) * 1em); }
   .td pre.td-code:not(.td-aligne) .td-l > .td-c { flex: 1 1 0; min-width: 0; white-space: pre-wrap; overflow-wrap: normal; word-break: normal;
     padding-left: 6ch; text-indent: -6ch; }
   .td pre.td-code:not(.td-aligne) .td-c > * { text-indent: 0; }

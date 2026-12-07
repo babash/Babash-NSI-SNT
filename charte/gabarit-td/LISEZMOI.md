@@ -6,17 +6,17 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
-## Nouveautés du 03/12 (T261) : ce qui empêchait de remplir les pages de code
+## Nouveautés du 07/12 (T261, T265) : ce qui empêchait de remplir les pages de code
 
-Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessins montent à 85-90 %, les pages de code plafonnent à 69-75 %. Ce qu'ils ont signalé, vérifié puis levé dans le moteur et les outils. Essais : `charte/tester-moteur.py`, essai 11 (page `charte/essais/moteur.html`, partie « Remplir la page (T261) »), et `charte/tester-outils.py`.
+Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessins montent à 85-90 %, les pages de code plafonnent à 69-78 %. Ce qu'ils ont signalé, vérifié puis levé dans le moteur et les outils (T261, repris et fini en T265). Essais : `charte/tester-moteur.py`, essai 11 (page `charte/essais/moteur.html`, parties « Remplir la page (T261) » et « Remplir la page, suites (T265) »), et `charte/tester-outils.py`, essais 10 et 11.
 
 ### Le mode d'emploi en cinq lignes
 
 1. Un code, une console ou un dessin plus étroit que sa colonne : `data-largeur-papier="contenu"` sur **sa** colonne (`div.td-col`) ; elle prend la largeur du cadre, l'autre colonne prend le reste. Sur un `pre` seul : le cadre s'arrête à sa plus longue ligne.
-2. Puis **remplir** la place gagnée : la figure à côté de son exemple (un côte à côte imbriqué), une question courte à côté de son code. Un cadre plus étroit ne remplit rien à lui seul.
-3. Plusieurs petits dessins : `data-disposition="ligne"` sur leur `figure.td-schema` (côte à côte, centrés).
-4. La réponse attendue **en premier** dans `data-reponse` : elle donne la place pour écrire.
-5. Rien à écrire pour « ? » ou « : » seuls à la ligne, ni pour le « ★ » des tableaux : le moteur s'en charge ; « ci-contre » : `<span class="td-insecable">ci-contre</span>`.
+2. Puis **remplir** la place gagnée : la figure à côté de son exemple (un côte à côte imbriqué, avec ses `data-proportions` écrites), une question courte à côté de son code. Un cadre plus étroit ne remplit rien à lui seul.
+3. Plusieurs petits dessins : `data-disposition="ligne"` sur leur `figure.td-schema`. Une courte dont la ligne doit prendre toute sa colonne : `data-largeur-papier="pleine"` sur la question.
+4. La réponse attendue **en premier** dans `data-reponse` : elle seule donne la place pour écrire (les variantes acceptées n'y changent rien).
+5. Rien à écrire pour « ? » ou « : » seuls à la ligne, ni pour « ★ bonus » dans un tableau : le moteur s'en charge ; « ci-contre » : `<span class="td-insecable">ci-contre</span>`.
 
 ### Une colonne, un cadre à la largeur de leur contenu
 
@@ -31,67 +31,99 @@ Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessin
 
 - **Sur papier seulement** : l'écran garde `data-proportions` (à 1000 px et plus) et sa colonne unique en dessous.
 - **Ce qui compte** dans la colonne : ses cadres de code (et de code à trous, de code de départ), ses consoles, ses messages d'erreur, ses dessins (`svg` dont `width` est un nombre de px) et ses cadres à dessiner (`data-largeur` en mm), ce qui s'imprime seulement (ni correction, ni sortie attendue, ni bloc d'écran, ni choix). Le plus large donne la largeur, plus 1 mm, arrondie au mm ; 30 mm au moins ; l'autre colonne garde 50 mm au moins (40 % de la place dans un côte à côte imbriqué). Une colonne où rien n'a de largeur connue est refusée par `verifier-td.py`.
-- **La même largeur partout** : elle est **calculée** à partir du texte (pas mesurée à l'écran), par la même règle dans le moteur (`assets/td-en-ligne.js`, `largeurContenuMm`) et dans `verifier-td.py` (`largeur_contenu_mm`) : 2,117 mm par caractère de code, le cadre (14,3 mm avec les numéros de ligne, 7 mm sans, 6 mm pour une console), chaque case d'un code à trous (sa largeur en caractères, 12 mm au moins, plus 1,2 mm), le filet de chaque niveau d'indentation. Le moteur s'en sert pour la place des réponses, `verifier-td.py` pour la longueur des lignes de l'autre colonne, et l'impression pour la grille. Essais : sur les 132 pages de TD du dépôt, les 953 cadres et dessins ont la même largeur dans le moteur et dans `verifier-td.py` ; comparée à la largeur imprimée (le cadre à `max-content`), la largeur calculée n'est jamais plus petite de plus de 0,3 mm, sauf un code à trous à commentaires alignés (2 mm de jeu ajoutés) ; et, sur la page d'essai, les colonnes imprimées ont la largeur calculée, à 0,3 mm près, sans ligne coupée.
-- **Refusé** par `verifier-td.py` : `contenu` sur les deux colonnes, avec `data-proportions-papier` sur le même côte à côte, ou sur une colonne sans rien de largeur connue ; `data-largeur-papier` ailleurs que sur une figure (`pleine`), une colonne, un `pre.td-code` ou une console (`contenu`).
-- **Ce qui ne change pas** : une page sans l'attribut. L'ancien « auto » (la grille qui mesurait seule son contenu) reste écarté : l'outil et le moteur ne pouvaient pas savoir sa largeur.
+- **La même largeur partout** : elle est **calculée** à partir du texte (pas mesurée à l'écran), par la même règle dans le moteur (`assets/td-en-ligne.js`, `largeurContenuMm`) et dans `verifier-td.py` (`largeur_contenu_mm`) : 2,117 mm par caractère de code, le cadre (14,3 mm avec les numéros de ligne, 7 mm sans, 6 mm pour une console), chaque case d'un code à trous (sa largeur en caractères, 12 mm au moins, plus 1,2 mm), le filet de chaque niveau d'indentation. Le moteur s'en sert pour la place des réponses, `verifier-td.py` pour la longueur des lignes de l'autre colonne, et l'impression pour la grille. Essais (`tester-moteur.py`, essai 11) : sur 132 pages de TD du dépôt, les 957 cadres et dessins ont la même largeur dans le moteur et dans `verifier-td.py` ; sur la page d'essai, les colonnes imprimées ont la largeur calculée, à 0,3 mm près, sans ligne coupée.
+- **Refusé** par `verifier-td.py` : `contenu` sur les deux colonnes, avec `data-proportions-papier` sur le même côte à côte, ou sur une colonne sans rien de largeur connue ; `data-largeur-papier` ailleurs que sur une figure ou une question courte (`pleine`), une colonne, un `pre.td-code` ou une console (`contenu`).
+- **Ce qui ne change pas** : une page sans l'attribut.
 
-**L'essai sur la feuille 3 des arbres, page 2** (une copie de `atelier/t249c-arbres-f2-f3`, hors de toute branche ; script et PDF dans le rapport) :
+**L'essai sur des pages de code** : `python3 -I charte/essais/essai-contenu.py feuille.html` pose l'attribut, à l'aveugle, sur chaque colonne de code d'une copie de la page, et imprime la page et sa copie. Sur les pages de code des branches en cours (7/12 ; la mesure d'`imprimer-td.py` de cette version) :
 
-Densité de la page 2 mesurée par `imprimer-td.py` (ligne « blancs : ») :
+**feuille 2 des arbres (`atelier/t249c-arbres-f2-f3`, 0da2b58)** (4 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
 
-| Version | Ce qui change | Page 2 |
+| Page | Densité | Trous |
 |---|---|---|
-| moteur de `main` | — | 73 %, trous 22 × 35 et 27 × 31 mm (de part et d'autre de l'arbre de l'exemple) |
-| moteur de la branche, page inchangée | — | 73 %, les mêmes trous |
-| A | `data-largeur-papier="contenu"` sur les colonnes des codes `infixe` et `largeur` | 72 % : les codes rétrécissent de 7 et 14 mm, la colonne voisine s'élargit, mais c'est la colonne du code qui est la plus haute : le côte à côte ne raccourcit pas |
-| B | A, et l'arbre de l'exemple **à côté** de son paragraphe (côte à côte imbriqué, colonne de l'arbre à sa largeur) ; les traces en deux rangées (trace \| code `prefixe`, puis « À ton tour » \| exemple), chaque trace à sa largeur | 70 % : les deux trous de part et d'autre de l'arbre disparaissent ; il reste un blanc de 66 × 17 mm sous l'exemple et les blancs **à l'intérieur** des cadres de code (lignes courtes) |
+| 1 | 81 % → 81 % | 15×29 → 15×29 |
+| 2 | 87 % → 88 % | 20×56 → 20×56 |
+| 3 | 82 % → 88 % | aucun → 58×15, 15×22, 16×15 |
+| 4 | 88 % → 95 % | 27×43 → aucun |
+| 5 | — → 1 % | aucun → aucun |
+| pages | 4 → 5 | |
 
-Ce que l'essai montre : sur cette page, la largeur des cadres n'est pas la cause du plafond. La mesure compte comme vide le blanc à droite des lignes courtes, **à l'intérieur** de chaque cadre de code (un code a des lignes de longueurs inégales). Essai sur la même page, ce blanc compté comme occupé (le fond des cadres de code et des consoles grisé dans le PDF de contrôle ; essai seulement, l'outil n'est pas changé) : 73 → 90 % pour la page telle quelle, 70 → 85 % pour la version B. La règle de mesure est une question posée au chef d'orchestre (rapport T261).
+**feuille 3 des arbres (même branche)** (3 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
+
+| Page | Densité | Trous |
+|---|---|---|
+| 1 | 84 % → 84 % | aucun → aucun |
+| 2 | 85 % → 87 % | 40×14 → 40×14 |
+| 3 | 86 % → 86 % | aucun → aucun |
+| 4 | 85 % → 87 % | 17×42 → 24×46, 19×41 |
+| pages | 4 → 4 | |
+
+**feuille ABR 2 (`atelier/t257-abr-papier-dense`, dc55c92)** (7 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
+
+| Page | Densité | Trous |
+|---|---|---|
+| 1 | 83 % → 81 % | 57×13 → 57×13 |
+| 2 | 79 % → 82 % | 25×14 → 24×14, 17×46, 22×14 |
+| 3 | 72 % → 79 % | aucun → aucun |
+| 4 | 83 % → 86 % | aucun → aucun |
+| pages | 4 → 4 | |
+
+Ce que l'essai montre : posé à l'aveugle, l'attribut fait gagner quelques points sur une page dont la colonne voisine du code est la plus haute ; ailleurs, il déplace le blanc, et il peut même allonger la feuille (une colonne de code plus étroite et plus haute pousse un bloc à la page suivante). **Il libère de la largeur ; c'est la composition qui la remplit** (MISE-EN-PAGE.md, § 5).
+
+### Un cadre de code à sa largeur n'est plus compté comme troué (la mesure)
+
+Dans le PDF de contrôle d'`imprimer-td.py`, un cadre de code, de console ou de message d'erreur **dont la plus longue ligne remplit la largeur** (à 3 mm près) est grisé, comme la place pour répondre : le blanc à droite de ses lignes courtes est la forme du code, comme la fin des lignes d'un paragraphe, pas un trou qu'une mise en page pourrait remplir. Un cadre **plus large que son contenu** (un code court dans un cadre pleine largeur) n'est pas grisé : son blanc reste mesuré et signalé, et `data-largeur-papier="contenu"` le resserre. Essai (`tester-outils.py`, essai 11) : un code de 9 lignes dont une seule est longue, dans un cadre à sa largeur, n'a aucun blanc mesuré dans le cadre ; le même code dans un cadre pleine largeur est signalé « dans un cadre plus large que son contenu ». Sur la feuille 3 des arbres (branche `atelier/t249c-arbres-f2-f3`, page 2), la densité passe de 79 à 85 % (le même moteur, l'outil de `main` puis celui-ci), et la page 4 de 81 à 85 %. `mesurer-blancs.py` lancé seul sur un PDF publié ne grise rien : il compte toujours ce blanc.
 
 ### Les capacités des colonnes (MISE-EN-PAGE.md, § 3)
 
-Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-td.py` acceptait 40 caractères dans une colonne 1/2, il n'en tient que 39 ; et chaque niveau d'indentation ajoute son filet (0,3 à 0,7 mm), d'où les lignes de 38 ou 39 caractères coupées que les Ateliers ont vues. `verifier-td.py` compte maintenant le cadre juste et les filets, ligne par ligne ; il compte aussi sans numéros un texte (`data-langage="texte"`) et un code d'une seule ligne, comme le moteur. Le tableau est écrit par `python3 -I charte/verifier-td.py --capacites` et essayé dans le navigateur (essai 11). Les 131 pages de TD du dépôt passent toujours `verifier-td.py`.
+Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-td.py` acceptait 40 caractères dans une colonne 1/2, il n'en tient que 39 ; et chaque niveau d'indentation ajoute son filet (0,3 à 0,7 mm), d'où les lignes de 38 ou 39 caractères coupées que les Ateliers ont vues. `verifier-td.py` compte maintenant le cadre juste et les filets, ligne par ligne ; il compte aussi sans numéros un texte (`data-langage="texte"`) et un code d'une seule ligne, comme le moteur. Le tableau est écrit par `python3 -I charte/verifier-td.py --capacites` et essayé dans le navigateur (essai 11 : une ligne de chaque longueur tient sur une rangée, une ligne de 2 caractères de plus passe à la ligne).
 
 ### Un côte à côte imbriqué
 
-`data-proportions="1/2"` (et son absence) a maintenant sa règle : un côte à côte placé dans une colonne, sans `data-proportions`, est en 1/2 ; avant, il prenait les proportions de son parent. C'est aussi le moyen de mettre une figure **à côté** d'un bloc d'automatismes placé dans une colonne étroite (le moteur ne le fait seul qu'hors d'un côte à côte) :
+`data-proportions="1/2"` (et son absence) a maintenant sa règle : un côte à côte placé dans une colonne, sans `data-proportions` ou avec `1/2`, est en 1/2 ; avant, il prenait les proportions de son parent. **Une page publiée en dépendait** : la feuille 1 des arbres (`arbre/index.html`, partie 5, le côte à côte des deux petits arbres, écrit `data-proportions="1/2"` dans un parent `2/5`) ; elle passerait de 4 à 5 pages. Pour garder son rendu : y écrire `data-proportions="2/5"` (essai : 4 pages, le rendu de `main`). C'est aussi le moyen de mettre une figure **à côté** d'un bloc d'automatismes placé dans une colonne ; depuis T265, le moteur le fait aussi seul (ci-dessous).
 
 ```html
 <div class="td-col">
-  <div class="td-cote-a-cote">
+  <div class="td-cote-a-cote" data-proportions="1/3">
     <div class="td-col" data-largeur-papier="contenu"><figure class="td-schema">…</figure></div>
     <div class="td-col"><div class="td-automatismes">…</div></div>
   </div>
 </div>
 ```
 
-À l'écran large (1000 px et plus), un côte à côte imbriqué fait deux colonnes dans la colonne : à regarder à 1440 px.
+À l'écran large (1000 px et plus), un côte à côte imbriqué fait deux colonnes dans la colonne : à regarder à 1000 et à 1440 px.
 
 ### Les autres corrections
 
 | Défaut signalé | Ce qui change | Où |
 |---|---|---|
-| Dans un tableau de questions, la rangée d'une question bonus deux fois plus haute (le « ★ » sous le numéro) | le « ★ » à droite du numéro, sur la même rangée ; la colonne des numéros passe de 17 à 20 mm (de 12 ou 10 à 15 mm dans un tableau à deux colonnes de questions ou dans une colonne étroite), dans un tableau qui a une question bonus seulement | papier |
+| Dans un tableau de questions, la rangée d'une question bonus deux fois plus haute (« ★ » seul sous le numéro) ; et « ★ » seul marque aussi « À retenir » | une question bonus du tronc porte **« ★ bonus » en toutes lettres** en tête de sa consigne, dans le même cadre que dans le titre d'une question hors tableau ; la colonne des numéros garde sa largeur ; dans un tableau de « Pour aller plus loin », rien (le titre de la partie porte déjà « ★ » et la mention en mots). Une légende de l'étoile n'est donc plus à écrire | papier |
+| Une courte dont la ligne d'écriture doit prendre toute sa colonne : les Ateliers allongeaient la liste des réponses acceptées | `data-largeur-papier="pleine"` sur la question : sur papier, la ligne sous la consigne, après « Ta réponse : », jusqu'au bord droit de la colonne (ni rangée, ni tableau) ; et la place suit la **première** réponse permise de `data-reponse`, la réponse modèle (aussi dans la mesure « réponse à l'étroit » d'`imprimer-td.py`), et non plus la plus longue variante acceptée | papier |
 | À 320 px, une question « ★ bonus » et « À ton tour » d'un bloc d'automatismes : la consigne serrée à côté du titre débordait, la page défilait | sous 560 px, le titre d'une telle question prend sa rangée, la consigne passe dessous | écran |
+| Dans un bloc d'automatismes étroit (une colonne, 1000 à 1100 px de fenêtre), la consigne réduite à quelques mots par ligne | le bloc ne met la case sur la rangée de la consigne que s'il a **420 px au moins** (la consigne garde alors 170 px au moins) ; plus étroit, la case passe sous la consigne, comme sur téléphone | écran |
+| Un bloc d'automatismes qui porte sa figure, placé dans une colonne : la figure restait au-dessus du tableau | le moteur pose le côte à côte (la figure à gauche, `data-proportions` du bloc, `1/3` par défaut) aussi dans une colonne ; dans une colonne trop étroite pour un tableau, les questions restent en rangées | papier et écran |
 | Plusieurs `svg` d'une figure empilés dans une colonne | `data-disposition="ligne"` sur la figure : côte à côte (sans lui, rien ne change) | écran et papier |
-| La place pour écrire d'une `courte` (et la colonne « Réponse » de son tableau) suivait la plus longue écriture acceptée | elle suit la **première** réponse permise de `data-reponse`, la réponse modèle (aussi dans la mesure « réponse à l'étroit » d'`imprimer-td.py`) | papier |
 | « ? », « : » seuls à la ligne (67 pages à 320 px) | le moteur pose une espace insécable (U+00A0) à l'affichage devant « ? », « ! », « : », « ; », « » » et après « « », jamais dans le code ni les champs. Pas d'espace **fine** insécable (U+202F) : la police Atkinson Hyperlegible ne l'a pas, le PDF passerait à une police de remplacement ; l'espace insécable a la largeur d'une espace ordinaire | écran et papier |
-| « ci-contre » coupé à son trait d'union | `<span class="td-insecable">ci-contre</span>` (le trait d'union insécable U+2011 n'est pas dans la police non plus) | écran et papier |
-| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : 9 % de hauteur en moins pour un code de 4 lignes (essai 11) ; une seule page l'emploie (le TP « Arbre phylogénétique », sans papier) | papier |
+| « ci-contre » coupé à son trait d'union | `<span class="td-insecable">ci-contre</span>` (`white-space: nowrap` ; le trait d'union insécable U+2011 n'est pas dans la police non plus) | écran et papier |
+| À l'écran, une ligne de code passée à la ligne : les bandes grises et les filets d'indentation descendaient sur ses rangées de suite, qu'on lisait comme un niveau de plus | ils s'arrêtent à la première rangée de la ligne ; « → » marque la suite | écran |
+| À l'écran, un code large coupé, avec ses « → », même à 1440 px | deux causes : la mesure (`ajusterCodes`) ne voyait jamais déborder une ligne qui avait un `<wbr>` (posé après « , », « ( », « [ ») : un code qui dépassait de 8 % au plus n'était donc pas réduit ; et un code qui dépasse davantage passait à la ligne. Maintenant, à partir de 769 px, un code qui dépasse de 8 % au plus est un peu réduit ; à partir de 1100 px, un code pleine largeur qui dépasse davantage **déborde dans la marge de droite**, à sa taille, s'il y a la place (32 px gardés au bord de la fenêtre) ; sinon il passe à la ligne, comme avant | écran |
+| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : 10 % de hauteur en moins pour un code de 4 lignes (essai 11) ; une seule page l'emploie (le TP « Arbre phylogénétique », sans papier) | papier |
 | `data-erreur="dessous"` : un vide à droite d'un code court (le code prenait la moitié de la largeur) | le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend le reste ; aucune page publiée ne l'emploie | papier |
 | `verifier-td.py` ne contrôlait ni `data-largeur-papier`, ni `data-equilibre` | il refuse une valeur ou une place inconnue, et un 6e bloc entre la consigne et la réponse de la zone que `data-equilibre` fait grandir (le 6e passait sous la réponse) | outil |
+| `imprimer-td.py` ne mesurait pas les cases d'un code à trous | « réponse à l'étroit » pour une case plus étroite que sa réponse modèle (la première permise) écrite à la main, à 2,5 mm par caractère ; le remède : `data-largeur` (en caractères) plus grand sur la question | outil |
+| Un blanc sous un dessin, dans un encadré (« À retenir » : le texte à gauche, la figure à droite, rien sous la figure), n'était pas vu : 78 × 16 mm dans « À retenir » d'ABR 1 | c'est un trou (« dans un encadré, sous un dessin ») : un dessin, ou une boîte grisée du PDF de contrôle, couvre au moins la moitié du blanc, juste au-dessus (12 mm au plus : sa légende peut être entre eux) ou juste au-dessous | outil |
 
 ### Les images des trous : `imprimer-td.py --image dossier/`
 
-`imprimer-td.py --image dossier/ adresse feuille.pdf` écrit chaque page de la feuille avec ses trous surlignés, **mesurés sur le PDF de contrôle** : les mêmes que la ligne « blancs : » et les alertes. Dans ce PDF de contrôle, la boîte de chaque dessin (`svg`) est maintenant grisée, comme la place pour répondre : le blanc entre les cases d'un arbre de dossiers ou de prénoms (des cases rectangulaires reliées par des traits droits) n'est plus compté comme un trou ; le blanc **autour** d'un dessin, si. `mesurer-blancs.py --image`, lancé seul sur un PDF publié, ne voit ni la place pour répondre grisée ni la boîte des dessins à traits droits : il donne 0 à 5 points de densité de moins (feuille 3 des arbres, 3/12, pages 1 à 4 : 88/88, 72/73, 81/86, 81/82 %). Pour les images, utiliser `imprimer-td.py --image`. (Un essai pour reconnaître ces dessins dans le PDF seul a été écarté : il prenait aussi pour des dessins les cases d'un code à trous et des tableaux.)
+`imprimer-td.py --image dossier/ adresse feuille.pdf` écrit chaque page de la feuille avec ses trous surlignés, **mesurés sur le PDF de contrôle** : les mêmes que la ligne « blancs : » et les alertes. Dans ce PDF de contrôle, la boîte de chaque dessin (`svg`) est grisée, comme la place pour répondre (et, depuis T265, un cadre de code à sa largeur) : le blanc entre les cases d'un arbre de dossiers ou de prénoms (des cases rectangulaires reliées par des traits droits) n'est plus compté comme un trou ; le blanc **autour** d'un dessin, si. `mesurer-blancs.py`, lancé seul sur un PDF publié, ne voit ni la place pour répondre grisée, ni la boîte des dessins à traits droits, ni les cadres à leur largeur : il donne une densité plus basse : sur le même PDF de la feuille 3 des arbres (branche `atelier/t249c-arbres-f2-f3`), pages 1 à 4, 85/84, 78/85, 81/86, 80/85 % (seul / `imprimer-td.py`). Pour les images, utiliser `imprimer-td.py --image`. (Un essai pour reconnaître ces dessins dans le PDF seul a été écarté en T261 : il prenait aussi pour des dessins les cases d'un code à trous et des tableaux.)
 
 ### Ce qui change pour les TD existants
 
-Mesuré le 3/12 sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` contre moteur de la branche, page par page (scripts du rapport T261) :
+Mesuré le 7/12 sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (082e23a) contre moteur de la branche, page par page, au pixel (PDF A4 de la feuille vierge ; écran en pleine page à 320, 768 et 1440 px) :
 
-- **Papier** : 56 feuilles impriment autrement (la page d'essai du moteur et le TP « Arbre phylogénétique », sans papier, mis à part) ; **aucune ne change de nombre de pages**. Causes, une à une (le moteur de la branche privé d'un changement redonne-t-il le PDF de `main` ?) : les espaces insécables seules, 23 feuilles (une ligne se coupe ailleurs) ; la réponse modèle seule, 22 (des cases « Réponse » plus étroites, et des questions courtes qui entrent maintenant dans le tableau « N° \| Consigne \| Réponse ») ; le « ★ » seul, 1 ; plusieurs de ces trois, 10. Rien d'autre : `data-compact`, `data-erreur="dessous"` et le 1/2 imbriqué ne touchent aucune page publiée. Les PDF publiés ne changent pas tant qu'on ne les régénère pas ; la liste des feuilles et des PDF à régénérer, en une passe après fusion, est dans le rapport T261.
-- **Écran** (image de la page entière, comparée au pixel) : 55 pages changent à 320 px, 13 à 768 px, 16 à 1440 px ; c'est l'espace insécable (« Bonus : » ne se coupe plus devant « : »), et à 320 px le titre des questions bonus des automatismes. La place des réponses n'a aucun effet visible à l'écran (seulement des éléments cachés, propres au papier).
-- **Outils** : `imprimer-td.py` grise la boîte des dessins dans son PDF de contrôle (densités un peu plus hautes sur les pages à dessins, plus de trou dans un dessin) ; `verifier-td.py` compte le cadre sans numéros (7 mm) et les filets d'indentation : les 131 pages passent toujours.
+- **Papier** : 58 feuilles impriment autrement, dont 3 pages de `charte/` (essai du moteur, deux exemples de mise en page) ; les 55 feuilles publiées qui changent ont 169 pages, dont 76 changent. **Une seule change de nombre de pages** : la feuille 1 des arbres (`arbre/index.html`, 4 → 5), par la règle du côte à côte imbriqué ; `data-proportions="2/5"` sur ce côte à côte lui rend ses 4 pages (ci-dessus). Les causes, lues dans la page imprimée (ce qui diffère entre les deux moteurs), sur les 55 feuilles publiées : la place des réponses, avec ou sans espaces insécables (la réponse modèle est la première réponse permise : des cases « Réponse » plus étroites, des questions courtes qui entrent dans un tableau ou en sortent), 30 feuilles ; les espaces insécables seules (une ligne de texte se coupe ailleurs), 19 ; l'étoile des tableaux seule, 2 ; l'étoile et la place des réponses, 3 ; les trois, et le côte à côte imbriqué, 1 (la feuille 1 des arbres). Rien d'autre : `data-compact`, `data-erreur="dessous"`, `data-largeur-papier` et les automatismes à figure dans une colonne ne touchent aucune page publiée. Contrôle : la même page, imprimée deux fois avec le moteur de `main`, donne le même PDF au pixel (8 feuilles essayées). Les PDF publiés ne changent pas tant qu'on ne les régénère pas ; la liste, PDF par PDF et page par page, est dans le rapport T265 : 50 PDF de feuilles et les corrigés de leurs dossiers, à régénérer en une passe après fusion (le TP « Arbre phylogénétique », sans papier, mis à part).
+- **Écran** (image de la page entière, comparée au pixel) : sur les 122 pages publiées, 108 changent à 320 px, 50 à 768 px, 66 à 1440 px ; 12 ne changent nulle part. Causes : à 320 px, surtout les bandes d'indentation arrêtées à la première rangée (toute page qui a une ligne de code passée à la ligne) et l'espace insécable (« Bonus : » ne se coupe plus devant « : ») ; à 768 et 1440 px, la mesure qui voit enfin les lignes à `<wbr>` (un code qui dépassait de 8 % au plus est réduit au lieu de passer à la ligne ; à 1440 px, un code plus large déborde dans la marge), et la case sous la consigne dans un bloc d'automatismes de moins de 420 px. La place des réponses et l'étoile des tableaux n'ont aucun effet à l'écran (ils sont propres au papier).
+- **Outils** : `imprimer-td.py` grise aussi, dans son PDF de contrôle, les cadres de code à leur largeur (des densités plus hautes sur les pages de code ; sur la feuille 3 des arbres, page 2 : 79 → 85 %) et signale les cases de code à trous à l'étroit ; `mesurer-blancs.py` voit un blanc sous un dessin dans un encadré ; `verifier-td.py` : les 131 pages passent toujours.
 
 ## Nouveautés du 02/12 (T250) : une page dense partout (critique C20)
 
