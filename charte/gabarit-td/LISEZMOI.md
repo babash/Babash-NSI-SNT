@@ -22,6 +22,17 @@ Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessin
 4. La réponse attendue **en premier** dans `data-reponse` : elle seule donne la place pour écrire (les variantes acceptées n'y changent rien).
 5. Rien à écrire pour « ? » ou « : » seuls à la ligne, ni pour la marque des bonus (le coffre) : le moteur s'en charge ; la légende : `<span class="td-legende-bonus"></span>` ; « ci-contre » : `<span class="td-insecable">ci-contre</span>`.
 
+### Pour C22 (7/12) : « recopier et compléter » devient « compléter » sur papier
+
+L'enseignant : « Sur le papier, les "recopier et compléter" deviennent juste des "compléter", avec la place nécessaire, sauf pour les CC de term. » Ce que le moteur donne (T268 ; essais : `tester-moteur.py`, essai 11, page `charte/essais/moteur.html`, question `t1`) :
+
+| Besoin | Écrire | Effet |
+|---|---|---|
+| Une autre consigne sur papier | `<p class="td-consigne" data-consigne-papier="Complète la fonction dans les cases.">Recopie et complète la fonction.</p>` (du texte seulement) | le moteur en fait les deux `span` (`td-ecran-seul`, `td-papier-seul`) : à l'écran la consigne écrite, sur papier celle de l'attribut |
+| Des cases à la taille de l'écriture à la main | `data-trous-papier="reponse"` sur la question (ou son code, ou `<main>`) | sur papier, chaque case a sa largeur : 2,5 mm par caractère de sa réponse modèle (la **première** permise), plus 2 mm, 12 mm au moins (« 0 » : 12 mm ; « taille(a.droit) » : 40 mm) ; à l'écran, la largeur commune ne change pas (elle ne trahit pas la réponse). `verifier-td.py` et la largeur d'un cadre à son contenu en tiennent compte |
+| Un côte à côte sur papier seulement | `data-ecran="pile"` sur le `div.td-cote-a-cote` | à l'écran, les deux colonnes l'une sous l'autre, à la largeur du texte ; sur papier, côte à côte |
+| (automatique) | rien | dans un code à trous imprimé, la hauteur d'écriture (6,2 mm) ne vaut que pour les lignes qui ont une case ; les autres gardent la hauteur d'un code ordinaire (4,7 mm à 10 pt). Pilote de l'Atelier T270 : 11 à 14 mm gagnés, la feuille passe de 3 à 2 pages. Tous les PDF à code à trous changent (liste : `comparer-moteurs.py`) |
+
 ### Une colonne, un cadre à la largeur de leur contenu
 
 ```html
