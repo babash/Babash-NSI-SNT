@@ -32,13 +32,12 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    dans le navigateur ; une colonne à la largeur de son contenu (data-largeur-papier="contenu") : la même largeur dans le
    moteur, dans verifier-td.py et à l'impression, sans ligne coupée, et la même largeur de chaque cadre et dessin dans
    le moteur et verifier-td.py sur toutes les pages de TD du dépôt ; un cadre de code à sa largeur ; un côte à côte
-   imbriqué sans data-proportions en 1/2 ; deux dessins en ligne (papier, 1440 et 320 px) ; data-compact ; « ★ » sur la
+   imbriqué sans data-proportions en 1/2 ; deux dessins en ligne (papier, 1440 et 320 px) ; data-compact ; la marque sur la
    rangée du numéro ; data-erreur="dessous" ; la réponse modèle (la première) ; les espaces insécables (jamais dans le
-   code) ; à 320 px, une question « ★ bonus » et « À ton tour » sans débordement ; ce que verifier-td.py refuse.
-   T265 : « ★ bonus » en toutes lettres en tête de la consigne dans un tableau (rien dans « Pour aller plus loin »), la
-   colonne des numéros inchangée ; data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans
-   une colonne (papier) et la case sous la consigne d'un bloc de moins de 420 px (1000, 1100, 1440 px) ; un code large
-   qui déborde dans la marge à 1440 px ; à 320 px, ses rangées de suite sans bande ni filet.
+   code) ; à 320 px, une question bonus et « À ton tour » sans débordement ; ce que verifier-td.py refuse.
+   T265 : data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans
+   une colonne (papier) et la case sous la consigne d'un bloc de moins de 420 px (1000, 1100, 1440 px) ; à 320 px, les
+   rangées de suite d'un code large sans bande ni filet.
 T268 : plus de débord hors du cadre ; un code trop large prend toute la largeur du cadre (td-serre), puis est réduit
    jusqu'à 10 pt (td-ajuste), et seulement ensuite passe à la suite ; le symbole des bonus (SYMBOLE_BONUS) à côté du
    numéro, sans rangée plus haute, dans « Pour aller plus loin », la pastille d'écran et la légende posée par le moteur.
@@ -185,7 +184,7 @@ def lire(v, html):
 
 def essais_t261(p, base, pages):
     """T261 : remplir la page imprimée (critique C20). Chaque nouveauté du LISEZMOI et de MISE-EN-PAGE.md, essayée."""
-    print('11. T261 et T265 : colonne et cadre à la largeur du contenu, capacités des colonnes, 1/2 imbriqué, « ★ bonus » dans les tableaux, '
+    print('11. T261 et T265 : colonne et cadre à la largeur du contenu, capacités des colonnes, 1/2 imbriqué, le coffre des bonus dans les tableaux, '
           'réponse modèle, ligne pleine, espaces insécables, bandes d\'indentation, code large à l\'écran, automatismes, data-compact, '
           'figures en ligne, data-erreur="dessous", outils')
     v = verificateur()
@@ -243,21 +242,26 @@ def essais_t261(p, base, pages):
     # 11e. data-compact : un interligne serré pour de bon
     r = p.evaluate("""() => ['m9', 'm10'].map(i => document.getElementById(i).getBoundingClientRect().height)""")
     ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court de {round(100 * (1 - r[0] / r[1]))} % ({r[0]:.0f} px contre {r[1]:.0f} px)')
-    # 11f. (T265) une question bonus du tronc, dans un tableau : « ★ bonus » en toutes lettres en tête de sa consigne, sur sa
-    # première ligne ; la colonne des numéros garde sa largeur ; rien dans un tableau de « Pour aller plus loin »
+    # 11f. (T268) une question bonus du tronc, dans un tableau : le symbole des bonus (le coffre) à côté du numéro, sur la même
+    # ligne ; la colonne des numéros : 17 mm, ou 10 mm dans une colonne étroite (14 mm si le tableau a une question bonus) ;
+    # aucune étoile ; rien dans un tableau de « Pour aller plus loin »
     r = p.evaluate("""() => { const mm = 25.4 / 96; return [...document.querySelectorAll('table.td-groupe')].map(t => ({
-        bonus: [...t.querySelectorAll('td.td-groupe-q > .td-groupe-bonus:first-child')].map(b => b.textContent),
-        ligne: [...t.querySelectorAll('td.td-groupe-q > .td-groupe-bonus')].every(b => { const c = b.parentElement, rg = document.createRange();
-          rg.selectNodeContents(c); return Math.abs(rg.getClientRects()[0].top - b.getBoundingClientRect().top) < 3; }),
+        bonus: [...t.querySelectorAll('th.td-groupe-n > svg.td-symbole-bonus')].map(s => s.getAttribute('data-symbole')),
+        ligne: [...t.querySelectorAll('th.td-groupe-n > svg.td-symbole-bonus')].every(s => { const n = s.parentElement.querySelector('.td-q-num').getBoundingClientRect(), b = s.getBoundingClientRect();
+          return Math.abs((n.top + n.bottom) / 2 - (b.top + b.bottom) / 2) < 3 && b.left >= n.right - 0.5 && b.right <= s.parentElement.getBoundingClientRect().right + 0.5; }),
         num: Math.round(t.querySelector('tbody th.td-groupe-n').getBoundingClientRect().width * mm * 10) / 10,
         etroit: t.classList.contains('td-groupe-etroit'), loin: !!t.closest('.td-aller-plus-loin'),
-        etoiles: [...t.querySelectorAll('th')].filter(h => h.textContent.includes(String.fromCharCode(0x2605))).length })); }""")
+        etoiles: t.textContent.split(String.fromCharCode(0x2605)).length - 1 })); }""")
     avec = [t for t in r if t['bonus']]
-    ok(len(avec) >= 2 and all(t['bonus'] == ['★ bonus'] and t['ligne'] and t['etoiles'] == 0 for t in avec),
-       f'★ bonus en toutes lettres en tête de la consigne, sur sa première ligne, aucune étoile seule dans la colonne des numéros ({avec})')
-    ok(all(abs(t['num'] - (10 if t['etroit'] else 17)) < 0.6 for t in r), f'la colonne des numéros garde sa largeur (10 ou 17 mm) ({[t["num"] for t in r]})')
+    ok(len(avec) >= 2 and all(set(t['bonus']) == {'coffre'} and t['ligne'] for t in avec) and all(t['etoiles'] == 0 for t in r),
+       f'le coffre à côté du numéro, sur la même ligne, dans la colonne ; aucune étoile dans un tableau ({avec})')
+    ok(all(abs(t['num'] - ((14 if t['bonus'] else 10) if t['etroit'] else 17)) < 0.6 for t in r), f'la colonne des numéros : 17 mm, 10 mm (étroite), 14 mm (étroite avec un bonus) ({[(t["num"], t["etroit"], bool(t["bonus"])) for t in r]})')
     loin = [t for t in r if t['loin']]
-    ok(len(loin) == 1 and not loin[0]['bonus'] and loin[0]['etoiles'] == 0, f'« Pour aller plus loin » : un tableau sans « ★ bonus » ni étoile ({loin})')
+    ok(len(loin) == 1 and not loin[0]['bonus'] and loin[0]['etoiles'] == 0, f'« Pour aller plus loin » : un tableau sans symbole ni étoile ({loin})')
+    r = p.evaluate("""() => ['leg1', 'leg2'].map(i => { const e = document.getElementById(i); return { s: e.querySelectorAll('svg.td-symbole-bonus').length,
+        etoile: e.textContent.includes(String.fromCharCode(0x2605)), texte: e.textContent.replace(/\\s+/g, ' ').trim() }; })""")
+    ok(all(x['s'] == 1 and not x['etoile'] and 'Question marquée' in x['texte'] and 'en plus, pour aller plus loin.' in x['texte'] for x in r),
+       f'la légende : posée par le moteur (span.td-legende-bonus), et « Question marquée ★ » déjà écrit, chacune avec le coffre, sans étoile ({r})')
     # 11g. data-erreur="dessous" : le code à la largeur de ses lignes, la zone de réponse prend le reste
     r = p.evaluate("""() => { const b = s => document.querySelector('#r2 > ' + s).getBoundingClientRect(), q = document.getElementById('r2').getBoundingClientRect();
         return { code: b('pre.td-code').width / q.width, rep: b('.td-reponse').width / q.width }; }""")
@@ -280,7 +284,7 @@ def essais_t261(p, base, pages):
         if w == 1440:
             r = p.evaluate("""() => [...document.querySelectorAll('#m7 > .td-col')].map(x => x.getBoundingClientRect().width)""")
             ok(abs(r[0] - r[1]) < 1, f'm7 à 1440 px : colonnes égales ({[round(x) for x in r]})')
-    # 11j. à 320 px, une question « ★ bonus » et « À ton tour » d'un bloc d'automatismes : la consigne sous le titre, rien ne déborde
+    # 11j. à 320 px, une question bonus et « À ton tour » d'un bloc d'automatismes : la consigne sous le titre, rien ne déborde
     r = p.evaluate("""() => { const q = document.getElementById('m11'); return { defile: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         dessous: q.querySelector('.td-consigne').getBoundingClientRect().top >= q.querySelector('.td-q-titre').getBoundingClientRect().bottom - 1,
         dedans: q.querySelector('.td-consigne').scrollWidth <= q.querySelector('.td-consigne').clientWidth + 1 }; }""")
@@ -301,18 +305,30 @@ def essais_t261(p, base, pages):
         return { cote: a.right <= b.left + 1, imbrique: !!s.closest('.td-col .td-col'), haut: Math.abs(a.top - b.top) < 60 }; }""")
     ok(r and r['cote'] and r['imbrique'] and r['haut'], f'm19 (imprimé) : dans une colonne, la figure du bloc d\'automatismes à côté de son tableau ({r})')
     p.emulate_media(media='screen')
-    # à l'écran : le code long déborde dans la marge à 1440 px ; à 320 px, ses rangées de suite n'ont ni bande ni filet
+    # à l'écran (T268) : plus de débord hors du cadre. m17 (97 caractères) ne tient pas, même à 10 pt : cadre resserré, taille
+    # normale, la ligne passe à la suite avec « → » ; q12 de la démonstration (80 caractères) tient à 10 pt au moins
     p.set_viewport_size({'width': 1440, 'height': 900}); p.wait_for_timeout(400)
     r = p.evaluate("""() => { const pre = document.getElementById('m17'), lh = parseFloat(getComputedStyle(pre).lineHeight);
-        return { deborde: pre.classList.contains('td-deborde'), droite: innerWidth - pre.getBoundingClientRect().right,
+        return { serre: pre.classList.contains('td-serre'), taille: getComputedStyle(pre).fontSize, droite: innerWidth - pre.getBoundingClientRect().right,
                  suites: [...pre.querySelectorAll('.td-l > .td-c')].filter(c => c.getBoundingClientRect().height > lh * 1.5).length,
-                 defile: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
-    ok(r['deborde'] and r['suites'] == 0 and r['droite'] >= 31 and r['defile'] <= 0, f'm17 à 1440 px : le code de 97 caractères déborde dans la marge, sans passer à la ligne ({r})')
-    # (imprimée depuis une fenêtre de 1440 px, sans changement de taille : la règle est d'écran seulement, aucune marge négative)
+                 defile: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                 dansLaColonne: pre.getBoundingClientRect().right <= document.querySelector('main.td').getBoundingClientRect().right + 0.5 }; }""")
+    ok(r['serre'] and r['taille'] == '15.2px' and r['suites'] == 1 and r['defile'] <= 0 and r['dansLaColonne'],
+       f'm17 à 1440 px : 97 caractères, la ligne passe à la suite, à la taille normale, sans sortir de la colonne ({r})')
     p.emulate_media(media='print'); p.wait_for_timeout(100)
-    r = p.evaluate("""() => { const pre = document.getElementById('m17'); return [pre.classList.contains('td-deborde'), getComputedStyle(pre).marginRight]; }""")
+    r = p.evaluate("""() => { const pre = document.getElementById('m17'); return [getComputedStyle(pre).marginLeft, getComputedStyle(pre).marginRight]; }""")
     p.emulate_media(media='screen')
-    ok(r[1] == '0px', f'm17 imprimé depuis 1440 px : aucune marge négative sur papier ({r})')
+    ok(r == ['0px', '0px'], f'm17 imprimé depuis 1440 px : aucune marge négative sur papier ({r})')
+    for w in (1440, 1000):
+        p.set_viewport_size({'width': w, 'height': 900}); p.goto(pages['demo']); p.wait_for_timeout(500)
+        r = p.evaluate("""() => { const pre = document.querySelector('#q12 pre.td-code'), q = pre.closest('.td-q'), lh = parseFloat(getComputedStyle(pre).lineHeight);
+            const a = pre.getBoundingClientRect(), b = q.getBoundingClientRect(), s = getComputedStyle(q);
+            return { taille: parseFloat(getComputedStyle(pre).fontSize), ajuste: pre.classList.contains('td-ajuste'),
+                     suites: [...pre.querySelectorAll('.td-l > .td-c')].filter(c => c.getBoundingClientRect().height > lh * 1.5).length,
+                     dedans: a.left >= b.left + parseFloat(s.borderLeftWidth) - 0.5 && a.right <= b.right - parseFloat(s.borderRightWidth) + 0.5 }; }""")
+        ok(r['ajuste'] and r['taille'] >= 40 / 3 - 0.01 and r['suites'] == 0 and r['dedans'],
+           f'q12 (démonstration) à {w} px : la ligne de 80 caractères tient, réduite à 10 pt au moins, dans le cadre de la question ({r})')
+    p.goto(pages['essais']); p.wait_for_timeout(400)
     # (le bloc d'automatismes : moins de 420 px, la case sous la consigne ; 420 px et plus, sur sa rangée, la consigne à 170 px au moins)
     for w in (1000, 1100, 1440):
         p.set_viewport_size({'width': w, 'height': 900}); p.wait_for_timeout(300)
@@ -325,8 +341,8 @@ def essais_t261(p, base, pages):
         const l = [...pre.querySelectorAll('.td-l')].find(x => x.querySelector('.td-c') && x.querySelector('.td-c').getBoundingClientRect().height > lh * 1.5);
         return l ? { rangees: Math.round(l.querySelector('.td-c').getBoundingClientRect().height / lh),
                      bandes: [...l.querySelectorAll(':scope > .td-ind')].map(i => Math.round(i.getBoundingClientRect().height / lh * 10) / 10),
-                     deborde: pre.classList.contains('td-deborde') } : null; }""")
-    ok(r and r['rangees'] >= 2 and r['bandes'] and all(x <= 1.05 for x in r['bandes']) and not r['deborde'],
+                     serre: pre.classList.contains('td-serre') } : null; }""")
+    ok(r and r['rangees'] >= 2 and r['bandes'] and all(x <= 1.05 for x in r['bandes']) and not r['serre'],
        f'm17 à 320 px : la ligne passe à la ligne, ses bandes d\'indentation s\'arrêtent à sa première rangée ({r})')
     p.set_viewport_size({'width': 1280, 'height': 900})
 
@@ -629,8 +645,9 @@ def main():
         jauge = p.inner_text('.td-jauge-texte')
         # (4 : les deux questions de la section, b1 et b2 (T265), et les deux questions data-bonus de la partie T261, m3 et m11)
         ok(jauge.endswith(', et 0 sur 4 pour aller plus loin'), f'avancement : le tronc et « pour aller plus loin » à part (« {jauge} »)')
-        ok(p.evaluate("getComputedStyle(document.querySelector('.td-aller-plus-loin h2'), '::before').content") == '"★ "' and 'ne comptent pas' in p.inner_text('.td-loin-note'),
-           '« Pour aller plus loin » : titre marqué ★ et mention en mots')
+        ok(p.evaluate("!!document.querySelector('.td-aller-plus-loin h2 > svg.td-symbole-bonus:first-child') && getComputedStyle(document.querySelector('.td-aller-plus-loin h2'), '::before').content === 'none'")
+           and 'ne comptent pas' in p.inner_text('.td-loin-note'),
+           '« Pour aller plus loin » : titre marqué du coffre (plus de ★) et mention en mots')
         p.fill('#b1 input.td-champ', '7'); p.press('#b1 input.td-champ', 'Enter')
         ok(not p.evaluate("document.querySelector('.td').classList.contains('td-feuille-validee')") and p.inner_text('.td-jauge-texte').endswith('1 sur 4 pour aller plus loin'),
            'une question « pour aller plus loin » juste ne valide pas la feuille')

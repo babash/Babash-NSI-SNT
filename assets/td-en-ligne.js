@@ -1925,8 +1925,8 @@
   // Un code trop large pour son cadre, sur un écran de 769 px et plus (T268, décision de l'enseignant du 7/12 : « couper
   // la ligne, mais éviter au maximum » ; plus aucun débord hors du cadre) : le moteur essaie, dans l'ordre,
   //   1. toute la largeur du cadre (classe td-serre) : la marge des numéros resserrée (2,6 em → 1,75 em, assez pour deux
-  //      chiffres), presque plus de blanc à droite, et, pour un code posé dans une question, la marge intérieure de droite
-  //      de la question (le code reste dans le cadre de la question) ;
+  //      chiffres), presque plus de blanc à droite, et, pour un code posé dans une question ou un encadré (hors colonnes),
+  //      ses marges intérieures de gauche et de droite (jusqu'à 3 px du bord : le code reste dans le cadre) ;
   //   2. une police plus petite (classe td-ajuste), jamais sous CODE_MIN_PX = 10 pt (13,33 px), la taille minimale de la
   //      charte (« 10 pt au moins ») ; à 1440 px, le code passe de 15,2 px à 13,33 px au plus (12 % de moins) ;
   //   3. sinon, la ligne passe à la suite, avec « → » (comme avant), à la taille normale et cadre resserré.
@@ -1944,12 +1944,24 @@
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
         p.classList.remove('td-ajuste', 'td-serre'); p.style.removeProperty('--td-reduc');
+        p.style.removeProperty('--td-serre-g'); p.style.removeProperty('--td-serre-d');
         if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
         // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne)
         var m = deborde(p);
         if (!m.trop) return;
         // 1. toute la largeur du cadre (pas pour plus de 99 lignes : trois chiffres de numéro)
-        if (p.querySelectorAll('.td-num').length < 100) { p.classList.add('td-serre'); m = deborde(p); if (!m.trop) return; }
+        if (p.querySelectorAll('.td-num').length < 100) {
+          p.classList.add('td-serre');
+          var cadre = p.parentElement.closest('.td-q, .td-encadre');
+          if (cadre && !p.parentElement.closest('.td-col, .td-colonnes, .td-grille-reponses, .td-options')) {
+            var rc = cadre.getBoundingClientRect(), rp = p.getBoundingClientRect(), sc = getComputedStyle(cadre);
+            var g = rp.left - rc.left - parseFloat(sc.borderLeftWidth) - 3, d = rc.right - parseFloat(sc.borderRightWidth) - 3 - rp.right;
+            // seulement la marge intérieure du cadre (24 px au plus) : un code plus étroit que sa question ne bouge pas
+            if (g > 0 && g <= 24) p.style.setProperty('--td-serre-g', g + 'px');
+            if (d > 0 && d <= 24) p.style.setProperty('--td-serre-d', d + 'px');
+          }
+          m = deborde(p); if (!m.trop) return;
+        }
         // 2. une police plus petite, jusqu'à 10 pt
         var px = parseFloat(getComputedStyle(p).fontSize), f = Math.floor((m.w - 2) / m.sw * 1000) / 1000;
         if (f * px >= CODE_MIN_PX - 0.01) {
