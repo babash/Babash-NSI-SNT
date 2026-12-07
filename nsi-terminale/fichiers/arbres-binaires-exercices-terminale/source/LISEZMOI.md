@@ -21,7 +21,7 @@ Conventions (les mêmes que le cours-quiz, les fiches de révision et les TD typ
 ## Les outils
 
 - `dessiner-arbres.py` : dessine tous les arbres (SVG originaux, une colonne par nœud dans l'ordre infixe, `currentColor`) et les range dans les pages entre `<!--arbre:nom-->` et `<!--/arbre-->`. Les écritures acceptées sont celles du moteur (T177) : `data-comparer="liste"` pour une suite de valeurs, `data-avant` pour le mot de la consigne, `data-unite` pour l'unité.
-- `verifier.py` : recalcule par exécution 264 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, de la dernière ligne de `suffixe` et des cases de `taille` dans le style du bac, exécutée, et le tableau de la file de la feuille 3, refait avec la vraie file du code) et les compare aux pages.
+- `verifier.py` : recalcule par exécution 275 réponses (dont chaque écriture acceptée des nœuds à écrire en Python, de la dernière ligne de `suffixe` et des cases de `taille` dans le style du bac, exécutée, et le tableau de la file de la feuille 3, refait avec la vraie file du code) et les compare aux pages.
 - `deux-ecritures.py` : les deux écritures d'une fonction récursive (décision du 3/12) : pour chaque case, ligne ou fonction à écrire des feuilles 2 et 3, l'écriture `g, d` et celle du bac en une ligne sont acceptées, et chaque réponse acceptée, posée dans la fonction, est exécutée.
 - `chercher-mots-vides.py` (T249 ; `python3 -I nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py .`) : cherche dans toutes les pages de TD du site les questions dont la consigne dit quel mot écrire quand il n'y a rien (« rien », « aucun », « None »…) et dont la correction refuse ce mot ou ses majuscules.
 - `messages-erreur.py` : exécute (Python 3.13) les programmes des questions « Trouve l'erreur » et compare chaque message d'erreur à celui de la page, mot pour mot.
@@ -45,3 +45,18 @@ Après une modification : `dessiner-arbres.py`, `charte/verifier-td.py` (chaque 
 ## Les sources d'origine (LaTeX)
 
 `chap-arbre.tex` et `chap-abr.tex` (et `main-*.tex`, `environnements/`, les figures TikZ) sont les exercices de l'enseignant, gardés comme source. La refonte garde leurs objectifs et leurs exercices : l'arbre `I` (dessiner, `I.droit.gauche.valeur`, atteindre B, l'écrire en une instruction), le parcours infixe puis « que changer pour le suffixe », la fonction mystère (la hauteur) puis la somme et le compte écrits sur son modèle, l'ABR de racine 8, avec ses clés d'origine (le mode liste du moteur refuse « 1 3 … 13 » écrit collé), « appliquez le parcours infixe : que remarquez-vous ? », la recherche récursive à compléter, et la somme à compléter puis le compte des feuilles à écrire sur le modèle de `taille`. Elle retire les listes imbriquées (une seule représentation, la classe du cours) et l'insertion itérative `insertionABRnr` (remplacée par l'insertion récursive).
+
+## Les feuilles ABR, refaites pour le papier (T257, 2/12/2026)
+
+Critiques C20 (« des trous partout ») et C21 (« ils doivent aller chercher à quoi correspond l'arbre I ») : chaque question a à côté d'elle l'arbre ou la fonction qu'elle lit (l'ABR 12, l'arbre des automatismes, l'arbre qui n'est pas un ABR sont redessinés en petit là où on les lit ; `appartient`, `inserer` et `infixe` sont rappelées en une phrase), et aucune ne renvoie plus à une partie, une question ou une autre feuille. Les deux feuilles gardent 4 pages chacune.
+
+- `dessiner-arbres.py` : les dessins T257 sont dans un bloc à part (`FIGURES.update`, avant `ranger`), avec deux aides : `rangee` (plusieurs arbres dans un seul SVG, car une figure à plusieurs SVG s'empile dans une colonne) et `note_racine` (« — racine » à côté de la racine de l'ABR des prénoms).
+- `verifier.py` : un bloc T257 (avant `premiere`) recalcule les réponses des questions ajoutées ou changées, et vérifie que les ordres d'insertion acceptés par les deux questions « propose un ordre » sont exactement les bons : 79 ordres qui redonnent l'ABR complet de 40, 20, 60, 10, 30, 50, 70 (l'ordre donné est refusé, avec un retour), et les 64 ordres qui donnent un ABR de hauteur 6.
+
+## Les feuilles ABR, suites de la Critique T260 (T264, 7/12/2026)
+
+- Aucune consigne ne donne la réponse d'une autre : les questions 8 et 9 d'ABR 1 demandent « la clé mal placée, ou « aucune » » ; la 10 « justifie ta réponse » ; la 19 porte sur d'autres clés (2, 4, 5, 9, 11, 16, 17, 20, 23) que celles de la 13 ; la question d'ABR 2 sur l'arbre qui n'est pas un ABR demande ce que fait la recherche au nœud 9 (plus « pourquoi elle ne trouve pas 10 »).
+- À l'écran, un arbre à dessiner se rend par son **parcours préfixe** (questions 13, 32 et 41 d'ABR 1) : ni l'ordre d'insertion donné, ni le parcours en largeur, qui lui est égal pour les arbres des questions 32 et 41, ne se recopient de l'énoncé.
+- « Justifie / Explique en une phrase » : deux lignes de 120 mm ou plus, ou trois en colonne étroite ; la première phrase de la correction tient dans cette place.
+- `dessiner-arbres.py` refuse, pour les pages `abr/`, un dessin au pas vertical sous 40 ; les dessins qui ne servaient plus (f4-qa, f4-qb, f4-qc, f4-filiforme, f5-pas-abr, f5-r3-s, f5-r3-7) sont retirés ; les arbres corrigés des questions 32 et 41 (f4-complet, f4-bac) sont à la taille de leur cadre.
+- `verifier.py` : un bloc T264 recalcule les préfixes, la hauteur de la 19 (et l'ordre de hauteur 3 de sa correction), l'infixe de la consigne 46 et les chemins cités par les corrections des questions 30, 62 et 69.

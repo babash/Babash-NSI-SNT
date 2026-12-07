@@ -96,6 +96,9 @@ def decrire(n):
     return f"Arbre binaire de racine {n['v']} : " + ' ; '.join(phrases) + '.' if phrases else f"Arbre réduit à un nœud, {n['v']}."
 
 
+PAS_VERTICAUX = []   # T264 : les pas verticaux des dessins faits pour la page en cours
+
+
 def svg(spec, vides=False, niveaux=False, boites=(), notes=(), gras=(), marge_g=0, marge_d=0, titre=None, ox=0, nom=None, dx=None, dy=None):
     """Un arbre en SVG.
     vides : dessine les arbres vides (petits carrés en tirets) sous les nœuds ;
@@ -105,6 +108,7 @@ def svg(spec, vides=False, niveaux=False, boites=(), notes=(), gras=(), marge_g=
     gras : valeurs des nœuds à cercle épais (un chemin de recherche, par exemple)."""
     DX_, DY_ = dx or DX, dy or DY
     PAS_VUS.append(DY_)
+    PAS_VERTICAUX.append(DY_)   # T264 : contrôlé pour les feuilles ABR (pas vertical de 40 au moins)
     racine, noeuds = placer(lire(spec))
     par_val = {n['v']: n for n in noeuds}
     hmax = max(n['p'] for n in noeuds)
@@ -303,18 +307,15 @@ FIGURES = {
     'f3-tolurs': lambda: svg('T(O(L,_),U(R,S))'),
     'f3-calcul': lambda: svg('×(+(2,3),4)', dy=40, titre="L'arbre du calcul (2 + 3) × 4 : la racine est ×, son enfant gauche +, son enfant droit 4 ; les enfants de + sont 2 et 3."),
     # F4
-    'f4-retenir': lambda: svg(R3, boites=[('5', 'clés < 12', 'bas'), ('18', 'clés > 12', 'bas')], notes=[('12', 'racine', 'h')],
+    'f4-retenir': lambda: svg(R3, dy=66, boites=[('5', 'clés < 12', 'bas'), ('18', 'clés > 12', 'bas')], notes=[('12', 'racine', 'h')],
                               titre="L'ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche. Le sous-arbre gauche (2, 5, 9) est encadré : clés plus petites que 12 ; le sous-arbre droit (15, 18) aussi : clés plus grandes que 12."),
     'f4-auto': lambda: svg('20(10(5,_),30(25(_,27),40))', dx=30, dy=42),
     'f4-pas-abr': lambda: svg('12(5(2,14),18)', nom='Pas un ABR'),
     'f4-pas-abr-p': lambda: svg('12(5(2,14),18)', dy=56, titre="Arbre qui n'est pas un ABR : racine 12 ; à gauche 5, avec 2 à gauche et 14 à droite ; à droite 18."),
-    'f4-qa': lambda: svg('6(4(2,5),9(7,_))', nom='Arbre A', dx=30, dy=36, marge_d=30),
-    'f4-qb': lambda: svg('6(4(2,5),9(10,12))', nom='Arbre B', dx=30, dy=36, marge_d=30),
-    'f4-qc': lambda: svg('8(4(2,9),10(_,12))', nom='Arbre C', dx=30, dy=36),
     'f4-r3-chemin': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
     'f4-a8': lambda: svg(A8),
-    'f4-bac': lambda: svg('15(6(4(_,5),7),23(_,71(50,_)))'),
-    'f4-complet': lambda: svg('40(20(10,30),60(50,70))'),
+    'f4-bac': lambda: svg('15(6(4(_,5),7),23(_,71(50,_)))', dx=30),   # T264 : à la taille du cadre de la question
+    'f4-complet': lambda: svg('40(20(10,30),60(50,70))', dx=30),   # T264 : à la taille du cadre de la question
     'f4-etapes': lambda: ''.join(svg(x, dx=36, dy=40, titre=t) for x, t in [
         ('50', "Étape 1 : 50 seul, la racine."),
         ('50(30,_)', "Étape 2 : 30 à gauche de 50."),
@@ -324,19 +325,15 @@ FIGURES = {
     'f1-dossiers': lambda: prenoms('Téléphone(Photos(Plage,Lycée),Documents(_,Cours(NSI,Maths)))', "Dossiers d'un téléphone : Téléphone contient Photos et Documents ; Photos contient Plage et Lycée ; Documents contient seulement Cours ; Cours contient NSI et Maths.", L=80, PX=42, PY=36),
     'f4-prenoms': lambda: prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
         "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite."),
-    'f4-filiforme': lambda: svg('1(_,2(_,3(_,4(_,5(_,6(_,7))))))', dx=28, dy=16, titre="L'ABR filiforme des clés 1 à 7 insérées dans l'ordre croissant : 1, puis 2 à sa droite, 3 à droite de 2, et ainsi de suite jusqu'à 7 : une seule branche, hauteur 6."),
     # F5
     'f5-retenir': lambda: svg(R3, gras=['12', '5', '9'], titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
     'f5-auto': lambda: svg('40(20(10,30),50(_,60))', dx=40, dy=60),
     'f5-filiforme': lambda: svg('2(_,5(_,9(_,12)))', titre="Arbre filiforme : 2, puis 5 à sa droite, puis 9 à droite de 5, puis 12 à droite de 9. Une seule branche."),
     'f5-r3': lambda: svg(R3),
-    'f5-pas-abr': lambda: svg('6(4(2,5),9(10,12))', dx=30, dy=34),
     'f5-r3-plus': lambda: svg('12(5(2(1,_),9),18(15(13,_),20))'),
     'f5-abr3': lambda: svg('12(5,18)', dx=30, dy=40),
     'f5-r3-p': lambda: svg(R3, dx=28, dy=40),
     'f5-r3-g': lambda: svg(R3, dx=36, dy=84),
-    'f5-r3-s': lambda: svg(R3, dx=26, dy=26),
-    'f5-r3-7': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=21, dy=28, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
 }
 
 
@@ -349,6 +346,58 @@ PAS_EXCEPTIONS = {'f1-dossiers', 'f4-qa', 'f4-qb', 'f4-qc', 'f4-filiforme', 'f5-
 TROP_PLATS = []
 
 
+# T257 (feuilles ABR, C20 et C21) : les arbres redessinés en petit à côté des questions qui les lisent,
+# et les dessins resserrés pour remplir la page.
+A3 = '20(10(5,_),30(25(_,27),40))'            # l'arbre des automatismes d'ABR 1
+
+
+def note_racine(dessin, x, y):
+    """Ajoute « — racine » à droite de la case de la racine (x : son bord droit, y : son milieu)."""
+    ajout = (f'<g fill="none" stroke="currentColor" stroke-width="1"><path d="M{x + 2} {y}H{x + 14}"/></g>'
+             f'<text x="{x + 17}" y="{y + 5}" text-anchor="start" font-size="14" font-style="italic" fill="currentColor">racine</text>')
+    return dessin.replace('</svg>', ajout + '</svg>')
+
+
+def rangee(dessins, titre, ecart=16):
+    """Plusieurs arbres dans UN seul SVG, côte à côte, alignés en haut (une figure à plusieurs SVG s'empile dans une colonne)."""
+    morceaux = re.findall(r'<svg class="td-arbre" viewBox="0 0 (\d+) (\d+)"[^>]*>(.*?)</svg>', dessins, re.S)
+    x, h, dedans = 0, 0, []
+    for w, hh, corps in morceaux:
+        corps = re.sub(r'<title>.*?</title>', '', corps, flags=re.S)
+        dedans.append(f'<g transform="translate({x} 0)">{corps}</g>')
+        x += int(w) + ecart
+        h = max(h, int(hh))
+    x -= ecart
+    t = html.escape(titre)
+    return f'<svg class="td-arbre" viewBox="0 0 {x} {h}" width="{x}" height="{h}" role="img" aria-label="{t}"><title>{t}</title>' + ''.join(dedans) + '</svg>'
+
+
+FIGURES.update({
+    'f4-auto-p': lambda: svg(A3, dx=30, dy=50),
+    'f4-auto-g': lambda: svg(A3, dx=30, dy=50),
+    'f4-abr-ou-pas': lambda: rangee(svg('12(5(2,9),18)', nom='Un ABR', dx=30, dy=46) + svg('12(5(2,14),18)', nom='Pas un ABR', dx=30, dy=46),
+        "Deux arbres de même forme. À gauche, un ABR : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18. À droite, pas un ABR : racine 12 ; à gauche 5, avec 2 et 14 ; à droite 18.", ecart=28),
+    'f4-r3-chemin-p': lambda: svg(R3, gras=['12', '5', '9'], dx=32, dy=64, titre="L'ABR 12 ; le chemin de la recherche de 9 est en trait épais : 12, puis 5, puis 9."),
+    'f4-r3-p': lambda: svg(R3, dx=40, dy=40, titre="L'ABR 12 : racine 12 ; à gauche 5, avec 2 et 9 ; à droite 18, avec 15 à gauche."),
+    'f5-r3-g2': lambda: svg(R3, dx=40, dy=80),
+    'f4-erreur': lambda: svg('30(20(22,25),40(35,_))', dx=34, dy=40, titre="L'arbre d'Inès : racine 30 ; à gauche 20, avec 22 à gauche et 25 à droite ; à droite 40, avec 35 à gauche."),
+    'f5-r3-q': lambda: svg(R3, dx=34, dy=48),
+    'f5-r3-n': lambda: svg(R3, dx=25, dy=40),
+    'f5-r3-m': lambda: svg(R3, dx=40, dy=40),
+    'f5-r3-w': lambda: svg(R3, dx=52, dy=42),
+    'f5-r3-7g': lambda: svg('12(5(2,9(7,_)),18(15,_))', dx=30, dy=40, gras=['7'], titre="L'ABR 12 après l'insertion de 7 : 7 est l'enfant gauche de 9, une nouvelle feuille (cercle épais)."),
+    'f5-auto-g': lambda: svg('40(20(10,30),50(_,60))', dx=40, dy=64),
+    'f5-pas-abr-p': lambda: svg('6(4(2,5),9(10,12))', dx=30, dy=40),
+    'f4-qa-p': lambda: svg('6(4(2,5),9(7,_))', nom='Arbre A', dx=30, dy=40, marge_d=30),
+    'f4-qb-p': lambda: svg('6(4(2,5),9(10,12))', nom='Arbre B', dx=30, dy=40, marge_d=30),
+    'f4-qc-p': lambda: svg('8(4(2,9),10(_,12))', nom='Arbre C', dx=30, dy=40),
+    'f4-etapes-rangs': lambda: svg('50(30(20,40),70)', dx=29, dy=40, marge_g=34, notes=[('50', '1er', 'g'), ('30', '2e', 'g'), ('70', '3e', 'd'), ('20', '4e', 'g'), ('40', '5e', 'd')],
+        titre="L'ABR obtenu en insérant 50, 30, 70, 20, 40 : racine 50 (insérée en 1er) ; à gauche 30 (2e), avec 20 (4e) à gauche et 40 (5e) à droite ; à droite 70 (3e)."),
+    'f4-prenoms-p': lambda: note_racine(prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
+        "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite.", PX=36, PY=52), 33 + 2 + 3 * 36 + 33, 3 + 12),
+})
+
+
 def ranger(page):
     texte = open(page, encoding='utf-8').read()
     vus = []
@@ -357,9 +406,13 @@ def ranger(page):
         nom = m.group(1)
         vus.append(nom)
         del PAS_VUS[:]
+        PAS_VERTICAUX.clear()
         dessin = FIGURES[nom]()
         if PAS_VUS and min(PAS_VUS) < PAS_MIN and nom not in PAS_EXCEPTIONS:
             TROP_PLATS.append(f'{nom} (pas vertical {min(PAS_VUS)})')
+        # T264 (décision du chef d'orchestre, 2/12) : sur les feuilles ABR, aucun arbre écrasé (pas vertical sous 40)
+        if '/abr/' in page.replace(os.sep, '/') and PAS_VERTICAUX and min(PAS_VERTICAUX) < 40:
+            sys.exit(f'{page} : le dessin {nom} a un pas vertical de {min(PAS_VERTICAUX)} (40 au moins : agrandi oui, déformé non)')
         return f'<!--arbre:{nom}-->' + dessin + '<!--/arbre-->'
 
     neuf = re.sub(r'<!--arbre:([\w-]+)-->.*?<!--/arbre-->', remplacer, texte, flags=re.S)
