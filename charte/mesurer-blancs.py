@@ -9,6 +9,13 @@ Usage (à la racine du dépôt) :
     python3 -I charte/mesurer-blancs.py feuille.pdf [autre.pdf…] [--bas 15] [--cible 2] [--dense 80]
                                         [--image dossier/] [--tableau]
 
+LA MESURE DE RÉFÉRENCE EST CELLE D'imprimer-td.py (sa ligne « blancs : » et ses alertes) : il appelle cet outil sur un
+PDF de contrôle où la place pour répondre, la boîte des dessins et les cadres de code à leur largeur sont grisés.
+Lancé seul sur un PDF (publié ou non), cet outil ne voit rien de grisé : il reconnaît la place pour écrire à son trait,
+mais compte comme vide le blanc entre les branches d'un dessin à traits droits et à droite des lignes courtes d'un
+cadre de code à sa largeur ; il donne donc une densité plus basse et des trous de plus (chiffres :
+charte/essais/essai-cadre-occupe.py). Seul, il sert à un premier regard sur un PDF publié, jamais à juger une feuille.
+
 La page est lue en grille de 1 mm (encre : gris < 250), dans la zone imprimée (du bord gauche au bord droit de
 l'encre du document, de la première encre de la page au pied de page). Pour chaque page :
 - « bas » : la hauteur blanche sous la dernière encre de la page, en mm (alerte au-delà de 15 mm, --bas) ;
@@ -740,6 +747,7 @@ def main():
                   f"{min((x['densite'] for x in m), default=100)}\t{round(sum(x['densite'] for x in m) / max(1, len(m)))}")
             continue
         print(f'{pdf} : {len(m)} page(s) ; {resume(m)}')
+        print("  (mesure seule, sur le PDF : la référence est celle d'imprimer-td.py, ligne « blancs : », voir l'usage)")
         for a in alertes(m, bas, cible, dense):
             print('  Attention : blanc, ' + a)
         for a in remarques(m):

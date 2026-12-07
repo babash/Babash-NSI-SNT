@@ -54,6 +54,8 @@ Le script :
    page, la position et ce qui le borde, et pour un nombre de pages différent de data-pages-cible="N" (sur <main>) ;
    « Remarque » pour un petit blanc dans un cadre un peu plus large que son contenu. Une ligne « blancs : » résume
    chaque feuille.
+   Avec --cadres-non-occupes (T268, pour un essai seulement) : les cadres de code à leur largeur ne sont pas grisés
+   (charte/essais/essai-cadre-occupe.py chiffre ainsi la règle).
    Avec --image DOSSIER (T261) : chaque page de la feuille, les trous surlignés en rouge et numérotés comme les
    alertes (les mêmes mesures que la ligne « blancs : », faites sur le PDF de contrôle ; mesurer-blancs.py --image,
    lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 0 à 5
@@ -490,7 +492,10 @@ def defauts_de_page(p, sortie, pages, cible=None):
     """Les défauts de page (T140), en « Attention » : question coupée de sa réponse, titre orphelin, page presque
     vide, grand blanc en bas d'une page. Le PDF de repères est fait à côté, puis effacé."""
     att = []
-    info = p.evaluate(REPERES_POSER)
+    # --cadres-non-occupes (T268, essai seulement : charte/essais/essai-cadre-occupe.py) : le cadre de code à sa largeur
+    # n'est pas grisé, pour chiffrer la règle « un cadre de code à sa largeur compte comme occupé »
+    info = p.evaluate(REPERES_POSER.replace("pre[data-td-mep-plein]:not(#td-mep-x) { background: #ddd !important; }", "")
+                      if '--cadres-non-occupes' in sys.argv else REPERES_POSER)
     tmp = sortie[:-4] + '.reperes.pdf'
     mesures = []
     try:
