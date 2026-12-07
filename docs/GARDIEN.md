@@ -118,8 +118,12 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   prénom », son pied de page et sa ligne « Code source » ; on le compare page à page à cette mise bout à bout.
   `imprimer-td.py`, avec plusieurs adresses, fait au contraire un PDF d'un seul tenant, avec « Nom et prénom » une
   seule fois (T256, T258). Un corrigé réuni (`--corrige`) se compare à sa version publiée : il garde son nombre de
-  pages, ou la fiche change dans la même publication. Pour essayer une question « Écris le programme » quand Python
-  ne se charge pas depuis jsDelivr (injoignable depuis les sessions le 2 et le 3/12) : le paquet npm
+  pages, ou la fiche change dans la même publication. La légende d'un symbole (feuille 1 des arbres : « Question
+  marquée ★ : en plus, pour aller plus loin. ») se compare à chaque ★ que pose le moteur, à l'écran et sur papier :
+  « ★ bonus » sur une question `data-bonus` du tronc, une ★ près du numéro d'une question en tableau sur papier (bonus
+  du tronc ou « Pour aller plus loin »), et les titres « ★ À retenir » et « ★ Pour aller plus loin » (T262 : « ★ : en
+  plus » était faux, le premier ★ qui suit étant le titre « ★ À RETENIR » ; T266). Pour essayer une question « Écris
+  le programme » quand Python ne se charge pas depuis jsDelivr (injoignable depuis les sessions le 2 et le 3/12) : le paquet npm
   `pyodide@0.29.3` (registry.npmjs.org) contient `pyodide.js` et les fichiers qu'il charge ; servi en local par un
   petit serveur qui ajoute l'en-tête
   `Access-Control-Allow-Origin`, il se déclare par `add_init_script` (`window.TD_PYODIDE`, jamais dans la page),
