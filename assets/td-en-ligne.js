@@ -2039,9 +2039,13 @@
           var l = lignes[k2 * parCol + r];
           if (!l) { tr.appendChild(el('td', { colspan: '3', class: 'td-groupe-rien' })); continue; }
           var cons = el('td', { class: 'td-groupe-q' });
+          // une question bonus du tronc : « ★ bonus » en toutes lettres en tête de sa consigne, comme dans le titre d'une
+          // question hors tableau (T265 ; avant : « ★ » seul sous le numéro, la rangée doublait de hauteur, et « ★ » seul
+          // marque aussi « À retenir »). Dans « Pour aller plus loin », rien : le titre de la partie le dit déjà.
+          if (l.q.bonus && !l.q.loin) cons.appendChild(el('span', { class: 'td-q-bonus td-groupe-bonus', text: '★ bonus' }));
           if (l.c) Array.prototype.forEach.call(l.c.childNodes, function (n) { cons.appendChild(n.cloneNode(true)); });
           insecables(cons);
-          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: '★' }) : null]));
+          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) })]));
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
           if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
