@@ -37,3 +37,11 @@ Critiques C20 (« des trous partout ») et C21 (« ils doivent aller chercher à
 
 - `dessiner-arbres.py` : les dessins T257 sont dans un bloc à part (`FIGURES.update`, avant `ranger`), avec deux aides : `rangee` (plusieurs arbres dans un seul SVG, car une figure à plusieurs SVG s'empile dans une colonne) et `note_racine` (« — racine » à côté de la racine de l'ABR des prénoms).
 - `verifier.py` : un bloc T257 (avant `premiere`) recalcule les réponses des questions ajoutées ou changées, et vérifie que les ordres d'insertion acceptés par les deux questions « propose un ordre » sont exactement les bons : 79 ordres qui redonnent l'ABR complet de 40, 20, 60, 10, 30, 50, 70 (l'ordre donné est refusé, avec un retour), et les 64 ordres qui donnent un ABR de hauteur 6.
+
+## Les feuilles ABR, suites de la Critique T260 (T264, 7/12/2026)
+
+- Aucune consigne ne donne la réponse d'une autre : les questions 8 et 9 d'ABR 1 demandent « la clé mal placée, ou « aucune » » ; la 10 « justifie ta réponse » ; la 19 porte sur d'autres clés (2, 4, 5, 9, 11, 16, 17, 20, 23) que celles de la 13 ; la question d'ABR 2 sur l'arbre qui n'est pas un ABR demande ce que fait la recherche au nœud 9 (plus « pourquoi elle ne trouve pas 10 »).
+- À l'écran, un arbre à dessiner se rend par son **parcours préfixe** (questions 13, 32 et 41 d'ABR 1) : ni l'ordre d'insertion donné, ni le parcours en largeur, qui lui est égal pour les arbres des questions 32 et 41, ne se recopient de l'énoncé.
+- « Justifie / Explique en une phrase » : deux lignes de 120 mm ou plus, ou trois en colonne étroite ; la première phrase de la correction tient dans cette place.
+- `dessiner-arbres.py` refuse, pour les pages `abr/`, un dessin au pas vertical sous 40 ; les dessins qui ne servaient plus (f4-qa, f4-qb, f4-qc, f4-filiforme, f5-pas-abr, f5-r3-s, f5-r3-7) sont retirés ; les arbres corrigés des questions 32 et 41 (f4-complet, f4-bac) sont à la taille de leur cadre.
+- `verifier.py` : un bloc T264 recalcule les préfixes, la hauteur de la 19 (et l'ordre de hauteur 3 de sa correction), l'infixe de la consigne 46 et les chemins cités par les corrections des questions 30, 62 et 69.
