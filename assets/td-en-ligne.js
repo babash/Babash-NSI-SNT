@@ -1244,6 +1244,9 @@
     // une réponse rédigée d'une ligne (libre, data-lignes="1") tient aussi sur une rangée (T123d)
     var uneLigne = this.type === 'libre' && (this.s.getAttribute('data-lignes') || '').trim() === '1';
     if ((this.type !== 'courte' && !uneLigne) || this.s.classList.contains('td-cote')) return false;
+    // data-largeur-papier="pleine" (T265) : sur papier, la ligne d'écriture sous la consigne, sur toute la largeur de sa
+    // colonne (ni rangée, ni tableau « N° | Consigne | Réponse »), quelle que soit la longueur de la réponse modèle
+    if (this.s.getAttribute('data-largeur-papier') === 'pleine') return false;
     var consignes = 0, ok = true;
     Array.prototype.forEach.call(this.s.children, function (c) {
       if (c.matches('script, [data-support="ecran"], .td-plus-loin:not([data-support="papier"])')) return;
@@ -1894,7 +1897,7 @@
     var r = this.r, minuterie = null;
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
-        p.classList.remove('td-ajuste'); p.style.removeProperty('--td-reduc');
+        p.classList.remove('td-ajuste', 'td-deborde'); p.style.removeProperty('--td-reduc'); p.style.removeProperty('margin-right');
         if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
         // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne) : un code qui ne
         // dépasse que de 8 % au plus est un peu réduit plutôt que coupé
@@ -1904,6 +1907,12 @@
         if (sw > w + 0.5 && sw - w <= 0.08 * w) {
           p.style.setProperty('--td-reduc', String(Math.floor((w - 2) / sw * 1000) / 1000));
           p.classList.add('td-ajuste');
+        } else if (sw > w + 0.5 && window.innerWidth >= 1100 && !p.closest('.td-cote-a-cote, .td-colonnes, .td-grille-reponses, .td-options')) {
+          // T265 : sur un grand écran, un code pleine largeur plus large que la colonne déborde dans la marge de droite,
+          // à sa taille (avant : ses lignes passaient à la ligne, avec « → », même à 1440 px) ; s'il n'y a pas la place
+          // (32 px gardés au bord de la fenêtre), il passe à la ligne comme avant
+          var place = window.innerWidth - p.getBoundingClientRect().right - 32;
+          if (sw - w + 2 <= place) { p.style.marginRight = -(sw - w + 2) + 'px'; p.classList.add('td-deborde'); }
         }
       });
       // une case et le mot qui la touche : gardés ensemble seulement s'ils tiennent sur une rangée (sinon, coupure entre eux)
@@ -2278,8 +2287,9 @@
      question remplie ; chacune garde son état, son coup de pouce et sa correction (échelle d'aide). Sur papier, rien
      de propre au bloc : ses questions courtes forment le tableau « N° | Consigne | Réponse » habituel (à côté de la
      figure dans un côte à côte). Entrée dans une case : la question seule. */
-  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct, hors d'un côte à côte) : le
-  // moteur le met côte à côte, la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177)
+  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct) : le moteur le met côte à côte,
+  // la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177) ; depuis T265, aussi dans une colonne d'un
+  // côte à côte (un côte à côte imbriqué : ses proportions sont les siennes, plus celles de son parent, T261)
   // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte « ★ » et la mention, en mots
   Feuille.prototype.allerPlusLoin = function () {
     this.r.querySelectorAll('.td-aller-plus-loin').forEach(function (sec) {
@@ -2291,7 +2301,6 @@
   };
   Feuille.prototype.automatismesFigure = function () {
     this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
-      if (bloc.closest('.td-cote-a-cote')) return;
       var figs = Array.prototype.filter.call(bloc.children, function (c) { return c.matches('figure, svg, .td-schema'); });
       if (!figs.length) return;
       var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });

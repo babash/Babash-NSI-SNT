@@ -907,7 +907,7 @@ textarea.td-libre { width: 100%; resize: vertical; }
 /* ── Code à l'écran (T140, revu en T177 après le Gardien T181 ; R23, B1, B2) : une ligne de code trop longue passe à
    la ligne SANS FAUSSER LA STRUCTURE. Le moteur range chaque ligne en : numéro | bandes d'indentation | contenu
    (span.td-c). Seul le contenu passe à la ligne : la première rangée garde le vrai retrait ; les rangées de suite
-   sont décalées de 6 caractères de plus (plus qu'un niveau), portent « → » dans la marge des numéros, et les bandes descendent avec
+   sont décalées de 6 caractères de plus (plus qu'un niveau), portent « → » dans la marge des numéros, et (T265) les bandes ne descendent pas avec
    elles. Coupure aux espaces et après , ( [ ou un « . » devant un nom (<wbr> posés par le moteur), jamais au milieu
    d'un nom : un nom trop long fait défiler la ligne dans son cadre. Un code aligné en colonnes (td-aligne), un
    message d'erreur et une console ne passent jamais à la ligne : ils défilent dans leur cadre (les carets restent
@@ -916,6 +916,9 @@ textarea.td-libre { width: 100%; resize: vertical; }
 @media screen {
   .td pre.td-code:not(.td-aligne) .td-l:not(.td-l-com):has(> .td-c) { display: flex; align-items: stretch; }
   .td pre.td-code:not(.td-aligne) .td-l > .td-num, .td pre.td-code:not(.td-aligne) .td-l > .td-ind { flex: none; height: auto; min-height: calc(var(--td-interligne-code) * 1em); }
+  /* T265 : les bandes et filets d'indentation s'arrêtent à la première rangée de la ligne : sur les rangées de suite
+     (une ligne passée à la ligne), ni bande grise ni filet, qu'on aurait pris pour un niveau de plus ; « → » marque la suite */
+  .td pre.td-code:not(.td-aligne) .td-l > .td-ind { align-self: flex-start; height: calc(var(--td-interligne-code) * 1em); }
   .td pre.td-code:not(.td-aligne) .td-l > .td-c { flex: 1 1 0; min-width: 0; white-space: pre-wrap; overflow-wrap: normal; word-break: normal;
     padding-left: 6ch; text-indent: -6ch; }
   .td pre.td-code:not(.td-aligne) .td-c > * { text-indent: 0; }
@@ -1078,12 +1081,22 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 @media screen and (max-width: 559.98px) {
   .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
 }
-/* à partir de 560 px : la consigne et la case sur une même rangée */
+/* T265 : la largeur minimale de la consigne. Le bloc est un conteneur : la consigne et la case ne se mettent sur une même
+   rangée que si le BLOC a 360 px au moins (la consigne garde alors 170 px au moins) ; plus étroit (un bloc dans une
+   colonne étroite, à côté de sa figure), la case passe sous la consigne, comme sur téléphone. Sans effet sur un bloc pleine
+   largeur ni dans une colonne d'un côte à côte ordinaire (360 px et plus dès 1000 px de fenêtre). */
+@media screen { .td-automatismes.td-auto-pret { container-type: inline-size; } }
+@container (max-width: 359.98px) {
+  .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
+}
+/* à partir de 560 px de fenêtre (et 360 px de bloc) : la consigne et la case sur une même rangée */
 @media screen and (min-width: 560px) {
-  .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
-  .td-auto-pret > .td-q.td-auto-q > .td-reponse { grid-column: 3; grid-row: 1; margin: 0; }
-  .td-auto-pret > .td-q.td-auto-q > :not(.td-q-titre):not(.td-consigne):not(.td-reponse) { grid-column: 1 / -1; }
-  .td-auto-pret .td-auto-q .td-reponse > .td-retour-zone, .td-auto-pret .td-auto-q .td-reponse > .td-actions { margin-top: .25rem; }
+  @container (min-width: 360px) {
+    .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
+    .td-auto-pret > .td-q.td-auto-q > .td-reponse { grid-column: 3; grid-row: 1; margin: 0; }
+    .td-auto-pret > .td-q.td-auto-q > :not(.td-q-titre):not(.td-consigne):not(.td-reponse) { grid-column: 1 / -1; }
+    .td-auto-pret .td-auto-q .td-reponse > .td-retour-zone, .td-auto-pret .td-auto-q .td-reponse > .td-actions { margin-top: .25rem; }
+  }
 }
 .td-auto-pret .td-auto-q input.td-champ { width: 100%; min-width: 0; flex: 1 1 6rem; }
 /* une question à choix dans le bloc : ses options sous la consigne, sur toute la largeur */

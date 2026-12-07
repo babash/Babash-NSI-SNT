@@ -72,11 +72,42 @@ def grille(pdf, page):
     entete, _, donnees = img.partition(b'\n255\n')
     larg, haut = (int(v) for v in entete.split()[1:3])
     W, H = larg // 2, haut // 2
-    g = []
+    g, gris = [], []
     for y in range(H):
         r1, r2 = donnees[(2 * y) * larg:(2 * y + 1) * larg], donnees[(2 * y + 1) * larg:(2 * y + 2) * larg]
         g.append(bytearray(1 if min(r1[2 * x], r1[2 * x + 1], r2[2 * x], r2[2 * x + 1]) < SEUIL_ENCRE else 0 for x in range(W)))
+        # T265 : le gris uni du PDF de contrôle d'imprimer-td.py (#ddd : la boîte d'un dessin, un cadre de code à sa largeur)
+        gris.append(bytearray(1 if all(GRIS_MIN <= v <= GRIS_MAX for v in (r1[2 * x], r1[2 * x + 1], r2[2 * x], r2[2 * x + 1])) else 0 for x in range(W)))
+    GRIS[(pdf, page)] = gris
     return g, W, H
+
+
+GRIS = {}
+GRIS_MIN, GRIS_MAX = 205, 235
+
+
+def boites_grises(gris, x0, x1, y0, y1):
+    """Les boîtes grisées par imprimer-td.py (dessins, cadres de code à leur largeur) : les rectangles englobants des
+    plages de gris uni d'au moins 8 × 8 mm (T265)."""
+    vu = set()
+    out = []
+    for sy in range(y0, y1):
+        for sx in range(x0, x1):
+            if not gris[sy][sx] or (sx, sy) in vu:
+                continue
+            pile, xs, ys = [(sx, sy)], [], []
+            vu.add((sx, sy))
+            while pile:
+                x, y = pile.pop()
+                xs.append(x)
+                ys.append(y)
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if x0 <= nx < x1 and y0 <= ny < y1 and gris[ny][nx] and (nx, ny) not in vu:
+                        vu.add((nx, ny))
+                        pile.append((nx, ny))
+            if max(xs) - min(xs) >= 7 and max(ys) - min(ys) >= 7:
+                out.append((min(xs), min(ys), max(xs), max(ys)))
+    return out
 
 
 def lignes_de_texte(pdf):
@@ -446,6 +477,15 @@ def decrire(g, texte, x, y, l, h, Z, x0=None, x1=None, boites=()):
     if not cadre and x1 is not None and fin_de_prose(g, texte, x, y, l, h, x0, x1, boites):
         return 'fin de lignes', 'à droite de lignes de texte courtes (la fin d\'un paragraphe)'
     if cadre == 'fin de lignes':
+        # T265 : un blanc sous (ou sur) un dessin, dans un encadré (« À retenir » : texte à gauche, figure à droite, rien
+        # sous la figure) n'est pas la fin de lignes courtes : le dessin, juste au-dessus ou au-dessous, couvre le blanc
+        # sur la moitié de sa largeur au moins. Un cadre de code n'a pas de dessin : il n'est pas touché.
+        for ax, ay, bx, by in boites:
+            recouvre = min(bx, x + l - 1) - max(ax, x) + 1
+            # (12 mm : la légende du dessin peut être entre lui et le blanc)
+            if recouvre >= l / 2 and (0 <= y - by <= 12 or 0 <= ay - (y + h) <= 12):
+                return 'sous un bloc', ('dans un encadré, ' + ('sous un dessin' if 0 <= y - by <= 12 else 'au-dessus d\'un dessin')
+                                        + ' : une colonne plus courte que sa voisine ? (un bloc de plus à côté du texte, ou le dessin plus grand)')
         return 'fin de lignes', 'à droite de lignes courtes, dans un cadre que sa plus longue ligne remplit'
     if cadre == 'interne':
         if l < CADRE_TROU_L and l * h < CADRE_TROU_A:
@@ -517,6 +557,7 @@ def mesurer(pdf, rect=None, maxi=TROUS_MAX, image=None):
         cadres = remplir_cadres(g, max(0, x0 - 3), min(W, x1k + 3), haut, bas)
         boites = []
         figures = remplir_figures(g, texte.get(k, []), x0, x1k, haut, bas, boites)
+        boites += boites_grises(GRIS.pop((pdf, k)), x0, x1k, haut, bas)
         surface = max(1, (x1k - x0) * (bas - haut))
         vide = blanc_ouvert(g, x0, x1k, haut, bas)
         densite = round(100 * (1 - vide / surface))

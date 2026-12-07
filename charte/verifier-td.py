@@ -664,6 +664,8 @@ def controler_mise_en_page(lu):
         v, cl = x.attrs['data-largeur-papier'], set(x.classes())
         if v == 'pleine' and x.tag == 'figure' and 'td-schema' in cl:
             continue
+        if v == 'pleine' and 'td-q' in cl and x.attrs.get('data-type') == 'courte':
+            continue                    # T265 : la ligne d'écriture sur toute la largeur de sa colonne
         if v == 'contenu' and x.tag == 'pre' and cl & {'td-code', 'td-console', 'td-sortie-exemple'}:
             continue
         if v == 'contenu' and 'td-col' in cl and x.parent is not None and 'td-cote-a-cote' in x.parent.classes():
@@ -677,7 +679,7 @@ def controler_mise_en_page(lu):
                 err.append('data-largeur-papier="contenu" sur une colonne sans code, console ni dessin de largeur connue '
                            '(svg à width en px, cadre à data-largeur) : rien à mesurer')
             continue
-        err.append(f'data-largeur-papier="{v}" sur {x.tag}.{".".join(x.classes())} : « pleine » sur figure.td-schema ; « contenu » '
+        err.append(f'data-largeur-papier="{v}" sur {x.tag}.{".".join(x.classes())} : « pleine » sur figure.td-schema ou une question courte ; « contenu » '
                    'sur un div.td-col de côte à côte, un pre.td-code ou une console')
     for x in r.tous(lambda e: 'data-disposition' in e.attrs):
         if x.attrs['data-disposition'] != 'ligne' or 'td-schema' not in x.classes():
