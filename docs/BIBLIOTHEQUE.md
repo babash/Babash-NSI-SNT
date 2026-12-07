@@ -182,6 +182,12 @@ son adaptation pour le Web par Joe Germuska, son adaptation en notebook par Germ
 puis la copie hébergée sur ce site. Une ressource externe à laquelle l'enseignant n'a pas
 participé est créditée à son site d'origine, sans « reprise » : CyberCase est d'Etienne Clave
 (exomorphisme.fr), et s'inspire de The SQL Murder Mystery de Joon Park et Cathy He.
+Les fiches de révision de l'enseignant ont un seul libellé de crédit, « Fiches de révision NSI
+(dépôt fiches-nsi) » (décision de l'enseignant du 1er décembre 2026) : les 22 fiches de la
+collection le portent et, depuis le 7 décembre 2026, les 25 fiches qui s'appuient sur l'une d'elles
+(cours-quiz et quiz de révision de QuizzNSI, contrôles de notions, annales par notion) la citent
+sous ce nom. « FichesNSI », l'ancien nom de la collection, reste un mot-clé de la fiche « Les
+variables et les opérateurs en Python » : la recherche de ce mot la trouve encore.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec
