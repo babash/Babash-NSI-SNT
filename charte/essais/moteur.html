@@ -271,6 +271,22 @@ def chercher(arbre, cle):
       </div>
     </div>
   </div>
+  <!-- T268 (C22) : un code à trous dont seules deux lignes ont une case (sur papier, 6,2 mm pour elles seules) ; chaque
+       case à la place de sa réponse modèle sur papier (data-trous-papier="reponse") ; une consigne propre au papier
+       (data-consigne-papier) ; un côte à côte « papier seulement » (data-ecran="pile") -->
+  <div class="td-cote-a-cote" data-proportions="3/4" data-ecran="pile" id="c22">
+    <div class="td-col">
+      <section class="td-q" data-type="trous" id="t1" data-trous-papier="reponse">
+        <p class="td-consigne" data-consigne-papier="Complète la fonction dans les cases.">Recopie et complète la fonction.</p>
+        <pre class="td-code">
+def taille(a):
+    if a is None:
+        return [[0]]
+    return 1 + taille(a.gauche) + [[taille(a.droit)]]</pre>
+      </section>
+    </div>
+    <div class="td-col"><p id="c22b">La taille compte les nœuds de l'arbre.</p></div>
+  </div>
   <!-- T268 : la légende du symbole des bonus, posée par le moteur (un span vide), et une légende déjà écrite avec « ★ » -->
   <p id="leg1">Légende posée par le moteur : <span class="td-legende-bonus"></span></p>
   <p id="leg2">Légende déjà écrite : Question marquée&nbsp;&#x2605;&nbsp;: en plus, pour aller plus loin.</p>

@@ -53,6 +53,7 @@ import functools
 import importlib.util
 import http.server
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -262,6 +263,21 @@ def essais_t261(p, base, pages):
         etoile: e.textContent.includes(String.fromCharCode(0x2605)), texte: e.textContent.replace(/\\s+/g, ' ').trim() }; })""")
     ok(all(x['s'] == 1 and not x['etoile'] and 'Question marquée' in x['texte'] and 'en plus, pour aller plus loin.' in x['texte'] for x in r),
        f'la légende : posée par le moteur (span.td-legende-bonus), et « Question marquée ★ » déjà écrit, chacune avec le coffre, sans étoile ({r})')
+    # 11f bis. (T268, C22) imprimé : dans un code à trous, 6,2 mm seulement pour une ligne qui a une case ; chaque case de
+    # t1 à la place de sa réponse modèle (« 0 » : 12 mm ; « taille(a.droit) », 15 caractères : 40 mm) ; la consigne papier ;
+    # le côte à côte « papier seulement », côte à côte sur papier
+    r = p.evaluate("""() => { const mm = 25.4 / 96, h = l => Math.round(l.getBoundingClientRect().height * mm * 10) / 10;
+        const ls = [...document.querySelectorAll('#t1 pre.td-code .td-l')];
+        const c = document.querySelectorAll('#c22 > .td-col');
+        return { avec: ls.filter(l => l.querySelector('.td-trou')).map(h), sans: ls.filter(l => !l.querySelector('.td-trou')).map(h),
+                 cases: [...document.querySelectorAll('#t1 .td-trou')].map(i => Math.round(i.getBoundingClientRect().width * mm)),
+                 consigne: document.querySelector('#t1 .td-consigne').innerText.trim(),
+                 cote: c[1].getBoundingClientRect().left > c[0].getBoundingClientRect().right - 1 }; }""")
+    ok(all(5.9 <= x <= 6.6 for x in r['avec']) and r['sans'] and all(x < 5.5 for x in r['sans']),
+       f'code à trous imprimé : 6,2 mm pour les lignes à case, la hauteur d\'un code ordinaire pour les autres ({r["avec"]}, {r["sans"]})')
+    ok(r['cases'] == [12, 40], f'data-trous-papier="reponse" : chaque case à la place de sa réponse modèle (12 et 40 mm attendus : {r["cases"]})')
+    ok(r['consigne'] == 'Complète la fonction dans les cases.', f'data-consigne-papier : la consigne papier imprimée (« {r["consigne"]} »)')
+    ok(r['cote'], 'data-ecran="pile" : côte à côte sur papier')
     # 11g. data-erreur="dessous" : le code à la largeur de ses lignes, la zone de réponse prend le reste
     r = p.evaluate("""() => { const b = s => document.querySelector('#r2 > ' + s).getBoundingClientRect(), q = document.getElementById('r2').getBoundingClientRect();
         return { code: b('pre.td-code').width / q.width, rep: b('.td-reponse').width / q.width }; }""")
@@ -336,6 +352,12 @@ def essais_t261(p, base, pages):
             return { bloc: Math.round(b.getBoundingClientRect().width), consigne: Math.round(c.getBoundingClientRect().width), dessous: rep.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 }; }""")
         ok((r['bloc'] < 420 and r['dessous'] and r['consigne'] > 0.6 * r['bloc']) or (r['bloc'] >= 420 and not r['dessous'] and r['consigne'] >= 165),
            f'm19 à {w} px : bloc d\'automatismes de {r["bloc"]} px, la consigne à {r["consigne"]} px, la case {"dessous" if r["dessous"] else "sur sa rangée"}')
+    p.set_viewport_size({'width': 1440, 'height': 900}); p.wait_for_timeout(300)
+    r = p.evaluate("""() => { const c = document.querySelectorAll('#c22 > .td-col'), t1 = document.querySelector('#t1');
+        return { pile: c[1].getBoundingClientRect().top >= c[0].getBoundingClientRect().bottom - 1, consigne: t1.querySelector('.td-consigne').innerText.trim(),
+                 cases: [...t1.querySelectorAll('.td-trou')].map(i => Math.round(i.getBoundingClientRect().width)) }; }""")
+    ok(r['pile'] and r['consigne'] == 'Recopie et complète la fonction.' and len(set(r['cases'])) == 1,
+       f'à 1440 px : data-ecran="pile" l\'une sous l\'autre, la consigne d\'écran, les cases d\'une même largeur ({r})')
     p.set_viewport_size({'width': 320, 'height': 900}); p.wait_for_timeout(400)
     r = p.evaluate("""() => { const pre = document.getElementById('m17'), lh = parseFloat(getComputedStyle(pre).lineHeight);
         const l = [...pre.querySelectorAll('.td-l')].find(x => x.querySelector('.td-c') && x.querySelector('.td-c').getBoundingClientRect().height > lh * 1.5);
@@ -701,6 +723,21 @@ def main():
         avec = p.evaluate("[...document.querySelectorAll('.td-barre-outils button')].map(b => b.textContent)")
         ok('Imprimer la feuille' not in sans and 'Imprimer la feuille' in avec, f'data-papier="non" : pas de bouton « Imprimer la feuille » ({sans}) ; sans l\'attribut, il reste')
         essais_t261(p, base, pages)
+        # T268 : une feuille sans légende du coffre : « bonus » en toutes lettres à côté du coffre sur papier (titre et tableau)
+        source = open(os.path.join(RACINE, 'charte', 'essais', 'moteur.html'), encoding='utf-8').read()
+        sans = re.sub(r'<p id="leg[12]">.*?</p>', '', source)
+        temoin = os.path.join(RACINE, 'charte', 'essais', '.temoin-sans-legende.html')
+        open(temoin, 'w', encoding='utf-8').write(sans)
+        try:
+            for nom, url in (('sans légende', base + '/charte/essais/.temoin-sans-legende.html'), ('avec légende', pages['essais'])):
+                p.set_viewport_size({'width': 1280, 'height': 900}); p.goto(url); p.wait_for_timeout(300); p.emulate_media(media='print')
+                r = p.evaluate("""() => ({ classe: document.querySelector('main.td').classList.contains('td-sans-legende-bonus'),
+                    mots: [...document.querySelectorAll('.td-groupe-bonus-mot, .td-q-marque-bonus .td-q-bonus-mot')].filter(e => e.getClientRects().length).length })""")
+                p.emulate_media(media='screen')
+                ok(r['classe'] == (nom == 'sans légende') and (r['mots'] > 0) == (nom == 'sans légende'),
+                   f'{nom} : « bonus » en toutes lettres sur papier {"oui" if nom == "sans légende" else "non"} ({r})')
+        finally:
+            os.remove(temoin)
         ok(not erreurs_js, f'aucune erreur JavaScript ({erreurs_js[:3]})')
         b.close()
     s.shutdown()
