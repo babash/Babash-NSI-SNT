@@ -156,6 +156,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
 - `annexes_code_source.py` liste les fiches qui ont un dépôt sans le donner en
   « Code source » ; `chemins_readme.py` vérifie que les chemins cités dans un README existent.
 
+Depuis le 7 décembre 2026 (H01), `homogeneite.py` fait l'inventaire de la tâche hebdomadaire
+« Homogénéisation ». Dans le texte affiché du site et des dépôts `quizz-nsi` et `fiches-nsi` (jamais
+dans le code, les scripts, les attributs ni les réponses), il compte, par dépôt et par type de
+fichier, les écarts de forme (guillemets et espaces insécables, apostrophes, points de suspension,
+majuscules sans accent, numéros de chapitre…) et, avec `--noms`, les variantes écrites du nom de
+chaque collection, application ou notion (par exemple, pour les Fiches de révision NSI, leur ancien
+nom et le nom de leur dépôt) :
+`python3 -I .github/gardien/homogeneite.py --depot site=. --depot quizz-nsi=<copie> --depot fiches-nsi=<copie> --noms`
+(`--titres`, `--exemples N`, `--json` : voir `--help`). Il ne modifie rien, et son code de sortie est 0
+quels que soient les écarts : c'est un inventaire, pas un contrôle. Les fichiers construits de la
+bibliothèque (`donnees/bibliotheque*.json`), qui recopient les fiches, ne sont pas comptés. Les
+chiffres de chaque passage sont suivis dans `coordination/homogeneisation.md` du projet.
+
 Les dépôts de l'enseignant sont renommés sans redirection depuis le 21 novembre 2026 (T100) : le
 validateur refuse, dans les fiches et la vitrine, l'ancienne adresse d'un dépôt inscrit dans
 `scripts/depots-renommes/`. Pour les autres fichiers d'une branche écrite avant un renommage (pages,

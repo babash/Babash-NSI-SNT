@@ -83,7 +83,7 @@ Les motivations varient d'un·e élève à l'autre, mais des succès rapides et 
 
 Une fiche de synthèse, un mémo dans l'activité, ou une carte de progression.
 
-- **La ressource.** Les [fiches de révision](types/fiche-de-revision.md) du site FichesNSI : une notion, une feuille A4. Par exemple [« Les piles et les files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=fiche-piles-files-python).
+- **La ressource.** Les [fiches de révision](types/fiche-de-revision.md) du site Fiches de révision NSI : une notion, une feuille A4. Par exemple [« Les piles et les files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=fiche-piles-files-python).
 
 ### 2.8 La correction automatique libère du temps
 
