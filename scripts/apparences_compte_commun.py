@@ -80,6 +80,18 @@ def construire(chemin):
                 acces = "haut_fait" if trophee else "credits"
             elements.append({"id": f"{e}:{o['id']}", "emplacement": e, "nom": o["nom"], "famille": o["famille"],
                              "acces": acces, "prix": PRIX[e] if acces == "credits" else None})
+    # T217 (décision de l'enseignant du 1/12) : les hauts à gagner (catalogue.haut_gagne du moteur 2.3) sont des trophées
+    # de l'emplacement « haut » (genre tenue en base, migration 0014), jamais dans identite.haut (les hauts libres)
+    libres = {h["id"] for h in cat["haut"]}
+    for h in cat.get("haut_gagne", []):
+        if not IDENTIFIANT.match(h["id"]):
+            erreur(f"identifiant de haut illisible : haut:{h['id']}")
+        if h["id"] in libres:
+            erreur(f"haut à la fois libre et à gagner : haut:{h['id']}")
+        if h.get("famille") not in FAMILLES_TROPHEES:
+            erreur(f"un haut à gagner est un trophée (famille {', '.join(sorted(FAMILLES_TROPHEES))}) : haut:{h['id']}")
+        elements.append({"id": f"haut:{h['id']}", "emplacement": "haut", "nom": h["nom"], "famille": h["famille"],
+                         "acces": "haut_fait", "prix": None})
     for c in cat["compagnon"]:
         if c["id"] == "aucun":
             continue
@@ -106,6 +118,8 @@ def construire(chemin):
         "defaut": source["defaut"],
         "identite": identite,
         "emplacements": cat["emplacements"] + [{"id": "compagnon", "nom": "Compagnon"}],
+        # T217 : l'emplacement des hauts à gagner, à part des objets (une page ne le propose pas comme un objet)
+        "tenues": [{"id": "haut", "nom": "Le haut"}] if cat.get("haut_gagne") else [],
         "familles": [dict(f, trophees=f["id"] in FAMILLES_TROPHEES) for f in cat["familles"]],
         "elements": elements,
     }

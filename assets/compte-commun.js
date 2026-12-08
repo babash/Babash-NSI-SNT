@@ -385,7 +385,9 @@
       var I = A.identite, ok = true;
       function dans(liste, v) { return (liste || []).some(function (x) { return x.id === v; }); }
       function couleur(liste, v) { return typeof v === 'string' && (/^#[0-9a-f]{6}$/i.test(v) || dans(liste, v)); }
-      ['lignee', 'corps', 'coiffure', 'haut', 'bas', 'chaussures'].forEach(function (k) { if (a[k] != null && !dans(I[k], a[k])) ok = false; });
+      ['lignee', 'corps', 'coiffure', 'bas', 'chaussures'].forEach(function (k) { if (a[k] != null && !dans(I[k], a[k])) ok = false; });
+      /* T217, comme la base (0014) : un haut à gagner (inscrit au catalogue) doit être à soi ; les autres hauts sont libres */
+      if (a.haut != null && !dans(I.haut, a.haut) && !(element('haut:' + a.haut) && possede('haut:' + a.haut))) ok = false;
       if (a.teint != null && !dans(I.teint, a.teint)) ok = false;
       if (a.cheveux != null && !couleur(I.couleurs.cheveux, a.cheveux)) ok = false;
       if (a.fauteuil != null && typeof a.fauteuil !== 'boolean') ok = false;

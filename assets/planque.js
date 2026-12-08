@@ -287,7 +287,12 @@
   }
 
   function possede(e) { return e.acces === 'libre' ? e.actif !== false : fiche.elements.indexOf(e.id) >= 0; }
-  function nomEmplacement(id) { var m = (A.emplacements || []).filter(function (x) { return x.id === id; })[0]; return m ? m.nom : id; }
+  function nomEmplacement(id) { var m = (A.emplacements || []).concat(A.tenues || []).filter(function (x) { return x.id === id; })[0]; return m ? m.nom : id; }
+  /* T217 : les hauts à gagner que ce compte a reçus (catalogue de la base : rien tant que sa migration 0014 n'est pas là) */
+  function hautsGagnes() {
+    return cat.elements.filter(function (e) { return e.emplacement === 'haut' && possede(e); })
+      .map(function (e) { return { id: e.id.split(':')[1], nom: e.nom }; });
+  }
   function copieAvatar(a) { return JSON.parse(JSON.stringify(a || A.defaut)); }
 
   /* Une liste déroulante de la loge */
@@ -344,7 +349,7 @@
     identite.appendChild(fauteuil);
 
     var tenue = el('fieldset', { class: 'cc-groupe' }, [el('legend', null, 'Ta tenue'),
-      choix('Haut', I.haut, essai.haut, champ('haut')),
+      choix('Haut', I.haut.concat(hautsGagnes()), essai.haut, champ('haut')),
       choix('Couleur du haut', couleurs('tissu'), c.haut, couleur('haut')),
       choix('Bas', I.bas, essai.bas, champ('bas')),
       choix('Couleur du bas', couleurs('tissu'), c.bas, couleur('bas')),
@@ -473,6 +478,7 @@
   function avecElement(e) {
     var a = copieAvatar(fiche.avatar);
     if (e.emplacement === 'compagnon') a.compagnon = e.id.split(':')[1];
+    else if (e.emplacement === 'haut') a.haut = e.id.split(':')[1];   /* T217 : un haut à gagner se porte comme un haut */
     else { a.objets = a.objets || {}; a.objets[e.emplacement] = e.id.split(':')[1]; }
     return a;
   }
