@@ -8,7 +8,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 
 ## L'état au 8 décembre 2026
 
-- **`0010` (le catalogue) a été collé le 8/12 à 09:19, puis `0014` (le haut à gagner) à 09:21**, par l'enseignant lui-même, dans l'éditeur SQL du projet `cukahpyqkljiddmimpyi`. Comme le 24/11, ces collages ne sont **pas inscrits à l'historique des migrations** (il s'arrête toujours à `vacances_0002_index_resultats`, le 24/11).
+- **`0010` (le catalogue) a été collé le 8/12 à 09:19, puis `0014` (le haut à gagner) à 09:21 (heure de Mayotte)**, par l'enseignant lui-même, dans l'éditeur SQL du projet `cukahpyqkljiddmimpyi`. Comme le 24/11, ces collages ne sont **pas inscrits à l'historique des migrations** (il s'arrête toujours à `vacances_0002_index_resultats`, le 24/11).
 - **Dans la base** (lecture du 8/12, métadonnées et `count(*)`) : 148 éléments au catalogue, dont 10 trophées de la classe ; 33 hauts faits ; 10 emplacements, dont « Le haut » ; 35 fonctions `commun_` ; **aucun compte** (0 compte d'élève, 0 espace d'enseignant·e, 0 classe).
 - **Perdus** : les fichiers de `0011`, `0012`, `vacances_0003` et Alien Python `0002` à `0004`, relus en novembre, n'étaient dans aucun dépôt. Ils sont à réécrire, puis à faire relire, avant d'être montrés (détail plus bas).
 - **Pas encore collés** : le retrait de l'ancien Lagon Arena (`ancien-projet/retrait-lagon-arena.sql`) et la remise à zéro des comptes (`remise-a-zero-des-comptes.sql`), avec leurs vérifications (détail plus bas).
@@ -25,7 +25,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 
 **Les fichiers relus en novembre et perdus.** Les fichiers de `0011` (les séances de QuizzNSI), `0012` (le niveau), `vacances_0003` (le Calendrier relié au compte commun) et des migrations `0002`, `0003` et `0004` d'Alien Python **n'ont jamais été versés dans un dépôt** : ils ne sont ni dans Git (aucune branche, aucun historique), ni sur le disque des sessions. Ils sont **perdus**, et **à réécrire** contre la base d'aujourd'hui, puis à faire relire par un Gardien comme des fichiers neufs. Leur relecture de novembre ne vaut plus pour rien. `0013` (les avis des élèves, T163) est sur sa branche, jamais relu.
 
-**Préparés le 8/12 (T276), relus par un Gardien (T278 : code bon, commentaires à corriger), commentaires corrigés (T283, code inchangé), en attente du second tour de relecture ; rien n'est collé :**
+**Préparés le 8/12 (T276), relus par un Gardien en deux tours (T278 ; commentaires corrigés par T283, code inchangé) ; rien n'est collé :**
 - `ancien-projet/retrait-lagon-arena.sql` (et sa vérification) : retirer l'ancien Lagon Arena de l'ancien projet, sans toucher à la Guilde (plus bas) ;
 - `remise-a-zero-des-comptes.sql` (et sa vérification) : la remise à zéro générale des comptes, sauf Hello GO, à coller **après** la publication de l'avatar dans les applications prioritaires (plus bas). Décision du chef d'orchestre, par délégation (8/12) : ce fichier ne sera montré à l'enseignant qu'au moment de le coller, après une nouvelle relecture par un Gardien (il changera si `0011` ou `vacances_0003` ajoutent des tables).
 
@@ -77,7 +77,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 
 On ne fait jamais d'essai sur une table de données d'élèves de la base en ligne, même dans une transaction annulée : les essais d'écriture se font sur la reproduction locale, avec des données inventées (voir « L'essai local »).
 
-**Reste à confirmer au premier essai en ligne :** l'en-tête qui donne l'adresse du réseau dans `commun.reseau()`, `cf-connecting-ip` ou, à défaut, le premier élément de `x-forwarded-for`. Le compte commun se sert du compteur depuis le 24/11 (`0007`, `0008`), mais aucun compte n'a encore été créé (lecture du 8/12) : l'en-tête n'est donc pas encore vérifié.
+**Reste à confirmer au premier essai en ligne :** l'en-tête qui donne l'adresse du réseau dans `commun.reseau()`, `cf-connecting-ip` ou, à défaut, le premier élément de `x-forwarded-for`. Le compteur sert depuis le 13/11 à Court-circuit, depuis le 20/11 au Calendrier et depuis le 24/11 au compte commun. L'en-tête n'a pas encore été vérifié : on le fait le jour d'un échec de saisie de code, avec la requête ci-dessous.
 - **Le risque :** si l'API ne transmettait aucun des deux en-têtes, l'adresse vaudrait « inconnu » pour tout le monde. Tous les élèves partageraient alors le même compteur.
 - **La vérification**, sans lire aucune valeur : après un premier échec de saisie de code depuis une page, et le même jour, on lance la requête ci-dessous dans l'éditeur SQL. Il n'y a pas d'en-tête : `commun.reseau()` y donne l'empreinte de « inconnu », et on compte les lignes qui la portent.
 
@@ -121,7 +121,7 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 
 **Les migrations qui attendent** (8/12) : aucune n'est prête à coller. `0011`, `0012`, `vacances_0003` et Alien Python `0002` à `0004` sont à réécrire (fichiers perdus, voir plus haut) ; `0013` est à relire. L'ordre retenu le 1/12 reste le point de départ : Alien Python `0002`, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. Chacun suppose désormais `0010` et `0014`, qui sont en base. En arrière, l'inverse de `0014` passe avant celui de `0010`.
 
-Autour de `0010` et `0014` (fait le 8/12, gardé pour mémoire) : `0010` collé à 09:19, puis `0014` à 09:21 ; la vérification de `0010` donne, lancée juste après lui, 147 éléments et 9 trophées de la classe, et après `0014` 148 et 10 (elle reconnaît d'elle-même l'état de la base). Le même jour, T273 a publié **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) (`main` `92ddbef`) : la marche du 1/12 est faite, et le tee-shirt peut désormais être offert.
+Autour de `0010` et `0014` (fait le 8/12, gardé pour mémoire) : `0010` collé à 09:19, puis `0014` à 09:21 (heure de Mayotte) ; la vérification de `0010` donne, lancée juste après lui, 147 éléments et 9 trophées de la classe, et après `0014` 148 et 10 (elle reconnaît d'elle-même l'état de la base). Le même jour, T273 a publié **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) (`main` `92ddbef`) : la marche du 1/12 est faite, et le tee-shirt peut désormais être offert.
 
 Entre le collage de `0014` et cette publication, la page enseignant·e de `main` proposait déjà le tee-shirt parmi les trophées à offrir (elle lit le catalogue), et la planque de chaque élève le montrait parmi les trophées à gagner, avec l'étiquette brute « haut », sans le dessiner. C'est pourquoi on n'offrait pas le tee-shirt avant cette publication.
 
@@ -207,7 +207,7 @@ Entre le collage de `0014` et cette publication, la page enseignant·e de `main`
 
 **Retour en arrière :** `0014-haut-a-gagner-inverse.sql`, refusé dès que le tee-shirt a été offert (rien n'est retiré à un·e élève). Il remet la vérification de `0007` mot pour mot, retire l'élément et l'emplacement, et le contrôle du genre d'avant. Essayé : l'empreinte des métadonnées du schéma `commun` (fonctions, tables, contraintes, commentaires, droits, lignes du catalogue) est identique à celle d'avant `0014`.
 
-**Vérifier :** `0014-haut-a-gagner-verification.sql`, en lecture (11 contrôles, qui doivent tous donner « ok » ; le 9e compte 5 commentaires à jour).
+**Vérifier :** `0014-haut-a-gagner-verification.sql`, en lecture (11 contrôles ; le 9e compte 5 commentaires à jour). Sur la base réelle, le 8/12 : 11 « ok » sur 11 (Gardiens T273 et T278).
 
 **Essai local** (1/12, PostgreSQL 17.11, base reconstruite comme le 25/11 puis `0010`, comptes et classe inventés) : `0014` refusé sans `0010` et relancé ; avant `0014`, un haut à gagner écrit à la main passe (le trou) ; au collage, ce compte revient au haut par défaut (« 1 ») ; ensuite : haut à gagner non reçu refusé, haut hors catalogue accepté, haut glissé dans les objets refusé, tee-shirt offert par « Offrir un trophée » puis accepté, un haut du catalogue libre accepté et, retiré du catalogue, refusé ; inverse refusé après un trophée offert ; puis, le trophée retiré à la main dans l'essai (ligne de `commun.elements_debloques` effacée, haut ôté de l'avatar du compte inventé), inverse appliqué, empreinte identique ; `0014` se recolle.
 
@@ -435,7 +435,7 @@ values
   ('20261124082200', 'base_unique_0008_enseignants_communs',
    array['-- Collé à la main le 24/11/2026 dans l''éditeur SQL : supabase/0008-enseignants-communs.sql du dépôt du site, md5 5e49dbf387d4b9bfb80478b4ab7c61c7.'],
    'enseignant (éditeur SQL)'),
-  -- Le 8/12 : 0010 collé à 09:19, 0014 à 09:21 ; les versions ci-dessous ne donnent que la date et l'ordre (fuseau de ces heures à confirmer avant de les y écrire).
+  -- Le 8/12 : 0010 collé à 09:19, 0014 à 09:21 (heure de Mayotte) ; les versions ci-dessous ne donnent que la date et l'ordre.
   ('20261208000100', 'base_unique_0010_catalogue',
    array['-- Collé à la main le 8/12/2026 dans l''éditeur SQL : supabase/0010-catalogue.sql du dépôt du site, md5 2fbc5fab042cd9ceab916cf262b45f1e.'],
    'enseignant (éditeur SQL)'),
