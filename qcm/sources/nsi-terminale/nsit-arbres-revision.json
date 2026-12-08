@@ -49,8 +49,8 @@
   "Écris un nombre.": "Écrire un nombre.",
   "Écris une seule lettre.": "Écrire une seule lettre.",
   "Associe chaque suite de nœuds au parcours de cet arbre qui la donne.": "Associer chaque suite de nœuds au parcours de cet arbre qui la donne.",
-  "Choisis dans chaque liste ce qui remplace les `...` de la ligne marquée.": "Choisir dans chaque liste ce qui remplace les `...` de la ligne marquée.",
-  "Coche toutes les bonnes réponses, et seulement elles.": "Cocher toutes les bonnes réponses, et seulement elles."
+  "Coche toutes les bonnes réponses, et seulement elles.": "Cocher toutes les bonnes réponses, et seulement elles.",
+  "Choisis dans chaque liste ce qui remplace les `...` de la ligne qui porte son numéro.": "Choisir dans chaque liste ce qui remplace les `...` de la ligne qui porte son numéro."
  },
  "reglages_note": "Réglages pour Pronote (voir REGLAGES dans qcm/outils/construire_qcm.py), d'après les essais d'import du 8/12 (qcm/essais/arbres/ et arbres-vectoriel/) : SVG en ligne (essai 10 ; repli d'un mot : « pronote », l'image PNG de l'essai 01) ; dessins à la place du texte des options (17) ; retours par valeur et par choix affichés (05) ; pas d'écran description (06) : l'ouverture est en tête de la question 1 et dans la consigne ; pas de <info> ni de <tags> (08). Les retours d'une association (correctfeedback…) n'ont pas été essayés : désactivés.",
  "penalite_qcm": true,
@@ -145,7 +145,8 @@
     {
      "texte": "3",
      "erreur": "oublier la racine du sous-arbre",
-     "feedback": "Les nœuds placés sous H sont bien comptés. Mais tout sous-arbre a une racine : quelle est celle du sous-arbre gauche de J, et l'as-tu comptée ?"
+     "feedback": "Tu as presque tout compté : il manque un seul nœud. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?",
+     "retour_toutes_causes": true
     }
    ]
   },
@@ -438,7 +439,8 @@
    "valeurs_fausses": [
     {
      "valeur": 3,
-     "feedback": "Ton chemin est le bon, et 3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ?"
+     "feedback": "3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ? Vérifie aussi que ton chemin est bien le plus long.",
+     "retour_toutes_causes": true
     },
     {
      "valeur": 7,
@@ -446,7 +448,7 @@
     },
     {
      "valeur": 5,
-     "feedback": "Tu as ajouté 1 de trop. Avec ce sujet, un nœud seul vaut 1 : compte simplement les nœuds du plus long chemin."
+     "feedback": "Avec ce sujet, un nœud seul vaut 1 et l'arbre vide 0 : as-tu compté aussi l'arbre vide sous la dernière feuille ?"
     }
    ],
    "feedback_autre": "Repère le plus long chemin depuis la racine, puis applique la convention du sujet : il compte les nœuds."
@@ -512,16 +514,19 @@
    "dessins_qcm": [
     {
      "spec": "20(25,30(10,_))",
-     "feedback": "Regarde 25 : il est à gauche de 20. Les clés du sous-arbre gauche de 20 sont-elles toutes plus petites que 20 ?"
+     "feedback": "Regarde 25 : il est à gauche de 20. Les clés du sous-arbre gauche de 20 sont-elles toutes plus petites que 20 ?",
+     "erreur": "lire trop vite (25 est à gauche de 20)"
     },
     {
      "spec": "5(_,10(_,15(_,20)))",
      "juste": true,
-     "feedback": "Oui : chaque clé est plus grande que toutes celles au-dessus d'elle, et rangée à droite. Un ABR peut n'avoir qu'une branche. As-tu regardé les quatre arbres ?"
+     "feedback": "Oui : chaque clé est plus grande que toutes celles au-dessus d'elle, et rangée à droite. Un ABR peut n'avoir qu'une branche. As-tu regardé les quatre arbres ?",
+     "erreur_si_non_coche": "croire qu'un ABR est équilibré"
     },
     {
      "spec": "20(10(5,22),30(25,_))",
-     "feedback": "Chaque enfant y est bien placé par rapport à son parent : 22 est bien à droite de son parent 10. Mais la règle d'un ABR porte sur des sous-arbres entiers : 22 est-il bien placé par rapport à chacun de ses ancêtres ?"
+     "feedback": "Chaque enfant y est bien placé par rapport à son parent : 22 est bien à droite de son parent 10. Mais la règle d'un ABR porte sur des sous-arbres entiers : 22 est-il bien placé par rapport à chacun de ses ancêtres ?",
+     "erreur": "comparer chaque clé à son seul parent"
     },
     {
      "spec": "20(10(5,15),30(25,_))",
@@ -540,11 +545,11 @@
     "Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0."
    ],
    "question": [
-    "Un arbre binaire a 7 nœuds. Quelle est sa plus petite hauteur possible ? Écris un nombre."
+    "Quelle est la plus petite hauteur possible d'un arbre binaire de 7 nœuds ? Écris un nombre."
    ],
    "reponse": 2,
    "tolerance": 0,
-   "feedback": "Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2. Les 7 nœuds tiennent, avec 2 arêtes sur le plus long chemin.",
+   "feedback": "Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2, soit 7 nœuds, avec 2 arêtes sur le plus long chemin.",
    "valeurs_fausses": [
     {
      "valeur": 3,
@@ -581,7 +586,7 @@
     {
      "texte": "Enfant gauche de 26",
      "juste": true,
-     "feedback": "Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre, 24 y devient une feuille."
+     "feedback": "Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre."
     },
     {
      "texte": "Enfant droit de 26",
@@ -810,12 +815,12 @@
     {
      "texte": "Il faut écrire Noeud(5, Noeud(3), None).",
      "erreur": "croire que l'enfant omis cause l'erreur",
-     "feedback": "`Noeud(5, Noeud(3))` et `Noeud(5, Noeud(3), None)` construisent le même arbre : changer l'écriture ne change rien. Relis la dernière ligne du message : quel objet n'a pas d'attribut gauche ?"
+     "feedback": "`Noeud(5, Noeud(3))` et `Noeud(5, Noeud(3), None)` construisent le même arbre : l'erreur ne vient donc pas de là. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?"
     },
     {
      "texte": "Ce message dit que le programme fait trop d'appels récursifs.",
      "erreur": "confondre avec RecursionError",
-     "feedback": "Trop d'appels donneraient une RecursionError. Ici, c'est une AttributeError : sur quel objet le programme lit-il gauche ?"
+     "feedback": "Trop d'appels donneraient une RecursionError ; ici, c'est une AttributeError. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?"
     }
    ],
    "verifications": [
@@ -884,7 +889,8 @@
    "valeurs_fausses": [
     {
      "valeur": 4,
-     "feedback": "Ton chemin est juste, avec un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction."
+     "feedback": "Tu comptes bien un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.",
+     "retour_toutes_causes": true
     },
     {
      "valeur": 8,
@@ -914,12 +920,12 @@
   },
   {
    "id": "q17",
-   "nom": "[Coût] Les horaires de la barge",
+   "nom": "[Coût] Les horaires d'une barge",
    "niveau_n": 3,
    "type": "numerique",
    "objectif": "Estimer le coût d'une recherche dans un ABR.",
    "enonce": [
-    "Exemple : les 8 horaires de départ d'une barge un matin, de 06:00 à 09:30, toutes les 30 minutes. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide."
+    "Une barge part toutes les 30 minutes, de 06:00 à 09:30 : cela fait 8 horaires de départ. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide."
    ],
    "question": [
     "On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ? Écris un nombre."
@@ -955,7 +961,7 @@
    "langage": "python",
    "objectif": "Compléter l'insertion récursive dans un ABR.",
    "enonce": [
-    "La fonction `inserer(a, v)` du cours insère la clé `v` dans l'arbre binaire de recherche (ABR) `a` et renvoie sa racine. Choisis dans chaque liste ce qui remplace les `...` de la ligne marquée."
+    "La fonction `inserer(a, v)` du cours insère la clé `v` dans l'arbre binaire de recherche (ABR) `a` et renvoie sa racine. Choisis dans chaque liste ce qui remplace les `...` de la ligne qui porte son numéro."
    ],
    "code": [
     "def inserer(a, v):",

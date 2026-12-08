@@ -315,11 +315,12 @@ def appliquer_replis(quiz):
         # Les questions à dessins : leurs options « Arbre k » (pour un QCU, l'ordre réel dépend de la lettre
         # juste et vient de ordonner_options ; ici, la liste sert aux contrôles qui ne dépendent pas de l'ordre).
         if q.get('dessins'):
-            q['options'] = [{'texte': f'Arbre ({d["spec"]})', 'juste': bool(d.get('juste')), 'feedback': d['feedback']}
-                            for d in q['dessins']]
+            q['options'] = [{'texte': f'Arbre ({d["spec"]})', 'juste': bool(d.get('juste')), 'feedback': d['feedback'],
+                             **{k: d[k] for k in ('erreur', 'erreur_si_non_coche') if d.get(k)}} for d in q['dessins']]
         if q.get('dessins_qcm'):
             q['options'] = [{'texte': f'Arbre {i}', 'juste': bool(d.get('juste')), 'feedback': d['feedback'],
-                             'spec': d['spec']} for i, d in enumerate(q['dessins_qcm'], 1)]
+                             'spec': d['spec'], **{k: d[k] for k in ('erreur', 'erreur_si_non_coche') if d.get(k)}}
+                            for i, d in enumerate(q['dessins_qcm'], 1)]
 
 
 def est_qcu(q):

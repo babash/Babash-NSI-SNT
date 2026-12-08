@@ -39,7 +39,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[3]]></text>
 			<feedback>
-				<text><![CDATA[Les nœuds placés sous H sont bien comptés. Mais tout sous-arbre a une racine : quelle est celle du sous-arbre gauche de J, et l'as-tu comptée ?]]></text>
+				<text><![CDATA[Tu as presque tout compté : il manque un seul nœud. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -343,7 +343,7 @@
 			<text><![CDATA[3]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Ton chemin est le bon, et 3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ?]]></text>
+				<text><![CDATA[3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ? Vérifie aussi que ton chemin est bien le plus long.]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -357,7 +357,7 @@
 			<text><![CDATA[5]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Tu as ajouté 1 de trop. Avec ce sujet, un nœud seul vaut 1 : compte simplement les nœuds du plus long chemin.]]></text>
+				<text><![CDATA[Avec ce sujet, un nœud seul vaut 1 et l'arbre vide 0 : as-tu compté aussi l'arbre vide sous la dernière feuille ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -446,7 +446,7 @@
 			<text><![CDATA[[Mesures] Encadrer la hauteur]]></text>
 		</name>
 		<questiontext format="html">
-			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Trouver la plus petite hauteur possible d'un arbre binaire de n nœuds.</p><p>Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0.</p><p>Un arbre binaire a 7 nœuds. Quelle est sa plus petite hauteur possible ? Écris un nombre.</p></div>]]></text>
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Trouver la plus petite hauteur possible d'un arbre binaire de n nœuds.</p><p>Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0.</p><p>Quelle est la plus petite hauteur possible d'un arbre binaire de 7 nœuds ? Écris un nombre.</p></div>]]></text>
 		</questiontext>
 		<externallink/>
 		<usecase>0</usecase>
@@ -455,7 +455,7 @@
 			<text><![CDATA[2]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2. Les 7 nœuds tiennent, avec 2 arêtes sur le plus long chemin.]]></text>
+				<text><![CDATA[Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2, soit 7 nœuds, avec 2 arêtes sur le plus long chemin.]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -520,7 +520,7 @@
 		<answer fraction="100" format="plain_text">
 			<text><![CDATA[Enfant gauche de 26]]></text>
 			<feedback>
-				<text><![CDATA[Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre, 24 y devient une feuille.]]></text>
+				<text><![CDATA[Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre.]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -631,13 +631,13 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[Il faut écrire Noeud(5, Noeud(3), None).]]></text>
 			<feedback>
-				<text><![CDATA[Noeud(5, Noeud(3)) et Noeud(5, Noeud(3), None) construisent le même arbre : changer l'écriture ne change rien. Relis la dernière ligne du message : quel objet n'a pas d'attribut gauche ?]]></text>
+				<text><![CDATA[Noeud(5, Noeud(3)) et Noeud(5, Noeud(3), None) construisent le même arbre : l'erreur ne vient donc pas de là. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[Ce message dit que le programme fait trop d'appels récursifs.]]></text>
 			<feedback>
-				<text><![CDATA[Trop d'appels donneraient une RecursionError. Ici, c'est une AttributeError : sur quel objet le programme lit-il gauche ?]]></text>
+				<text><![CDATA[Trop d'appels donneraient une RecursionError ; ici, c'est une AttributeError. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -662,7 +662,7 @@
 			<text><![CDATA[4]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Ton chemin est juste, avec un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.]]></text>
+				<text><![CDATA[Tu comptes bien un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -688,10 +688,10 @@
 	</question>
 	<question type="numerical">
 		<name>
-			<text><![CDATA[[Coût] Les horaires de la barge]]></text>
+			<text><![CDATA[[Coût] Les horaires d'une barge]]></text>
 		</name>
 		<questiontext format="html">
-			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Estimer le coût d'une recherche dans un ABR.</p><p>Exemple : les 8 horaires de départ d'une barge un matin, de 06:00 à 09:30, toutes les 30 minutes. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide.</p><p>On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ? Écris un nombre.</p></div>]]></text>
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Estimer le coût d'une recherche dans un ABR.</p><p>Une barge part toutes les 30 minutes, de 06:00 à 09:30 : cela fait 8 horaires de départ. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide.</p><p>On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ? Écris un nombre.</p></div>]]></text>
 		</questiontext>
 		<externallink/>
 		<usecase>0</usecase>
@@ -743,7 +743,7 @@
 			<text><![CDATA[[ABR] Compléter l'insertion]]></text>
 		</name>
 		<questiontext format="html">
-			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Compléter l'insertion récursive dans un ABR.</p><p>La fonction <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">inserer(a, v)</code> du cours insère la clé <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">v</code> dans l'arbre binaire de recherche (ABR) <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> et renvoie sa racine. Choisis dans chaque liste ce qui remplace les <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">...</code> de la ligne marquée.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">inserer</span>(<wbr>a, v):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;1</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> v &lt; a.valeur:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.gauche = ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;2</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">else</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.droit = inserer(<wbr>a.droit, v)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> a</div></div><p>Liste&nbsp;1&nbsp;:&nbsp;{:MULTICHOICE:%0%None#L'arbre resterait vide : où serait rangée la clé v ?~%100%Noeud(v)#Oui : sur l'arbre vide, on crée la nouvelle feuille.~%0%v#La fonction renvoie un arbre, pas une clé seule : comment fabriquer un nœud ?~%0%a#Ici a vaut None : que faut-il créer à sa place ?}<br>Liste&nbsp;2&nbsp;:&nbsp;{:MULTICHOICE:%0%a.gauche#Rien ne change alors : où la clé v est-elle insérée ?~%0%Noeud(v)#Ce serait juste si le sous-arbre gauche était vide. Mais s'il ne l'est pas, que deviennent les nœuds qui y sont déjà ?~%0%inserer(a, v)#C'est le même arbre, jamais plus petit : la fonction ne s'arrêterait pas.~%100%inserer(a.gauche, v)#Oui : on insère dans le sous-arbre gauche, et on range le résultat à sa place.}</p></div>]]></text>
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Compléter l'insertion récursive dans un ABR.</p><p>La fonction <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">inserer(a, v)</code> du cours insère la clé <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">v</code> dans l'arbre binaire de recherche (ABR) <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> et renvoie sa racine. Choisis dans chaque liste ce qui remplace les <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">...</code> de la ligne qui porte son numéro.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">inserer</span>(<wbr>a, v):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;1</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> v &lt; a.valeur:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.gauche = ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;2</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">else</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.droit = inserer(<wbr>a.droit, v)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> a</div></div><p>Liste&nbsp;1&nbsp;:&nbsp;{:MULTICHOICE:%0%None#L'arbre resterait vide : où serait rangée la clé v ?~%100%Noeud(v)#Oui : sur l'arbre vide, on crée la nouvelle feuille.~%0%v#La fonction renvoie un arbre, pas une clé seule : comment fabriquer un nœud ?~%0%a#Ici a vaut None : que faut-il créer à sa place ?}<br>Liste&nbsp;2&nbsp;:&nbsp;{:MULTICHOICE:%0%a.gauche#Rien ne change alors : où la clé v est-elle insérée ?~%0%Noeud(v)#Ce serait juste si le sous-arbre gauche était vide. Mais s'il ne l'est pas, que deviennent les nœuds qui y sont déjà ?~%0%inserer(a, v)#C'est le même arbre, jamais plus petit : la fonction ne s'arrêterait pas.~%100%inserer(a.gauche, v)#Oui : on insère dans le sous-arbre gauche, et on range le résultat à sa place.}</p></div>]]></text>
 		</questiontext>
 		<externallink/>
 		<usecase>1</usecase>

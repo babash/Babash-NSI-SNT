@@ -63,7 +63,8 @@ def ordre_dessins(q, lettre):
 
 def options_dessins(q, lettre):
     """Les options d'un QCU à dessins, au format des options ordinaires (texte « Arbre k »)."""
-    return [{'texte': f'Arbre {i}', 'juste': bool(d.get('juste')), 'feedback': d['feedback'], 'spec': d['spec']}
+    return [{'texte': f'Arbre {i}', 'juste': bool(d.get('juste')), 'feedback': d['feedback'], 'spec': d['spec'],
+             **{k: d[k] for k in ('erreur', 'erreur_si_non_coche') if d.get(k)}}
             for i, d in enumerate(ordre_dessins(q, lettre), 1)]
 
 

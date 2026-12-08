@@ -400,7 +400,7 @@ q01 = {'juste': taille(T01.gauche), "l'enfant gauche seul": 1, "tout l'arbre": t
        'oublier la racine du sous-arbre': taille(T01.gauche) - 1}
 distincts('q01', q01.values())
 affirme('q01', f'H et tous ses descendants : {liste_fr(prefixe(T01.gauche))}',
-        f'Les nœuds placés sous {T01.gauche.valeur} sont bien comptés')
+        f'{taille(T01)}, c\'est la taille de tout l\'arbre', 'il manque un seul nœud')
 verifier(q01['oublier la racine du sous-arbre'] == len(prefixe(T01.gauche)[1:]), 'q01 : 3 = les nœuds sous H')
 note('q01', f'arbre {ecrire(T01)} ; {q01}')
 
@@ -426,6 +426,7 @@ def branche_gauche_noeuds(a):
     return res
 
 
+affirme('q02', f'{taille(T02)}, c\'est la taille')
 affirme('q02', f'{" → ".join(map(str, plus_long_chemin(T02)))}, avec {hauteur(T02)} arêtes',
         f'{" → ".join(map(str, branche_gauche_noeuds(T02)))} en a {len(branche_gauche_noeuds(T02)) - 1}')
 verifier(q02['compter les nœuds du chemin'] == len(plus_long_chemin(T02)), 'q02 : 4 = les nœuds du plus long chemin')
@@ -489,7 +490,8 @@ q08 = {'juste': hauteur(T08) + 1, 'convention du cours': hauteur(T08), 'la taill
        'ajouter 1 de trop': hauteur(T08) + 2}
 distincts('q08', q08.values())
 affirme('q08', f'{" → ".join(map(str, plus_long_chemin(T08)))}, a {hauteur(T08) + 1} nœuds',
-        f'on trouverait {hauteur(T08)}', f'{hauteur(T08)} est juste avec la convention du cours')
+        f'on trouverait {hauteur(T08)}', f'{hauteur(T08)} est juste avec la convention du cours',
+        f'{taille(T08)}, c\'est la taille')
 verifier(q08['convention du cours'] == len(plus_long_chemin(T08)) - 1, 'q08 : 3 = les arêtes du bon chemin')
 note('q08', f'arbre {ecrire(T08)} ; {q08}')
 
@@ -534,7 +536,8 @@ verifier(2 ** (1 + 1) - 1 < n11, 'q11 : avec une hauteur 1, 7 nœuds ne tiennent
 bas11 = construire_niveaux_complets(n11)
 verifier(hauteur(bas11) == q11_juste and hauteur(bas11) + 1 == q11['compter les niveaux (nœuds)'],
          'q11 : l\'arbre rempli niveau par niveau est le plus bas, et 3 compte ses niveaux')
-affirme('q11', '1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2', f'avec {q11_juste} arêtes')
+affirme('q11', '1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2', f'avec {q11_juste} arêtes',
+        f'{n11 - 1}, c\'est la plus grande hauteur possible', f'{n11}, c\'est le nombre de nœuds')
 note('q11', f'{n11} nœuds ; {q11}')
 
 # q12. Place d'une clé insérée (QCU)
@@ -595,7 +598,7 @@ distincts('q14', q14.values())
 verifier(sorted(noeuds_un_enfant(T14)) == [3, 9], 'q14 : 3 et 9 n\'ont qu\'un enfant')
 verifier(q14['feuilles et nœuds à un seul enfant'] - len(noeuds_un_enfant(T14)) == q14['juste'],
          'q14 : dans 5, chaque feuille compte bien pour 1')
-affirme('q14', f'ici {liste_fr(feuilles(T14))}', '3 et 9 n\'ont qu\'un enfant')
+affirme('q14', f'ici {liste_fr(feuilles(T14))}', '3 et 9 n\'ont qu\'un enfant', f'{taille(T14)}, c\'est la taille')
 note('q14', f'sortie {out14.strip()} ; {q14}')
 
 # q15. Lire une AttributeError (QCU) : message réel, et chaque option fausse est fausse
@@ -637,7 +640,15 @@ cote16 = 'gauche' if v16 < dernier.valeur else 'droite'
 verifier((dernier.gauche if cote16 == 'gauche' else dernier.droit) is None, 'q16 : l\'arbre vide de la fin')
 affirme('q16', f'{", ".join(map(str, ch16))}, puis l\'arbre vide à {cote16} de {dernier.valeur} '
                f'({v16} est {compare_mots(v16, dernier.valeur)} {dernier.valeur})',
-        f'{taille(A16)}, c\'est le nombre de nœuds', f'arrivée sur {dernier.valeur}')
+        f'{taille(A16)}, c\'est le nombre de nœuds', f'arrivée sur {dernier.valeur}', 'C\'est le nombre d\'appels de taille')
+_prog = ('appels = 0\n'
+         'def taille(a):\n    global appels\n    appels = appels + 1\n    if a is None:\n        return 0\n'
+         '    return 1 + taille(a.gauche) + taille(a.droit)\n\n'
+         'def inserer(a, v):\n    if a is None:\n        return Noeud(v)\n    if v < a.valeur:\n'
+         '        a.gauche = inserer(a.gauche, v)\n    else:\n        a.droit = inserer(a.droit, v)\n    return a\n\n'
+         f'abr = None\nfor v in {C16}:\n    abr = inserer(abr, v)\ntaille(abr)\nprint(appels)\n')
+_out, _err = executer(_prog)
+verifier(not _err and _out.strip() == str(q16['comme taille, arbres vides compris']), f'q16 : appels de taille {_out} {_err}')
 verifier(q16["oublier l'appel sur l'arbre vide"] == len(ch16), 'q16 : 4 = un appel par nœud visité')
 verifier(ecrire(A16) != ecrire(A12) and ecrire(A16).replace('_', '') != '', 'q16 : un autre arbre que q12')
 note('q16', f'ABR {ecrire(A16)} ; chemin {ch16} ; {q16}')
@@ -652,7 +663,10 @@ q17 = {'juste': pire17, 'la hauteur en arêtes': hauteur(A17), "croire l'ABR éq
        'le meilleur cas': 1, "compter l'appel sur l'arbre vide": appels_rechercher(A17, '10:00')}
 distincts('q17', q17.values())
 verifier(hauteur(A17) == 7 and pire17 == 8 and q17["compter l'appel sur l'arbre vide"] == 9, 'q17 : 8 clés, hauteur 7, 9 appels')
-affirme('q17', 'une branche de 8 nœuds', f'{hauteur(A17)}, c\'est sa hauteur, en arêtes')
+affirme('q17', 'une branche de 8 nœuds', f'{hauteur(A17)}, c\'est sa hauteur, en arêtes',
+        f'{hauteur(eq17) + 1}, ce serait vrai pour un ABR bien équilibré', '1 comparaison, c\'est le meilleur cas')
+verifier(hauteur(eq17) == 3 and est_abr(eq17) and max(len(chemin_recherche(eq17, h)) for h in H17) == 4,
+         'q17 : dans l\'ABR équilibré des 8 horaires, 4 clés comparées au plus')
 verifier(q17["compter l'appel sur l'arbre vide"] == pire17 + 1, 'q17 : 9 = le pire chemin, plus l\'appel sur l\'arbre vide')
 note('q17', f'{q17}')
 
@@ -672,6 +686,97 @@ justes18 = [k for k, v in res18.items() if v == '[2, 5, 9, 12, 15, 18]']
 verifier(justes18 == [('Noeud(v)', 'inserer(a.gauche, v)')], f'q18 : combinaisons justes {justes18}')
 verifier('RecursionError' in res18[('Noeud(v)', 'inserer(a, v)')], 'q18 : inserer(a, v) ne s\'arrête pas')
 note('q18', 'combinaison juste : ' + repr(justes18))
+
+
+# ==================================================================== règle R1 (T291) : les causes de chaque valeur fausse
+# Pour chaque question, les erreurs programmées (oubli d'un nœud, autre chemin, autre convention, côté inversé à
+# chaque pas…) et la valeur qu'elles donnent. Une valeur fausse produite par plusieurs erreurs a plusieurs causes :
+# son retour ne peut dire « c'est juste », « bien », « le bon »… que s'il est vrai pour toutes, et la source le
+# marque alors (« retour_toutes_causes »). Décision du chef d'orchestre, par délégation (8/12).
+def chemins(a):
+    if a is None:
+        return []
+    if a.gauche is None and a.droit is None:
+        return [[a.valeur]]
+    return [[a.valeur] + c for c in chemins(a.gauche) + chemins(a.droit)]
+
+
+def causes_hauteur(a, convention_noeuds):
+    """Chaque chemin de la racine à une feuille, compté en arêtes ou en nœuds, et la taille."""
+    c = {'la taille': taille(a)}
+    for ch in chemins(a):
+        nom = '→'.join(map(str, ch))
+        c[f'chemin {nom}, en arêtes'] = len(ch) - 1
+        c[f'chemin {nom}, en nœuds'] = len(ch)
+    if convention_noeuds:
+        c['ajouter 1 de trop (l\'arbre vide compté)'] = hauteur(a) + 2
+    return c
+
+
+def enfants_seuls(a):
+    if a is None:
+        return []
+    seuls = [x for x in (a.gauche, a.droit) if x is not None] if (a.gauche is None) != (a.droit is None) else []
+    return [x.valeur for x in seuls] + enfants_seuls(a.gauche) + enfants_seuls(a.droit)
+
+
+def appels_inverse(a, v, k, avec_vide=True):
+    """Les appels d'une recherche qui se trompe de côté au pas k (None : jamais)."""
+    n, i, appels = a, 0, 0
+    while True:
+        appels += 1
+        if n is None:
+            return appels if avec_vide else appels - 1
+        if v == n.valeur:
+            return appels
+        g = v < n.valeur
+        if i == k:
+            g = not g
+        n, i = (n.gauche if g else n.droit), i + 1
+
+
+H01 = T01.gauche
+CAUSES = {
+    'q01': {"l'enfant gauche seul": 1, "tout l'arbre": taille(T01), 'oublier la racine du sous-arbre': taille(H01) - 1,
+            'oublier un enfant seul (' + ', '.join(enfants_seuls(H01)) + ')': taille(H01) - len(enfants_seuls(H01)),
+            'le sous-arbre droit': taille(T01.droit), 'les feuilles du sous-arbre': len(feuilles(H01))},
+    'q02': causes_hauteur(T02, False),
+    'q08': causes_hauteur(T08, True),
+    'q11': {k: v for k, v in q11.items() if k != 'juste'},
+    'q14': {k: v for k, v in q14.items() if k != 'juste'} | {'la hauteur en arêtes': hauteur(T14)},
+    'q16': {'le nombre de nœuds': taille(A16), 'comme taille, arbres vides compris': 2 * taille(A16) + 1}
+           | {f'{"bon chemin" if k is None else f"côté inversé au pas {k}"}{", sans l'appel sur l'arbre vide" if not vide else ""}': appels_inverse(A16, v16, k, vide)
+              for k in [None] + list(range(len(ch16))) for vide in (True, False)},
+    'q17': {k: v for k, v in q17.items() if k != 'juste'},
+    'q12': {f'côté inversé au pas {k}': place(place_insertion(A12, v12, ('inverse', k))) for k in range(len(pas12))},
+}
+CAUSES['q04'] = {}
+for chemin_attr in [('gauche',), ('droit',)] + [(x, y) for x in ('gauche', 'droit') for y in ('gauche', 'droit')] + \
+        [(x, y, z) for x in ('gauche', 'droit') for y in ('gauche', 'droit') for z in ('gauche', 'droit')]:
+    n = T04
+    for at in chemin_attr:
+        n = getattr(n, at) if n is not None else None
+    if n is not None:
+        CAUSES['q04']['a.' + '.'.join(chemin_attr)] = n.valeur
+MARQUES_JUSTE = re.compile(r"\b(juste|justes|bien|le bon|la bonne|presque)\b", re.I)
+PLUSIEURS = []   # (qid, valeur, causes)
+
+
+def verifier_r1(Q):
+    for qid, causes in CAUSES.items():
+        if qid not in Q:
+            continue
+        q = Q[qid]
+        faux = ([(o['texte'], o) for o in q.get('options', []) if not o.get('juste')]
+                + [(str(v['valeur']), v) for v in q.get('valeurs_fausses', [])])
+        for valeur, o in faux:
+            noms = [k for k, v in causes.items() if str(v) == valeur]
+            verifier(noms, f'{qid} : la valeur fausse {valeur} ne vient d\'aucune erreur programmée')
+            if len(noms) > 1:
+                PLUSIEURS.append((qid, valeur, noms))
+                if MARQUES_JUSTE.search(o['feedback']) and not o.get('retour_toutes_causes'):
+                    verifier(False, f'{qid} : le retour de {valeur} dit ce qui est juste, mais {valeur} a {len(noms)} causes '
+                                    f'({" ; ".join(noms)}) : le dire vrai pour toutes, et marquer « retour_toutes_causes »')
 
 
 # ==================================================================== la source est-elle conforme au calcul ?
@@ -751,6 +856,7 @@ def comparer_source(chemin):
             forme = re.sub(r'[^(),_]+', 'x', q['arbre'])
             verifier(forme not in formes, f'{q["id"]} : même forme d\'arbre que {formes.get(forme)}')
             formes[forme] = q['id']
+    verifier_r1(Q)
     # Règle 3 (T287) : chaque affirmation calculée est mot pour mot dans les retours de sa question.
     for qid, phrases in AFFIRMATIONS.items():
         if qid not in Q:
@@ -783,6 +889,10 @@ if __name__ == '__main__':
         print('\nRetours presque justes : options encore compatibles avec « ce qui est juste » (2 au moins) :')
         for qid, eleve, autres in PRESQUE:
             print(f'  {qid} : {eleve} -> {autres}')
+    if PLUSIEURS:
+        print('\nRègle R1 : valeurs fausses à plusieurs causes (leur retour doit être vrai pour toutes) :')
+        for qid, valeur, noms in PLUSIEURS:
+            print(f'  {qid} : {valeur} <- ' + ' ; '.join(noms))
     if VERIFIEES:
         print('\nAffirmations des retours vérifiées (règle 3) :')
         for qid, p in VERIFIEES:

@@ -537,7 +537,44 @@ def verifier_svg(quiz, qid, texte):
             err(quiz['id'], qid, 'SVG sans fond blanc dessiné')
 
 
-MOTS_EXTREMES = re.compile(r"\b(au plus|au moins|pire cas|meilleur cas|le plus|la plus|le moins|la moins)\b", re.I)
+MOTS_EXTREMES = re.compile(r"\b(au plus|au moins|au maximum|au minimum|pire (des )?cas|meilleur (des )?cas|le plus|la plus|"
+                           r"les plus|le moins|la moins|les moins|minimale?s?|maximale?s?|minimum|maximum)\b", re.I)
+SIGNES = set(':;,?!()=<>+*/.-')
+
+
+def est_du_code(t):
+    """Une option écrite en code (Python ou SQL), et non en phrase."""
+    t = C.texte_brut(t).strip()
+    return bool(re.match(r"(return|def|if|for|while|print|SELECT|UPDATE|INSERT|DELETE)\b", t)
+                or re.search(r"\w\(.*\)|\b\w+\.\w+\b|\s(==|=|\+|-)\s", t)) and not re.search(r"[A-Za-zÀ-ÿ]{3,} [a-zà-ÿ]{3,} [a-zà-ÿ]{3,} [a-zà-ÿ]{3,}", t)
+
+
+def forme_arbre(spec):
+    """La forme d'un arbre écrit « V(G,D) », « _ » pour l'arbre vide, « V » ou « V(_,_) » pour une feuille :
+    une chaîne canonique, sans les valeurs (T291 : « L » et « L(_,_) » ont la même forme)."""
+    i = 0
+
+    def arbre():
+        nonlocal i
+        if spec[i] == '_':
+            i += 1
+            return '_'
+        while i < len(spec) and spec[i] not in '(),':
+            i += 1
+        if i < len(spec) and spec[i] == '(':
+            i += 1
+            g = arbre()
+            i += 1   # ,
+            d = arbre()
+            i += 1   # )
+            return f'({g},{d})'
+        return '(_,_)'
+    return arbre()
+
+
+def traits_dessin(spec):
+    f = forme_arbre(spec)
+    return {'nœuds': f.count('('), 'forme': f, 'profondeur': max(f[:k].count('(') - f[:k].count(')') for k in range(len(f) + 1))}
 
 
 def jetons(t):
@@ -551,13 +588,30 @@ def verifier_forme_options(quiz):
     la bonne option n'est jamais l'option à part (aucun mot, nombre ou signe commun aux trois distracteurs ne lui
     manque) ; dans une question « au plus », « pire cas »…, la bonne valeur n'est pas l'extrême des options."""
     for q in quiz['questions']:
-        if q.get('type', 'qcu') != 'qcu' or q.get('dessins'):
+        if q.get('type', 'qcu') != 'qcu':
+            continue
+        if q.get('dessins'):   # T291 : un dessin juste ne se distingue pas non plus (taille, profondeur, forme)
+            tj = traits_dessin([d for d in q['dessins'] if d.get('juste')][0]['spec'])
+            tf = [traits_dessin(d['spec']) for d in q['dessins'] if not d.get('juste')]
+            for k in tj:
+                if len({t[k] for t in tf}) == 1 and tf[0][k] != tj[k]:
+                    err(quiz['id'], q['id'], f'le bon dessin est le dessin à part ({k})')
             continue
         juste = [o for o in q['options'] if o.get('juste')][0]
         faux = [o for o in q['options'] if not o.get('juste')]
         communs = set.intersection(*(jetons(o['texte']) for o in faux)) - jetons(juste['texte'])
         if communs:
             err(quiz['id'], q['id'], f'la bonne option est l\'option à part : {sorted(communs)} dans les trois distracteurs, pas en elle')
+        # T291 : un signe que seule la bonne option porte ; la seule en code ; nettement la plus longue en mots
+        seuls = (jetons(juste['texte']) & SIGNES) - set().union(*(jetons(o['texte']) for o in faux))
+        if seuls:
+            err(quiz['id'], q['id'], f'la bonne option est seule à porter {sorted(seuls)}')
+        code = [est_du_code(o['texte']) for o in faux]
+        if len(set(code)) == 1 and code[0] != est_du_code(juste['texte']):
+            err(quiz['id'], q['id'], 'la bonne option est la seule ' + ('en phrase' if code[0] else 'en code'))
+        mots_n = lambda t: len(C.texte_brut(t).split())
+        if all(mots_n(juste['texte']) >= mots_n(o['texte']) + 2 for o in faux):
+            err(quiz['id'], q['id'], 'la bonne option a au moins deux mots de plus que chaque distracteur')
         texte = ' '.join(q.get('enonce', []) + q.get('question', []))
         try:
             valeurs = [float(C.texte_brut(o['texte']).replace(',', '.')) for o in q['options']]
@@ -585,13 +639,19 @@ def verifier_formes_arbres(quiz):
     vues = {}
     for q in quiz['questions']:
         if q.get('arbre'):
-            forme = re.sub(r'[^(),_]+', 'x', q['arbre'])
+            forme = forme_arbre(q['arbre'])   # T291 : formes comparées après normalisation
             if forme in vues:
                 err(quiz['id'], q['id'], f'même forme d\'arbre que {vues[forme]}')
             vues[forme] = q['id']
+    # les dessins des options d'une autre question : à relire (une option peut avoir la forme d'un énoncé sans indice)
+    for q in quiz['questions']:
+        for d in q.get('dessins', []) + q.get('dessins_qcm', []):
+            f = forme_arbre(d['spec'])
+            if f in vues and vues[f] != q['id']:
+                avert(quiz['id'], q['id'], f'un dessin d\'option a la forme de l\'arbre de {vues[f]} : vérifier qu\'il ne donne pas d\'indice')
 
 
-def verifier_fiche_et_corrige(quiz, corrige):
+def verifier_fiche_et_corrige(quiz, corrige, fiche=None):
     """Règle 4 (T287) : la fiche et le corrigé ne décrivent que ce que contient le fichier importé."""
     n = len(quiz['questions'])
     avec_dessin = sum(1 for q in quiz['questions'] if q.get('arbre') or q.get('dessins') or q.get('dessins_qcm'))
@@ -604,7 +664,7 @@ def verifier_fiche_et_corrige(quiz, corrige):
         bloc = bloc[:bloc.find('</section>')]
         if 'Retour : tout' in bloc and 'non envoy' not in bloc:
             err(quiz['id'], qid, 'corrigé : des retours sont montrés sans dire qu\'ils ne sont pas dans le fichier')
-    fiche = os.path.join(C.RACINE_QCM, '..', 'donnees', 'ressources', f'qcm-{quiz["id"]}.json')
+    fiche = fiche or os.path.join(C.RACINE_QCM, '..', 'donnees', 'ressources', f'qcm-{quiz["id"]}.json')
     if not os.path.exists(fiche):
         return
     import json
@@ -613,6 +673,15 @@ def verifier_fiche_et_corrige(quiz, corrige):
     for m in re.finditer(r'(?<!version de )\b(\d+) questions(?! sur)', texte):
         if int(m.group(1)) != n:
             err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier en a {n}')
+    # T291 : « N questions sur M portent… » et la durée, comparés au fichier
+    for m in re.finditer(r'\b(\d+) questions sur (\d+) portent', texte):
+        if (int(m.group(1)), int(m.group(2))) != (avec_dessin, n):
+            err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier : {avec_dessin} sur {n}')
+    duree = quiz.get('ouverture', {}).get('duree_minutes')
+    if duree:
+        for m in re.finditer(r'(?:[Dd]urée\s*:\s*|questions, )(\d+) minutes', texte):
+            if int(m.group(1)) != duree:
+                err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier annonce {duree} minutes')
     if re.search(r'chaque question porte son arbre', texte, re.I) and avec_dessin < n:
         err(quiz['id'], None, f'fiche : « chaque question porte son arbre », mais {avec_dessin} sur {n} seulement')
     if sans_retour and re.search(r'(pour|à) chaque option|chaque option a son retour', texte, re.I) and 'sauf' not in texte:

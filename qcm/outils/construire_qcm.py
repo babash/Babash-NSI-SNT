@@ -457,7 +457,10 @@ def bloc_corrige(q, lettre, quiz=None):
         b.append('<ol class="opts" type="A">')
         for o in opts:
             if o.get('juste'):
-                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{texte_option(o, quiz)}'
+                # choix multiple : l'erreur de qui ne coche pas cette bonne case (T291, R3 : clé des statistiques)
+                oubli = (f'<span class="fb">Erreur visée, si la case n\'est pas cochée : {e(o["erreur_si_non_coche"])}</span>'
+                         if o.get('erreur_si_non_coche') else '')
+                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{texte_option(o, quiz)}{oubli}'
                          f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
             else:
                 vise = f'<span class="fb">Erreur visée : {e(o["erreur"])}</span>' if o.get('erreur') else ''
