@@ -241,8 +241,11 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   réel d'Escape NSI (canaux `escape-nsi:…`, sans table) ; elle porte aussi Hello GO (schéma
   `grand_oral`, fonctions `public.go_…`), suivi par une autre session. SNT 1er jour, Gombessa et
   Alien Python ont encore leurs tables dans `public`, sans commentaire. L'ancien projet de Lagon
-  Arena garde encore ses tables de Lagon Arena : l'enseignant a approuvé leur retrait (SQL vu le
-  20 novembre 2026), qui est à coller par lui-même, sans toucher aux objets `guilde_*`. Le dossier `supabase/` du site garde les migrations qui ne
+  Arena garde encore les 9 tables et les 32 fonctions de l'ancien jeu, à côté de la Guilde, qui
+  sert toujours. Leur retrait, demandé par l'enseignant le 8 décembre 2026, est préparé dans
+  `supabase/ancien-projet/retrait-lagon-arena.sql`, avec sa lecture préalable et sa vérification.
+  Il ne touche à aucun objet `guilde_*`, et il remplace le SQL vu le 20 novembre 2026, qui n'est
+  plus à coller. Il a été relu par un Gardien (T278) ; l'enseignant doit le coller lui-même. Le dossier `supabase/` du site garde les migrations qui ne
   relèvent d'aucune application, chacune appliquée après l'accord de l'enseignant sur le SQL :
   `0001` à `0004` (n° 2 du plan de la base unique) le 11 novembre 2026, et `0005` le
   13 novembre 2026 :
@@ -273,10 +276,10 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
 - Pour ta propre copie : lance `supabase/schema.sql` dans *SQL Editor* d'un projet neuf, avant le
   script d'une application. Il ne se modifie pas à la main : `python3 scripts/supabase_schema.py`
   le fabrique à partir des migrations, et `python3 scripts/supabase_schema.py --verifier` dit
-  s'il est à jour. Le catalogue (`0010`) n'y est pas, ni les migrations du socle qui le
-  supposent et s'arrêtent sans lui (`0011`, `0012`, `0014`) : `0010` n'est pas encore dans le
-  dépôt, et elles entreront dans `schema.sql` à sa suite. C'est une exception à la règle « le
-  script complet change dans le même commit », admise à la relecture de `0014` (1er décembre 2026).
+  s'il est à jour. Depuis le 8 décembre 2026 (T276), il contient aussi le catalogue (`0010`,
+  versé au dépôt tel que l'enseignant l'a collé) et le haut à gagner (`0014`). Une base neuve
+  construite par lui a le même schéma `commun` que la base réelle, objet par objet, droits
+  compris (comparé par un Gardien, T278).
 
 Les règles communes des bases sont dans `CLAUDE.md`, § 6, « Les bases Supabase » : une seule
 base pour toutes les applications, un schéma par application, l'accès par des fonctions, des
@@ -338,7 +341,20 @@ fonctions `commun_`), attendus ; « reg* non pris en charge » (WARN, 7 colonnes
 `commun.applications`), déjà relevé le 24 novembre ; 28 index pas encore servis (INFO, tables
 vides) ; plus aucune clé étrangère sans index. Le moteur d'avatars 2.3 et les pages du haut à
 gagner sont publiés le même jour (T273) : l'enseignant·e peut désormais offrir le tee-shirt.
-Relus par un Gardien et pas encore collés : Alien Python `0002` (son schéma `alien`), `0012` (le
-niveau), `0011` (les séances de QuizzNSI), `vacances_0003` (le Calendrier relié au compte
-commun), puis Alien Python `0003` et `0004` ; s'y ajoute `0013` (les retours des élèves, T163,
-sur sa branche).
+Le fichier `0010` collé est versé au dépôt (`supabase/0010-catalogue.sql`), avec son inverse et
+sa vérification, qui donne 19 contrôles « ok » sur 19 sur la base réelle.
+
+Les fichiers de `0011` (les séances de QuizzNSI), `0012` (le niveau), `vacances_0003` (le
+Calendrier relié au compte commun) et Alien Python `0002` à `0004` avaient été relus en
+novembre, mais n'ont jamais été versés dans un dépôt : ils sont **perdus** (T276). Il faut les
+réécrire contre la base d'aujourd'hui, puis les faire relire par un Gardien avant de les montrer.
+`0013` (les retours des élèves, T163) est sur sa branche, jamais relu.
+
+Deux fichiers sont préparés et relus par un Gardien (T278), mais **pas encore collés** :
+- le retrait de l'ancien Lagon Arena (voir plus haut), à coller dans l'ancien projet ;
+- la remise à zéro des comptes (`supabase/remise-a-zero-des-comptes.sql`), décidée par
+  l'enseignant le 8 décembre 2026, pour après la publication de l'avatar dans les applications.
+  Elle efface tous les comptes d'élèves et d'enseignant·e·s, sauf ceux de Hello GO. Elle garde
+  les référentiels et les réponses de SNT 1er jour. Elle est irréversible. Elle ne sera montrée
+  à l'enseignant qu'au moment de la coller, après une nouvelle relecture : elle refuse de tourner
+  si une migration a ajouté, déplacé ou retiré une table d'application.
