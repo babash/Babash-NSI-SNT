@@ -46,7 +46,7 @@ Le coût des algorithmes est rangé en première : c'est là qu'il est au progra
 
 ## Importer un quiz dans Pronote
 1. Télécharger le fichier `.xml` du quiz (et non un des aperçus `.html`) : sur GitHub, ouvrir le fichier, puis « Download raw file » (télécharger le fichier brut).
-2. Dans Pronote, ouvrir l'espace des QCM, puis choisir l'import d'un QCM au format **Moodle XML**.
+2. Dans le **client** Pronote : clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML » (le geste de l'enseignant pour les essais du 8/12).
 3. Choisir le fichier. Pronote crée les questions, avec le titre du quiz (par exemple « NSI 1re · Les listes Python »), le niveau et la matière indiqués dans le fichier.
 4. Relire le QCM dans Pronote avant de le donner, surtout la première fois : le code doit être coloré et bien indenté, et chaque option doit avoir son retour. Le corrigé `…-corrige.html` aide à cette relecture.
 5. Le donner aux élèves comme un devoir ou une évaluation, avec la correction et les retours affichés après la réponse : ce sont des quiz formatifs.
@@ -67,7 +67,7 @@ Il faut aussi vérifier que les textes à trous (`cloze`, avec `{:SHORTANSWER:�
 
 ## Ce qui passe dans Pronote (essais de l'enseignant, client Pronote, 8/12/2026)
 
-La référence pour tout nouveau QCM. Essais : `essais/arbres/` (première série), `essais/arbres-vectoriel/` (seconde série), `essais/arbres-complet/` (le QCM des arbres entier, sous un nom d'essai) ; un fichier par chose essayée, chacun avec un nom de QCM parlant.
+La référence pour tout nouveau QCM. Essais : `essais/arbres/` (première série), `essais/arbres-vectoriel/` (seconde série), `essais/arbres-association/` (essai 21 : retours et explication générale d'une association et d'un choix multiple, en attente), `essais/arbres-complet/` (le QCM des arbres entier, sous un nom d'essai : essai 22, après la Critique T287) ; un fichier par chose essayée, chacun avec un nom de QCM parlant.
 
 | Ce qu'on met dans le fichier | Résultat |
 |---|---|
@@ -84,6 +84,15 @@ La référence pour tout nouveau QCM. Essais : `essais/arbres/` (première séri
 | Un fichier qui mélangeait `<file>` + `@@PLUGINFILE@@`, SVG, images dans les réponses, `description`, `<info>`, `<tags>` | « importé » sans apparaître dans la liste : **une seule forme refusée peut faire disparaître tout le QCM, sans message** |
 
 Règles qui en découlent : aucune balise hors de celles des exports de Pronote (et des formes ci-dessus) sans un essai qui le prouve ; un essai = un fichier = une chose essayée.
+
+### Les règles de la Critique T287 (8/12), contrôlées par `verifier_qcm.py` pour les QCM écrits depuis
+1. La bonne option n'est jamais l'option à part : aucun mot, nombre ou signe commun aux trois distracteurs ne lui manque.
+2. Dans une question « au plus », « au moins », « pire cas »…, la bonne valeur n'est pas l'extrême des options ; sinon, la question se pose en nombre à saisir.
+3. Un retour qui affirme un chemin, un côté, un compte ou une valeur est produit ou contrôlé par le script de calcul du quiz (`AFFIRMATIONS`, comparées mot pour mot aux retours).
+4. Le corrigé et la fiche ne décrivent que ce que contient le fichier importé ; un retour écrit mais non envoyé est marqué « non envoyé ».
+5. Deux questions ne dessinent pas la même forme d'arbre.
+6. Aucun « < » ni « > » dans un retour : on écrit « plus petit que », « plus grand que ».
+7. Le code et les consoles passent à la ligne, avec un retrait de suite (réglage `code_souple`) : rien ne sort du cadre ni ne défile de côté à 320 px.
 
 ## Les arbres dessinés et les réglages (T282)
 

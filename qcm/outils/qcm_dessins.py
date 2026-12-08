@@ -29,7 +29,7 @@ import os
 
 import qcm_commun as C
 
-STYLE_IMG = 'max-width: 100%; height: auto; display: inline-block; margin: 4px 10px 4px 0; vertical-align: top;'
+STYLE_IMG = 'max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;'
 NUMEROS = {'A': 1, 'B': 2, 'C': 3, 'D': 4}
 SIGNATURE_PNG = bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
 

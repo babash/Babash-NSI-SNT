@@ -38,7 +38,23 @@
   "retours_association": false,
   "retours_par_valeur": true,
   "retours_par_choix": true,
-  "objectif_couleur": false
+  "objectif_couleur": false,
+  "code_souple": true,
+  "consignes": "tu",
+  "questions_retirees": [],
+  "pied_ia": true
+ },
+ "questions_retirees_proposees": [
+  "q05",
+  "q14"
+ ],
+ "questions_retirees_note": "Version en 18 questions et 35 minutes : mettre [\"q05\", \"q14\"] dans reglages.questions_retirees. Q5 (préfixe) : le préfixe est aussi reconnu en Q7 ; Q14 (construire un ABR) : la plus longue (1,8 min de base), l'insertion reste en Q13 et Q20. La couverture du programme et la progression restent.",
+ "consignes_impersonnelles": {
+  "Écris un nombre.": "Écrire un nombre.",
+  "Écris une seule lettre.": "Écrire une seule lettre.",
+  "Associe chaque suite de nœuds au parcours de cet arbre qui la donne.": "Associer chaque suite de nœuds au parcours de cet arbre qui la donne.",
+  "Choisis dans chaque liste ce qui remplace les `...` de la ligne marquée.": "Choisir dans chaque liste ce qui remplace les `...` de la ligne marquée.",
+  "Coche toutes les bonnes réponses, et seulement elles.": "Cocher toutes les bonnes réponses, et seulement elles."
  },
  "reglages_note": "Réglages pour Pronote (voir REGLAGES dans qcm/outils/construire_qcm.py), d'après les essais d'import du 8/12 (qcm/essais/arbres/ et arbres-vectoriel/) : SVG en ligne (essai 10 ; repli d'un mot : « pronote », l'image PNG de l'essai 01) ; dessins à la place du texte des options (17) ; retours par valeur et par choix affichés (05) ; pas d'écran description (06) : l'ouverture est en tête de la question 1 et dans la consigne ; pas de <info> ni de <tags> (08). Les retours d'une association (correctfeedback…) n'ont pas été essayés : désactivés.",
  "penalite_qcm": true,
@@ -56,8 +72,9 @@
   "nom": "[Ouverture] Avant de commencer",
   "accroche": "Où en es-tu sur les arbres ?",
   "revise": "Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité.",
-  "a_la_fin": "À la fin, tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé.",
-  "duree_minutes": 35,
+  "a_la_fin": "Tu vérifies que tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé.",
+  "duree_minutes": 40,
+  "duree_minutes_reduite": 35,
   "reponses": "tu cliques, coches ou tapes une réponse"
  },
  "enseignant": {
@@ -70,7 +87,7 @@
   ],
   "objectif": "Réviser, avant le contrôle, ce qu'ont travaillé les cours-quizz, les cinq feuilles du TD des arbres et les fiches.",
   "moment": "après le TD type bac, quelques jours avant le contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
-  "duree": "35 minutes environ (temps calculé, multiplié par 1,5)",
+  "duree": "temps calculé question par question, multiplié par 1,5, lecture des retours comprise",
   "bareme": "1 point par question, 20 points ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote.",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision",
   "version": "1.0",
@@ -181,7 +198,7 @@
    "arbre": "M(K(_,P),R(N(S,_),T))",
    "question": [
     "Quels nœuds sont des feuilles ?",
-    "Plusieurs réponses possibles. Le point est donné si toutes tes cases sont justes."
+    "Plusieurs réponses possibles. Coche toutes les bonnes réponses, et seulement elles."
    ],
    "options": [
     {
@@ -199,7 +216,7 @@
     {
      "texte": "P",
      "juste": true,
-     "feedback": "Oui : P n'a aucun enfant. Une feuille peut être à n'importe quelle profondeur."
+     "feedback": "Oui : P n'a aucun enfant. Une feuille peut être à n'importe quelle profondeur : les as-tu toutes regardées ?"
     },
     {
      "texte": "R",
@@ -208,12 +225,12 @@
     {
      "texte": "S",
      "juste": true,
-     "feedback": "Oui : S n'a aucun enfant. C'est la feuille la plus profonde."
+     "feedback": "Oui : S n'a aucun enfant. Une feuille peut être à n'importe quelle profondeur : les as-tu toutes regardées ?"
     },
     {
      "texte": "T",
      "juste": true,
-     "feedback": "Oui : T n'a aucun enfant, même s'il n'est pas tout en bas du dessin."
+     "feedback": "Oui : T n'a aucun enfant, même s'il n'est pas tout en bas du dessin. As-tu regardé tous les nœuds ?"
     }
    ]
   },
@@ -226,14 +243,17 @@
    "enonce": [
     "La classe est celle du cours : `Noeud(valeur, gauche, droit)`. L'arbre dessiné s'appelle `a`."
    ],
-   "arbre": "T(O(L,U(_,S)),R(E,_))",
+   "arbre": "T(O(_,U(S,_)),R(E,L))",
    "question": [
     "Que vaut `a.gauche.droit.valeur` ? Écris une seule lettre."
    ],
    "reponses": [
     "U",
     "\"U\"",
-    "'U'"
+    "'U'",
+    "u",
+    "\"u\"",
+    "'u'"
    ],
    "casse": false,
    "feedback": "Oui : `a.gauche` est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.",
@@ -252,7 +272,7 @@
     },
     {
      "valeur": "L",
-     "feedback": "L est l'enfant gauche de O. Après `.gauche`, l'expression dit `.droit` : de quel côté va-t-on ?"
+     "feedback": "L est l'enfant droit de R. L'expression commence par `.gauche` : de quel côté de la racine va-t-on d'abord ?"
     }
    ],
    "feedback_autre": "Pars de la racine `a`, puis suis chaque attribut dans l'ordre où il est écrit, un étage à la fois.",
@@ -492,7 +512,7 @@
    "objectif": "Reconnaître un arbre binaire de recherche (ABR).",
    "question": [
     "Quels arbres sont des arbres binaires de recherche (ABR) ?",
-    "Plusieurs réponses possibles. Le point est donné si toutes tes cases sont justes."
+    "Plusieurs réponses possibles. Coche toutes les bonnes réponses, et seulement elles."
    ],
    "dessins_qcm": [
     {
@@ -502,7 +522,7 @@
     {
      "spec": "5(_,10(_,15(_,20)))",
      "juste": true,
-     "feedback": "Oui : chaque clé est plus grande que toutes celles au-dessus d'elle, et rangée à droite. Un ABR peut n'avoir qu'une branche."
+     "feedback": "Oui : chaque clé est plus grande que toutes celles au-dessus d'elle, et rangée à droite. Un ABR peut n'avoir qu'une branche. As-tu regardé les quatre arbres ?"
     },
     {
      "spec": "20(10(5,22),30(25,_))",
@@ -511,40 +531,37 @@
     {
      "spec": "20(10(5,15),30(25,_))",
      "juste": true,
-     "feedback": "Oui : pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, et celles du droit plus grandes."
+     "feedback": "Oui : pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, et celles du droit plus grandes. As-tu regardé les quatre arbres ?"
     }
    ]
   },
   {
    "id": "q11",
-   "nom": "[ABR] Justifier qu'un arbre n'est pas un ABR",
+   "nom": "[ABR] Dire si un arbre est un ABR, et pourquoi",
    "niveau_n": 2,
-   "objectif": "Justifier qu'un arbre n'est pas un ABR.",
+   "objectif": "Dire si un arbre est un ABR, et justifier.",
    "arbre": "15(8(3,17),20(_,26))",
-   "enonce": [
-    "Cet arbre n'est pas un arbre binaire de recherche (ABR)."
-   ],
    "question": [
-    "Quelle phrase dit pourquoi ?"
+    "Cet arbre est-il un arbre binaire de recherche (ABR) ? Quelle phrase est juste ?"
    ],
    "options": [
     {
-     "texte": "17 est dans le sous-arbre gauche de 15, mais 17 est plus grand que 15.",
+     "texte": "Non : 17 est dans le sous-arbre gauche de 15, et les clés de ce sous-arbre doivent être plus petites que 15.",
      "juste": true,
-     "feedback": "Oui : toutes les clés du sous-arbre gauche de 15 doivent être plus petites que 15. Chaque enfant est bien placé par rapport à son parent : il faut comparer aux ancêtres."
+     "feedback": "Oui : chaque enfant est bien placé par rapport à son parent, mais 17 est mal placé par rapport à son ancêtre 15. Il faut comparer chaque clé à tous ses ancêtres."
     },
     {
-     "texte": "17 est l'enfant droit de 8 : un enfant droit doit être plus petit que son parent.",
-     "erreur": "la règle inversée",
-     "feedback": "C'est la règle à l'envers : à droite, les clés sont plus grandes. 17 est-il bien placé par rapport à 8 ? Et par rapport à 15 ?"
+     "texte": "Oui : chaque enfant gauche est plus petit que son parent, et chaque enfant droit est plus grand.",
+     "erreur": "comparer chaque clé à son seul parent",
+     "feedback": "C'est vrai pour chaque enfant et son parent. Mais la règle porte sur tout le sous-arbre : 17 est-il bien placé par rapport à 15 ?"
     },
     {
-     "texte": "20 n'a qu'un enfant : dans un ABR, chaque nœud a zéro ou deux enfants.",
+     "texte": "Non : 20 n'a qu'un enfant, et dans un ABR chaque nœud a zéro ou deux enfants.",
      "erreur": "croire qu'un ABR est complet",
      "feedback": "Un nœud d'ABR peut n'avoir qu'un enfant, comme dans tout arbre binaire. La règle porte sur les clés : laquelle est mal placée ?"
     },
     {
-     "texte": "15 n'est pas la plus petite clé : la racine d'un ABR porte la plus petite clé.",
+     "texte": "Non : 15 n'est pas la plus petite clé, et la racine d'un ABR porte la plus petite clé.",
      "erreur": "croire que la racine porte la plus petite clé",
      "feedback": "La racine d'un ABR peut porter n'importe quelle clé : les plus petites sont à sa gauche. Quelle clé du sous-arbre gauche de 15 ne respecte pas la règle ?"
     }
@@ -552,38 +569,38 @@
   },
   {
    "id": "q12",
-   "nom": "[ABR] Suivre une recherche",
+   "nom": "[Mesures] Encadrer la hauteur",
    "niveau_n": 2,
-   "objectif": "Donner les clés comparées par la recherche d'une clé dans un ABR.",
-   "arbre": "27(13(6,19(16,_)),41(35,48))",
+   "type": "numerique",
+   "objectif": "Trouver la plus petite hauteur possible d'un arbre binaire de n nœuds.",
    "enonce": [
-    "Cet arbre est un arbre binaire de recherche (ABR). On y cherche la clé 16."
+    "Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0."
    ],
    "question": [
-    "Quelles clés la recherche compare-t-elle, dans l'ordre ?"
+    "Un arbre binaire a 7 nœuds. Quelle est sa plus petite hauteur possible ? Écris un nombre."
    ],
-   "options": [
+   "reponse": 2,
+   "tolerance": 0,
+   "feedback": "Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2. Les 7 nœuds tiennent, avec 2 arêtes sur le plus long chemin.",
+   "valeurs_fausses": [
     {
-     "texte": "27, 13, 19, 16",
-     "juste": true,
-     "feedback": "Oui : 16 < 27, à gauche ; 16 > 13, à droite ; 16 < 19, à gauche : trouvée. Une seule branche est visitée."
+     "valeur": 3,
+     "feedback": "Tu as compté les niveaux, donc des nœuds. La convention du cours compte les arêtes du plus long chemin : combien relient ces niveaux ?"
     },
     {
-     "texte": "27, 13, 6",
-     "erreur": "se tromper de côté à 13",
-     "feedback": "À 13, la clé 16 est plus grande : de quel côté va-t-on ? Une erreur de côté envoie la recherche dans le mauvais sous-arbre."
+     "valeur": 6,
+     "feedback": "6, c'est la plus grande hauteur possible : un arbre filiforme, une seule branche. On cherche ici l'arbre le plus bas : comment ranger les nœuds ?"
     },
     {
-     "texte": "27, 13, 6, 19, 16",
-     "erreur": "chercher partout (ordre préfixe)",
-     "feedback": "Tu as cherché partout, dans l'ordre préfixe, comme dans un arbre quelconque. Dans un ABR, une comparaison suffit pour choisir un seul côté."
+     "valeur": 7,
+     "feedback": "7, c'est le nombre de nœuds. Combien de nœuds tiennent à la profondeur 0, puis 1, puis 2 ?"
     },
     {
-     "texte": "6, 13, 16",
-     "erreur": "lire les clés triées, comme dans une liste",
-     "feedback": "Tu as lu les clés triées, comme dans une liste. La recherche dans un ABR part toujours de la racine : quelle clé compare-t-on en premier ?"
+     "valeur": 1,
+     "feedback": "Avec une hauteur 1, il n'y a que deux niveaux : combien de nœuds peuvent y tenir, au plus ?"
     }
-   ]
+   ],
+   "feedback_autre": "Remplis les niveaux un par un : combien de nœuds tiennent à chaque profondeur, au plus ? Puis compte les arêtes."
   },
   {
    "id": "q13",
@@ -591,7 +608,7 @@
    "niveau_n": 2,
    "objectif": "Trouver la place d'une clé insérée dans un ABR.",
    "enonce": [
-    "Un ABR range les numéros de dossard du cross du lycée. On y insère le dossard 24."
+    "Un arbre binaire de recherche (ABR) range les numéros de dossard du cross du lycée. On y insère le dossard 24."
    ],
    "arbre": "30(14(9,22(18,26)),45(38,_))",
    "question": [
@@ -601,17 +618,17 @@
     {
      "texte": "Enfant gauche de 26",
      "juste": true,
-     "feedback": "Oui : 24 < 30, à gauche ; 24 > 14, à droite ; 24 > 22, à droite ; 24 < 26, à gauche : la place est libre, 24 y devient une feuille."
+     "feedback": "Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre, 24 y devient une feuille."
     },
     {
      "texte": "Enfant droit de 26",
      "erreur": "bon chemin, dernier côté inversé",
-     "feedback": "Le chemin jusqu'à 26 est juste. Au dernier pas, compare 24 et 26 : de quel côté va la clé la plus petite ?"
+     "feedback": "Refais la descente depuis la racine : à chaque nœud, compare 24 à sa clé. Où t'arrêtes-tu, et de quel côté ?"
     },
     {
-     "texte": "Enfant droit de 22",
-     "erreur": "s'arrêter à la clé la plus proche",
-     "feedback": "24 est proche de 22, mais cette place est déjà prise par 26. L'insertion descend jusqu'à une place vide : refais la descente."
+     "texte": "Enfant gauche de 38",
+     "erreur": "se tromper de côté à la racine",
+     "feedback": "À la racine, 24 est-il plus grand ou plus petit que 30 ? Une erreur de côté au premier pas change tout le chemin."
     },
     {
      "texte": "Enfant droit de 9",
@@ -626,7 +643,7 @@
    "niveau_n": 3,
    "objectif": "Construire un ABR en insérant des clés une à une.",
    "enonce": [
-    "On insère, dans cet ordre, les clés 40, 25, 60, 30, 10, 50 dans un ABR vide."
+    "On insère, dans cet ordre, les clés 40, 25, 60, 30, 10, 50 dans un arbre binaire de recherche (ABR) vide."
    ],
    "question": [
     "Quel arbre obtient-on ?"
@@ -635,17 +652,17 @@
     {
      "spec": "40(25(10,30),60(50,_))",
      "juste": true,
-     "feedback": "Oui : 40 est la racine ; 25 va à gauche, 60 à droite ; 30 > 25, à droite de 25 ; 10 < 25, à gauche ; 50 < 60, à gauche de 60."
+     "feedback": "Oui : 40 est la racine ; 25 va à gauche, 60 à droite ; 30 est plus grand que 25, à droite de 25 ; 10 est plus petit que 25, à gauche ; 50 est plus petit que 60, à gauche de 60."
     },
     {
      "spec": "40(25(30(10,_),_),60(_,50))",
      "erreur": "comparer seulement à la racine",
-     "feedback": "Chaque clé descend depuis la racine et se compare à chaque nœud rencontré, pas seulement à la racine. Où va 10 en passant par 25 ?"
+     "feedback": "Chaque clé descend depuis la racine et se compare à chaque nœud rencontré, pas seulement à la racine. Où va 30 en passant par 25 ?"
     },
     {
      "spec": "40(25(10,30),60(_,50))",
      "erreur": "se tromper de côté pour 50 sous 60",
-     "feedback": "Presque tout est juste. Compare 50 et 60 : de quel côté de 60 va 50 ?"
+     "feedback": "Refais chaque insertion depuis la racine : à chaque nœud, compare la clé à celle du nœud. Pour chaque clé, de quel côté va-t-elle ?"
     },
     {
      "spec": "40(25(30,10),60(50,_))",
@@ -678,7 +695,7 @@
     {
      "texte": "return a.valeur + g + d",
      "juste": true,
-     "feedback": "Oui : l'arbre vide vaut 0, et chaque nœud ajoute sa valeur à la somme de ses deux sous-arbres."
+     "feedback": "Oui : l'arbre vide vaut 0, et chaque nœud ajoute sa valeur à la somme de ses deux sous-arbres. Autre écriture juste, en une ligne : `return a.valeur + somme(a.gauche) + somme(a.droit)`."
     },
     {
      "texte": "return 1 + g + d",
@@ -852,14 +869,14 @@
    ],
    "options": [
     {
-     "texte": "Il manque le cas de base : l'arbre vide, None.",
+     "texte": "Rien n'arrête la descente : taille finit par être appelée sur None.",
      "juste": true,
      "feedback": "Oui : sans le test `if a is None: return 0`, la fonction descend jusqu'à l'arbre vide et demande `None.gauche`. Une fonction récursive sur un arbre traite d'abord l'arbre vide."
     },
     {
-     "texte": "L'attribut s'appelle g, pas gauche.",
-     "erreur": "confondre paramètre et attribut",
-     "feedback": "Le constructeur reçoit `g`, mais il le range dans `self.gauche` : l'attribut s'appelle bien gauche. De quel objet parle le message ?"
+     "texte": "L'erreur vient de la ligne 7 : print ne peut pas afficher un arbre.",
+     "erreur": "lire le haut du message au lieu de sa fin",
+     "feedback": "La ligne 7 est le premier appel, en haut du message. Python écrit la cause à la fin : quelle ligne est citée juste avant AttributeError ?"
     },
     {
      "texte": "Il faut écrire Noeud(5, Noeud(3), None).",
@@ -915,9 +932,9 @@
    "type": "numerique",
    "objectif": "Compter les appels d'une recherche récursive dans un ABR.",
    "enonce": [
-    "Cet ABR s'appelle `abr`. On exécute `rechercher(abr, 42)`, avec la fonction du cours :"
+    "Cet arbre binaire de recherche (ABR) s'appelle `abr`. On exécute `rechercher(abr, 72)`, avec la fonction du cours :"
    ],
-   "arbre": "50(30(20,40(35,45)),70(60,_))",
+   "arbre": "50(30(20,_),70(60,80(75,90)))",
    "code": [
     "def rechercher(a, v):",
     "    if a is None:",
@@ -934,11 +951,11 @@
    ],
    "reponse": 5,
    "tolerance": 0,
-   "feedback": "Oui : 50, 30, 40, 45, puis l'arbre vide à droite de 45, qui renvoie False. 42 est absente : le dernier appel porte sur None.",
+   "feedback": "Oui : 50, 70, 80, 75, puis l'arbre vide à gauche de 75 (72 est plus petit que 75), qui renvoie False. 72 est absente : le dernier appel porte sur None.",
    "valeurs_fausses": [
     {
      "valeur": 4,
-     "feedback": "Tu as compté les nœuds visités. 42 est absente : la recherche s'arrête-t-elle sur 45, ou fait-elle encore un appel ?"
+     "feedback": "Tu as compté les nœuds visités. 72 est absente : la recherche s'arrête-t-elle sur 75, ou fait-elle encore un appel ?"
     },
     {
      "valeur": 8,
@@ -959,10 +976,10 @@
       "    global appels",
       "    appels = appels + 1",
       "    return _compter(a, v)",
-      "abr = construire([50, 30, 70, 20, 40, 60, 35, 45])",
-      "print(rechercher(abr, 42), appels, _infixe(abr))"
+      "abr = construire([50, 30, 70, 20, 60, 80, 75, 90])",
+      "print(rechercher(abr, 72), appels, _infixe(abr))"
      ],
-     "sortie": "False 5 [20, 30, 35, 40, 45, 50, 60, 70]"
+     "sortie": "False 5 [20, 30, 50, 60, 70, 75, 80, 90]"
     }
    ]
   },
@@ -970,35 +987,36 @@
    "id": "q19",
    "nom": "[Coût] Les horaires de la barge",
    "niveau_n": 3,
+   "type": "numerique",
    "objectif": "Estimer le coût d'une recherche dans un ABR.",
    "enonce": [
-    "On insère dans un ABR vide les 8 horaires de départ de la barge, du plus tôt au plus tard : 06:00, 07:30, 09:00, 10:30, 12:00, 13:30, 15:00, 16:30."
+    "Exemple : les 8 horaires de départ d'une barge un matin, de 06:00 à 09:30, toutes les 30 minutes. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide."
    ],
    "question": [
-    "On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ?"
+    "On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ? Écris un nombre."
    ],
-   "options": [
+   "reponse": 8,
+   "tolerance": 0,
+   "feedback": "Oui : chaque horaire est plus tard que les précédents, il va toujours à droite. L'arbre n'a qu'une branche de 8 nœuds, et la recherche peut comparer les 8 clés.",
+   "valeurs_fausses": [
     {
-     "texte": "8",
-     "juste": true,
-     "feedback": "Oui : chaque horaire est plus tard que les précédents, il va toujours à droite. L'arbre n'a qu'une branche de 8 nœuds, que la recherche peut comparer tous."
-    },
-    {
-     "texte": "7",
-     "erreur": "la hauteur en arêtes",
+     "valeur": 7,
      "feedback": "7, c'est la hauteur de cet arbre, en arêtes. La recherche compare des clés, donc des nœuds : combien de nœuds a le plus long chemin ?"
     },
     {
-     "texte": "4",
-     "erreur": "croire l'ABR équilibré",
+     "valeur": 4,
      "feedback": "4, ce serait vrai pour un ABR bien équilibré. Insérés du plus tôt au plus tard, où vont les horaires ? Dessine l'arbre."
     },
     {
-     "texte": "1",
-     "erreur": "le meilleur cas au lieu du pire",
+     "valeur": 1,
      "feedback": "1 comparaison, c'est le meilleur cas : l'horaire cherché est à la racine. La question demande le pire cas."
+    },
+    {
+     "valeur": 9,
+     "feedback": "Tu as compté aussi l'appel sur l'arbre vide. Il ne compare aucune clé : combien de clés la recherche a-t-elle vraiment comparées ?"
     }
-   ]
+   ],
+   "feedback_autre": "Dessine l'ABR au brouillon : où va chaque horaire, inséré du plus tôt au plus tard ? Puis compte les clés du plus long chemin."
   },
   {
    "id": "q20",
@@ -1008,18 +1026,23 @@
    "langage": "python",
    "objectif": "Compléter l'insertion récursive dans un ABR.",
    "enonce": [
-    "La fonction `inserer(a, v)` du cours insère la clé `v` dans l'ABR `a` et renvoie sa racine. Choisis dans chaque liste ce qui la complète."
+    "La fonction `inserer(a, v)` du cours insère la clé `v` dans l'arbre binaire de recherche (ABR) `a` et renvoie sa racine. Choisis dans chaque liste ce qui remplace les `...` de la ligne marquée."
    ],
-   "lignes": [
+   "code": [
     "def inserer(a, v):",
     "    if a is None:",
-    "        return [[*Noeud(v)|None|a|v]]",
+    "        return ...  # liste 1",
     "    if v < a.valeur:",
-    "        a.gauche = [[*inserer(a.gauche, v)|Noeud(v)|inserer(a, v)|a.gauche]]",
+    "        a.gauche = ...  # liste 2",
     "    else:",
     "        a.droit = inserer(a.droit, v)",
     "    return a"
    ],
+   "lignes": [
+    "Liste 1 : [[*Noeud(v)|None|a|v]]",
+    "Liste 2 : [[*inserer(a.gauche, v)|Noeud(v)|inserer(a, v)|a.gauche]]"
+   ],
+   "langage_trous": "texte",
    "feedback": "Sur l'arbre vide, on crée la nouvelle feuille, `Noeud(v)`. Sinon, on insère dans un sous-arbre et on range le résultat à sa place : `a.gauche = inserer(a.gauche, v)`.",
    "retours_trous": [
     {

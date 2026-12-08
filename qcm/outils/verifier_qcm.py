@@ -537,6 +537,88 @@ def verifier_svg(quiz, qid, texte):
             err(quiz['id'], qid, 'SVG sans fond blanc dessiné')
 
 
+MOTS_EXTREMES = re.compile(r"\b(au plus|au moins|pire cas|meilleur cas|le plus|la plus|le moins|la moins)\b", re.I)
+
+
+def jetons(t):
+    """Les mots (en minuscules), les nombres et les signes d'une option."""
+    t = C.texte_brut(t).lower().replace(chr(0x2019), "'")
+    return set(re.findall(r"[0-9a-zà-öø-ÿ_]+|[:;,?!()=<>+*/.-]", t))
+
+
+def verifier_forme_options(quiz):
+    """Règles 1 et 2 de la Critique T287 (pour les quiz qui ont des réglages, donc écrits depuis le 8/12) :
+    la bonne option n'est jamais l'option à part (aucun mot, nombre ou signe commun aux trois distracteurs ne lui
+    manque) ; dans une question « au plus », « pire cas »…, la bonne valeur n'est pas l'extrême des options."""
+    for q in quiz['questions']:
+        if q.get('type', 'qcu') != 'qcu' or q.get('dessins'):
+            continue
+        juste = [o for o in q['options'] if o.get('juste')][0]
+        faux = [o for o in q['options'] if not o.get('juste')]
+        communs = set.intersection(*(jetons(o['texte']) for o in faux)) - jetons(juste['texte'])
+        if communs:
+            err(quiz['id'], q['id'], f'la bonne option est l\'option à part : {sorted(communs)} dans les trois distracteurs, pas en elle')
+        texte = ' '.join(q.get('enonce', []) + q.get('question', []))
+        try:
+            valeurs = [float(C.texte_brut(o['texte']).replace(',', '.')) for o in q['options']]
+        except ValueError:
+            valeurs = None
+        if valeurs and MOTS_EXTREMES.search(texte):
+            v = float(C.texte_brut(juste['texte']).replace(',', '.'))
+            if v in (max(valeurs), min(valeurs)):
+                err(quiz['id'], q['id'], 'question « au plus / pire cas » : la bonne valeur est l\'extrême des options (poser un nombre à saisir)')
+
+
+def verifier_retours_texte(quiz):
+    """Aucun « < » ni « > » dans un retour (T287, I11) : écrire « plus petit que », « plus grand que »."""
+    for q in quiz['questions']:
+        retours = ([o.get('feedback', '') for o in q.get('options', []) + q.get('dessins', []) + q.get('dessins_qcm', [])]
+                   + [q.get('feedback', ''), q.get('feedback_autre', '')] + [v['feedback'] for v in q.get('valeurs_fausses', [])]
+                   + list(q.get('retours', {}).values()) + [v for r in q.get('retours_trous', []) for v in r.values()])
+        for r in retours:
+            if '<' in r or '>' in r:
+                err(quiz['id'], q['id'], f'« < » ou « > » dans un retour : « {r[:60]}… »')
+
+
+def verifier_formes_arbres(quiz):
+    """Règle 5 (T287) : deux questions ne dessinent pas la même forme d'arbre (seules les valeurs changeraient)."""
+    vues = {}
+    for q in quiz['questions']:
+        if q.get('arbre'):
+            forme = re.sub(r'[^(),_]+', 'x', q['arbre'])
+            if forme in vues:
+                err(quiz['id'], q['id'], f'même forme d\'arbre que {vues[forme]}')
+            vues[forme] = q['id']
+
+
+def verifier_fiche_et_corrige(quiz, corrige):
+    """Règle 4 (T287) : la fiche et le corrigé ne décrivent que ce que contient le fichier importé."""
+    n = len(quiz['questions'])
+    avec_dessin = sum(1 for q in quiz['questions'] if q.get('arbre') or q.get('dessins') or q.get('dessins_qcm'))
+    sans_retour = [q['id'] for q in quiz['questions'] if q.get('type') == 'appariement'
+                   and not B.reglage(quiz, 'retours_association')]
+    with open(corrige, encoding='utf-8') as f:
+        c = f.read()
+    for qid in sans_retour:
+        bloc = c[c.find(f'id="{qid}"'):]
+        bloc = bloc[:bloc.find('</section>')]
+        if 'Retour : tout' in bloc and 'non envoy' not in bloc:
+            err(quiz['id'], qid, 'corrigé : des retours sont montrés sans dire qu\'ils ne sont pas dans le fichier')
+    fiche = os.path.join(C.RACINE_QCM, '..', 'donnees', 'ressources', f'qcm-{quiz["id"]}.json')
+    if not os.path.exists(fiche):
+        return
+    import json
+    with open(fiche, encoding='utf-8') as f:
+        texte = ' '.join(str(v) for k, v in json.load(f).items() if k in ('resume', 'presentation', 'accroche', 'objectif'))
+    for m in re.finditer(r'(?<!version de )\b(\d+) questions(?! sur)', texte):
+        if int(m.group(1)) != n:
+            err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier en a {n}')
+    if re.search(r'chaque question porte son arbre', texte, re.I) and avec_dessin < n:
+        err(quiz['id'], None, f'fiche : « chaque question porte son arbre », mais {avec_dessin} sur {n} seulement')
+    if sans_retour and re.search(r'(pour|à) chaque option|chaque option a son retour', texte, re.I) and 'sauf' not in texte:
+        err(quiz['id'], None, 'fiche : « un retour pour chaque option », mais une association n\'a aucun retour dans le fichier')
+
+
 def verifier_calculs(quiz):
     script = os.path.join(os.path.dirname(quiz['_chemin']), quiz['id'] + '-calculs.py')
     if os.path.exists(script):
@@ -629,6 +711,10 @@ def main():
         verifier_source(quiz, not a.sans_execution)
         if not a.sans_execution:
             verifier_calculs(quiz)
+        if quiz.get('reglages'):
+            verifier_forme_options(quiz)
+            verifier_retours_texte(quiz)
+            verifier_formes_arbres(quiz)
         x = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '.xml')
         h = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '.html')
         k = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '-corrige.html')
@@ -643,6 +729,8 @@ def main():
                     err(quiz['id'], None, f'{os.path.basename(f)} pas à jour : relancer construire_qcm.py')
             caracteres(quiz['id'], f)
         verifier_apercus(quiz, h, k)
+        if quiz.get('reglages'):
+            verifier_fiche_et_corrige(quiz, k)
     verifier_doublons(tous)
     nq = sum(len(q['questions']) for q in tous)
     nv = sum(len(x.get('verifications', [])) for q in tous for x in q['questions'])

@@ -191,6 +191,34 @@ def bloc_code(lignes, langage):
     return f'<div style="{STYLE_BLOC}">{corps}</div>'
 
 
+def _ligne_souple(html_ligne, blanc):
+    """Une ligne qui passe à la suite au lieu de sortir du cadre (décision de l'enseignant du 7/12 ; T287) :
+    espaces ordinaires (sécables), white-space: pre-wrap, une coupure permise après chaque « ( » (<wbr>), et un
+    retrait de suite de 2 caractères sous le début du code de la ligne."""
+    retrait = blanc + 2
+    return (f'<div style="white-space: pre-wrap; padding-left: {retrait}ch; '
+            f'text-indent: -{retrait}ch;">{html_ligne or "&nbsp;"}</div>')
+
+
+def bloc_code_souple(lignes, langage):
+    corps = []
+    for l in lignes:
+        blanc = len(l) - len(l.lstrip(' '))
+        debut, reste = indentation(l) if blanc else ('', l)
+        code = colorer_ligne(reste, langage).replace('&nbsp;', ' ')
+        code = re.sub(r'\((?![^<]*>)', '(<wbr>', code)   # hors des balises
+        corps.append(_ligne_souple(debut + code, blanc))
+    return f'<div style="{STYLE_BLOC}">{"".join(corps)}</div>'
+
+
+def bloc_console_souple(lignes):
+    corps = []
+    for l in lignes:
+        blanc = len(l) - len(l.lstrip(' '))
+        corps.append(_ligne_souple('&nbsp;' * blanc + ligne_console(l.lstrip(' ')).replace('&nbsp;', ' '), blanc))
+    return f'<div style="{STYLE_CONSOLE}">{"".join(corps)}</div>'
+
+
 def ligne_console(ligne):
     """Une ligne de console ; un message d'erreur est coloré, avec son type en gras."""
     m = RE_ERREUR.match(ligne)
@@ -239,8 +267,31 @@ def lire_sources(dossier=DOSSIER_SOURCES):
                 q['_chemin'] = chemin
                 q['_niveau_dossier'] = niveau
                 appliquer_replis(q)
+                appliquer_variante(q)
                 quiz.append(q)
     return quiz
+
+
+def appliquer_variante(quiz):
+    """« questions_retirees » (réglage) : une version plus courte du quiz, sans ces questions ; la durée annoncée
+    devient alors « duree_minutes_reduite » de l'ouverture (T287 : 20 questions en 40 minutes, ou 18 en 35)."""
+    retirees = quiz.get('reglages', {}).get('questions_retirees', [])
+    if retirees:
+        quiz['questions'] = [q for q in quiz['questions'] if q['id'] not in retirees]
+        if quiz.get('ouverture', {}).get('duree_minutes_reduite'):
+            quiz['ouverture']['duree_minutes'] = quiz['ouverture']['duree_minutes_reduite']
+    consignes = quiz.get('reglages', {}).get('consignes', 'tu')
+    if consignes == 'impersonnel':
+        table = quiz.get('consignes_impersonnelles', {})
+        for q in quiz.get('questions', []):
+            for cle in ('enonce', 'question'):
+                q[cle] = [table.get(t, t) if t in table else _remplacer(t, table) for t in q.get(cle, [])]
+
+
+def _remplacer(t, table):
+    for a, b in table.items():
+        t = t.replace(a, b)
+    return t
 
 
 def appliquer_replis(quiz):

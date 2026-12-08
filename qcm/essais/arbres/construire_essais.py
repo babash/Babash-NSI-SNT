@@ -98,7 +98,8 @@ def fichier(num, titre, questions, avant_questions=(), categorie_en_plus=()):
     for q in questions:
         x += q
     x.append('</quiz>')
-    chemin = os.path.join(ICI, f'essai-{num:02d}-{slug(titre)}.xml')
+    numero = f'{num:02d}' if isinstance(num, int) else str(num)
+    chemin = os.path.join(ICI, f'essai-{numero}-{slug(titre)}.xml')
     with open(chemin, 'w', encoding='utf-8') as f:
         f.write('\n'.join(x) + '\n')
     return chemin
