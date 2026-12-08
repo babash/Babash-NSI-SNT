@@ -241,11 +241,15 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   réel d'Escape NSI (canaux `escape-nsi:…`, sans table) ; elle porte aussi Hello GO (schéma
   `grand_oral`, fonctions `public.go_…`), suivi par une autre session. SNT 1er jour, Gombessa et
   Alien Python ont encore leurs tables dans `public`, sans commentaire. L'ancien projet de Lagon
-  Arena garde encore les 9 tables et les 32 fonctions de l'ancien jeu, à côté de la Guilde, qui
-  sert toujours. Leur retrait, demandé par l'enseignant le 8 décembre 2026, est préparé dans
-  `supabase/ancien-projet/retrait-lagon-arena.sql`, avec sa lecture préalable et sa vérification.
-  Il ne touche à aucun objet `guilde_*`, et il remplace le SQL vu le 20 novembre 2026, qui n'est
-  plus à coller. Il a été relu par un Gardien (T278) ; l'enseignant doit le coller lui-même. Le dossier `supabase/` du site garde les migrations qui ne
+  Arena ne garde plus que la Guilde, qui sert toujours. Le 8 décembre 2026, vers 11:10 (heure
+  de Mayotte), l'enseignant y a collé `supabase/ancien-projet/retrait-lagon-arena.sql`. Il l'avait
+  demandé le jour même, et un Gardien l'avait relu (T278). Le fichier a retiré les 9 tables et
+  les 32 fonctions de l'ancien jeu, sans toucher aux objets `guilde_*`. Il remplace le SQL vu le
+  20 novembre 2026, qui n'est plus à coller. Le bilan est conforme. Le même jour, un Gardien a
+  contrôlé en lecture les métadonnées de l'ancien projet : il ne reste plus aucun objet de
+  l'ancien jeu, la Guilde est identique (définitions, codes, droits, RLS), et les conseillers ne
+  signalent rien de nouveau. La vérification en lecture du retrait est envoyée à l'enseignant ;
+  son résultat est attendu. Le dossier `supabase/` du site garde les migrations qui ne
   relèvent d'aucune application, chacune appliquée après l'accord de l'enseignant sur le SQL :
   `0001` à `0004` (n° 2 du plan de la base unique) le 11 novembre 2026, et `0005` le
   13 novembre 2026 :
@@ -350,9 +354,9 @@ novembre, mais n'ont jamais été versés dans un dépôt : ils sont **perdus** 
 réécrire contre la base d'aujourd'hui, puis les faire relire par un Gardien avant de les montrer.
 `0013` (les retours des élèves, T163) est sur sa branche, jamais relu.
 
-Deux fichiers sont préparés et relus par un Gardien (T278), mais **pas encore collés** :
-- le retrait de l'ancien Lagon Arena (voir plus haut), à coller dans l'ancien projet ;
-- la remise à zéro des comptes (`supabase/remise-a-zero-des-comptes.sql`), décidée par
+Le retrait de l'ancien Lagon Arena est collé (voir plus haut). La remise à zéro des comptes,
+relue par un Gardien (T278), n'est **pas collée** :
+- `supabase/remise-a-zero-des-comptes.sql`, décidée par
   l'enseignant le 8 décembre 2026, pour après la publication de l'avatar dans les applications.
   Elle efface tous les comptes d'élèves et d'enseignant·e·s, sauf ceux de Hello GO. Elle garde
   les référentiels et les réponses de SNT 1er jour. Elle est irréversible. Elle ne sera montrée
