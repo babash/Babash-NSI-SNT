@@ -22,8 +22,15 @@ begin;
 --   - dès qu'un élément a été débloqué, acheté ou offert, qu'un haut fait a
 --     été gagné, ou qu'une classe est archivée : rien n'est jamais retiré à
 --     un·e élève ni à un·e enseignant·e ;
---   - si une autre migration a ajouté au catalogue (0011, 0012, vacances_0003
---     ou une suivante) : le catalogue doit être exactement celui de 0010.
+--   - si le Calendrier des vacances est relié au compte commun
+--     (vacances_0003 : public.cv_entrer_commun existe) : ses fonctions
+--     accordent les hauts faits et les crédits de 0010, avec le verrou de
+--     commun.crediter ; défaire d'abord vacances_0003
+--     (calendrier/supabase/0003-compte-commun-inverse.sql). Garde ajoutée
+--     par T298 : vacances_0003 n'ajoute rien au catalogue, la garde suivante
+--     ne le voyait donc pas ;
+--   - si une autre migration a ajouté au catalogue (0011, 0012 ou une
+--     suivante) : le catalogue doit être exactement celui de 0010.
 --  Données d'élèves : aucune n'est lue ni effacée (les refus le garantissent).
 --  Essayé en local (T276) : après 0007, 0008, 0010 puis cet inverse,
 --  l'empreinte du schéma commun (scripts/supabase_empreinte_commun.sql) est
@@ -38,6 +45,9 @@ begin
   if to_regprocedure('public.commun_prof_offrir(text, uuid, text, text)') is null
      or to_regprocedure('public.commun_prof_archiver_classe(text, uuid, boolean)') is null then
     raise exception 'La migration 0010 n''est pas là : arrêt, rien n''a été modifié.';
+  end if;
+  if to_regprocedure('public.cv_entrer_commun(uuid, text)') is not null then
+    raise exception 'Le Calendrier des vacances est relié au compte commun (vacances_0003) : défaire d''abord vacances_0003 (calendrier/supabase/0003-compte-commun-inverse.sql). Arrêt, rien n''a été modifié.';
   end if;
   if exists (select 1 from commun.emplacements where id = 'haut') then
     raise exception 'La migration 0014 est là : passer d''abord 0014-haut-a-gagner-inverse.sql. Arrêt, rien n''a été modifié.';
