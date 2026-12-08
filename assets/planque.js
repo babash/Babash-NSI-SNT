@@ -82,12 +82,20 @@
     var d = retour.seance ? 'Tu viens d\'une séance de ' + retour.nom + '.' : 'Tu viens de ' + retour.nom + '.';
     var suite = etat === 'erreur' ? 'Ta planque ne s\'ouvre pas pour l\'instant : tu peux y retourner sans attendre.'
       : !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
-      : etat === 'planque' ? 'Ton compte est ouvert sur cet appareil : ' + retour.nom + ' te reconnaîtra.'
-      : 'Crée ton code ou entre avec, puis reviens : ' + retour.nom + ' te reconnaîtra.';
+      /* Suite S8 de T285 : ce que le module garde vraiment (assets/compte-commun.js, garderSession). Avec « C'est mon
+         téléphone », le jeton est dans le navigateur (localStorage, 30 jours après le dernier usage), lu par toutes
+         les pages de babash.github.io ; sans, dans cet onglet seulement (sessionStorage, la base le refuse 1 jour
+         après l'entrée), et l'application le lit si l'on y revient dans le même onglet. */
+      : etat === 'planque' ? (estAppareil() ? 'Tu restes connecté·e dans ce navigateur : ' + retour.nom + ' te reconnaîtra.'
+        : 'Tu es connecté·e dans cet onglet seulement : reviens avec ce bouton, et ' + retour.nom + ' te reconnaîtra.')
+      : 'Crée ton code ou entre avec, puis reviens avec ce bouton : ' + retour.nom + ' te reconnaîtra.';
     bandeRetour.appendChild(el('p', null, [el('strong', null, d), ' ', suite]));
     bandeRetour.appendChild(blocRetour(etat === 'planque' || etat === 'erreur'));
     bandeRetour.hidden = false;
   }
+
+  /* Vrai si le compte est gardé dans le navigateur (« C'est mon téléphone »), faux s'il ne l'est que dans l'onglet */
+  function estAppareil() { var q = CC.qui && CC.qui(); return !!(q && q.appareil); }
 
   /* Le lien de retour, et la place pour « ton nouvel avatar n'est pas porté » */
   function blocRetour(principal) {

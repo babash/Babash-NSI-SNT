@@ -30,6 +30,7 @@ import shlex
 import subprocess
 import sys
 import threading
+import urllib.parse
 import urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -208,6 +209,44 @@ async def parcours(monde, captures):
     verifier(stock == [True, False], "Ali (appareil partagé) : jeton dans l'onglet seulement (sessionStorage)")
     stock = await eleves["Bea"][1].evaluate("[sessionStorage.getItem('compte-commun:session') !== null, localStorage.getItem('compte-commun:session') !== null]")
     verifier(stock == [False, True], "Bea (« C'est mon téléphone ») : jeton gardé dans le navigateur (localStorage)")
+
+    # T288 (suite S8 de T285) : venu·e d'une séance de QuizzNSI (?retour=), le bandeau dit ce qui reste ouvert, et c'est vrai :
+    # sans « C'est mon téléphone », dans l'onglet seulement (un autre onglet ne reconnaît personne) ; avec, dans le navigateur
+    lit = bool(re.search(r'COMPTE_COMMUN_CODE_DANS:\s*\[[^\]]*"quizz_nsi"', open(os.path.join(RACINE, "reglages.js"), encoding="utf-8").read()))
+    seance = "https://babash.github.io/quizz-nsi/rejoindre.html?s=WXYZ"   # un code de séance inventé
+    for pseudo, tel in (("Dani", False), ("Emi", True)):
+        ctx = await monde.appareil(reseau="10.0.0.5")
+        await ctx.route("https://babash.github.io/**", lambda r: r.fulfill(status=200, body="<p id=imitation>QuizzNSI</p>", headers={"Content-Type": "text/html"}))
+        pg = await monde.page(ctx, "/eleve/?retour=" + urllib.parse.quote(seance, safe=""))
+        await pg.get_by_label("Ton prénom ou un pseudo").fill(pseudo)
+        if tel:
+            await pg.locator("#titre-creer").locator("xpath=..").get_by_label("C'est mon téléphone").check()
+        await pg.get_by_role("button", name="Créer mon code").click()
+        code = (await pg.locator(".cc-code-grand").inner_text(timeout=15000)).strip()
+        codes_vus.append(code)
+        await pg.get_by_label("Retape les 3 chiffres de ton code").fill(code[-3:])
+        await pg.get_by_role("button", name="C'est noté").click()
+        await attendre_texte(pg, "Salut, " + pseudo)
+        t = await pg.locator(".cc-retour").inner_text()
+        if not lit:
+            attendu = "Quand tu as fini ici, reviens-y avec ce bouton."
+        elif tel:
+            attendu = "Tu restes connecté·e dans ce navigateur : QuizzNSI te reconnaîtra."
+        else:
+            attendu = "Tu es connecté·e dans cet onglet seulement : reviens avec ce bouton, et QuizzNSI te reconnaîtra."
+        verifier(attendu in t, f"{pseudo} ({'téléphone' if tel else 'onglet'}), venu·e d'une séance : « {attendu} » ({t!r})")
+        # le bouton, puis la page de QuizzNSI (imitée) dans le même onglet : le compte y est lu
+        await pg.locator(".cc-retour a.cc-retour-lien").click()
+        await pg.wait_for_selector("#imitation")
+        verifier(pg.url == seance, f"{pseudo} : le bouton mène à la séance ({pg.url})")
+        await pg.goto(monde.base + "/eleve/")
+        meme_onglet = await pg.evaluate("CompteCommun.qui()")
+        autre = await monde.page(ctx, "/eleve/")
+        await autre.wait_for_function("window.CompteCommun")
+        autre_onglet = await autre.evaluate("CompteCommun.qui()")
+        verifier(bool(meme_onglet) and meme_onglet.get("pseudo") == pseudo, f"{pseudo} : de retour dans le même onglet, le compte est ouvert")
+        verifier(bool(autre_onglet) == tel, f"{pseudo} : dans un autre onglet, le compte est {'ouvert (navigateur)' if tel else 'fermé (onglet seulement)'}")
+        await ctx.close()
 
     # La classe vue par l'élève : ses camarades, sans XP ni crédits ni codes
     pg = eleves["Chloé"][1]
@@ -407,7 +446,8 @@ async def parcours(monde, captures):
 
     # ── 9. Ce qui est parti sur le réseau ──
     hotes = sorted({re.match(r"^(\w+://[^/]+)", u).group(1) for u in monde.requetes if re.match(r"^\w+://", u)})
-    verifier(set(hotes) <= {monde.base, BASE_API}, f"aucune requête vers un autre hôte ({', '.join(hotes)})")
+    # babash.github.io : la page de séance de QuizzNSI, imitée, où mène « Revenir à la séance » (T288)
+    verifier(set(hotes) <= {monde.base, BASE_API, "https://babash.github.io"}, f"aucune requête vers un autre hôte ({', '.join(hotes)})")
     fuite = [u for u in monde.requetes for c in codes_vus if c in u or c.replace("-", "") in u]
     verifier(not fuite, "aucun code d'élève ni d'enseignant·e dans une adresse")
     verifier(not monde.erreurs_js, f"aucune erreur JavaScript {monde.erreurs_js[:3]}")
