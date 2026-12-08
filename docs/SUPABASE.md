@@ -385,11 +385,12 @@ Les fichiers de `0011` (les séances de QuizzNSI), `0012` (le niveau), `vacances
 Calendrier relié au compte commun) et Alien Python `0002` à `0004` avaient été relus en
 novembre, mais n'ont jamais été versés dans un dépôt : ils sont **perdus** (T276). Il faut les
 réécrire contre la base d'aujourd'hui, puis les faire relire par un Gardien avant de les montrer.
-**`vacances_0003` est réécrit** (T294, 8 décembre 2026), sur la branche de travail de
-l'Architecte (T294).
-- Son SQL, relu par un Gardien (T296, puis T299), est montrable.
-- Mais la page du Calendrier relié à la planque est encore à corriger (le 9 décembre 2026) : ni
-  cette page ni ce SQL ne sont publiés, et rien n'est collé.
+**`vacances_0003` est réécrit** (T294, 8 décembre 2026), puis publié avec sa page le
+9 décembre 2026 (T299) : `calendrier/supabase/0003-compte-commun.sql`, son inverse et sa vérification.
+- Son SQL, relu par un Gardien (T296, puis T299), est montrable. Il n'est **pas collé**.
+- La page du Calendrier relié à la planque est publiée sans la ligne de réglage qui l'ouvre
+  (`"vacances"` dans `COMPTE_COMMUN_CODE_DANS`) : sans elle, la page des élèves est celle d'avant,
+  et les élèves entrent avec leur code du Calendrier. La ligne sera publiée juste après le collage.
 `0013` (les retours des élèves, T163) est sur sa branche, jamais relu.
 
 Le retrait de l'ancien Lagon Arena est collé et vérifié (voir plus haut). La remise à zéro des comptes,
