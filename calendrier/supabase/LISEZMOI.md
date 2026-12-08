@@ -15,8 +15,9 @@
 |---|---|---|
 | `calendrier/supabase/0001-calendrier.sql` | `vacances_0001_calendrier` | Crée le schéma, 9 tables, 15 fonctions internes et les 22 fonctions d'entrée. |
 | `calendrier/supabase/0001-calendrier-inverse.sql` | — | Retire tout. **Efface les comptes et les résultats** : l'enseignant exporte d'abord les tables (M8). |
-| `calendrier/supabase/schema.sql` | — | Le script complet de l'application, pour installer une copie (après le `schema.sql` du socle) : aujourd'hui, le même texte que `0001`. |
+| `calendrier/supabase/schema.sql` | — | Le script complet de l'application, pour installer une copie (après le `schema.sql` du socle) : `0001`, l'index de `0002` et, depuis T298, `0004` (partie B). Essayé : la même empreinte que les migrations (`scripts/tests/test_calendrier_duree.py`). |
 | `calendrier/supabase/0002-index-resultats.sql` (et son inverse) | `vacances_0002_index_resultats` | Ajoute l'index `vacances.resultats_case (calendrier_id, numero)`, qui couvre la clé étrangère des résultats vers les cases (conseiller de performance 0001, relevé après l'application du 20/11). **Appliqué le 24/11 à 13:30 (version 20261124103014)** ; vérifié en lecture : l'index et son commentaire sont en base, identiques au fichier. L'inverse retire l'index sans rien effacer. |
+| `calendrier/supabase/0004-duree-35-jours.sql` (son inverse et sa vérification) | `vacances_0004_duree_35_jours` | **Écrit le 8/12 (T298) ; relu par un Gardien (T299, 8/12) ; montrable ; pas collé.** Un calendrier dure 35 jours au plus (au lieu de 30). Détail plus bas. |
 | `supabase/0009-registre-vacances.sql` | `base_unique_0009_registre_vacances` | Ajoute le schéma `vacances` et le préfixe `cv_` à la vue `commun.registre`. Il passe avant ou après `0001`, et avant ou après `0007` et `0008` du compte commun (T101), qu'il ne touche pas. |
 | `supabase/0009-registre-vacances-inverse.sql` | — | Remet la vue de `0006`, sans rien effacer. |
 
@@ -146,3 +147,32 @@ Les essais ont été faits le 20/11, et rejoués après les corrections de l'apr
 - `anon` ne lit aucune table.
 
 Aucune base Supabase n'a été modifiée.
+
+## vacances_0004 : un calendrier dure 35 jours au plus (T298, 8/12/2026)
+
+**État : écrit et essayé sur une base locale ; relu par un Gardien (T299, 8/12) ; montrable ; pas collé.** (Repli « durée seule », T298 : publié sans le Calendrier relié à la planque.) Décision de l'enseignant (8/12 au soir) : les vacances de Noël à Mayotte vont du 11 décembre au 11 janvier, 32 jours ; « 35 jours pour le moment, infini dans le futur ». Indépendant de `vacances_0003` (pas encore collé : il attend la page du Calendrier relié à la planque) : il se colle seul.
+
+**Ce qu'il change**, partout où la durée est écrite :
+- la contrainte `vacances.calendriers.calendriers_check` : `fin - debut <= 29` devient `<= 34` ;
+- la contrainte `vacances.cases.cases_numero_check` : numéros de 1 à 600, puis de 1 à 700 (20 thèmes au plus, une case par thème et par jour : 20 × 35) ;
+- `cv_prof_creer_calendrier` et `cv_prof_modifier_calendrier` : le contrôle des dates et le message (« 35 jours au plus ») ; le reste de leur texte est celui de `0001`, mot pour mot (fabriqué par `scripts/calendrier_duree_0004.py`) ;
+- les commentaires qui disaient « 30 jours au plus ».
+
+**Les autres « 30 » du schéma `vacances`** ne sont pas liés à la durée : les sessions effacées après 30 jours sans usage, les 30 échecs par heure et par réseau (liens de calendrier), la jauge rafraîchie toutes les 30 s (page). Le rang d'un exercice (1 à 99) en reste loin (35 au plus par thème).
+
+**Ce qu'il ne touche pas** : aucune ligne (le calendrier de Noël garde ses 30 cases ; « Modifier » peut l'allonger jusqu'à 35 jours, et seules les cases de demain et des jours suivants sont refaites) ; aucune table ; aucune donnée d'élève ; aucune autre fonction ; le compte commun.
+
+**Sûreté** : refusé sur une base sans le Calendrier, par un autre rôle que `postgres`, au second collage, et si les contraintes ne sont pas celles de `0001` ; un contrôle final annule tout s'il manque quelque chose. **L'inverse** remet `0001` mot pour mot ; il est refusé dès qu'un calendrier dure plus de 30 jours (ou a plus de 600 cases). **La vérification** : 6 lignes en lecture, toutes « ok ».
+
+**La page** : la durée qu'elle propose et contrôle est le réglage `DUREE_MAX` de `calendrier/config.js` (30 aujourd'hui) ; il passe à 35 le jour du collage, par une branche d'une ligne, pas avant. Avec 30, les vacances de Noël proposées (11/12 au 11/01) sont avancées au 9 janvier, et la page le dit. La base reste juge : son message dit sa limite. Un calendrier plus long que `DUREE_MAX` n'est pas envoyé (T299, quatrième tour) : la page écrit « Le calendrier dure 31 jours ; il en dure 30 au plus : avancez le dernier jour. » (la page de `main` affichait « trop long » mais envoyait quand même).
+
+**Le résumé pour l'enseignant (cinq lignes)**
+> **Un calendrier de 35 jours (vacances_0004)**
+> - Un calendrier dure désormais 35 jours au plus (au lieu de 30) : les vacances de Noël, du 11 décembre au 11 janvier (32 jours), tiennent dans un seul calendrier. Votre calendrier d'essai garde ses 30 cases ; « Modifier » peut l'allonger.
+> - Rien d'autre ne change : aucune ligne, aucune donnée d'élève, aucune table ; seulement la limite de durée (et le nombre de cases qui en découle, 700 au plus), dans la base et dans deux fonctions.
+> - Coller C3 d'un bloc, puis Run (le fichier contient « drop constraint » : si l'éditeur demande de confirmer, c'est attendu). Puis C4, en lecture : 6 lignes « ok ».
+> - Un fichier inverse remet 30 jours ; il est refusé dès qu'un calendrier dure plus de 30 jours.
+
+**Lever la limite plus tard (« infini dans le futur »)** : la durée protège le nombre de cases (`numero`, 700 ; la fabrication des cases et le tableau de l'enseignant·e, qui envoie toutes les cases et tous les résultats en un seul objet), et la charge de la page (la grille, la jauge). Pour une durée libre, il faudrait des calendriers par périodes (ou une fenêtre glissante de cases), un tableau paginé, et revoir les bornes de crédits ; pas avant décision.
+
+**Les essais** : `scripts/tests/test_calendrier_duree.py` (base locale, données inventées) : sûreté (mauvaise base, autre rôle, second collage, aucune ligne modifiée), 31, 32 et 35 jours acceptés (créer et modifier), 36 refusés, 700 cases pour 20 thèmes, vérification, inverse refusé puis exact, recollage, `schema.sql` (même empreinte que les migrations).
