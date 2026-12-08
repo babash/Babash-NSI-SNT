@@ -12,7 +12,13 @@
    (cv_entrer_commun, par assets/compte-commun.js, qui garde le jeton de la planque), on y voit son
    avatar, la base annonce les gains (crédits, hauts faits) ; un ancien code du Calendrier marche
    encore et se relie (cv_relier_planque) ; « Jouer sans compte » (cv_calendrier_sans_compte) ne
-   garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot. */
+   garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot.
+   T298 : la session du Calendrier suit la planque. Entrée par la planque, elle est gardée là où la planque l'est :
+   dans l'onglet seulement (sessionStorage) sans « C'est mon téléphone », dans le navigateur (localStorage) avec ; et
+   elle porte la marque de la session de la planque (CompteCommun.qui().marque). Elle ne passe jamais avant la planque
+   ouverte : si la planque ouverte n'est plus celle-là (fermée, une autre, « Me déconnecter » dans la planque), la
+   session du Calendrier est abandonnée (fermée en base aussi), et on entre avec la planque ouverte, s'il y en a une.
+   Table des cas : calendrier/supabase/LISEZMOI.md, « Ce qui reste ouvert sur l'appareil ». */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, racine = document.getElementById("app");
@@ -36,17 +42,28 @@
     } catch (e) { return false; }
   }
   function lienPlanque() { return CC.lienPlanque(location.href); }
-  // ce qui reste ouvert sur l'appareil : les mots de la planque et de QuizzNSI
+  // ce qui reste ouvert sur l'appareil : les mots de la planque et de QuizzNSI. Une fois entré·e, c'est la session du
+  // Calendrier qui le dit (gardée dans l'onglet ou dans le navigateur, comme la planque) ; avant, celle de la planque.
   function phraseAppareil() {
-    var q = CC.qui();
-    return q && q.appareil ? "Tu restes connecté·e dans ce navigateur." : "Tu es connecté·e dans cet onglet seulement.";
+    var dansNavigateur = session && session.planque ? !session.onglet : !!(CC.qui() || {}).appareil;
+    return dansNavigateur ? "Tu restes connecté·e dans ce navigateur." : "Tu es connecté·e dans cet onglet seulement.";
   }
-  // les gains annoncés par la base : sobres, sans total ni comparaison
+  // les gains annoncés par la base : sobres, sans total ni comparaison. T298 : les crédits des cases et ceux de chaque
+  // haut fait à part (« +5 crédits pour ta case. », « Haut fait : Première case (+20 crédits). »), d'après le
+  // catalogue public (CompteCommun.calendrier.creditsDesHautsFaits) ; sans lui, une seule ligne, haut fait compris.
+  var creditsHF = null, attenteHF = Promise.resolve();
   function lignesGains(g) {
     if (!g) return "";
-    var l = [];
-    if (g.credits > 0) l.push("+" + g.credits + " crédits pour ton avatar.");
-    (g.hauts_faits || []).forEach(function (h) { l.push("Haut fait : " + h.nom + "."); });
+    var l = [], hf = g.hauts_faits || [], parHF = 0, connus = !!creditsHF;
+    hf.forEach(function (h) { if (creditsHF && typeof creditsHF[h.id] === "number") parHF += creditsHF[h.id]; else connus = false; });
+    var parCases = (g.credits || 0) - (connus ? parHF : 0);
+    if (!hf.length || (connus && parCases >= 0)) {
+      if (parCases > 0) l.push("+" + parCases + " crédits pour " + (parCases === 5 ? "ta case." : "tes cases validées."));
+      hf.forEach(function (h) { l.push("Haut fait : " + h.nom + (connus && creditsHF[h.id] > 0 ? " (+" + creditsHF[h.id] + " crédits)." : ".")); });
+    } else {
+      if (g.credits > 0) l.push("+" + g.credits + " crédits pour ton avatar, avec " + (hf.length > 1 ? "tes hauts faits." : "ton haut fait."));
+      hf.forEach(function (h) { l.push("Haut fait : " + h.nom + "."); });
+    }
     (g.elements || []).forEach(function (e) { l.push(e.nom + " : à toi, à porter dans ta planque."); });
     return l.length ? '<div class="message ok gains" role="status">' + l.map(esc).join("<br>") + "</div>" : "";
   }
@@ -86,15 +103,24 @@
   }
 
   // ------------------------------------------------------------ session et envoi différé
+  // T298 : une session entrée par la planque sans « C'est mon téléphone » vit dans l'onglet seulement (sessionStorage,
+  // comme la planque) ; toute autre session, dans le navigateur (localStorage), comme avant.
+  function lireOnglet() { try { var v = sessionStorage.getItem("cv:session"); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function ecrireOnglet(s) { try { if (s) sessionStorage.setItem("cv:session", JSON.stringify(s)); else sessionStorage.removeItem("cv:session"); } catch (e) { /* navigation privée */ } }
   function lireSession() {
-    var s = CV.lire("session", null);
-    if (!s || !s.jeton || !s.expire || s.expire < Date.now() || !s.proprio) { CV.ecrire("session", null); return null; }
+    var o = lireOnglet(), s = o || CV.lire("session", null);
+    if (!s || !s.jeton || !s.expire || s.expire < Date.now() || !s.proprio) { CV.ecrire("session", null); ecrireOnglet(null); return null; }
     return s;
   }
-  function garderSession(r, garder) {
+  function ecrireSession() {
+    if (!session) return;
+    if (session.onglet) { ecrireOnglet(session); CV.ecrire("session", null); } else { CV.ecrire("session", session); ecrireOnglet(null); }
+  }
+  function garderSession(r, garder, marque) {
     session = { jeton: r.jeton, pseudo: r.pseudo, code: r.code_affiche || null, proprio: r.proprio ? "p" + r.proprio : empreinte(r.code_affiche), garder: !!garder,
       planque: !!r.planque, relie: !!r.relie, expire: Date.now() + (garder ? TRENTE_JOURS : UN_JOUR) };
-    CV.ecrire("session", session);
+    if (r.planque) { session.onglet = !garder; session.marque = marque || null; }
+    ecrireSession();
   }
   // « Effacer mes données » : tout ce que l'appareil garde de cet·te élève (session, parties, attente, choix) ;
   // « Ce n'est pas moi » (garderAttente) : tout, sauf ses résultats en attente, qui gardent leur échéance
@@ -107,7 +133,38 @@
     }
     fermerSession();
   }
-  function fermerSession() { CV.ecrire("session", null); session = null; calId = null; }
+  function fermerSession() { CV.ecrire("session", null); ecrireOnglet(null); session = null; calId = null; }
+  // T298 : la session du Calendrier ne passe jamais avant la planque ouverte sur l'appareil.
+  // - entrée par la planque : valable tant que la même planque est ouverte (même marque) ;
+  // - un code du Calendrier : valable s'il n'y a aucune planque ouverte, ou si c'est celle à laquelle il a été relié
+  //   sur cet appareil ; ou, une fois, au retour de « Relier à ma planque » (dans cet onglet, dans l'heure).
+  function sessionAccordee() {
+    if (!session || !BRANCHE) return true;
+    var q = CC.qui();
+    if (session.planque) return !!(q && session.marque && q.marque === session.marque);
+    return !q || (!!session.marque && q.marque === session.marque) || relierAttendu();
+  }
+  function relierAttendu() {
+    try { var r = JSON.parse(sessionStorage.getItem("cv:relier") || "null"); return !!(r && session && r.proprio === session.proprio && r.exp > Date.now()); } catch (e) { return false; }
+  }
+  function noterRelier(oui) {
+    try { if (oui && session) sessionStorage.setItem("cv:relier", JSON.stringify({ proprio: session.proprio, exp: Date.now() + 3600000 })); else sessionStorage.removeItem("cv:relier"); } catch (e) { /* rien */ }
+  }
+  // abandonner la session du Calendrier : fermée en base et sur l'appareil ; ses résultats en attente restent,
+  // rattachés à son ou sa propriétaire, jusqu'à leur échéance (comme « Ce n'est pas moi »)
+  function abandonner() {
+    if (!session) return;
+    CV.rpc("cv_deconnexion", { p_jeton: session.jeton });
+    effacerAppareil(true); avatarFiche = null; etatCal = null; noterRelier(false);
+  }
+  // au retour sur la page (onglet remis au premier plan, retour arrière, planque changée dans un autre onglet)
+  function reverifier() {
+    if (!session || sansCompte || sessionAccordee()) return;
+    fermer(); abandonner(); demarrer();
+  }
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) reverifier(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reverifier(); });
+  window.addEventListener("storage", function (ev) { if (!ev.key || ev.key.indexOf("compte-commun:") === 0) reverifier(); });
   // tous les résultats en attente sur l'appareil (de tous les élèves), sans ceux qui ont passé leur échéance
   function attenteTous() {
     var a = CV.lire("attente", []), maintenant = Date.now();
@@ -148,6 +205,10 @@
   // T294 : les gains reçus, réunis jusqu'à ce que la page les montre
   function noterGains(g) {
     if (!g || !(g.credits > 0 || (g.hauts_faits || []).length || (g.elements || []).length)) return;
+    // les crédits de chaque haut fait : lus une fois (catalogue public), avant que la page montre les gains
+    if ((g.hauts_faits || []).length && !creditsHF && CC && CC.calendrier && CC.calendrier.creditsDesHautsFaits) {
+      attenteHF = CC.calendrier.creditsDesHautsFaits().then(function (x) { if (x) creditsHF = x; });
+    }
     var d = derniersGains || { credits: 0, hauts_faits: [], elements: [] };
     d.credits += g.credits || 0; d.hauts_faits = d.hauts_faits.concat(g.hauts_faits || []); d.elements = d.elements.concat(g.elements || []);
     derniersGains = d;
@@ -176,6 +237,7 @@
   // ------------------------------------------------------------ démarrage
   function demarrer() {
     if (!CV.enLigne) return afficher("hors", bandeau() + CV.horsService());
+    if (session && !sessionAccordee()) abandonner();
     if (session) {
       attendre("Je retrouve ton calendrier…");
       return envoyer().then(function () { return CV.rpc("cv_reprise", { p_jeton: session.jeton }); }).then(function (r) {
@@ -183,7 +245,8 @@
           if (r.reseau) return erreur(r.message);
           fermerSession(); return demarrer();
         }
-        if (BRANCHE) { session.relie = !!r.relie; CV.ecrire("session", session); noterGains(r.gains); }
+        if (BRANCHE) { session.relie = !!r.relie; ecrireSession(); noterGains(r.gains); }
+        if (BRANCHE && !session.planque && relierAttendu() && CC.qui()) { noterRelier(false); relier.ensuite = true; }
         return apresEntree(r);
       });
     }
@@ -222,7 +285,8 @@
         return ecranContinuer(r.message);
       }
       var q = CC.qui();
-      garderSession({ jeton: r.jeton_calendrier, pseudo: r.pseudo, code_affiche: null, proprio: r.proprio, planque: true, relie: true }, !!(q && q.appareil));
+      if (!q) return demarrer();
+      garderSession({ jeton: r.jeton_calendrier, pseudo: r.pseudo, code_affiche: null, proprio: r.proprio, planque: true, relie: true }, !!q.appareil, q.marque);
       noterGains(r.gains);
       if (r.calendrier) choisir(r.calendrier); else calId = repris(cleEleve("calendrier"), null);
       if (r.message_calendrier) {
@@ -353,7 +417,7 @@
     if (!session) return demarrer();
     if (repris(cleEleve("note"), true) === false) return ecranCode();
     attendre("J'ouvre ton calendrier…");
-    envoyer().then(function () { return CV.rpc("cv_calendrier", { p_jeton: session.jeton, p_calendrier: calId }); }).then(function (r) {
+    envoyer().then(function () { return attenteHF; }).then(function () { return CV.rpc("cv_calendrier", { p_jeton: session.jeton, p_calendrier: calId }); }).then(function (r) {
       if (!r.ok) {
         if (r.reseau && etatCal) return dessinerCalendrier(true);
         if (/expiré/.test(r.message || "")) { fermerSession(); return ecranConnexion("Ta session a expiré : entre de nouveau ton code.", "info"); }
@@ -386,6 +450,7 @@
     afficher("calendrier", html);
     if (BRANCHE && session.planque) dessinerMonAvatar();
     lancerDirect();
+    if (relier.ensuite) { relier.ensuite = false; if (!session.relie) relier(); }
   }
   // T294 : en haut du calendrier, l'avatar de la planque et les gains, ou « Relier à ma planque »
   var annonceRelier = null;
@@ -395,7 +460,7 @@
     if (session.planque || session.relie) {
       return '<section class="carte planque-carte" aria-label="Ma planque"><div class="planque-ligne">' +
         (session.planque ? '<div id="mon-avatar" class="mon-avatar"></div>' : "") +
-        '<div class="planque-texte"><p><b>' + esc(session.pseudo) + "</b></p><p class=\"doux\">Chaque case validée rapporte 5 crédits à ton avatar, une fois par case. Des hauts faits t'attendent aussi.</p>" +
+        '<div class="planque-texte"><p><b>' + esc(session.pseudo) + "</b></p><p class=\"doux\">Chaque case validée rapporte 5 crédits à ton avatar, une fois par case ; chaque haut fait en rapporte aussi.</p>" +
         '<a class="btn petit" href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a></div></div>' + annonce + lignesGains(g) + "</section>";
     }
     return '<section class="carte planque-carte" aria-label="Ma planque"><p>Ton code du Calendrier n\'est pas relié à ta planque. Relie-le : tes cases compteront pour ton avatar (crédits et hauts faits), celles déjà faites aussi.</p>' +
@@ -411,6 +476,7 @@
   function relier() {
     var q = CC.qui();
     if (!q) {
+      noterRelier(true);
       return ouvrirFeuille('<h2>Relier à ma planque</h2><p>Ouvre d\'abord ta planque : crée ton code ou entre avec, puis reviens ici avec le bouton « Revenir au Calendrier des vacances ». ' +
         "Je te proposerai alors de relier ton code du Calendrier.</p>" +
         '<div class="pile"><a class="btn plein large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>', "Relier à ma planque");
@@ -421,7 +487,8 @@
   function relierOui() {
     CC.calendrier.relier(session.jeton).then(function (r) {
       if (!r.ok) { var m = document.querySelector(".voile .message.ko"); if (m) m.textContent = r.message; return; }
-      session.relie = true; CV.ecrire("session", session); noterGains(r.gains); annonceRelier = r.message; fermer();
+      var q = CC.qui();
+      session.relie = true; session.marque = q ? q.marque : null; ecrireSession(); noterGains(r.gains); annonceRelier = r.message; fermer();
       calendrier();
     });
   }
@@ -533,7 +600,7 @@
         '<button class="btn large" data-act="calendrier">Retour au calendrier</button></div></section>');
     }
     ecran("envoi");
-    envoyer().then(function (rep) {
+    envoyer().then(function (rep) { return attenteHF.then(function () { return rep; }); }).then(function (rep) {
       if (vue !== "fin") return;
       ecran(attente().some(function (b) { return b.calendrier === calId && b.numero === c.numero && b.niveau === r.niveau; }) ? "attente" : "ok");
       if (rep && !rep.ok && !rep.reseau && /expiré/.test(rep.message || "")) ecranConnexion("Ta session a expiré : entre de nouveau ton code. Ton résultat attend sur ce téléphone jusqu'au " + jusquA(attente()) + " : il partira quand tu entreras ton code.", "info");
@@ -557,7 +624,8 @@
   function compte() {
     var n = attente().length;
     if (BRANCHE && session.planque) {
-      return ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2><p>Tu es entré·e avec le code de ta planque. " + esc(phraseAppareil()) + "</p>" +
+      return ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2><p>Tu es entré·e avec le code de ta planque. " + esc(phraseAppareil()) +
+        (session.onglet ? " Ferme l'onglet ou touche « Me déconnecter » : ta planque et ton calendrier se ferment ici." : "") + "</p>" +
         (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
         '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a><button class="btn large" data-act="changer">Changer de calendrier</button>' +
         '<button class="btn large" data-act="pas-moi">Me déconnecter (ce n\'est pas moi)</button>' +
@@ -636,9 +704,10 @@
       var mes = attente();
       if (mes.length && !window.confirm("Des résultats attendent encore sur ce téléphone. Quitter quand même ? Ils y restent jusqu'au " + jusquA(mes) +
         " : ils partiront si tu reviens avant sur ce téléphone avec ton code. Personne d'autre ne peut les envoyer.")) return;
-      var parPlanque = BRANCHE && session.planque;
-      fermer(); CV.rpc("cv_deconnexion", { p_jeton: session.jeton }); effacerAppareil(true);
-      if (parPlanque) { avatarFiche = null; return CC.quitter().then(function () { demarrer(); }); }
+      // T298 : « Me déconnecter » ferme les deux, la session du Calendrier et la planque ouverte sur l'appareil
+      var parPlanque = BRANCHE && session.planque, planqueOuverte = BRANCHE && !!CC.qui();
+      fermer(); CV.rpc("cv_deconnexion", { p_jeton: session.jeton }); effacerAppareil(true); noterRelier(false);
+      if (parPlanque || planqueOuverte) { avatarFiche = null; return CC.quitter().then(function () { if (parPlanque) return demarrer(); ecranConnexion("Session fermée sur cet appareil (ta planque aussi). Pour revenir, tape ton code.", "info"); }); }
       return ecranConnexion("Session fermée sur cet appareil. Pour revenir, tape ton code.", "info");
     }
     if (a === "effacer") {

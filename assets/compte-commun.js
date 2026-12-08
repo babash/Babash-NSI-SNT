@@ -1010,6 +1010,17 @@
     if (mode() !== 'demo') ecrireStockage(CLE_SESSION, null);
   }
   function jeton() { var s = lireSession(); return s ? s.jeton : null; }
+  /* T298 : la marque d'une session, une empreinte courte du jeton (cyrb53), qui ne permet pas de le retrouver ni de
+     s'en servir. Une application (le Calendrier des vacances) y rattache sa propre session : si la planque ouverte
+     sur l'appareil change ou se ferme, la marque change, et l'application abandonne sa session. */
+  function marque(t) {
+    var h1 = 0x9e3779b1, h2 = 0x85ebca6b, i, c;
+    t = 'cc:' + String(t || '');
+    for (i = 0; i < t.length; i++) { c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+  }
 
   function appeler(fonction, params) { return implementation().appeler(fonction, params); }
   function avecSession(fonction, params) {
@@ -1545,6 +1556,16 @@
        entrer (le compte du Calendrier relié, et le calendrier du lien) ; relier un code du Calendrier à la planque.
        Le jeton du compte commun reste dans le module ; la page reçoit seulement une session du Calendrier. */
     calendrier: {
+      /* T298 : les crédits de chaque haut fait (catalogue public, sans donnée d'élève), pour dire à part ceux
+         des cases et ceux des hauts faits ; null si la lecture échoue */
+      creditsDesHautsFaits: function () {
+        return appeler('commun_catalogue', {}).then(function (cat) {
+          if (!cat || !Array.isArray(cat.hauts_faits)) return null;
+          var x = {};
+          cat.hauts_faits.forEach(function (h) { if (h && h.application === 'vacances' && typeof h.xp === 'number') x[h.id] = h.xp; });
+          return x;
+        }, function () { return null; });
+      },
       entrer: function (codeCalendrier) {
         return avecSession('cv_entrer_commun', { p_code_calendrier: typeof codeCalendrier === 'string' && /^[A-Za-z]{4}$/.test(codeCalendrier) ? codeCalendrier : null });
       },
@@ -1558,7 +1579,9 @@
     lienPlanque: lienPlanque,
     niveaux: chargerNiveaux,
     disponible: function (fonction) { if (/niveau/.test(fonction)) return !!reglage.niveau; return mode() === 'demo' || ouverte(fonction); },
-    qui: function () { var s = lireSession(); return s ? { pseudo: s.pseudo, appareil: !!s.appareil } : null; },
+    /* pseudo, appareil (« C'est mon téléphone » : gardée dans ce navigateur ; sinon dans cet onglet seulement) et,
+       T298, marque : l'empreinte de la session ouverte (voir marque) */
+    qui: function () { var s = lireSession(); return s ? { pseudo: s.pseudo, appareil: !!s.appareil, marque: marque(s.jeton) } : null; },
     bandeau: bandeau,
     entrer: function (code, options) {
       return appeler('commun_entrer', { p_code: code, p_garde_jours: jours(options) }).then(apresEntree(jours(options)));

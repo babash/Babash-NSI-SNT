@@ -58,6 +58,11 @@ def fichier(chemin, base=None, attendre_erreur=False):
 
 def anon(fonction, **args):
     """Appelle une fonction d'entrée comme la page : en anon, avec des paramètres nommés."""
+    return anon_base(None, fonction, **args)
+
+
+def anon_base(base, fonction, **args):
+    """La même chose, dans une base donnée (None : la base de l'essai)."""
     def lit(v):
         if v is None:
             return "null"
@@ -67,7 +72,7 @@ def anon(fonction, **args):
             return str(v)
         return "'" + str(v).replace("'", "''") + "'"
     params = ", ".join(f"{k} => {lit(v)}" for k, v in args.items())
-    sortie = sql(f"set role anon; select public.{fonction}({params})::text;")
+    sortie = sql(f"set role anon; select public.{fonction}({params})::text;", base)
     return json.loads(sortie.splitlines()[-1])
 
 
@@ -309,6 +314,25 @@ def main():
                 print("   avant", x, "\n   après", y)
     fichier("calendrier/supabase/0003-compte-commun.sql")
     verifier(True, "0003 se recolle après l'inverse")
+    # --- T298 : les inverses du socle ne passent pas sous vacances_0003 (base propre, 0003 collé, aucun usage) ---
+    av = sql(EMPREINTE)
+    refus, err = fichier("supabase/0014-haut-a-gagner-inverse.sql", attendre_erreur=True)
+    verifier(not refus, "inverse de 0014 avec vacances_0003 : passe (0003 ne dépend pas de 0014 ; le haut à gagner n'est pas au Calendrier)")
+    av14 = sql(EMPREINTE)
+    refus, err = fichier("supabase/0010-catalogue-inverse.sql", attendre_erreur=True)
+    verifier(refus and "défaire d'abord vacances_0003" in err and sql(EMPREINTE) == av14,
+             "inverse de 0010 avec vacances_0003 : refusé (« défaire d'abord vacances_0003 »), rien n'est modifié")
+    fichier("supabase/0014-haut-a-gagner.sql")
+    verifier(sql(EMPREINTE) == av, "0014 se recolle : la base est celle d'avant ces essais")
+    construire("essai_t298_sans0003")
+    av = sql(EMPREINTE, "essai_t298_sans0003")
+    fichier("supabase/0014-haut-a-gagner-inverse.sql", "essai_t298_sans0003")
+    refus, err = fichier("supabase/0010-catalogue-inverse.sql", "essai_t298_sans0003", attendre_erreur=True)
+    verifier(not refus, "sans vacances_0003 : l'inverse de 0014 puis celui de 0010 passent, comme avant")
+    fichier("supabase/0010-catalogue.sql", "essai_t298_sans0003")
+    fichier("supabase/0014-haut-a-gagner.sql", "essai_t298_sans0003")
+    verifier(sql(EMPREINTE, "essai_t298_sans0003") == av, "puis 0010 et 0014 se recollent : même empreinte qu'avant")
+    sql("drop database essai_t298_sans0003;", "postgres")
     # --- le script complet : socle puis Calendrier, dans une base neuve ------------------------------
     migrations = sql(EMPREINTE)
     sql("drop database if exists essai_t294_schema;", "postgres")

@@ -6,9 +6,11 @@ begin;
 --  Nom de migration : vacances_0003_compte_commun
 --  Fichier : calendrier/supabase/0003-compte-commun.sql du dépôt du site (T294)
 -- =============================================================================
---  PROPOSITION : rien n'est appliqué. À relire par un Gardien, puis à montrer
---  à l'enseignant, qui le colle lui-même (règle M4 ; la délégation du 20/11
---  pour le Calendrier ne couvre pas ce qui le relie au compte commun).
+--  PROPOSITION : rien n'est appliqué. Relu par un Gardien (T296, 8/12 : code
+--  jugé bon ; en-tête corrigé par T298, commentaires seulement, même empreinte
+--  sans commentaires), puis montré à l'enseignant, qui le colle lui-même
+--  (règle M4 ; la délégation du 20/11 pour le Calendrier ne couvre pas ce qui
+--  le relie au compte commun). L'état du jour : calendrier/supabase/LISEZMOI.md.
 --  Suppose 0007, 0008 et 0010 (collés), et vacances_0001 et 0002 (appliqués).
 --  Ne dépend ni de 0011, ni de 0012, ni de 0014.
 --
@@ -34,17 +36,35 @@ begin;
 --      qu'elle vérifiait déjà : l'élève est inscrit·e au calendrier, la case
 --      est ouverte (son jour est arrivé, à l'heure de Mayotte).
 --      RISQUE ACCEPTÉ (borne chiffrée dans LISEZMOI.md) : un téléphone
---      trafiqué obtient au plus 5 crédits par case ouverte de son calendrier
---      (150 pour un calendrier de 30 jours) et 170 crédits de hauts faits,
---      une fois ; avec un espace enseignant·e créé exprès (ouvert à tous,
---      risque accepté le 24/11), au plus 150 crédits par jour en plus des 170.
+--      trafiqué obtient, par planque, au plus 5 crédits par case ouverte du
+--      calendrier de son enseignant·e et 170 crédits de hauts faits, une
+--      fois : pour 30 cases, une par jour, 150 + 170 = 320, le maximum d'un·e
+--      élève honnête ; un calendrier à une case par thème et par jour en a
+--      plus (5 thèmes sur 30 jours : 150 cases, donc jusqu'à 750 + 170, à
+--      150 par jour au plus). Avec un espace du Calendrier créé exprès
+--      (ouvert à tous, risque accepté le 24/11) : au plus 150 crédits par
+--      jour, plus les 170 une fois (4 670 sur 30 jours).
+--      DEUX AUTRES RISQUES ACCEPTÉS (décisions de l'enseignant du 8/12,
+--      « accepter et le dire ») :
+--      - plusieurs planques trichées puis réunies (« Ajouter un autre de mes
+--        codes ») gardent tous leurs achats : c'est la fusion du compte
+--        commun (0007, 0010), que ce fichier ne change pas ; chaque pseudo
+--        de plus se voit dans le tableau de l'enseignant·e du calendrier ;
+--      - le code du Calendrier d'un·e élève relié·e ouvre aussi sa planque
+--        (connecteur fn_par_code) : qui crée un calendrier (ouvert à tous)
+--        voit ce code dans son tableau et peut en donner un nouveau
+--        (« Nouveau code »), qui ouvre la planque (avatar, crédits, classes,
+--        « Effacer »). La page de l'enseignant·e le dit dans cette fenêtre.
 --   5. Le jeu sans compte (cv_calendrier_sans_compte) : les cases ouvertes
 --      d'un calendrier, à partir de son lien ; aucune donnée d'élève, rien
 --      n'est enregistré.
 --   6. Données d'élèves nouvelles : le lien entre le compte du Calendrier et
 --      le compte commun (commun.liens) ; les crédits et hauts faits gagnés
 --      (journal du compte commun) ; le pseudo du compte commun recopié dans
---      le compte du Calendrier. Rien d'autre.
+--      le compte du Calendrier ; et la planque (compte commun) créée, avec
+--      son lien, quand un ancien code du Calendrier est tapé dans la planque
+--      (commun.compte_par_eleve_app de 0007, par le connecteur fn_par_code
+--      que ce fichier remplit). Rien d'autre.
 --
 --  Ce que ce fichier crée :
 --   - 7 fonctions internes (aucun droit pour personne) : vacances.lien_commun,
