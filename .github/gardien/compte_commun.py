@@ -460,8 +460,14 @@ async def parcours_gardien(monde):
     fuite = [m for m in monde.console for c in codes + jetons if c in m or c.replace("-", "") in m]
     verifier(not fuite, f"aucun code ni jeton dans la console ({len(monde.console)} messages relus)")
     verifier(not monde.dialogues, f"aucune boîte de dialogue ouverte par une injection ({monde.dialogues[:2]})")
-    hotes = sorted({re.match(r"^(\w+://[^/]+)", u).group(1) for u in monde.requetes if re.match(r"^\w+://", u)})
-    verifier(set(hotes) <= {monde.base, T.BASE_API}, f"aucune requête vers un autre hôte ({', '.join(hotes)})")
+    # T297 : depuis T288, l'essai de l'Architecte clique « Revenir à la séance » ; le bouton mène à la page de séance de
+    # QuizzNSI (rejoindre.html?s=…, un code de séance inventé), que l'essai imite. Seule cette adresse est permise sur
+    # babash.github.io : toute autre requête vers ce site (ses fichiers, une autre page) reste une faute.
+    seance = re.compile(r"^https://babash\.github\.io/quizz-nsi/rejoindre\.html\?s=[A-Z]{4}$")
+    autres = [u for u in monde.requetes if re.match(r"^\w+://", u) and not seance.match(u)]
+    hotes = sorted({re.match(r"^(\w+://[^/]+)", u).group(1) for u in autres})
+    vers_seance = sorted({u for u in monde.requetes if seance.match(u)})
+    verifier(set(hotes) <= {monde.base, T.BASE_API}, f"aucune requête vers un autre hôte ({', '.join(hotes)} ; page de séance imitée : {', '.join(vers_seance) or 'aucune'})")
     return codes, jetons
 
 
