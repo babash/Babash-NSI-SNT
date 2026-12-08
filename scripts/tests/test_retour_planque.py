@@ -19,13 +19,20 @@ par une page vide, pour voir où mène le bouton. Il joue :
    la séance » sous « C'est porté. ») ; l'avatar changé sans être porté (« Le porter et revenir »,
    « Revenir sans le porter ») ; le bouton mène à l'adresse de retour exacte ;
 5. aucun code ni jeton dans une adresse, aucune requête vers un autre hôte, aucune erreur JavaScript ;
-6. les rendus à 320, 768 et 1440 px, en clair et en obscur (avec --captures), sans débordement.
+6. les rendus à 320, 768 et 1440 px, en clair et en obscur (avec --captures), sans débordement ;
+7. (T288, suites S1, S2 et S6 de T285) tous les états de la planque avec ?retour=, en démonstration et « en
+   ligne » (l'API imitée par des réponses inventées, jamais la base) : chargement, catalogue illisible, base
+   injoignable, base en panne, hors connexion, apparences illisibles, un fichier de la page qui manque, réglage
+   incomplet, sans compte, code montré, connecté·e, chaque onglet, connexion perdue, session refusée. Dans
+   chacun : jamais de cadre vide, et le bouton de retour présent et vers l'adresse exacte, sauf pendant que le
+   code est montré ; la phrase des crédits ; les clés interdites une fois décodées (?%63ode=…).
 Il faut Playwright et Chromium. Code de retour : 0 si tout passe, 1 sinon.
 """
 import argparse
 import asyncio
 import functools
 import http.server
+import json
 import os
 import sys
 import threading
@@ -43,6 +50,9 @@ PERMISES = [
     (SEANCE, "Revenir à la séance", True),
     (Q + "revision.html?cours=piles-files", "Revenir à QuizzNSI", False),
     (Q + "rejoindre.html#lobby", "Revenir à la séance", True),
+    # T288 (S6) : des clés qui ressemblent aux interdites sans l'être restent permises
+    (Q + "?xcode=1", "Revenir à QuizzNSI", False),
+    (Q + "rejoindre.html?s=WXYZ&pseudocode=1", "Revenir à la séance", True),
 ]
 HOSTILES = [
     "", " ", "javascript:alert(1)", "JaVaScRiPt:alert(1)", "javascript://babash.github.io/quizz-nsi/%0aalert(1)",
@@ -59,6 +69,10 @@ HOSTILES = [
     Q + "rejoindre.html?code=MOT-MOT-123", Q + "rejoindre.html?s=WXYZ&jeton=abc", Q + "#jeton=abc", Q + "?token=abc",
     Q + "?pseudo=Ixo", Q + "?retour=https://evil.example/", Q + " ", Q + "\n", Q + "\t", " " + Q,
     Q + "<script>", Q + "\"onmouseover=\"alert(1)", Q + "a" * 400,
+    # T288 (S6) : les clés interdites, encodées ou sans valeur, refusées une fois décodées
+    Q + "?%63ode=MOT-MOT-123", Q + "?%43ODE=MOT-MOT-123", Q + "?%63%6F%64%65=x", Q + "rejoindre.html?s=WXYZ&%6Aeton=abc",
+    Q + "#%63ode=x", Q + "#s=WXYZ&%70seudo=Ixo", Q + "?%20code=1", Q + "?code+=1", Q + "?code", Q + "#jeton",
+    Q + "?code%5B%5D=1", Q + "?ret%6Fur=x", Q + "?%74oken=1", Q + "?access%5Ftoken=1", Q + "?Cl%65=1",
 ]
 
 
@@ -79,12 +93,35 @@ def servir(dossier):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
-async def nouvelle_page(nav, dossier, base, largeur=390, theme="light"):
+async def nouvelle_page(nav, dossier, base, largeur=390, theme="light", en_ligne=False, api=None, bloquer=(), avance=None,
+                        reglages=None):
+    """en_ligne : reglages.js tel quel (COMPTE_COMMUN_EN_LIGNE: true) ; api : {fonction: (statut, corps, délai en ms)},
+    les réponses inventées de l'API imitée (toute autre fonction : connexion coupée) ; bloquer : des fichiers du site
+    servis en 404 ; avance : un script lancé avant ceux de la page ; reglages : une fonction qui réécrit reglages.js."""
     pg = await nav.new_page(viewport={"width": largeur, "height": 900}, color_scheme=theme)
     with open(os.path.join(dossier, "reglages.js"), encoding="utf-8") as f:
-        demo = f.read().replace("COMPTE_COMMUN_EN_LIGNE: true", "COMPTE_COMMUN_EN_LIGNE: false")
-    await pg.route("**/reglages.js", lambda r: r.fulfill(status=200, body=demo, headers={"Content-Type": "application/javascript"}))
-    await pg.route("https://*.supabase.co/**", lambda r: r.abort())
+        texte = f.read()
+    if not en_ligne:
+        texte = texte.replace("COMPTE_COMMUN_EN_LIGNE: true", "COMPTE_COMMUN_EN_LIGNE: false")
+    if reglages:
+        texte = reglages(texte)
+    await pg.route("**/reglages.js", lambda r: r.fulfill(status=200, body=texte, headers={"Content-Type": "application/javascript"}))
+
+    async def imitation(route):
+        nom = route.request.url.rsplit("/", 1)[1]
+        if not api or nom not in api:
+            await route.abort()
+            return
+        statut, corps, delai = api[nom]
+        if delai:
+            await asyncio.sleep(delai / 1000)
+        await route.fulfill(status=statut, body=corps if isinstance(corps, str) else json.dumps(corps),
+                            headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"})
+    await pg.route("https://*.supabase.co/**", imitation)
+    for f in bloquer:
+        await pg.route("**/" + f, lambda r: r.fulfill(status=404, body="absent"))
+    if avance:
+        await pg.add_init_script(avance)
     await pg.route("https://babash.github.io/**", lambda r: r.fulfill(
         status=200, body="<!doctype html><title>QuizzNSI (imitation)</title><p id=imitation>QuizzNSI</p>",
         headers={"Content-Type": "text/html"}))
@@ -281,8 +318,9 @@ async def principal(dossier, avant, captures):
         t = await pg.inner_text("#panneau-classe .cc-intro")
         verifier("Tes camarades ne voient pas tes crédits ; ton enseignant·e les voit." in t and "Personne" not in t, f"Ma classe : qui voit les crédits ({t!r})")
         await pg.click("#onglet-credits")
-        t = await pg.inner_text("#panneau-credits .cc-intro")
-        verifier("Tes camarades ne le voient pas ; ton enseignant·e le voit." in t and "seul·e" not in t, f"Crédits : qui voit le solde ({t!r})")
+        t = (await pg.inner_text("#panneau-credits .cc-intro")).replace("\xa0", " ")
+        verifier("tes camarades ne le voient pas ; ton enseignant·e le voit." in t.lower() and "seul·e" not in t, f"Crédits : qui voit le solde ({t!r})")
+        verifier("Ce n'est pas un score" in t and "seul nombre" not in t, f"Crédits (S2) : plus de « seul nombre de ta planque » ({t!r})")
         await pg.click("#onglet-loge")
         tenue = pg.locator("fieldset", has=pg.locator("legend", has_text="Ta tenue"))
         for haut, fixe in (("tshirt_tete_de_mort", True), ("maillot_comores", True), ("maillot_mada", True), ("tshirt", False), ("veste", False)):
@@ -320,10 +358,259 @@ async def principal(dossier, avant, captures):
                     await pg.screenshot(path=os.path.join(captures, f"retour-loge-{largeur}-{theme}.png"), full_page=False)
                 verifier(not pg.erreurs, f"{largeur} {theme} : aucune erreur JavaScript")
                 await pg.close()
+
+        # ── 7. Tous les états de la planque avec ?retour= (T288) ──
+        await etats(nav, dossier, base, captures)
         await nav.close()
     srv.shutdown()
     if srv_avant:
         srv_avant.shutdown()
+
+
+# ── 7. Les états de la planque avec ?retour= (T288 : suites S1, S2 et S6 de T285) ──
+
+# Lancé avant les scripts de chaque page : à chaque image affichée, note si le bandeau est visible et vide
+# (le « cadre vide » de la suite S1), pour le voir même s'il ne dure qu'un instant.
+GUET_CADRE_VIDE = """(() => {
+  window.__cadresVides = 0;
+  const guetter = () => {
+    const b = document.querySelector('.cc-retour');
+    if (b && !b.hidden && getComputedStyle(b).display !== 'none' && b.getBoundingClientRect().height > 0 && !b.innerText.trim()) window.__cadresVides++;
+    requestAnimationFrame(guetter);
+  };
+  requestAnimationFrame(guetter);
+})();"""
+HORS_CONNEXION = "Object.defineProperty(Navigator.prototype, 'onLine', { get: () => false });"
+# Une session inventée, gardée dans l'onglet (comme sans « C'est mon téléphone ») ; le jeton est un texte d'essai
+SESSION = ("if (!sessionStorage.getItem('compte-commun:session')) sessionStorage.setItem('compte-commun:session', JSON.stringify("
+           "{ jeton: 'jeton-essai-invente', jusqu: new Date(Date.now() + 864e5).toISOString(), pseudo: 'Ixo', appareil: false }));")
+
+
+async def bandeau(pg):
+    return await pg.evaluate("""() => {
+      const b = document.querySelector('.cc-retour');
+      if (!b) return null;
+      const r = b.getBoundingClientRect();
+      const vis = !b.hidden && getComputedStyle(b).display !== 'none' && r.height > 0;
+      const l = [...b.querySelectorAll('a.cc-retour-lien')];
+      return { vis, texte: b.innerText.trim(), n: l.length, href: l[0] ? l[0].getAttribute('href') : null,
+               classe: l[0] ? l[0].className : '', lienVu: l[0] ? l[0].getBoundingClientRect().height > 0 : false,
+               vides: window.__cadresVides || 0 };
+    }""")
+
+
+async def bandeau_sain(pg, quoi, present=True, principal=None, adresse=SEANCE):
+    """present : le bandeau visible, rempli, avec un seul bouton de retour vers l'adresse exacte ;
+    sinon, caché (ou absent). Toujours : aucun cadre vide, à aucun moment depuis l'arrivée."""
+    b = await bandeau(pg)
+    vides = await pg.evaluate("window.__cadresVides || 0")
+    if present:
+        ok = bool(b and b["vis"] and b["texte"] and b["n"] == 1 and b["href"] == adresse and b["lienVu"])
+        if ok and principal is not None:
+            ok = ("cc-principal" in b["classe"]) == principal
+        dit = "bouton de retour " + ("principal" if principal else "discret" if principal is False else "") + " présent"
+    else:
+        ok = not b or not b["vis"]
+        dit = "pas de bandeau visible"
+    verifier(ok and vides == 0, f"{quoi} : {dit}, aucun cadre vide ({b and {k: b[k] for k in ('vis', 'n', 'href')}}, cadres vides : {vides})")
+    return b
+
+
+async def revenir(pg, quoi, adresse=SEANCE):
+    await pg.locator(".cc-retour a.cc-retour-lien").click()
+    await pg.wait_for_selector("#imitation", timeout=10000)
+    verifier(pg.url == adresse, f"{quoi} : le bouton mène à l'adresse de retour exacte ({pg.url})")
+
+
+async def donnees_demo(nav, dossier, base):
+    """Le catalogue, une fiche et « ma classe » de la démonstration, pour imiter l'API en ligne (données inventées)."""
+    pg = await nouvelle_page(nav, dossier, base)
+    await pg.goto(base + "/eleve/")
+    await pret(pg)
+    d = await pg.evaluate("""async () => {
+      const c = await CompteCommun.catalogue(); delete c.apparences;
+      await CompteCommun.creer('Ixo', {});
+      const f = await CompteCommun.reprendre();
+      const m = await CompteCommun.maClasse();
+      return { catalogue: c, reprise: f, classe: m };
+    }""")
+    await pg.close()
+    return d
+
+
+async def etats(nav, dossier, base, captures):
+    d = await donnees_demo(nav, dossier, base)
+    cat_ok = (200, d["catalogue"], 0)
+    page = functools.partial(nouvelle_page, nav, dossier, base)
+
+    # a. Chargement lent, puis la base en panne : le bandeau rempli pendant « Chargement… », puis l'erreur et le bouton
+    pg = await page(en_ligne=True, api={"commun_catalogue": (503, "{}", 2500)}, avance=GUET_CADRE_VIDE)
+    await pg.goto(planque(base, SEANCE))
+    await pg.wait_for_selector("text=Chargement…")
+    await pg.wait_for_timeout(300)
+    await bandeau_sain(pg, "chargement", principal=False)
+    t = (await bandeau(pg))["texte"]
+    verifier("Tu viens d'une séance de QuizzNSI." in t and "Quand tu as fini ici, reviens-y avec ce bouton." in t, f"chargement : le texte du bandeau ({t!r})")
+    await pg.wait_for_selector(".alerte", timeout=10000)
+    await bandeau_sain(pg, "base en panne (503)", principal=True)
+    t = await pg.inner_text("main")
+    verifier("Le catalogue n'a pas pu se charger" in t and "ne répond pas" in t, f"base en panne : le message ({t[:90]!r})")
+    t = (await bandeau(pg))["texte"]
+    verifier("Ta planque ne s'ouvre pas pour l'instant : tu peux y retourner sans attendre." in t, f"erreur : le texte du bandeau ({t!r})")
+    await revenir(pg, "base en panne")
+    verifier(not pg.erreurs, f"chargement et panne : aucune erreur JavaScript ({pg.erreurs})")
+    await pg.close()
+
+    # b. Les autres échecs du catalogue
+    cas = [
+        ("base injoignable (connexion coupée)", dict(en_ligne=True), "Pas de connexion"),
+        ("hors connexion (navigator.onLine faux)", dict(en_ligne=True, avance=GUET_CADRE_VIDE + HORS_CONNEXION), "Pas de connexion"),
+        ("clé refusée (401)", dict(en_ligne=True, api={"commun_catalogue": (401, "{}", 0)}), "refuse la clé"),
+        ("fonction absente (404)", dict(en_ligne=True, api={"commun_catalogue": (404, "{}", 0)}), "pas encore installée"),
+        ("réponse illisible (tableau)", dict(en_ligne=True, api={"commun_catalogue": (200, "[]", 0)}), "Le catalogue n'a pas pu se charger"),
+        ("réponse sans objets", dict(en_ligne=True, api={"commun_catalogue": (200, {"ok": True}, 0)}), "Le catalogue n'a pas pu se charger"),
+        ("apparences illisibles (démonstration)", dict(bloquer=["donnees/compte-commun/apparences.json"]), "apparences"),
+        ("apparences illisibles (en ligne)", dict(en_ligne=True, api={"commun_catalogue": cat_ok}, bloquer=["donnees/compte-commun/apparences.json"]), "apparences"),
+    ]
+    for quoi, options, attendu in cas:
+        options.setdefault("avance", GUET_CADRE_VIDE)
+        pg = await page(**options)
+        await pg.goto(planque(base, SEANCE))
+        await pg.wait_for_selector(".alerte", timeout=15000)
+        t = await pg.inner_text("main")
+        verifier(attendu in t, f"{quoi} : le message ({t[:100]!r})")
+        await bandeau_sain(pg, quoi, principal=True)
+        await revenir(pg, quoi)
+        verifier(not pg.erreurs, f"{quoi} : aucune erreur JavaScript ({pg.erreurs})")
+        await pg.close()
+
+    # c. Un fichier de la page manque
+    pg = await page(bloquer=["assets/compte-commun-pages.js"], avance=GUET_CADRE_VIDE)
+    await pg.goto(planque(base, SEANCE))
+    await pg.wait_for_selector(".alerte", timeout=15000)
+    t = await pg.inner_text("#site")
+    verifier("compte-commun-pages.js manque" in t, f"morceaux de page absents : le message ({t[:200]!r})")
+    await bandeau_sain(pg, "morceaux de page absents", principal=True)
+    await revenir(pg, "morceaux de page absents")
+    await pg.close()
+    pg = await page(bloquer=["assets/compte-commun.js"], avance=GUET_CADRE_VIDE)
+    await pg.goto(planque(base, SEANCE))
+    await pg.wait_for_selector(".alerte", timeout=15000)
+    t = await pg.inner_text("#site")
+    verifier("compte-commun.js manque" in t, f"module absent : le message ({t[:200]!r})")
+    # sans le module, l'adresse ne peut pas être vérifiée : aucun bouton (jamais de redirection ouverte)
+    await bandeau_sain(pg, "module absent (adresse invérifiable)", present=False)
+    hostile = await page(bloquer=["assets/compte-commun-pages.js"], avance=GUET_CADRE_VIDE)
+    await hostile.goto(planque(base, "https://evil.example/"))
+    await hostile.wait_for_selector(".alerte", timeout=15000)
+    await bandeau_sain(hostile, "morceaux de page absents, adresse hostile", present=False)
+    verifier("retour=" not in hostile.url, f"morceaux de page absents, adresse hostile : paramètre retiré ({hostile.url})")
+    await hostile.close()
+    await pg.close()
+
+    # d. Réglage incomplet (en ligne demandé, adresse du projet absente) : démonstration, avec le retour
+    pg = await page(en_ligne=True, reglages=lambda t: t.replace('url: "https://cukahpyqkljiddmimpyi.supabase.co"', 'url: ""'),
+                    avance=GUET_CADRE_VIDE)
+    await pg.goto(planque(base, SEANCE))
+    await pret(pg)
+    verifier(await pg.locator(".cc-demo").count() == 1, "réglage incomplet : la page le dit (démonstration)")
+    await bandeau_sain(pg, "réglage incomplet, accueil", principal=False)
+    await pg.close()
+
+    # e. Démonstration : sans compte, code montré, connecté·e, chaque onglet, puis la connexion perdue
+    pg = await page(avance=GUET_CADRE_VIDE)
+    await pg.goto(planque(base, SEANCE))
+    await pret(pg)
+    await bandeau_sain(pg, "sans compte (accueil)", principal=False)
+    code = await creer_code(pg, "Ixo")
+    await bandeau_sain(pg, "code montré", present=False)
+    await pg.fill(".cc-chiffres", "000" if not code.endswith("000") else "111")
+    await pg.click("text=C'est noté")
+    await pg.wait_for_selector("text=Ce ne sont pas les bons chiffres")
+    await bandeau_sain(pg, "code montré, chiffres faux", present=False)
+    await pg.fill(".cc-chiffres", code[-3:])
+    await pg.click("text=C'est noté")
+    await pg.wait_for_selector(".cc-salut")
+    onglets = await pg.locator("[role=tab]").evaluate_all("l => l.map(x => x.id)")
+    verifier(len(onglets) == 7, f"connecté·e : les 7 onglets ({onglets})")
+    for hors in (False, True):
+        if hors:
+            await pg.context.set_offline(True)
+        for o in onglets:
+            await pg.click("#" + o)
+            await bandeau_sain(pg, f"connecté·e{', hors connexion' if hors else ''}, onglet {o[7:]}", principal=True)
+    await pg.context.set_offline(False)
+    await pg.click("text=Ce n'est pas moi")
+    await pg.wait_for_selector("#titre-creer")
+    await bandeau_sain(pg, "après « Ce n'est pas moi »", principal=False)
+    verifier(not pg.erreurs, f"démonstration : aucune erreur JavaScript ({pg.erreurs})")
+    await pg.close()
+
+    # f. En ligne, connecté·e (API imitée : la fiche inventée de la démonstration) : planque, onglets ;
+    #    puis la session refusée, et la base injoignable à la reprise
+    api = {"commun_catalogue": cat_ok, "commun_reprise": (200, d["reprise"], 0), "commun_ma_classe": (200, d["classe"], 0)}
+    pg = await page(en_ligne=True, api=api, avance=GUET_CADRE_VIDE + SESSION)
+    await pg.goto(planque(base, SEANCE))
+    await pg.wait_for_selector(".cc-salut", timeout=15000)
+    await bandeau_sain(pg, "en ligne, connecté·e", principal=True)
+    t = (await bandeau(pg))["texte"]
+    verifier("Quand tu as fini ici, reviens-y avec ce bouton." in t, f"en ligne, connecté·e : le texte du bandeau ({t!r})")
+    for o in await pg.locator("[role=tab]").evaluate_all("l => l.map(x => x.id)"):
+        await pg.click("#" + o)
+        await bandeau_sain(pg, f"en ligne, onglet {o[7:]}", principal=True)
+    t = (await pg.inner_text("#panneau-credits .cc-intro")).replace("\xa0", " ")
+    verifier("Ce n'est pas un score : tes camarades ne le voient pas ; ton enseignant·e le voit." in t, f"en ligne, crédits (S2) : {t!r}")
+    await revenir(pg, "en ligne, connecté·e")
+    verifier(not pg.erreurs, f"en ligne, connecté·e : aucune erreur JavaScript ({pg.erreurs})")
+    await pg.close()
+    for quoi, reprise, attendu in (
+            ("session refusée", (200, {"ok": False, "message": "Ton accès a expiré : entre de nouveau ton code."}, 0), "a expiré"),
+            ("base injoignable à la reprise", None, "Pas de connexion"),
+            ("base en panne à la reprise", (500, "{}", 0), "ne répond pas")):
+        a = dict(api)
+        if reprise:
+            a["commun_reprise"] = reprise
+        else:
+            del a["commun_reprise"]
+        pg = await page(en_ligne=True, api=a, avance=GUET_CADRE_VIDE + SESSION)
+        await pg.goto(planque(base, SEANCE))
+        await pg.wait_for_selector("#titre-creer", timeout=15000)
+        verifier(attendu in await pg.inner_text("main"), f"{quoi} : l'accueil, avec le message")
+        await bandeau_sain(pg, quoi, principal=False)
+        await revenir(pg, quoi)
+        await pg.close()
+
+    # g. Les rendus des états touchés (avec --captures)
+    if captures:
+        for largeur in (320, 768, 1440):
+            for theme in ("light", "dark"):
+                n = f"{largeur}-{theme}"
+                pg = await page(largeur=largeur, theme=theme, en_ligne=True, api={"commun_catalogue": (503, "{}", 2500)})
+                await pg.goto(planque(base, SEANCE))
+                await pg.wait_for_selector("text=Chargement…")
+                await pg.wait_for_timeout(400)
+                await pg.screenshot(path=os.path.join(captures, f"etat-chargement-{n}.png"), full_page=True)
+                await pg.wait_for_selector(".alerte", timeout=10000)
+                await pg.screenshot(path=os.path.join(captures, f"etat-erreur-{n}.png"), full_page=True)
+                verifier(not await deborde(pg), f"{n} erreur : pas de débordement")
+                await pg.close()
+                pg = await page(largeur=largeur, theme=theme, bloquer=["assets/compte-commun-pages.js"])
+                await pg.goto(planque(base, SEANCE))
+                await pg.wait_for_selector(".alerte", timeout=10000)
+                await pg.screenshot(path=os.path.join(captures, f"etat-fichier-absent-{n}.png"), full_page=True)
+                await pg.close()
+                pg = await page(largeur=largeur, theme=theme)
+                await pg.goto(planque(base, SEANCE))
+                await pret(pg)
+                code = await creer_code(pg, "Ixo")
+                await pg.screenshot(path=os.path.join(captures, f"etat-code-{n}.png"), full_page=False)
+                await pg.fill(".cc-chiffres", code[-3:])
+                await pg.click("text=C'est noté")
+                await pg.wait_for_selector(".cc-salut")
+                await pg.click("#onglet-credits")
+                await pg.screenshot(path=os.path.join(captures, f"etat-credits-{n}.png"), full_page=False)
+                verifier(not await deborde(pg), f"{n} crédits : pas de débordement")
+                await pg.close()
 
 
 def main():

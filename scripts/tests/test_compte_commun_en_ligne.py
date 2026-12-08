@@ -184,7 +184,9 @@ async def parcours(monde, captures):
         verifier(re.fullmatch(r"[A-HJ-NP-Z]{4}", code) is not None and lien.endswith("/eleve/?classe=" + code) and qr == 1,
                  f"classe « {nom} » : code de 4 lettres, lien et QR code faits dans la page")
         await prof.get_by_role("link", name="← Mes classes").click()
-        await attendre_texte(prof, "Mes classes")
+        # T288 (suite S3 de T285) : attendre un état propre à l'accueil de l'espace (la carte de la classe qu'on
+        # vient de créer), pas le texte « Mes classes », que le lien « ← Mes classes » de l'ancienne page porte encore
+        await prof.locator(".cc-classe-carte").nth(len(classes) - 1).wait_for(timeout=15000)
     verifier(await prof.locator(".cc-classe-carte").count() == 2, "les deux classes sont sur l'accueil de l'espace")
     await prof.locator("summary", has_text="Réglages de mon espace").click()
     t = await prof.locator("main").inner_text()
@@ -471,7 +473,8 @@ async def combinaison(nav, psql, catalogue, reglage):
     if les_deux:
         await prof.locator("summary", has_text="Offrir un trophée").click()
         opts = await prof.locator("select[id^=trophee] option").evaluate_all("o => o.map(x => x.value)")
-        verifier(opts and all(o.startswith(("tete:", "visage:", "cou:", "dos:", "main:", "epaule:", "pieds:", "autour:")) for o in opts) and "main:bouteille_percee" in opts,
+        # haut: : les hauts à gagner de la migration 0014 (T217), offerts comme trophées (suite S4 de T285)
+        verifier(opts and all(o.startswith(("tete:", "visage:", "cou:", "dos:", "main:", "epaule:", "pieds:", "autour:", "haut:")) for o in opts) and "main:bouteille_percee" in opts,
                  f"{nom} : seulement les trophées de la classe ({len(opts)})")
         await prof.get_by_label("Motif", exact=True).last.fill("A réparé <b>la</b> souris")
         await prof.get_by_role("button", name="Offrir").click()

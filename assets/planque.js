@@ -11,9 +11,10 @@
    Le client : assets/compte-commun.js ; les morceaux de page :
    assets/compte-commun-pages.js. Architecte.
    Règles (décisions du 20/11) : aucun classement, aucun rang, aucun
-   total ; l'XP reste cachée ; seul le solde de crédits est montré,
-   à soi ; les camarades ne le voient pas (commun_ma_classe ne le rend
-   pas), l'enseignant·e de la classe le voit (commun_prof_classe). Tout se range par pseudo ou par catalogue.
+   total d'XP ; l'XP reste cachée ; le solde de crédits (et le journal
+   qui l'explique) n'est montré qu'à soi : les camarades ne le voient pas
+   (commun_ma_classe ne le rend pas), l'enseignant·e de la classe le voit
+   (commun_prof_classe). Tout se range par pseudo ou par catalogue.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -29,6 +30,7 @@
 
   var A = null;                      // les apparences (identité, objets, familles)
   var retour = null;                 // T281 : l'adresse de retour vérifiée ({ nom, adresse, seance, libelle }), ou null
+  var INSECABLE = String.fromCharCode(0xA0);   // l'espace insécable devant « : » et « ; » (jamais de « ; » en début de ligne)
   var bandeRetour = null;            // T281 : le bandeau « Tu viens de… », au-dessus de main (il survit aux étapes)
 
   /* T281 : ?retour=… ; une valeur non permise est ignorée sans erreur, et retirée de l'adresse */
@@ -61,20 +63,28 @@
 
   /* ── T281 : revenir à l'application d'où l'on vient ───────────── */
 
-  /* etat : 'accueil' (entrer ou créer son code), 'code' (le code montré une fois : le bandeau se cache,
-     pour qu'on le note avant de partir), 'planque' */
+  /* Le bandeau naît caché (suite S1 de T285 : jamais de cadre vide) ; il ne s'affiche que rempli.
+     etat : 'chargement' (le catalogue se lit), 'accueil' (entrer ou créer son code), 'code' (le code montré
+     une fois : le bandeau se cache, pour qu'on le note avant de partir), 'planque', 'erreur' (la planque ne
+     s'ouvre pas : catalogue illisible, base injoignable, hors connexion, fichier manquant ; le bouton reste,
+     principal, car l'application d'où l'on vient marche sans la planque). */
+  function creerBandeRetour() {
+    return el('div', { class: 'cc-retour', role: 'region', 'aria-label': 'Retour à ' + retour.nom, hidden: true });
+  }
   function majRetour(etat) {
     if (!bandeRetour) return;
     O.vider(bandeRetour);
-    bandeRetour.hidden = etat === 'code';
+    bandeRetour.hidden = true;
     if (etat === 'code') return;
-    var lit = codeMarcheDans(retour.application);
+    var lit = (etat === 'accueil' || etat === 'planque') && codeMarcheDans(retour.application);
     var d = retour.seance ? 'Tu viens d\'une séance de ' + retour.nom + '.' : 'Tu viens de ' + retour.nom + '.';
-    var suite = !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
+    var suite = etat === 'erreur' ? 'Ta planque ne s\'ouvre pas pour l\'instant : tu peux y retourner sans attendre.'
+      : !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
       : etat === 'planque' ? 'Ton compte est ouvert sur cet appareil : ' + retour.nom + ' te reconnaîtra.'
       : 'Crée ton code ou entre avec, puis reviens : ' + retour.nom + ' te reconnaîtra.';
     bandeRetour.appendChild(el('p', null, [el('strong', null, d), ' ', suite]));
-    bandeRetour.appendChild(blocRetour(etat === 'planque'));
+    bandeRetour.appendChild(blocRetour(etat === 'planque' || etat === 'erreur'));
+    bandeRetour.hidden = false;
   }
 
   /* Le lien de retour, et la place pour « ton nouvel avatar n'est pas porté » */
@@ -125,8 +135,13 @@
     O = outils; el = O.el; P = window.PagesCompte; CC = window.CompteCommun;
     if (!P || !CC) {
       racine.appendChild(O.barreHaut('eleve'));
-      racine.appendChild(el('div', { class: 'page' }, el('p', { class: 'alerte', role: 'alert' },
-        'La planque n\'a pas pu se charger (assets/compte-commun.js manque). Recharge la page.')));
+      var page = el('div', { class: 'page' });
+      /* Sans les morceaux de page, mais avec le module : le retour reste possible (l'adresse est vérifiée par lui) */
+      try { if (CC) { CC.configurer(O.reglages()); retour = lireRetour(); } } catch (e) { retour = null; }
+      if (retour) { bandeRetour = creerBandeRetour(); page.appendChild(bandeRetour); majRetour('erreur'); }
+      page.appendChild(el('p', { class: 'alerte', role: 'alert' },
+        'La planque n\'a pas pu se charger (' + (CC ? 'assets/compte-commun-pages.js' : 'assets/compte-commun.js') + ' manque). Recharge la page.'));
+      racine.appendChild(page);
       return;
     }
     P.initialiser(O);
@@ -138,24 +153,33 @@
     classeLien = lireClasseDeLAdresse();
     retour = lireRetour();
     if (retour) {
-      bandeRetour = el('div', { class: 'cc-retour', role: 'region', 'aria-label': 'Retour à ' + retour.nom });
+      bandeRetour = creerBandeRetour();
       main.parentNode.insertBefore(bandeRetour, main);
+      majRetour('chargement');
     }
     main.appendChild(el('p', { class: 'vide' }, 'Chargement…'));
+    function echec(message) { echecPlanque('Le catalogue n\'a pas pu se charger', message); }
     CC.catalogue().then(function (rep) {
-      if (!rep || !rep.elements) {
-        O.vider(main);
-        main.appendChild(el('div', { class: 'alerte', role: 'alert' }, [el('p', null, el('strong', null, 'Le catalogue n\'a pas pu se charger')),
-          el('p', { class: 'petit' }, (rep && rep.message) || 'Recharge la page dans un moment.')]));
-        return;
-      }
+      /* Sans apparences (donnees/compte-commun/apparences.json illisible), la loge ne peut rien dessiner : c'est un échec aussi */
+      if (!rep || !Array.isArray(rep.elements) || !rep.apparences) { echec(rep && rep.message); return; }
       cat = rep; K = P.outilsCatalogue(cat); A = rep.apparences;
-      (CC.niveauActif() ? CC.niveaux() : Promise.resolve([])).then(function (n) {
+      return (CC.niveauActif() ? CC.niveaux() : Promise.resolve([])).then(function (n) {
         NIVEAUX = n;
         if (CC.connecte()) recharger(); else accueil();
       });
+    }).catch(function (e) {
+      if (window.console) console.warn('[planque] ' + (e && e.message || e));
+      echec();
     });
   };
+
+  /* La planque ne s'ouvre pas : le message, et le bouton de retour s'il y en a un (suite S1 de T285) */
+  function echecPlanque(titre, message) {
+    O.vider(main);
+    main.appendChild(el('div', { class: 'alerte', role: 'alert' }, [el('p', null, el('strong', null, titre)),
+      el('p', { class: 'petit' }, message || 'Recharge la page dans un moment.')]));
+    majRetour('erreur');
+  }
 
   /* ── 1. Entrer ou créer son code ──────────────────────────────── */
 
@@ -319,6 +343,9 @@
       fiche = r[0].fiche;
       classes = r[1].ok ? r[1].classes : [];
       planque(alerte);
+    }).catch(function (e) {
+      if (window.console) console.warn('[planque] ' + (e && e.message || e));
+      echecPlanque('La planque n\'a pas pu s\'afficher');
     });
   }
 
@@ -768,7 +795,7 @@
   function remplirCredits(panneau) {
     O.vider(panneau);
     panneau.appendChild(el('p', { class: 'cc-intro' }, [
-      'Ton solde : ', el('strong', null, fiche.credits + ' crédits'), '. C\'est le seul nombre de ta planque. Tes camarades ne le voient pas ; ton enseignant·e le voit.']));
+      'Ton solde : ', el('strong', null, fiche.credits + ' crédits'), '. Ce n\'est pas un score' + INSECABLE + ': tes camarades ne le voient pas' + INSECABLE + '; ton enseignant·e le voit.']));
     if (CC.mode() === 'demo') panneau.appendChild(blocSimulation());
     var journal = fiche.journal || [];
     panneau.appendChild(el('h3', null, 'D\'où viennent tes crédits'));
