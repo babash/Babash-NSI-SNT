@@ -129,7 +129,7 @@ def ligne_a_trous(ligne, langage, pour_apercu, ordres, retours=None):
 REGLAGES = {
     # Les réglages d'un quiz pour Pronote (T282). Chacun se change d'un mot dans la source, selon les essais
     # d'import (qcm/essais/arbres/). Les valeurs par défaut sont celles des 16 QCM publiés, plus l'image de Pronote.
-    'forme_image': 'pronote',        # pronote | fichier | data | svg (voir qcm_dessins.py)
+    'forme_image': 'pronote',        # pronote | svg | html (| fichier | data, non retenus) : voir qcm_dessins.py
     'editeur': False,                # <editeur>0</editeur> après <defaultgrade>, comme l'export de Pronote avec image
     'ouverture_forme': 'consigne',   # consigne (hors XML : texte à coller dans la consigne du devoir) | question1 | description
     'enseignant_forme': 'commentaire',  # commentaire (en tête du fichier) | info (<info> et <idnumber> dans la catégorie)
@@ -137,7 +137,11 @@ REGLAGES = {
     'retours_association': False,    # correctfeedback, partiallycorrectfeedback, incorrectfeedback d'une association
     'retours_par_valeur': False,     # réponses fausses précises (nombre, réponse courte) avec leur retour, et « * »
     'retours_par_choix': False,      # un retour par choix des listes d'un texte à trous (après #)
+    'objectif_couleur': False,       # la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit
+                                     # le thème de Pronote (lisible aussi en mode sombre)
 }
+# Résultats des essais d'import du 8/12 (enseignant) : retours par valeur et par choix affichés (essai 05) ;
+# type description retiré à l'import (06) ; <img> filtré (07) ; <info>, <idnumber> et <tags> ignorés (08).
 
 
 def reglage(quiz, cle):
@@ -147,8 +151,11 @@ def reglage(quiz, cle):
 def texte_question(q, pour_apercu=False, quiz=None, lettre=None, ouverture=False):
     morceaux = ['<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">']
     if ouverture:
-        morceaux.append(ecran_ouverture(quiz) + '<hr>')
-    morceaux.append(f'<p style="color: {C.TEXTE_OBJECTIF};"><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
+        morceaux.append(ecran_ouverture(quiz, court=True) + '<hr>')
+    if quiz and not reglage(quiz, 'objectif_couleur'):
+        morceaux.append(f'<p><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
+    else:
+        morceaux.append(f'<p style="color: {C.TEXTE_OBJECTIF};"><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
     for p in q.get('enonce', []):
         morceaux.append(f'<p>{C.texte_html(p)}</p>')
     image = DS.image_de_la_question(q, lettre) if quiz else None
@@ -262,6 +269,9 @@ def construire_xml(quiz, positions):
         commentaire = 'Pour l\'enseignant·e. ' + C.texte_brut(re.sub(r'<[^>]+>', ' ', bloc_enseignant(quiz)))
         if quiz.get('ouverture') and reglage(quiz, 'ouverture_forme') == 'consigne':
             commentaire += ' Consigne du devoir, à coller dans Pronote : ' + ' '.join(phrases_ouverture(quiz))
+        elif quiz.get('ouverture'):
+            commentaire += (' Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : '
+                            + ' '.join(phrases_ouverture(quiz)))
         commentaire = re.sub(r'\s+', ' ', commentaire).replace('--', '-').strip()
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<quiz>', f'\t<!--{commentaire}-->',
          '\t<question type="category">', '\t\t<category>',
@@ -287,17 +297,23 @@ def construire_xml(quiz, positions):
     return '\n'.join(x) + '\n'
 
 
-def phrases_ouverture(quiz):
-    """L'écran d'ouverture, adressé à l'élève (règle de l'enseignant du 8/12 ; 60 mots au plus)."""
+def phrases_ouverture(quiz, court=False):
+    """Le texte d'ouverture, adressé à l'élève (règle de l'enseignant du 8/12). Version longue (60 mots au plus) :
+    la consigne du devoir. Version courte (40 mots au plus, sans « À la fin ») : en tête de la question 1."""
     o = quiz['ouverture']
-    return [o['accroche'], o['revise'], o['a_la_fin'],
-            f'{len(quiz["questions"])} questions, {o["duree_minutes"]} minutes environ : {o["reponses"]}.',
-            o.get('fin', 'Garde un brouillon. Une erreur t\'aide : lis chaque retour.')]
+    p = [o['accroche'], o['revise']]
+    if not court and o.get('a_la_fin'):
+        p.append(o['a_la_fin'])
+    p += [f'{len(quiz["questions"])} questions, {o["duree_minutes"]} minutes environ : {o["reponses"]}.',
+          o.get('fin', 'Garde un brouillon. Une erreur t\'aide : lis le retour.')]
+    return p
 
 
-def ecran_ouverture(quiz):
-    p = phrases_ouverture(quiz)
-    return ('<div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.5;">'
+def ecran_ouverture(quiz, court=False):
+    p = phrases_ouverture(quiz, court)
+    if court:   # en tête de la question 1 : des paragraphes simples (un bloc à style serait pris pour du code)
+        return f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:])
+    return ('<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;">'
             f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:]) + '</div>')
 
 
@@ -314,7 +330,7 @@ def bloc_enseignant(quiz):
                 + html.escape(' ; '.join(quiz['programme'])) + '.</p>',
                 f'<p>Objectif : {html.escape(e["objectif"])} Moment conseillé : {html.escape(e["moment"])}</p>',
                 f'<p>{len(quiz["questions"])} questions ({detail}), {e["duree"]}. {html.escape(e["bareme"])} '
-                'Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la première est un écran '
+                'Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte '
                 'd\'ouverture, et la difficulté monte.</p>',
                 f'<p>Auteur : {html.escape(quiz["auteur"])}. Licence {html.escape(quiz.get("licence", "CC BY-SA 4.0"))}. '
                 f'Conçu avec l\'aide de l\'IA. Fiche : {html.escape(e["fiche"])}. '
@@ -434,8 +450,9 @@ def apercu_html(quiz, positions, corrige=False):
         t = q.get('type', 'qcu')
         lettre = next(it) if C.est_qcu(q) else None
         mode = 'corrige' if corrige else 'eleve'
-        texte = (texte_question(q, pour_apercu=mode, quiz=quiz, lettre=lettre) if DS.a_des_dessins(quiz)
-                 else texte_question(q, pour_apercu=mode))
+        tete = i == 1 and bool(quiz.get('ouverture')) and reglage(quiz, 'ouverture_forme') == 'question1'
+        texte = (texte_question(q, pour_apercu=mode, quiz=quiz, lettre=lettre, ouverture=tete)
+                 if DS.a_des_dessins(quiz) or tete else texte_question(q, pour_apercu=mode))
         bloc = [f'<section class="q" id="{e(q["id"])}"><h2>{i}. {e(q["nom"])}</h2>',
                 f'<p class="type">{e(TYPES[t])}</p>',
                 '<div class="pronote">' + texte + '</div>']
@@ -444,11 +461,10 @@ def apercu_html(quiz, positions, corrige=False):
         corps.append('\n'.join(bloc))
     ident = e(quiz['id'])
     if quiz.get('ouverture'):
-        ou = {'consigne': 'Consigne du devoir, à coller dans Pronote (pour l\'élève)',
-              'question1': 'Écrit en tête de la question 1 (pour l\'élève)',
-              'description': 'Avant de commencer (écran sans réponse, pour l\'élève)'}[reglage(quiz, 'ouverture_forme')]
-        corps.insert(0, f'<section class="q" id="ouverture"><h2>{ou}</h2>'
-                     f'<div class="pronote">{ecran_ouverture(quiz)}</div></section>')
+        if corrige:
+            corps.insert(0, '<section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2>'
+                         f'<div class="pronote">{ecran_ouverture(quiz)}</div><p class="meta">Si les questions sont '
+                         'mélangées dans Pronote, seule cette consigne reste en premier.</p></section>')
     if corrige and quiz.get('enseignant'):
         corps.insert(0, '<section class="q" id="enseignant"><h2>Pour l\'enseignant·e</h2>'
                      f'{bloc_enseignant(quiz)}</section>')

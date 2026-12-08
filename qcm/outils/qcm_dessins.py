@@ -14,7 +14,10 @@ Formes d'image (champ « forme_image » du quiz) :
   - "pronote" (par défaut) : la forme des exports de Pronote (export cité sur le forum de WIMS, « WIMS, QCM,
     Pronote et XML ») : <image_base64><text><![CDATA[…]]></text></image_base64> juste après <questiontext>,
     PNG en base64 coupé en lignes de 76 caractères, la suite indentée de 3 espaces ; aucune balise <img> ;
-  - "fichier" (<file> + @@PLUGINFILE@@, forme de Moodle), "data" (<img src="data:…">), "svg" (SVG dans le texte).
+  - "svg" : le SVG écrit dans le texte de l'énoncé (police du système, aucune police embarquée) ;
+  - "html" : l'arbre en HTML et CSS en ligne seulement (ronds et traits tournés ; quatre arbres : quatre blocs
+    qui passent à la ligne sur un téléphone) ;
+  - "fichier" (<file> + @@PLUGINFILE@@, forme de Moodle) et "data" (<img src="data:…">) : essayés, non retenus.
 Les images sont dans qcm/<niveau>/<id>-dessins/ : <nom>.svg (recalculé à chaque construction, doit être
 identique), <nom>.png (rendu par Chromium : `construire_qcm.py --dessins`) et dessins.json (empreinte du SVG
 et de l'échelle d'où vient chaque PNG). Babash - NSI Tani Malandi. Licence MIT."""
@@ -88,16 +91,27 @@ def tous_les_dessins(quiz, positions):
     return res
 
 
+def a_des_pngs(quiz):
+    """Les PNG ne servent qu'aux formes à image (et aux aperçus, qui les montrent toujours)."""
+    return a_des_dessins(quiz)
+
+
 def a_des_dessins(quiz):
     return any(q.get('arbre') or q.get('dessins') or q.get('dessins_qcm') for q in quiz['questions'])
 
 
-def svg_de(arbres):
+def svg_de(arbres, police=None):
     """(svg, texte de remplacement, largeur, hauteur) d'une image : un arbre seul, ou une grille 2 × 2."""
     D = _outil()
+    police = police or D.POLICE
     if len(arbres) == 1:
-        return D.svg_arbre(*arbres[0])
-    return D.svg_grille(arbres)
+        return D.svg_arbre(*arbres[0], police=police)
+    # 2 × 2 si la grille tient en 460 px (lisible à 320 px de large : texte réduit de 35 % au plus) ;
+    # sinon une colonne, chaque arbre à sa taille (regardé à 320 px le 8/12 : à 528 px, illisible)
+    grille = D.svg_grille(arbres, police=police)
+    if grille[2] <= 460:
+        return grille
+    return D.svg_grille(arbres, colonnes=1, police=police)
 
 
 def empreinte(svg, ech):
@@ -174,12 +188,18 @@ def balise(quiz, nom, arbres, pour_apercu=False):
         return (f'<img src="{quiz["id"]}-dessins/{nom}.png" alt="{a}" width="{l}" height="{h}" '
                 f'style="{STYLE_IMG}">')
     f = forme(quiz)
+    if f == 'html':
+        D = _outil()
+        return ''.join(D.html_arbre(spec, etiq)[0] for spec, etiq in arbres)
+    if f == 'svg':
+        svg = svg_de(arbres, _outil().POLICE_SYSTEME)[0]
+        return svg.replace('<svg ', f'<svg style="{STYLE_IMG}" ', 1)
     if f == 'fichier':
         return f'<img src="@@PLUGINFILE@@/{nom}.png" alt="{a}" width="{l}" height="{h}" style="{STYLE_IMG}">'
     if f == 'data':
         return (f'<img src="data:image/png;base64,{png64(quiz, nom)}" alt="{a}" width="{l}" height="{h}" '
                 f'style="{STYLE_IMG}">')
-    return svg.replace('<svg ', f'<svg style="{STYLE_IMG}" ', 1)
+    raise ValueError(f'forme d\'image inconnue : {f}')
 
 
 def fichier_xml(quiz, nom):

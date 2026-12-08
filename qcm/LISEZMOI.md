@@ -11,7 +11,7 @@ Chaque quiz suit la règle 22 de la philosophie éducative :
 
 ## Les quiz
 
-16 quiz, 296 questions. Chaque quiz a trois fichiers, dans `qcm/<niveau>/` :
+17 quiz, 316 questions. Chaque quiz a trois fichiers, dans `qcm/<niveau>/` :
 - `<id>.xml` : le fichier à importer dans Pronote ;
 - `<id>.html` : l'aperçu **élève**, avec les questions et les options dans l'ordre du fichier, sans aucune marque de la bonne réponse et sans les retours ;
 - `<id>-corrige.html` : le **corrigé enseignant·e**, où chaque bonne réponse est écrite en toutes lettres (« Bonne réponse : C »), avec tous les retours. Il ne se donne pas aux élèves.
@@ -34,6 +34,7 @@ Chaque quiz suit la règle 22 de la philosophie éducative :
 | Terminale | Programmation orientée objet | 20 | [`nsi-terminale/nsit-poo-1.xml`](nsi-terminale/nsit-poo-1.xml) | [aperçu](nsi-terminale/nsit-poo-1.html) | [corrigé](nsi-terminale/nsit-poo-1-corrige.html) |
 | Terminale | SQL : modèle relationnel et requêtes | 20 | [`nsi-terminale/nsit-sql-1-requetes.xml`](nsi-terminale/nsit-sql-1-requetes.xml) | [aperçu](nsi-terminale/nsit-sql-1-requetes.html) | [corrigé](nsi-terminale/nsit-sql-1-requetes-corrige.html) |
 | Terminale | SQL : jointures et mises à jour | 20 | [`nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml`](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml) | [aperçu](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.html) | [corrigé](nsi-terminale/nsit-sql-2-jointures-mises-a-jour-corrige.html) |
+| Terminale | Arbres binaires et ABR (révision), avec les arbres dessinés | 20 (13 QCU, 2 choix multiples, 2 nombres, 1 réponse courte, 1 association, 1 texte à trous) | [`nsi-terminale/nsit-arbres-revision.xml`](nsi-terminale/nsit-arbres-revision.xml) | [aperçu](nsi-terminale/nsit-arbres-revision.html) | [corrigé](nsi-terminale/nsit-arbres-revision-corrige.html) |
 
 Les deux quiz de conditions conviennent aussi en seconde (SNT, partie programmation), comme « Types, expressions et affectations ».
 
@@ -63,6 +64,23 @@ Les fichiers reprennent les balises que Pronote exporte lui-même : `name`, `que
 | 4 | La réponse numérique avec `<tolerance>` est-elle acceptée ? | rien à changer | retirer `tolerance` dans `construire_qcm.py` |
 
 Il faut aussi vérifier que les textes à trous (`cloze`, avec `{:SHORTANSWER:…}` et `{:MULTICHOICE:…}`) s'affichent bien à l'intérieur d'un bloc de code.
+
+## Les arbres dessinés, l'ouverture, les réglages pour Pronote (T282, 8/12/2026)
+
+Le QCM des arbres est le premier avec des dessins. Ce qui a été essayé dans Pronote (client, import XML) est dans `essais/arbres/` et `essais/arbres-vectoriel/` (un fichier par chose essayée, chacun avec un nom de QCM parlant ; LISEZMOI dans chaque dossier).
+
+- **Ce qui est sûr (8/12, essais faits par l'enseignant)** : les 16 QCM publiés s'importent, et les 9 essais de la première série aussi. L'image à la façon des exports de Pronote (`<image_base64>` après `<questiontext>`, PNG en base64 coupé en lignes de 76 caractères, `<editeur>0</editeur>`) s'affiche à la bonne taille avec un PNG rendu à 2 pixels par pixel affiché (essai 01). Les retours d'une valeur fausse (nombre, réponse courte) et d'un choix de liste s'affichent (05). Le type `description` disparaît à l'import (06). Une balise `<img>` dans le texte est filtrée, avec le message « Certaines images n'ont pas pu être récupérées par le copier/coller » (07). `<info>`, `<idnumber>` et `<tags>` sont ignorés : il ne reste que le nom, le niveau et la matière (08). Un fichier qui mélangeait `<file>`, SVG, images dans les réponses et ces balises a été « importé » sans apparaître : **une seule forme refusée peut faire disparaître tout le QCM, sans message**. La seconde série (`essais/arbres-vectoriel/` : SVG en ligne, HTML et CSS) est en cours d'essai.
+- **Une image par question** (forme de Pronote) : quatre arbres à comparer sont dessinés dans une seule image (2 × 2 si elle tient en 460 px, sinon en colonne), avec l'étiquette « Arbre k » dans l'image ; les options sont « Arbre 1 » à « Arbre 4 », dans cet ordre ; le bon dessin porte le numéro de la lettre juste.
+- **Les dessins** : `outils/dessiner_arbres_qcm.py` (géométrie de l'outil des TD des arbres, importé sans modification, agrandie de 1,15 ; style du site ; texte de remplacement qui décrit l'arbre sans réponse), rangés dans `<niveau>/<id>-dessins/` (SVG, PNG, `dessins.json`) ; `construire_qcm.py --dessins` rend les PNG qui ont changé (Chromium).
+- **Les réglages d'un quiz** (champ `reglages` de la source ; valeurs par défaut et liste dans `REGLAGES` de `construire_qcm.py`) : la forme des dessins (`pronote`, `svg`, `html`), `<editeur>`, l'écran d'ouverture (consigne du devoir, tête de la question 1, ou type `description`), le bloc enseignant·e (commentaire en tête du fichier, ou `<info>`), les mots-clés `<tags>`, les retours d'une association, les retours par valeur fausse (nombre, réponse courte) et par choix de liste. Seuls les réglages montrés par un essai sont activés. `en_qcu` (liste d'identifiants) pose en choix unique une réponse courte, une association ou un texte à trous qui ont leur `repli_qcu`.
+- **Contrôles ajoutés** à `verifier_qcm.py` : aucune balise hors de celles des exports de Pronote, sauf réglage ; une image par question, base64 lisible, vrai PNG, lignes de 76 caractères ; dessins à jour, contrastes du dessin à 7:1, largeur (340 px pour un arbre, 460 px pour une grille) ; option juste = lettre = étiquette dans l'image ; écran d'ouverture de 60 mots au plus ; retours des valeurs fausses ; et le **script de calcul** du quiz (`sources/<niveau>/<id>-calculs.py`), qui recalcule chaque réponse, programme chaque erreur typique et compare à la source.
+
+### Ouverture et informations (enseignant, 8/12)
+Chaque QCM Pronote s'ouvre sur un texte adressé à l'élève : à quoi il sert, les notions, le nombre de questions et la durée, comment on répond, un brouillon, un mot de mise en confiance ; il ne donne aucune réponse. Pronote retire le type `description` : ce texte est donc **en tête de l'énoncé de la question 1** (40 mots au plus, séparé de la question par un filet) et, en version un peu plus longue (60 mots au plus, avec « À la fin, tu sais… »), **dans la consigne du devoir**, à coller dans Pronote (il est en tête du corrigé, dans le commentaire du fichier et dans la fiche du site). Si l'enseignant·e mélange les questions dans Pronote, seule la consigne reste en premier.
+
+Pour l'enseignant·e, Pronote ne garde que le nom du QCM (« QCM Pronote : … »), le niveau et la matière de la catégorie. Le reste (notions et programme, objectif, moment conseillé, durée, nombre et types de questions, « tout se corrige seul », barème, auteur, licence, adresse de la fiche, version et date) est dans le commentaire en tête du fichier, dans le corrigé et dans la fiche du site. Sources : champs `ouverture` et `enseignant` (modèle : `sources/nsi-terminale/nsit-arbres-revision.json`).
+
+La ligne « Objectif » du QCM des arbres n'a pas de couleur imposée (réglage `objectif_couleur`) : elle suit le thème de Pronote. Les 16 QCM publiés l'écrivent en gris `#3b3b3b`, sans fond : à revoir si Pronote a un mode sombre.
 
 ## Le code affiché
 D'après la décision de l'enseignant du 20/11/2026, le code se lit aussi imprimé en noir et blanc :

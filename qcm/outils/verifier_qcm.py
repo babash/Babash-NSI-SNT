@@ -297,9 +297,10 @@ def verifier_xml(quiz, chemin):
     if quiz.get('enseignant') and 'Pour l\'enseignant' not in brut[:3000]:
         err(quiz['id'], None, 'bloc enseignant·e absent du commentaire en tête du fichier')
     if quiz.get('ouverture'):
-        n = len([m for m in ' '.join(B.phrases_ouverture(quiz)).split() if re.search(r'\w', m)])
-        if n > 60:
-            err(quiz['id'], None, f'écran d\'ouverture de {n} mots (60 au plus)')
+        for court, plafond in ((False, 60), (True, 40)):
+            n = len([m for m in ' '.join(B.phrases_ouverture(quiz, court)).split() if re.search(r'\w', m)])
+            if n > plafond:
+                err(quiz['id'], None, f'texte d\'ouverture {"court " if court else ""}de {n} mots ({plafond} au plus)')
     verifier_balises(quiz, racine, chemin)
     qs = qs[1:]
     if quiz.get('ouverture') and B.reglage(quiz, 'ouverture_forme') == 'description':
@@ -329,7 +330,8 @@ def verifier_xml(quiz, chemin):
         if q.find('questiontext').get('format') != 'html':
             err(quiz['id'], qid, 'questiontext sans format="html"')
         qt = q.findtext('questiontext/text') or ''
-        if 'Objectif :' not in qt[:400]:
+        debut = qt.find('<hr>') + 4 if '<hr>' in qt[:1500] else 0   # après le texte d'ouverture de la question 1
+        if 'Objectif :' not in qt[debut:debut + 400]:
             err(quiz['id'], qid, 'objectif non affiché au début')
         if (src.get('code') and C.FOND_CODE not in qt):
             err(quiz['id'], qid, 'bloc de code non coloré')
@@ -460,11 +462,9 @@ def verifier_dessins(quiz, racine, qs):
             continue
         nom, arbres = image
         svg, alt, l, h = DS.svg_de(arbres)
-        plafond = 340 if len(arbres) == 1 else 540
+        plafond = 340 if len(arbres) == 1 else 460
         if l > plafond:
             err(quiz['id'], src['id'], f'dessin {nom} : {l} px de large ({plafond} au plus, pour un téléphone)')
-        elif len(arbres) > 1 and l > 460:
-            avert(quiz['id'], src['id'], f'dessin {nom} : {l} px de large : sur un téléphone, texte sous 10 px (à regarder)')
         if len(alt) < 20:
             err(quiz['id'], src['id'], 'dessin sans texte de remplacement')
         if DS.forme(quiz) == 'pronote':
@@ -473,6 +473,12 @@ def verifier_dessins(quiz, racine, qs):
                 err(quiz['id'], src['id'], f'image {nom} absente du XML ou différente du PNG')
             if '<img' in (xq.findtext('questiontext/text') or ''):
                 err(quiz['id'], src['id'], 'balise <img> dans le texte, alors que la forme est celle de Pronote')
+        elif DS.forme(quiz) in ('svg', 'html'):
+            qt = xq.findtext('questiontext/text') or ''
+            if xq.find('image_base64') is not None or DS.balise(quiz, nom, arbres) not in qt:
+                err(quiz['id'], src['id'], f'dessin {nom} absent du texte de l\'énoncé (forme {DS.forme(quiz)})')
+            if re.search(r'<(style|script)\b|\bclass=|\bid=|xlink|@font-face', qt):
+                err(quiz['id'], src['id'], 'dessin : style, script, classe, id, xlink ou police embarquée')
         if src.get('dessins'):
             k = DS.NUMEROS[lettre]
             fr = [a.get('fraction') for a in xq.findall('answer')]

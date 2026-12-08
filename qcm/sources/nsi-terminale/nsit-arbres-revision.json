@@ -31,14 +31,15 @@
  "reglages": {
   "forme_image": "pronote",
   "editeur": true,
-  "ouverture_forme": "consigne",
+  "ouverture_forme": "question1",
   "enseignant_forme": "commentaire",
   "mots_cles_tags": false,
   "retours_association": false,
-  "retours_par_valeur": false,
-  "retours_par_choix": false
+  "retours_par_valeur": true,
+  "retours_par_choix": true,
+  "objectif_couleur": false
  },
- "reglages_note": "Réglages pour Pronote (voir REGLAGES dans qcm/outils/construire_qcm.py) : ils suivent les essais d'import de qcm/essais/arbres/. Les retours par valeur fausse (q08, q18 ; q04) et par choix de liste (q20) sont écrits, et ne partent dans le XML que si l'essai 5 les montre.",
+ "reglages_note": "Réglages pour Pronote (voir REGLAGES dans qcm/outils/construire_qcm.py), d'après les essais d'import du 8/12 (qcm/essais/arbres/) : image de Pronote (essai 01) ; retours par valeur et par choix affichés (05) ; pas d'écran description (06) : l'ouverture est en tête de la question 1 et dans la consigne ; pas de <info> ni de <tags> (08). Les retours d'une association (correctfeedback…) n'ont pas été essayés : désactivés.",
  "penalite_qcm": true,
  "en_qcu": [],
  "types_a_confirmer": "q04 (réponse courte), q07 (association) et q20 (texte à trous) passent en choix unique si leur identifiant est ajouté à « en_qcu ».",
@@ -53,7 +54,7 @@
  "ouverture": {
   "nom": "[Ouverture] Avant de commencer",
   "accroche": "Où en es-tu sur les arbres ?",
-  "revise": "Ce QCM révise les arbres binaires, leurs parcours, les ABR et les fonctions récursives.",
+  "revise": "Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité.",
   "a_la_fin": "À la fin, tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé.",
   "duree_minutes": 35,
   "reponses": "tu cliques, coches ou tapes une réponse"
