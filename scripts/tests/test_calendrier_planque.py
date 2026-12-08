@@ -340,6 +340,51 @@ def appareil(m, code_prof, cap):
              "H2. « Ce n'est pas moi » : la session d'Inès est abandonnée, « Continuer en tant que Tom ? » ; Tom n'a rien reçu")
     ctx.close()
 
+    # H2b. (T299, quatrième tour) la question s'ouvre sur un fond neutre : rien d'Inès derrière, rien au clavier
+    ctx = m.contexte(390)
+    ph = m.page(ctx, "calendrier/?c=" + code)
+    entrer_ines()
+    ph.get_by_role("link", name="Aller à ma planque").last.click()
+    ph.wait_for_timeout(800)
+    _, tom2 = ouvrir_planque(m, ctx, "Tom B", page=ph)
+    ph.goto(SITE + "calendrier/?c=" + code)
+    ph.get_by_text("Relier le compte du Calendrier de Inès à la planque de Tom B").wait_for(timeout=15000)
+    derriere = ph.locator("#app").inner_text()
+    verifier("Inès" not in derriere and not ph.locator("#app .grille, #app [data-act=compte]").count() and ph.evaluate("document.getElementById('app').inert") is True,
+             f"H2b. derrière la question : ni le calendrier, ni le nom, ni « Mon code et mon compte » d'Inès ; la page est inerte ({derriere[:80]!r})")
+    for theme in ("light", "dark"):
+        for l in (320, 1440):
+            ph.set_viewport_size({"width": l, "height": 860}); ph.emulate_media(color_scheme=theme); ph.wait_for_timeout(120)
+            capture(ph, cap, f"appareil-h2b-question-{l}-{theme}")
+    ph.set_viewport_size({"width": 390, "height": 860}); ph.emulate_media(color_scheme="light")
+    vus = []
+    for _ in range(12):
+        ph.keyboard.press("Tab")
+        vus.append(ph.evaluate("document.activeElement ? (document.activeElement.textContent || document.activeElement.id || document.activeElement.tagName).trim().slice(0, 40) : ''"))
+    verifier(not any("Mon code" in x for x in vus) and ines["code_affiche"] not in texte(ph),
+             f"H2b. au clavier (Tab ×12), on n'atteint que la question ; le code d'Inès n'est nulle part ({sorted(set(vus))})")
+    ph.keyboard.press("Escape")
+    ph.get_by_text("Continuer en tant que Tom B").wait_for(timeout=15000)
+    verifier(stockage(ph) == [None, None] and T.sql(lie_ines) == "0" and ines["code_affiche"] not in texte(ph),
+             "H2b. Échap : la session d'Inès est abandonnée ; « Continuer en tant que Tom B ? » ; rien n'est relié")
+    ctx.close()
+
+    # H3. (T299, quatrième tour) un ancien code PAS relié, sans « C'est mon téléphone » : dans l'onglet seulement
+    yara = T.anon("cv_inscription", p_code_calendrier=code, p_pseudo="Yara")
+    ctx = m.contexte(390)
+    py1 = m.page(ctx, "calendrier/?c=" + code)
+    py1.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
+    py1.locator("#code").fill(yara["code_affiche"])
+    py1.get_by_role("button", name="Entrer").click()
+    py1.locator(".grille").first.wait_for(timeout=15000)
+    s3, l3 = stockage(py1)
+    py2 = m.page(ctx, "calendrier/?c=" + code)
+    py2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
+    verifier(s3 and not l3 and "Yara" not in texte(py2) and yara["code_affiche"] not in texte(py2),
+             "H3. un ancien code pas relié, sans « C'est mon téléphone » : dans l'onglet seulement ; un autre onglet n'a ni son calendrier ni son code")
+    capture(py2, cap, "appareil-h3-autre-onglet")
+    ctx.close()
+
     # I. un ancien code relié à une planque, sans « C'est mon téléphone » : dans l'onglet seulement
     pk = T.anon("commun_creer", p_pseudo="Karim", p_garde_jours=1)
     k = T.anon("cv_inscription", p_code_calendrier=code, p_pseudo="Karim")
@@ -394,6 +439,20 @@ def parcours_prof(m, nom, apres, regle, cap, base):
         verifier("Ces vacances durent 32 jours ; un calendrier en dure 30 au plus" in coupe and fin == "2027-01-09" and pg.locator("#debut").input_value() == "2026-12-11",
                  f"{nom} : les vacances de Noël proposées (11/12 au 11/01) sont avancées au 9 janvier, et la page le dit ({coupe})")
         capture(pg, cap, f"prof-{nom}-nouveau-calendrier")
+    # T299 : un calendrier trop long n'est pas envoyé (DUREE_MAX 30) ; la page dit vrai
+    pg.locator("input[data-theme]").first.check()
+    d0 = pg.locator("#debut").input_value()
+    pg.locator("#fin").fill(T.sql(f"select ('{d0}'::date + 30)::text;", base))
+    pg.locator("#fin").dispatch_event("change")
+    n0 = T.sql("select count(*) from vacances.calendriers;", base)
+    pg.get_by_role("button", name="Créer le calendrier").click()
+    pg.wait_for_timeout(600)
+    verifier("Le calendrier dure 31 jours ; il en dure 30 au plus" in pg.locator("#msg-cal").inner_text() and T.sql("select count(*) from vacances.calendriers;", base) == n0
+             and "31 jours sur 30 au plus : trop long." in pg.locator("#duree").inner_text(),
+             f"{nom} : 31 jours avec DUREE_MAX 30 : « trop long », et rien n'est envoyé")
+    pg.locator("#fin").fill(T.sql(f"select ('{d0}'::date + 13)::text;", base))
+    pg.locator("#fin").dispatch_event("change")
+    pg.locator("input[data-theme]").first.uncheck()
     for i in range(2):
         pg.locator("input[data-theme]").nth(i).check()
     pg.get_by_role("button", name="Créer le calendrier").click()
@@ -514,6 +573,14 @@ def duree_35(m35, cap):
             capture(pg, cap, f"prof-35-nouveau-calendrier-{l}-{theme}")
     pg.set_viewport_size({"width": 768, "height": 860})
     pg.emulate_media(color_scheme="light")
+    d0, f0 = pg.locator("#debut").input_value(), pg.locator("#fin").input_value()
+    pg.locator("#fin").fill(T.sql(f"select ('{d0}'::date + 35)::text;"))
+    pg.locator("#fin").dispatch_event("change")
+    pg.get_by_role("button", name="Créer le calendrier").click()
+    pg.wait_for_timeout(600)
+    verifier("Le calendrier dure 36 jours ; il en dure 35 au plus" in pg.locator("#msg-cal").inner_text(), "DUREE_MAX 35 : 36 jours ne sont pas envoyés, et la page le dit")
+    pg.locator("#fin").fill(f0)
+    pg.locator("#fin").dispatch_event("change")
     pg.get_by_role("button", name="Créer le calendrier").click()
     pg.get_by_text("Inviter les élèves").wait_for(timeout=15000)
     n = T.sql("select count(*) from vacances.cases x join vacances.calendriers c on c.id = x.calendrier_id where c.nom = 'Noël 35';")

@@ -176,6 +176,13 @@
   // une erreur à l'enregistrement : dite sous le formulaire, sans rien effacer de ce qui a été saisi
   // un seul envoi à la fois : le bouton se grise pendant l'enregistrement (pas de calendrier en double)
   function occupe(oui) { var b = document.querySelector("[data-act=creer-cal], [data-act=modifier-cal]"); if (b) { b.disabled = oui; b.textContent = oui ? "Enregistrement…" : (nouveau.cal ? "Enregistrer les changements" : "Créer le calendrier"); } }
+  // T299 : un calendrier trop long (ou des dates qui ne vont pas) n'est pas envoyé : la page le dit, et la base reste juge
+  function datesRefusees(d, f) {
+    var jours = d && f ? CV.ecart(d, f) + 1 : 0;
+    if (jours < 1) return "Les dates ne vont pas : le dernier jour suit le premier.";
+    if (jours > DUREE) return "Le calendrier dure " + jours + " jours ; il en dure " + DUREE + " au plus : avancez le dernier jour.";
+    return "";
+  }
   function erreurCal(msg) { var z = document.getElementById("msg-cal"); if (!z) return; z.innerHTML = message(msg); z.scrollIntoView({ block: "center" }); }
   function confirmerCourts() {
     var c = nouveau.courts || [];
@@ -185,6 +192,7 @@
   function creerCalendrier() {
     var nom = document.getElementById("nomc").value.trim(), d = document.getElementById("debut").value, f = document.getElementById("fin").value;
     var o = nouveau.ordre || [];
+    if (datesRefusees(d, f)) return erreurCal(datesRefusees(d, f));
     if (!o.length) return erreurCal("Cochez au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
@@ -198,6 +206,8 @@
 
   function modifierCalendrier() {
     var c = nouveau.cal, o = nouveau.ordre || [];
+    var refus = datesRefusees(document.getElementById("debut").value, document.getElementById("fin").value);
+    if (refus) return erreurCal(refus);
     if (!o.length) return erreurCal("Cochez au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
