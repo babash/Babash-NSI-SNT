@@ -11,7 +11,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 - **`0010` (le catalogue) a été collé le 8/12 à 09:19, puis `0014` (le haut à gagner) à 09:21 (heure de Mayotte)**, par l'enseignant lui-même, dans l'éditeur SQL du projet `cukahpyqkljiddmimpyi`. Comme le 24/11, ces collages ne sont **pas inscrits à l'historique des migrations** (il s'arrête toujours à `vacances_0002_index_resultats`, le 24/11).
 - **Dans la base** (lecture du 8/12, métadonnées et `count(*)`) : 148 éléments au catalogue, dont 10 trophées de la classe ; 33 hauts faits ; 10 emplacements, dont « Le haut » ; 35 fonctions `commun_` ; **aucun compte** (0 compte d'élève, 0 espace d'enseignant·e, 0 classe).
 - **Perdus** : les fichiers de `0011`, `0012`, `vacances_0003` et Alien Python `0002` à `0004`, relus en novembre, n'étaient dans aucun dépôt. Ils sont à réécrire, puis à faire relire, avant d'être montrés (détail plus bas).
-- **Le retrait de l'ancien Lagon Arena** (`ancien-projet/retrait-lagon-arena.sql`) **a été collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte)**. Son bilan est conforme. Sa vérification (A2) lui a été envoyée ; le résultat est attendu. **La remise à zéro des comptes** (`remise-a-zero-des-comptes.sql`) **n'est pas collée** (détail plus bas).
+- **Le retrait de l'ancien Lagon Arena** (`ancien-projet/retrait-lagon-arena.sql`) **a été collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte)**. Son bilan est conforme. Sa vérification en lecture (A2), collée vers 11:24, l'est aussi : 6 « ok » sur 6, et la Guilde comme au bilan (RLS active, 5 objets, 3 fonctions ouvertes à `anon`, 1 ligne). **Le retrait est terminé** : l'ancien projet ne garde que la Guilde. **La remise à zéro des comptes** (`remise-a-zero-des-comptes.sql`) **n'est pas collée** (détail plus bas).
 - **Publiés le 8/12** (T273, `main` `92ddbef`) : le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b).
 
 | Fichier collé | sha256 | md5 | Ce qu'il a fait |
@@ -25,7 +25,7 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 
 **Les fichiers relus en novembre et perdus.** Les fichiers de `0011` (les séances de QuizzNSI), `0012` (le niveau), `vacances_0003` (le Calendrier relié au compte commun) et des migrations `0002`, `0003` et `0004` d'Alien Python **n'ont jamais été versés dans un dépôt** : ils ne sont ni dans Git (aucune branche, aucun historique), ni sur le disque des sessions. Ils sont **perdus**, et **à réécrire** contre la base d'aujourd'hui, puis à faire relire par un Gardien comme des fichiers neufs. Leur relecture de novembre ne vaut plus pour rien. `0013` (les avis des élèves, T163) est sur sa branche, jamais relu.
 
-**Préparés le 8/12 (T276), relus par un Gardien en deux tours (T278 ; commentaires corrigés par T283, code inchangé). Le premier a été collé le 8/12 vers 11:10 (heure de Mayotte) : bilan conforme, A2 envoyé, résultat attendu. Le second n'est pas collé :**
+**Préparés le 8/12 (T276), relus par un Gardien en deux tours (T278 ; commentaires corrigés par T283, code inchangé). Le premier a été collé le 8/12 vers 11:10 (heure de Mayotte) : bilan conforme ; sa vérification (A2), collée vers 11:24, est conforme. Le second n'est pas collé :**
 - `ancien-projet/retrait-lagon-arena.sql` (et sa vérification) : retirer l'ancien Lagon Arena de l'ancien projet, sans toucher à la Guilde (plus bas) ;
 - `remise-a-zero-des-comptes.sql` (et sa vérification) : la remise à zéro générale des comptes, sauf Hello GO, à coller **après** la publication de l'avatar dans les applications prioritaires (plus bas). Décision du chef d'orchestre, par délégation (8/12) : ce fichier ne sera montré à l'enseignant qu'au moment de le coller, après une nouvelle relecture par un Gardien (il changera si `0011` ou `vacances_0003` ajoutent des tables).
 
@@ -101,7 +101,7 @@ On ne fait jamais d'essai sur une table de données d'élèves de la base en lig
 | `0010-catalogue.sql` (son inverse et sa vérification) | cible | `base_unique_0010_catalogue` | **En base depuis le 8/12** (collé à la main ; fichier versé tel quel par T276). Le catalogue de l'avatar, les hauts faits et leurs récompenses, les activités reconnues, « Offrir un trophée », l'archivage des classes. L'inverse (T276) est refusé dès qu'un élément a été débloqué ou un haut fait gagné, si une classe est archivée, si `0014` est là ou si une autre migration a ajouté au catalogue. La vérification compare à l'état « après 0010 » ou « après 0014 », selon ce que porte la base. |
 | `0014-haut-a-gagner.sql` (son inverse et sa vérification) | cible | `base_unique_0014_haut_a_gagner` | **En base depuis le 8/12** (collé à la main, après `0010`). Le tee-shirt noir à tête de mort, haut à gagner : un emplacement « Le haut » (genre `tenue`), l'élément `haut:tshirt_tete_de_mort` (trophée de la classe), et la vérification de l'avatar qui refuse un haut du catalogue à qui ne l'a pas. Suppose `0010`. Détail plus bas. |
 | `remise-a-zero-des-comptes.sql` (et sa vérification) | cible | (aucun : pas une migration) | **Préparé le 8/12 (T276), pas collé.** Vide tous les comptes d'élèves et d'enseignant·e·s de toutes les applications, sauf Hello GO. Irréversible. Détail plus bas. |
-| `ancien-projet/retrait-lagon-arena.sql` (et sa vérification) | **ancien projet de Lagon Arena** | (aucun) | **Préparé le 8/12 (T276) ; collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte), bilan conforme ; A2 envoyé, résultat attendu.** Retire l'ancien Lagon Arena ; la Guilde reste intacte. Irréversible. Détail plus bas. |
+| `ancien-projet/retrait-lagon-arena.sql` (et sa vérification) | **ancien projet de Lagon Arena** | (aucun) | **Préparé le 8/12 (T276) ; collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte), bilan conforme ; vérification (A2) collée vers 11:24, conforme : le retrait est terminé.** Retire l'ancien Lagon Arena ; la Guilde reste intacte. Irréversible. Détail plus bas. |
 | `2026-11-24-retour-avant-socle.sql` | cible | (aucun : pièce du 24/11) | Retrait de la version 1 du compte commun avant `0007` v2.3 (voir plus haut). Ne se relance pas : il s'arrête sans rien modifier sur la base d'aujourd'hui. |
 | `NNNN-…-inverse.sql` | le même | `…_inverse` | Le SQL inverse de chaque migration. |
 | `schema.sql` | un projet neuf | — | Le script complet du socle (0001, 0003, 0005, 0009, puis le compte commun 0007 et 0008, le catalogue 0010 et le haut à gagner 0014), pour la copie d'un·e collègue. Fabriqué par `scripts/supabase_schema.py`. |
@@ -178,7 +178,7 @@ Entre le collage de `0014` et cette publication, la page enseignant·e de `main`
 
 - **Il retire** `usage`, `select` et `update` à `anon` sur `public.pantheon_id_seq`, la séquence de la colonne d'identité du Panthéon.
 - **Rien d'autre ne change** : aucun objet `guilde_*`, aucune table, aucune fonction, aucun droit par défaut.
-- **Ce qui reste :** les droits d'`authenticated` sur cette séquence, parce que la consigne de T42 se limite à `anon` pour ce projet.
+- **Ce qui restait :** les droits d'`authenticated` sur cette séquence, parce que la consigne de T42 se limitait à `anon` pour ce projet. Depuis le retrait de l'ancien Lagon Arena (collé et vérifié le 8/12, voir plus bas), cette séquence n'existe plus : elle est partie avec la table du Panthéon.
 
 ### 0005 : Court-circuit dans le registre (12/11)
 
@@ -232,11 +232,11 @@ Le fichier dit lui-même ce qu'il fait, en dix points, en tête. En bref : les �
 - **Vérifier** : `remise-a-zero-des-comptes-verification.sql` (lecture) : chaque table vidée à 0, les autres à comparer au bilan ; il rappelle les nombres du 8/12.
 - **Quand le montrer** (décision du chef d'orchestre, par délégation, 8/12) : ce fichier n'est montré à l'enseignant qu'au moment de le coller, après une nouvelle relecture par un Gardien ; d'ici là, il changera si `0011` ou `vacances_0003` ajoutent des tables.
 
-### Le retrait de l'ancien Lagon Arena (préparé le 8/12, T276 ; collé le 8/12)
+### Le retrait de l'ancien Lagon Arena (préparé le 8/12, T276 ; collé et vérifié le 8/12)
 
 `ancien-projet/retrait-lagon-arena.sql`, à coller par l'enseignant dans l'éditeur SQL de **l'ancien projet** (« Lagon Arena », `gkyvaugipddjqjvvpopw`), jamais dans la base unique (le fichier le refuse). Demande de l'enseignant du 8/12 : « Guilde sert, mais plus Lagon Arena sur cette base. » **Irréversible.**
 
-**Collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte). Le bilan est conforme. A2 a été envoyé, le résultat est attendu.**
+**Collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte). Le bilan est conforme. La vérification (A2), collée vers 11:24, l'est aussi : 6 « ok » sur 6 ; la Guilde comme au bilan (RLS active, 5 objets, 3 fonctions ouvertes à `anon`, 1 ligne). Le retrait est terminé : l'ancien projet ne garde que la Guilde.**
 
 - **Il retire** les 9 tables de l'ancien jeu (`salles`, `salles_secret`, `joueurs`, `joueurs_secret`, `tortues`, `scores`, `compteurs`, `pantheon`, `admin_secret`), avec leurs index, contraintes, règles d'accès, droits et la séquence du Panthéon (aucune n'est dans la publication du temps réel : lu le 8/12), et toutes les fonctions qui portent l'un des 32 noms de l'ancien jeu (liste tirée du dépôt `lagon-arena` : `supabase.sql` jusqu'au commit `8c6ed83`, et `lagon_0001`).
 - **Ce qui est perdu** (lu le 8/12 par `count(*)` dans l'ancien projet, sans aucune valeur) : l'historique des salles de l'ancien jeu, soit 7 salles, 70 joueur·euse·s, 67 programmes de tortues et 110 scores (et leurs secrets) ; l'ancien Panthéon, 4 entrées, que l'enseignant a choisi de ne pas reprendre (« On repart avec un panthéon de 0 », 19/11 ; lu le 8/12 : `lagon.pantheon` compte 0 ligne dans la base unique) ; les anciens compteurs de l'accueil, déjà recopiés le 19/11 (lu le 8/12 : `lagon.compteurs` compte 4 lignes dans la base unique, que la remise à zéro effacera ensuite). **Aucun mot de passe n'est perdu** : `admin_secret` est vide (0 ligne), l'ancien projet n'en a jamais eu.

@@ -248,8 +248,9 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   20 novembre 2026, qui n'est plus à coller. Le bilan est conforme. Le même jour, un Gardien a
   contrôlé en lecture les métadonnées de l'ancien projet : il ne reste plus aucun objet de
   l'ancien jeu, la Guilde est identique (définitions, codes, droits, RLS), et les conseillers ne
-  signalent rien de nouveau. La vérification en lecture du retrait est envoyée à l'enseignant ;
-  son résultat est attendu. Le dossier `supabase/` du site garde les migrations qui ne
+  signalent rien de nouveau. La vérification en lecture du retrait, collée par l'enseignant le même jour
+  vers 11:24, est conforme (6 « ok » sur 6, la Guilde comme au bilan) : le retrait est terminé,
+  et l'ancien projet ne garde que la Guilde. Le dossier `supabase/` du site garde les migrations qui ne
   relèvent d'aucune application, chacune appliquée après l'accord de l'enseignant sur le SQL :
   `0001` à `0004` (n° 2 du plan de la base unique) le 11 novembre 2026, et `0005` le
   13 novembre 2026 :
@@ -354,7 +355,7 @@ novembre, mais n'ont jamais été versés dans un dépôt : ils sont **perdus** 
 réécrire contre la base d'aujourd'hui, puis les faire relire par un Gardien avant de les montrer.
 `0013` (les retours des élèves, T163) est sur sa branche, jamais relu.
 
-Le retrait de l'ancien Lagon Arena est collé (voir plus haut). La remise à zéro des comptes,
+Le retrait de l'ancien Lagon Arena est collé et vérifié (voir plus haut). La remise à zéro des comptes,
 relue par un Gardien (T278), n'est **pas collée** :
 - `supabase/remise-a-zero-des-comptes.sql`, décidée par
   l'enseignant le 8 décembre 2026, pour après la publication de l'avatar dans les applications.
