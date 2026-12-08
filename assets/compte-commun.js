@@ -1380,7 +1380,20 @@
      5. au retour, relire le compte (CompteCommun.qui(), puis reprendre()) : la page se recharge. */
 
   /* Les clés qui ne passent jamais dans une adresse de retour (rien de personnel : CLAUDE.md, vie privée) */
-  var CLES_INTERDITES = /(^|[?&#])(code|code_prof|jeton|token|cle|pseudo|retour|access_token|refresh_token)=/i;
+  var NOMS_INTERDITS = ['code', 'code_prof', 'jeton', 'token', 'cle', 'pseudo', 'retour', 'access_token', 'refresh_token'];
+  var CLES_INTERDITES = new RegExp('(^|[?&#])(' + NOMS_INTERDITS.join('|') + ')=', 'i');
+  /* Suite S6 de T285 : les mêmes clés, une fois décodées comme les lit une page (URLSearchParams :
+     ?%63ode=…, ?CODE=…, ?%20code=…, ?code (sans valeur) sont refusés), dans la requête et dans le fragment */
+  function cleInterditeDecodee(partie) {
+    var p;
+    try { p = new URLSearchParams(String(partie || '').replace(/^[?#]/, '')); } catch (e) { return true; }
+    var interdite = false;
+    p.forEach(function (v, k) {
+      var n = String(k).trim().toLowerCase().replace(/\[\]$/, '');
+      if (NOMS_INTERDITS.indexOf(n) >= 0) interdite = true;
+    });
+    return interdite;
+  }
   var CARACTERES_INTERDITS = new RegExp('[' + car(0) + '-' + car(32) + car(127) + '-' + car(159) + '\\\\<>"\'`]');
 
   /* L'adresse de retour (?retour=… de la planque), vérifiée ; sinon null, sans erreur.
@@ -1395,6 +1408,7 @@
     if (u.href !== valeur) return null;
     if (u.protocol !== 'https:' || u.host !== 'babash.github.io' || u.username || u.password || u.port) return null;
     if (CLES_INTERDITES.test(u.search) || CLES_INTERDITES.test(u.hash)) return null;
+    if (cleInterditeDecodee(u.search) || cleInterditeDecodee(u.hash)) return null;
     var app = APPLICATIONS_RELIEES.filter(function (a) { return u.href.indexOf(a.adresse) === 0; })[0];
     if (!app) return null;
     var page = u.pathname.slice(new URL(app.adresse).pathname.length);

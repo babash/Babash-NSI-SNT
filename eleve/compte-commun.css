@@ -139,6 +139,7 @@
 }
 .cc-code-moyen { font-size: 1.25rem; }
 .cc-ton-code { border-width: 2px; border-color: var(--accent); }
+.cc-ton-code .cc-actions + .cc-form { margin-top: 1.1rem; }   /* « Imprimer la carte » ne touche plus l'étiquette des 3 chiffres */
 .cc-masque .cc-masquable { filter: blur(6px); user-select: none; }
 .cc-essais { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .3rem; }
 .cc-essai { border-style: dashed; }
@@ -321,7 +322,7 @@
 /* ── Revenir à l'application d'où l'on vient (T281) ──
    Au-dessus de main, pour survivre aux étapes de la planque ; trait fin, fond de panneau, aucun aplat sombre. */
 .cc-retour { margin-top: 1rem; padding: .7rem 1rem .8rem; border: 2px solid var(--accent); background: var(--panel); }
-.cc-retour[hidden] { display: none; }
+.cc-retour[hidden], .cc-retour:empty { display: none; }   /* né caché, affiché seulement rempli (suite S1 de T285) */
 .cc-retour p { margin: 0; max-width: 46em; }
 .cc-retour .cc-actions { margin-top: .55rem; }
 .cc-retour-lien { max-width: 100%; overflow-wrap: anywhere; }
