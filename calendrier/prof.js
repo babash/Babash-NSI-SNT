@@ -316,8 +316,8 @@
     v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc(e.pseudo) + '"><h2>' + esc(e.pseudo) + "</h2>" +
       (e.code_affiche ? '<p>Code : <span class="mono">' + esc(e.code_affiche) + "</span></p>" : "<p>Cet·te élève est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier.</p>") +
       '<div class="pile"><button class="btn large" data-act="nouveau-code" data-id="' + esc(id) + '">Nouveau code (code perdu ou divulgué)</button>' +
-      (!e.code_affiche ? '<p class="doux">Si sa planque existe encore, ce code l\'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement.</p>'
-        : RELIE ? '<p class="doux">Si ce code est relié à sa planque, le nouveau l\'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement.</p>' : "") +
+      (!e.code_affiche ? '<p class="doux">Ce code s\'entre à l\'entrée de sa planque : il ouvre sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donnez-le à cet·te élève seulement.</p>'
+        : RELIE ? '<p class="doux">Si son code est relié à sa planque, le nouveau s\'entre à l\'entrée de sa planque et l\'ouvre (avatar, crédits, classes), puis le Calendrier ; sinon, il s\'entre dans le Calendrier. Donnez-le à cet·te élève seulement.</p>' : "") +
       '<button class="btn large" data-act="renommer" data-id="' + esc(id) + '">Renommer</button><button class="btn large" data-act="retirer" data-id="' + esc(id) + '">Retirer de ce calendrier…</button>' +
       '<button class="btn large" data-act="fermer">Fermer</button></div><div id="msg-eleve"></div></div>';
     document.body.appendChild(v);
@@ -329,11 +329,11 @@
     if (a === "nouveau-code") {
       // T298 : un code du Calendrier d'un·e élève relié·e à sa planque ouvre aussi sa planque (risque accepté le 8/12, et dit)
       var question = !e.code_affiche
-        ? "Donner un code du Calendrier à " + e.pseudo + " ? Si sa planque existe encore, ce code l'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement. Les résultats restent."
-        : "Donner un nouveau code à " + e.pseudo + " ? L'ancien ne marchera plus ; les résultats restent." + (RELIE ? " Si ce code est relié à sa planque, le nouveau l'ouvrira aussi : donnez-le à cet·te élève seulement." : "");
+        ? "Donner un code du Calendrier à " + e.pseudo + " ? Ce code s'entrera à l'entrée de sa planque : il ouvrira sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donnez-le à cet·te élève seulement. Les résultats restent."
+        : "Donner un nouveau code à " + e.pseudo + " ? L'ancien ne marchera plus ; les résultats restent." + (RELIE ? " Si son code est relié à sa planque, le nouveau s'entrera à l'entrée de sa planque et l'ouvrira : donnez-le à cet·te élève seulement." : "");
       if (!window.confirm(question)) return;
       var planque = !e.code_affiche;
-      return CV.rpc("cv_prof_nouveau_code_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id }).then(function (r) { fin(r, "Nouveau code : " + r.code_affiche + (planque ? ". Si sa planque existe encore, il l'ouvre aussi." : "")); });
+      return CV.rpc("cv_prof_nouveau_code_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id }).then(function (r) { fin(r, "Nouveau code : " + r.code_affiche + (planque ? ". Il s'entre à l'entrée de sa planque." : "")); });
     }
     if (a === "renommer") {
       var p = window.prompt("Nouveau prénom ou pseudo (jamais de nom de famille) :", e.pseudo); if (!p) return;

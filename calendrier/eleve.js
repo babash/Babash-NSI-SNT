@@ -29,7 +29,8 @@
    - I5. Sans « C'est mon téléphone », toute session (planque ou code) vit dans l'onglet seulement, un jour au plus.
    Où ils sont tenus : sessionAccordee() est le SEUL endroit qui décide (I1, I4) ; afficher(), ouvrirFeuille(),
    jouer(), calendrier(), compte() et reverifier() le consultent avant tout rendu, et abandonnent la session sinon ;
-   codeAffichable() est le SEUL endroit qui donne un code à afficher (I2) ; demarrer() consomme l'intention (I3) ;
+   codeAffichable() est le SEUL endroit qui donne un code à afficher (I2), et seulement sur une réponse fraîche de la
+   base (avecCodeVerifie : cv_reprise juste avant ; relié ou injoignable : pas de code) ; l'attente n'a aucun bouton ; demarrer() consomme l'intention (I3) ;
    garderSession() choisit l'onglet ou le navigateur (I5). Table des états : calendrier/supabase/LISEZMOI.md.
    Essai : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons). */
 (function () {
@@ -168,10 +169,26 @@
   }
   // LE SEUL ENDROIT qui donne un code du Calendrier à afficher (I2) : jamais celui d'un compte relié à une planque,
   // jamais celui d'une session qui n'est pas accordée à la personne présente
-  function codeAffichable() {
+  function codeAffichable(rep) {
     if (!session || !session.code) return null;
-    if (BRANCHE && (session.planque || session.relie || !sessionAccordee())) return null;
+    if (!BRANCHE) return session.code;
+    // I2 par construction : seulement sur une réponse fraîche de la base qui dit « pas relié » (jamais sur la foi
+    // d'un drapeau gardé, qui peut dater : le compte a pu être relié depuis, dans un autre onglet)
+    if (!rep || !rep.ok || rep.relie !== false || session.planque || session.relie || !sessionAccordee()) return null;
     return session.code;
+  }
+  // I2 : avant de montrer un code, demander à la base si ce compte est relié ; relié : I1 (abandon) ; base injoignable :
+  // pas de code. suite(code) reçoit le code à montrer, ou null.
+  function avecCodeVerifie(suite) {
+    if (!BRANCHE) return suite(session.code);
+    var s0 = session;
+    CV.rpc("cv_reprise", { p_jeton: s0.jeton }).then(function (r) {
+      if (session !== s0) return;
+      if (!r.ok && !r.reseau) { fermer(); fermerSession(); return demarrer(); }
+      if (r.ok) { session.relie = !!r.relie; ecrireSession(); }
+      if (!sessionAccordee()) { questionRelier = false; fermer(); abandonner(); return demarrer(); }
+      suite(codeAffichable(r));
+    });
   }
   // T299 : l'intention de relier est notée quand l'élève touche « Aller à ma planque » dans la fenêtre « Relier » ;
   // elle vaut pour cette session du Calendrier seulement (son propriétaire et l'empreinte de son jeton), dans cet
@@ -199,6 +216,14 @@
   }
   // au retour sur la page (onglet remis au premier plan, retour arrière, planque changée dans un autre onglet)
   function reverifier() {
+    // I1, I2 : un ancien code non relié a pu être relié dans un autre onglet : la base le dit, la session suit I1
+    if (BRANCHE && session && !sansCompte && !questionRelier && !session.planque && !session.relie && sessionAccordee()) {
+      var s0 = session;
+      CV.rpc("cv_reprise", { p_jeton: s0.jeton }).then(function (r) {
+        if (session !== s0 || !r.ok || !r.relie) return;
+        session.relie = true; ecrireSession(); fermer(); abandonner(); demarrer();
+      });
+    }
     if (questionRelier && session && !CC.qui()) { questionRelier = false; fermer(); abandonner(); return demarrer(); }
     if (!session || sansCompte || sessionAccordee()) return;
     fermer(); abandonner(); demarrer();
@@ -237,6 +262,7 @@
         retirerAttente(r0);
         if (r.ok && r.etat && r0.calendrier === calId) etatCal = r.etat;
         if (r.ok && r.gains) noterGains(r.gains);
+        if (BRANCHE && r.ok && r.gains && session && !session.relie) { session.relie = true; ecrireSession(); }
         return envoyer().then(function (x) { return x || r; });
       }
       if (/session a expiré/.test(r.message || "")) { planqueFermee = !!(session && (session.planque || session.relie)); fermerSession(); }
@@ -277,7 +303,9 @@
     return '<header class="haut"><div class="titre"><h1>Calendrier des vacances</h1><small></small></div>' +
       '<button class="icone" data-act="theme" aria-label="Changer l\'affichage clair ou obscur">' + CV.ICONE_THEME + "</button></header>";
   }
-  function attendre(msg) { afficher("attente", bandeau() + '<p class="doux" role="status">' + esc(msg || "Un instant…") + "</p>"); }
+  // I4 : avec le réglage, l'attente n'a aucun bouton (ni « Mon code et mon compte ») : rien n'est cliquable avant la
+  // décision de sessionAccordee() ; sans le réglage, comme avant
+  function attendre(msg) { afficher("attente", (BRANCHE ? bandeauNeutre() : bandeau()) + '<p class="doux" role="status">' + esc(msg || "Un instant…") + "</p>"); }
   function erreur(msg, retour) {
     afficher("erreur", bandeau() + '<div class="message ko" role="alert">' + esc(msg) + '</div><div class="pile"><button class="btn large" data-act="' + (retour || "demarrer") + '">Réessayer</button></div>');
   }
@@ -426,7 +454,11 @@
     });
   }
   function ecranCode(msg) {
-    afficher("code", bandeau() + '<section class="carte"><h2>Voici ton code, ' + esc(session.pseudo) + '</h2><div class="grand-code" aria-label="Ton code">' + esc(codeAffichable() || "") + "</div>" +
+    if (BRANCHE) attendre();
+    avecCodeVerifie(function (code) { ecranCodeVu(msg, code); });
+  }
+  function ecranCodeVu(msg, code) {
+    afficher("code", bandeau() + '<section class="carte"><h2>Voici ton code, ' + esc(session.pseudo) + '</h2><div class="grand-code" aria-label="Ton code">' + esc(code || "") + "</div>" +
       "<p>Note-le dans ton cahier. Il suffit pour revenir, depuis n'importe quel téléphone ou ordinateur. Garde-le pour toi.</p>" +
       '<label for="chiffres">Pour vérifier, tape les 3 chiffres de ton code</label><input type="text" id="chiffres" inputmode="numeric" maxlength="4" autocomplete="off">' +
       '<div class="message ko" role="alert">' + esc(msg || "") + '</div><div class="pile"><button class="btn plein large" data-act="note">Je l\'ai noté</button></div></section>');
@@ -451,7 +483,7 @@
       if (BRANCHE && r.relie) {
         // I1 : un code relié à une planque n'ouvre pas de session ici : on entre par sa planque
         CV.rpc("cv_deconnexion", { p_jeton: r.jeton });
-        var m = "Ce code du Calendrier est relié à une planque : entre avec le code de ta planque.";
+        var m = "Ce code du Calendrier est relié à une planque : entre par ta planque, avec le code de ta planque ou avec ce code.";
         return CC.qui() ? ecranContinuer(m) : afficher("connexion", bandeau() + '<div class="message info" role="status">' + esc(m) + "</div>" + cartePlanque());
       }
       garderSession(r, garder); garde(cleEleve("note"), null); calId = repris(cleEleve("calendrier"), null);
@@ -732,7 +764,11 @@
         '<button class="btn large" data-act="effacer">Effacer mes données du Calendrier</button></div>' +
         '<p class="doux">« Effacer mes données du Calendrier » efface tes calendriers et tes résultats ici. Ta planque (avatar, crédits, hauts faits) reste : elle s\'efface dans ta planque.</p>', "Mon compte");
     }
-    ouvrirFeuille("<h2>" + esc(session.pseudo) + '</h2><p>Ton code :</p><div class="grand-code">' + esc(codeAffichable() || "") + '</div><p class="doux">Garde-le pour toi. Avec lui, tu reviens depuis n\'importe quel appareil.</p>' +
+    avecCodeVerifie(function (code) { compteCode(code, n); });
+  }
+  function compteCode(code, n) {
+    ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2>" + (code ? '<p>Ton code :</p><div class="grand-code">' + esc(code) + '</div><p class="doux">Garde-le pour toi. Avec lui, tu reviens depuis n\'importe quel appareil.</p>'
+      : '<p class="message info">Ton code ne s\'affiche pas pour l\'instant (pas de réseau) : réessaie dans un moment.</p>') +
       (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
       (BRANCHE ? '<div class="pile"><button class="btn large" data-act="relier">Relier à ma planque</button></div>' : "") +
       '<div class="pile"><button class="btn large" data-act="changer">Changer de calendrier</button><button class="btn large" data-act="pas-moi">Ce n\'est pas moi (quitter sur cet appareil)</button>' +

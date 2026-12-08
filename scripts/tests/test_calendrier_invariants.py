@@ -88,6 +88,113 @@ def poser(pg, cle_planque, planque, cle_session, sess, intention):
     }""", [cle_planque, planque, cle_session, sess, intention])
 
 
+RETARD = """(() => { const f = window.fetch; window.fetch = function (u, o) {
+  if (String(u).indexOf('/rpc/cv_reprise') >= 0) return new Promise(r => setTimeout(r, 3000)).then(() => f(u, o));
+  return f(u, o); }; })();"""
+
+
+def entrer_code(pg, code_cal, code):
+    pg.goto(W.SITE + "calendrier/?c=" + code_cal)
+    pg.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
+    pg.locator("#code").fill(code)
+    pg.get_by_role("button", name="Entrer").click()
+    pg.locator(".grille").first.wait_for(timeout=15000)
+
+
+def dynamiques(m, code_cal, cap):
+    """Les états qui changent pendant que la page est ouverte (cinquième tour du Gardien : chemins A et A')."""
+    jour = T.sql("select vacances.jour();")
+    cal = T.sql(f"select id from vacances.calendriers where code = '{code_cal}';")
+
+    # A : la page reste ouverte sur un ancien code ; le compte est relié ailleurs (le code tapé à l'entrée de la planque)
+    for declencheur in ("clic", "premier-plan"):
+        T.sql("delete from commun.essais;")
+        r = T.anon("cv_inscription", p_code_calendrier=code_cal, p_pseudo="Ines" + declencheur[:3])
+        ctx = m.contexte(390)
+        pt = m.page(ctx, "calendrier/")
+        entrer_code(pt, code_cal, r["code_affiche"])
+        jeton_page = json.loads(pt.evaluate("sessionStorage.getItem('cv:session')"))["jeton"]
+        pu = m.page(ctx, "eleve/")
+        e = T.anon("commun_entrer", p_code=r["code_affiche"], p_garde_jours=1)
+        verifier(e.get("ok"), f"A ({declencheur}) : préparation : le code tapé à l'entrée de la planque la crée, reliée")
+        pu.close()
+        if declencheur == "premier-plan":
+            pt.bring_to_front()
+            pt.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            pt.wait_for_timeout(1500)
+        else:
+            pt.get_by_role("button", name="Mon code et mon compte").click()
+            pt.wait_for_timeout(1500)
+        corps = W.texte(pt)
+        verifier(r["code_affiche"] not in corps and not pt.locator("#app .grille").count() and W.stockage(pt) == [None, None]
+                 and not T.anon("cv_reprise", p_jeton=jeton_page)["ok"],
+                 f"A ({declencheur}) : la page restée ouverte apprend de la base que le code est relié : pas de code, session abandonnée (I1, I2)")
+        ctx.close()
+
+    # A' : le compte est relié ailleurs, puis la page est rechargée ; pendant l'attente de la base, rien n'est cliquable
+    T.sql("delete from commun.essais;")
+    r = T.anon("cv_inscription", p_code_calendrier=code_cal, p_pseudo="Inesatt")
+    ctx = m.contexte(390)
+    pt = m.page(ctx, "calendrier/")
+    entrer_code(pt, code_cal, r["code_affiche"])
+    T.anon("commun_entrer", p_code=r["code_affiche"], p_garde_jours=1)
+    pt.add_init_script(RETARD)
+    pt.reload()
+    pt.get_by_text("Je retrouve ton calendrier").wait_for(timeout=15000)
+    boutons = pt.locator("#app [data-act]:not([data-act=theme])").count()
+    if cap:
+        pt.screenshot(path=os.path.join(cap, "inv-attente.png"), full_page=True)
+    pt.wait_for_timeout(4500)
+    verifier(boutons == 0 and r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille").count(),
+             f"A' : pendant l'attente de la base, aucun bouton hors du thème ({boutons}) ; ensuite, ni code ni calendrier (I1, I2, I4)")
+    ctx.close()
+
+    # Une partie en cours, quand la planque se ferme dans un autre onglet (« C'est mon téléphone »)
+    T.sql("delete from commun.essais;")
+    A = T.anon("commun_creer", p_pseudo="Pia", p_garde_jours=30)
+    ctx = m.contexte(390)
+    pt = m.page(ctx, "eleve/")
+    pt.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Pia', appareil: true }))", [A["jeton"]])
+    pt.goto(W.SITE + "calendrier/?c=" + code_cal)
+    pt.get_by_role("button", name="Oui, c'est moi").click()
+    pt.locator(".grille").first.wait_for(timeout=15000)
+    jeton_cal = json.loads(pt.evaluate("localStorage.getItem('cv:session')"))["jeton"]
+    pt.locator(".a-faire [data-act=case]").first.click()
+    pt.locator("[data-act=jouer][data-niv='1']").click()
+    pt.locator("#jeu").wait_for(timeout=15000)
+    pu = m.page(ctx, "eleve/")
+    pu.evaluate("localStorage.removeItem('compte-commun:session')")
+    pt.wait_for_timeout(1500)
+    verifier(not pt.locator("#jeu").count() and not pt.locator("#app .grille").count() and not T.anon("cv_reprise", p_jeton=jeton_cal)["ok"],
+             "partie en cours, la planque se ferme dans un autre onglet : la partie s'arrête, la session est abandonnée (I1)")
+    # les événements entre onglets : une autre planque s'ouvre dans le navigateur
+    B = T.anon("commun_creer", p_pseudo="Bao", p_garde_jours=30)
+    pu.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Pia', appareil: true }))", [A["jeton"]])
+    pt.goto(W.SITE + "calendrier/?c=" + code_cal)
+    pt.get_by_role("button", name="Oui, c'est moi").click()
+    pt.locator(".grille").first.wait_for(timeout=15000)
+    pu.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Bao', appareil: true }))", [B["jeton"]])
+    pt.get_by_text("Continuer en tant que Bao").wait_for(timeout=15000)
+    verifier("Pia" not in pt.locator("#app").inner_text(), "une autre planque s'ouvre dans un autre onglet : la page ouverte quitte le calendrier de Pia, « Continuer en tant que Bao ? » (I1)")
+    ctx.close()
+
+    # Des gains reçus en jouant : le compte a été relié ailleurs ; la page l'apprend et suit I1
+    T.sql("delete from commun.essais;")
+    r = T.anon("cv_inscription", p_code_calendrier=code_cal, p_pseudo="Inesgain")
+    ctx = m.contexte(390)
+    pt = m.page(ctx, "calendrier/")
+    entrer_code(pt, code_cal, r["code_affiche"])
+    P = T.anon("commun_creer", p_pseudo="Planque gain", p_garde_jours=1)
+    T.anon("cv_relier_planque", p_jeton=P["jeton"], p_jeton_calendrier=r["jeton"])
+    pt.locator(".a-faire [data-act=case]").first.click()
+    pt.locator("[data-act=jouer][data-niv='1']").click()
+    W.jouer_case(pt)
+    pt.wait_for_timeout(2500)
+    verifier(r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille").count() and W.stockage(pt) == [None, None],
+             "une case jouée crédite une planque (le compte a été relié ailleurs) : la page suit I1, sans code")
+    ctx.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--psql", required=True)
@@ -230,8 +337,9 @@ def main():
             pg.get_by_role("button", name="Entrer").click()
             pg.get_by_text("Ce code du Calendrier est relié à une planque").wait_for(timeout=15000)
             verifier(W.stockage(pg) == [None, None] and not pg.locator("#app .grille").count(),
-                     f"I1 : un code relié tapé dans le Calendrier ({'avec' if garder else 'sans'} « C'est mon téléphone ») n'ouvre pas de session : « entre avec le code de ta planque »")
+                     f"I1 : un code relié tapé dans le Calendrier ({'avec' if garder else 'sans'} « C'est mon téléphone ») n'ouvre pas de session : « entre par ta planque, avec le code de ta planque ou avec ce code »")
             ctx.close()
+        dynamiques(m, code_cal, a.captures)
         nav.close()
         verifier(not m.erreurs, f"aucune erreur JavaScript ({m.erreurs[:3]})")
     print(f"\n{len(combos)} combinaisons parcourues.")

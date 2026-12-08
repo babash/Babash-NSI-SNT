@@ -396,7 +396,7 @@ def appareil(m, code_prof, cap):
     pk1.get_by_role("button", name="Entrer").click()
     pk1.get_by_text("Ce code du Calendrier est relié à une planque").wait_for(timeout=15000)
     verifier(stockage(pk1) == [None, None] and k["code_affiche"] not in texte(pk1) and not pk1.locator(".grille").count(),
-             "I. (invariant I1) un ancien code relié tapé dans le Calendrier n'ouvre pas de session : « entre avec le code de ta planque »")
+             "I. (invariant I1) un ancien code relié tapé dans le Calendrier n'ouvre pas de session : « entre par ta planque, avec le code de ta planque ou avec ce code »")
     pk2 = m.page(ctx, "calendrier/?c=" + code)
     pk2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
     verifier("Karim" not in texte(pk2), "I. un autre onglet : rien de Karim")
@@ -498,12 +498,12 @@ def parcours_prof(m, nom, apres, regle, cap, base):
     # « Nouveau code » pour l'ancien code
     pg.locator("tbody tr", has_text="Anis").locator("[data-act=eleve]").click()
     f = pg.locator(".feuille").inner_text()
-    verifier(("Si ce code est relié à sa planque" in f) == regle, f"{nom} : « gérer » un ancien code {'dit' if regle else 'ne dit pas'} que le nouveau code ouvrira la planque s'il est relié")
+    verifier(("Si son code est relié à sa planque, le nouveau s'entre à l'entrée de sa planque" in f) == regle, f"{nom} : « gérer » un ancien code {'dit' if regle else 'ne dit pas'} que le nouveau code ouvrira la planque s'il est relié")
     capture(pg, cap, f"prof-{nom}-gerer-ancien-code")
     pg.get_by_role("button", name="Nouveau code (code perdu ou divulgué)").click()
     pg.locator("#msg-eleve .message.ok").wait_for(timeout=15000)
     q = dialogues[-1]
-    verifier(q.startswith("Donner un nouveau code à Anis ? L'ancien ne marchera plus ; les résultats restent.") and (("ouvrira aussi" in q) == regle),
+    verifier(q.startswith("Donner un nouveau code à Anis ? L'ancien ne marchera plus ; les résultats restent.") and (("s'entrera à l'entrée de sa planque" in q) == regle),
              f"{nom} : la question de « Nouveau code » (ancien code) : {q[:140]}")
     nouveau = pg.locator("#msg-eleve .message.ok").inner_text().split(":")[-1].strip()
     verifier(T.anon_base(base, "cv_connexion", p_code=nouveau)["ok"] and not T.anon_base(base, "cv_connexion", p_code=anis["code_affiche"])["ok"],
@@ -512,18 +512,18 @@ def parcours_prof(m, nom, apres, regle, cap, base):
     if apres:
         pg.locator("tbody tr", has_text="Léa").first.locator("[data-act=eleve]").click()
         f = pg.locator(".feuille").inner_text()
-        verifier("est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier" in f and "Si sa planque existe encore, ce code l'ouvrira aussi" in f,
+        verifier("est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier" in f and "Ce code s'entre à l'entrée de sa planque : il ouvre sa planque" in f,
                  f"{nom} : « gérer » un compte né de la planque le dit : si sa planque existe encore, un code donné l'ouvrira aussi")
         capture(pg, cap, f"prof-{nom}-gerer-planque")
         pg.get_by_role("button", name="Nouveau code (code perdu ou divulgué)").click()
         pg.locator("#msg-eleve .message.ok").wait_for(timeout=15000)
         q = dialogues[-1]
-        verifier("Si sa planque existe encore, ce code l'ouvrira aussi" in q and "marche toujours" not in q, f"{nom} : la question le dit aussi : {q[:120]}")
+        verifier("Ce code s'entrera à l'entrée de sa planque : il ouvrira sa planque" in q and "marche toujours" not in q, f"{nom} : la question le dit aussi : {q[:120]}")
         m_ok = pg.locator("#msg-eleve .message.ok").inner_text()
         nouveau = m_ok.split(":")[-1].split(".")[0].strip()
         r = T.anon("commun_entrer", p_code=nouveau, p_garde_jours=1)
         compte_lea = T.sql(f"select compte_id from commun.sessions where jeton = '{la['jeton']}';")
-        verifier("Si sa planque existe encore, il l'ouvre aussi." in m_ok and r.get("ok")
+        verifier("Il s'entre à l'entrée de sa planque." in m_ok and r.get("ok")
                  and T.sql(f"select compte_id from commun.sessions where jeton = '{r['jeton']}';") == compte_lea,
                  f"{nom} : vrai : ce code ouvre la planque de Léa, ce compte-là (risque accepté le 8/12, et dit)")
         capture(pg, cap, f"prof-{nom}-nouveau-code-planque")
@@ -531,14 +531,14 @@ def parcours_prof(m, nom, apres, regle, cap, base):
         # Lou (T299) : née de la planque, puis sa planque effacée (sans « partout ») : la page dit vrai aussi
         pg.locator("tbody tr", has_text="Lou").first.locator("[data-act=eleve]").click()
         f = pg.locator(".feuille").inner_text()
-        verifier("Si sa planque existe encore" in f and "entre avec le code de sa planque" not in f,
+        verifier("une nouvelle, si la sienne a été effacée" in f and "entre avec le code de sa planque" not in f,
                  f"{nom} : Lou, planque effacée : « gérer » dit vrai (au conditionnel)")
         pg.get_by_role("button", name="Nouveau code (code perdu ou divulgué)").click()
         pg.locator("#msg-eleve .message.ok").wait_for(timeout=15000)
         q = dialogues[-1]; m_ok = pg.locator("#msg-eleve .message.ok").inner_text()
         nouveau = m_ok.split(":")[-1].split(".")[0].strip()
         r = T.anon("commun_entrer", p_code=nouveau, p_garde_jours=1)
-        verifier("Si sa planque existe encore" in q and "Si sa planque existe encore, il l'ouvre aussi." in m_ok and r.get("ok")
+        verifier("une nouvelle, si la sienne a été effacée" in q and "Il s'entre à l'entrée de sa planque." in m_ok and r.get("ok")
                  and T.sql(f"select compte_id from commun.sessions where jeton = '{r['jeton']}';") != compte_lou,
                  f"{nom} : Lou : le nouveau code ouvre une planque nouvelle, et la page ne dit pas le contraire")
         capture(pg, cap, f"prof-{nom}-gerer-lou")
