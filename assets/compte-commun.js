@@ -950,7 +950,8 @@
     var url = cc.url || '', cle = cc.cle_publique || '';
     reglage = { en_ligne: false, probleme: null, niveau: r.COMPTE_COMMUN_NIVEAU === true || r.niveau === true,
       catalogue: r.COMPTE_COMMUN_CATALOGUE === true || r.catalogue === true,
-      applications: r.COMPTE_COMMUN_APPLICATIONS === true || r.applications === true };
+      applications: r.COMPTE_COMMUN_APPLICATIONS === true || r.applications === true,
+      code_dans: (Array.isArray(r.COMPTE_COMMUN_CODE_DANS) ? r.COMPTE_COMMUN_CODE_DANS : []).filter(function (x) { return typeof x === 'string'; }) };
     if (!enLigne) { impl = implementationDemo(); return mode(); }
     if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url) || !cle) {
       reglage.probleme = 'COMPTE_COMMUN_EN_LIGNE vaut true, mais l\'adresse du projet (compte_commun.url) ou sa clé publique '
@@ -1340,6 +1341,84 @@
   }
 
   /* ═════════════════════════════════════════════════════════════
+     Les applications reliées à « Ma planque » (T281, décisions du 8/12 :
+     le code se crée et l'avatar se règle dans la planque seulement ;
+     les applications y envoient l'élève et en reviennent).
+
+     LA liste, la seule : à étendre ici, une ligne par application,
+     quand elle envoie vers la planque. Chacune :
+     - id : son identifiant dans le compte commun (commun.applications) ;
+     - nom : son nom affiché (« Revenir à QuizzNSI ») ;
+     - adresse : le début de toute adresse de retour permise, toujours
+       https://babash.github.io/<dépôt>/ (avec la barre finale) ;
+     - seance : les pages d'où l'on vient d'une séance en classe
+       (le bouton dit alors « Revenir à la séance »).
+     Une adresse de retour qui ne commence par aucune de ces adresses
+     est ignorée, sans erreur : jamais de redirection ouverte.
+     Le réglage COMPTE_COMMUN_CODE_DANS (reglages.js) dit, parmi elles,
+     celles dont la version publiée lit déjà le code de l'élève.
+     ═════════════════════════════════════════════════════════════ */
+  var APPLICATIONS_RELIEES = [
+    { id: 'quizz_nsi', nom: 'QuizzNSI', adresse: 'https://babash.github.io/quizz-nsi/', seance: ['rejoindre.html'] }
+    /* À ajouter le jour où l'application envoie vers la planque, par exemple :
+       { id: 'vacances', nom: 'Calendrier des vacances', adresse: 'https://babash.github.io/Babash-NSI-SNT/calendrier/', seance: [] },
+       { id: 'gombessa', nom: 'Expédition Gombessa', adresse: 'https://babash.github.io/gombessa/', seance: [] },
+       escape-nsi : d'abord l'inscrire au compte commun (commun.applications, une migration). */
+  ].filter(function (a) {
+    /* Une ligne mal écrite (autre site, http, sans barre finale…) est écartée, et le dit */
+    var ok = a && /^[a-z_]+$/.test(a.id) && /^https:\/\/babash\.github\.io\/[A-Za-z0-9-]+\/([A-Za-z0-9-]+\/)*$/.test(a.adresse || '');
+    if (!ok && window.console) console.warn('[compte commun] application reliée mal écrite, écartée : ' + (a && a.id));
+    return ok;
+  });
+
+  /* Le contrat pour une application (T281) :
+     1. s'inscrire dans APPLICATIONS_RELIEES ci-dessus (une ligne, par l'Architecte) ;
+     2. envoyer l'élève vers CompteCommun.lienPlanque(location.href), ou, sans le module (site en panne),
+        vers https://babash.github.io/Babash-NSI-SNT/eleve/?retour=<encodeURIComponent(location.href)> ;
+     3. dans le même onglet (jamais target=_blank : le compte ouvert dans l'onglet ne suivrait pas) ;
+     4. sans code, jeton ni pseudo dans l'adresse de retour (elle serait ignorée) ;
+     5. au retour, relire le compte (CompteCommun.qui(), puis reprendre()) : la page se recharge. */
+
+  /* Les clés qui ne passent jamais dans une adresse de retour (rien de personnel : CLAUDE.md, vie privée) */
+  var CLES_INTERDITES = /(^|[?&#])(code|code_prof|jeton|token|cle|pseudo|retour|access_token|refresh_token)=/i;
+  var CARACTERES_INTERDITS = new RegExp('[' + car(0) + '-' + car(32) + car(127) + '-' + car(159) + '\\\\<>"\'`]');
+
+  /* L'adresse de retour (?retour=… de la planque), vérifiée ; sinon null, sans erreur.
+     Permise seulement si elle commence par l'adresse d'une application reliée, en https, sur
+     babash.github.io, sans port, sans identifiant, sans « .. » ni barre encodée, sous sa forme
+     normale (celle de location.href), sans code ni jeton, en 400 caractères au plus. */
+  function adresseDeRetour(valeur) {
+    if (typeof valeur !== 'string' || !valeur || valeur.length > 400) return null;
+    if (CARACTERES_INTERDITS.test(valeur) || /\.\.|\/\/.*\/\/|%(2e|2f|5c|00)/i.test(valeur)) return null;
+    var u;
+    try { u = new URL(valeur); } catch (e) { return null; }
+    if (u.href !== valeur) return null;
+    if (u.protocol !== 'https:' || u.host !== 'babash.github.io' || u.username || u.password || u.port) return null;
+    if (CLES_INTERDITES.test(u.search) || CLES_INTERDITES.test(u.hash)) return null;
+    var app = APPLICATIONS_RELIEES.filter(function (a) { return u.href.indexOf(a.adresse) === 0; })[0];
+    if (!app) return null;
+    var page = u.pathname.slice(new URL(app.adresse).pathname.length);
+    var seance = (app.seance || []).indexOf(page) >= 0;
+    return { application: app.id, nom: app.nom, adresse: u.href, seance: seance,
+      libelle: seance ? 'Revenir à la séance' : 'Revenir à ' + app.nom };
+  }
+
+  /* Le lien vers la planque depuis une application : avec ?retour= si l'adresse est permise */
+  function lienPlanque(retour) {
+    var base = (RACINE || 'https://babash.github.io/Babash-NSI-SNT/') + 'eleve/';
+    var r = adresseDeRetour(retour);
+    return r ? base + '?retour=' + encodeURIComponent(r.adresse) : base;
+  }
+
+  /* Les applications dont la version publiée lit le code de l'élève (réglage COMPTE_COMMUN_CODE_DANS) ;
+     en démonstration, toutes les applications reliées */
+  function applicationsDuCode() {
+    var ids = mode() === 'demo' ? APPLICATIONS_RELIEES.map(function (a) { return a.id; }) : (reglage.code_dans || []);
+    return APPLICATIONS_RELIEES.filter(function (a) { return ids.indexOf(a.id) >= 0; })
+      .map(function (a) { return { id: a.id, nom: a.nom, adresse: a.adresse }; });
+  }
+
+  /* ═════════════════════════════════════════════════════════════
      Le bandeau « Zoé · mes applications » : des liens simples vers les
      autres applications, qui gardent le compte (même origine, même onglet).
      Aucun jeton ni code dans les liens. L'application appelle
@@ -1377,7 +1456,8 @@
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = href; a.textContent = texte; li.appendChild(a); ul.appendChild(li);
     }
-    lien('Mon avatar', RACINE ? RACINE + 'eleve/' : 'https://babash.github.io/Babash-NSI-SNT/eleve/');
+    /* T281 : depuis une application reliée, la planque affiche « Revenir à … » */
+    lien('Mon avatar', lienPlanque(location.href));
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = 'Ce n\'est pas moi';
@@ -1432,6 +1512,12 @@
     /* Vrai quand au moins une application lit le compte commun (réglage COMPTE_COMMUN_APPLICATIONS) ;
        toujours vrai en démonstration. Les pages taisent jusque-là ce qui n'existe pas encore. */
     applicationsBranchees: function () { return mode() === 'demo' || !!reglage.applications; },
+    /* T281 : les applications où le code marche déjà (COMPTE_COMMUN_CODE_DANS), sans crédit ni haut fait promis */
+    applicationsDuCode: applicationsDuCode,
+    /* T281 : l'adresse de retour vérifiée ({ application, nom, adresse, seance, libelle }) ou null ;
+       le lien vers la planque, avec ?retour= quand l'adresse est permise */
+    adresseDeRetour: adresseDeRetour,
+    lienPlanque: lienPlanque,
     niveaux: chargerNiveaux,
     disponible: function (fonction) { if (/niveau/.test(fonction)) return !!reglage.niveau; return mode() === 'demo' || ouverte(fonction); },
     qui: function () { var s = lireSession(); return s ? { pseudo: s.pseudo, appareil: !!s.appareil } : null; },

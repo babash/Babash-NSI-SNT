@@ -36,8 +36,14 @@ reglages({
   // Le niveau de l'élève (Seconde · SNT, Première · NSI, Terminale · NSI) : choisi à la création du code,
   // changé ensuite par l'enseignant·e seulement. À mettre à true après l'application de sa migration (T132e).
   COMPTE_COMMUN_NIVEAU: false,
-  // Vrai quand au moins une application (QuizzNSI, le calendrier…) lit le compte commun : les pages parlent
-  // alors des codes des applications, du lien d'un espace d'application et des crédits qu'elles donnent.
+  // Les applications dont la version publiée lit le code de l'élève, sans encore donner de crédit ni de haut fait
+  // (T281) : la planque dit alors que le code y marche. Des identifiants de la liste des applications reliées
+  // (APPLICATIONS_RELIEES, dans assets/compte-commun.js). QuizzNSI : "quizz_nsi", à ajouter le jour où sa version
+  // qui lit le code (T275) est publiée, pas avant.
+  COMPTE_COMMUN_CODE_DANS: [],
+  // Vrai quand les applications donnent crédits et hauts faits par le serveur ou par la séance (SQL des séances, 0011…),
+  // que les anciens codes des applications se relient au compte commun, et que le code d'enseignant·e les ouvre :
+  // les pages parlent alors des codes des applications, du lien d'un espace d'application et des crédits qu'elles donnent.
   COMPTE_COMMUN_APPLICATIONS: false,
   // Vrai après l'application de la migration 0010 (catalogue des avatars) : « Offrir un trophée » et « Archiver la classe ».
   COMPTE_COMMUN_CATALOGUE: true,
