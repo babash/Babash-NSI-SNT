@@ -242,12 +242,14 @@ Depuis le collage de `0010` et de `0014` (8 décembre 2026, T273), ces outils re
 d'avant le catalogue : pour essayer les pages contre la base d'aujourd'hui, on passe à
 `compte_commun_combinaisons.py` (et, dans une copie, au `T.preparer(PSQL, …)` de
 `compte_commun_contrastes.py`) le fichier collé de `0010` suivi de `supabase/0014-haut-a-gagner.sql`,
-mis bout à bout (`0010` n'est pas encore dans le dépôt : son fichier, sha256 `40623614…3022c`, est
-gardé par le chef d'orchestre). La base locale ainsi faite (socle, `0007`, `0008`, `0010`, `0014`)
+mis bout à bout (`supabase/0010-catalogue.sql`, versé tel que collé le 8 décembre 2026 par T276,
+sha256 `40623614…3022c`). La base locale ainsi faite (socle, `0007`, `0008`, `0010`, `0014`)
 a la même empreinte que la base réelle le 8 décembre 2026 (506 objets identiques, `service_role`
 mis à part). Sur cette base, `compte_commun_contrastes.py` mesure à 1:1 le badge « toi » de
 « Ma classe » à 768 px, en clair et en obscur, avant comme après T273 : les pixels de la capture
 donnent 7,0:1 et 13,0:1 ; on le regarde sur la capture.
+
+Le retour de la planque vers une application (`eleve/?retour=…`, T281) se contrôle comme une redirection commandée par l'adresse : `scripts/tests/test_retour_planque.py` (en démonstration, 157 vérifications), puis des valeurs hostiles en plus, jouées par `CompteCommun.adresseDeRetour` dans la page ; la vraie fonction peut aussi s'extraire de `assets/compte-commun.js` (de `var APPLICATIONS_RELIEES` à `lienPlanque`) et se jouer dans Node, qui lit les adresses comme le navigateur (T285 : 145 valeurs hostiles, toutes refusées : schémas `javascript:`, `data:`, `vbscript:` sous toutes leurs formes, hôtes déguisés, `@`, ports, barres et points encodés, Unicode qui se normalise en `/` ou `.`, noms de domaine internationalisés, clés personnelles). Une valeur acceptée doit rester sous l'adresse de l'application une fois lue par le navigateur ; une clé encodée (`?%63ode=`) passe le filtre, sans effet, car la planque n'ajoute rien à l'adresse. On vérifie aussi que la seule trace de l'adresse dans la page est l'attribut `href` du bouton, et que la requête vers l'application, Referer compris, ne porte ni code, ni pseudo, ni jeton.
 
 Les tests de non-régression du Gardien se lancent d'un coup :
 `python3 -I .github/gardien/tests/lancer.py --ref origin/<branche>`. Ils vérifient notamment que
