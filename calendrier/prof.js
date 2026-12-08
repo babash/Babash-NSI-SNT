@@ -252,7 +252,7 @@
     var lignes = t.eleves.map(function (e) {
       var faites = {}; e.resultats.forEach(function (r) { if (r.reussi) faites[r.numero] = 1; });
       // un code vide (élève relié au compte commun, migration vacances_0003) : un tiret, sans erreur
-      var codeAff = !e.code_affiche ? "—" : masquer ? String(e.code_affiche).split("-")[0] + "-•••••-•••" : e.code_affiche;
+      var codeAff = !e.code_affiche ? "sa planque" : masquer ? String(e.code_affiche).split("-")[0] + "-•••••-•••" : e.code_affiche;
       return "<tr><th scope=\"row\">" + esc(e.pseudo) + '</th><td class="mono">' + esc(codeAff) + "</td><td>" + Object.keys(faites).length + "/" + ouvertes.length + "</td><td>" + joursDifferents(e) +
         "</td><td>" + esc(CV.dateCourte(new Date(new Date(e.vu_le).getTime() + 3 * 3600000).toISOString().slice(0, 10))) + "</td>" + t.cases.map(function (c) { return cellule(e, c, auj); }).join("") +
         '<td><button class="lien" data-act="eleve" data-id="' + esc(e.id) + '">gérer</button></td></tr>';
@@ -284,7 +284,7 @@
   function gererEleve(id) {
     var e = tableau.eleves.filter(function (x) { return x.id === id; })[0]; if (!e) return;
     var v = document.createElement("div"); v.className = "voile"; v.setAttribute("data-act", "fermer");
-    v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc(e.pseudo) + '"><h2>' + esc(e.pseudo) + '</h2><p>Code : <span class="mono">' + esc(e.code_affiche || "—") + "</span></p>" +
+    v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc(e.pseudo) + '"><h2>' + esc(e.pseudo) + '</h2>(e.code_affiche ? '<p>Code : <span class="mono">' + esc(e.code_affiche) + "</span></p>" : "<p>Entre avec le code de sa planque (le même pour toutes les applications du site).</p>") +
       '<div class="pile"><button class="btn large" data-act="nouveau-code" data-id="' + esc(id) + '">Nouveau code (code perdu ou divulgué)</button>' +
       '<button class="btn large" data-act="renommer" data-id="' + esc(id) + '">Renommer</button><button class="btn large" data-act="retirer" data-id="' + esc(id) + '">Retirer de ce calendrier…</button>' +
       '<button class="btn large" data-act="fermer">Fermer</button></div><div id="msg-eleve"></div></div>';

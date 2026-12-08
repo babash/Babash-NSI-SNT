@@ -6,7 +6,13 @@
    Tout est rattaché à l'élève par une empreinte de son code (jamais le code lui-même, sauf dans
    la session), et tout a une échéance : 1 jour après l'écriture, ou 30 jours si « C'est mon
    téléphone » est coché. Après l'échéance, rien n'est plus lu, et tout est effacé à l'ouverture
-   suivante de la page. Un résultat n'est envoyé qu'avec la session de l'élève qui l'a produit. */
+   suivante de la page. Un résultat n'est envoyé qu'avec la session de l'élève qui l'a produit.
+   T294 (vacances_0003) : quand le réglage du site COMPTE_COMMUN_CODE_DANS (reglages.js) contient
+   « vacances », la page se branche sur le compte commun : on entre avec le code de sa planque
+   (cv_entrer_commun, par assets/compte-commun.js, qui garde le jeton de la planque), on y voit son
+   avatar, la base annonce les gains (crédits, hauts faits) ; un ancien code du Calendrier marche
+   encore et se relie (cv_relier_planque) ; « Jouer sans compte » (cv_calendrier_sans_compte) ne
+   garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot. */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, racine = document.getElementById("app");
@@ -16,6 +22,34 @@
   menage();
   var session = lireSession(), etatCal = null, calId = null, banques = {}, jeu = null, minuterie = null;
   if (session) calId = repris(cleEleve("calendrier"), null);
+
+  // ------------------------------------------------------------ T294 : le compte commun (la planque)
+  // Branché seulement si le site le dit (COMPTE_COMMUN_CODE_DANS contient « vacances », jour du collage
+  // de vacances_0003) et que le module du compte commun est là, en service. Sinon : la page d'avant.
+  var CC = window.CompteCommun || null, BRANCHE = brancher(), sansCompte = null, avatarFiche = null, derniersGains = null;
+  function brancher() {
+    try {
+      var r = window.CV_SITE || {}, dans = r.COMPTE_COMMUN_CODE_DANS;
+      if (!CC || !CV.enLigne || r.COMPTE_COMMUN_EN_LIGNE !== true || !Array.isArray(dans) || dans.indexOf("vacances") < 0) return false;
+      CC.configurer(r);
+      return CC.mode() === "supabase" && !!CC.calendrier;
+    } catch (e) { return false; }
+  }
+  function lienPlanque() { return CC.lienPlanque(location.href); }
+  // ce qui reste ouvert sur l'appareil : les mots de la planque et de QuizzNSI
+  function phraseAppareil() {
+    var q = CC.qui();
+    return q && q.appareil ? "Tu restes connecté·e dans ce navigateur." : "Tu es connecté·e dans cet onglet seulement.";
+  }
+  // les gains annoncés par la base : sobres, sans total ni comparaison
+  function lignesGains(g) {
+    if (!g) return "";
+    var l = [];
+    if (g.credits > 0) l.push("+" + g.credits + " crédits pour ton avatar.");
+    (g.hauts_faits || []).forEach(function (h) { l.push("Haut fait : " + h.nom + "."); });
+    (g.elements || []).forEach(function (e) { l.push(e.nom + " : à toi, à porter dans ta planque."); });
+    return l.length ? '<div class="message ok gains" role="status">' + l.map(esc).join("<br>") + "</div>" : "";
+  }
 
   // ------------------------------------------------------------ ce que garde l'appareil
   // une empreinte du code (cyrb53) : elle rattache les données à l'élève sans écrire son code
@@ -58,8 +92,8 @@
     return s;
   }
   function garderSession(r, garder) {
-    session = { jeton: r.jeton, pseudo: r.pseudo, code: r.code_affiche, proprio: empreinte(r.code_affiche), garder: !!garder,
-      expire: Date.now() + (garder ? TRENTE_JOURS : UN_JOUR) };
+    session = { jeton: r.jeton, pseudo: r.pseudo, code: r.code_affiche || null, proprio: r.proprio ? "p" + r.proprio : empreinte(r.code_affiche), garder: !!garder,
+      planque: !!r.planque, relie: !!r.relie, expire: Date.now() + (garder ? TRENTE_JOURS : UN_JOUR) };
     CV.ecrire("session", session);
   }
   // « Effacer mes données » : tout ce que l'appareil garde de cet·te élève (session, parties, attente, choix) ;
@@ -104,12 +138,21 @@
         // reçu (ou refusé pour de bon : on ne le renvoie pas sans fin)
         retirerAttente(r0);
         if (r.ok && r.etat && r0.calendrier === calId) etatCal = r.etat;
+        if (r.ok && r.gains) noterGains(r.gains);
         return envoyer().then(function (x) { return x || r; });
       }
       if (/session a expiré/.test(r.message || "")) fermerSession();
       return r;
     });
   }
+  // T294 : les gains reçus, réunis jusqu'à ce que la page les montre
+  function noterGains(g) {
+    if (!g || !(g.credits > 0 || (g.hauts_faits || []).length || (g.elements || []).length)) return;
+    var d = derniersGains || { credits: 0, hauts_faits: [], elements: [] };
+    d.credits += g.credits || 0; d.hauts_faits = d.hauts_faits.concat(g.hauts_faits || []); d.elements = d.elements.concat(g.elements || []);
+    derniersGains = d;
+  }
+  function prendreGains() { var d = derniersGains; derniersGains = null; return d; }
   window.addEventListener("online", function () { envoyer().then(function () { if (vue === "calendrier") calendrier(); }); });
 
   // ------------------------------------------------------------ affichage
@@ -140,9 +183,12 @@
           if (r.reseau) return erreur(r.message);
           fermerSession(); return demarrer();
         }
+        if (BRANCHE) { session.relie = !!r.relie; CV.ecrire("session", session); noterGains(r.gains); }
         return apresEntree(r);
       });
     }
+    // T294 : un compte de la planque est ouvert sur l'appareil : « Continuer en tant que… ? »
+    if (BRANCHE && CC.qui()) return ecranContinuer();
     if (codeLien) {
       attendre();
       return CV.rpc("cv_calendrier_par_code", { p_code_calendrier: codeLien }).then(function (r) {
@@ -150,7 +196,49 @@
         accueil(r);
       });
     }
+    if (BRANCHE) return afficher("connexion", bandeau() + '<section class="carte"><p>Ton enseignant·e te donne le lien de ton calendrier. Entre avec le code de ta planque, ou avec ton code du Calendrier.</p></section>' +
+      cartePlanque() + carteConnexion(null, null, true));
     afficher("connexion", bandeau() + '<section class="carte"><p>Ton enseignant·e te donne le lien de ton calendrier. Si tu as déjà un code, entre-le ici.</p></section>' + carteConnexion());
+  }
+
+  // ------------------------------------------------------------ T294 : entrer avec la planque
+  function cartePlanque() {
+    return '<section class="carte"><h2>Entrer avec mon code</h2><p>Ton code se crée dans ta planque. C\'est le même pour toutes les applications du site, avec ton avatar.</p>' +
+      '<div class="pile"><a class="btn plein large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>' +
+      '<p class="doux">Crée ton code ou entre avec, puis reviens ici avec le bouton « Revenir au Calendrier des vacances ».</p></section>';
+  }
+  function ecranContinuer(msg) {
+    var q = CC.qui();
+    afficher("continuer", bandeau() + '<section class="carte"><h2>Continuer en tant que ' + esc(q.pseudo || "toi") + " ?</h2>" +
+      "<p>Ta planque est ouverte sur cet appareil. " + esc(phraseAppareil()) + "</p>" +
+      '<div class="message ko" role="alert">' + esc(msg || "") + "</div>" +
+      '<div class="pile"><button class="btn plein large" data-act="continuer">Oui, c\'est moi</button><button class="btn large" data-act="pas-moi-planque">Ce n\'est pas moi</button></div></section>');
+  }
+  function entrerPlanque() {
+    attendre("J'ouvre ton calendrier…");
+    CC.calendrier.entrer(codeLien || null).then(function (r) {
+      if (!r.ok) {
+        if (r.sans_session) return demarrer();
+        return ecranContinuer(r.message);
+      }
+      var q = CC.qui();
+      garderSession({ jeton: r.jeton_calendrier, pseudo: r.pseudo, code_affiche: null, proprio: r.proprio, planque: true, relie: true }, !!(q && q.appareil));
+      noterGains(r.gains);
+      if (r.calendrier) choisir(r.calendrier); else calId = repris(cleEleve("calendrier"), null);
+      if (r.message_calendrier) {
+        var cals = r.calendriers || [];
+        return afficher("rejoindre", bandeau(session.pseudo) + '<div class="message ko" role="alert">' + esc(r.message_calendrier) + "</div>" +
+          '<div class="pile">' + (cals.length ? '<button class="btn large" data-act="mes-calendriers">Mes calendriers</button>' : "") +
+          '<a class="btn large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>');
+      }
+      apresEntreeSansLien(r);
+    });
+  }
+  // après l'entrée par la planque, le calendrier du lien est déjà rejoint par la base
+  function apresEntreeSansLien(r) { var c = codeLien; codeLien = ""; choisirCalendrier(r.calendriers || []); codeLien = c; }
+  function quitterPlanque() {
+    attendre("Je ferme ta planque sur cet appareil…");
+    CC.quitter().then(function () { demarrer(); });
   }
   function apresEntree(r) {
     var cals = r.calendriers || [];
@@ -188,8 +276,12 @@
       esc(CV.dateLongue(k.debut)) + " au " + esc(CV.dateLongue(k.fin)) + ".</p>" +
       '<ul class="liste"><li>Chaque jour, une case s\'ouvre : un mini-jeu de 10 minutes au plus.</li><li>Trois cases à faire au plus à la fois. Une case oubliée se rattrape : rien ne se perd.</li>' +
       "<li>Le corrigé expliqué s'ouvre trois jours après la case.</li><li>Aucun classement : chacun·e avance à son rythme.</li></ul>" +
-      '<div class="pile">' + (k.inscriptions_ouvertes ? '<button class="btn plein large" data-act="nouveau">Je suis nouveau ou nouvelle</button>' : '<p class="message info">Les inscriptions sont fermées : si tu as un code, entre-le.</p>') +
-      '<button class="btn large" data-act="connexion">J\'ai déjà un code</button></div></section>');
+      (BRANCHE
+        ? (k.inscriptions_ouvertes ? "" : '<p class="message info">Les inscriptions sont fermées : si tu es déjà dans ce calendrier, entre avec ton code.</p>') + "</section>" + cartePlanque() +
+          '<section class="carte"><h2>J\'ai un code du Calendrier</h2><p class="doux">Les codes du Calendrier déjà donnés marchent encore.</p><div class="pile"><button class="btn large" data-act="connexion">Entrer avec mon code du Calendrier</button></div></section>' +
+          '<p class="sans-compte"><button class="lien" data-act="sans-compte">Jouer sans compte</button> : rien n\'est gardé, ni ici ni en ligne.</p>'
+        : '<div class="pile">' + (k.inscriptions_ouvertes ? '<button class="btn plein large" data-act="nouveau">Je suis nouveau ou nouvelle</button>' : '<p class="message info">Les inscriptions sont fermées : si tu as un code, entre-le.</p>') +
+          '<button class="btn large" data-act="connexion">J\'ai déjà un code</button></div></section>'));
   }
   function caseGarder(id) {
     return '<label class="case-a-cocher"><input type="checkbox" id="' + id + '"> <span>C\'est mon téléphone : me garder connecté·e 30 jours. ' +
@@ -221,8 +313,8 @@
     if (v !== session.code.split("-").pop()) return ecranCode("Ce ne sont pas les bons chiffres : regarde ton code et recopie-le.");
     garde(cleEleve("note"), null); calendrier();
   }
-  function carteConnexion(msg, cls) {
-    return '<section class="carte"><h2>J\'ai déjà un code</h2><label for="code">Ton code</label><input type="text" id="code" class="code-saisie" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOMINO-JOKER-482">' +
+  function carteConnexion(msg, cls, duCalendrier) {
+    return '<section class="carte"><h2>' + (duCalendrier || BRANCHE ? "J\'ai un code du Calendrier" : "J\'ai déjà un code") + '</h2><label for="code">Ton code' + (BRANCHE ? " du Calendrier" : "") + "</label>" + '<input type="text" id="code" class="code-saisie" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOMINO-JOKER-482">' +
       '<p class="rappel">Majuscules, minuscules, espaces ou tirets : tout est accepté.</p>' + caseGarder("garder2") + '<div class="message ' + (cls || "ko") + '" role="alert">' + esc(msg || "") + "</div>" +
       '<div class="pile"><button class="btn plein large" data-act="entrer">Entrer</button>' + (codeLien ? '<button class="btn large" data-act="demarrer">Retour</button>' : "") + "</div></section>";
   }
@@ -280,6 +372,7 @@
     var nAtt = attente().length;
     var html = bandeau(session.pseudo + " · " + cal.nom) +
       (horsLigne ? '<div class="message info" role="status">Pas de réseau : voici ton calendrier tel qu\'il était quand cette page l\'a chargé.</div>' : "") +
+      (BRANCHE ? cartePlanqueCalendrier() : "") +
       (nAtt ? '<div class="message info" role="status">' + nAtt + " résultat" + (nAtt > 1 ? "s attendent" : " attend") + ' sur ce téléphone jusqu\'au ' + esc(jusquA(attente())) + ' : ' + (nAtt > 1 ? "ils partiront" : "il partira") + ' dès que le réseau revient. <button class="lien" data-act="renvoyer">Réessayer maintenant</button></div>' : "") +
       '<section class="carte" aria-label="Mon score"><div class="score">' +
       '<div class="tuile"><b>' + s.etoiles + "</b><span>étoiles</span></div>" +
@@ -291,7 +384,46 @@
       '<h2>Le calendrier</h2><div class="grille">' + cases.map(function (c) { return tuile(c, e.aujourdhui); }).join("") + "</div>" +
       '<div class="legende"><span class="l-ouv">ouverte</span><span class="l-fai">faite</span><span class="l-cor">corrigé ouvert</span><span class="l-av">à venir</span></div>';
     afficher("calendrier", html);
+    if (BRANCHE && session.planque) dessinerMonAvatar();
     lancerDirect();
+  }
+  // T294 : en haut du calendrier, l'avatar de la planque et les gains, ou « Relier à ma planque »
+  var annonceRelier = null;
+  function cartePlanqueCalendrier() {
+    var g = prendreGains(), annonce = annonceRelier ? '<div class="message ok" role="status">' + esc(annonceRelier) + "</div>" : "";
+    annonceRelier = null;
+    if (session.planque || session.relie) {
+      return '<section class="carte planque-carte" aria-label="Ma planque"><div class="planque-ligne">' +
+        (session.planque ? '<div id="mon-avatar" class="mon-avatar"></div>' : "") +
+        '<div class="planque-texte"><p><b>' + esc(session.pseudo) + "</b></p><p class=\"doux\">Chaque case validée rapporte 5 crédits à ton avatar, une fois par case. Des hauts faits t'attendent aussi.</p>" +
+        '<a class="btn petit" href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a></div></div>' + annonce + lignesGains(g) + "</section>";
+    }
+    return '<section class="carte planque-carte" aria-label="Ma planque"><p>Ton code du Calendrier n\'est pas relié à ta planque. Relie-le : tes cases compteront pour ton avatar (crédits et hauts faits), celles déjà faites aussi.</p>' +
+      '<div class="pile"><button class="btn large" data-act="relier">Relier à ma planque</button></div></section>';
+  }
+  function dessinerMonAvatar() {
+    var z = document.getElementById("mon-avatar"); if (!z) return;
+    function dessiner(av) { var zz = document.getElementById("mon-avatar"); if (zz && av) CC.dessinerAvatar(zz, av, { taille: "petit", pseudo: session.pseudo }); }
+    if (avatarFiche) return dessiner(avatarFiche);
+    CC.reprendre().then(function (r) { if (r.ok && r.fiche) { avatarFiche = r.fiche.avatar; dessiner(avatarFiche); } else z.remove(); });
+  }
+  // « Relier à ma planque » : avec la planque ouverte sur l'appareil, tout de suite ; sinon, d'abord la planque
+  function relier() {
+    var q = CC.qui();
+    if (!q) {
+      return ouvrirFeuille('<h2>Relier à ma planque</h2><p>Ouvre d\'abord ta planque : crée ton code ou entre avec, puis reviens ici avec le bouton « Revenir au Calendrier des vacances ». ' +
+        "Je te proposerai alors de relier ton code du Calendrier.</p>" +
+        '<div class="pile"><a class="btn plein large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>', "Relier à ma planque");
+    }
+    ouvrirFeuille('<h2>Relier à la planque de ' + esc(q.pseudo || "ton compte") + " ?</h2><p>Ton code du Calendrier (" + esc(session.code || "") + ") et ta planque iront ensemble : tes cases, celles déjà faites comprises, comptent pour ton avatar. Ton code du Calendrier marche toujours.</p>" +
+      '<div class="message ko" role="alert"></div><div class="pile"><button class="btn plein large" data-act="relier-oui">Oui, relier</button></div>', "Relier à ma planque");
+  }
+  function relierOui() {
+    CC.calendrier.relier(session.jeton).then(function (r) {
+      if (!r.ok) { var m = document.querySelector(".voile .message.ko"); if (m) m.textContent = r.message; return; }
+      session.relie = true; CV.ecrire("session", session); noterGains(r.gains); annonceRelier = r.message; fermer();
+      calendrier();
+    });
   }
   function jauge(k) {
     if (!k || k.affichage !== "jauge") return "";
@@ -376,10 +508,10 @@
     vue = "jeu"; racine.innerHTML = '<div id="jeu"></div>' + CV.pied();
     jeu = CV.jouer(document.getElementById("jeu"), {
       exercice: x.ex, niveau: niv, langage: x.langage, tables: x.tables, titreCase: CV.dateCourte(c.jour),
-      sauvegarde: repris(clePartie(n, niv), null),
-      surSauver: function (g) { garde(clePartie(n, niv), g); },
-      surQuitter: function () { jeu = null; calendrier(); },
-      surFin: function (r) { jeu = null; terminer(c, x, r); }
+      sauvegarde: sansCompte ? null : repris(clePartie(n, niv), null),
+      surSauver: function (g) { if (!sansCompte) garde(clePartie(n, niv), g); },
+      surQuitter: function () { jeu = null; if (sansCompte) return dessinerSansCompte(); calendrier(); },
+      surFin: function (r) { jeu = null; if (sansCompte) return finSansCompte(c, r); terminer(c, x, r); }
     });
   }
   function terminer(c, x, r) {
@@ -396,6 +528,7 @@
         (r.coups ? r.coups + " coup" + (r.coups > 1 ? "s" : "") + " de pouce · " : "Sans coup de pouce · ") + min + " min " + sec + " s</p>" +
         '<p class="message ' + (statut === "ok" ? "ok" : "info") + '" role="status">' + (statut === "ok" ? "Résultat enregistré." : statut === "attente" ? "Résultat gardé sur ce téléphone jusqu'au " + jusquA(attente()) + " : il partira dès que le réseau revient si tu restes connecté·e ici, sinon quand tu reviendras ici avec ton code." : "Envoi en cours…") + "</p>" +
         (dlt ? '<p class="doux">Le corrigé expliqué s\'ouvre ' + esc(CV.dateLongue(c.corrige_le)) + ".</p>" : '<p class="doux">Rattrapage : la case compte comme faite.</p>') +
+        (BRANCHE && statut === "ok" ? lignesGains(prendreGains()) : "") +
         '<div class="pile">' + (r.niveau < 3 ? '<button class="btn plein large" data-act="jouer" data-n="' + c.numero + '" data-niv="' + (r.niveau + 1) + '">Bonus : essayer le niveau ' + CV.NOMS_NIVEAUX[r.niveau].toLowerCase() + "</button>" : "") +
         '<button class="btn large" data-act="calendrier">Retour au calendrier</button></div></section>');
     }
@@ -406,10 +539,16 @@
       if (rep && !rep.ok && !rep.reseau && /expiré/.test(rep.message || "")) ecranConnexion("Ta session a expiré : entre de nouveau ton code. Ton résultat attend sur ce téléphone jusqu'au " + jusquA(attente()) + " : il partira quand tu entreras ton code.", "info");
     });
   }
+  function finSansCompte(c, r) {
+    afficher("fin", bandeau() + '<section class="carte bravo"><h2>Case réussie</h2><div>' + CV.etoiles(r.niveau, 3) + "</div>" +
+      '<p class="message info" role="status">Sans compte, rien n\'est gardé : ni la case, ni les crédits.</p>' +
+      '<div class="pile">' + (r.niveau < 3 ? '<button class="btn plein large" data-act="jouer" data-n="' + c.numero + '" data-niv="' + (r.niveau + 1) + '">Bonus : essayer le niveau ' + CV.NOMS_NIVEAUX[r.niveau].toLowerCase() + "</button>" : "") +
+      '<button class="btn large" data-act="calendrier">Retour au calendrier</button></div></section>');
+  }
   function corrige(n) {
     fermer();
     var c = trouverCase(n), x = exercice(c);
-    if (!x || c.etat !== "corrigee") return calendrier();
+    if (!x || c.etat !== "corrigee") return sansCompte ? dessinerSansCompte() : calendrier();
     afficher("corrige", bandeau() + '<div class="jeu-haut"><button class="btn" data-act="calendrier">&#8592; Calendrier</button><span class="ou">' + esc(CV.dateCourte(c.jour)) + "</span></div>" +
       "<h1>Corrigé : " + esc(x.ex.titre) + '</h1><p class="objectif">Objectif : ' + esc(x.ex.objectif) + "</p>" + CV.corrige(x.ex, x.langage, x.tables));
   }
@@ -417,10 +556,46 @@
   // ------------------------------------------------------------ mon compte
   function compte() {
     var n = attente().length;
+    if (BRANCHE && session.planque) {
+      return ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2><p>Tu es entré·e avec le code de ta planque. " + esc(phraseAppareil()) + "</p>" +
+        (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
+        '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a><button class="btn large" data-act="changer">Changer de calendrier</button>' +
+        '<button class="btn large" data-act="pas-moi">Me déconnecter (ce n\'est pas moi)</button>' +
+        '<button class="btn large" data-act="effacer">Effacer mes données du Calendrier</button></div>' +
+        '<p class="doux">« Effacer mes données du Calendrier » efface tes calendriers et tes résultats ici. Ta planque (avatar, crédits, hauts faits) reste : elle s\'efface dans ta planque.</p>', "Mon compte");
+    }
     ouvrirFeuille("<h2>" + esc(session.pseudo) + '</h2><p>Ton code :</p><div class="grand-code">' + esc(session.code) + '</div><p class="doux">Garde-le pour toi. Avec lui, tu reviens depuis n\'importe quel appareil.</p>' +
       (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
+      (BRANCHE ? (session.relie ? '<p class="doux">Ton code du Calendrier est relié à ta planque.</p>' : '<div class="pile"><button class="btn large" data-act="relier">Relier à ma planque</button></div>') : "") +
       '<div class="pile"><button class="btn large" data-act="changer">Changer de calendrier</button><button class="btn large" data-act="pas-moi">Ce n\'est pas moi (quitter sur cet appareil)</button>' +
       '<button class="btn large" data-act="effacer">Effacer mes données</button></div>', "Mon compte");
+  }
+
+  var effacerApres = {};
+
+  // ------------------------------------------------------------ T294 : jouer sans compte
+  // Les cases ouvertes du calendrier du lien ; rien n'est envoyé ni gardé (pas même la partie en cours).
+  function ouvrirSansCompte() {
+    attendre("J'ouvre le calendrier…");
+    CV.rpc("cv_calendrier_sans_compte", { p_code_calendrier: codeLien }).then(function (r) {
+      if (!r.ok) return erreur(r.message);
+      var auj = r.aujourdhui;
+      sansCompte = { aujourdhui: auj, calendrier: r.calendrier, cases: (r.cases || []).map(function (c) {
+        return { numero: c.numero, jour: c.jour, theme: c.theme, rang: c.rang, corrige_le: c.corrige_le, resultats: [],
+          etat: c.jour > auj ? "a_venir" : auj >= c.corrige_le ? "corrigee" : "ouverte" };
+      }) };
+      etatCal = sansCompte;
+      chargerBanques(r.calendrier.themes || []).then(dessinerSansCompte);
+    });
+  }
+  function dessinerSansCompte() {
+    var e = sansCompte, cases = e.cases, aFaire = cases.filter(function (c) { return c.etat === "ouverte"; });
+    afficher("sans-compte", bandeau(e.calendrier.nom + " · sans compte") +
+      '<div class="message info" role="status">Tu joues sans compte : rien n\'est gardé, ni ici ni en ligne. Pour garder tes cases et gagner des crédits pour ton avatar, entre avec le code de ta planque.</div>' +
+      '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>' +
+      "<h2>À faire maintenant</h2><div class=\"a-faire\">" + (aFaire.length ? aFaire.map(carteCase).join("") : '<p class="doux">Rien à faire pour l\'instant. ' + prochaine(cases, e.aujourdhui) + "</p>") + "</div>" +
+      '<h2>Le calendrier</h2><div class="grille">' + cases.map(function (c) { return tuile(c, e.aujourdhui); }).join("") + "</div>" +
+      '<div class="legende"><span class="l-ouv">ouverte</span><span class="l-cor">corrigé ouvert</span><span class="l-av">à venir</span></div>');
   }
 
   // ------------------------------------------------------------ événements
@@ -435,7 +610,13 @@
     if (a === "note") return note();
     if (a === "connexion") return ecranConnexion();
     if (a === "entrer") return entrer();
-    if (a === "calendrier") { fermer(); return calendrier(); }
+    if (a === "calendrier") { fermer(); return sansCompte ? dessinerSansCompte() : calendrier(); }
+    if (a === "continuer") return entrerPlanque();
+    if (a === "pas-moi-planque") return quitterPlanque();
+    if (a === "sans-compte") return ouvrirSansCompte();
+    if (a === "relier") return relier();
+    if (a === "relier-oui") return relierOui();
+    if (a === "mes-calendriers") return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) apresEntreeSansLien(r); });
     if (a === "case") return fenetreCase(+el.getAttribute("data-n"));
     if (a === "jouer") return jouer(+el.getAttribute("data-n"), +el.getAttribute("data-niv"));
     if (a === "corrige") return corrige(+el.getAttribute("data-n"));
@@ -455,15 +636,20 @@
       var mes = attente();
       if (mes.length && !window.confirm("Des résultats attendent encore sur ce téléphone. Quitter quand même ? Ils y restent jusqu'au " + jusquA(mes) +
         " : ils partiront si tu reviens avant sur ce téléphone avec ton code. Personne d'autre ne peut les envoyer.")) return;
+      var parPlanque = BRANCHE && session.planque;
       fermer(); CV.rpc("cv_deconnexion", { p_jeton: session.jeton }); effacerAppareil(true);
+      if (parPlanque) { avatarFiche = null; return CC.quitter().then(function () { demarrer(); }); }
       return ecranConnexion("Session fermée sur cet appareil. Pour revenir, tape ton code.", "info");
     }
     if (a === "effacer") {
-      if (!window.confirm("Effacer ton compte, tes calendriers et tous tes résultats ? C'est définitif.")) return;
+      if (!window.confirm(BRANCHE && (session.planque || session.relie) ? "Effacer ton compte du Calendrier, tes calendriers et tous tes résultats ici ? C'est définitif. Ta planque reste." : "Effacer ton compte, tes calendriers et tous tes résultats ? C'est définitif.")) return;
+      effacerApres.relie = !!(session.planque || session.relie);
       return CV.rpc("cv_effacer_moi", { p_jeton: session.jeton }).then(function (r) {
         if (!r.ok) return erreur(r.message || "L'effacement n'a pas marché : réessaie.", "calendrier");
         fermer(); effacerAppareil();
-        afficher("efface", bandeau() + '<div class="message ok" role="status">Ton compte et tes résultats sont effacés, dans la base et sur cet appareil.</div>');
+        afficher("efface", bandeau() + '<div class="message ok" role="status">' + (BRANCHE && (session === null) && effacerApres.relie
+          ? "Ton compte du Calendrier et tes résultats sont effacés, dans la base et sur cet appareil. Ta planque (avatar, crédits, hauts faits) reste : elle s'efface dans ta planque."
+          : "Ton compte et tes résultats sont effacés, dans la base et sur cet appareil.") + "</div>");
       });
     }
   });

@@ -56,10 +56,20 @@
   /* Les applications où le code marche déjà, sans crédit ni haut fait (réglage COMPTE_COMMUN_CODE_DANS) */
   function codeDans() { return CC.applicationsDuCode ? CC.applicationsDuCode() : []; }
   function listeNoms(l) {
-    var n = l.map(function (a) { return a.nom; });
+    var n = l.map(function (a) { return a.le || a.nom; });
     return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1];
   }
   function codeMarcheDans(id) { return codeDans().some(function (a) { return a.id === id; }); }
+  /* T294 : les applications où le code marche et qui donnent déjà crédits et hauts faits (le Calendrier) */
+  function gainsDans(id) { return codeDans().some(function (a) { return a.id === id && a.gains; }); }
+  function appsDesGains() { return codeDans().filter(function (a) { return a.gains; }); }
+  /* « Pour l'instant, … » : qui donne des crédits aujourd'hui (l'enseignant·e, et les applications des gains) */
+  function phraseCredits() {
+    var g = appsDesGains();
+    if (!g.length) return 'Pour l\'instant, seul·e ton enseignant·e peut t\'en donner ; les feuilles de TD et les applications en donneront bientôt.';
+    return 'Pour l\'instant, ton enseignant·e et ' + listeNoms(g) + ' t\'en donnent ; les feuilles de TD et les autres applications en donneront bientôt.';
+  }
+  function deLe(x) { return CC.deLe ? CC.deLe(x) : 'de ' + x; }
 
   /* ── T281 : revenir à l'application d'où l'on vient ───────────── */
 
@@ -79,16 +89,17 @@
     /* En démonstration (réglage à false, ou incomplet), rien n'est gardé en quittant la page : l'application
        ne reconnaîtrait personne, le bandeau ne le promet donc pas */
     var lit = (etat === 'accueil' || etat === 'planque') && CC.mode() !== 'demo' && codeMarcheDans(retour.application);
-    var d = retour.seance ? 'Tu viens d\'une séance de ' + retour.nom + '.' : 'Tu viens de ' + retour.nom + '.';
+    var le = retour.le || retour.nom;
+    var d = retour.seance ? 'Tu viens d\'une séance ' + deLe(le) + '.' : 'Tu viens ' + deLe(le) + '.';
     var suite = etat === 'erreur' ? 'Ta planque ne s\'ouvre pas pour l\'instant : tu peux y retourner sans attendre.'
       : !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
       /* Suite S8 de T285 : ce que le module garde vraiment (assets/compte-commun.js, garderSession). Avec « C'est mon
          téléphone », le jeton est dans le navigateur (localStorage, 30 jours après le dernier usage), lu par toutes
          les pages de babash.github.io ; sans, dans cet onglet seulement (sessionStorage, la base le refuse 1 jour
          après l'entrée), et l'application le lit si l'on y revient dans le même onglet. */
-      : etat === 'planque' ? (estAppareil() ? 'Tu restes connecté·e dans ce navigateur : ' + retour.nom + ' te reconnaîtra.'
-        : 'Tu es connecté·e dans cet onglet seulement : reviens avec ce bouton, et ' + retour.nom + ' te reconnaîtra.')
-      : 'Crée ton code ou entre avec, puis reviens avec ce bouton : ' + retour.nom + ' te reconnaîtra.';
+      : etat === 'planque' ? (estAppareil() ? 'Tu restes connecté·e dans ce navigateur : ' + le + ' te reconnaîtra.'
+        : 'Tu es connecté·e dans cet onglet seulement : reviens avec ce bouton, et ' + le + ' te reconnaîtra.')
+      : 'Crée ton code ou entre avec, puis reviens avec ce bouton : ' + le + ' te reconnaîtra.';
     bandeRetour.appendChild(el('p', null, [el('strong', null, d), ' ', suite]));
     bandeRetour.appendChild(blocRetour(etat === 'planque' || etat === 'erreur'));
     bandeRetour.hidden = false;
@@ -556,7 +567,7 @@
 
   /* Un haut fait qu'on peut gagner aujourd'hui : accordé par l'enseignant·e, ou d'une application qui lit
      déjà le compte commun (réglage COMPTE_COMMUN_APPLICATIONS). Les autres sont « bientôt », sans promesse. */
-  function atteignable(h) { return h.accord === 'enseignant' || CC.applicationsBranchees(); }
+  function atteignable(h) { return h.accord === 'enseignant' || CC.applicationsBranchees() || gainsDans(h.application); }
 
   function boutiqueOuverte() { return cat.elements.some(function (e) { return e.acces === 'credits'; }); }
 
@@ -574,7 +585,7 @@
     panneau.appendChild(el('p', { class: 'cc-intro' }, [
       'Tu as ', el('strong', null, fiche.credits + ' crédits'), '. ',
       CC.applicationsBranchees() ? 'Tu les gagnes en travaillant : une feuille de TD validée, un cours-quiz suivi jusqu\'au bout, une mission… '
-        : 'Pour l\'instant, seul·e ton enseignant·e peut t\'en donner ; les feuilles de TD et les applications en donneront bientôt. ',
+        : phraseCredits() + ' ',
       'Un achat ne se rembourse pas, mais il ne se perd jamais.'
     ]));
     var m = P.zoneMessage();
@@ -813,7 +824,7 @@
       return el('li', null, [el('span', { class: 'cc-journal-date' }, P.date(j.le)), el('span', { class: 'cc-journal-quoi' }, libelleJournal(j)),
         el('span', { class: 'cc-journal-nb' + (j.credits < 0 ? ' cc-moins' : '') }, (j.credits > 0 ? '+' : '−') + Math.abs(j.credits))]);
     })) : el('p', { class: 'vide' }, CC.applicationsBranchees() ? 'Rien encore : valide une feuille de TD en ligne ou suis un cours-quiz jusqu\'au bout.'
-      : 'Rien encore. Pour l\'instant, seul·e ton enseignant·e peut t\'en donner ; les feuilles de TD et les applications en donneront bientôt.'));
+      : 'Rien encore. ' + phraseCredits()));
 
     /* Les codes */
     panneau.appendChild(el('h3', null, 'Mes codes'));
@@ -901,7 +912,7 @@
     ];
     return el('details', { class: 'cc-carte cc-essai' }, [
       el('summary', null, 'Démonstration : faire comme si…'),
-      el('p', { class: 'petit' }, 'En service, ce sont les pages des feuilles de TD qui le disent au compte commun, jamais tes réponses ; QuizzNSI et le calendrier passeront par la page de l\'enseignant·e.'),
+      el('p', { class: 'petit' }, 'En service, ce sont les pages des feuilles de TD qui le disent au compte commun, jamais tes réponses. Les applications passent par la base : la page d\'une application ne choisit jamais ce que tu gagnes.'),
       el('div', { class: 'cc-actions' }, activites.map(function (a) {
         var b = P.bouton('…' + a[3]);
         b.addEventListener('click', function () {

@@ -39,7 +39,9 @@ reglages({
   // Les applications dont la version publiée lit le code de l'élève, sans encore donner de crédit ni de haut fait
   // (T281) : la planque dit alors que le code y marche. Des identifiants de la liste des applications reliées
   // (APPLICATIONS_RELIEES, dans assets/compte-commun.js). QuizzNSI : depuis la publication de sa version qui lit
-  // le code (T275).
+  // le code (T275). Le Calendrier des vacances : "vacances", le jour du collage de vacances_0003 (T294), pas avant :
+  // ce réglage branche aussi la page du Calendrier sur la planque, et la planque dit alors que le Calendrier donne
+  // crédits et hauts faits (APPLICATIONS_RELIEES, gains: true).
   COMPTE_COMMUN_CODE_DANS: [
     "quizz_nsi",
   ],

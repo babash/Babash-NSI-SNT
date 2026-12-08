@@ -213,7 +213,7 @@
       ['td', 'erreur-surmontee', 'Erreur surmontée', 'Valider un exercice après au moins un essai raté.', 'perseverance', 'page', ['compagnon:robot']],
       ['td', 'lecteur-de-traces', 'Lecteur de traces', 'Lire jusqu\'au bout le message d\'erreur de Python.', 'maitrise', 'page', [], 'Il paraît que certains messages d\'erreur cachent un indice.'],
       ['quizz_nsi', 'jusqu-au-bout', 'Jusqu\'au bout', 'Suivre un cours-quiz jusqu\'à la dernière question.', 'perseverance', 'page', []],
-      ['vacances', 'dix-jours-differents', 'Dix jours différents', 'Faire un mini-jeu dix jours différents, dans l\'ordre que tu veux.', 'perseverance', 'page', []],
+      ['vacances', 'premiere-case', 'Première case', 'Ouvre et valide ta première case du calendrier.', 'premiers_pas', 'serveur', ['main:case_surprise']],
       ['court_circuit', 'premier-circuit', 'Premier circuit', 'Faire avancer son robot jusqu\'au bout d\'un circuit.', 'premiers_pas', 'serveur', []],
       ['court_circuit', 'sortie-de-la-grotte', 'Sortie de la grotte', 'Trouver la sortie de la grotte avec une boucle.', 'exploration', 'serveur', ['compagnon:roussette']],
       ['gombessa', 'premiere-plongee', 'Première plongée', 'Réussir sa première mission.', 'premiers_pas', 'serveur', ['compagnon:tortue']],
@@ -229,7 +229,7 @@
       ['td', 'feuille_validee', 'Feuille de TD validée en ligne', 30, true],
       ['td', 'exercice_valide', 'Exercice de TD validé en ligne', 5, true],
       ['quizz_nsi', 'cours_quiz_suivi', 'Cours-quiz suivi jusqu\'au bout', 15, true],
-      ['vacances', 'mini_jeu_fait', 'Mini-jeu du calendrier des vacances', 5, true],
+      ['vacances', 'mini_jeu_fait', 'Mini-jeu du calendrier des vacances', 5, false],
       ['gombessa', 'mission_reussie', 'Mission réussie dans Expédition Gombessa', 10, false],
       ['court_circuit', 'challenge_reussi', 'Challenge réussi dans Court-circuit', 10, false],
       ['grand_oral', 'etape_dossier', 'Étape du dossier de Grand oral', 15, false],
@@ -241,8 +241,7 @@
       ['td', 'feuille_validee', 'td:poo-td1', 'TD 1 de POO'],
       ['td', 'feuille_validee', 'td:boucles-td2', 'TD 2 : les boucles'],
       ['td', 'exercice_valide', 'td:boucles-td2/ex3', 'TD 2 : les boucles, exercice 3'],
-      ['quizz_nsi', 'cours_quiz_suivi', 'quizz:piles-files', 'Cours-quiz : piles et files'],
-      ['vacances', 'mini_jeu_fait', 'cal:jour-01', 'Calendrier : jour 1']
+      ['quizz_nsi', 'cours_quiz_suivi', 'quizz:piles-files', 'Cours-quiz : piles et files']
     ].map(function (a) { return { application: a[0], evenement: a[1], cle: a[2], nom: a[3], actif: true }; });
 
     /* Tableaux de bord : dans la démonstration, ils ouvrent la démonstration de chaque application */
@@ -1348,7 +1347,11 @@
      LA liste, la seule : à étendre ici, une ligne par application,
      quand elle envoie vers la planque. Chacune :
      - id : son identifiant dans le compte commun (commun.applications) ;
-     - nom : son nom affiché (« Revenir à QuizzNSI ») ;
+     - nom : son nom affiché ;
+     - le : son nom dans une phrase, avec son article (« QuizzNSI », « le Calendrier des vacances ») :
+       « Tu viens du Calendrier des vacances. », « Revenir au Calendrier des vacances » ;
+     - gains : vrai si, quand le code y marche (COMPTE_COMMUN_CODE_DANS), elle donne aussi crédits et hauts
+       faits par la base (le Calendrier, vacances_0003) ; faux si elle lit seulement le code (QuizzNSI avant 0011) ;
      - adresse : le début de toute adresse de retour permise, toujours
        https://babash.github.io/<dépôt>/ (avec la barre finale) ;
      - seance : les pages d'où l'on vient d'une séance en classe
@@ -1359,9 +1362,10 @@
      celles dont la version publiée lit déjà le code de l'élève.
      ═════════════════════════════════════════════════════════════ */
   var APPLICATIONS_RELIEES = [
-    { id: 'quizz_nsi', nom: 'QuizzNSI', adresse: 'https://babash.github.io/quizz-nsi/', seance: ['rejoindre.html'] }
+    { id: 'quizz_nsi', nom: 'QuizzNSI', le: 'QuizzNSI', adresse: 'https://babash.github.io/quizz-nsi/', seance: ['rejoindre.html'], gains: false },
+    /* T294 : le Calendrier des vacances (vacances_0003 : il lit le code et donne crédits et hauts faits) */
+    { id: 'vacances', nom: 'Calendrier des vacances', le: 'le Calendrier des vacances', adresse: 'https://babash.github.io/Babash-NSI-SNT/calendrier/', seance: [], gains: true }
     /* À ajouter le jour où l'application envoie vers la planque, par exemple :
-       { id: 'vacances', nom: 'Calendrier des vacances', adresse: 'https://babash.github.io/Babash-NSI-SNT/calendrier/', seance: [] },
        { id: 'gombessa', nom: 'Expédition Gombessa', adresse: 'https://babash.github.io/gombessa/', seance: [] },
        escape-nsi : d'abord l'inscrire au compte commun (commun.applications, une migration). */
   ].filter(function (a) {
@@ -1413,9 +1417,13 @@
     if (!app) return null;
     var page = u.pathname.slice(new URL(app.adresse).pathname.length);
     var seance = (app.seance || []).indexOf(page) >= 0;
-    return { application: app.id, nom: app.nom, adresse: u.href, seance: seance,
-      libelle: seance ? 'Revenir à la séance' : 'Revenir à ' + app.nom };
+    return { application: app.id, nom: app.nom, le: app.le || app.nom, adresse: u.href, seance: seance,
+      libelle: seance ? 'Revenir à la séance' : 'Revenir ' + aLe(app.le || app.nom) };
   }
+
+  /* « à » et « de » devant un nom avec son article : au Calendrier, du Calendrier, à QuizzNSI, de QuizzNSI */
+  function aLe(x) { return /^le /.test(x) ? 'au ' + x.slice(3) : /^les /.test(x) ? 'aux ' + x.slice(4) : 'à ' + x; }
+  function deLe(x) { return /^le /.test(x) ? 'du ' + x.slice(3) : /^les /.test(x) ? 'des ' + x.slice(4) : /^[AEIOUYÉÈaeiouyéè]/.test(x) ? 'd\'' + x : 'de ' + x; }
 
   /* Le lien vers la planque depuis une application : avec ?retour= si l'adresse est permise */
   function lienPlanque(retour) {
@@ -1429,7 +1437,7 @@
   function applicationsDuCode() {
     var ids = mode() === 'demo' ? APPLICATIONS_RELIEES.map(function (a) { return a.id; }) : (reglage.code_dans || []);
     return APPLICATIONS_RELIEES.filter(function (a) { return ids.indexOf(a.id) >= 0; })
-      .map(function (a) { return { id: a.id, nom: a.nom, adresse: a.adresse }; });
+      .map(function (a) { return { id: a.id, nom: a.nom, le: a.le || a.nom, adresse: a.adresse, gains: !!a.gains }; });
   }
 
   /* ═════════════════════════════════════════════════════════════
@@ -1528,6 +1536,22 @@
     applicationsBranchees: function () { return mode() === 'demo' || !!reglage.applications; },
     /* T281 : les applications où le code marche déjà (COMPTE_COMMUN_CODE_DANS), sans crédit ni haut fait promis */
     applicationsDuCode: applicationsDuCode,
+    /* T294 : vrai si cette application, où le code marche (COMPTE_COMMUN_CODE_DANS), donne crédits et hauts faits */
+    gainsDans: function (id) { return applicationsDuCode().some(function (a) { return a.id === id && a.gains; }); },
+    /* T294 : « à » et « de » devant le nom d'une application avec son article (« du Calendrier des vacances ») */
+    aLe: aLe,
+    deLe: deLe,
+    /* T294 : le Calendrier des vacances (fonctions cv_ de vacances_0003), avec le compte ouvert sur l'appareil :
+       entrer (le compte du Calendrier relié, et le calendrier du lien) ; relier un code du Calendrier à la planque.
+       Le jeton du compte commun reste dans le module ; la page reçoit seulement une session du Calendrier. */
+    calendrier: {
+      entrer: function (codeCalendrier) {
+        return avecSession('cv_entrer_commun', { p_code_calendrier: typeof codeCalendrier === 'string' && /^[A-Za-z]{4}$/.test(codeCalendrier) ? codeCalendrier : null });
+      },
+      relier: function (jetonCalendrier) {
+        return avecSession('cv_relier_planque', { p_jeton_calendrier: jetonCalendrier });
+      }
+    },
     /* T281 : l'adresse de retour vérifiée ({ application, nom, adresse, seance, libelle }) ou null ;
        le lien vers la planque, avec ?retour= quand l'adresse est permise */
     adresseDeRetour: adresseDeRetour,

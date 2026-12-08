@@ -15,8 +15,9 @@
 |---|---|---|
 | `calendrier/supabase/0001-calendrier.sql` | `vacances_0001_calendrier` | Crée le schéma, 9 tables, 15 fonctions internes et les 22 fonctions d'entrée. |
 | `calendrier/supabase/0001-calendrier-inverse.sql` | — | Retire tout. **Efface les comptes et les résultats** : l'enseignant exporte d'abord les tables (M8). |
-| `calendrier/supabase/schema.sql` | — | Le script complet de l'application, pour installer une copie (après le `schema.sql` du socle) : aujourd'hui, le même texte que `0001`. |
+| `calendrier/supabase/schema.sql` | — | Le script complet de l'application, pour installer une copie (après le `schema.sql` du socle) : `0001`, l'index de `0002` et, depuis T294, `0003` (partie B). Essayé : la même empreinte que les migrations (`scripts/tests/test_calendrier_compte_commun.py`). |
 | `calendrier/supabase/0002-index-resultats.sql` (et son inverse) | `vacances_0002_index_resultats` | Ajoute l'index `vacances.resultats_case (calendrier_id, numero)`, qui couvre la clé étrangère des résultats vers les cases (conseiller de performance 0001, relevé après l'application du 20/11). **Appliqué le 24/11 à 13:30 (version 20261124103014)** ; vérifié en lecture : l'index et son commentaire sont en base, identiques au fichier. L'inverse retire l'index sans rien effacer. |
+| `calendrier/supabase/0003-compte-commun.sql` (son inverse et sa vérification) | `vacances_0003_compte_commun` | **Écrit le 8/12 (T294), pas encore relu par un Gardien, pas collé.** Relie le Calendrier au compte commun : entrée avec le code de la planque, anciens codes reliés, 5 crédits par case validée et les hauts faits du Calendrier accordés par la base, jeu sans compte. Détail plus bas. À coller par l'enseignant (la délégation du 20/11 ne couvre pas ce qui relie le Calendrier au compte commun). |
 | `supabase/0009-registre-vacances.sql` | `base_unique_0009_registre_vacances` | Ajoute le schéma `vacances` et le préfixe `cv_` à la vue `commun.registre`. Il passe avant ou après `0001`, et avant ou après `0007` et `0008` du compte commun (T101), qu'il ne touche pas. |
 | `supabase/0009-registre-vacances-inverse.sql` | — | Remet la vue de `0006`, sans rien effacer. |
 
@@ -146,3 +147,53 @@ Les essais ont été faits le 20/11, et rejoués après les corrections de l'apr
 - `anon` ne lit aucune table.
 
 Aucune base Supabase n'a été modifiée.
+
+## vacances_0003 : le Calendrier relié au compte commun (T294, 8/12/2026)
+
+**État : écrit, essayé sur une base locale, pas encore relu par un Gardien, pas collé.** Il remplace le `vacances_0003` relu en novembre, perdu (il n'était dans aucun dépôt) : c'est un fichier neuf. Il suppose `0007`, `0008` et `0010` (en base) ; il ne dépend ni de `0011`, ni de `0012`, ni de `0014`.
+
+### Le résumé pour l'enseignant
+
+**Ce que ça change pour les élèves.**
+- On entre dans le Calendrier avec le code de sa planque. Le code se crée dans la planque, nulle part ailleurs ; le Calendrier ne crée plus de code (sa page ne le propose plus, la fonction reste pour les pages encore en cache).
+- Les codes du Calendrier déjà donnés marchent encore. Ils se relient à la planque : dans le Calendrier (« Relier à ma planque »), ou en tapant ce code dans la planque.
+- Un compte relié gagne, par la base : **5 crédits par case validée, une seule fois par case** (rattrapage compris), et les 8 hauts faits du Calendrier déjà au catalogue (`0010`) : Première case, Cinq jours à ton rythme, Dix cases, Calendrier complet, Costaud, Cinq fois costaud, Jamais trop tard, Trois thèmes explorés. Ils débloquent la case-surprise, le bob à fanion et la guirlande de cases. Aucun haut fait nouveau ; « Toutes les sortes de mini-jeux » reste inactif.
+- Les cases faites avant de relier son code comptent aussi, au moment du lien.
+- « Jouer sans compte » : on joue les cases ouvertes du calendrier ; rien n'est gardé, ni en ligne ni sur l'appareil.
+
+**Ce que ça crée.** 3 fonctions pour les pages (`cv_entrer_commun`, `cv_relier_planque`, `cv_calendrier_sans_compte`) et 7 fonctions internes. **Aucune table.**
+
+**Ce que ça modifie.**
+- `vacances.eleves` : le code du Calendrier devient facultatif (un compte né de la planque n'en a pas).
+- 5 fonctions de `0001` (même nom, mêmes paramètres) : l'entrée avec un code du Calendrier et la reprise disent si le compte est relié ; la reprise et le résultat d'une case accordent les gains d'un compte relié ; « Effacer mes données » retire aussi le lien ; le ménage retire les liens vers un compte effacé.
+- La ligne du Calendrier dans `commun.applications` : ses 4 connecteurs (prévus par `0007`).
+
+**Ce que ça ne touche pas.** Aucune ligne d'élève ; le catalogue (hauts faits, barème, plafond) ; les fonctions `commun_` ; les autres applications ; le compteur d'essais.
+
+**Données d'élèves nouvelles.**
+- Le lien entre le compte du Calendrier et le compte commun (`commun.liens`) : effacé avec l'un ou l'autre compte (12 mois sans visite, ou « Effacer mes données »).
+- Les crédits et les hauts faits gagnés dans le Calendrier : une ligne par case validée et par haut fait, au journal du compte commun (`commun.xp_journal`, `commun.hauts_faits_gagnes`) ; l'élève voit son solde ; ses camarades de classe voient ses hauts faits, jamais ses crédits ; son enseignant·e de classe voit les deux.
+- Le pseudo du compte commun, recopié dans le compte du Calendrier à chaque entrée par la planque (c'est lui que montre le tableau de l'enseignant·e du calendrier).
+- Rien d'autre : toujours jamais les réponses tapées.
+
+**Les risques acceptés.**
+- **Le résultat d'une case est celui que la page déclare** (décision de l'enseignant du 8/12 ; la revérification des réponses par la base est un « todo très peu prioritaire »). La base vérifie seulement que l'élève est inscrit·e au calendrier et que la case est ouverte (son jour est arrivé, heure de Mayotte). Les bornes, écrites en base :
+  - avec le calendrier de son enseignant·e, un téléphone trafiqué obtient **au plus 5 crédits par case ouverte** (150 pour un calendrier de 30 jours, plafonné à 150 par jour) **et 170 crédits de hauts faits, une seule fois** : 320 en tout pour un calendrier de 30 jours, exactement ce que gagne un·e élève qui fait tout ;
+  - avec un espace enseignant·e créé exprès (ouvert à tous, risque accepté le 24/11) et des calendriers à soi : **au plus 150 crédits par jour** (plafond de l'application, `0007`), plus les 170 une seule fois, soit au plus 4 670 crédits sur 30 jours de vacances. C'est visible au journal des crédits.
+- L'espace enseignant·e est « ouvert tel quel » (24/11).
+
+**Revenir en arrière.** `0003-compte-commun-inverse.sql` remet tout comme avant, mot pour mot. Il est **refusé** dès qu'un compte est relié, qu'un gain du Calendrier a été accordé, ou qu'un compte est né de la planque : il ne retire jamais rien à un·e élève.
+
+**Vérifier.** `0003-compte-commun-verification.sql`, en lecture : 14 lignes, toutes « ok », puis les nombres (`count(*)`).
+
+**La remise à zéro B** : aucune table nouvelle, son plan reste juste (elle vide `vacances.eleves`, ses inscriptions, sessions et résultats, et `commun.liens`, déjà au plan). Elle efface aussi le calendrier d'essai du 8/12 (décision de l'enseignant : « c'était un test »).
+
+### Ce que la page fait (publiée avant le collage)
+
+Le Calendrier se branche quand `COMPTE_COMMUN_CODE_DANS` (`reglages.js`) contient `"vacances"`, le jour du collage (branche `archi/t294b-code-dans-calendrier`). Avant, la page est celle d'avant, mot pour mot (essayé). Après : « Aller à ma planque » (avec `?retour=`), « Continuer en tant que … ? », l'avatar de la planque, « +5 crédits pour ton avatar. » et les hauts faits annoncés par la base, « Relier à ma planque » pour un ancien code, « Jouer sans compte », « Me déconnecter ». La planque dit alors que le code marche dans le Calendrier et que le Calendrier donne des crédits (`APPLICATIONS_RELIEES`, `gains: true`).
+
+### Les essais (base locale, données inventées)
+
+- `scripts/tests/test_calendrier_compte_commun.py` : la base reconstruite à l'empreinte de la réelle (fonctions, colonnes, contraintes, index, catalogue : identiques, lues le 8/12), puis 48 vérifications : collage, second collage et mauvaise base refusés, gains d'une case (une fois), autre niveau, case à venir, autre calendrier, résultat fabriqué, plafond du jour et reprise le lendemain, chacun des 8 hauts faits, sans compte, ancien code relié (dans le Calendrier et dans la planque), fusion, pseudo déjà pris, effacements, ménage, vérification en lecture, inverse refusé puis exact (empreinte identique), recollage, `schema.sql`.
+- `scripts/tests/test_calendrier_planque.py` : dans Chromium, le site servi sous sa vraie adresse : avant et après le réglage, le parcours de la planque, une case jouée avec le vrai moteur, le jeu sans compte, l'ancien code relié, 320, 768 et 1440 px en clair et en obscur (46 vérifications).
+- `scripts/calendrier_inverse_0003.py` fabrique l'inverse à partir de `0001` (`--verifier` dit s'il est à jour).

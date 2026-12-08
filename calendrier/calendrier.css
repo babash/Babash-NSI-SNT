@@ -378,3 +378,13 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 .secoue { animation: secoue .3s; }
 @media (prefers-reduced-motion: reduce) { .secoue { animation: none; } .jauge i { transition: none; } }
 @media print { .haut, .pied, .actions, .btn, .icone { display: none !important; } body { background: #fff; color: #000; } .carte { box-shadow: none; } }
+
+/* T294 : la planque dans le Calendrier (sobre ; habillage fin à reprendre par le Designer) */
+.planque-ligne { display: flex; align-items: center; gap: 12px; }
+.planque-texte { flex: 1; min-width: 0; }
+.planque-texte p { margin: 0 0 6px; }
+.mon-avatar { width: 72px; flex: none; }
+.mon-avatar svg, .mon-avatar .avatar-dessin { display: block; width: 100%; height: auto; }
+.gains { font-weight: 700; }
+.sans-compte { margin: 4px 0 14px; font-size: .95rem; color: var(--ink-soft); }
+a.btn { text-decoration: none; }
