@@ -14,7 +14,7 @@ window.CV_CONFIG = {
   // T298 : la durée d'un calendrier que la base accepte, en jours : 30 (vacances_0001). Passe à 35 le jour du
   // collage de vacances_0004 (branche archi/t298c-duree-35-jours), pas avant : la page propose et contrôle cette
   // durée ; la base reste juge (son message dit sa limite).
-  DUREE_MAX: 30,
+  DUREE_MAX: 35,
   // Les dates proposées par défaut à l'enseignant·e. Vacances de Noël 2026-2027 à Mayotte : du vendredi 11/12/2026
   // au lundi 11/01/2027, 32 jours (décision de l'enseignant du 8/12) ; si la durée permise est plus courte, la page
   // avance la fin et le dit. Février 2027 : fin des cours le samedi 20/02, reprise le lundi 08/03 (à vérifier au
