@@ -167,6 +167,33 @@ ok(t1 < 2000, 'le cache des dessins ne sert pas (' + t1 + ' ms)');
   ok(E.margouillatSVG({ bord: k, etat: k, anime: false }).indexOf('<svg') === 0, 'margouillat ' + k);
 });
 
+/* ── 3 bis. T214 : le tee-shirt noir à tête de mort (un haut à gagner), avec les kishalis ── */
+(function () {
+  ok(E.catalogue.haut.every(function (h) { return h.id !== 'tshirt_tete_de_mort'; }), 'le tee-shirt n\'est pas dans les hauts libres');
+  var h = E.catalogue.haut_gagne.filter(function (x) { return x.id === 'tshirt_tete_de_mort'; })[0];
+  ok(h && h.famille === 'classe' && h.gagne === true, 'tee-shirt : haut à gagner, famille « classe »');
+  ok(E.normaliser({ haut: 'tshirt_tete_de_mort' }).haut === 'tshirt_tete_de_mort', 'normaliser garde le haut à gagner');
+  for (var g = 0; g < 2000; g++) ok(E.aleatoire(g).haut !== 'tshirt_tete_de_mort', 'aleatoire(' + g + ') donne le tee-shirt');
+  var lignees = E.catalogue.lignee.map(function (l) { return l.id; }), corps = E.catalogue.corps.map(function (c) { return c.id; });
+  var o = { taille: 112, anime: false, compagnon: false, alt: '' };
+  lignees.forEach(function (l) {
+    corps.forEach(function (c) {
+      [{}, { epaule: 'kishali' }, { tete: 'kishali_tete' }, { tete: 'kishali_tete', epaule: 'kishali' }].forEach(function (ob) {
+        var d = E.normaliser({ lignee: l, corps: c, haut: 'tshirt_tete_de_mort', objets: ob });
+        var svg = E.svg(d, o);
+        ok(svg !== E.svg(E.normaliser({ lignee: l, corps: c, haut: 'tshirt', objets: ob }), o), 'tee-shirt sans effet : ' + l + ', ' + c + ', ' + JSON.stringify(ob));
+        ok(svg.indexOf('#1e1e22') >= 0, 'tee-shirt sans son noir : ' + l + ', ' + c + ', ' + JSON.stringify(ob));
+      });
+    });
+  });
+  E.ETATS.forEach(function (e) {
+    [24, 48, 112].forEach(function (t) {
+      ok(E.svg(E.normaliser({ haut: 'tshirt_tete_de_mort' }), { taille: t, etat: e.id, anime: false, alt: '' }).indexOf('#1e1e22') >= 0, 'tee-shirt absent : ' + e.id + ' à ' + t + ' px');
+    });
+  });
+  ok(/tête de mort/.test(E.texte(E.normaliser({ haut: 'tshirt_tete_de_mort' }), 'repos')), 'le texte alternatif nomme le tee-shirt');
+})();
+
 /* ── 4. fichiers de données ── */
 try { cp.execFileSync(process.execPath, [path.join(__dirname, 'equipage-donnees.js'), '--verifier'], { stdio: 'pipe' }); ok(true, ''); }
 catch (e) { ok(false, String(e.stderr || e.message).trim()); }
