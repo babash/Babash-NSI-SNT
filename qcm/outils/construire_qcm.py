@@ -137,6 +137,7 @@ REGLAGES = {
     'retours_association': False,    # correctfeedback, partiallycorrectfeedback, incorrectfeedback d'une association
     'retours_par_valeur': False,     # réponses fausses précises (nombre, réponse courte) avec leur retour, et « * »
     'retours_par_choix': False,      # un retour par choix des listes d'un texte à trous (après #)
+    'dessins_en_options': False,     # en SVG : les quatre dessins à comparer sont les options (sinon une grille étiquetée)
     'objectif_couleur': False,       # la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit
                                      # le thème de Pronote (lisible aussi en mode sombre)
 }
@@ -158,7 +159,7 @@ def texte_question(q, pour_apercu=False, quiz=None, lettre=None, ouverture=False
         morceaux.append(f'<p style="color: {C.TEXTE_OBJECTIF};"><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
     for p in q.get('enonce', []):
         morceaux.append(f'<p>{C.texte_html(p)}</p>')
-    image = DS.image_de_la_question(q, lettre) if quiz else None
+    image = DS.image_de_la_question(q, lettre, quiz) if quiz else None
     # l'image dans le texte : dans les aperçus toujours, dans le XML seulement si la forme n'est pas celle de Pronote
     dans_le_texte = image and (pour_apercu or DS.forme(quiz) != 'pronote')
     if dans_le_texte and q.get('arbre'):
@@ -196,7 +197,7 @@ def xml_question(q, lettre, quiz=None, ouverture=False):
     t = q.get('type', 'qcu')
     typ = {'qcu': 'multichoice', 'qcm': 'multichoice', 'appariement': 'matching', 'numerique': 'numerical',
            'reponse_courte': 'shortanswer', 'trous': 'cloze'}[t]
-    image = DS.image_de_la_question(q, lettre) if quiz else None
+    image = DS.image_de_la_question(q, lettre, quiz) if quiz else None
     fichiers = DS.fichier_xml(quiz, image[0]) if image and DS.forme(quiz) == 'fichier' else ''
     texte = texte_question(q, quiz=quiz, lettre=lettre, ouverture=ouverture) if quiz else texte_question(q)
     x = [f'\t<question type="{typ}">',
@@ -211,14 +212,17 @@ def xml_question(q, lettre, quiz=None, ouverture=False):
     if quiz and reglage(quiz, 'editeur'):
         x.append('\t\t<editeur>0</editeur>')
 
-    def reponse(fraction, texte, fb, extra=''):
+    def reponse(fraction, texte, fb, extra='', spec=None):
+        if spec and DS.dessins_en_options(quiz):   # une option qui est un dessin (le retour reste du texte)
+            return (f'\t\t<answer fraction="{fraction}" format="html">\n\t\t\t<text>{cdata(DS.svg_option(spec)[0])}</text>\n'
+                    f'\t\t\t<feedback>\n\t\t\t\t<text>{cdata(C.texte_brut(fb))}</text>\n\t\t\t</feedback>\n\t\t</answer>')
         return (f'\t\t<answer fraction="{fraction}" format="plain_text">\n\t\t\t<text>{cdata(C.texte_brut(texte))}</text>{extra}\n'
                 f'\t\t\t<feedback>\n\t\t\t\t<text>{cdata(C.texte_brut(fb))}</text>\n\t\t\t</feedback>\n\t\t</answer>')
     if t == 'qcu':
         x.append('\t\t<single>true</single>')
         x.append('\t\t<shuffleanswers>false</shuffleanswers>')
         for o in C.ordonner_options(q, lettre):
-            x.append(reponse(100 if o.get('juste') else 0, o['texte'], o['feedback']))
+            x.append(reponse(100 if o.get('juste') else 0, o['texte'], o['feedback'], spec=o.get('spec')))
     elif t == 'qcm':
         x.append('\t\t<single>false</single>')
         x.append('\t\t<shuffleanswers>false</shuffleanswers>')
@@ -228,7 +232,7 @@ def xml_question(q, lettre, quiz=None, ouverture=False):
         # note en tout ou rien, son réglage par défaut)
         faux = f'-{100 // len(justes)}' if (quiz or {}).get('penalite_qcm') else 0
         for o in q['options']:
-            x.append(reponse(next(fr) if o.get('juste') else faux, o['texte'], o['feedback']))
+            x.append(reponse(next(fr) if o.get('juste') else faux, o['texte'], o['feedback'], spec=o.get('spec')))
     elif t == 'appariement':
         for g, d in paires_melangees(q):
             x.append(f'\t\t<subquestion>\n\t\t\t<text>{cdata(C.texte_brut(g))}</text>\n'
@@ -378,13 +382,20 @@ def options_dans_l_ordre(q, lettre):
     return C.ordonner_options(q, lettre) if q.get('type', 'qcu') == 'qcu' else q['options']
 
 
-def bloc_eleve(q, lettre):
+def texte_option(o, quiz):
+    """Le texte d'une option dans un aperçu : son texte, ou son dessin si les dessins sont les options."""
+    if o.get('spec') and DS.dessins_en_options(quiz):
+        return DS.svg_option(o['spec'])[0]
+    return html.escape(C.texte_brut(o['texte']))
+
+
+def bloc_eleve(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
     b = []
     if t in ('qcu', 'qcm'):
         b.append('<ol class="opts" type="A">')
-        b += [f'<li>{e(C.texte_brut(o["texte"]))}</li>' for o in options_dans_l_ordre(q, lettre)]
+        b += [f'<li>{texte_option(o, quiz)}</li>' for o in options_dans_l_ordre(q, lettre)]
         b.append('</ol>')
     elif t == 'appariement':
         # Pronote propose, pour chaque élément, une liste des réponses : on les montre triées, sans les relier.
@@ -398,7 +409,7 @@ def bloc_eleve(q, lettre):
     return b
 
 
-def bloc_corrige(q, lettre):
+def bloc_corrige(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
     b = []
@@ -409,10 +420,10 @@ def bloc_corrige(q, lettre):
         b.append('<ol class="opts" type="A">')
         for o in opts:
             if o.get('juste'):
-                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{e(C.texte_brut(o["texte"]))}'
+                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{texte_option(o, quiz)}'
                          f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
             else:
-                b.append(f'<li><span class="etiquette-faux">Distracteur : </span>{e(C.texte_brut(o["texte"]))}'
+                b.append(f'<li><span class="etiquette-faux">Distracteur : </span>{texte_option(o, quiz)}'
                          f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
         b.append('</ol>')
     elif t == 'appariement':
@@ -456,7 +467,7 @@ def apercu_html(quiz, positions, corrige=False):
         bloc = [f'<section class="q" id="{e(q["id"])}"><h2>{i}. {e(q["nom"])}</h2>',
                 f'<p class="type">{e(TYPES[t])}</p>',
                 '<div class="pronote">' + texte + '</div>']
-        bloc += bloc_corrige(q, lettre) if corrige else bloc_eleve(q, lettre)
+        bloc += bloc_corrige(q, lettre, quiz) if corrige else bloc_eleve(q, lettre, quiz)
         bloc.append('</section>')
         corps.append('\n'.join(bloc))
     ident = e(quiz['id'])

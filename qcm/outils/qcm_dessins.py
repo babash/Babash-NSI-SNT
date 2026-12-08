@@ -67,10 +67,27 @@ def options_dessins(q, lettre):
             for i, d in enumerate(ordre_dessins(q, lettre), 1)]
 
 
-def image_de_la_question(q, lettre):
+def dessins_en_options(quiz):
+    """Les quatre dessins à comparer sont les options elles-mêmes (un SVG par option, sans étiquette) : possible
+    seulement en SVG en ligne (essai 17 du 8/12 : des SVG à la place du texte des options s'affichent)."""
+    return bool(quiz) and forme(quiz) == 'svg' and quiz.get('reglages', {}).get('dessins_en_options', False)
+
+
+def svg_option(spec):
+    """Le dessin d'une option : l'arbre seul, sans étiquette, en police du système, à 85 % (quatre dessins se
+    suivent : ils restent lisibles, et une option ne remplit pas tout l'écran)."""
+    svg, alt, l, h = svg_de([(spec, None)], _outil().POLICE_SYSTEME)
+    l2, h2 = round(l * 0.85), round(h * 0.85)
+    svg = svg.replace(f'width="{l}" height="{h}"', f'width="{l2}" height="{h2}"', 1)
+    return svg.replace('<svg ', f'<svg style="{STYLE_IMG}" ', 1), alt, l2, h2
+
+
+def image_de_la_question(q, lettre, quiz=None):
     """(nom, [(spec, étiquette)]) ou None."""
     n = sum(1 for k in ('arbre', 'dessins', 'dessins_qcm') if q.get(k))
     assert n <= 1, f'{q["id"]} : une seule image par question'
+    if (q.get('dessins') or q.get('dessins_qcm')) and dessins_en_options(quiz):
+        return None
     if q.get('arbre'):
         return q['id'], [(q['arbre'], None)]
     if q.get('dessins'):
@@ -85,7 +102,7 @@ def tous_les_dessins(quiz, positions):
     res = []
     for q in quiz['questions']:
         lettre = next(it) if C.est_qcu(q) else None
-        im = image_de_la_question(q, lettre)
+        im = image_de_la_question(q, lettre, quiz)
         if im:
             res.append(im)
     return res
@@ -184,7 +201,7 @@ def balise(quiz, nom, arbres, pour_apercu=False):
     """La balise d'une image dans le texte (formes 'fichier', 'data', 'svg', et tous les aperçus)."""
     svg, alt, l, h = svg_de(arbres)
     a = html.escape(alt)
-    if pour_apercu:
+    if pour_apercu and forme(quiz) not in ('svg', 'html'):   # en SVG ou en HTML, l'aperçu montre ce que montre Pronote
         return (f'<img src="{quiz["id"]}-dessins/{nom}.png" alt="{a}" width="{l}" height="{h}" '
                 f'style="{STYLE_IMG}">')
     f = forme(quiz)

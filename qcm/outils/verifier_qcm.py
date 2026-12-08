@@ -40,6 +40,7 @@ Code de sortie 1 en cas d'erreur.
 
 Auteur : Babash - NSI Tani Malandi. Licence MIT."""
 import argparse
+import html
 import difflib
 import os
 import re
@@ -457,7 +458,22 @@ def verifier_dessins(quiz, racine, qs):
     it = iter(pos)
     for xq, src in zip(qs, quiz['questions']):
         lettre = next(it) if C.est_qcu(src) else None
-        image = DS.image_de_la_question(src, lettre)
+        for fb in xq.iter('feedback'):
+            if re.search(r'<(svg|img)\b', fb.findtext('text') or ''):
+                err(quiz['id'], src['id'], 'dessin dans un retour : l\'import échoue (essai 16 du 8/12)')
+        for texte in [xq.findtext('questiontext/text') or ''] + [a.findtext('text') or '' for a in xq.findall('answer')]:
+            verifier_svg(quiz, src['id'], texte)
+        if DS.dessins_en_options(quiz) and (src.get('dessins') or src.get('dessins_qcm')):
+            import dessiner_arbres_qcm as D2
+            opts = C.ordonner_options(src, lettre) if src.get('dessins') else src['options']
+            for a, o in zip(xq.findall('answer'), opts):
+                attendu = html.escape(D2.TD.decrire(D2.TD.placer(D2.TD.lire(o['spec']))[0]))
+                if a.get('format') != 'html' or f'aria-label="{attendu}"' not in (a.findtext('text') or ''):
+                    err(quiz['id'], src['id'], f'option dessinée : le dessin ne correspond pas à {o["spec"]}')
+                if (float(a.get('fraction')) > 0) != bool(o.get('juste')):
+                    err(quiz['id'], src['id'], 'option dessinée : la lettre juste ne désigne pas le bon dessin')
+            continue
+        image = DS.image_de_la_question(src, lettre, quiz)
         if not image:
             continue
         nom, arbres = image
@@ -495,6 +511,30 @@ def verifier_dessins(quiz, racine, qs):
                 if (a.findtext('text') != f'Arbre {i}' or (float(a.get('fraction')) > 0) != bool(d.get('juste'))
                         or arbres[i - 1] != (d['spec'], f'Arbre {i}')):
                     err(quiz['id'], src['id'], f'choix multiple à dessins : option {i} incohérente avec l\'image')
+
+
+INTERDITS_SVG = {'style', 'script', 'foreignObject', 'image', 'use', 'a'}
+
+
+def verifier_svg(quiz, qid, texte):
+    """Chaque SVG du texte : bien formé, fond blanc dessiné, un texte de remplacement, aucun élément ni attribut
+    qui risque d'être filtré (style, script, id, classe, lien, police embarquée)."""
+    for m in re.finditer(r'<svg\b.*?</svg>', texte, re.S):
+        try:
+            racine = ET.fromstring(m.group(0))
+        except ET.ParseError as e:
+            err(quiz['id'], qid, f'SVG mal formé : {e}')
+            continue
+        if not (racine.get('aria-label') or racine.find('{http://www.w3.org/2000/svg}title') is not None):
+            err(quiz['id'], qid, 'SVG sans texte de remplacement')
+        for el in racine.iter():
+            nom = el.tag.split('}')[-1]
+            if nom in INTERDITS_SVG or any(k in ('id', 'class') or 'href' in k for k in el.attrib):
+                err(quiz['id'], qid, f'SVG : élément ou attribut interdit ({nom})')
+        if '@font-face' in m.group(0) or 'Atkinson' in m.group(0):
+            err(quiz['id'], qid, 'SVG : police embarquée ou police du site (police du système attendue)')
+        if 'fill="#FFFFFF"' not in m.group(0):
+            err(quiz['id'], qid, 'SVG sans fond blanc dessiné')
 
 
 def verifier_calculs(quiz):
@@ -541,7 +581,7 @@ def verifier_apercus(quiz, eleve, corrige):
             if q['id'] not in c or f'<span class="etiquette">Bonne réponse :</span> {lettre}</p>' not in c:
                 err(quiz['id'], q['id'], f'corrigé : « Bonne réponse : {lettre} » absent')
         if t in ('qcu', 'qcm'):
-            ordre = [html_texte(o['texte']) for o in B.options_dans_l_ordre(q, lettre)]
+            ordre = [B.texte_option(o, quiz) for o in B.options_dans_l_ordre(q, lettre)]
             pos = [h.find(f'<li>{x}</li>', h.find(f'id="{q["id"]}"')) for x in ordre]
             if -1 in pos or pos != sorted(pos):
                 err(quiz['id'], q['id'], "aperçu élève : options absentes ou pas dans l'ordre du XML")
