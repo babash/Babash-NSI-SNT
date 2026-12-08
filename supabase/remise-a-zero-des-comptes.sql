@@ -20,7 +20,11 @@ begin;
 --   - Expédition Gombessa : 1 espace d'enseignant·e, 1 classe, 25 élèves et
 --     2 840 événements de leur journal (leur progression) ;
 --   - Court-circuit : 4 élèves et 3 programmes gardés (« Mes codes ») ;
---   - Alien Python, Lagon Arena, Calendrier des vacances : 0 ligne.
+--   - Lagon Arena : le Panthéon (0 tortue) et les 4 compteurs de l'accueil
+--     (parties, joueur·euse·s, salles, date du dernier ménage) : l'accueil
+--     n'affiche plus de nombres jusqu'à la prochaine partie, et le Panthéon
+--     repart vide (décision de l'enseignant du 8/12 : « Tout effacer ») ;
+--   - Alien Python, salles de Lagon Arena, Calendrier des vacances : 0 ligne.
 --  Les nombres du jour du collage s'affichent dans le bilan (colonne Avant).
 --  Les enseignant·e·s (vous compris) recréent leur espace et leurs classes ;
 --  les élèves recréent leur code. Les anciens codes et liens de classe ne
@@ -29,8 +33,9 @@ begin;
 --  Ce qui est gardé : les référentiels et ce qui n'est pas un compte (liste
 --  complète plus bas, avec la raison de chaque table) : le catalogue de
 --  l'avatar, les hauts faits, les mots des codes, les barèmes, les
---  applications, le sel secret, les compteurs et le Panthéon de Lagon Arena,
---  les réponses du questionnaire de SNT 1er jour.
+--  applications, le sel secret, le mot de passe d'administration du Panthéon
+--  de Lagon Arena (un réglage), les réponses du questionnaire de SNT 1er jour
+--  (exception décidée par l'enseignant le 8/12).
 --  Hello GO (schéma grand_oral, fonctions go_) : rien n'est touché ; le
 --  fichier le vérifie (lignes et définitions identiques avant et après).
 --
@@ -51,7 +56,9 @@ begin;
 --  Les compteurs d'identifiants (séquences) ne repartent pas de 1 : ce n'est
 --  pas utile, et ce n'est pas une donnée.
 --
---  Le bilan « avant → après » est la dernière requête, après commit : il ne
+--  Le bilan « avant → après » est la dernière requête, après commit : elle ne
+--  fait que LIRE (aucune écriture ; elle relit les nombres relevés pendant la
+--  transaction) ; elle est placée là pour que l'éditeur SQL l'affiche. Elle ne
 --  s'affiche que si tout est passé. Sinon, l'éditeur montre le message
 --  d'arrêt, et rien n'a été modifié.
 --  Vérifier ensuite : remise-a-zero-des-comptes-verification.sql (lecture).
@@ -95,6 +102,8 @@ insert into raz_plan (ordre, schema_nom, table_nom, sort, raison) values
   (404, 'lagon', 'salles_secrets',      'vidée',  'secrets de pilotage des salles des enseignant·e·s'),
   (405, 'lagon', 'joueurs',             'vidée',  'joueurs des salles'),
   (406, 'lagon', 'salles',              'vidée',  'salles des enseignant·e·s'),
+  (407, 'lagon', 'pantheon',            'vidée',  'le Panthéon : pseudos et tortues (décision du 8/12 : « Tout effacer »)'),
+  (408, 'lagon', 'compteurs',           'vidée',  'les nombres de l''accueil (décision du 8/12) ; les fonctions recréent chaque ligne au premier usage'),
   -- Court-circuit
   (501, 'court_circuit', 'programmes',  'vidée',  'programmes gardés par les élèves (« Mes codes »)'),
   (502, 'court_circuit', 'eleves',      'vidée',  'comptes des élèves'),
@@ -120,12 +129,10 @@ insert into raz_plan (ordre, schema_nom, table_nom, sort, raison) values
   (911, 'commun', 'menage',             'gardée', 'date du dernier ménage'),
   (912, 'court_circuit', 'mots',        'gardée', 'référentiel : les mots des codes'),
   (913, 'court_circuit', 'menage',      'gardée', 'date du dernier ménage'),
-  (914, 'lagon', 'compteurs',           'gardée', 'les nombres publics de l''accueil'),
-  (915, 'lagon', 'pantheon',            'gardée', 'le Panthéon (consigne du 8/12)'),
-  (916, 'lagon', 'pantheon_admin',      'gardée', 'le mot de passe de l''administration du Panthéon (réglage, pas un compte)'),
+  (916, 'lagon', 'pantheon_admin',      'gardée', 'le mot de passe de l''administration du Panthéon (réglage, pas un compte ; décision du 8/12)'),
   (917, 'vacances', 'mots',             'gardée', 'référentiel : les mots des codes'),
   (918, 'vacances', 'menage',           'gardée', 'date du dernier ménage'),
-  (919, 'public', 'snt_responses',      'gardée', 'réponses au questionnaire de SNT 1er jour (pas des comptes ; consigne du 8/12)');
+  (919, 'public', 'snt_responses',      'gardée', 'réponses au questionnaire de SNT 1er jour (exception décidée le 8/12)');
 
 -- Les schémas qui ne sont pas des applications (plateforme Supabase), et Hello GO, protégé.
 create temporary table raz_hors (schema_nom text primary key) on commit preserve rows;

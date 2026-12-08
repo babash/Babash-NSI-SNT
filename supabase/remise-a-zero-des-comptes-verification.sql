@@ -1,6 +1,7 @@
 -- Base unique « Babash - applications », après remise-a-zero-des-comptes.sql : vérification en lecture seule
 -- (count(*) et métadonnées ; aucune valeur n'est lue). Se colle dans l'éditeur SQL, ou se lance par l'outil execute_sql.
--- Les tables vidées doivent être à 0 (« ok »). Les tables gardées et celles de Hello GO se comparent à la colonne
+-- Les tables vidées doivent être à 0 (« ok »), juste après la remise à zéro : lagon.compteurs se remplit de nouveau
+-- dès qu'une page de Lagon Arena s'ouvre (le ménage écrit sa date), ce qui n'est pas un écart. Les tables gardées et celles de Hello GO se comparent à la colonne
 -- « Après » du bilan affiché par la remise à zéro (« à comparer ») : elles peuvent avoir bougé depuis, si une page a servi.
 -- Les nombres du 8/12/2026 (avant la remise à zéro) sont rappelés pour mémoire.
 with plan(ordre, schema_nom, table_nom, sort, le_8_12) as (values
@@ -14,6 +15,7 @@ with plan(ordre, schema_nom, table_nom, sort, le_8_12) as (values
   (301, 'public', 'alien_progress', 'vidée', 0), (302, 'public', 'alien_students', 'vidée', 0), (303, 'public', 'alien_classes', 'vidée', 0),
   (401, 'lagon', 'scores', 'vidée', 0), (402, 'lagon', 'programmes', 'vidée', 0), (403, 'lagon', 'joueurs_jetons', 'vidée', 0),
   (404, 'lagon', 'salles_secrets', 'vidée', 0), (405, 'lagon', 'joueurs', 'vidée', 0), (406, 'lagon', 'salles', 'vidée', 0),
+  (407, 'lagon', 'pantheon', 'vidée', 0), (408, 'lagon', 'compteurs', 'vidée', 4),
   (501, 'court_circuit', 'programmes', 'vidée', 3), (502, 'court_circuit', 'eleves', 'vidée', 4),
   (601, 'vacances', 'resultats', 'vidée', 0), (602, 'vacances', 'sessions', 'vidée', 0), (603, 'vacances', 'inscriptions', 'vidée', 0),
   (604, 'vacances', 'cases', 'vidée', 0), (605, 'vacances', 'calendriers', 'vidée', 0), (606, 'vacances', 'eleves', 'vidée', 0),
@@ -23,7 +25,7 @@ with plan(ordre, schema_nom, table_nom, sort, le_8_12) as (values
   (907, 'commun', 'baremes', 'gardée', 9), (908, 'commun', 'activites', 'gardée', 134), (909, 'commun', 'secret', 'gardée', 1),
   (910, 'commun', 'essais', 'gardée', 4), (911, 'commun', 'menage', 'gardée', 1),
   (912, 'court_circuit', 'mots', 'gardée', 64), (913, 'court_circuit', 'menage', 'gardée', 1),
-  (914, 'lagon', 'compteurs', 'gardée', 4), (915, 'lagon', 'pantheon', 'gardée', 0), (916, 'lagon', 'pantheon_admin', 'gardée', 0),
+  (916, 'lagon', 'pantheon_admin', 'gardée', 0),
   (917, 'vacances', 'mots', 'gardée', 64), (918, 'vacances', 'menage', 'gardée', 1), (919, 'public', 'snt_responses', 'gardée', 45),
   (1001, 'grand_oral', 'enseignants', 'Hello GO', 1), (1002, 'grand_oral', 'classes', 'Hello GO', 1),
   (1003, 'grand_oral', 'eleves', 'Hello GO', 9), (1004, 'grand_oral', 'sessions', 'Hello GO', 9), (1005, 'grand_oral', 'mots', 'Hello GO', 64)),

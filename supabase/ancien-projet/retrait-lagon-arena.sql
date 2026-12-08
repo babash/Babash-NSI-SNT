@@ -49,9 +49,13 @@ begin;
 --     (fonction, règle d'accès, vue, clé étrangère ou valeur par défaut) ;
 --   - si la Guilde a changé pendant le retrait.
 --
---  Le bilan « avant → après » est la dernière requête, après commit : il ne
+--  Le bilan « avant → après » est la dernière requête, après commit : elle ne
+--  fait que LIRE (aucune écriture ; elle relit les nombres relevés pendant la
+--  transaction) ; elle est placée là pour que l'éditeur SQL l'affiche. Elle ne
 --  s'affiche que si tout est passé. Sinon, l'éditeur montre le message
 --  d'arrêt, et rien n'a été modifié.
+--  Avant : retrait-lagon-arena-lecture.sql (lecture seule), dont le résultat
+--  confirme les listes de ce fichier.
 --  Vérifier ensuite : retrait-lagon-arena-verification.sql (lecture seule).
 --  Essayé sur une reproduction locale de l'ancien projet (LISEZMOI.md).
 -- =============================================================================
