@@ -226,7 +226,9 @@ async def principal(dossier, avant, captures):
         b = pg.locator(".cc-retour")
         verifier(await b.is_visible(), "séance : le bandeau est là dès l'arrivée")
         t = await b.inner_text()
-        verifier("Tu viens d'une séance de QuizzNSI." in t and "QuizzNSI te reconnaîtra" in t, f"séance : le texte du bandeau ({t!r})")
+        # en démonstration, rien n'est gardé en quittant la page : le bandeau ne promet pas que QuizzNSI reconnaîtra l'élève
+        verifier("Tu viens d'une séance de QuizzNSI." in t and "Quand tu as fini ici, reviens-y avec ce bouton." in t and "reconnaîtra" not in t,
+                 f"séance : le texte du bandeau ({t!r})")
         a = b.locator("a.cc-retour-lien")
         verifier((await a.inner_text()).strip().endswith("Revenir à la séance") and await a.get_attribute("href") == SEANCE,
                  "séance : « Revenir à la séance » vers l'adresse exacte")
@@ -236,7 +238,8 @@ async def principal(dossier, avant, captures):
         await pg.fill(".cc-chiffres", code[-3:])
         await pg.click("text=C'est noté")
         await pg.wait_for_selector(".cc-salut")
-        verifier(await b.is_visible() and "Ton compte est ouvert sur cet appareil" in await b.inner_text(), "après « C'est noté » : le bandeau revient")
+        t = await b.inner_text()
+        verifier(await b.is_visible() and "Quand tu as fini ici" in t and "reconnaîtra" not in t, f"après « C'est noté » : le bandeau revient ({t!r})")
         verifier("cc-principal" in (await b.locator("a.cc-retour-lien").get_attribute("class")), "planque : le bouton de retour est principal")
         verifier(urllib.parse.parse_qs(urllib.parse.urlsplit(pg.url).query).get("retour") == [SEANCE], f"?retour= gardé ({pg.url})")
         # l'avatar changé puis porté
@@ -384,6 +387,24 @@ HORS_CONNEXION = "Object.defineProperty(Navigator.prototype, 'onLine', { get: ()
 # Une session inventée, gardée dans l'onglet (comme sans « C'est mon téléphone ») ; le jeton est un texte d'essai
 SESSION = ("if (!sessionStorage.getItem('compte-commun:session')) sessionStorage.setItem('compte-commun:session', JSON.stringify("
            "{ jeton: 'jeton-essai-invente', jusqu: new Date(Date.now() + 864e5).toISOString(), pseudo: 'Ixo', appareil: false }));")
+# La même, gardée dans le navigateur (comme avec « C'est mon téléphone »)
+SESSION_APPAREIL = ("if (!localStorage.getItem('compte-commun:session')) localStorage.setItem('compte-commun:session', JSON.stringify("
+                    "{ jeton: 'jeton-essai-invente', jusqu: new Date(Date.now() + 30 * 864e5).toISOString(), pseudo: 'Ixo', appareil: true }));")
+
+
+def code_dans(liste):
+    """Réécrit COMPTE_COMMUN_CODE_DANS dans reglages.js (les deux états du réglage, quelle que soit la branche)."""
+    import re
+    return lambda t: re.sub(r"COMPTE_COMMUN_CODE_DANS:\s*\[[^\]]*\]", "COMPTE_COMMUN_CODE_DANS: " + json.dumps(liste), t)
+
+
+# Le texte du bandeau, en ligne, selon le réglage et l'étape (le tableau réglage → phrase du rapport)
+def phrase_attendue(lit, etat, appareil):
+    if not lit:
+        return "Quand tu as fini ici, reviens-y avec ce bouton."
+    if etat == "accueil":
+        return "Crée ton code ou entre avec, puis reviens : QuizzNSI te reconnaîtra."
+    return "Ton compte est ouvert sur cet appareil : QuizzNSI te reconnaîtra."
 
 
 async def bandeau(pg):
@@ -549,12 +570,23 @@ async def etats(nav, dossier, base, captures):
     # f. En ligne, connecté·e (API imitée : la fiche inventée de la démonstration) : planque, onglets ;
     #    puis la session refusée, et la base injoignable à la reprise
     api = {"commun_catalogue": cat_ok, "commun_reprise": (200, d["reprise"], 0), "commun_ma_classe": (200, d["classe"], 0)}
+    # le texte du bandeau dans les deux états de COMPTE_COMMUN_CODE_DANS, sans compte et connecté·e (onglet ou appareil)
+    for liste in ([], ["quizz_nsi"]):
+        lit = bool(liste)
+        for etat, session, appareil in (("accueil", "", False), ("planque", SESSION, False), ("planque", SESSION_APPAREIL, True)):
+            pg = await page(en_ligne=True, api=api, avance=GUET_CADRE_VIDE + session, reglages=code_dans(liste))
+            await pg.goto(planque(base, SEANCE))
+            await pg.wait_for_selector(".cc-salut" if session else "#titre-creer", timeout=15000)
+            quoi = f"en ligne, CODE_DANS={liste}, {etat}{' (C\'est mon téléphone)' if appareil else ' (onglet)' if session else ''}"
+            await bandeau_sain(pg, quoi, principal=etat == "planque")
+            t = (await bandeau(pg))["texte"]
+            attendu = phrase_attendue(lit, etat, appareil)
+            verifier(attendu in t and ("reconnaîtra" in t) == lit, f"{quoi} : « {attendu} » ({t!r})")
+            await pg.close()
     pg = await page(en_ligne=True, api=api, avance=GUET_CADRE_VIDE + SESSION)
     await pg.goto(planque(base, SEANCE))
     await pg.wait_for_selector(".cc-salut", timeout=15000)
     await bandeau_sain(pg, "en ligne, connecté·e", principal=True)
-    t = (await bandeau(pg))["texte"]
-    verifier("Quand tu as fini ici, reviens-y avec ce bouton." in t, f"en ligne, connecté·e : le texte du bandeau ({t!r})")
     for o in await pg.locator("[role=tab]").evaluate_all("l => l.map(x => x.id)"):
         await pg.click("#" + o)
         await bandeau_sain(pg, f"en ligne, onglet {o[7:]}", principal=True)

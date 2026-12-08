@@ -76,7 +76,9 @@
     O.vider(bandeRetour);
     bandeRetour.hidden = true;
     if (etat === 'code') return;
-    var lit = (etat === 'accueil' || etat === 'planque') && codeMarcheDans(retour.application);
+    /* En démonstration (réglage à false, ou incomplet), rien n'est gardé en quittant la page : l'application
+       ne reconnaîtrait personne, le bandeau ne le promet donc pas */
+    var lit = (etat === 'accueil' || etat === 'planque') && CC.mode() !== 'demo' && codeMarcheDans(retour.application);
     var d = retour.seance ? 'Tu viens d\'une séance de ' + retour.nom + '.' : 'Tu viens de ' + retour.nom + '.';
     var suite = etat === 'erreur' ? 'Ta planque ne s\'ouvre pas pour l\'instant : tu peux y retourner sans attendre.'
       : !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
