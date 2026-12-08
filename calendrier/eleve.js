@@ -20,8 +20,11 @@
      une empreinte du jeton). Planque fermée, expirée, absente de cet onglet, ou différente : la session est abandonnée
      (fermée en base et sur l'appareil) avant tout affichage. Un code relié tapé ici n'ouvre pas de session : on entre
      par sa planque. Pas de planque ouverte, pas de calendrier relié.
-   - I2. Le Calendrier n'affiche jamais le code d'un compte relié à une planque (ce code ouvre la planque) ; le code
-     d'un ancien compte non relié n'est montré qu'à la session qui lui est accordée.
+   - I2. Le Calendrier n'affiche jamais le code d'un compte que la base dit relié (ce code ouvre la planque) : il la
+     consulte juste avant de montrer un code (« Mon compte », « Voici ton code »), même dans une page restée ouverte. Un
+     code déjà affiché reste à l'écran jusqu'au retour au premier plan ou au geste suivant : c'est l'onglet laissé
+     ouvert, dit dans le risque (calendrier/supabase/LISEZMOI.md). Le code d'un ancien compte non relié n'est montré
+     qu'à la session qui lui est accordée.
    - I3. L'intention de relier (« Aller à ma planque » depuis « Relier à ma planque ») est consommée au premier retour
      de cette session, relié ou non, question ouverte ou non.
    - I4. Rien d'une session non accordée n'est dessiné, lu ni atteignable : la question « Relier … ? » s'ouvre sur un
@@ -167,7 +170,7 @@
     // un ancien code non relié : seulement si aucune planque n'est ouverte ici (sinon : la question, ou l'abandon)
     return !q;
   }
-  // LE SEUL ENDROIT qui donne un code du Calendrier à afficher (I2) : jamais celui d'un compte relié à une planque,
+  // LE SEUL ENDROIT qui donne un code du Calendrier à afficher (I2) : jamais celui d'un compte que la base dit relié,
   // jamais celui d'une session qui n'est pas accordée à la personne présente
   function codeAffichable(rep) {
     if (!session || !session.code) return null;
@@ -429,7 +432,7 @@
       "<li>Le corrigé expliqué s'ouvre trois jours après la case.</li><li>Aucun classement : chacun·e avance à son rythme.</li></ul>" +
       (BRANCHE
         ? (k.inscriptions_ouvertes ? "" : '<p class="message info">Les inscriptions sont fermées : si tu es déjà dans ce calendrier, entre avec ton code.</p>') + "</section>" + cartePlanque() +
-          '<section class="carte"><h2>J\'ai un code du Calendrier</h2><p class="doux">Les codes du Calendrier déjà donnés marchent encore.</p><div class="pile"><button class="btn large" data-act="connexion">Entrer avec mon code du Calendrier</button></div></section>' +
+          '<section class="carte"><h2>J\'ai un code du Calendrier</h2><p class="doux">Les codes du Calendrier déjà donnés marchent encore ici, tant qu\'ils ne sont pas reliés à une planque ; un code relié s\'entre à l\'entrée de la planque.</p><div class="pile"><button class="btn large" data-act="connexion">Entrer avec mon code du Calendrier</button></div></section>' +
           '<p class="sans-compte"><button class="lien" data-act="sans-compte">Jouer sans compte</button> : rien n\'est gardé, ni ici ni en ligne.</p>'
         : '<div class="pile">' + (k.inscriptions_ouvertes ? '<button class="btn plein large" data-act="nouveau">Je suis nouveau ou nouvelle</button>' : '<p class="message info">Les inscriptions sont fermées : si tu as un code, entre-le.</p>') +
           '<button class="btn large" data-act="connexion">J\'ai déjà un code</button></div></section>'));

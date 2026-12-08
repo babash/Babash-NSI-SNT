@@ -17,7 +17,8 @@ Les états parcourus (réglage « vacances » actif) :
 Pour chacune, ce que la page doit montrer est calculé d'après les invariants (calendrier/eleve.js, en tête), puis
 comparé à ce qu'elle montre :
 - I1 : une session reliée n'est montrée qu'avec CETTE planque ouverte ici ; sinon elle est abandonnée, en base aussi ;
-- I2 : le code d'un compte relié n'apparaît jamais (page, « Mon compte ») ;
+- I2 : le code d'un compte que la base dit relié n'apparaît pas (page, « Mon compte ») ; la base est consultée juste
+  avant de montrer un code (un code déjà affiché reste jusqu'au retour au premier plan ou au geste suivant) ;
 - I3 : l'intention est consommée au premier retour ;
 - I4 : rien d'une session non accordée n'est dessiné (ni calendrier, ni pseudo, ni code), la question a un fond neutre ;
 - I5 : sans « C'est mon téléphone », une session ne passe pas dans un autre onglet.
@@ -299,7 +300,7 @@ def main():
                 verifier(pg2.evaluate("sessionStorage.getItem('cv:relier')") is None or not intention_vue, f"{nom} I3 : l'intention est consommée")
             if intention_vue and session_vue:
                 verifier(pg2.evaluate("sessionStorage.getItem('cv:relier')") is None, f"{nom} I3 : l'intention est consommée au premier retour")
-            # I2 : le code d'un compte relié n'apparaît jamais ; « Mon compte » d'une session accordée
+            # I2 : le code d'un compte que la base dit relié n'apparaît pas ; « Mon compte » d'une session accordée
             if attendu == "calendrier":
                 pg2.get_by_role("button", name="Mon code et mon compte").click()
                 pg2.wait_for_timeout(300)
