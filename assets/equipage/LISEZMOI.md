@@ -79,7 +79,7 @@ Options :
 | Option | Défaut | Rôle |
 |---|---|---|
 | `taille` | 96 | hauteur en pixels CSS |
-| `etat` | `repos` | `repos`, `content`, `tres_content`, `triste`, `concentre`, `salue`, `dort` |
+| `etat` | `repos` | `repos`, `content`, `tres_content`, `triste`, `concentre`, `salue`, `dort`, `marche` (2.4) |
 | `cadre` | `auto` | `pastille` (visage, sous 32 px), `buste` (32 à 63 px), `entier` (64 px et plus) |
 | `compagnon` | `true` | `false` pour cacher le compagnon (il n'apparaît qu'en cadre entier) |
 | `anime` | `true` | `false` pour l'image fixe |
@@ -94,6 +94,12 @@ Netteté : 24 px (pastille 24 × 24), 32 px (buste 32 × 32), 56, 112, 168 ou 22
 ## Les états
 
 Sept états, chacun une suite de 3 à 5 images (CSS, sans script) : au repos (respire, regarde à gauche et à droite, cligne), content·e (saute, petits cœurs), très content·e (bras levés, yeux en étoile, confettis : pour la réussite), triste (nuage qui pleut, larmes en cascade, traits d'abattement : après une erreur), concentré·e (tablette, langue tirée, goutte de sueur, engrenage, puis l'ampoule de l'idée), salue (clin d'œil), dort (Zzz et bulle au nez qui éclate : salon d'attente). Avec `prefers-reduced-motion`, à l'impression ou avec `anime: false`, seule la première image reste.
+
+**La marche** (version 2.4.0, T300b : pour le Calendrier des vacances, où l'avatar avance sur sa route) : `etat: 'marche'`, de face, 4 images (0,76 s le cycle). Le pied gauche puis le pied droit se lèvent de 2 pixels, le bras opposé balance, le corps rebondit d'un pixel entre deux pas.
+- Un objet porté aux pieds (palmes, bottes…) suit le pied ; ce qui reste au sol (le ballon, le skate) ne bouge pas.
+- En fauteuil, les roues tournent ; Nuée et Esprit flottent ; le compagnon suit.
+- L'image fixe (mouvement réduit, impression, `anime: false`) est un pas, le pied gauche levé.
+- Rien ne change dans les autres états : leurs images sont identiques à celles de la version 2.3.0, au caractère près.
 
 ## Dans les applications (T133b)
 

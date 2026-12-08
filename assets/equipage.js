@@ -25,7 +25,7 @@
 (function (racine) {
   'use strict';
 
-  var VERSION = '2.3.0';
+  var VERSION = '2.4.0';
   var CONTOUR = '#1b1530', NOIR = '#2b2143';
   var NC = '#3ff0ff', NR = '#ff4fb8', NJ = '#e8ff3a', NV = '#8a5bff', NO = '#ff9a3a', NG = '#5dff8a';
 
@@ -463,12 +463,14 @@
   var POSES_BRAS = {
     repos: ['dddddd', 'dddddd'], haut: ['ooooou', 'ooooou'], salut: ['dddddd', 'ooooouu'], salut2: ['dddddd', 'oooouuu'],
     tenir: ['dddddd', 'dOdOdd'], ouvert: ['dOdOdd', 'dOdOdd'], assis: ['dOdOdd', 'dOdOdd'], triste: ['dddddd', 'dddddd'],
-    clavier: ['ddddiii', 'ddddiii'], clavier2: ['dddiiii', 'ddddiii'], clavier3: ['ddddiii', 'dddiiii']
+    clavier: ['ddddiii', 'ddddiii'], clavier2: ['dddiiii', 'ddddiii'], clavier3: ['ddddiii', 'dddiiii'],
+    /* 2.4 (T300b) : la marche, un bras qui balance vers l'avant à tour de rôle */
+    marche1: ['dOdddd', 'dddddd'], marche2: ['dddddd', 'dOdddd']
   };
   function bras(c, pose) {
     if (c.assis && (pose === 'repos' || pose === 'triste' || pose === 'ouvert' || pose === 'tenir')) pose = 'assis';
     var mv = (POSES_BRAS[pose] || POSES_BRAS.repos).slice();
-    if (pose === 'repos' && TIENT[c.cfg.acc]) mv[1] = POSES_BRAS.tenir[1];
+    if ((pose === 'repos' || pose === 'marche1' || pose === 'marche2') && TIENT[c.cfg.acc]) mv[1] = POSES_BRAS.tenir[1];
     var l = c.tx0 - 2, r = c.tx1 + 1;
     if (pose === 'triste') { l += 1; r -= 1; }
     return [chemin(l, TY + 1, -1, mv[0]), chemin(r, TY + 1, 1, mv[1]), pose];
@@ -478,7 +480,13 @@
     pose = pose || {};
     var c = new Ctx(cfg, pose);
     objetsDerriere(c);
-    arriere(c); jambes(c); objetsPieds(c); torse(c);
+    arriere(c); jambes(c);
+    /* 2.4 : le pied se lève avant ce qui reste au sol (le ballon), après ce qui se porte aux pieds (palmes, bottes…) */
+    var leve = pose.pas && !c.assis && !SANS_CORPS[c.lig], auSol = own(AU_SOL, cfg.o.pieds);
+    if (leve && auSol) leverPied(c, pose.pas);
+    objetsPieds(c);
+    if (leve && !auSol) leverPied(c, pose.pas);
+    torse(c);
     var b = bras(c, pose.bras || 'repos');
     c.BL = b[0]; c.BR = b[1]; c.brasPose = b[2];
     peindreBras(c, c.BL, 0); peindreBras(c, c.BR, 1);
@@ -492,6 +500,20 @@
     R.sur(c.L); R.sur(c.F, 0, 0, false);
     R.main = c.BR[c.BR.length - 1];
     return R;
+  }
+
+  /* ---------- 2.4 (T300b) : la marche. Le pied (chaussure, cheville et ce qui est aux pieds) se lève de 2 pixels,
+     à gauche (pas 1) ou à droite (pas 2) ; seuls les pixels sous le bas du pantalon, de ce côté du corps, bougent (un ballon aux pieds suit le pied entier).
+     Rien n'est appelé hors de l'état « marche » : les autres images ne changent pas. */
+  var AU_SOL = { ballon_foot: 1, skate: 1 };
+  function leverPied(c, cote) {
+    var L = c.L, x0 = cote === 1 ? 0 : CX, x1 = cote === 1 ? CX - 1 : W - 1, LEVE = 2, pris = [];
+    L.p.forEach(function (v, k) {
+      var x = k % K, y = (k - x) / K;
+      if (x >= x0 && x <= x1 && y >= SY0 && y <= G + 1) pris.push([x, y, v, L.m.has(k)]);
+    });
+    pris.forEach(function (a) { L.p.delete(a[1] * K + a[0]); L.m.delete(a[1] * K + a[0]); });
+    pris.forEach(function (a) { var k = (a[1] - LEVE) * K + a[0]; L.p.set(k, a[2]); if (a[3]) L.m.add(k); else L.m.delete(k); });
   }
 
   /* ---------- arrière */
@@ -2486,6 +2508,13 @@
       I(900, { bras: 'repos', yeux: 'doux', bouche: 'neutre', tete: 'baisse', souffle: 1 }, { fx: [['zzz', 1], ['bulle_nez', 3]] }),
       I(250, { bras: 'repos', yeux: 'doux', bouche: 'o', tete: 'baisse' }, { fx: [['zzz', 2], ['bulle_nez', 4]] }),
       I(900, { bras: 'repos', yeux: 'doux', bouche: 'petit', tete: 'baisse' }, { fx: [['zzz', 3], ['bulle_nez', 1]] })] },
+    /* 2.4 (T300b) : la marche, de face (un pied levé à tour de rôle, le bras opposé qui balance, un léger rebond) ;
+       en fauteuil, les roues tournent ; Nuée et Esprit flottent. L'image fixe est un pas (le pied gauche levé). */
+    marche: { nom: 'marche', comp: 'neutre', images: [
+      I(220, { bras: 'marche2', yeux: 'ouverts', bouche: 'sourire', pas: 1, roue: 1 }, { cn: 1 }),
+      I(160, { bras: 'repos', yeux: 'ouverts', bouche: 'sourire', roue: 2 }, { dy: -1 }),
+      I(220, { bras: 'marche1', yeux: 'ouverts', bouche: 'sourire', pas: 2, roue: 3 }, { cn: 1 }),
+      I(160, { bras: 'repos', yeux: 'ouverts', bouche: 'sourire', roue: 4 }, { dy: -1 })] },
     /* le geste « tempête » (T133c) : un tour sur soi-même dans un petit tourbillon ; l'image fixe garde le tourbillon */
     tempete: { nom: 'tourbillonne', comp: 'content', images: [
       I(300, { bras: 'ouvert', yeux: 'grands', bouche: 'o' }, { fx: [['tourbillon', 0]] }),
