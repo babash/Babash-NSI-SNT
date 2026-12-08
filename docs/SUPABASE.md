@@ -192,6 +192,14 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   de l'enseignant, limitée au Calendrier. La migration `vacances_0002_index_resultats` (un index,
   sans effacer aucune donnée) est appliquée depuis le 24 novembre 2026 (13:30) : c'est la dernière
   de l'historique des migrations du projet.
+- **La durée d'un calendrier** : 30 jours au plus (`vacances_0001`).
+  - La migration `vacances_0004` porte cette durée à 35 jours au plus (700 cases au plus). Elle
+    change deux contraintes et deux fonctions, sans toucher aucune ligne ni aucune donnée d'élève.
+    Elle est relue par un Gardien (T299, 8 décembre 2026) et montrable. Elle n'est **pas collée**.
+  - Depuis le 9 décembre 2026, la page de l'enseignant·e lit la durée dans le réglage `DUREE_MAX`
+    de `calendrier/config.js` (30). Elle n'envoie pas un calendrier plus long.
+  - Le réglage passe à 35 juste après le collage, pas avant : sinon, la page proposerait 32 jours,
+    et la base les refuserait.
 - **Ce qui est gardé en ligne** : le prénom ou le pseudo choisi par l'élève (jamais le nom de
   famille), son code et, pour chaque case jouée, le niveau, la réussite, les étoiles, le nombre
   d'essais et de coups de pouce, la durée et la date. Les réponses tapées ne sont jamais
@@ -377,6 +385,11 @@ Les fichiers de `0011` (les séances de QuizzNSI), `0012` (le niveau), `vacances
 Calendrier relié au compte commun) et Alien Python `0002` à `0004` avaient été relus en
 novembre, mais n'ont jamais été versés dans un dépôt : ils sont **perdus** (T276). Il faut les
 réécrire contre la base d'aujourd'hui, puis les faire relire par un Gardien avant de les montrer.
+**`vacances_0003` est réécrit** (T294, 8 décembre 2026), sur la branche de travail de
+l'Architecte (T294).
+- Son SQL, relu par un Gardien (T296, puis T299), est montrable.
+- Mais la page du Calendrier relié à la planque est encore à corriger (le 9 décembre 2026) : ni
+  cette page ni ce SQL ne sont publiés, et rien n'est collé.
 `0013` (les retours des élèves, T163) est sur sa branche, jamais relu.
 
 Le retrait de l'ancien Lagon Arena est collé et vérifié (voir plus haut). La remise à zéro des comptes,
