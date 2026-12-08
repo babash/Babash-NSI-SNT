@@ -206,7 +206,9 @@
 @media (min-width: 1240px) { .cc-loge-choix { grid-template-columns: 1fr 1fr; } }
 .cc-ligne-loge { display: grid; grid-template-columns: 1fr; gap: .2rem; padding: .35rem 0; border-bottom: 1px dotted var(--line); }
 .cc-ligne-loge:last-child { border-bottom: 0; }
-.cc-ligne-loge label { font-weight: 700; font-size: .95rem; }
+.cc-ligne-loge label, .cc-ligne-etiquette { font-weight: 700; font-size: .95rem; }
+.cc-ligne-loge[hidden] { display: none; }
+.cc-ligne-fixe { padding: .55rem 0; color: var(--ink-soft); }
 .cc-teinte:empty { display: none; }
 @media (min-width: 420px) {
   .cc-ligne-loge { grid-template-columns: 7.5rem 1fr; align-items: center; column-gap: .6rem; }
@@ -316,8 +318,20 @@
 .petit { font-size: .9rem; }
 .cc-main .petit { color: var(--ink-soft); }
 
+/* ── Revenir à l'application d'où l'on vient (T281) ──
+   Au-dessus de main, pour survivre aux étapes de la planque ; trait fin, fond de panneau, aucun aplat sombre. */
+.cc-retour { margin-top: 1rem; padding: .7rem 1rem .8rem; border: 2px solid var(--accent); background: var(--panel); }
+.cc-retour[hidden] { display: none; }
+.cc-retour p { margin: 0; max-width: 46em; }
+.cc-retour .cc-actions { margin-top: .55rem; }
+.cc-retour-lien { max-width: 100%; overflow-wrap: anywhere; }
+.cc-retour-confirmer:empty { display: none; }
+.cc-retour-confirmer .cc-actions { margin-top: .4rem; }
+.cc-retour-loge:empty { display: none; }
+.cc-retour-loge { margin-top: .4rem; }
+
 @media print {
-  .cc-onglets, .cc-actions, .cc-annonces, .cc-demo, .cc-avatar-cadre { display: none !important; }
+  .cc-onglets, .cc-actions, .cc-annonces, .cc-demo, .cc-avatar-cadre, .cc-retour { display: none !important; }
   /* sur papier, les couleurs du clair même en affichage obscur (un cyan clair sort à 1,4:1 sur le blanc) */
   :root:not(#imprimer) .cc-page { --cc-ok: #047857; --cc-ok-bg: #FFFFFF; --cc-info-bg: #FFFFFF;
     --cc-accent-texte: #0E6177; --cc-principal-fond: #FFFFFF; --cc-principal-encre: #000000; }

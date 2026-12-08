@@ -4,11 +4,16 @@
    sa loge, la boutique d'apparences (ses crédits), ses hauts faits,
    sa classe (avatars et hauts faits des camarades, jamais d'XP ni de
    rang), ses applications, ses crédits et ses codes.
+   Depuis une application reliée (T281) : eleve/?retour=<adresse>, et
+   le bouton « Revenir à la séance » ou « Revenir à QuizzNSI » ; l'adresse
+   est vérifiée par CompteCommun.adresseDeRetour (liste blanche des
+   applications reliées), sinon ignorée.
    Le client : assets/compte-commun.js ; les morceaux de page :
    assets/compte-commun-pages.js. Architecte.
    Règles (décisions du 20/11) : aucun classement, aucun rang, aucun
    total ; l'XP reste cachée ; seul le solde de crédits est montré,
-   et seulement à soi. Tout se range par pseudo ou par catalogue.
+   à soi ; les camarades ne le voient pas (commun_ma_classe ne le rend
+   pas), l'enseignant·e de la classe le voit (commun_prof_classe). Tout se range par pseudo ou par catalogue.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -23,6 +28,88 @@
   var NIVEAUX = [];                  // les libellés des référentiels du site
 
   var A = null;                      // les apparences (identité, objets, familles)
+  var retour = null;                 // T281 : l'adresse de retour vérifiée ({ nom, adresse, seance, libelle }), ou null
+  var bandeRetour = null;            // T281 : le bandeau « Tu viens de… », au-dessus de main (il survit aux étapes)
+
+  /* T281 : ?retour=… ; une valeur non permise est ignorée sans erreur, et retirée de l'adresse */
+  function lireRetour() {
+    var v = null;
+    try { v = new URLSearchParams(location.search).get('retour'); } catch (e) { return null; }
+    if (v == null) return null;
+    var r = CC.adresseDeRetour ? CC.adresseDeRetour(v) : null;
+    if (!r) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('retour');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* sans importance */ }
+    }
+    return r;
+  }
+  /* L'adresse de la page sans le lien de classe, en gardant ?retour= (il survit aux étapes et au rechargement) */
+  function adresseSansClasse() {
+    return location.pathname + (retour ? '?retour=' + encodeURIComponent(retour.adresse) : '') + location.hash;
+  }
+
+  /* Les applications où le code marche déjà, sans crédit ni haut fait (réglage COMPTE_COMMUN_CODE_DANS) */
+  function codeDans() { return CC.applicationsDuCode ? CC.applicationsDuCode() : []; }
+  function listeNoms(l) {
+    var n = l.map(function (a) { return a.nom; });
+    return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1];
+  }
+  function codeMarcheDans(id) { return codeDans().some(function (a) { return a.id === id; }); }
+
+  /* ── T281 : revenir à l'application d'où l'on vient ───────────── */
+
+  /* etat : 'accueil' (entrer ou créer son code), 'code' (le code montré une fois : le bandeau se cache,
+     pour qu'on le note avant de partir), 'planque' */
+  function majRetour(etat) {
+    if (!bandeRetour) return;
+    O.vider(bandeRetour);
+    bandeRetour.hidden = etat === 'code';
+    if (etat === 'code') return;
+    var lit = codeMarcheDans(retour.application);
+    var d = retour.seance ? 'Tu viens d\'une séance de ' + retour.nom + '.' : 'Tu viens de ' + retour.nom + '.';
+    var suite = !lit ? 'Quand tu as fini ici, reviens-y avec ce bouton.'
+      : etat === 'planque' ? 'Ton compte est ouvert sur cet appareil : ' + retour.nom + ' te reconnaîtra.'
+      : 'Crée ton code ou entre avec, puis reviens : ' + retour.nom + ' te reconnaîtra.';
+    bandeRetour.appendChild(el('p', null, [el('strong', null, d), ' ', suite]));
+    bandeRetour.appendChild(blocRetour(etat === 'planque'));
+  }
+
+  /* Le lien de retour, et la place pour « ton nouvel avatar n'est pas porté » */
+  function blocRetour(principal) {
+    var zone = el('div', { class: 'cc-retour-confirmer' });
+    var a = el('a', { href: retour.adresse, class: 'cc-bouton cc-retour-lien ' + (principal ? 'cc-principal' : 'cc-discret') },
+      [el('span', { 'aria-hidden': 'true' }, '← '), retour.libelle]);
+    a.addEventListener('click', function (e) {
+      if (!avatarNonPorte()) return;
+      e.preventDefault();
+      O.vider(zone);
+      var porter = P.bouton('Le porter et revenir', { classe: 'cc-principal' });
+      var m = P.zoneMessage();
+      porter.addEventListener('click', function () {
+        P.occupe(porter, true);
+        CC.porter(essai).then(function (rep) {
+          if (!rep.ok) { P.occupe(porter, false); P.message(m, rep.message, 'erreur'); return; }
+          fiche.avatar = rep.avatar;
+          location.assign(retour.adresse);
+        });
+      });
+      var sans = el('a', { href: retour.adresse, class: 'cc-bouton cc-discret' }, 'Revenir sans le porter');
+      zone.appendChild(el('p', { class: 'cc-message cc-info', role: 'status' }, 'Ton nouvel avatar n\'est pas encore porté.'));
+      zone.appendChild(el('div', { class: 'cc-actions' }, [porter, sans]));
+      zone.appendChild(m);
+      porter.focus();
+    });
+    return el('div', { class: 'cc-retour-bloc' }, [el('div', { class: 'cc-actions' }, [a]), zone]);
+  }
+
+  /* Vrai si la loge montre un avatar essayé mais pas porté */
+  function avatarNonPorte() {
+    if (!fiche || !essai) return false;
+    try { return JSON.stringify(essai) !== JSON.stringify(copieAvatar(fiche.avatar)); } catch (e) { return false; }
+  }
 
   function lireClasseDeLAdresse() {
     try {
@@ -46,8 +133,14 @@
     CC.configurer(O.reglages());
     main = P.entete(racine, { page: 'eleve', puce: 'Élève', surTitre: ['compte commun'], titre: 'Ma planque',
       chapo: CC.applicationsBranchees() ? 'Ton avatar, tes hauts faits et ta classe. Un seul code pour toutes les applications.'
+        : codeDans().length ? 'Ton avatar et ta classe, avec un seul code. Il marche déjà dans ' + listeNoms(codeDans()) + ' ; bientôt, dans les autres applications du site.'
         : 'Ton avatar et ta classe, avec un seul code. Bientôt, ce code marchera aussi dans les applications du site.' });
     classeLien = lireClasseDeLAdresse();
+    retour = lireRetour();
+    if (retour) {
+      bandeRetour = el('div', { class: 'cc-retour', role: 'region', 'aria-label': 'Retour à ' + retour.nom });
+      main.parentNode.insertBefore(bandeRetour, main);
+    }
     main.appendChild(el('p', { class: 'vide' }, 'Chargement…'));
     CC.catalogue().then(function (rep) {
       if (!rep || !rep.elements) {
@@ -69,6 +162,8 @@
   function accueil(messageDepart) {
     O.vider(main);
     fiche = null;
+    essai = null;
+    majRetour('accueil');
     if (classeLien) main.appendChild(blocClasseDuLien());
     var grille = el('div', { class: 'cc-deux' });
 
@@ -109,7 +204,8 @@
       });
     });
     grille.appendChild(P.carte('Je suis nouveau ou nouvelle', [
-      el('p', { class: 'petit' }, CC.applicationsBranchees() ? 'Tu reçois un code. Il te servira dans toutes les applications du site.' : 'Tu reçois un code, qui te fait revenir ici depuis n\'importe quel appareil.'), f2], { id: 'titre-creer' }));
+      el('p', { class: 'petit' }, CC.applicationsBranchees() ? 'Tu reçois un code. Il te servira dans toutes les applications du site.'
+        : 'Tu reçois un code, qui te fait revenir ici depuis n\'importe quel appareil.' + (codeDans().length ? ' Il marche aussi dans ' + listeNoms(codeDans()) + '.' : '')), f2], { id: 'titre-creer' }));
     main.appendChild(grille);
 
     if (messageDepart) main.insertBefore(el('p', { class: 'cc-message cc-info', role: 'status' }, messageDepart), main.firstChild);
@@ -178,6 +274,7 @@
   /* Le code, montré en grand une fois ; on retape ses 3 chiffres pour être sûr·e de l'avoir noté */
   function montrerCode(codeAffiche, f) {
     O.vider(main);
+    majRetour('code');
     var chiffres = (codeAffiche.match(/(\d{3})$/) || [])[1] || '';
     var saisie = P.champ({ etiquette: 'Retape les 3 chiffres de ton code', inputmode: 'numeric', max: 3, classe: 'cc-chiffres', autocomplete: 'off' });
     var m = P.zoneMessage();
@@ -206,7 +303,7 @@
     if (classeLien && classeLien !== 'invalide') {
       var c = classeLien;
       classeLien = null;
-      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* sans importance */ }
+      try { history.replaceState(null, '', adresseSansClasse()); } catch (e) { /* sans importance */ }
       CC.rejoindre(c).then(function (rep) {
         P.annoncer(rep.message, rep.ok ? 'ok' : 'erreur');
         recharger(rep.ok ? null : rep.message);
@@ -230,6 +327,7 @@
   function planque(alerte) {
     O.vider(main);
     essai = copieAvatar(fiche.avatar);
+    majRetour('planque');
 
     var avatar = el('div', { class: 'cc-avatar-cadre' });
     CC.dessinerAvatar(avatar, fiche.avatar, { etat: 'salue', taille: 'grand', pseudo: fiche.pseudo });
@@ -293,6 +391,14 @@
     return cat.elements.filter(function (e) { return e.emplacement === 'haut' && possede(e); })
       .map(function (e) { return { id: e.id.split(':')[1], nom: e.nom }; });
   }
+  /* Les hauts dont la couleur ne se choisit pas : les hauts à gagner (dessinés d'une couleur fixe par le moteur,
+     HAUT_FIXE), les maillots aux couleurs d'un pays (MAILLOT_PAYS du moteur). Pas « aucun » : le moteur le dessine
+     comme un tee-shirt, de la couleur choisie, pour une lignée qui a un corps. Le moteur
+     (assets/equipage.js, Designer) ne publie pas encore cette liste : à reprendre de lui s'il l'expose. */
+  var HAUTS_COULEUR_FIXE = ['maillot_mada', 'maillot_comores'];
+  function couleurFixe(haut) {
+    return HAUTS_COULEUR_FIXE.indexOf(haut) >= 0 || hautsGagnes().some(function (h) { return h.id === haut; });
+  }
   function copieAvatar(a) { return JSON.parse(JSON.stringify(a || A.defaut)); }
 
   /* Une liste déroulante de la loge */
@@ -317,15 +423,19 @@
     function redessiner() { CC.dessinerAvatar(apercu, essai, { etat: 'repos', taille: 'grand', pseudo: fiche.pseudo }); }
     redessiner();
     var m = P.zoneMessage();
+    var apresPorter = el('div', { class: 'cc-retour-loge' });   // T281 : « Revenir à la séance », juste sous « C'est porté. »
     var enregistrer = P.bouton('Porter cet avatar', { classe: 'cc-principal' });
     var annuler = P.bouton('Revenir à mon avatar', { classe: 'cc-discret' });
     enregistrer.addEventListener('click', function () {
       P.occupe(enregistrer, true);
+      O.vider(apresPorter);
       CC.porter(essai).then(function (rep) {
         P.occupe(enregistrer, false);
         if (!rep.ok) { P.message(m, rep.message, 'erreur'); return; }
         fiche.avatar = rep.avatar;
+        essai = copieAvatar(fiche.avatar);
         P.message(m, 'C\'est porté.', 'ok');
+        if (retour) apresPorter.appendChild(blocRetour(true));
         var grand = main.querySelector('.cc-tete .cc-avatar-cadre');
         if (grand) CC.dessinerAvatar(grand, fiche.avatar, { etat: 'content', taille: 'grand', pseudo: fiche.pseudo });
       });
@@ -334,6 +444,19 @@
     function champ(cle) { return function (v) { essai[cle] = cle === 'teint' ? Number(v) : v; redessiner(); }; }
     function couleur(cle) { return function (v) { essai.couleurs = essai.couleurs || {}; essai.couleurs[cle] = v; redessiner(); }; }
     var c = essai.couleurs || {};
+    /* Suite U2 (T281) : un haut de couleur fixe (un haut à gagner, un maillot aux couleurs d'un pays) :
+       « Couleur du haut » ne changerait rien ; la ligne le dit (« Fixe pour ce haut »), sans liste à choisir.
+       La couleur choisie reste gardée pour un autre haut. */
+    var ligneCouleurHaut = choix('Couleur du haut', couleurs('tissu'), c.haut, couleur('haut'));
+    var ligneCouleurFixe = el('div', { class: 'cc-ligne-loge' }, [el('span', { class: 'cc-ligne-etiquette' }, 'Couleur du haut'),
+      el('span', { class: 'cc-ligne-fixe' })]);
+    function majCouleurHaut() {
+      var fixe = couleurFixe(essai.haut);
+      ligneCouleurHaut.hidden = fixe;
+      ligneCouleurFixe.hidden = !fixe;
+      ligneCouleurFixe.lastChild.textContent = 'Fixe pour ce haut';
+    }
+    majCouleurHaut();
 
     var identite = el('fieldset', { class: 'cc-groupe' }, [el('legend', null, 'Ton allure'),
       choix('Lignée', I.lignee, essai.lignee, champ('lignee')),
@@ -349,8 +472,8 @@
     identite.appendChild(fauteuil);
 
     var tenue = el('fieldset', { class: 'cc-groupe' }, [el('legend', null, 'Ta tenue'),
-      choix('Haut', I.haut.concat(hautsGagnes()), essai.haut, champ('haut')),
-      choix('Couleur du haut', couleurs('tissu'), c.haut, couleur('haut')),
+      choix('Haut', I.haut.concat(hautsGagnes()), essai.haut, function (v) { champ('haut')(v); majCouleurHaut(); }),
+      ligneCouleurHaut, ligneCouleurFixe,
       choix('Bas', I.bas, essai.bas, champ('bas')),
       choix('Couleur du bas', couleurs('tissu'), c.bas, couleur('bas')),
       choix('Chaussures', I.chaussures, essai.chaussures, champ('chaussures')),
@@ -384,7 +507,7 @@
       : 'Pour l\'instant : ton allure, ta tenue et le margouillat, gratuits. Les objets arrivent bientôt, avec la boutique.'));
 
     panneau.appendChild(el('div', { class: 'cc-loge' }, [
-      el('div', { class: 'cc-loge-apercu' }, [apercu, el('div', { class: 'cc-actions' }, [enregistrer, annuler]), m]),
+      el('div', { class: 'cc-loge-apercu' }, [apercu, el('div', { class: 'cc-actions' }, [enregistrer, annuler]), m, apresPorter]),
       el('div', null, [
         el('p', { class: 'petit' }, 'Ton allure et ta tenue sont gratuites et vont sur tout avatar. Les objets se prennent dans la boutique ; les compagnons se gagnent avec un haut fait.'),
         el('div', { class: 'cc-loge-choix' }, [identite, tenue, objets])
@@ -563,6 +686,7 @@
                 : h.secret ? 'Indice : ' + (h.indice || '…')
                 : h.accord === 'enseignant' ? 'Accordé par ton enseignant·e. ' + (h.description || '')
                 : atteignable(h) ? 'Pour l\'avoir : ' + (h.description || '')
+                : codeMarcheDans(a.id) ? 'Bientôt, quand ' + a.nom + ' donnera ses hauts faits. ' + (h.description || '')
                 : 'Bientôt, quand ' + a.nom + ' lira ton code. ' + (h.description || ''))
             ])
           ]);
@@ -579,7 +703,7 @@
     if (!classes.length) {
       panneau.appendChild(el('p', { class: 'cc-intro' }, 'Tu n\'es dans aucune classe pour l\'instant. Ton enseignant·e te donne un lien, un QR code ou un code de classe de 4 lettres.'));
     } else {
-      panneau.appendChild(el('p', { class: 'cc-intro' }, 'Les avatars et les hauts faits de ta classe, et seulement d\'elle. Personne ne voit tes crédits.'));
+      panneau.appendChild(el('p', { class: 'cc-intro' }, 'Les avatars et les hauts faits de ta classe, et seulement d\'elle. Tes camarades ne voient pas tes crédits ; ton enseignant·e les voit.'));
     }
     classes.forEach(function (c) {
       var sec = el('section', { class: 'cc-classe' }, [el('h3', null, c.nom), el('p', { class: 'petit' }, 'Avec ' + c.enseignant)]);
@@ -617,13 +741,16 @@
     var toutes = cat.applications.filter(function (a) { return a.id !== 'commun' && a.adresse; });
     function liste(apps) {
       return el('ul', { class: 'cc-apps' }, apps.map(function (a) {
-        return el('li', { class: 'cc-app' }, el('a', { href: a.adresse }, [el('strong', null, a.nom), el('span', { class: 'petit' }, ' Ouvrir')]));
+        var ici = !CC.applicationsBranchees() && codeMarcheDans(a.id);
+        return el('li', { class: 'cc-app' }, el('a', { href: a.adresse }, [el('strong', null, a.nom),
+          el('span', { class: 'petit' }, ici ? ' Ouvrir · ton code marche ici' : ' Ouvrir')]));
       }));
     }
     var deClasse = toutes.filter(function (a) { return mesApps[a.id]; });
     var autres = toutes.filter(function (a) { return !mesApps[a.id]; });
     panneau.appendChild(el('p', { class: 'cc-intro' }, CC.applicationsBranchees() ? 'Ton code marche dans chacune. Sur cet appareil, elles te reconnaissent toutes seules.'
-      : 'Les applications du site. Bientôt, ton code marchera dans chacune ; pour l\'instant, chacune a encore son propre code.'));
+      : codeDans().length ? 'Les applications du site. Ton code marche déjà dans ' + listeNoms(codeDans()) + ' ; bientôt, il marchera dans les autres.'
+      : 'Les applications du site. Bientôt, ton code marchera dans chacune ; pour l\'instant, celles qui ont des comptes gardent leur propre code.'));
     if (deClasse.length) { panneau.appendChild(el('h3', null, 'Celles de ta classe')); panneau.appendChild(liste(deClasse)); }
     panneau.appendChild(el('h3', null, deClasse.length ? 'Les autres' : 'Les applications'));
     panneau.appendChild(liste(autres));
@@ -641,7 +768,7 @@
   function remplirCredits(panneau) {
     O.vider(panneau);
     panneau.appendChild(el('p', { class: 'cc-intro' }, [
-      'Ton solde : ', el('strong', null, fiche.credits + ' crédits'), '. C\'est le seul nombre de ta planque, et toi seul·e le vois.']));
+      'Ton solde : ', el('strong', null, fiche.credits + ' crédits'), '. C\'est le seul nombre de ta planque. Tes camarades ne le voient pas ; ton enseignant·e le voit.']));
     if (CC.mode() === 'demo') panneau.appendChild(blocSimulation());
     var journal = fiche.journal || [];
     panneau.appendChild(el('h3', null, 'D\'où viennent tes crédits'));
@@ -711,7 +838,8 @@
     var ancienne = document.querySelector('.cc-carte-imprimee');
     if (ancienne) ancienne.parentNode.removeChild(ancienne);
     var carte = el('div', { class: 'cc-carte-imprimee', 'aria-hidden': 'true' }, [
-      el('p', { class: 'cc-carte-imprimee-titre' }, CC.applicationsBranchees() ? 'Mon code pour les applications de NSI et SNT' : 'Mon code pour le site Ressources NSI et SNT'),
+      el('p', { class: 'cc-carte-imprimee-titre' }, CC.applicationsBranchees() ? 'Mon code pour les applications de NSI et SNT'
+        : 'Mon code pour le site Ressources NSI et SNT' + (codeDans().length ? ' et pour ' + listeNoms(codeDans()) : '')),
       pseudo ? el('p', null, 'Pseudo : ' + pseudo) : null,
       el('p', { class: 'cc-code cc-code-grand' }, code),
       el('p', null, 'Pour revenir : babash.github.io/Babash-NSI-SNT/eleve/, puis « J\'ai déjà un code ».'),
