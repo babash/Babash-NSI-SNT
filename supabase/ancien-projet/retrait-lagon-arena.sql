@@ -249,7 +249,7 @@ do $$ begin perform pg_temp.empreinte_guilde('apres'); end $$;
 do $$
 declare reste text; ecart text;
 begin
-  select string_agg(objet, ', ' order by objet) into ecart from (
+  select string_agg(distinct objet, ', ' order by objet) into ecart from (
     (select objet, empreinte from retrait_guilde where moment = 'avant' except select objet, empreinte from retrait_guilde where moment = 'apres')
     union
     (select objet, empreinte from retrait_guilde where moment = 'apres' except select objet, empreinte from retrait_guilde where moment = 'avant')
