@@ -276,7 +276,10 @@ async def parcours_gardien(monde):
     # la classe vue par Zoé
     await s2.get_by_role("tab", name="Ma classe").click()
     txt = await s2.locator("#panneau-classe").inner_text()
-    verifier(pseudo_piege in txt and code1 not in txt and "XP" not in txt and "crédit" not in txt.lower().replace("personne ne voit tes crédits", ""),
+    # la phrase d'introduction parle des crédits (avant T281 : « Personne ne voit tes crédits » ; depuis T281, vraie :
+    # « Tes camarades ne voient pas tes crédits ; ton enseignant·e les voit ») : ni l'une ni l'autre n'en montre
+    sans_phrase = txt.lower().replace("personne ne voit tes crédits", "").replace("tes camarades ne voient pas tes crédits", "")
+    verifier(pseudo_piege in txt and code1 not in txt and "XP" not in txt and "crédit" not in sans_phrase,
              "Zoé voit le pseudo piégé comme du texte, sans code, sans XP ni crédits des autres")
 
     # ── D. L'enseignant·e : projection, renommer, retirer, archiver ──
