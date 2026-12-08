@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pose de marche : planche</title>
+<link rel="stylesheet" href="../../assets/signal-commun.css">
+<style>
+/* Planche d'essai de l'état « marche » (moteur 2.4.0, T300b) : chaque image de la suite, figée côte à côte. */
+body { margin: 0; padding: 16px; background: var(--td-fond); color: var(--td-encre); font: 400 15px/1.4 var(--td-texte); }
+h1 { font: 400 1.4rem/1.2 var(--td-titres); margin: 0 0 4px; }
+p { margin: 0 0 12px; color: var(--td-encre-douce); }
+table { border-collapse: collapse; }
+td, th { border: 1px solid var(--td-trait); padding: 4px 6px; vertical-align: bottom; text-align: center; }
+th { font-weight: 700; font-size: .85rem; text-align: left; }
+.f .eq-img { animation: none !important; opacity: 0 !important; }
+.f0 .eq-i0, .f1 .eq-i1, .f2 .eq-i2, .f3 .eq-i3 { opacity: 1 !important; }
+.fixe { outline: 2px dashed var(--td-encre); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>La marche (moteur 2.4.0)</h1>
+<p>Chaque ligne : les 4 images de l'état « marche », puis l'image fixe (mouvement réduit), en pointillés. Tailles 24, 48, 56 et 112 px.</p>
+<div id="p"></div>
+<script src="../../assets/equipage.js"></script>
+<script>
+var E = Equipage, q = new URLSearchParams(location.search), T = +(q.get("taille") || 112);
+var cas = [];
+E.catalogue.lignee.forEach(function (l) {
+  ["fine", "moyenne", "ronde"].forEach(function (c) { cas.push({ nom: l.nom + ", " + c, d: { lignee: l.id, corps: c, teint: 3 + cas.length % 5, haut: "sweat", bas: "pantalon" } }); });
+});
+cas.push({ nom: "kishali, tee-shirt à tête de mort, case-surprise", d: { teint: 6, coiffure: "tresses", haut: "tshirt_tete_de_mort", bas: "cargo", objets: { epaule: "kishali", main: "case_surprise" } } });
+cas.push({ nom: "kishali sur la tête, salouva, savates", d: { teint: 4, haut: "tunique", bas: "salouva", chaussures: "savates", objets: { tete: "kishali_tete" } } });
+cas.push({ nom: "jupe longue, bottes", d: { teint: 2, haut: "chemise", bas: "jupe_longue", chaussures: "bottes" } });
+cas.push({ nom: "short, pieds nus, palmes", d: { lignee: "lagon", teint: 6, haut: "debardeur", bas: "short", chaussures: "pieds_nus" } });
+cas.push({ nom: "ballon aux pieds, jogging", d: { teint: 7, haut: "maillot_comores", bas: "jogging", objets: { pieds: "ballon_foot" } } });
+cas.push({ nom: "fauteuil", d: { teint: 5, haut: "veste", bas: "pantalon", fauteuil: true } });
+cas.push({ nom: "Esprit en capuche (sans compte)", d: E.neutre() });
+var h = "<table><tr><th>Avatar</th><th>1</th><th>2</th><th>3</th><th>4</th><th>fixe</th></tr>";
+cas.forEach(function (k) {
+  var d = E.normaliser(k.d), s = E.svg(d, { taille: T, etat: "marche", alt: "" }), f = E.svg(d, { taille: T, etat: "marche", anime: false, alt: "" });
+  h += "<tr><th>" + k.nom + "</th>" + [0, 1, 2, 3].map(function (i) { return '<td class="f f' + i + '">' + s + "</td>"; }).join("") + '<td><span class="fixe">' + f + "</span></td></tr>";
+});
+document.getElementById("p").innerHTML = h + "</table>";
+window.PRET = true;
+</script>
+</body>
+</html>
