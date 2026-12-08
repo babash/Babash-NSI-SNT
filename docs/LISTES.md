@@ -160,7 +160,7 @@ Cinq réglages de `reglages.js` changent ces textes sans toucher au code :
 | `invitation_ia` | l'invitation à préciser l'usage de l'IA |
 | `pied_ia` | la mention courte de la ligne, « conçu avec l'aide de l'IA » |
 
-Cinq autres réglages de `reglages.js` concernent le compte commun (pages `eleve/` et `enseignant/`) et non les rubriques : `COMPTE_COMMUN_EN_LIGNE` (la base, ou une démonstration en mémoire), `COMPTE_COMMUN_NIVEAU`, `COMPTE_COMMUN_CODE_DANS` (les applications dont la version publiée lit déjà le code de l'élève ; depuis le 8 décembre 2026, vide pour l'instant), `COMPTE_COMMUN_APPLICATIONS` et `COMPTE_COMMUN_CATALOGUE`, qui taisent chacun ce qui n'existe pas encore (une migration, ou la publication d'une application) : voir [COMPTE-COMMUN.md](COMPTE-COMMUN.md).
+Cinq autres réglages de `reglages.js` concernent le compte commun (pages `eleve/` et `enseignant/`) et non les rubriques : `COMPTE_COMMUN_EN_LIGNE` (la base, ou une démonstration en mémoire), `COMPTE_COMMUN_NIVEAU`, `COMPTE_COMMUN_CODE_DANS` (les applications dont la version publiée lit déjà le code de l'élève ; depuis le 8 décembre 2026, `["quizz_nsi"]` : QuizzNSI, publié le même jour ; un identifiant par ligne, une application s'y ajoute d'une ligne), `COMPTE_COMMUN_APPLICATIONS` et `COMPTE_COMMUN_CATALOGUE`, qui taisent chacun ce qui n'existe pas encore (une migration, ou la publication d'une application) : voir [COMPTE-COMMUN.md](COMPTE-COMMUN.md).
 
 Pour `mention_ia`, `reutilisation`, `invitation_ia` et `pied_ia`, un texte vide (`""`) retire la phrase ;
 un réglage absent reprend le texte validé par l'enseignant, écrit dans `assets/site.js`. Les

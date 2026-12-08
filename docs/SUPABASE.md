@@ -7,8 +7,9 @@ Cinq ressources passent par **Supabase** :
 - Court-circuit y garde le code élève, les programmes (« Mes codes ») et la liste des challenges
   réussis à l'entraînement des élèves qui le veulent, et passe par son temps réel pour les duels,
   qui ne sont pas enregistrés ;
-- QuizzNSI, dans son propre dépôt depuis le 19 novembre 2026, ne passe que par son temps réel,
-  pour les séances en classe, qui ne sont pas enregistrées ;
+- QuizzNSI, dans son propre dépôt depuis le 19 novembre 2026, passe par son temps réel pour les
+  séances en classe, qui ne sont pas enregistrées ; depuis le 8 décembre 2026, l'élève qui y entre
+  avec son code du site ouvre en plus une session du compte commun, comme dans la planque ;
 - l'escape game de première « Le Margouillat a parlé », publié le 2 décembre 2026 dans son propre
   dépôt ([babash/escape-nsi](https://github.com/babash/escape-nsi)), ne passe que par son temps réel, pour le lien en direct entre les
   postes des groupes et l'écran de l'enseignant·e, qui n'est pas enregistré ;
@@ -22,7 +23,7 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
 |---|---|---|---|
 | Alien Python (SNT, Programmation) | `snt/fichiers/alien-python/` | « Babash - applications », la base commune des applications (nommée « SNT-1er Jour » jusqu'au 20 novembre 2026) | `alien_classes`, `alien_students`, `alien_progress` |
 | Court-circuit (SNT, Programmation ; NSI Première, Constructions élémentaires) | `snt/fichiers/court-circuit/` | la même base commune | le schéma `court_circuit` du code élève, depuis le 13 novembre 2026 : `eleves` (avec, depuis le 19 novembre 2026, la liste des challenges réussis) et `programmes` (données d'élèves), `mots` et `menage` ; les duels passent par les canaux temps réel (diffusion et présence), sans table |
-| QuizzNSI (NSI Première et Terminale : 22 cours-quiz d'introduction depuis le 20 novembre 2026, et 3 quiz de révision, dont « POO, piles, files et rappels » depuis le 24 novembre 2026) | le dépôt [babash/quizz-nsi](https://github.com/babash/quizz-nsi) (l'ancien dossier `nsi-terminale/fichiers/quizz-nsi/` redirige vers [babash.github.io/quizz-nsi](https://babash.github.io/quizz-nsi/)) | la même base commune | aucune : les séances passent par les canaux temps réel (diffusion et présence), sans table ni fonction |
+| QuizzNSI (NSI Première et Terminale : 22 cours-quiz d'introduction depuis le 20 novembre 2026, et 3 quiz de révision, dont « POO, piles, files et rappels » depuis le 24 novembre 2026) | le dépôt [babash/quizz-nsi](https://github.com/babash/quizz-nsi) (l'ancien dossier `nsi-terminale/fichiers/quizz-nsi/` redirige vers [babash.github.io/quizz-nsi](https://babash.github.io/quizz-nsi/)) | la même base commune | aucune à elle : les séances passent par les canaux temps réel (diffusion et présence) ; depuis le 8 décembre 2026, avec le code de l'élève, les fonctions `commun_entrer`, `commun_reprise` et `commun_quitter` du compte commun (une session, comme dans la planque) |
 | Escape NSI : « Le Margouillat a parlé » (NSI Première, représentation des données ; depuis le 2 décembre 2026, dans la bibliothèque seulement) | le dépôt [babash/escape-nsi](https://github.com/babash/escape-nsi) | la même base commune | aucune : le lien en direct passe par les canaux temps réel (diffusion et présence), sans table ni fonction |
 | Calendrier des vacances (NSI et SNT : des thèmes cochés par l'enseignant·e) | `calendrier/` | la même base commune | le schéma `vacances` depuis le 20 novembre 2026 : `eleves`, `inscriptions`, `resultats` et `sessions` (données d'élèves), `enseignants`, `calendriers`, `cases`, `mots` et `menage` |
 
@@ -111,11 +112,20 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   fonction. L'essai du 19 novembre 2026 sur la vraie base, par GitHub Actions, l'a vérifié : une
   seule connexion, la websocket du temps réel, et aucun appel à une table ou à une fonction. Il a
   été refait le même jour depuis la nouvelle adresse, `https://babash.github.io/quizz-nsi/`.
+- **Avec le code de l'élève** (depuis le 8 décembre 2026, l'avatar commun en séance) : entrer son
+  code du site ouvre une session du compte commun, comme dans la planque (`commun_entrer`, puis
+  `commun_reprise` pour relire son pseudo et son avatar, `commun_quitter` pour « Ce n'est pas moi »
+  et « Me déconnecter ») : la base garde un jeton et la date de sa visite, et un code faux compte un
+  essai manqué pour le réseau. QuizzNSI ne crée pas de compte et ne change rien au compte (ni pseudo,
+  ni avatar, ni crédits, ni hauts faits). Sans compte, rien de plus n'est appelé.
 - **Ce qui circule** pendant la séance :
-  - dans la présence : le prénom ou le pseudo et un identifiant tiré au hasard de chaque élève, et
-    la clé publique de la page projetée ;
+  - dans la présence : le prénom ou le pseudo, un identifiant tiré au hasard et la clé publique de
+    chaque téléphone, et la clé publique de la page projetée ;
   - dans la diffusion : ce que montre l'écran projeté (la notion, la question, la bonne réponse, la
-    répartition des réponses en nombres, le podium quand il est affiché).
+    répartition des réponses en nombres, le podium quand il est affiché) ;
+  - chiffrés pour la page projetée : les réponses et, depuis le 8 décembre 2026, l'avatar de
+    l'élève qui a un code et, au lobby, ses gestes et ses phrases toutes faites (jamais un texte
+    écrit), jamais le code ni le jeton du compte.
 - **Ce qui est protégé** :
   - la réponse de chaque élève part chiffrée pour la page projetée (ECDH P-256 et AES-GCM, dans le
     navigateur) ;
@@ -125,12 +135,22 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
     HTML.
 - **Les risques acceptés** pour une séance de classe sans compte : quiconque connaît le code de
   séance peut ouvrir une fausse page projetée, qui reçoit aussi les réponses (la vraie page le
-  signale) ; il peut aussi faire sortir un·e élève, répondre à sa place ou lui afficher de faux
-  points ; les bonnes réponses se lisent dans le fichier du cours, public. Le mode temps réel est
-  une demande de l'enseignant (décision P10, donnée le 19 novembre 2026, avec ces risques acceptés).
-- **Sur l'appareil de l'élève** : le code de séance, le pseudo, l'identifiant et l'historique de la
-  séance, pour revenir après une coupure. Ils sont effacés à la fin de la séance, au départ, au
-  retrait du pseudo, et sinon au premier chargement d'une page de QuizzNSI après 12 heures.
+  signale) ; il peut aussi faire sortir un·e élève ou lui afficher de faux points, jusqu'au message
+  suivant de la vraie page, sans rien changer à ce que compte la page projetée (depuis le
+  24 novembre 2026, personne ne peut plus répondre à la place d'un·e élève : sa réponse est chiffrée
+  avec la clé de son téléphone) ; les bonnes réponses se lisent dans le fichier du cours, public ;
+  l'avatar d'une séance est celui que le téléphone déclare (risque accepté le 8 décembre 2026 : rien
+  n'est gardé ni gagné par là). Le mode temps réel est une demande de l'enseignant (décision P10,
+  donnée le 19 novembre 2026, avec ces risques acceptés).
+- **Sur l'appareil de l'élève** : le code de séance, le pseudo, l'identifiant, la paire de clés du
+  téléphone, l'avatar, le numéro du dernier envoi et l'historique de la séance (réponses et points),
+  pour revenir après une coupure, dans le navigateur et dans l'onglet. Depuis le 8 décembre 2026,
+  tout est effacé à la fin de la séance (les deux copies ; le code de séance quitte aussi l'adresse
+  de la page), au départ (« Quitter »), au retrait du pseudo, et sinon au premier chargement d'une
+  page de QuizzNSI après 12 heures (la copie de l'onglet : au premier chargement dans cet onglet, ou
+  à sa fermeture). Avec un code, la session du compte commun reste après la séance (dans cet onglet
+  seulement, un jour au plus ; avec « C'est mon téléphone », dans ce navigateur, 30 jours après la
+  dernière visite), jusqu'à « Me déconnecter », proposé à la fin de la séance.
 - **En mode autonome**, rien n'est envoyé. Depuis le 20 novembre 2026, la progression de l'élève
   (ses réponses et la diapositive où il ou elle en est) reste sur l'appareil. Elle est effacée au
   premier chargement d'une page de QuizzNSI plus d'un jour après sa dernière réponse ou son
@@ -214,9 +234,11 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   l'élève et ses enseignant·e·s (jamais ses camarades), et l'enseignant·e qui l'a offert ; tout
   s'efface avec le compte. Aucune application n'y écrit encore ; sur le site, l'enseignant·e
   accorde les hauts faits et offre les trophées, et l'élève prend des objets dans la boutique.
-- **Sur l'appareil** : le jeton de session de l'élève, dans l'onglet (1 jour au plus), ou 30 jours
-  avec « C'est mon téléphone » ; tous les sites de `babash.github.io` partagent ce stockage, pour
-  que les applications reconnaissent l'élève quand elles seront branchées. Le code de l'élève n'y
+- **Sur l'appareil** : le jeton de session de l'élève, dans l'onglet seulement (1 jour au plus après
+  l'entrée du code), ou, avec « C'est mon téléphone », dans le navigateur, 30 jours après son dernier
+  usage ; tous les sites de `babash.github.io` partagent ce stockage : depuis le 8 décembre 2026,
+  QuizzNSI y reconnaît l'élève (dans le même onglet, sans « C'est mon téléphone » ; le détail :
+  [COMPTE-COMMUN.md](COMPTE-COMMUN.md), « Ce qui reste ouvert sur l'appareil »). Le code de l'élève n'y
   est jamais gardé. Le code de l'enseignant·e reste dans la page, ou dans l'onglet avec « Rester
   ouvert dans cet onglet », jamais dans le navigateur.
 - **Les essais de code** sont comptés par réseau (une empreinte du jour, jamais l'adresse) : au-delà
@@ -227,7 +249,9 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   classe, supprime une classe ou tout son espace (les comptes des élèves restent). Un compte est
   effacé au premier usage du compte commun après 12 mois sans visite, et une session après 1 jour,
   ou 30 jours sans usage.
-- **Pas encore** : aucune application ne lit encore ce compte ; chacune garde ses propres codes.
+- **QuizzNSI le lit depuis le 8 décembre 2026** : le pseudo et l'avatar, par une session comme dans
+  la planque, sans rien changer au compte. **Pas encore** : les autres applications gardent leurs
+  propres codes, et aucune application ne donne de crédit ni de haut fait.
   Le détail : [docs/COMPTE-COMMUN.md](COMPTE-COMMUN.md) et `supabase/LISEZMOI.md`.
 
 **Le socle commun de la base (dossier `supabase/`)**

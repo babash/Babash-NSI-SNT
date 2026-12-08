@@ -40,7 +40,9 @@ reglages({
   // (T281) : la planque dit alors que le code y marche. Des identifiants de la liste des applications reliées
   // (APPLICATIONS_RELIEES, dans assets/compte-commun.js). QuizzNSI : depuis la publication de sa version qui lit
   // le code (T275).
-  COMPTE_COMMUN_CODE_DANS: ["quizz_nsi"],
+  COMPTE_COMMUN_CODE_DANS: [
+    "quizz_nsi",
+  ],
   // Vrai quand les applications donnent crédits et hauts faits par le serveur ou par la séance (SQL des séances, 0011…),
   // que les anciens codes des applications se relient au compte commun, et que le code d'enseignant·e les ouvre :
   // les pages parlent alors des codes des applications, du lien d'un espace d'application et des crédits qu'elles donnent.
