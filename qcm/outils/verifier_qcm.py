@@ -27,7 +27,15 @@ Contrôles :
     et un appariement ne range pas ses paires dans l'ordre de la solution ;
   - le nom et l'objectif d'une question ne contiennent pas un mot de la seule bonne option (avertissement) ;
   - caractères invisibles ou de contrôle refusés ;
-  - doublons : deux questions (énoncé + code) identiques (erreur) ou presque (à relire), dans un quiz ou entre deux quiz.
+  - doublons : deux questions (énoncé + code) identiques (erreur) ou presque (à relire), dans un quiz ou entre deux quiz ;
+  - (T282, pour les quiz qui en ont) écran d'ouverture : type description, en premier, 60 mots au plus ;
+    bloc enseignant·e : <info> et <idnumber> dans la catégorie ; mots-clés <tags> sur chaque question ;
+  - dessins : SVG et PNG à jour, chaque image jointe a son <file>, un texte de remplacement, une largeur de 340 px
+    au plus ; contrastes du dessin (encre, accent, étiquette) à 7:1 au moins sur le blanc ; pour un QCU à dessins,
+    l'option juste « Arbre k », la lettre juste et l'image étiquetée « Arbre k » désignent le même arbre ;
+  - retours des valeurs fausses (nombre, réponse courte) : 40 caractères au moins, au tutoiement ;
+  - script de calcul du quiz (sources/<niveau>/<id>-calculs.py), s'il existe : exécuté ; il recalcule chaque
+    bonne réponse, vérifie que chaque option fausse est fausse, et compare à la source.
 Code de sortie 1 en cas d'erreur.
 
 Auteur : Babash - NSI Tani Malandi. Licence MIT."""
@@ -45,6 +53,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qcm_commun as C  # noqa: E402
 import construire_qcm as B  # noqa: E402
+import qcm_dessins as DS  # noqa: E402
 
 ERREURS = []
 AVERTISSEMENTS = []
@@ -239,6 +248,14 @@ def verifier_source(quiz, executer):
                 err(quiz['id'], qid, 'feedback absent ou trop court')
             if VOUS.search(q.get('feedback', '')):
                 err(quiz['id'], qid, 'feedback au vouvoiement')
+            for v in q.get('valeurs_fausses', []) + ([{'valeur': '*', 'feedback': q['feedback_autre']}]
+                                                      if q.get('feedback_autre') else []):
+                fb = C.texte_brut(v['feedback'])
+                if len(fb) < 40 or VOUS.search(fb) or SECHES.search(fb):
+                    err(quiz['id'], qid, f'retour de la valeur fausse {v["valeur"]} : moins de 40 caractères, vouvoiement ou formule sèche')
+                bonnes = [str(q.get('reponse', ''))] + [r.strip('\'"').lower() for r in q.get('reponses', [])]
+                if str(v['valeur']).lower() in bonnes:
+                    err(quiz['id'], qid, f'la valeur fausse {v["valeur"]} est aussi une bonne réponse')
             if t == 'reponse_courte':
                 if not q.get('reponses'):
                     err(quiz['id'], qid, 'aucune réponse acceptée')
@@ -274,7 +291,32 @@ def verifier_xml(quiz, chemin):
     qs = racine.findall('question')
     if not qs or qs[0].get('type') != 'category' or '<infos><name>' not in (qs[0].findtext('category/text') or ''):
         err(quiz['id'], None, 'catégorie Pronote (infos, name, niveau, matiere) absente')
+    if quiz.get('enseignant') and B.reglage(quiz, 'enseignant_forme') == 'info' and (
+            qs[0].find('info') is None or qs[0].find('idnumber') is None):
+        err(quiz['id'], None, 'catégorie sans <info> (bloc enseignant·e) ou sans <idnumber>')
+    if quiz.get('enseignant') and 'Pour l\'enseignant' not in brut[:3000]:
+        err(quiz['id'], None, 'bloc enseignant·e absent du commentaire en tête du fichier')
+    if quiz.get('ouverture'):
+        n = len([m for m in ' '.join(B.phrases_ouverture(quiz)).split() if re.search(r'\w', m)])
+        if n > 60:
+            err(quiz['id'], None, f'écran d\'ouverture de {n} mots (60 au plus)')
+    verifier_balises(quiz, racine, chemin)
     qs = qs[1:]
+    if quiz.get('ouverture') and B.reglage(quiz, 'ouverture_forme') == 'description':
+        if not qs or qs[0].get('type') != 'description':
+            err(quiz['id'], None, 'écran d\'ouverture (question description) absent ou pas en premier')
+        else:
+            texte = re.sub(r'<[^>]+>', ' ', qs[0].findtext('questiontext/text') or '')
+            n = len([m for m in texte.split() if re.search(r'\w', m)])
+            if n > 60:
+                err(quiz['id'], None, f'écran d\'ouverture de {n} mots (60 au plus)')
+            qs = qs[1:]
+    if quiz.get('mots_cles') and B.reglage(quiz, 'mots_cles_tags'):
+        for q in qs:
+            if q.find('tags') is None:
+                err(quiz['id'], None, f'question « {q.findtext("name/text")} » sans mots-clés <tags>')
+    if DS.a_des_dessins(quiz):
+        verifier_dessins(quiz, racine, qs)
     if len(qs) != len(quiz['questions']):
         err(quiz['id'], None, 'nombre de questions différent de la source')
     lettres = ''
@@ -358,6 +400,107 @@ def verifier_xml(quiz, chemin):
     caracteres(quiz['id'], chemin)
 
 
+# Les balises que montrent les exports de Pronote (les 18 exports de l'enseignant, et l'export avec image cité sur
+# le forum de WIMS) : toute autre balise peut faire rejeter le fichier en silence (essai du 8/12).
+BALISES_PRONOTE = {'quiz', 'question', 'category', 'text', 'name', 'questiontext', 'externallink', 'usecase',
+                   'defaultgrade', 'single', 'shuffleanswers', 'answer', 'feedback', 'tolerance', 'subquestion',
+                   'image_base64', 'editeur'}
+BALISES_REGLAGE = {'info': ('enseignant_forme', 'info'), 'idnumber': ('enseignant_forme', 'info'),
+                   'tags': ('mots_cles_tags', True), 'tag': ('mots_cles_tags', True),
+                   'file': ('forme_image', 'fichier'), 'correctfeedback': ('retours_association', True),
+                   'partiallycorrectfeedback': ('retours_association', True),
+                   'incorrectfeedback': ('retours_association', True)}
+
+
+def verifier_balises(quiz, racine, chemin):
+    """Seulement les balises de Pronote, sauf celles qu'un réglage du quiz demande (à essayer d'abord)."""
+    inconnues = set()
+    for el in racine.iter():
+        if el.tag in BALISES_PRONOTE:
+            continue
+        cle, valeur = BALISES_REGLAGE.get(el.tag, (None, None))
+        if cle and B.reglage(quiz, cle) == valeur:
+            continue
+        inconnues.add(el.tag)
+    if inconnues:
+        err(quiz['id'], None, f'balises inconnues des exports de Pronote : {sorted(inconnues)}')
+    for q in racine.findall('question'):
+        if q.get('type') == 'description' and B.reglage(quiz, 'ouverture_forme') != 'description':
+            err(quiz['id'], None, 'question de type description : Pronote ne l\'exporte jamais (réglage à essayer)')
+        if len(q.findall('image_base64')) > 1:
+            err(quiz['id'], None, 'plus d\'une image dans une question')
+        for im in q.findall('image_base64'):
+            import base64
+            import binascii
+            donnees = (im.findtext('text') or '').strip()
+            try:
+                brut = base64.b64decode(re.sub(r'\s+', '', donnees), validate=True)
+            except (binascii.Error, ValueError):
+                err(quiz['id'], None, f'image de « {q.findtext("name/text")} » : base64 illisible')
+                continue
+            if brut[:8] != DS.SIGNATURE_PNG:
+                err(quiz['id'], None, f'image de « {q.findtext("name/text")} » : ce n\'est pas un PNG')
+            if any(len(l.strip()) > 76 for l in donnees.splitlines()):
+                err(quiz['id'], None, f'image de « {q.findtext("name/text")} » : lignes de plus de 76 caractères')
+
+
+def verifier_dessins(quiz, racine, qs):
+    import dessiner_arbres_qcm as D
+    pos = B.positions_du_quiz(quiz)
+    for p in DS.problemes(quiz, pos):
+        err(quiz['id'], None, f'dessin : {p} (lancer construire_qcm.py --dessins)')
+    for couleur in (D.ENCRE, D.ACCENT, D.ENCRE_DOUCE):
+        if C.contraste(couleur, '#FFFFFF') < C.SEUIL_CONTRASTE:
+            err(quiz['id'], None, f'dessin : contraste de {couleur} sur le blanc sous 7:1')
+    it = iter(pos)
+    for xq, src in zip(qs, quiz['questions']):
+        lettre = next(it) if C.est_qcu(src) else None
+        image = DS.image_de_la_question(src, lettre)
+        if not image:
+            continue
+        nom, arbres = image
+        svg, alt, l, h = DS.svg_de(arbres)
+        plafond = 340 if len(arbres) == 1 else 540
+        if l > plafond:
+            err(quiz['id'], src['id'], f'dessin {nom} : {l} px de large ({plafond} au plus, pour un téléphone)')
+        elif len(arbres) > 1 and l > 460:
+            avert(quiz['id'], src['id'], f'dessin {nom} : {l} px de large : sur un téléphone, texte sous 10 px (à regarder)')
+        if len(alt) < 20:
+            err(quiz['id'], src['id'], 'dessin sans texte de remplacement')
+        if DS.forme(quiz) == 'pronote':
+            im = xq.find('image_base64/text')
+            if im is None or re.sub(r'\s+', '', im.text or '') != DS.png64(quiz, nom):
+                err(quiz['id'], src['id'], f'image {nom} absente du XML ou différente du PNG')
+            if '<img' in (xq.findtext('questiontext/text') or ''):
+                err(quiz['id'], src['id'], 'balise <img> dans le texte, alors que la forme est celle de Pronote')
+        if src.get('dessins'):
+            k = DS.NUMEROS[lettre]
+            fr = [a.get('fraction') for a in xq.findall('answer')]
+            textes = [a.findtext('text') for a in xq.findall('answer')]
+            juste = [d for d in src['dessins'] if d.get('juste')][0]
+            if textes != [f'Arbre {i}' for i in range(1, 5)]:
+                err(quiz['id'], src['id'], f'options {textes} : « Arbre 1 » à « Arbre 4 », dans l\'ordre, attendues')
+            if fr.index('100') != k - 1:
+                err(quiz['id'], src['id'], 'la lettre juste ne désigne pas le bon dessin')
+            if arbres[k - 1] != (juste['spec'], f'Arbre {k}'):
+                err(quiz['id'], src['id'], f'l\'arbre étiqueté « Arbre {k} » dans l\'image n\'est pas le bon dessin')
+        if src.get('dessins_qcm'):
+            for a, d, i in zip(xq.findall('answer'), src['dessins_qcm'], range(1, 9)):
+                if (a.findtext('text') != f'Arbre {i}' or (float(a.get('fraction')) > 0) != bool(d.get('juste'))
+                        or arbres[i - 1] != (d['spec'], f'Arbre {i}')):
+                    err(quiz['id'], src['id'], f'choix multiple à dessins : option {i} incohérente avec l\'image')
+
+
+def verifier_calculs(quiz):
+    script = os.path.join(os.path.dirname(quiz['_chemin']), quiz['id'] + '-calculs.py')
+    if os.path.exists(script):
+        r = subprocess.run([sys.executable, '-I', script, '--source', quiz['_chemin']], capture_output=True, text=True,
+                           timeout=300)
+        if r.returncode != 0:
+            err(quiz['id'], None, 'script de calcul : ' + (r.stdout.strip().splitlines() or ['?'])[-1][:300]
+                + ' ' + r.stderr.strip()[-300:])
+
+
 # ---------------------------------------------------------------- aperçus
 MARQUES = re.compile(r'class="[^"]*\b(juste|bonne|marque|etiquette)\b|Bonnes? réponses? :|Réponses? (attendues?|acceptées)|Juste ·|Distracteur|Retour :', re.I)
 
@@ -438,6 +581,8 @@ def main():
     for quiz in tous:
         caracteres(quiz['id'], quiz['_chemin'])
         verifier_source(quiz, not a.sans_execution)
+        if not a.sans_execution:
+            verifier_calculs(quiz)
         x = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '.xml')
         h = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '.html')
         k = os.path.join(C.RACINE_QCM, quiz['niveau'], quiz['id'] + '-corrige.html')

@@ -238,8 +238,34 @@ def lire_sources(dossier=DOSSIER_SOURCES):
                     q = json.load(fh)
                 q['_chemin'] = chemin
                 q['_niveau_dossier'] = niveau
+                appliquer_replis(q)
                 quiz.append(q)
     return quiz
+
+
+def appliquer_replis(quiz):
+    """« en_qcu » : la liste des questions à poser en choix unique au lieu de leur type (réponse courte,
+    association, texte à trous) ; chacune porte son « repli_qcu » (options, et au besoin « question »).
+    Un mot à changer dans la source, sans rien réécrire (T282 : selon l'essai d'import dans Pronote)."""
+    for q in quiz.get('questions', []):
+        if q['id'] in quiz.get('en_qcu', []):
+            r = q['repli_qcu']
+            q['_type_d_origine'] = q.get('type', 'qcu')
+            q['type'] = 'qcu'
+            q['options'] = r['options']
+            for cle in ('question', 'enonce', 'code', 'lignes'):
+                if cle in r:
+                    q[cle] = r[cle]
+            if 'lignes' in q and 'lignes' not in r:
+                del q['lignes']
+        # Les questions à dessins : leurs options « Arbre k » (pour un QCU, l'ordre réel dépend de la lettre
+        # juste et vient de ordonner_options ; ici, la liste sert aux contrôles qui ne dépendent pas de l'ordre).
+        if q.get('dessins'):
+            q['options'] = [{'texte': f'Arbre ({d["spec"]})', 'juste': bool(d.get('juste')), 'feedback': d['feedback']}
+                            for d in q['dessins']]
+        if q.get('dessins_qcm'):
+            q['options'] = [{'texte': f'Arbre {i}', 'juste': bool(d.get('juste')), 'feedback': d['feedback'],
+                             'spec': d['spec']} for i, d in enumerate(q['dessins_qcm'], 1)]
 
 
 def est_qcu(q):
@@ -296,7 +322,11 @@ def dans_l_ordre(valeurs):
 
 
 def ordonner_options(question, lettre):
-    """Place la bonne réponse à la lettre voulue ; les distracteurs gardent leur ordre."""
+    """Place la bonne réponse à la lettre voulue ; les distracteurs gardent leur ordre.
+    Un QCU à dessins (« dessins ») : options « Arbre 1 » à « Arbre 4 », le bon dessin à la lettre juste."""
+    if question.get('dessins'):
+        import qcm_dessins
+        return qcm_dessins.options_dessins(question, lettre)
     opts = question['options']
     juste = [o for o in opts if o.get('juste')]
     autres = [o for o in opts if not o.get('juste')]

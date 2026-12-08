@@ -170,14 +170,14 @@ def _police_css():
     return ''.join(regles)
 
 
-def rendre_png(dessins, dossier):
-    """dessins : {nom_de_fichier: svg}. Écrit dossier/<nom>.svg et dossier/<nom>.png (2 px par px CSS)."""
+def rendre_png(dessins, dossier, echelle=2):
+    """dessins : {nom_de_fichier: svg}. Écrit dossier/<nom>.svg et dossier/<nom>.png (echelle px par px CSS)."""
     from playwright.sync_api import sync_playwright
     os.makedirs(dossier, exist_ok=True)
     css = _police_css()
     with sync_playwright() as p:
         navigateur = p.chromium.launch()
-        page = navigateur.new_page(device_scale_factor=2)
+        page = navigateur.new_page(device_scale_factor=echelle)
         for nom, svg in dessins.items():
             with open(os.path.join(dossier, nom + '.svg'), 'w', encoding='utf-8') as f:
                 f.write(svg)

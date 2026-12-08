@@ -602,7 +602,7 @@ note(17, 'message réel (fichier taille.py) :\n'
          + message17)
 
 # Q18. Compter les appels de rechercher (nombre à saisir)
-A18 = construire([50, 30, 70, 20, 40, 60, 80, 35, 45])
+A18 = construire([50, 30, 70, 20, 40, 60, 35, 45])
 v18 = 42
 q18 = {'juste : nœuds du chemin + appel sur l\'arbre vide': appels_rechercher(A18, v18),
        "oublier l'appel sur l'arbre vide": appels_rechercher(A18, v18) - 1,
@@ -631,7 +631,7 @@ def inserer(a, v):
     return a
 
 abr = None
-for v in [50, 30, 70, 20, 40, 60, 80, 35, 45]:
+for v in [50, 30, 70, 20, 40, 60, 35, 45]:
     abr = inserer(abr, v)
 print(rechercher(abr, 42), appels)
 '''
@@ -683,6 +683,89 @@ justes20 = [k for k, v in res20.items() if v == '[2, 5, 9, 12, 15, 18]']
 verifier(justes20 == [('Noeud(v)', 'inserer(a.gauche, v)')], f'Q20 : combinaisons justes {justes20}')
 note(20, 'combinaisons justes : ' + repr(justes20) + ' ; quelques sorties : '
      + ' ; '.join(f'{k} -> {v}' for k, v in list(res20.items())[:6]))
+
+
+# ==================================================================== la source est-elle conforme au calcul ?
+# Lancé par verifier_qcm.py avec « --source CHEMIN » : chaque bonne réponse de la source est celle calculée ici,
+# chaque option fausse est l'une des erreurs programmées (donc fausse), et les arbres sont les mêmes.
+def comparer_source(chemin):
+    import json
+    with open(chemin, encoding='utf-8') as f:
+        quiz = json.load(f)
+    Q = {q['id']: q for q in quiz['questions']}
+
+    def options(qid):
+        q = Q[qid]
+        return ([o['texte'] for o in q['options'] if o.get('juste')], [o['texte'] for o in q['options'] if not o.get('juste')])
+
+    def meme(qid, juste, faux, arbre=None):
+        j, f = options(qid)
+        verifier(j == [str(juste)], f'{qid} : bonne réponse {j}, calculée {juste}')
+        verifier(sorted(f) == sorted(str(x) for x in faux), f'{qid} : options fausses {f}, calculées {faux}')
+        verifier(str(juste) not in [str(x) for x in faux], f'{qid} : une option fausse égale la bonne')
+        if arbre:
+            verifier(Q[qid].get('arbre') == arbre, f'{qid} : arbre {Q[qid].get("arbre")}, attendu {arbre}')
+
+    sep = lambda l, s=' ': s.join(str(x) for x in l)
+    v3 = list(q3.values())
+    meme('q01', v3[0], v3[1:], ecrire(T3))
+    v2 = list(q2.values())
+    meme('q02', v2[0], v2[1:], ecrire(T2))
+    j, f = options('q03')
+    verifier(sorted(j) == sorted(f1) and sorted(f) == sorted(set(tous(T1)) - set(f1)), f'q03 : feuilles {j}')
+    verifier(Q['q03']['arbre'] == ecrire(T1), 'q03 : arbre')
+    v4 = list(q4.values())
+    verifier(Q['q04']['reponses'][0] == v4[0] and Q['q04']['arbre'] == ecrire(T4), 'q04 : réponse ou arbre')
+    verifier([v['valeur'] for v in Q['q04']['valeurs_fausses']][:3] == v4[1:], 'q04 : valeurs fausses')
+    v5 = [sep(x) for x in q5.values()]
+    meme('q05', v5[0], v5[1:], ecrire(T5))
+    v6 = [sep(x) for x in q6.values()]
+    meme('q06', v6[0], v6[1:], ecrire(T6))
+    verifier(sorted(Q['q07']['paires']) == sorted([sep(v), k] for k, v in q7.items()), 'q07 : paires')
+    v8 = list(q8.values())
+    verifier(Q['q08']['reponse'] == v8[0] and sorted(v['valeur'] for v in Q['q08']['valeurs_fausses']) == sorted(v8[1:]),
+             'q08 : réponse ou valeurs fausses')
+    v9 = list(q9.values())
+    d9 = Q['q09']['dessins']
+    verifier([d['spec'] for d in d9 if d.get('juste')] == [v9[0]] and
+             sorted(d['spec'] for d in d9 if not d.get('juste')) == sorted(v9[1:]), 'q09 : dessins')
+    d10 = Q['q10']['dessins_qcm']
+    verifier(all(est_abr(lire(d['spec'])) == bool(d.get('juste')) for d in d10), 'q10 : ABR ou pas')
+    verifier(any(not d.get('juste') and parent_seulement(lire(d['spec'])) for d in d10), 'q10 : l\'erreur cachée au parent')
+    verifier(Q['q11']['arbre'] == ecrire(T11), 'q11 : arbre')
+    v12 = [sep(x, ', ') for x in q12.values()]
+    meme('q12', v12[0], v12[1:], ecrire(A12))
+    place = lambda pc: f'Enfant {pc[1]} de {pc[0]}'
+    v13 = [place(x) for x in q13.values()]
+    meme('q13', v13[0], v13[1:], ecrire(A13))
+    v14 = list(q14.values())
+    d14 = Q['q14']['dessins']
+    verifier([d['spec'] for d in d14 if d.get('juste')] == [v14[0]] and
+             sorted(d['spec'] for d in d14 if not d.get('juste')) == sorted(v14[1:]), 'q14 : dessins')
+    meme('q15', options15['juste'], [v for k, v in options15.items() if k != 'juste'])
+    v16 = list(q16.values())
+    meme('q16', v16[0], v16[1:], ecrire(T16))
+    v18 = list(q18.values())
+    verifier(Q['q18']['reponse'] == v18[0] and sorted(v['valeur'] for v in Q['q18']['valeurs_fausses']) == sorted(v18[1:])
+             and Q['q18']['arbre'] == ecrire(A18), 'q18 : réponse, valeurs fausses ou arbre')
+    v19 = list(q19.values())
+    meme('q19', v19[0], v19[1:])
+
+    # Q11 : chaque option fausse est une règle fausse : un ABR la contredit.
+    contre = lire('20(10(5,15),30(25,_))')
+    verifier(est_abr(contre), 'q11 : le contre-exemple doit être un ABR')
+    verifier(contre.gauche.droit.valeur > contre.gauche.valeur, 'q11 : « un enfant droit est plus petit » est contredit')
+    verifier(contre.droit.droit is None and contre.droit.gauche is not None, 'q11 : « zéro ou deux enfants » est contredit')
+    verifier(contre.valeur != min(infixe(contre)), 'q11 : « la racine porte la plus petite clé » est contredit')
+    verifier(T11.gauche.droit.valeur > T11.valeur and not est_abr(T11), 'q11 : la bonne option est vraie')
+    # Q17 : les options fausses sont fausses (vérifié aussi par les exécutions de la source) ; la classe a bien gauche.
+    verifier(hasattr(Noeud(1), 'gauche') and not hasattr(Noeud(1), 'g'), 'q17 : l\'attribut est gauche')
+    # Q20 : une seule combinaison des deux listes est juste.
+    verifier(len(justes20) == 1, 'q20 : une seule combinaison juste')
+
+
+if '--source' in sys.argv:
+    comparer_source(sys.argv[sys.argv.index('--source') + 1])
 
 # ------------------------------------------------------------------ bilan
 if __name__ == '__main__':
