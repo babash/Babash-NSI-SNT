@@ -206,7 +206,8 @@ def construire():
     feuilles, un_enfant = {'P', 'S', 'T'}, {'K', 'N'}
     texte = corps(objectif('Repérer les feuilles d\'un arbre binaire.'),
                   '<p>' + img('f-feuilles', 'fichier') + '</p>',
-                  p('Quels nœuds sont des feuilles ? Plusieurs réponses possibles : coche-les toutes.'))
+                  p('Quels nœuds sont des feuilles ? Plusieurs réponses possibles : coche-les toutes.'),
+                  p('Le point est donné si tu coches toutes les bonnes réponses, et seulement elles.'))
     rep = []
     for v in ['K', 'M', 'N', 'P', 'R', 'S', 'T']:
         if v in feuilles:
