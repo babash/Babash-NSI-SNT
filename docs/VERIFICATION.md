@@ -80,7 +80,10 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   environ). L'existant doit se dessiner au caractère près comme avec le moteur de référence (celui
   de `main` avant T133b, `0b44455`, que le job rapatrie à part), sauf les deux objets retirés ; les
   18 objets des applications (avec leurs identifiants de haut fait), les objets de la version 2.2
-  (gimmicks, fidélité, pièces libres, le kishali sur la tête avec toutes les coiffures), le geste
+  (gimmicks, fidélité, pièces libres, le kishali sur la tête avec toutes les coiffures), le
+  tee-shirt noir à tête de mort de la version 2.3 (un haut à gagner, jamais parmi les hauts libres
+  ni tiré au hasard, dessiné sur toutes les lignées et tous les corps, avec ou sans les kishalis,
+  dans tous les états, et nommé par le texte de l'avatar), le geste
   « tempête », les états d'usage, la liste fermée des phrases et les clés héritées
   refusées sont essayés, et les fichiers de données (`assets/equipage/catalogue.json` et
   `assets/equipage/applis.json`) doivent être à jour. Une erreur fait échouer le contrôle. Un

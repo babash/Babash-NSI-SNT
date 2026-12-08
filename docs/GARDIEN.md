@@ -238,6 +238,17 @@ sur un Postgres **local** reconstruit avec `supabase/`, jamais sur la base réel
   séquences, déclencheurs, règles, droits de colonnes, propriétaires et volatilité des fonctions,
   publications), à lancer en lecture sur la base réelle et sur la base locale.
 
+Depuis le collage de `0010` et de `0014` (8 décembre 2026, T273), ces outils reconstruisent une base
+d'avant le catalogue : pour essayer les pages contre la base d'aujourd'hui, on passe à
+`compte_commun_combinaisons.py` (et, dans une copie, au `T.preparer(PSQL, …)` de
+`compte_commun_contrastes.py`) le fichier collé de `0010` suivi de `supabase/0014-haut-a-gagner.sql`,
+mis bout à bout (`0010` n'est pas encore dans le dépôt : son fichier, sha256 `40623614…3022c`, est
+gardé par le chef d'orchestre). La base locale ainsi faite (socle, `0007`, `0008`, `0010`, `0014`)
+a la même empreinte que la base réelle le 8 décembre 2026 (506 objets identiques, `service_role`
+mis à part). Sur cette base, `compte_commun_contrastes.py` mesure à 1:1 le badge « toi » de
+« Ma classe » à 768 px, en clair et en obscur, avant comme après T273 : les pixels de la capture
+donnent 7,0:1 et 13,0:1 ; on le regarde sur la capture.
+
 Les tests de non-régression du Gardien se lancent d'un coup :
 `python3 -I .github/gardien/tests/lancer.py --ref origin/<branche>`. Ils vérifient notamment que
 la validation des données détecte toujours les fautes graves, applique les règles 19 et 20 et

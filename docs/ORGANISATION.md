@@ -58,8 +58,9 @@ assets/                     mise en page et fonctionnement (ne pas toucher)
                             charte/bandeaux-td.py
   fonts/                    les polices des TD et du site, hébergées sur le site (aucun appel à un
                             serveur de polices), avec leurs licences (LISEZMOI.md)
-  equipage.js, equipage/    le moteur d'avatars (pixel art, sans dépendance ; version 2.2, avec
-                            l'interface des applications de jeu) ; equipage/ : son contrat
+  equipage.js, equipage/    le moteur d'avatars (pixel art, sans dépendance ; version 2.3 depuis le
+                            8/12/2026, avec l'interface des applications de jeu et le tee-shirt
+                            noir à tête de mort, un haut à gagner) ; equipage/ : son contrat
                             (LISEZMOI.md), son catalogue (catalogue.json) et le fichier des
                             applications (applis.json : les phrases de la liste fermée, les gestes,
                             les objets de trophée et leurs hauts faits), générés depuis le module par
@@ -111,7 +112,9 @@ donnees/                    les fiches et les référentiels de la bibliothèque
                             à relancer quand le catalogue change ; relancé pour la version 2.2 du
                             moteur : la famille « fidelite » y est une famille de trophées, et les
                             pièces marquées « libre » (le kishali, sur la tête ou sur les épaules,
-                            et le bandana) ne se vendent jamais) et les tableaux de bord
+                            et le bandana) ne se vendent jamais ; puis pour la version 2.3 : le
+                            tee-shirt noir à tête de mort y est un trophée de l'emplacement « haut »,
+                            rangé à part dans « tenues », jamais parmi les hauts libres) et les tableaux de bord
                             des applications (tableaux-de-bord.json)
 .github/                    publication et vérification automatique (VERIFICATION.md), outils du Gardien (GARDIEN.md)
 scripts/                    vérification automatique, validation des données, construction de la

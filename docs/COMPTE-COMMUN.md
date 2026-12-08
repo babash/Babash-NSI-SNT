@@ -2,21 +2,23 @@
 
 *Mode d'emploi du module `assets/compte-commun.js` (T101b, T132d). Retour au [sommaire](README.md).*
 
-Un·e élève a **un seul code** (deux mots et trois chiffres, comme `PIRATE-ETRAVE-772`), un compte et un avatar pour toutes les applications. Un·e enseignant·e a **un seul code** (trois mots et quatre chiffres) pour ses classes, ses élèves et les tableaux de bord. La base : les fonctions `commun_…` du projet Supabase (SQL `supabase/0007-compte-commun.sql` et `0008-enseignants-communs.sql`, en base depuis le 24/11/2026).
+Un·e élève a **un seul code** (deux mots et trois chiffres, comme `PIRATE-ETRAVE-772`), un compte et un avatar pour toutes les applications. Un·e enseignant·e a **un seul code** (trois mots et quatre chiffres) pour ses classes, ses élèves et les tableaux de bord. La base : les fonctions `commun_…` du projet Supabase (SQL `supabase/0007-compte-commun.sql` et `0008-enseignants-communs.sql`, en base depuis le 24/11/2026 ; le catalogue des avatars, `0010`, et le haut à gagner, `0014`, collés par l'enseignant le 8/12/2026).
 
 ## Les pages du site
 
 | Page | Pour qui | Ce qu'on y fait |
 |---|---|---|
-| `eleve/` (« Ma planque ») | l'élève | créer son code (seul·e ou par le lien de classe `eleve/?classe=ABCD`), entrer avec son code, « Mon avatar », ses hauts faits, sa classe, la carte de son code à imprimer, « Ce n'est pas moi », « Effacer mes données » |
-| `enseignant/` | l'enseignant·e | créer son espace (le code est montré une seule fois), ses classes (lien et QR code faits dans la page), ses élèves (avatar, hauts faits, nouveau code), le mode projection, les tableaux de bord des applications, supprimer son espace |
+| `eleve/` (« Ma planque ») | l'élève | créer son code (seul·e ou par le lien de classe `eleve/?classe=ABCD`), entrer avec son code, « Mon avatar », la boutique, ses trophées, ses hauts faits, sa classe, la carte de son code à imprimer, « Ce n'est pas moi », « Effacer mes données » |
+| `enseignant/` | l'enseignant·e | créer son espace (le code est montré une seule fois), ses classes (lien et QR code faits dans la page ; archiver une classe), ses élèves (avatar, hauts faits, trophées, nouveau code ; attribuer de l'XP, accorder un haut fait, offrir un trophée), le mode projection, les tableaux de bord des applications, supprimer son espace |
 
 Le réglage `COMPTE_COMMUN_EN_LIGNE` de `reglages.js` choisit le mode : `false`, une démonstration en mémoire (rien n'est envoyé) ; `true`, la base. Trois réglages taisent ce qui n'existe pas encore :
 - `COMPTE_COMMUN_NIVEAU` : le choix du niveau, à mettre à `true` après la migration du niveau ;
 - `COMPTE_COMMUN_APPLICATIONS` : les codes et les espaces des applications, les crédits qu'elles donnent, à mettre à `true` quand une première application est branchée ;
-- `COMPTE_COMMUN_CATALOGUE` : « Offrir un trophée » et « Archiver la classe » (migration 0010), à `true` depuis le 24/11/2026 : la page ne les propose que si le catalogue lu en base a des objets à prix, donc une fois 0010 en base ; si la lecture du catalogue échoue, elle ne les propose pas et le dit en haut de l'espace.
+- `COMPTE_COMMUN_CATALOGUE` : « Offrir un trophée » et « Archiver la classe » (migration 0010), à `true` depuis le 24/11/2026 : la page ne les propose que si le catalogue lu en base a des objets à prix, donc une fois 0010 en base (depuis le 8/12/2026, les deux sont proposés) ; si la lecture du catalogue échoue, elle ne les propose pas et le dit en haut de l'espace.
 
-La boutique, les hauts faits, les trophées et les pièces libres de la loge (kishali, bandana) suivent, eux, le catalogue lu en base, sans réglage : avant 0010, ils sont annoncés pour bientôt, sans être proposés (`commun_porter` refuserait les pièces) ; après, la boutique dit que, pour l'instant, seul·e l'enseignant·e donne des crédits (l'XP attribuée et les hauts faits accordés), et les hauts faits des applications qui ne lisent pas encore le compte restent marqués « Bientôt ».
+La boutique, les hauts faits, les trophées et les pièces libres de la loge (kishali, bandana) suivent, eux, le catalogue lu en base, sans réglage : avant 0010, ils étaient annoncés pour bientôt, sans être proposés (`commun_porter` refusait les pièces) ; depuis le 8/12/2026 (0010 en base), la boutique est ouverte et dit que, pour l'instant, seul·e l'enseignant·e donne des crédits (l'XP attribuée et les hauts faits accordés), et les hauts faits des applications qui ne lisent pas encore le compte restent marqués « Bientôt ».
+
+**Le haut à gagner** (`0014`, collée le 8/12/2026 ; moteur d'avatars 2.3 et pages publiés le même jour, T273) : le tee-shirt noir à tête de mort est un trophée de la classe, de l'emplacement « Le haut », sans haut fait pour l'instant. La planque le montre, dessiné, parmi les trophées à gagner (« Ton enseignant·e peut te l'offrir. ») ; l'enseignant·e l'offre par « Offrir un trophée », avec un motif ; la loge ne le propose dans « Haut » qu'à qui l'a reçu, et la base refuse un avatar qui le porte sans l'avoir (`commun.verifier_avatar`). Les autres hauts restent gratuits pour tout avatar. Sa couleur est fixe : « Couleur du haut » ne le change pas (comme pour les maillots aux couleurs d'un pays). Le moteur le tient à part des hauts libres (`Equipage.catalogue.haut_gagne`), et `donnees/compte-commun/apparences.json` le range dans `elements` (emplacement `haut`), l'emplacement étant dans `tenues`.
 
 ## Les règles que le module garantit
 
@@ -63,7 +65,7 @@ La boutique, les hauts faits, les trophées et les pièces libres de la loge (ki
 | `bandeau(element, { application })` | le bandeau « Zoé · mes applications » |
 | `dessinerAvatar(element, avatar, options)` | l'avatar, par le moteur `assets/equipage.js` |
 | `prof.creerEspace`, `prof.ouvrir`, `prof.creerClasse`, `prof.modifierClasse`, `prof.classe`, `prof.nouveauCodeEleve`, `prof.supprimerEspace`… | l'espace enseignant·e |
-| `disponible(fonction)` | faux pour une fonction d'une migration à venir (`commun_prof_offrir` : 0010 ; le niveau : T132e) |
+| `disponible(fonction)` | faux pour une fonction d'une migration à venir (le niveau : `0012`, T132e) ; `commun_prof_offrir` et `commun_prof_archiver_classe` (0010, en base depuis le 8/12/2026) le sont avec le réglage `COMPTE_COMMUN_CATALOGUE` et un catalogue lu en base qui a des objets à prix |
 
 ## Essayer
 

@@ -194,19 +194,26 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
 **Le compte commun** (pages `eleve/` et `enseignant/`, module `assets/compte-commun.js`)
 
 - **La base** : le schéma `commun` (23 tables, toutes fermées, sans aucune règle d'accès) et
-  33 fonctions d'entrée `commun_…`, les seules qu'appelle la page, avec la clé publique
+  35 fonctions d'entrée `commun_…` (33 jusqu'au 8 décembre 2026), les seules qu'appelle la page, avec la clé publique
   (« publishable ») du projet. Le SQL (`supabase/0007-compte-commun.sql`, version 2.3, et
   `supabase/0008-enseignants-communs.sql`) a été collé par l'enseignant lui-même dans l'éditeur
   SQL, le 24 novembre 2026 vers 11:20, après un fichier qui retirait une première version collée
-  par erreur ; il n'est pas inscrit dans l'historique des migrations du projet (la requête qui l'y
-  inscrirait est dans `supabase/LISEZMOI.md`). La base a été comparée aux fichiers, objet par objet.
+  par erreur ; puis, le 8 décembre 2026, le catalogue des avatars (`0010`, 09:19 : la boutique,
+  les hauts faits, les trophées, « Offrir un trophée » et « Archiver la classe ») et le haut à
+  gagner (`supabase/0014-haut-a-gagner.sql`, 09:21). Rien de cela n'est inscrit dans l'historique des migrations du projet (la requête qui l'y
+  inscrirait est dans `supabase/LISEZMOI.md`). La base a été comparée aux fichiers, objet par objet
+  (le 24 novembre, puis le 8 décembre 2026 : voir « L'état au 8 décembre 2026 » plus bas).
 - **Ce qui est gardé en ligne** : pour l'élève, le prénom ou le pseudo qu'il ou elle choisit (jamais
   le nom de famille), son code (2 mots et 3 chiffres), son avatar, ses classes et ses sessions ;
   pour l'enseignant·e, son nom affiché, son établissement (facultatif) et l'empreinte de son code
   (3 mots et 4 chiffres), jamais le code lui-même ; pour une classe, son nom et son code de 4
-  lettres, public. L'XP qu'attribue l'enseignant·e, avec un motif, est gardée dans un journal ;
-  l'élève n'en voit que son solde de crédits. Les hauts faits et les objets gagnés ont leurs
-  tables, vides tant que leur catalogue et les applications n'y sont pas branchés.
+  lettres, public. L'XP qu'attribue l'enseignant·e, avec un motif, est gardée dans un journal,
+  comme les crédits dépensés dans la boutique ; l'élève n'en voit que son solde de crédits. Les
+  hauts faits gagnés et les objets pris ou reçus ont leurs tables ; depuis le 8 décembre 2026
+  (catalogue `0010`), un trophée offert garde aussi son motif (3 à 80 caractères), que lisent
+  l'élève et ses enseignant·e·s (jamais ses camarades), et l'enseignant·e qui l'a offert ; tout
+  s'efface avec le compte. Aucune application n'y écrit encore ; sur le site, l'enseignant·e
+  accorde les hauts faits et offre les trophées, et l'élève prend des objets dans la boutique.
 - **Sur l'appareil** : le jeton de session de l'élève, dans l'onglet (1 jour au plus), ou 30 jours
   avec « C'est mon téléphone » ; tous les sites de `babash.github.io` partagent ce stockage, pour
   que les applications reconnaissent l'élève quand elles seront branchées. Le code de l'élève n'y
@@ -308,11 +315,30 @@ le margouillat. Relus par un Gardien et pas encore collés, dans cet ordre : Ali
 Alien Python `0003` et `0004`. La remise à zéro des comptes (tous, sauf ceux de Hello GO) n'est
 pas appliquée : « pas encore » (20 novembre 2026).
 
-**Le haut à gagner** (la migration `0014`, relue par un Gardien le 1er décembre 2026, pas encore
-collée à cette date) : elle fait du tee-shirt noir à tête de mort un trophée de la classe, que la
-base refuse à qui ne l'a pas reçu ; les autres hauts restent gratuits. Elle se colle juste après `0010` et sa
-vérification : l'ordre devient Alien Python `0002`, `0010`, `0014`, `0012`, `0011`,
-`vacances_0003`, puis Alien Python `0003` et `0004`. Juste avant le collage, le chef d'orchestre
-compte en lecture les comptes qui portent déjà ce haut (attendu : 0 ; sinon, on ne colle pas et
-l'enseignant décide). Le moteur d'avatars 2.3 et les pages du haut à gagner se publient
-ensemble après `0014`, et le tee-shirt ne s'offre qu'ensuite.
+**Le haut à gagner** (la migration `0014`, relue par un Gardien le 1er décembre 2026) : elle fait
+du tee-shirt noir à tête de mort un trophée de la classe, que la base refuse à qui ne l'a pas
+reçu ; les autres hauts restent gratuits. Elle se collait juste après `0010` et sa vérification,
+après un comptage en lecture des comptes qui portaient déjà ce haut (0 le 8 décembre 2026).
+
+**L'état au 8 décembre 2026** (métadonnées et `count(*)` lus ce jour-là, T273) : l'enseignant a
+collé le catalogue des avatars (`0010`, à 09:19) puis le haut à gagner (`0014`, à 09:21), hors de
+l'historique des migrations. Le schéma `commun` a toujours 23 tables, et 35 fonctions `commun_`
+(avec `commun_prof_offrir` et `commun_prof_archiver_classe`) ; le catalogue compte 148 éléments
+(111 à prendre avec des crédits, 4 libres pour tout le monde, dont le margouillat, et 33 qui ne
+s'achètent pas : 4 compagnons, 10 trophées de la classe, tee-shirt compris, 15 objets des
+applications et 4 de fidélité), 10 emplacements (les 8 des objets, le compagnon et « Le haut »,
+de genre `tenue`) et 33 hauts faits, dont 29 actifs ; aucun compte d'élève ni d'enseignant·e. La
+vérification de `0014` donne 11 contrôles « ok » sur 11. La base est identique, objet par objet
+(506 objets du schéma `commun` et des fonctions `commun_` : définitions, commentaires, colonnes,
+contraintes, index, vue, tables de référence), à une base locale construite avec le socle,
+`0007`, `0008`, `0010` (le fichier collé, sha256 `40623614…3022c`) et `0014` (sha256
+`7f0041be…e811`) ; les droits sont les mêmes, `service_role` mis à part. Les conseillers :
+« RLS sans règle » (INFO) et « security definer appelable par anon » (WARN, dont les 35
+fonctions `commun_`), attendus ; « reg* non pris en charge » (WARN, 7 colonnes de
+`commun.applications`), déjà relevé le 24 novembre ; 28 index pas encore servis (INFO, tables
+vides) ; plus aucune clé étrangère sans index. Le moteur d'avatars 2.3 et les pages du haut à
+gagner sont publiés le même jour (T273) : l'enseignant·e peut désormais offrir le tee-shirt.
+Relus par un Gardien et pas encore collés : Alien Python `0002` (son schéma `alien`), `0012` (le
+niveau), `0011` (les séances de QuizzNSI), `vacances_0003` (le Calendrier relié au compte
+commun), puis Alien Python `0003` et `0004` ; s'y ajoute `0013` (les retours des élèves, T163,
+sur sa branche).
