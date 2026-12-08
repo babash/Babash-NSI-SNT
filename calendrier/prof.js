@@ -7,6 +7,14 @@
   "use strict";
   var CV = window.CV, esc = CV.esc, C = window.CV_CONFIG || {}, racine = document.getElementById("app");
   var code = null, espace = null, calCourant = null, tableau = null, minuterie = null, masquer = false;
+  // T298 : la durée qu'accepte la base (30 jours avec vacances_0001, 35 avec vacances_0004) : réglage CV_CONFIG.DUREE_MAX
+  var DUREE = Math.max(1, Math.min(366, parseInt(C.DUREE_MAX, 10) || 30));
+  // une période trop longue pour un calendrier : la fin est avancée, et la page le dit
+  function bornerFin(debut, fin) { return CV.ecart(debut, fin) + 1 > DUREE ? CV.ajouter(debut, DUREE - 1) : fin; }
+  function phraseCoupee(debut, fin) {
+    return CV.ecart(debut, fin) + 1 > DUREE ? "Ces vacances durent " + (CV.ecart(debut, fin) + 1) + " jours ; un calendrier en dure " + DUREE +
+      " au plus : la fin proposée est le " + CV.dateLongue(bornerFin(debut, fin)) + "." : "";
+  }
   var mem = CV.lire("prof", null);
   if (mem && mem.expire > Date.now()) code = mem.code; else CV.ecrire("prof", null);
 
@@ -86,6 +94,8 @@
     var auj = aujourdhui();
     var vac = (C.VACANCES || []).filter(function (v) { return v.fin >= auj; });
     var debut = vac[0] ? (vac[0].debut < auj ? auj : vac[0].debut) : auj, fin = vac[0] ? vac[0].fin : CV.ajouter(auj, 13);
+    var coupee = cal ? "" : phraseCoupee(debut, fin);
+    if (!cal) fin = bornerFin(debut, fin);
     var commence = cal && cal.debut <= auj;
     if (cal) { debut = cal.debut; fin = cal.fin; vac = commence ? [] : vac; }
     afficher('<div class="jeu-haut"><button class="btn" data-act="' + (cal ? "voir\" data-id=\"" + esc(cal.id) : "liste") + '">&#8592; ' + (cal ? "Le calendrier" : "Mes calendriers") + "</button></div><h2>" + (cal ? "Modifier « " + esc(cal.nom) + " »" : "Nouveau calendrier") + "</h2>" + message(msg) +
@@ -93,7 +103,7 @@
       '<section class="carte"><label for="nomc">Nom (vu par les élèves)</label><input type="text" id="nomc" maxlength="60" placeholder="1NSI : vacances de Noël" value="' + esc(cal ? cal.nom : "") + '">' +
       '<div class="dates"><label>Premier jour <input type="date" id="debut" value="' + debut + '"' + (commence ? " disabled" : ' min="' + auj + '"') + '></label><label>Dernier jour <input type="date" id="fin" value="' + fin + '"></label></div>' +
       (vac.length ? '<p class="doux">Raccourcis : ' + vac.map(function (v, i) { return '<button class="lien" data-act="vac" data-i="' + i + '">' + esc(v.nom) + "</button>"; }).join(" · ") + "</p>" : "") +
-      '<p class="doux" id="duree"></p></section>' +
+      '<p class="doux" id="coupee">' + esc(coupee) + '</p><p class="doux" id="duree"></p></section>' +
       '<section class="carte"><h3>Les thèmes</h3><p class="doux">Cochez librement, quel que soit le niveau de la classe. Les cases alternent entre les thèmes, dans l\'ordre où vous les cochez.</p><div id="themes">Chargement du catalogue…</div><p id="besoin" class="doux"></p></section>' +
       '<section class="carte"><label class="case-a-cocher"><input type="checkbox" id="jauge"' + (!cal || cal.affichage_classe === "jauge" ? " checked" : "") + '> Montrer aux élèves la jauge de toute la classe (des nombres, aucun nom). Décochez pour une très petite classe.</label></section>' +
       '<div id="msg-cal"></div><div class="pile"><button class="btn plein large" data-act="' + (cal ? "modifier-cal" : "creer-cal") + '">' + (cal ? "Enregistrer les changements" : "Créer le calendrier") + "</button></div>");
@@ -125,12 +135,12 @@
     }
     var d = document.getElementById("debut"), f = document.getElementById("fin"); if (!d || !f) return;
     var jours = d.value && f.value ? CV.ecart(d.value, f.value) + 1 : 0;
-    document.getElementById("duree").textContent = jours > 0 ? jours + " jours sur 30 au plus" + (jours > 30 ? " : trop long." : ".") : "Les dates ne vont pas.";
+    document.getElementById("duree").textContent = jours > 0 ? jours + " jours sur " + DUREE + " au plus" + (jours > DUREE ? " : trop long." : ".") : "Les dates ne vont pas.";
     var o2 = nouveau.ordre || [], b = document.getElementById("besoin");
     if (!b) return;
     nouveau.courts = [];
     if (!o2.length) { b.textContent = "Aucun thème coché."; return; }
-    if (jours < 1 || jours > 30) { b.textContent = ""; return; }
+    if (jours < 1 || jours > DUREE) { b.textContent = ""; return; }
     var sim = simuler(d.value, f.value, o2), trouver = function (id) { return (nouveau.themes || []).filter(function (x) { return x.id === id; })[0] || { id: id, titre: id, n: 0, relus: 0 }; };
     var parTheme = o2.map(function (id) {
       var t = trouver(id), besoin = sim.rangs[id] || 0;
@@ -161,6 +171,13 @@
   // une erreur à l'enregistrement : dite sous le formulaire, sans rien effacer de ce qui a été saisi
   // un seul envoi à la fois : le bouton se grise pendant l'enregistrement (pas de calendrier en double)
   function occupe(oui) { var b = document.querySelector("[data-act=creer-cal], [data-act=modifier-cal]"); if (b) { b.disabled = oui; b.textContent = oui ? "Enregistrement…" : (nouveau.cal ? "Enregistrer les changements" : "Créer le calendrier"); } }
+  // T299 : un calendrier trop long (ou des dates qui ne vont pas) n'est pas envoyé : la page le dit, et la base reste juge
+  function datesRefusees(d, f) {
+    var jours = d && f ? CV.ecart(d, f) + 1 : 0;
+    if (jours < 1) return "Les dates ne vont pas : le dernier jour suit le premier.";
+    if (jours > DUREE) return "Le calendrier dure " + jours + " jours ; il en dure " + DUREE + " au plus : avancez le dernier jour.";
+    return "";
+  }
   function erreurCal(msg) { var z = document.getElementById("msg-cal"); if (!z) return; z.innerHTML = message(msg); z.scrollIntoView({ block: "center" }); }
   function confirmerCourts() {
     var c = nouveau.courts || [];
@@ -170,6 +187,7 @@
   function creerCalendrier() {
     var nom = document.getElementById("nomc").value.trim(), d = document.getElementById("debut").value, f = document.getElementById("fin").value;
     var o = nouveau.ordre || [];
+    if (datesRefusees(d, f)) return erreurCal(datesRefusees(d, f));
     if (!o.length) return erreurCal("Cochez au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
@@ -183,6 +201,8 @@
 
   function modifierCalendrier() {
     var c = nouveau.cal, o = nouveau.ordre || [];
+    var refus = datesRefusees(document.getElementById("debut").value, document.getElementById("fin").value);
+    if (refus) return erreurCal(refus);
     if (!o.length) return erreurCal("Cochez au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
@@ -320,7 +340,12 @@
     if (a === "quitter") { code = null; espace = null; CV.ecrire("prof", null); return accueil("Espace fermé sur cet appareil.", "ok"); }
     if (a === "liste") { racine.removeEventListener("change", majBesoin); calCourant = null; return CV.rpc("cv_prof_ouvrir", { p_code: code }).then(function (r) { if (r.ok) espace = r; listeCalendriers(); }); }
     if (a === "nouveau") return nouveau();
-    if (a === "vac") { var v = nouveau.vac[+el.getAttribute("data-i")], auj = aujourdhui(); document.getElementById("debut").value = v.debut < auj ? auj : v.debut; document.getElementById("fin").value = v.fin; return majBesoin(); }
+    if (a === "vac") {
+      var v = nouveau.vac[+el.getAttribute("data-i")], auj = aujourdhui(), d0 = v.debut < auj ? auj : v.debut;
+      document.getElementById("debut").value = d0; document.getElementById("fin").value = bornerFin(d0, v.fin);
+      document.getElementById("coupee").textContent = phraseCoupee(d0, v.fin);
+      return majBesoin();
+    }
     if (a === "creer-cal") return creerCalendrier();
     if (a === "modifier") { clearInterval(minuterie); return nouveau("", calCourant); }
     if (a === "modifier-cal") return modifierCalendrier();
