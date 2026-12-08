@@ -400,7 +400,7 @@ q01 = {'juste': taille(T01.gauche), "l'enfant gauche seul": 1, "tout l'arbre": t
        'oublier la racine du sous-arbre': taille(T01.gauche) - 1}
 distincts('q01', q01.values())
 affirme('q01', f'H et tous ses descendants : {liste_fr(prefixe(T01.gauche))}',
-        f'{taille(T01)}, c\'est la taille de tout l\'arbre', 'il manque un seul nœud')
+        f'{taille(T01)}, c\'est la taille de tout l\'arbre', f'l\'enfant gauche, {T01.gauche.valeur}')
 verifier(q01['oublier la racine du sous-arbre'] == len(prefixe(T01.gauche)[1:]), 'q01 : 3 = les nœuds sous H')
 note('q01', f'arbre {ecrire(T01)} ; {q01}')
 
@@ -428,7 +428,9 @@ def branche_gauche_noeuds(a):
 
 affirme('q02', f'{taille(T02)}, c\'est la taille')
 affirme('q02', f'{" → ".join(map(str, plus_long_chemin(T02)))}, avec {hauteur(T02)} arêtes',
-        f'{" → ".join(map(str, branche_gauche_noeuds(T02)))} en a {len(branche_gauche_noeuds(T02)) - 1}')
+        f'{" → ".join(map(str, branche_gauche_noeuds(T02)))} a bien {len(branche_gauche_noeuds(T02)) - 1} arêtes')
+verifier(plus_long_chemin(T02)[1] == T02.droit.valeur, 'q02 : le plus long chemin descend à droite')
+affirme('q02', 'Il descend à droite')
 verifier(q02['compter les nœuds du chemin'] == len(plus_long_chemin(T02)), 'q02 : 4 = les nœuds du plus long chemin')
 verifier(q02['suivre la branche de gauche'] == len(branche_gauche_noeuds(T02)) - 1, 'q02 : 2 = les arêtes de la branche gauche')
 note('q02', f'arbre {ecrire(T02)} ; {q02}')
@@ -437,6 +439,11 @@ note('q02', f'arbre {ecrire(T02)} ; {q02}')
 T03 = lire('M(K(_,P),R(N(S,_),T))')
 f03, u03 = feuilles(T03), noeuds_un_enfant(T03)
 verifier(set(f03).isdisjoint(u03), 'q03 : feuilles et nœuds à un enfant se recouvrent')
+affirme('q03', f'M est la racine : il a deux enfants', 'P n\'a aucun enfant', 'S n\'a aucun enfant', 'T n\'a aucun enfant')
+verifier(T03.valeur == 'M' and len(enfants(T03, 'M')) == 2 and all(not enfants(T03, x) for x in 'PST'), 'q03 : M, P, S, T')
+_prof = lambda a, v, p=0: None if a is None else (p if a.valeur == v else (_prof(a.gauche, v, p + 1) if _prof(a.gauche, v, p + 1) is not None else _prof(a.droit, v, p + 1)))
+verifier(_prof(T03, 'T') < hauteur(T03), 'q03 : T n\'est pas tout en bas du dessin')
+affirme('q03', 'même s\'il n\'est pas tout en bas du dessin')
 affirme('q03', f'K a un enfant, {liste_fr(enfants(T03, "K"))}', f'N a un enfant, {liste_fr(enfants(T03, "N"))}, à sa gauche',
         f'R a deux enfants, {liste_fr(enfants(T03, "R"))}')
 verifier(noeud(T03, 'N').gauche.valeur == 'S' and len(enfants(T03, 'M')) == 2, 'q03 : enfants de N ou de M')
@@ -451,7 +458,8 @@ distincts('q04', q04.values())
 affirme('q04', f'`a.gauche` est le nœud {T04.gauche.valeur}, et l\'enfant droit de {T04.gauche.valeur} est {T04.gauche.droit.valeur}',
         f'L est l\'enfant droit de {T04.valeur if False else T04.droit.valeur}')
 verifier(T04.droit.droit.valeur == 'L', 'q04 : L enfant droit de R')
-affirme('q04', f'`a.gauche` mène bien au nœud {T04.gauche.valeur}')
+affirme('q04', f'`a.gauche` mène bien au nœud {T04.gauche.valeur}', 'Tu as lu `a.droit.gauche`')
+verifier(T04.droit.gauche.valeur == 'E', 'q04 : E, c\'est a.droit.gauche')
 verifier(T04.gauche.droit.gauche.valeur == 'S', 'q04 : S, deux pas justes (.gauche, .droit) puis un de trop')
 note('q04', f'arbre {ecrire(T04)} ; {q04}')
 
@@ -460,6 +468,9 @@ T05 = lire('6(2(_,4(3,5)),9(8,_))')
 q05 = {'juste': prefixe(T05), 'en largeur': largeur(T05), 'infixe': infixe(T05), 'suffixe': suffixe(T05)}
 distincts('q05', [tuple(x) for x in q05.values()])
 g05, d05 = prefixe(T05.gauche), prefixe(T05.droit)
+_place = lambda suite, r: 'en premier' if suite[0] == r else ('en dernier' if suite[-1] == r else 'au milieu')
+verifier(_place(infixe(T05), T05.valeur) == 'au milieu' and _place(suffixe(T05), T05.valeur) == 'en dernier', 'q05 : place de la racine')
+affirme('q05', f'La racine {T05.valeur} est au milieu', f'La racine {T05.valeur} arrive en dernier')
 affirme('q05', f'la racine {T05.valeur}, puis tout le sous-arbre gauche ({g05[0]}, puis {", ".join(map(str, g05[1:]))}), '
                f'puis tout le droit ({", ".join(map(str, d05))})')
 note('q05', f'arbre {ecrire(T05)} ; ' + ' ; '.join(f'{k} {joindre(v)}' for k, v in q05.items()))
@@ -471,6 +482,8 @@ q06 = {'juste': infixe(T06), "croire que l'infixe trie tout arbre": sorted(infix
        'suffixe': suffixe(T06)}
 distincts('q06', [tuple(x) for x in q06.values()])
 gi, di = infixe(T06.gauche), infixe(T06.droit)
+verifier(_place(prefixe(T06), T06.valeur) == 'en premier' and _place(suffixe(T06), T06.valeur) == 'en dernier', 'q06 : place de la racine')
+affirme('q06', f'La racine {T06.valeur} arrive en premier', f'La racine {T06.valeur} arrive en dernier')
 affirme('q06', f'le sous-arbre gauche ({gi[0]}, puis {gi[1]}), la racine {T06.valeur}, puis le sous-arbre droit '
                f'({", ".join(map(str, di))})')
 note('q06', f'arbre {ecrire(T06)} ; ' + ' ; '.join(f'{k} {joindre(v)}' for k, v in q06.items()))
@@ -520,6 +533,9 @@ verifier(parent_seulement(lire(q10[2])), 'q10 : l\'arbre 3 doit passer le test d
 verifier(lire(q10[0]).gauche.valeur == 25, 'q10 : 25 à gauche de 20')
 a3 = lire(q10[2])
 verifier(noeud(a3, 10).droit.valeur == 22 and noeud(a3, 22) in tous_noeuds(a3.gauche), 'q10 : 22 à droite de 10, sous 20 à gauche')
+_b = lire(q10[1])
+verifier(all(n.gauche is None for n in tous_noeuds(_b)), 'q10 : arbre 2, chaque clé rangée à droite')
+affirme('q10', 'et rangée à droite')
 affirme('q10', 'Regarde 25 : il est à gauche de 20', 'Chaque enfant y est bien placé par rapport à son parent',
         '22 est bien à droite de son parent 10')
 note('q10', f'{dict(zip(q10, r10))}')
@@ -598,6 +614,8 @@ distincts('q14', q14.values())
 verifier(sorted(noeuds_un_enfant(T14)) == [3, 9], 'q14 : 3 et 9 n\'ont qu\'un enfant')
 verifier(q14['feuilles et nœuds à un seul enfant'] - len(noeuds_un_enfant(T14)) == q14['juste'],
          'q14 : dans 5, chaque feuille compte bien pour 1')
+verifier(q14['les nœuds qui ne sont pas des feuilles'] == 4, 'q14 : 4 nœuds ont au moins un enfant')
+affirme('q14', 'Tu as compté les nœuds qui ont au moins un enfant')
 affirme('q14', f'ici {liste_fr(feuilles(T14))}', '3 et 9 n\'ont qu\'un enfant', f'{taille(T14)}, c\'est la taille')
 note('q14', f'sortie {out14.strip()} ; {q14}')
 
@@ -638,6 +656,7 @@ ch16 = chemin_recherche(A16, v16)
 dernier = noeud(A16, ch16[-1])
 cote16 = 'gauche' if v16 < dernier.valeur else 'droite'
 verifier((dernier.gauche if cote16 == 'gauche' else dernier.droit) is None, 'q16 : l\'arbre vide de la fin')
+affirme('q16', 'le dernier appel porte sur None')
 affirme('q16', f'{", ".join(map(str, ch16))}, puis l\'arbre vide à {cote16} de {dernier.valeur} '
                f'({v16} est {compare_mots(v16, dernier.valeur)} {dernier.valeur})',
         f'{taille(A16)}, c\'est le nombre de nœuds', f'arrivée sur {dernier.valeur}', 'C\'est le nombre d\'appels de taille')
@@ -663,7 +682,9 @@ q17 = {'juste': pire17, 'la hauteur en arêtes': hauteur(A17), "croire l'ABR éq
        'le meilleur cas': 1, "compter l'appel sur l'arbre vide": appels_rechercher(A17, '10:00')}
 distincts('q17', q17.values())
 verifier(hauteur(A17) == 7 and pire17 == 8 and q17["compter l'appel sur l'arbre vide"] == 9, 'q17 : 8 clés, hauteur 7, 9 appels')
-affirme('q17', 'une branche de 8 nœuds', f'{hauteur(A17)}, c\'est sa hauteur, en arêtes',
+verifier(all(n.gauche is None for n in tous_noeuds(A17)), 'q17 : chaque horaire va à droite')
+affirme('q17', 'il va toujours à droite', f'{q17["compter l\'appel sur l\'arbre vide"]}, c\'est le nombre d\'appels dans le pire cas')
+affirme('q17', 'une branche de 8 nœuds', f'{hauteur(A17)}, c\'est la hauteur de cet arbre, en arêtes',
         f'{hauteur(eq17) + 1}, ce serait vrai pour un ABR bien équilibré', '1 comparaison, c\'est le meilleur cas')
 verifier(hauteur(eq17) == 3 and est_abr(eq17) and max(len(chemin_recherche(eq17, h)) for h in H17) == 4,
          'q17 : dans l\'ABR équilibré des 8 horaires, 4 clés comparées au plus')
@@ -739,15 +760,20 @@ H01 = T01.gauche
 CAUSES = {
     'q01': {"l'enfant gauche seul": 1, "tout l'arbre": taille(T01), 'oublier la racine du sous-arbre': taille(H01) - 1,
             'oublier un enfant seul (' + ', '.join(enfants_seuls(H01)) + ')': taille(H01) - len(enfants_seuls(H01)),
-            'le sous-arbre droit': taille(T01.droit), 'les feuilles du sous-arbre': len(feuilles(H01))},
-    'q02': causes_hauteur(T02, False),
+            'le sous-arbre droit': taille(T01.droit), 'les feuilles du sous-arbre': len(feuilles(H01)),
+            'compter les arêtes du sous-arbre': taille(H01) - 1, 'la hauteur du sous-arbre, en nœuds': hauteur(H01) + 1,
+            'la hauteur de tout l\'arbre': hauteur(T01)},
+    'q02': causes_hauteur(T02, False) | {'oublier la première arête (compter sous la racine)': hauteur(T02) - 1,
+                                         'les nœuds qui ne sont pas des feuilles': nb_internes(T02)},
     'q08': causes_hauteur(T08, True),
-    'q11': {k: v for k, v in q11.items() if k != 'juste'},
+    'q11': {k: v for k, v in q11.items() if k != 'juste'} | {'un arbre de 7 nœuds non rempli, de hauteur 3': 3},
     'q14': {k: v for k, v in q14.items() if k != 'juste'} | {'la hauteur en arêtes': hauteur(T14)},
-    'q16': {'le nombre de nœuds': taille(A16), 'comme taille, arbres vides compris': 2 * taille(A16) + 1}
+    'q16': {'le nombre de nœuds': taille(A16), 'comme taille, arbres vides compris': 2 * taille(A16) + 1,
+            'oublier le premier appel, sur la racine': appels_rechercher(A16, v16) - 1,
+            'compter les descentes (les traits suivis)': len(ch16)}
            | {f'{"bon chemin" if k is None else f"côté inversé au pas {k}"}{", sans l'appel sur l'arbre vide" if not vide else ""}': appels_inverse(A16, v16, k, vide)
               for k in [None] + list(range(len(ch16))) for vide in (True, False)},
-    'q17': {k: v for k, v in q17.items() if k != 'juste'},
+    'q17': {k: v for k, v in q17.items() if k != 'juste'} | {'oublier la dernière comparaison': pire17 - 1},
     'q12': {f'côté inversé au pas {k}': place(place_insertion(A12, v12, ('inverse', k))) for k in range(len(pas12))},
 }
 CAUSES['q04'] = {}
@@ -758,7 +784,13 @@ for chemin_attr in [('gauche',), ('droit',)] + [(x, y) for x in ('gauche', 'droi
         n = getattr(n, at) if n is not None else None
     if n is not None:
         CAUSES['q04']['a.' + '.'.join(chemin_attr)] = n.valeur
-MARQUES_JUSTE = re.compile(r"\b(juste|justes|bien|le bon|la bonne|presque)\b", re.I)
+MARQUES_JUSTE = re.compile(r"\b(juste|justes|bien|le bon|la bonne|presque|correct|correcte|exact|exacte|raison)\b", re.I)
+
+
+def empreinte(texte):
+    """La marque « retour_toutes_causes » est l'empreinte du texte relu : changer le texte annule la marque (T293)."""
+    import hashlib
+    return hashlib.sha256(texte.encode('utf-8')).hexdigest()[:12]
 PLUSIEURS = []   # (qid, valeur, causes)
 
 
@@ -774,9 +806,9 @@ def verifier_r1(Q):
             verifier(noms, f'{qid} : la valeur fausse {valeur} ne vient d\'aucune erreur programmée')
             if len(noms) > 1:
                 PLUSIEURS.append((qid, valeur, noms))
-                if MARQUES_JUSTE.search(o['feedback']) and not o.get('retour_toutes_causes'):
+                if MARQUES_JUSTE.search(o['feedback']) and o.get('retour_toutes_causes') != empreinte(o['feedback']):
                     verifier(False, f'{qid} : le retour de {valeur} dit ce qui est juste, mais {valeur} a {len(noms)} causes '
-                                    f'({" ; ".join(noms)}) : le dire vrai pour toutes, et marquer « retour_toutes_causes »')
+                                    f'({" ; ".join(noms)}) : le dire vrai pour toutes, et marquer « retour_toutes_causes » de l\'empreinte {empreinte(o["feedback"])}')
 
 
 # ==================================================================== la source est-elle conforme au calcul ?

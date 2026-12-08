@@ -3,7 +3,7 @@
 
 Usage, depuis la racine du dépôt :
   python3 -I qcm/essais/arbres-vectoriel/construire_essais_vectoriels.py
-Écrit essai-1N-….xml, un aperçu (apercu.html) et essais-pronote-arbres-vectoriel.zip dans ce dossier.
+Écrit essai-1N-….xml et essais-pronote-arbres-vectoriel.zip dans ce dossier.
 
 Même arbre que l'essai 01 (racine 5), même question en choix unique, à la forme des QCM publiés ; seule la forme
 du dessin change d'un fichier à l'autre. Les dessins ont leur propre fond blanc (rectangle dans le SVG, fond du
@@ -110,18 +110,7 @@ def construire():
     apercu.append((17, 'dessins dans les options', texte17 + ''.join(
         f'<p>{chr(65 + i)}. {svg_en_ligne(D.svg_arbre(sp, police=D.POLICE_SYSTEME)[0])}</p>' for i, (sp, _) in enumerate(opts))))
 
-    page = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, '
-            'initial-scale=1"><title>Essais vectoriels</title><style>:root{--fond:#fff;--texte:#121016}'
-            '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8}}'
-            ':root[data-theme="dark"]{--fond:#14161a;--texte:#e8e8e8}body{margin:0;background:var(--fond);color:var(--texte);'
-            'font-family:Arial,sans-serif}main{max-width:860px;margin:0 auto;padding:16px}section{border:1px solid #8c8796;'
-            'border-radius:8px;padding:8px 12px;margin:14px 0}</style></head><body><main><h1>Essais vectoriels : aperçu</h1>'
-            '<p>Le texte de chaque question tel qu\'il est dans le fichier (sans fond blanc autour : comme dans un Pronote '
-            'en mode sombre).</p>'
-            + ''.join(f'<section><h2>Essai {n} : {html.escape(t)}</h2>{c}</section>' for n, t, c in apercu)
-            + '</main></body></html>')
-    with open(os.path.join(ICI, 'apercu.html'), 'w', encoding='utf-8') as f:
-        f.write(page)
+    # T293 : plus d'aperçu HTML (il serait publié par Pages sans pied ni contraste ; les essais sont faits).
     with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
         for s in sorties:
             z.write(s, os.path.basename(s))

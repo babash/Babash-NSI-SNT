@@ -386,7 +386,7 @@ def positions_du_quiz(quiz):
 #   <id>-corrige.html  corrigé enseignant·e : la bonne réponse est écrite en toutes lettres
 #                      (« Bonne réponse »), pas seulement indiquée par une couleur, avec tous les retours.
 CSS = """
-:root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0b57a4;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
+:root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
 :root[data-theme="dark"]{--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}
 *{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
@@ -446,6 +446,9 @@ def bloc_eleve(q, lettre, quiz=None):
     return b
 
 
+ORDINAUX = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième']
+
+
 def bloc_corrige(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
@@ -454,6 +457,14 @@ def bloc_corrige(q, lettre, quiz=None):
         opts = options_dans_l_ordre(q, lettre)
         bonnes = ['ABCDEFGHIJKL'[i] for i, o in enumerate(opts) if o.get('juste')]
         b.append(f'<p class="reponse"><span class="etiquette">{"Bonne réponse" if len(bonnes) == 1 else "Bonnes réponses"} :</span> {", ".join(bonnes)}</p>')
+        if quiz and quiz.get('reglages'):
+            # T293 : Pronote peut numéroter les options de 1 à 4 ; le rang de l'option reste vrai dans les deux cas
+            rangs = [ORDINAUX['ABCDEFGHIJKL'.index(x)] for x in bonnes]
+            nums = [str('ABCDEFGHIJKL'.index(x) + 1) for x in bonnes]
+            et = lambda l: l[0] if len(l) == 1 else ', '.join(l[:-1]) + ' et ' + l[-1]
+            b.append(f'<p class="fb">{et(bonnes)} : {et(["la " + r for r in rangs])} option{"s" if len(rangs) > 1 else ""} '
+                     f'dans l\'ordre du fichier ({"numéro " if len(nums) == 1 else "numéros "}{et(nums)} si Pronote numérote '
+                     f'les options de 1 à {len(opts)}).</p>')
         b.append('<ol class="opts" type="A">')
         for o in opts:
             if o.get('juste'):
@@ -490,7 +501,7 @@ def bloc_corrige(q, lettre, quiz=None):
     if q.get('feedback_autre'):
         b.append(f'<p class="fb">Retour : toute autre réponse : {e(C.texte_brut(q["feedback_autre"]))}</p>')
     if q.get('retours') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_association'):
-        b.append('<p class="fb"><strong>Retours écrits, non envoyés dans le fichier</strong> (pas encore essayés dans '
+        b.append('<p class="fb"><strong>Retours écrits, non envoyés dans le fichier</strong> (pas essayés à ce jour dans '
                  'Pronote) : dans Pronote, cette question n\'a aucun retour.</p>')
     for cle, lib in (('juste', 'tout juste'), ('partiel', 'en partie juste'), ('faux', 'tout faux')):
         if q.get('retours', {}).get(cle):

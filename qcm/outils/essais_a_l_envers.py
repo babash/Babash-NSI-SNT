@@ -103,7 +103,13 @@ for nom, s in (('R3 : un côté faux dans un retour (« à droite de 75 »)',
                ('R1 : « bien comptés » pour une valeur à deux causes (Q1, 3)',
                 change('q01', 3, "Tu as presque tout compté : il manque un seul nœud. Les nœuds sous H sont bien comptés.")),
                ('R1 : « ton chemin est le bon » pour une valeur à trois causes (Q8, 3)',
-                change('q08', 3, "Ton chemin est le bon, et 3 est juste avec la convention du cours ; 7, c'est la taille ?"))):
+                change('q08', 3, "Ton chemin est le bon, et 3 est juste avec la convention du cours ; 7, c'est la taille ?")),
+               ('R1 : « Tu comptes bien un appel par nœud visité » (Q16, 4 : six causes)',
+                change('q16', 4, "Tu comptes bien un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche "
+                                 "s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.")),
+               ('R1 : texte changé sous une marque gardée (Q8, 3 : l\'empreinte ne correspond plus)',
+                change('q08', 3, "Ton chemin est le bon : 3 est juste avec la convention du cours. Mais ce sujet donne 1 à un nœud "
+                                 "seul : que compte-t-il ?", garder_marque=True))):
     r = avec(s)
     ok = r != 0
     print(f'{"ok " if ok else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')

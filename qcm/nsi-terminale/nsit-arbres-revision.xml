@@ -39,7 +39,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[3]]></text>
 			<feedback>
-				<text><![CDATA[Tu as presque tout compté : il manque un seul nœud. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?]]></text>
+				<text><![CDATA[Tu n'as pas tout compté. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -64,7 +64,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[4]]></text>
 			<feedback>
-				<text><![CDATA[Tu as trouvé le plus long chemin : c'est juste. Mais relis la convention du cours : compte-t-elle les nœuds de ce chemin, ou les arêtes, les traits qui les relient ?]]></text>
+				<text><![CDATA[Si tu as suivi le plus long chemin, tu as compté ses nœuds. Relis la convention du cours : compte-t-elle les nœuds, ou les arêtes, les traits qui les relient ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -76,7 +76,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[2]]></text>
 			<feedback>
-				<text><![CDATA[Tu comptes bien les arêtes : 5 → 3 → 1 en a 2. Mais est-ce le plus long chemin de la racine à une feuille ? Regarde aussi les autres branches.]]></text>
+				<text><![CDATA[5 → 3 → 1 a bien 2 arêtes. Mais la hauteur suit le plus long chemin de la racine à une feuille : lequel est-ce ? Compte toutes ses arêtes, la première comprise.]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -462,7 +462,7 @@
 			<text><![CDATA[3]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Tu as bien rempli chaque niveau avant de descendre : c'est l'arbre le plus bas. Mais tu as compté ses niveaux : combien d'arêtes les relient, sur le plus long chemin ?]]></text>
+				<text><![CDATA[3 serait juste en comptant les niveaux de l'arbre le plus bas. Mais la convention du cours compte les arêtes du plus long chemin : combien en a-t-il ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -662,7 +662,7 @@
 			<text><![CDATA[4]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Tu comptes bien un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.]]></text>
+				<text><![CDATA[Compte un appel par nœud visité, le premier compris, sur la racine. 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -707,7 +707,7 @@
 			<text><![CDATA[7]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Tu as bien vu la forme de l'arbre : 7, c'est sa hauteur, en arêtes. Mais la recherche compare des clés, et chaque clé est dans un nœud : combien de nœuds a le plus long chemin ?]]></text>
+				<text><![CDATA[7, c'est la hauteur de cet arbre, en arêtes. La recherche compare des clés, et chaque clé est dans un nœud : combien de nœuds a le plus long chemin, le dernier compris ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
@@ -728,7 +728,7 @@
 			<text><![CDATA[9]]></text>
 			<tolerance>0</tolerance>
 			<feedback>
-				<text><![CDATA[Ton pire cas est le bon : la recherche descend jusqu'au bout de l'arbre. Mais tu as compté aussi le dernier appel, sur l'arbre vide : compare-t-il une clé ?]]></text>
+				<text><![CDATA[9, c'est le nombre d'appels dans le pire cas, le dernier sur l'arbre vide compris. Mais cet appel sur l'arbre vide compare-t-il une clé ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">

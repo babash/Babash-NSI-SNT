@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Pour l'enseignant·e. QCM Pronote : Arbres binaires et ABR (révision). Terminale NSI. Notions : Arbres ; Algorithmes sur les arbres ; Arbres binaires de recherche ; Récursivité ; Coût et complexité. Programme (2019) : Arbres : structures hiérarchiques. Arbres binaires : nœuds, racines, feuilles, sous-arbres gauches, sous-arbres droits ; Calculer la taille et la hauteur d'un arbre ; parcourir un arbre (ordres infixe, préfixe, suffixe ; en largeur) ; rechercher et insérer une clé dans un arbre de recherche ; Récursivité. Objectif : Réviser, avant le contrôle, ce qu'ont travaillé les cours-quizz, les cinq feuilles du TD des arbres et les fiches. Moment conseillé : après le TD type bac, quelques jours avant le contrôle ; à la maison ou en classe, sur téléphone ou ordinateur. 18 questions (9 choix uniques, 4 nombres à saisir, 2 choix multiples, 1 réponse courte, 1 association, 1 texte à trous à listes), 35 minutes environ (temps calculé question par question, multiplié par 1,5, lecture des retours comprise). 1 point par question, 18 points ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote. Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d'ouverture, et la difficulté monte. Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision. Version 1.1, 8/12/2026. Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : Où en es-tu sur les arbres ? Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité. Tu vérifies que tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé. 18 questions, 35 minutes environ : tu cliques, coches ou tapes une réponse. Garde un brouillon. Une erreur t'aide : lis le retour.-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 25 : QCM des arbres, version publiée (à supprimer)</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Vocabulaire] La taille d'un sous-arbre]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Où en es-tu sur les arbres ?</strong></p><p>Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité.</p><p>18 questions, 35 minutes environ : tu cliques, coches ou tapes une réponse.</p><p>Garde un brouillon. Une erreur t'aide : lis le retour.</p><hr><p><strong>Objectif :</strong> Délimiter le sous-arbre gauche d'un nœud et compter ses nœuds.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine J : J a pour enfant gauche H et pour enfant droit W ; H a pour enfant gauche L et pour enfant droit Q ; Q a seulement un enfant droit, U ; W a seulement un enfant gauche, V."><title>Arbre binaire de racine J : J a pour enfant gauche H et pour enfant droit W ; H a pour enfant gauche L et pour enfant droit Q ; Q a seulement un enfant droit, U ; W a seulement un enfant gauche, V.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M106.9 155.2L148.3 180.5"/><path d="M65.5 97.7L24.1 123.0"/><path d="M65.5 97.7L106.9 123.0"/><path d="M272.5 97.7L231.1 123.0"/><path d="M189.7 40.2L65.5 65.5"/><path d="M189.7 40.2L272.5 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="150.8" cy="199.1" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="233.6" cy="141.6" r="16.1"/><circle cx="275.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="148.3" cy="196.6" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="231.1" cy="139.1" r="16.1"/><circle cx="272.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">L</text><text x="148.3" y="202.4" font-size="16">U</text><text x="106.9" y="144.9" font-size="16">Q</text><text x="65.5" y="87.4" font-size="16">H</text><text x="231.1" y="144.9" font-size="16">V</text><text x="272.5" y="87.4" font-size="16">W</text><text x="189.7" y="29.9" font-size="16">J</text></g></svg></p><p>Combien de nœuds compte le sous-arbre gauche de J ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[1]]></text>
+			<feedback>
+				<text><![CDATA[Tu as compté l'enfant gauche, H, seul. Le sous-arbre gauche contient aussi tout ce qui est sous H : qu'y a-t-il sous H ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[7]]></text>
+			<feedback>
+				<text><![CDATA[7, c'est la taille de tout l'arbre. Le sous-arbre gauche commence sous J, à gauche : quels nœuds en font partie ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<feedback>
+				<text><![CDATA[Oui : le sous-arbre gauche de J, c'est H et tous ses descendants : H, L, Q et U.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<feedback>
+				<text><![CDATA[Tu n'as pas tout compté. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Mesures] Mesurer la hauteur]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Mesurer la hauteur d'un arbre binaire avec la convention du cours.</p><p>Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0, l'arbre vide −1.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 223" width="257" height="223" role="img" aria-label="Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1 ; 8 a seulement un enfant droit, 9 ; 9 a seulement un enfant gauche, 6."><title>Arbre binaire de racine 5 : 5 a pour enfant gauche 3 et pour enfant droit 8 ; 3 a seulement un enfant gauche, 1 ; 8 a seulement un enfant droit, 9 ; 9 a seulement un enfant gauche, 6.</title><rect width="257" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M231.1 155.2L189.7 180.5"/><path d="M148.3 97.7L231.1 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L148.3 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="199.1" r="16.1"/><circle cx="233.6" cy="141.6" r="16.1"/><circle cx="150.8" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="196.6" r="16.1"/><circle cx="231.1" cy="139.1" r="16.1"/><circle cx="148.3" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">1</text><text x="65.5" y="87.4" font-size="16">3</text><text x="189.7" y="202.4" font-size="16">6</text><text x="231.1" y="144.9" font-size="16">9</text><text x="148.3" y="87.4" font-size="16">8</text><text x="106.9" y="29.9" font-size="16">5</text></g></svg></p><p>Quelle est la hauteur de cet arbre ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<feedback>
+				<text><![CDATA[Oui : le plus long chemin est 5 → 8 → 9 → 6, avec 3 arêtes. Il descend à droite : il faut regarder toutes les branches.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<feedback>
+				<text><![CDATA[Si tu as suivi le plus long chemin, tu as compté ses nœuds. Relis la convention du cours : compte-t-elle les nœuds, ou les arêtes, les traits qui les relient ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[6]]></text>
+			<feedback>
+				<text><![CDATA[6, c'est la taille : le nombre de tous les nœuds. La hauteur ne suit qu'un chemin, le plus long : lequel est-ce ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[2]]></text>
+			<feedback>
+				<text><![CDATA[5 → 3 → 1 a bien 2 arêtes. Mais la hauteur suit le plus long chemin de la racine à une feuille : lequel est-ce ? Compte toutes ses arêtes, la première comprise.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Vocabulaire] Repérer les feuilles]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Repérer les feuilles d'un arbre binaire.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine M : M a pour enfant gauche K et pour enfant droit R ; K a seulement un enfant droit, P ; R a pour enfant gauche N et pour enfant droit T ; N a seulement un enfant gauche, S."><title>Arbre binaire de racine M : M a pour enfant gauche K et pour enfant droit R ; K a seulement un enfant droit, P ; R a pour enfant gauche N et pour enfant droit T ; N a seulement un enfant gauche, S.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 97.7L65.5 123.0"/><path d="M189.7 155.2L148.3 180.5"/><path d="M231.1 97.7L189.7 123.0"/><path d="M231.1 97.7L272.5 123.0"/><path d="M106.9 40.2L24.1 65.5"/><path d="M106.9 40.2L231.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="199.1" r="16.1"/><circle cx="192.2" cy="141.6" r="16.1"/><circle cx="275.0" cy="141.6" r="16.1"/><circle cx="233.6" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="196.6" r="16.1"/><circle cx="189.7" cy="139.1" r="16.1"/><circle cx="272.5" cy="139.1" r="16.1"/><circle cx="231.1" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="144.9" font-size="16">P</text><text x="24.1" y="87.4" font-size="16">K</text><text x="148.3" y="202.4" font-size="16">S</text><text x="189.7" y="144.9" font-size="16">N</text><text x="272.5" y="144.9" font-size="16">T</text><text x="231.1" y="87.4" font-size="16">R</text><text x="106.9" y="29.9" font-size="16">M</text></g></svg></p><p>Quels nœuds sont des feuilles ?</p><p>Plusieurs réponses possibles. Coche toutes les bonnes réponses, et seulement elles.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>false</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="-33" format="plain_text">
+			<text><![CDATA[K]]></text>
+			<feedback>
+				<text><![CDATA[K a un enfant, P : ce n'est pas une feuille. Une feuille n'a aucun enfant, ni à gauche ni à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="-33" format="plain_text">
+			<text><![CDATA[M]]></text>
+			<feedback>
+				<text><![CDATA[M est la racine : il a deux enfants. Une feuille est un nœud sans enfant : quels nœuds n'ont aucun trait vers le bas ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="-33" format="plain_text">
+			<text><![CDATA[N]]></text>
+			<feedback>
+				<text><![CDATA[N a un enfant, S, à sa gauche : ce n'est pas une feuille. Un seul enfant suffit pour ne pas en être une.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="34" format="plain_text">
+			<text><![CDATA[P]]></text>
+			<feedback>
+				<text><![CDATA[Oui : P n'a aucun enfant. Une feuille peut être à n'importe quelle profondeur : les as-tu toutes regardées ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="-33" format="plain_text">
+			<text><![CDATA[R]]></text>
+			<feedback>
+				<text><![CDATA[R a deux enfants, N et T : ce n'est pas une feuille. Cherche les nœuds sans aucun trait vers le bas.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="33" format="plain_text">
+			<text><![CDATA[S]]></text>
+			<feedback>
+				<text><![CDATA[Oui : S n'a aucun enfant. Une feuille peut être à n'importe quelle profondeur : les as-tu toutes regardées ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="33" format="plain_text">
+			<text><![CDATA[T]]></text>
+			<feedback>
+				<text><![CDATA[Oui : T n'a aucun enfant, même s'il n'est pas tout en bas du dessin. As-tu regardé tous les nœuds ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="shortanswer">
+		<name>
+			<text><![CDATA[[Python] Suivre gauche et droit]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Suivre les attributs gauche et droit dans un arbre.</p><p>La classe est celle du cours : <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">Noeud(valeur, gauche, droit)</code>. L'arbre dessiné s'appelle <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code>.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit R ; O a seulement un enfant droit, U ; U a seulement un enfant gauche, S ; R a pour enfant gauche E et pour enfant droit L."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit R ; O a seulement un enfant droit, U ; U a seulement un enfant gauche, S ; R a pour enfant gauche E et pour enfant droit L.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M106.9 155.2L65.5 180.5"/><path d="M24.1 97.7L106.9 123.0"/><path d="M231.1 97.7L189.7 123.0"/><path d="M231.1 97.7L272.5 123.0"/><path d="M148.3 40.2L24.1 65.5"/><path d="M148.3 40.2L231.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="199.1" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="192.2" cy="141.6" r="16.1"/><circle cx="275.0" cy="141.6" r="16.1"/><circle cx="233.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="196.6" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="189.7" cy="139.1" r="16.1"/><circle cx="272.5" cy="139.1" r="16.1"/><circle cx="231.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="202.4" font-size="16">S</text><text x="106.9" y="144.9" font-size="16">U</text><text x="24.1" y="87.4" font-size="16">O</text><text x="189.7" y="144.9" font-size="16">E</text><text x="272.5" y="144.9" font-size="16">L</text><text x="231.1" y="87.4" font-size="16">R</text><text x="148.3" y="29.9" font-size="16">T</text></g></svg></p><p>Que vaut <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a.gauche.droit.valeur</code> ? Écris une seule lettre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[U]]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA["U"]]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA['U']]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[u]]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA["u"]]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA['u']]></text>
+			<feedback>
+				<text><![CDATA[Oui : a.gauche est le nœud O, et l'enfant droit de O est U. On suit les attributs de gauche à droite.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[E]]></text>
+			<feedback>
+				<text><![CDATA[Tu as lu a.droit.gauche. On suit les attributs dans l'ordre où ils sont écrits : d'abord .gauche, puis .droit.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[O]]></text>
+			<feedback>
+				<text><![CDATA[Le premier pas est juste : a.gauche mène bien au nœud O. Mais l'expression ne s'arrête pas là : quel attribut reste-t-il à suivre depuis O, et où mène-t-il ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[S]]></text>
+			<feedback>
+				<text><![CDATA[Tes deux premiers pas sont justes : .gauche, puis .droit. Ensuite, compte les attributs écrits après a : combien de pas l'expression demande-t-elle ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[L]]></text>
+			<feedback>
+				<text><![CDATA[L est l'enfant droit de R. L'expression commence par .gauche : de quel côté de la racine va-t-on d'abord ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[*]]></text>
+			<feedback>
+				<text><![CDATA[Pars de la racine a, puis suis chaque attribut dans l'ordre où il est écrit, un étage à la fois.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Parcours] Le parcours préfixe]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Donner le parcours préfixe d'un arbre binaire.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 2 et pour enfant droit 9 ; 2 a seulement un enfant droit, 4 ; 4 a pour enfant gauche 3 et pour enfant droit 5 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 2 et pour enfant droit 9 ; 2 a seulement un enfant droit, 4 ; 4 a pour enfant gauche 3 et pour enfant droit 5 ; 9 a seulement un enfant gauche, 8.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M106.9 155.2L65.5 180.5"/><path d="M106.9 155.2L148.3 180.5"/><path d="M24.1 97.7L106.9 123.0"/><path d="M272.5 97.7L231.1 123.0"/><path d="M189.7 40.2L24.1 65.5"/><path d="M189.7 40.2L272.5 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="199.1" r="16.1"/><circle cx="150.8" cy="199.1" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="233.6" cy="141.6" r="16.1"/><circle cx="275.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="196.6" r="16.1"/><circle cx="148.3" cy="196.6" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="231.1" cy="139.1" r="16.1"/><circle cx="272.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="202.4" font-size="16">3</text><text x="148.3" y="202.4" font-size="16">5</text><text x="106.9" y="144.9" font-size="16">4</text><text x="24.1" y="87.4" font-size="16">2</text><text x="231.1" y="144.9" font-size="16">8</text><text x="272.5" y="87.4" font-size="16">9</text><text x="189.7" y="29.9" font-size="16">6</text></g></svg></p><p>Quel est le parcours préfixe de cet arbre ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[6 2 9 4 8 3 5]]></text>
+			<feedback>
+				<text><![CDATA[Tu as lu l'arbre niveau par niveau : c'est le parcours en largeur. En préfixe, finit-on tout le sous-arbre gauche avant de passer à droite ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[2 3 4 5 6 8 9]]></text>
+			<feedback>
+				<text><![CDATA[La racine 6 est au milieu : c'est le parcours infixe. En préfixe, à quel moment écrit-on la racine ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3 5 4 2 8 9 6]]></text>
+			<feedback>
+				<text><![CDATA[La racine 6 arrive en dernier : c'est le parcours suffixe. En préfixe, par quel nœud commence-t-on ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[6 2 4 3 5 9 8]]></text>
+			<feedback>
+				<text><![CDATA[Oui : la racine 6, puis tout le sous-arbre gauche (2, puis 4, 3, 5), puis tout le droit (9, 8).]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Parcours] Le parcours infixe]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Donner le parcours infixe d'un arbre binaire.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 165" width="257" height="165" role="img" aria-label="Arbre binaire de racine 4 : 4 a pour enfant gauche 7 et pour enfant droit 2 ; 7 a seulement un enfant gauche, 1 ; 2 a pour enfant gauche 9 et pour enfant droit 5."><title>Arbre binaire de racine 4 : 4 a pour enfant gauche 7 et pour enfant droit 2 ; 7 a seulement un enfant gauche, 1 ; 2 a pour enfant gauche 9 et pour enfant droit 5.</title><rect width="257" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M189.7 97.7L148.3 123.0"/><path d="M189.7 97.7L231.1 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="233.6" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="231.1" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">1</text><text x="65.5" y="87.4" font-size="16">7</text><text x="148.3" y="144.9" font-size="16">9</text><text x="231.1" y="144.9" font-size="16">5</text><text x="189.7" y="87.4" font-size="16">2</text><text x="106.9" y="29.9" font-size="16">4</text></g></svg></p><p>Quel est le parcours infixe de cet arbre ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[1 2 4 5 7 9]]></text>
+			<feedback>
+				<text><![CDATA[Tu as rangé les valeurs dans l'ordre croissant. L'infixe ne donne des valeurs triées que pour un ABR : cet arbre en est-il un ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[1 7 4 9 2 5]]></text>
+			<feedback>
+				<text><![CDATA[Oui : le sous-arbre gauche (1, puis 7), la racine 4, puis le sous-arbre droit (9, 2, 5). Cet arbre n'est pas un ABR : son infixe n'est pas trié.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[4 7 1 2 9 5]]></text>
+			<feedback>
+				<text><![CDATA[La racine 4 arrive en premier : c'est le parcours préfixe. En infixe, où se place la racine par rapport à ses sous-arbres ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[1 7 9 5 2 4]]></text>
+			<feedback>
+				<text><![CDATA[La racine 4 arrive en dernier : c'est le parcours suffixe. En infixe, qu'écrit-on entre le sous-arbre gauche et le droit ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="matching">
+		<name>
+			<text><![CDATA[[Parcours] Associer chaque suite à son parcours]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Reconnaître les quatre parcours d'un arbre binaire.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 165" width="216" height="165" role="img" aria-label="Arbre binaire de racine E : E a pour enfant gauche A et pour enfant droit T ; A a seulement un enfant droit, R ; T a seulement un enfant gauche, S."><title>Arbre binaire de racine E : E a pour enfant gauche A et pour enfant droit T ; A a seulement un enfant droit, R ; T a seulement un enfant gauche, S.</title><rect width="216" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 97.7L65.5 123.0"/><path d="M189.7 97.7L148.3 123.0"/><path d="M106.9 40.2L24.1 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="144.9" font-size="16">R</text><text x="24.1" y="87.4" font-size="16">A</text><text x="148.3" y="144.9" font-size="16">S</text><text x="189.7" y="87.4" font-size="16">T</text><text x="106.9" y="29.9" font-size="16">E</text></g></svg></p><p>Associe chaque suite de nœuds au parcours de cet arbre qui la donne.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<subquestion>
+			<text><![CDATA[A R E S T]]></text>
+			<answer>
+				<text><![CDATA[infixe]]></text>
+			</answer>
+		</subquestion>
+		<subquestion>
+			<text><![CDATA[R A S T E]]></text>
+			<answer>
+				<text><![CDATA[suffixe]]></text>
+			</answer>
+		</subquestion>
+		<subquestion>
+			<text><![CDATA[E A T R S]]></text>
+			<answer>
+				<text><![CDATA[en largeur]]></text>
+			</answer>
+		</subquestion>
+		<subquestion>
+			<text><![CDATA[E A R T S]]></text>
+			<answer>
+				<text><![CDATA[préfixe]]></text>
+			</answer>
+		</subquestion>
+		<shuffleanswers>true</shuffleanswers>
+	</question>
+	<question type="numerical">
+		<name>
+			<text><![CDATA[[Mesures] Lire la convention d'un sujet]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Appliquer la convention de hauteur donnée par un sujet.</p><p>Un sujet écrit : « La hauteur d'un arbre réduit à un nœud vaut 1, celle de l'arbre vide vaut 0. »</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine 10 : 10 a pour enfant gauche 20 et pour enfant droit 40 ; 20 a seulement un enfant gauche, 30 ; 40 a pour enfant gauche 50 et pour enfant droit 70 ; 50 a seulement un enfant droit, 60."><title>Arbre binaire de racine 10 : 10 a pour enfant gauche 20 et pour enfant droit 40 ; 20 a seulement un enfant gauche, 30 ; 40 a pour enfant gauche 50 et pour enfant droit 70 ; 50 a seulement un enfant droit, 60.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M148.3 155.2L189.7 180.5"/><path d="M231.1 97.7L148.3 123.0"/><path d="M231.1 97.7L272.5 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L231.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="199.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="275.0" cy="141.6" r="16.1"/><circle cx="233.6" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="196.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="272.5" cy="139.1" r="16.1"/><circle cx="231.1" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">30</text><text x="65.5" y="87.4" font-size="16">20</text><text x="189.7" y="202.4" font-size="16">60</text><text x="148.3" y="144.9" font-size="16">50</text><text x="272.5" y="144.9" font-size="16">70</text><text x="231.1" y="87.4" font-size="16">40</text><text x="106.9" y="29.9" font-size="16">10</text></g></svg></p><p>Avec cette convention, quelle est la hauteur de cet arbre ? Écris un nombre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Oui : le plus long chemin, 10 → 40 → 50 → 60, a 4 nœuds, et ce sujet compte les nœuds. Avec la convention du cours, on trouverait 3.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ? Vérifie aussi que ton chemin est bien le plus long.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[7]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[7, c'est la taille : tous les nœuds. La hauteur ne suit qu'un chemin, le plus long : lequel ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[5]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Avec ce sujet, un nœud seul vaut 1 et l'arbre vide 0 : as-tu compté aussi l'arbre vide sous la dernière feuille ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[*]]></text>
+			<feedback>
+				<text><![CDATA[Repère le plus long chemin depuis la racine, puis applique la convention du sujet : il compte les nœuds.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Python] Du code au dessin]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Passer du code Python au dessin d'un arbre.</p><p>La classe est celle du cours : <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">Noeud(valeur, gauche, droit)</code>, que certains sujets appellent <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">ArbreBinaire</code> ; <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">None</code> est l'arbre vide.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;">a = Noeud(<wbr><span style="color: #0a4f24;">4</span>,</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;Noeud(<wbr><span style="color: #0a4f24;">2</span>, <span style="color: #00309c; font-weight: bold;">None</span>, Noeud(<wbr><span style="color: #0a4f24;">3</span>)),</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;Noeud(<wbr><span style="color: #0a4f24;">6</span>, Noeud(<wbr><span style="color: #0a4f24;">5</span>)))</div></div><p>Quel dessin représente l'arbre <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="100" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 165" width="184" height="140" role="img" aria-label="Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant droit, 3 ; 6 a seulement un enfant gauche, 5."><title>Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant droit, 3 ; 6 a seulement un enfant gauche, 5.</title><rect width="216" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 97.7L65.5 123.0"/><path d="M189.7 97.7L148.3 123.0"/><path d="M106.9 40.2L24.1 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="144.9" font-size="16">3</text><text x="24.1" y="87.4" font-size="16">2</text><text x="148.3" y="144.9" font-size="16">5</text><text x="189.7" y="87.4" font-size="16">6</text><text x="106.9" y="29.9" font-size="16">4</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Oui : dans Noeud(2, None, Noeud(3)), le None occupe la place de gauche, donc 3 est à droite de 2 ; dans Noeud(6, Noeud(5)), 5 est à gauche de 6.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 165" width="184" height="140" role="img" aria-label="Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant gauche, 3 ; 6 a seulement un enfant gauche, 5."><title>Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant gauche, 3 ; 6 a seulement un enfant gauche, 5.</title><rect width="216" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M189.7 97.7L148.3 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">3</text><text x="65.5" y="87.4" font-size="16">2</text><text x="148.3" y="144.9" font-size="16">5</text><text x="189.7" y="87.4" font-size="16">6</text><text x="106.9" y="29.9" font-size="16">4</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[La racine et ses deux enfants sont bien placés : 2 à gauche de 4, 6 à droite. Regarde maintenant Noeud(2, None, Noeud(3)) : que veut dire le None en deuxième position ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 165" width="184" height="140" role="img" aria-label="Arbre binaire de racine 4 : 4 a pour enfant gauche 6 et pour enfant droit 2 ; 6 a seulement un enfant droit, 5 ; 2 a seulement un enfant gauche, 3."><title>Arbre binaire de racine 4 : 4 a pour enfant gauche 6 et pour enfant droit 2 ; 6 a seulement un enfant droit, 5 ; 2 a seulement un enfant gauche, 3.</title><rect width="216" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 97.7L65.5 123.0"/><path d="M189.7 97.7L148.3 123.0"/><path d="M106.9 40.2L24.1 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="144.9" font-size="16">5</text><text x="24.1" y="87.4" font-size="16">6</text><text x="148.3" y="144.9" font-size="16">3</text><text x="189.7" y="87.4" font-size="16">2</text><text x="106.9" y="29.9" font-size="16">4</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Dans Noeud(valeur, gauche, droit), quel paramètre vient juste après la valeur ? Ici, tout l'arbre est retourné.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 165" width="184" height="140" role="img" aria-label="Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant droit, 3 ; 6 a seulement un enfant droit, 5."><title>Arbre binaire de racine 4 : 4 a pour enfant gauche 2 et pour enfant droit 6 ; 2 a seulement un enfant droit, 3 ; 6 a seulement un enfant droit, 5.</title><rect width="216" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 97.7L65.5 123.0"/><path d="M148.3 97.7L189.7 123.0"/><path d="M106.9 40.2L24.1 65.5"/><path d="M106.9 40.2L148.3 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="141.6" r="16.1"/><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="192.2" cy="141.6" r="16.1"/><circle cx="150.8" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="139.1" r="16.1"/><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="189.7" cy="139.1" r="16.1"/><circle cx="148.3" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="144.9" font-size="16">3</text><text x="24.1" y="87.4" font-size="16">2</text><text x="189.7" y="144.9" font-size="16">5</text><text x="148.3" y="87.4" font-size="16">6</text><text x="106.9" y="29.9" font-size="16">4</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[La racine et ses deux enfants sont bien placés : 2 à gauche de 4, 6 à droite. Regarde maintenant Noeud(6, Noeud(5)) : un seul sous-arbre est écrit, juste après la valeur. Est-ce le gauche ou le droit ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[ABR] Reconnaître un ABR]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Reconnaître un arbre binaire de recherche (ABR).</p><p>Quels arbres sont des arbres binaires de recherche (ABR) ?</p><p>Plusieurs réponses possibles. Coche toutes les bonnes réponses, et seulement elles.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>false</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="-50" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 165" width="148" height="140" role="img" aria-label="Arbre binaire de racine 20 : 20 a pour enfant gauche 25 et pour enfant droit 30 ; 30 a seulement un enfant gauche, 10."><title>Arbre binaire de racine 20 : 20 a pour enfant gauche 25 et pour enfant droit 30 ; 30 a seulement un enfant gauche, 10.</title><rect width="174" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M148.3 97.7L106.9 123.0"/><path d="M65.5 40.2L24.1 65.5"/><path d="M65.5 40.2L148.3 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="150.8" cy="84.1" r="16.1"/><circle cx="68.0" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="148.3" cy="81.6" r="16.1"/><circle cx="65.5" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="87.4" font-size="16">25</text><text x="106.9" y="144.9" font-size="16">10</text><text x="148.3" y="87.4" font-size="16">30</text><text x="65.5" y="29.9" font-size="16">20</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Regarde 25 : il est à gauche de 20. Les clés du sous-arbre gauche de 20 sont-elles toutes plus petites que 20 ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 223" width="148" height="190" role="img" aria-label="Arbre binaire de racine 5 : 5 a seulement un enfant droit, 10 ; 10 a seulement un enfant droit, 15 ; 15 a seulement un enfant droit, 20."><title>Arbre binaire de racine 5 : 5 a seulement un enfant droit, 10 ; 10 a seulement un enfant droit, 15 ; 15 a seulement un enfant droit, 20.</title><rect width="174" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M106.9 155.2L148.3 180.5"/><path d="M65.5 97.7L106.9 123.0"/><path d="M24.1 40.2L65.5 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="150.8" cy="199.1" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="26.6" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="148.3" cy="196.6" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="24.1" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="148.3" y="202.4" font-size="16">20</text><text x="106.9" y="144.9" font-size="16">15</text><text x="65.5" y="87.4" font-size="16">10</text><text x="24.1" y="29.9" font-size="16">5</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Oui : chaque clé est plus grande que toutes celles au-dessus d'elle, et rangée à droite. Un ABR peut n'avoir qu'une branche. As-tu regardé les quatre arbres ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="-50" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 165" width="218" height="140" role="img" aria-label="Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a pour enfant gauche 5 et pour enfant droit 22 ; 30 a seulement un enfant gauche, 25."><title>Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a pour enfant gauche 5 et pour enfant droit 22 ; 30 a seulement un enfant gauche, 25.</title><rect width="257" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M65.5 97.7L106.9 123.0"/><path d="M231.1 97.7L189.7 123.0"/><path d="M148.3 40.2L65.5 65.5"/><path d="M148.3 40.2L231.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="141.6" r="16.1"/><circle cx="233.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="139.1" r="16.1"/><circle cx="231.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">5</text><text x="106.9" y="144.9" font-size="16">22</text><text x="65.5" y="87.4" font-size="16">10</text><text x="189.7" y="144.9" font-size="16">25</text><text x="231.1" y="87.4" font-size="16">30</text><text x="148.3" y="29.9" font-size="16">20</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Chaque enfant y est bien placé par rapport à son parent : 22 est bien à droite de son parent 10. Mais la règle d'un ABR porte sur des sous-arbres entiers : 22 est-il bien placé par rapport à chacun de ses ancêtres ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 165" width="218" height="140" role="img" aria-label="Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a pour enfant gauche 5 et pour enfant droit 15 ; 30 a seulement un enfant gauche, 25."><title>Arbre binaire de racine 20 : 20 a pour enfant gauche 10 et pour enfant droit 30 ; 10 a pour enfant gauche 5 et pour enfant droit 15 ; 30 a seulement un enfant gauche, 25.</title><rect width="257" height="165" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M65.5 97.7L106.9 123.0"/><path d="M231.1 97.7L189.7 123.0"/><path d="M148.3 40.2L65.5 65.5"/><path d="M148.3 40.2L231.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="109.4" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="141.6" r="16.1"/><circle cx="233.6" cy="84.1" r="16.1"/><circle cx="150.8" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="106.9" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="139.1" r="16.1"/><circle cx="231.1" cy="81.6" r="16.1"/><circle cx="148.3" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">5</text><text x="106.9" y="144.9" font-size="16">15</text><text x="65.5" y="87.4" font-size="16">10</text><text x="189.7" y="144.9" font-size="16">25</text><text x="231.1" y="87.4" font-size="16">30</text><text x="148.3" y="29.9" font-size="16">20</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Oui : pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, et celles du droit plus grandes. As-tu regardé les quatre arbres ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="numerical">
+		<name>
+			<text><![CDATA[[Mesures] Encadrer la hauteur]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Trouver la plus petite hauteur possible d'un arbre binaire de n nœuds.</p><p>Convention du cours : la hauteur compte les arêtes du plus long chemin, de la racine à une feuille. Un nœud seul a une hauteur 0.</p><p>Quelle est la plus petite hauteur possible d'un arbre binaire de 7 nœuds ? Écris un nombre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[2]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Oui : on remplit chaque niveau avant de descendre : 1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2, soit 7 nœuds, avec 2 arêtes sur le plus long chemin.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[3 serait juste en comptant les niveaux de l'arbre le plus bas. Mais la convention du cours compte les arêtes du plus long chemin : combien en a-t-il ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[6]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[6, c'est la plus grande hauteur possible : un arbre filiforme, une seule branche. On cherche ici l'arbre le plus bas : comment ranger les nœuds ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[7]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[7, c'est le nombre de nœuds. La hauteur compte les arêtes du plus long chemin : comment ranger 7 nœuds pour que ce chemin soit le plus court ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[1]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Avec une hauteur 1, il n'y a que deux niveaux : combien de nœuds peuvent y tenir, au plus ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[*]]></text>
+			<feedback>
+				<text><![CDATA[Remplis les niveaux un par un : combien de nœuds tiennent à chaque profondeur, au plus ? Puis compte les arêtes.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[ABR] Placer une nouvelle clé]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Trouver la place d'une clé insérée dans un ABR.</p><p>Un arbre binaire de recherche (ABR) range les numéros de dossard du cross du lycée. On y insère le dossard 24.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" width="340" height="223" role="img" aria-label="Arbre binaire de racine 30 : 30 a pour enfant gauche 14 et pour enfant droit 45 ; 14 a pour enfant gauche 9 et pour enfant droit 22 ; 22 a pour enfant gauche 18 et pour enfant droit 26 ; 45 a seulement un enfant gauche, 38."><title>Arbre binaire de racine 30 : 30 a pour enfant gauche 14 et pour enfant droit 45 ; 14 a pour enfant gauche 9 et pour enfant droit 22 ; 22 a pour enfant gauche 18 et pour enfant droit 26 ; 45 a seulement un enfant gauche, 38.</title><rect width="340" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M148.3 155.2L106.9 180.5"/><path d="M148.3 155.2L189.7 180.5"/><path d="M65.5 97.7L24.1 123.0"/><path d="M65.5 97.7L148.3 123.0"/><path d="M313.9 97.7L272.5 123.0"/><path d="M231.1 40.2L65.5 65.5"/><path d="M231.1 40.2L313.9 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="109.4" cy="199.1" r="16.1"/><circle cx="192.2" cy="199.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="275.0" cy="141.6" r="16.1"/><circle cx="316.4" cy="84.1" r="16.1"/><circle cx="233.6" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="106.9" cy="196.6" r="16.1"/><circle cx="189.7" cy="196.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="272.5" cy="139.1" r="16.1"/><circle cx="313.9" cy="81.6" r="16.1"/><circle cx="231.1" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">9</text><text x="106.9" y="202.4" font-size="16">18</text><text x="189.7" y="202.4" font-size="16">26</text><text x="148.3" y="144.9" font-size="16">22</text><text x="65.5" y="87.4" font-size="16">14</text><text x="272.5" y="144.9" font-size="16">38</text><text x="313.9" y="87.4" font-size="16">45</text><text x="231.1" y="29.9" font-size="16">30</text></g></svg></p><p>Où se place la clé 24 ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Enfant droit de 26]]></text>
+			<feedback>
+				<text><![CDATA[Ton chemin est juste jusqu'au dernier nœud. Au dernier pas, compare 24 et la clé de ce nœud : de quel côté va la clé la plus petite ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Enfant gauche de 38]]></text>
+			<feedback>
+				<text><![CDATA[À la racine, 24 est-il plus grand ou plus petit que 30 ? Une erreur de côté au premier pas change tout le chemin.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[Enfant gauche de 26]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 24 est plus petit que 30, à gauche ; plus grand que 14, à droite ; plus grand que 22, à droite ; plus petit que 26, à gauche : la place est libre.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Enfant droit de 9]]></text>
+			<feedback>
+				<text><![CDATA[Le premier pas est juste : 24 est plus petit que 30, à gauche. Au pas suivant, compare 24 et 14 : de quel côté va la clé la plus grande ? Une erreur de côté change toute la suite.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Récursivité] Compléter une fonction récursive]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Compléter une fonction récursive sur un arbre.</p><p>La fonction <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">somme(a)</code> doit renvoyer la somme des valeurs de l'arbre <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code>. Elle suit le modèle de <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">taille</code>.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">somme</span>(<wbr>a):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #0a4f24;">0</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;g = somme(<wbr>a.gauche)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;d = somme(<wbr>a.droit)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;...</div></div><p>Quelle ligne remplace les <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">...</code> ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[return 1 + g + d]]></text>
+			<feedback>
+				<text><![CDATA[Tu additionnes bien les résultats des deux sous-arbres, g et d. Mais 1 + g + d, c'est la ligne de taille, où chaque nœud compte pour 1 : dans une somme, que doit ajouter chaque nœud ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[return a.valeur + g + d]]></text>
+			<feedback>
+				<text><![CDATA[Oui : l'arbre vide vaut 0, et chaque nœud ajoute sa valeur à la somme de ses deux sous-arbres. Autre écriture juste, en une ligne : return a.valeur + somme(a.gauche) + somme(a.droit).]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[return g + d]]></text>
+			<feedback>
+				<text><![CDATA[Tu additionnes bien les résultats des deux sous-arbres, g et d. Essaie ta ligne sur un arbre d'un seul nœud, de valeur 7 : que renvoie-t-elle, et que devrait-elle renvoyer ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[return a.valeur + max(g, d)]]></text>
+			<feedback>
+				<text><![CDATA[max garde un seul des deux sous-arbres, comme dans hauteur. Une somme peut-elle laisser des valeurs de côté ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Récursivité] Prévoir ce que renvoie une fonction]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Lire une fonction récursive et prévoir ce qu'elle renvoie.</p><p>L'arbre dessiné s'appelle <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code>.</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 223" width="299" height="223" role="img" aria-label="Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a seulement un enfant gauche, 1 ; 9 a seulement un enfant droit, 6 ; 6 a pour enfant gauche 2 et pour enfant droit 7."><title>Arbre binaire de racine 8 : 8 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a seulement un enfant gauche, 1 ; 9 a seulement un enfant droit, 6 ; 6 a pour enfant gauche 2 et pour enfant droit 7.</title><rect width="299" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M231.1 155.2L189.7 180.5"/><path d="M231.1 155.2L272.5 180.5"/><path d="M148.3 97.7L231.1 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L148.3 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="192.2" cy="199.1" r="16.1"/><circle cx="275.0" cy="199.1" r="16.1"/><circle cx="233.6" cy="141.6" r="16.1"/><circle cx="150.8" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="189.7" cy="196.6" r="16.1"/><circle cx="272.5" cy="196.6" r="16.1"/><circle cx="231.1" cy="139.1" r="16.1"/><circle cx="148.3" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">1</text><text x="65.5" y="87.4" font-size="16">3</text><text x="189.7" y="202.4" font-size="16">2</text><text x="272.5" y="202.4" font-size="16">7</text><text x="231.1" y="144.9" font-size="16">6</text><text x="148.3" y="87.4" font-size="16">9</text><text x="106.9" y="29.9" font-size="16">8</text></g></svg></p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">f</span>(<wbr>a):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #0a4f24;">0</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a.gauche <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span> <span style="color: #6a0f8e; font-weight: bold;">and</span> a.droit <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #0a4f24;">1</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;g = f(<wbr>a.gauche)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;d = f(<wbr>a.droit)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> g + d</div></div><p>Que renvoie <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">f(a)</code> ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[7]]></text>
+			<feedback>
+				<text><![CDATA[7, c'est la taille. Relis la dernière ligne : un nœud qui a des enfants ajoute-t-il 1 ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<feedback>
+				<text><![CDATA[Tu as compté les nœuds qui ont au moins un enfant. Relis les deux premiers cas : quand f renvoie-t-elle 1 ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[5]]></text>
+			<feedback>
+				<text><![CDATA[Chaque feuille compte bien pour 1. Mais 3 et 9 n'ont qu'un enfant : relis la condition qui renvoie 1. Est-elle vraie pour eux ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<feedback>
+				<text><![CDATA[Oui : f renvoie 1 pour une feuille et additionne les résultats des sous-arbres : elle compte les feuilles, ici 1, 2 et 7.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Erreur] Lire une AttributeError]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Trouver la cause d'une erreur dans une fonction récursive.</p><p>La classe <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">Noeud</code> du cours est déjà écrite. Ce programme s'arrête sur une erreur.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">taille</span>(<wbr>a):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;g = taille(<wbr>a.gauche)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;d = taille(<wbr>a.droit)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #0a4f24;">1</span> + g + d</div><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;">&nbsp;</div><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;">a = Noeud(<wbr><span style="color: #0a4f24;">5</span>, Noeud(<wbr><span style="color: #0a4f24;">3</span>))</div><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #5c3c00; text-decoration: underline;">print</span>(<wbr>taille(<wbr>a))</div></div><p>Console :</p><div style="background-color: #1b1b1b; color: #f0f0f0; padding: 2px 8px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.35; border-radius: 3px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;">Traceback (most recent call last):</div><div style="white-space: pre-wrap; padding-left: 4ch; text-indent: -4ch;">&nbsp;&nbsp;File "taille.py", line 7, in &lt;module&gt;</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;">&nbsp;&nbsp;&nbsp;&nbsp;print(taille(a))</div><div style="white-space: pre-wrap; padding-left: 12ch; text-indent: -12ch;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~~~~~~^^^</div><div style="white-space: pre-wrap; padding-left: 4ch; text-indent: -4ch;">&nbsp;&nbsp;File "taille.py", line 2, in taille</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;">&nbsp;&nbsp;&nbsp;&nbsp;g = taille(a.gauche)</div><div style="white-space: pre-wrap; padding-left: 4ch; text-indent: -4ch;">&nbsp;&nbsp;File "taille.py", line 2, in taille</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;">&nbsp;&nbsp;&nbsp;&nbsp;g = taille(a.gauche)</div><div style="white-space: pre-wrap; padding-left: 4ch; text-indent: -4ch;">&nbsp;&nbsp;File "taille.py", line 2, in taille</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;">&nbsp;&nbsp;&nbsp;&nbsp;g = taille(a.gauche)</div><div style="white-space: pre-wrap; padding-left: 17ch; text-indent: -17ch;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^^^^^^^^</div><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #ffb4a8;"><strong>AttributeError</strong>: 'NoneType' object has no attribute 'gauche'</span></div></div><p>Le message veut dire : « l'objet <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">None</code> n'a pas d'attribut <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">gauche</code> ».</p><p>Quelle est la cause de cette erreur ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[Rien n'arrête la descente : taille finit par être appelée sur None.]]></text>
+			<feedback>
+				<text><![CDATA[Oui : sans le test if a is None: return 0, la fonction descend jusqu'à l'arbre vide et demande None.gauche. Une fonction récursive sur un arbre traite d'abord l'arbre vide.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[L'erreur vient de la ligne 7 : print ne peut pas afficher un arbre.]]></text>
+			<feedback>
+				<text><![CDATA[La ligne 7 est le premier appel, en haut du message. Python écrit la cause à la fin : quelle ligne est citée juste avant AttributeError ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Il faut écrire Noeud(5, Noeud(3), None).]]></text>
+			<feedback>
+				<text><![CDATA[Noeud(5, Noeud(3)) et Noeud(5, Noeud(3), None) construisent le même arbre : l'erreur ne vient donc pas de là. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Ce message dit que le programme fait trop d'appels récursifs.]]></text>
+			<feedback>
+				<text><![CDATA[Trop d'appels donneraient une RecursionError ; ici, c'est une AttributeError. Suis les appels du message : sur quel arbre est fait le dernier appel ? Pourquoi la fonction va-t-elle jusque-là ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="numerical">
+		<name>
+			<text><![CDATA[[ABR] Compter les appels de rechercher]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Compter les appels d'une recherche récursive dans un ABR.</p><p>Cet arbre binaire de recherche (ABR) s'appelle <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">abr</code>. On exécute <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">rechercher(abr, 72)</code>, avec la fonction du cours :</p><p><svg style="max-width: 100%; height: auto; display: inline-block; margin: 4px 0; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" width="340" height="223" role="img" aria-label="Arbre binaire de racine 50 : 50 a pour enfant gauche 30 et pour enfant droit 70 ; 30 a seulement un enfant gauche, 20 ; 70 a pour enfant gauche 60 et pour enfant droit 80 ; 80 a pour enfant gauche 75 et pour enfant droit 90."><title>Arbre binaire de racine 50 : 50 a pour enfant gauche 30 et pour enfant droit 70 ; 30 a seulement un enfant gauche, 20 ; 70 a pour enfant gauche 60 et pour enfant droit 80 ; 80 a pour enfant gauche 75 et pour enfant droit 90.</title><rect width="340" height="223" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 97.7L24.1 123.0"/><path d="M272.5 155.2L231.1 180.5"/><path d="M272.5 155.2L313.9 180.5"/><path d="M189.7 97.7L148.3 123.0"/><path d="M189.7 97.7L272.5 123.0"/><path d="M106.9 40.2L65.5 65.5"/><path d="M106.9 40.2L189.7 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="141.6" r="16.1"/><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="150.8" cy="141.6" r="16.1"/><circle cx="233.6" cy="199.1" r="16.1"/><circle cx="316.4" cy="199.1" r="16.1"/><circle cx="275.0" cy="141.6" r="16.1"/><circle cx="192.2" cy="84.1" r="16.1"/><circle cx="109.4" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="139.1" r="16.1"/><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="148.3" cy="139.1" r="16.1"/><circle cx="231.1" cy="196.6" r="16.1"/><circle cx="313.9" cy="196.6" r="16.1"/><circle cx="272.5" cy="139.1" r="16.1"/><circle cx="189.7" cy="81.6" r="16.1"/><circle cx="106.9" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="144.9" font-size="16">20</text><text x="65.5" y="87.4" font-size="16">30</text><text x="148.3" y="144.9" font-size="16">60</text><text x="231.1" y="202.4" font-size="16">75</text><text x="313.9" y="202.4" font-size="16">90</text><text x="272.5" y="144.9" font-size="16">80</text><text x="189.7" y="87.4" font-size="16">70</text><text x="106.9" y="29.9" font-size="16">50</text></g></svg></p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">rechercher</span>(<wbr>a, v):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #00309c; font-weight: bold;">False</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> v == a.valeur:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> <span style="color: #00309c; font-weight: bold;">True</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> v &lt; a.valeur:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> rechercher(<wbr>a.gauche, v)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> rechercher(<wbr>a.droit, v)</div></div><p>Combien d'appels de <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">rechercher</code> sont faits en tout, le premier compris ? Écris un nombre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[5]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Oui : 50, 70, 80, 75, puis l'arbre vide à gauche de 75 (72 est plus petit que 75), qui renvoie False. 72 est absente : le dernier appel porte sur None.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Compte un appel par nœud visité, le premier compris, sur la racine. 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[8]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[8, c'est le nombre de nœuds. rechercher ne descend que d'un seul côté à chaque appel : quels nœuds visite-t-elle ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[17]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[C'est le nombre d'appels de taille, qui visite tout l'arbre et ses arbres vides. rechercher suit un seul chemin : lequel ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[*]]></text>
+			<feedback>
+				<text><![CDATA[Suis la recherche depuis la racine : un appel par nœud rencontré, puis un dernier sur l'arbre vide si la clé est absente.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="numerical">
+		<name>
+			<text><![CDATA[[Coût] Les horaires d'une barge]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Estimer le coût d'une recherche dans un ABR.</p><p>Une barge part toutes les 30 minutes, de 06:00 à 09:30 : cela fait 8 horaires de départ. On les insère, du plus tôt au plus tard, dans un arbre binaire de recherche (ABR) vide.</p><p>On cherche ensuite un horaire dans cet ABR. Dans le pire cas, combien de clés la recherche compare-t-elle ? Écris un nombre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[8]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Oui : chaque horaire est plus tard que les précédents, il va toujours à droite. L'arbre n'a qu'une branche de 8 nœuds, et la recherche peut comparer les 8 clés.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[7]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[7, c'est la hauteur de cet arbre, en arêtes. La recherche compare des clés, et chaque clé est dans un nœud : combien de nœuds a le plus long chemin, le dernier compris ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[4, ce serait vrai pour un ABR bien équilibré. Insérés du plus tôt au plus tard, où vont les horaires ? Dessine l'arbre.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[1]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[1 comparaison, c'est le meilleur cas : l'horaire cherché est à la racine. La question demande le pire cas.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[9]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[9, c'est le nombre d'appels dans le pire cas, le dernier sur l'arbre vide compris. Mais cet appel sur l'arbre vide compare-t-il une clé ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[*]]></text>
+			<feedback>
+				<text><![CDATA[Dessine l'ABR au brouillon : où va chaque horaire, inséré du plus tôt au plus tard ? Puis compte les clés du plus long chemin.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="cloze">
+		<name>
+			<text><![CDATA[[ABR] Compléter l'insertion]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Objectif :</strong> Compléter l'insertion récursive dans un ABR.</p><p>La fonction <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">inserer(a, v)</code> du cours insère la clé <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">v</code> dans l'arbre binaire de recherche (ABR) <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> et renvoie sa racine. Choisis dans chaque liste ce qui remplace les <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">...</code> de la ligne qui porte son numéro.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch;"><span style="color: #00309c; font-weight: bold;">def</span> <span style="color: #5c3c00; text-decoration: underline;">inserer</span>(<wbr>a, v):</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> a <span style="color: #6a0f8e; font-weight: bold;">is</span> <span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;1</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span> v &lt; a.valeur:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.gauche = ...  <span style="color: #474747; font-style: italic;">#&nbsp;liste&nbsp;2</span></div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">else</span>:</div><div style="white-space: pre-wrap; padding-left: 10ch; text-indent: -10ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.droit = inserer(<wbr>a.droit, v)</div><div style="white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span> a</div></div><p>Liste&nbsp;1&nbsp;:&nbsp;{:MULTICHOICE:%0%None#L'arbre resterait vide : où serait rangée la clé v ?~%100%Noeud(v)#Oui : sur l'arbre vide, on crée la nouvelle feuille.~%0%v#La fonction renvoie un arbre, pas une clé seule : comment fabriquer un nœud ?~%0%a#Ici a vaut None : que faut-il créer à sa place ?}<br>Liste&nbsp;2&nbsp;:&nbsp;{:MULTICHOICE:%0%a.gauche#Rien ne change alors : où la clé v est-elle insérée ?~%0%Noeud(v)#Ce serait juste si le sous-arbre gauche était vide. Mais s'il ne l'est pas, que deviennent les nœuds qui y sont déjà ?~%0%inserer(a, v)#C'est le même arbre, jamais plus petit : la fonction ne s'arrêterait pas.~%100%inserer(a.gauche, v)#Oui : on insère dans le sous-arbre gauche, et on range le résultat à sa place.}</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+	</question>
+</quiz>

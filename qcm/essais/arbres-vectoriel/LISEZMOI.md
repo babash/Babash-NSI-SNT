@@ -20,4 +20,4 @@ Il n'y a pas d'essai 14 (tableau HTML sans `transform` ni `position`) : les arê
 
 Les dessins ont leur fond blanc (dans le SVG, ou dans le bloc HTML) : en mode sombre, ils restent des cartes blanches lisibles. La police est celle du système (Arial ou Helvetica) : aucune police n'est embarquée.
 
-Fichiers construits par `construire_essais_vectoriels.py` (dans ce dossier) ; aperçu : `apercu.html`. Babash - NSI Tani Malandi, CC BY-SA 4.0. Conçu avec l'aide de l'IA.
+Fichiers construits par `construire_essais_vectoriels.py` (dans ce dossier). Babash - NSI Tani Malandi, CC BY-SA 4.0. Conçu avec l'aide de l'IA.

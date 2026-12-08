@@ -144,9 +144,8 @@
     },
     {
      "texte": "3",
-     "erreur": "oublier la racine du sous-arbre",
-     "feedback": "Tu as presque tout compté : il manque un seul nœud. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?",
-     "retour_toutes_causes": true
+     "erreur": "oublier la racine du sous-arbre, ou un enfant seul (U)",
+     "feedback": "Tu n'as pas tout compté. Le sous-arbre gauche de J, c'est sa racine et tous ses descendants : as-tu compté la racine, et chaque enfant, même seul ?"
     }
    ]
   },
@@ -171,7 +170,7 @@
     {
      "texte": "4",
      "erreur": "compter les nœuds du chemin",
-     "feedback": "Tu as trouvé le plus long chemin : c'est juste. Mais relis la convention du cours : compte-t-elle les nœuds de ce chemin, ou les arêtes, les traits qui les relient ?"
+     "feedback": "Si tu as suivi le plus long chemin, tu as compté ses nœuds. Relis la convention du cours : compte-t-elle les nœuds, ou les arêtes, les traits qui les relient ?"
     },
     {
      "texte": "6",
@@ -181,7 +180,8 @@
     {
      "texte": "2",
      "erreur": "suivre la branche de gauche",
-     "feedback": "Tu comptes bien les arêtes : 5 → 3 → 1 en a 2. Mais est-ce le plus long chemin de la racine à une feuille ? Regarde aussi les autres branches."
+     "feedback": "5 → 3 → 1 a bien 2 arêtes. Mais la hauteur suit le plus long chemin de la racine à une feuille : lequel est-ce ? Compte toutes ses arêtes, la première comprise.",
+     "retour_toutes_causes": "b7a4e141678b"
     }
    ]
   },
@@ -440,7 +440,7 @@
     {
      "valeur": 3,
      "feedback": "3 est juste avec la convention du cours, qui compte les arêtes. Mais ce sujet donne 1 à un nœud seul : que compte-t-il ? Vérifie aussi que ton chemin est bien le plus long.",
-     "retour_toutes_causes": true
+     "retour_toutes_causes": "194c76ea473d"
     },
     {
      "valeur": 7,
@@ -531,7 +531,8 @@
     {
      "spec": "20(10(5,15),30(25,_))",
      "juste": true,
-     "feedback": "Oui : pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, et celles du droit plus grandes. As-tu regardé les quatre arbres ?"
+     "feedback": "Oui : pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, et celles du droit plus grandes. As-tu regardé les quatre arbres ?",
+     "erreur_si_non_coche": "croire qu'un ABR est complet (30 n'a qu'un enfant)"
     }
    ]
   },
@@ -553,7 +554,8 @@
    "valeurs_fausses": [
     {
      "valeur": 3,
-     "feedback": "Tu as bien rempli chaque niveau avant de descendre : c'est l'arbre le plus bas. Mais tu as compté ses niveaux : combien d'arêtes les relient, sur le plus long chemin ?"
+     "feedback": "3 serait juste en comptant les niveaux de l'arbre le plus bas. Mais la convention du cours compte les arêtes du plus long chemin : combien en a-t-il ?",
+     "retour_toutes_causes": "ddb846cdaf8d"
     },
     {
      "valeur": 6,
@@ -889,8 +891,7 @@
    "valeurs_fausses": [
     {
      "valeur": 4,
-     "feedback": "Tu comptes bien un appel par nœud visité. Mais 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction.",
-     "retour_toutes_causes": true
+     "feedback": "Compte un appel par nœud visité, le premier compris, sur la racine. 72 est absente : arrivée sur 75, la recherche s'arrête-t-elle, ou fait-elle encore un appel ? Relis le premier test de la fonction."
     },
     {
      "valeur": 8,
@@ -936,7 +937,7 @@
    "valeurs_fausses": [
     {
      "valeur": 7,
-     "feedback": "Tu as bien vu la forme de l'arbre : 7, c'est sa hauteur, en arêtes. Mais la recherche compare des clés, et chaque clé est dans un nœud : combien de nœuds a le plus long chemin ?"
+     "feedback": "7, c'est la hauteur de cet arbre, en arêtes. La recherche compare des clés, et chaque clé est dans un nœud : combien de nœuds a le plus long chemin, le dernier compris ?"
     },
     {
      "valeur": 4,
@@ -948,7 +949,7 @@
     },
     {
      "valeur": 9,
-     "feedback": "Ton pire cas est le bon : la recherche descend jusqu'au bout de l'arbre. Mais tu as compté aussi le dernier appel, sur l'arbre vide : compare-t-il une clé ?"
+     "feedback": "9, c'est le nombre d'appels dans le pire cas, le dernier sur l'arbre vide compris. Mais cet appel sur l'arbre vide compare-t-il une clé ?"
     }
    ],
    "feedback_autre": "Dessine l'ABR au brouillon : où va chaque horaire, inséré du plus tôt au plus tard ? Puis compte les clés du plus long chemin."
