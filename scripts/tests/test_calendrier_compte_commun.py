@@ -333,7 +333,8 @@ def main():
     fichier("supabase/0014-haut-a-gagner.sql", "essai_t298_sans0003")
     verifier(sql(EMPREINTE, "essai_t298_sans0003") == av, "puis 0010 et 0014 se recollent : même empreinte qu'avant")
     sql("drop database essai_t298_sans0003;", "postgres")
-    # --- le script complet : socle puis Calendrier, dans une base neuve ------------------------------
+    # --- le script complet : socle puis Calendrier (0001, 0002, 0003 et, depuis T298, 0004), dans une base neuve ---
+    fichier("calendrier/supabase/0004-duree-35-jours.sql")
     migrations = sql(EMPREINTE)
     sql("drop database if exists essai_t294_schema;", "postgres")
     sql("create database essai_t294_schema;", "postgres")
