@@ -403,8 +403,10 @@ def phrase_attendue(lit, etat, appareil):
     if not lit:
         return "Quand tu as fini ici, reviens-y avec ce bouton."
     if etat == "accueil":
-        return "Crée ton code ou entre avec, puis reviens : QuizzNSI te reconnaîtra."
-    return "Ton compte est ouvert sur cet appareil : QuizzNSI te reconnaîtra."
+        return "Crée ton code ou entre avec, puis reviens avec ce bouton : QuizzNSI te reconnaîtra."
+    if appareil:
+        return "Tu restes connecté·e dans ce navigateur : QuizzNSI te reconnaîtra."
+    return "Tu es connecté·e dans cet onglet seulement : reviens avec ce bouton, et QuizzNSI te reconnaîtra."
 
 
 async def bandeau(pg):
