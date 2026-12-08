@@ -44,6 +44,7 @@ reglages({
   // crédits et hauts faits (APPLICATIONS_RELIEES, gains: true).
   COMPTE_COMMUN_CODE_DANS: [
     "quizz_nsi",
+    "vacances",
   ],
   // Vrai quand les applications donnent crédits et hauts faits par le serveur ou par la séance (SQL des séances, 0011…),
   // que les anciens codes des applications se relient au compte commun, et que le code d'enseignant·e les ouvre :
