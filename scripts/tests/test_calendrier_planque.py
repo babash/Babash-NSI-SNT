@@ -24,6 +24,7 @@ Usage (depuis la racine du dépôt) :
 Code de retour : 0 si tout passe, 1 sinon.
 """
 import argparse
+import datetime
 import http.server
 import importlib.util
 import json
@@ -69,8 +70,10 @@ def serveur_api(psql, base=BASE):
 
 
 class Monde:
-    def __init__(self, nav, api, code_dans):
+    def __init__(self, nav, api, code_dans, duree=None):
         self.nav, self.api, self.erreurs, self.hotes, self.adresses = nav, api, [], set(), []
+        c = open(os.path.join(RACINE, "calendrier", "config.js"), encoding="utf-8").read()
+        self.config = re.sub(r"DUREE_MAX:\s*\d+", "DUREE_MAX: " + str(duree), c) if duree else None
         r = open(os.path.join(RACINE, "reglages.js"), encoding="utf-8").read()
         self.reglages = re.sub(r"COMPTE_COMMUN_CODE_DANS:\s*\[[^\]]*\]", "COMPTE_COMMUN_CODE_DANS: " + json.dumps(code_dans), r)
 
@@ -81,6 +84,8 @@ class Monde:
             chemin = urllib.parse.urlsplit(route.request.url).path[len("/Babash-NSI-SNT/"):]
             if chemin.endswith("reglages.js"):
                 return route.fulfill(status=200, body=self.reglages, headers={"Content-Type": "application/javascript"})
+            if chemin == "calendrier/config.js" and self.config:
+                return route.fulfill(status=200, body=self.config, headers={"Content-Type": "application/javascript"})
             if chemin == "" or chemin.endswith("/"):
                 chemin += "index.html"
             f = os.path.normpath(os.path.join(RACINE, chemin))
@@ -295,6 +300,63 @@ def appareil(m, code_prof, cap):
     verifier(avant == apres and credits(rayan) == "0", f"G. « Jouer sans compte » ensuite : rien en base ({avant} → {apres}), rien pour Rayan ({credits(rayan)})")
     ctx.close()
 
+    # H. (S11 du Gardien T299) Inès, ancien code, touche « Relier à ma planque » et s'en va ; Tom ouvre sa planque dans le même onglet
+    ines = T.anon("cv_inscription", p_code_calendrier=code, p_pseudo="Inès")
+    cal2 = T.sql(f"select id from vacances.calendriers where code = '{code}';")
+    T.anon("cv_resultat", p_jeton=ines["jeton"], p_calendrier=cal2, p_numero=1, p_niveau=1, p_reussi=True, p_etoiles=1, p_essais=1, p_coups_de_pouce=0, p_duree_s=60)
+    lie_ines = "select count(*) from commun.liens l join vacances.eleves e on e.id = l.eleve_app_id where e.pseudo = 'Inès';"
+    ctx = m.contexte(390)
+    ph = m.page(ctx, "calendrier/?c=" + code)
+    def entrer_ines():
+        ph.goto(SITE + "calendrier/?c=" + code)
+        ph.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
+        ph.locator("#code").fill(ines["code_affiche"])
+        ph.get_by_role("button", name="Entrer").click()
+        ph.locator(".grille").first.wait_for(timeout=15000)
+        ph.get_by_role("button", name="Relier à ma planque").first.click()
+        ph.get_by_text("Ouvre d'abord ta planque").wait_for(timeout=15000)
+    entrer_ines()
+    _, tom = ouvrir_planque(m, ctx, "Tom", page=ph)             # Inès s'en va sans « Aller à ma planque »
+    ph.goto(SITE + "calendrier/?c=" + code)
+    ph.get_by_text("Continuer en tant que Tom").wait_for(timeout=15000)
+    verifier("Inès" not in texte(ph) and stockage(ph) == [None, None] and T.sql(lie_ines) == "0",
+             "H1. « Relier » laissé en plan, puis Tom ouvre sa planque dans le même onglet : « Continuer en tant que Tom ? », la session d'Inès est abandonnée, rien n'est relié")
+    ph.evaluate("sessionStorage.clear(); localStorage.removeItem('compte-commun:session')")
+    entrer_ines()
+    ph.get_by_role("link", name="Aller à ma planque").last.click()  # Inès va à la planque, puis s'en va
+    ph.wait_for_timeout(800)
+    _, tom = ouvrir_planque(m, ctx, "Tom", page=ph)
+    ph.goto(SITE + "calendrier/?c=" + code)
+    ph.get_by_text("Relier le compte du Calendrier de Inès à la planque de Tom").wait_for(timeout=15000)
+    foc = ph.evaluate("document.activeElement && document.activeElement.textContent")
+    capture(ph, cap, "appareil-h-question-deux-comptes")
+    ph.get_by_role("button", name="Relier les deux").click()
+    ph.wait_for_timeout(500)
+    verifier(foc == "Ne pas relier" and T.sql(lie_ines) == "0",
+             f"H2. après « Aller à ma planque », Tom revient : la question nomme Inès et Tom, focus sur « {foc} », « Relier les deux » sans le code d'Inès ne relie rien")
+    ph.get_by_role("button", name="Ce n'est pas moi").click()
+    ph.get_by_text("Continuer en tant que Tom").wait_for(timeout=15000)
+    verifier(stockage(ph) == [None, None] and T.sql(lie_ines) == "0" and credits(tom) == "0",
+             "H2. « Ce n'est pas moi » : la session d'Inès est abandonnée, « Continuer en tant que Tom ? » ; Tom n'a rien reçu")
+    ctx.close()
+
+    # I. un ancien code relié à une planque, sans « C'est mon téléphone » : dans l'onglet seulement
+    pk = T.anon("commun_creer", p_pseudo="Karim", p_garde_jours=1)
+    k = T.anon("cv_inscription", p_code_calendrier=code, p_pseudo="Karim")
+    verifier(T.anon("cv_relier_planque", p_jeton=pk["jeton"], p_jeton_calendrier=k["jeton"])["ok"], "I. le code du Calendrier de Karim est relié à sa planque")
+    ctx = m.contexte(390)
+    pk1 = m.page(ctx, "calendrier/?c=" + code)
+    pk1.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
+    pk1.locator("#code").fill(k["code_affiche"])
+    pk1.get_by_role("button", name="Entrer").click()
+    pk1.locator(".grille").first.wait_for(timeout=15000)
+    s, l = stockage(pk1)
+    verifier(s and not l, "I. un ancien code relié, sans « C'est mon téléphone » : la session est dans l'onglet seulement")
+    pk2 = m.page(ctx, "calendrier/?c=" + code)
+    pk2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
+    verifier("Karim" not in texte(pk2), "I. un autre onglet : rien de Karim (l'élève suivant·e ne joue pas pour sa planque)")
+    ctx.close()
+
 
 def pages_vivantes(m, nom, code):
     """Toutes les pages du Calendrier : non vides, sans erreur JavaScript."""
@@ -326,6 +388,12 @@ def parcours_prof(m, nom, apres, regle, cap, base):
     pg.get_by_role("button", name="Nouveau calendrier").click()
     pg.locator("#nomc").fill("Essai prof")
     pg.locator("input[data-theme]").first.wait_for(timeout=15000)
+    if datetime.date.today() < datetime.date(2026, 12, 11):
+        # T298 : les vacances de Noël proposées (11/12 au 11/01, 32 jours) ; la durée permise est de 30 jours (DUREE_MAX)
+        coupe, fin = pg.locator("#coupee").inner_text(), pg.locator("#fin").input_value()
+        verifier("Ces vacances durent 32 jours ; un calendrier en dure 30 au plus" in coupe and fin == "2027-01-09" and pg.locator("#debut").input_value() == "2026-12-11",
+                 f"{nom} : les vacances de Noël proposées (11/12 au 11/01) sont avancées au 9 janvier, et la page le dit ({coupe})")
+        capture(pg, cap, f"prof-{nom}-nouveau-calendrier")
     for i in range(2):
         pg.locator("input[data-theme]").nth(i).check()
     pg.get_by_role("button", name="Créer le calendrier").click()
@@ -345,13 +413,17 @@ def parcours_prof(m, nom, apres, regle, cap, base):
         T.anon("cv_entrer_commun", p_jeton=lo["jeton"], p_code_calendrier=code_cal)
         T.anon("commun_renommer", p_jeton=lo["jeton"], p_pseudo="Léa")
         T.anon("cv_entrer_commun", p_jeton=lo["jeton"], p_code_calendrier=code_cal)
+        lou = T.anon("commun_creer", p_pseudo="Lou", p_garde_jours=1)
+        T.anon("cv_entrer_commun", p_jeton=lou["jeton"], p_code_calendrier=code_cal)
+        compte_lou = T.sql(f"select compte_id from commun.sessions where jeton = '{lou['jeton']}';")
+        verifier(T.anon("commun_effacer_moi", p_jeton=lou["jeton"], p_confirmation="EFFACER", p_partout=False)["ok"], f"{nom} : Lou efface sa planque (sans « partout »)")
     pg.get_by_role("button", name="← Mes calendriers").click()
     pg.locator("[data-act=voir]").first.click()
     pg.locator("table.suivi").wait_for(timeout=15000)
     t = texte(pg)
-    verifier("Anis" in t and (("sa planque" in t) == apres), f"{nom} : le tableau ({'« sa planque » pour un compte né de la planque' if apres else 'les codes'})")
+    verifier("Anis" in t and (("sans code" in t) == apres) and "sa planque" not in t, f"{nom} : le tableau ({'« sans code » pour un compte né de la planque' if apres else 'les codes'})")
     if apres:
-        verifier("Deux lignes portent le même pseudo" in t and pg.locator("tbody tr", has_text="Léa").count() == 2,
+        verifier("Deux lignes portent le même pseudo : ce sont deux comptes différents" in t and pg.locator("tbody tr", has_text="Léa").count() == 2,
                  f"{nom} : deux « Léa » : deux lignes, et le tableau le dit")
     capture(pg, cap, f"prof-{nom}-tableau")
     for theme in ("light", "dark"):
@@ -379,20 +451,73 @@ def parcours_prof(m, nom, apres, regle, cap, base):
              f"{nom} : le nouveau code marche, l'ancien ne marche plus")
     pg.keyboard.press("Escape")
     if apres:
-        pg.locator("tbody tr", has_text="sa planque").first.locator("[data-act=eleve]").click()
+        pg.locator("tbody tr", has_text="Léa").first.locator("[data-act=eleve]").click()
         f = pg.locator(".feuille").inner_text()
-        verifier("sans code du Calendrier" in f and "Ce code ouvrira aussi sa planque" in f, f"{nom} : « gérer » un compte né de la planque le dit : un code donné ouvrira aussi sa planque")
+        verifier("est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier" in f and "Si sa planque existe encore, ce code l'ouvrira aussi" in f,
+                 f"{nom} : « gérer » un compte né de la planque le dit : si sa planque existe encore, un code donné l'ouvrira aussi")
         capture(pg, cap, f"prof-{nom}-gerer-planque")
         pg.get_by_role("button", name="Nouveau code (code perdu ou divulgué)").click()
         pg.locator("#msg-eleve .message.ok").wait_for(timeout=15000)
         q = dialogues[-1]
-        verifier("Ce code ouvrira aussi sa planque" in q and "Le code de sa planque marche toujours" in q, f"{nom} : la question le dit aussi : {q[:120]}")
+        verifier("Si sa planque existe encore, ce code l'ouvrira aussi" in q and "marche toujours" not in q, f"{nom} : la question le dit aussi : {q[:120]}")
         m_ok = pg.locator("#msg-eleve .message.ok").inner_text()
         nouveau = m_ok.split(":")[-1].split(".")[0].strip()
         r = T.anon("commun_entrer", p_code=nouveau, p_garde_jours=1)
-        verifier("Il ouvre aussi sa planque." in m_ok and r.get("ok") and r.get("fiche", {}).get("pseudo") == "Léa",
-                 f"{nom} : vrai : ce code ouvre la planque de Léa (risque accepté le 8/12, et dit)")
+        compte_lea = T.sql(f"select compte_id from commun.sessions where jeton = '{la['jeton']}';")
+        verifier("Si sa planque existe encore, il l'ouvre aussi." in m_ok and r.get("ok")
+                 and T.sql(f"select compte_id from commun.sessions where jeton = '{r['jeton']}';") == compte_lea,
+                 f"{nom} : vrai : ce code ouvre la planque de Léa, ce compte-là (risque accepté le 8/12, et dit)")
         capture(pg, cap, f"prof-{nom}-nouveau-code-planque")
+        pg.keyboard.press("Escape")
+        # Lou (T299) : née de la planque, puis sa planque effacée (sans « partout ») : la page dit vrai aussi
+        pg.locator("tbody tr", has_text="Lou").first.locator("[data-act=eleve]").click()
+        f = pg.locator(".feuille").inner_text()
+        verifier("Si sa planque existe encore" in f and "entre avec le code de sa planque" not in f,
+                 f"{nom} : Lou, planque effacée : « gérer » dit vrai (au conditionnel)")
+        pg.get_by_role("button", name="Nouveau code (code perdu ou divulgué)").click()
+        pg.locator("#msg-eleve .message.ok").wait_for(timeout=15000)
+        q = dialogues[-1]; m_ok = pg.locator("#msg-eleve .message.ok").inner_text()
+        nouveau = m_ok.split(":")[-1].split(".")[0].strip()
+        r = T.anon("commun_entrer", p_code=nouveau, p_garde_jours=1)
+        verifier("Si sa planque existe encore" in q and "Si sa planque existe encore, il l'ouvre aussi." in m_ok and r.get("ok")
+                 and T.sql(f"select compte_id from commun.sessions where jeton = '{r['jeton']}';") != compte_lou,
+                 f"{nom} : Lou : le nouveau code ouvre une planque nouvelle, et la page ne dit pas le contraire")
+        capture(pg, cap, f"prof-{nom}-gerer-lou")
+    ctx.close()
+
+
+def duree_35(m35, cap):
+    """La page avec DUREE_MAX 35 (branche du jour du collage de vacances_0004), sur une base avec 0004."""
+    ctx = m35.contexte(768)
+    pg = m35.page(ctx, "calendrier/prof.html")
+    pg.on("dialog", lambda d: d.accept())
+    pg.get_by_role("button", name="Créer mon espace").wait_for(timeout=15000)
+    pg.locator("#nom").fill("M. Trente-cinq")
+    pg.get_by_role("button", name="Créer mon espace").click()
+    code = pg.locator(".grand-code").inner_text(timeout=15000).strip()
+    pg.locator("#verif").fill(code[-4:])
+    pg.get_by_role("button", name="Je l'ai noté").click()
+    pg.get_by_role("button", name="Nouveau calendrier").click()
+    pg.locator("#nomc").fill("Noël 35")
+    pg.locator("input[data-theme]").first.wait_for(timeout=15000)
+    pg.locator("input[data-theme]").first.check()
+    if datetime.date.today() < datetime.date(2026, 12, 11):
+        verifier(pg.locator("#coupee").inner_text() == "" and pg.locator("#fin").input_value() == "2027-01-11"
+                 and "32 jours sur 35 au plus." in pg.locator("#duree").inner_text(),
+                 "DUREE_MAX 35 : les vacances de Noël proposées entières (11/12 au 11/01), « 32 jours sur 35 au plus. »")
+    for theme in ("light", "dark"):
+        for l in LARGEURS:
+            pg.set_viewport_size({"width": l, "height": 860})
+            pg.emulate_media(color_scheme=theme)
+            pg.wait_for_timeout(120)
+            verifier(not deborde(pg), f"DUREE_MAX 35 : le formulaire ne déborde pas ({l} px, {theme})")
+            capture(pg, cap, f"prof-35-nouveau-calendrier-{l}-{theme}")
+    pg.set_viewport_size({"width": 768, "height": 860})
+    pg.emulate_media(color_scheme="light")
+    pg.get_by_role("button", name="Créer le calendrier").click()
+    pg.get_by_text("Inviter les élèves").wait_for(timeout=15000)
+    n = T.sql("select count(*) from vacances.cases x join vacances.calendriers c on c.id = x.calendrier_id where c.nom = 'Noël 35';")
+    verifier(n == ("32" if datetime.date.today() < datetime.date(2026, 12, 11) else n), f"DUREE_MAX 35 avec vacances_0004 : le calendrier de Noël est créé ({n} cases)")
     ctx.close()
 
 
@@ -426,7 +551,7 @@ def main():
         nav = pw.chromium.launch()
 
         # ── Avant le collage (réglage vide) : la page d'avant ──
-        m0 = Monde(nav, api, [])
+        m0 = Monde(nav, api, ["quizz_nsi"])
         for theme in ("light", "dark"):
             for l in LARGEURS:
                 ctx = m0.contexte(l, theme)
@@ -441,7 +566,7 @@ def main():
                 ctx.close()
 
         # ── Après le collage (["vacances"]) ──
-        m = Monde(nav, api, ["vacances"])
+        m = Monde(nav, api, ["quizz_nsi", "vacances"])
         ctx = m.contexte(390)
         pg = m.page(ctx, "calendrier/?c=" + code_cal)
         pg.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
@@ -569,9 +694,17 @@ def main():
         pg.get_by_label("Retape les 3 chiffres de ton code").fill(code[-3:])
         pg.get_by_role("button", name="C'est noté").click()
         pg.get_by_role("link", name="Revenir au Calendrier des vacances").first.click()
-        pg.get_by_text("Relier à la planque de Ibrahim B").wait_for(timeout=15000)
-        verifier(True, "ancien code : au retour de la planque, la proposition « Relier à la planque de … ? » s'ouvre seule (promis avant d'y aller)")
-        pg.get_by_role("button", name="Oui, relier").click()
+        pg.get_by_text("Relier le compte du Calendrier de Ibrahim à la planque de Ibrahim B").wait_for(timeout=15000)
+        verifier(pg.evaluate("document.activeElement && document.activeElement.textContent") == "Ne pas relier",
+                 "ancien code : au retour, la question nomme les deux comptes, et le focus est sur « Ne pas relier »")
+        capture(pg, a.captures, "ancien-code-question")
+        pg.locator("#code-relier").fill("DOMINO-JOKER-482")
+        pg.get_by_role("button", name="Relier les deux").click()
+        pg.wait_for_timeout(600)
+        verifier("rien n'est relié" in pg.locator(".voile .message.ko").inner_text() and T.sql("select count(*) from commun.liens l join vacances.eleves e on e.id = l.eleve_app_id where e.pseudo = 'Ibrahim';") == "0",
+                 "ancien code : un autre code retapé ne relie rien")
+        pg.locator("#code-relier").fill(i["code_affiche"].lower().replace("-", " "))
+        pg.get_by_role("button", name="Relier les deux").click()
         pg.get_by_text("tes cases comptent maintenant pour ton avatar").wait_for(timeout=15000)
         t = texte(pg)
         verifier("+5 crédits pour ta case." in t and "Haut fait : Première case (+20 crédits)." in t, "relié : la case déjà faite et « Première case » sont accordées (+5, +20)")
@@ -582,8 +715,8 @@ def main():
         appareil(m, p["code_affiche"], a.captures)
 
         # ── T298 : toutes les pages du Calendrier, et la page de l'enseignant·e de bout en bout ──
-        m_avant_base = Monde(nav, api_avant, [])
-        m_avant_base_regle = Monde(nav, api_avant, ["vacances"])
+        m_avant_base = Monde(nav, api_avant, ["quizz_nsi"])
+        m_avant_base_regle = Monde(nav, api_avant, ["quizz_nsi", "vacances"])
         for monde, apres, regle, nom in ((m_avant_base, False, False, "avant-migration-sans-reglage"),
                                          (m_avant_base_regle, False, True, "avant-migration-avec-reglage"),
                                          (m0, True, False, "apres-migration-sans-reglage"),
@@ -591,6 +724,13 @@ def main():
             pages_vivantes(monde, nom, code_cal if apres else code_cal_avant)
             parcours_prof(monde, nom, apres, regle, a.captures, BASE if apres else BASE_AVANT)
         ERREURS_JS.extend(m_avant_base.erreurs + m_avant_base_regle.erreurs)
+
+        # ── T298 : vacances_0004 collé, et la page avec DUREE_MAX 35 ──
+        T.fichier("calendrier/supabase/0004-duree-35-jours.sql")
+        m35 = Monde(nav, api, ["quizz_nsi", "vacances"], duree=35)
+        duree_35(m35, a.captures)
+        pages_vivantes(m35, "apres-0004-duree-35", code_cal)
+        ERREURS_JS.extend(m35.erreurs)
 
         nav.close()
 

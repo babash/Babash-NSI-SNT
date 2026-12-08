@@ -10,6 +10,14 @@
   "use strict";
   var CV = window.CV, esc = CV.esc, C = window.CV_CONFIG || {}, racine = document.getElementById("app");
   var code = null, espace = null, calCourant = null, tableau = null, minuterie = null, masquer = false;
+  // T298 : la durée qu'accepte la base (30 jours avec vacances_0001, 35 avec vacances_0004) : réglage CV_CONFIG.DUREE_MAX
+  var DUREE = Math.max(1, Math.min(366, parseInt(C.DUREE_MAX, 10) || 30));
+  // une période trop longue pour un calendrier : la fin est avancée, et la page le dit
+  function bornerFin(debut, fin) { return CV.ecart(debut, fin) + 1 > DUREE ? CV.ajouter(debut, DUREE - 1) : fin; }
+  function phraseCoupee(debut, fin) {
+    return CV.ecart(debut, fin) + 1 > DUREE ? "Ces vacances durent " + (CV.ecart(debut, fin) + 1) + " jours ; un calendrier en dure " + DUREE +
+      " au plus : la fin proposée est le " + CV.dateLongue(bornerFin(debut, fin)) + "." : "";
+  }
   var mem = CV.lire("prof", null);
   // T298 : le Calendrier relié à la planque (réglage du site, jour du collage de vacances_0003)
   var RELIE = (function () { try { var d = (window.CV_SITE || {}).COMPTE_COMMUN_CODE_DANS; return Array.isArray(d) && d.indexOf("vacances") >= 0; } catch (e) { return false; } })();
@@ -91,6 +99,8 @@
     var auj = aujourdhui();
     var vac = (C.VACANCES || []).filter(function (v) { return v.fin >= auj; });
     var debut = vac[0] ? (vac[0].debut < auj ? auj : vac[0].debut) : auj, fin = vac[0] ? vac[0].fin : CV.ajouter(auj, 13);
+    var coupee = cal ? "" : phraseCoupee(debut, fin);
+    if (!cal) fin = bornerFin(debut, fin);
     var commence = cal && cal.debut <= auj;
     if (cal) { debut = cal.debut; fin = cal.fin; vac = commence ? [] : vac; }
     afficher('<div class="jeu-haut"><button class="btn" data-act="' + (cal ? "voir\" data-id=\"" + esc(cal.id) : "liste") + '">&#8592; ' + (cal ? "Le calendrier" : "Mes calendriers") + "</button></div><h2>" + (cal ? "Modifier « " + esc(cal.nom) + " »" : "Nouveau calendrier") + "</h2>" + message(msg) +
@@ -98,7 +108,7 @@
       '<section class="carte"><label for="nomc">Nom (vu par les élèves)</label><input type="text" id="nomc" maxlength="60" placeholder="1NSI : vacances de Noël" value="' + esc(cal ? cal.nom : "") + '">' +
       '<div class="dates"><label>Premier jour <input type="date" id="debut" value="' + debut + '"' + (commence ? " disabled" : ' min="' + auj + '"') + '></label><label>Dernier jour <input type="date" id="fin" value="' + fin + '"></label></div>' +
       (vac.length ? '<p class="doux">Raccourcis : ' + vac.map(function (v, i) { return '<button class="lien" data-act="vac" data-i="' + i + '">' + esc(v.nom) + "</button>"; }).join(" · ") + "</p>" : "") +
-      '<p class="doux" id="duree"></p></section>' +
+      '<p class="doux" id="coupee">' + esc(coupee) + '</p><p class="doux" id="duree"></p></section>' +
       '<section class="carte"><h3>Les thèmes</h3><p class="doux">Cochez librement, quel que soit le niveau de la classe. Les cases alternent entre les thèmes, dans l\'ordre où vous les cochez.</p><div id="themes">Chargement du catalogue…</div><p id="besoin" class="doux"></p></section>' +
       '<section class="carte"><label class="case-a-cocher"><input type="checkbox" id="jauge"' + (!cal || cal.affichage_classe === "jauge" ? " checked" : "") + '> Montrer aux élèves la jauge de toute la classe (des nombres, aucun nom). Décochez pour une très petite classe.</label></section>' +
       '<div id="msg-cal"></div><div class="pile"><button class="btn plein large" data-act="' + (cal ? "modifier-cal" : "creer-cal") + '">' + (cal ? "Enregistrer les changements" : "Créer le calendrier") + "</button></div>");
@@ -130,12 +140,12 @@
     }
     var d = document.getElementById("debut"), f = document.getElementById("fin"); if (!d || !f) return;
     var jours = d.value && f.value ? CV.ecart(d.value, f.value) + 1 : 0;
-    document.getElementById("duree").textContent = jours > 0 ? jours + " jours sur 30 au plus" + (jours > 30 ? " : trop long." : ".") : "Les dates ne vont pas.";
+    document.getElementById("duree").textContent = jours > 0 ? jours + " jours sur " + DUREE + " au plus" + (jours > DUREE ? " : trop long." : ".") : "Les dates ne vont pas.";
     var o2 = nouveau.ordre || [], b = document.getElementById("besoin");
     if (!b) return;
     nouveau.courts = [];
     if (!o2.length) { b.textContent = "Aucun thème coché."; return; }
-    if (jours < 1 || jours > 30) { b.textContent = ""; return; }
+    if (jours < 1 || jours > DUREE) { b.textContent = ""; return; }
     var sim = simuler(d.value, f.value, o2), trouver = function (id) { return (nouveau.themes || []).filter(function (x) { return x.id === id; })[0] || { id: id, titre: id, n: 0, relus: 0 }; };
     var parTheme = o2.map(function (id) {
       var t = trouver(id), besoin = sim.rangs[id] || 0;
@@ -256,8 +266,9 @@
       t.cases.map(function (c) { return '<th scope="col" class="t-jour" title="' + esc(CV.dateLongue(c.jour) + " · " + c.theme + " n° " + c.rang) + '">' + CV.versDate(c.jour).getUTCDate() + "</th>"; }).join("") + "<th></th></tr>";
     var lignes = t.eleves.map(function (e) {
       var faites = {}; e.resultats.forEach(function (r) { if (r.reussi) faites[r.numero] = 1; });
-      // un code vide (élève relié au compte commun, migration vacances_0003) : un tiret, sans erreur
-      var codeAff = !e.code_affiche ? "sa planque" : masquer ? String(e.code_affiche).split("-")[0] + "-•••••-•••" : e.code_affiche;
+      // un code vide (compte né de la planque, migration vacances_0003) : « sans code ». T299 : pas « sa planque », car
+      // la planque a pu être effacée depuis (le compte du Calendrier reste, sans lien) ; la page ne le sait pas.
+      var codeAff = !e.code_affiche ? "sans code" : masquer ? String(e.code_affiche).split("-")[0] + "-•••••-•••" : e.code_affiche;
       return "<tr><th scope=\"row\">" + esc(e.pseudo) + '</th><td class="mono">' + esc(codeAff) + "</td><td>" + Object.keys(faites).length + "/" + ouvertes.length + "</td><td>" + joursDifferents(e) +
         "</td><td>" + esc(CV.dateCourte(new Date(new Date(e.vu_le).getTime() + 3 * 3600000).toISOString().slice(0, 10))) + "</td>" + t.cases.map(function (c) { return cellule(e, c, auj); }).join("") +
         '<td><button class="lien" data-act="eleve" data-id="' + esc(e.id) + '">gérer</button></td></tr>';
@@ -267,10 +278,10 @@
       var n = t.eleves.filter(function (e) { return e.resultats.some(function (r) { return r.numero === c.numero && r.reussi; }); }).length;
       return "<td>" + Math.round(100 * n / t.eleves.length) + "%</td>";
     }).join("") + "<td></td></tr>";
-    // T298 : deux élèves venu·e·s de leur planque peuvent porter le même pseudo (recopié de la planque) : on le dit
+    // T298 : deux comptes peuvent porter le même pseudo (recopié de la planque, ou après un renommage) : on le dit
     var vus = {}, doublon = t.eleves.some(function (e) { var k = String(e.pseudo || "").toLowerCase(); if (vus[k]) return true; vus[k] = 1; return false; });
     z.innerHTML = '<p class="doux">' + t.eleves.length + " élève" + (t.eleves.length > 1 ? "s" : "") + ", par ordre alphabétique (aucun classement). Chiffre : étoiles gagnées avant le corrigé ; R : rattrapée ; · : pas encore faite.</p>" +
-      (doublon ? '<p class="message info">Deux lignes portent le même pseudo : ce sont deux élèves différent·e·s, chacun·e avec ses propres résultats.</p>' : "") +
+      (doublon ? '<p class="message info">Deux lignes portent le même pseudo : ce sont deux comptes différents, chacun avec ses propres résultats.</p>' : "") +
       '<div class="defile"><table class="suivi"><thead>' + tete + "</thead><tbody>" + lignes + "</tbody><tfoot>" + pied + "</tfoot></table></div>";
   }
   function csv() {
@@ -293,9 +304,9 @@
     var e = tableau.eleves.filter(function (x) { return x.id === id; })[0]; if (!e) return;
     var v = document.createElement("div"); v.className = "voile"; v.setAttribute("data-act", "fermer");
     v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc(e.pseudo) + '"><h2>' + esc(e.pseudo) + "</h2>" +
-      (e.code_affiche ? '<p>Code : <span class="mono">' + esc(e.code_affiche) + "</span></p>" : "<p>Cet·te élève entre avec le code de sa planque (le même pour toutes les applications du site), sans code du Calendrier.</p>") +
+      (e.code_affiche ? '<p>Code : <span class="mono">' + esc(e.code_affiche) + "</span></p>" : "<p>Cet·te élève est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier.</p>") +
       '<div class="pile"><button class="btn large" data-act="nouveau-code" data-id="' + esc(id) + '">Nouveau code (code perdu ou divulgué)</button>' +
-      (!e.code_affiche ? '<p class="doux">Ce code ouvrira aussi sa planque (avatar, crédits, classes) : donnez-le à cet·te élève seulement.</p>'
+      (!e.code_affiche ? '<p class="doux">Si sa planque existe encore, ce code l\'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement.</p>'
         : RELIE ? '<p class="doux">Si ce code est relié à sa planque, le nouveau l\'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement.</p>' : "") +
       '<button class="btn large" data-act="renommer" data-id="' + esc(id) + '">Renommer</button><button class="btn large" data-act="retirer" data-id="' + esc(id) + '">Retirer de ce calendrier…</button>' +
       '<button class="btn large" data-act="fermer">Fermer</button></div><div id="msg-eleve"></div></div>';
@@ -308,11 +319,11 @@
     if (a === "nouveau-code") {
       // T298 : un code du Calendrier d'un·e élève relié·e à sa planque ouvre aussi sa planque (risque accepté le 8/12, et dit)
       var question = !e.code_affiche
-        ? "Donner un code du Calendrier à " + e.pseudo + " ? Ce code ouvrira aussi sa planque (avatar, crédits, classes) : donnez-le à cet·te élève seulement. Le code de sa planque marche toujours ; les résultats restent."
+        ? "Donner un code du Calendrier à " + e.pseudo + " ? Si sa planque existe encore, ce code l'ouvrira aussi (avatar, crédits, classes) : donnez-le à cet·te élève seulement. Les résultats restent."
         : "Donner un nouveau code à " + e.pseudo + " ? L'ancien ne marchera plus ; les résultats restent." + (RELIE ? " Si ce code est relié à sa planque, le nouveau l'ouvrira aussi : donnez-le à cet·te élève seulement." : "");
       if (!window.confirm(question)) return;
       var planque = !e.code_affiche;
-      return CV.rpc("cv_prof_nouveau_code_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id }).then(function (r) { fin(r, "Nouveau code : " + r.code_affiche + (planque ? ". Il ouvre aussi sa planque." : "")); });
+      return CV.rpc("cv_prof_nouveau_code_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id }).then(function (r) { fin(r, "Nouveau code : " + r.code_affiche + (planque ? ". Si sa planque existe encore, il l'ouvre aussi." : "")); });
     }
     if (a === "renommer") {
       var p = window.prompt("Nouveau prénom ou pseudo (jamais de nom de famille) :", e.pseudo); if (!p) return;
@@ -336,7 +347,12 @@
     if (a === "quitter") { code = null; espace = null; CV.ecrire("prof", null); return accueil("Espace fermé sur cet appareil.", "ok"); }
     if (a === "liste") { racine.removeEventListener("change", majBesoin); calCourant = null; return CV.rpc("cv_prof_ouvrir", { p_code: code }).then(function (r) { if (r.ok) espace = r; listeCalendriers(); }); }
     if (a === "nouveau") return nouveau();
-    if (a === "vac") { var v = nouveau.vac[+el.getAttribute("data-i")], auj = aujourdhui(); document.getElementById("debut").value = v.debut < auj ? auj : v.debut; document.getElementById("fin").value = v.fin; return majBesoin(); }
+    if (a === "vac") {
+      var v = nouveau.vac[+el.getAttribute("data-i")], auj = aujourdhui(), d0 = v.debut < auj ? auj : v.debut;
+      document.getElementById("debut").value = d0; document.getElementById("fin").value = bornerFin(d0, v.fin);
+      document.getElementById("coupee").textContent = phraseCoupee(d0, v.fin);
+      return majBesoin();
+    }
     if (a === "creer-cal") return creerCalendrier();
     if (a === "modifier") { clearInterval(minuterie); return nouveau("", calCourant); }
     if (a === "modifier-cal") return modifierCalendrier();
