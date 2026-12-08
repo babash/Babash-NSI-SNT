@@ -223,6 +223,9 @@ sur un Postgres **local** reconstruit avec `supabase/`, jamais sur la base réel
   gauche, titre de la page, console et stockage relus (aucun code ni jeton), QR code recalculé,
   projection, renommer, retirer, archiver, « Ce n'est pas moi », trop d'essais (élève, classe) et
   « Débloquer le réseau de la salle », base lente, « Effacer mes données », suppression de l'espace ;
+  depuis T297 (8 décembre 2026), la seule adresse permise hors du site servi et de l'API est la page de
+  séance de QuizzNSI imitée (`https://babash.github.io/quizz-nsi/rejoindre.html?s=…`), où mène « Revenir
+  à la séance » dans l'essai de l'Architecte : toute autre requête vers `babash.github.io` reste une faute ;
 - `compte_commun_contrastes.py` mesure les contrastes, le débordement et la navigation au clavier
   de ces pages, état par état (l'entrée, la classe, la projection, l'écran à projeter, les sept
   onglets de la planque), à 320, 768 et 1440 px, en clair et en obscur ;
