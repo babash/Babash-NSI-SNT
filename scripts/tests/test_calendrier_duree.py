@@ -13,6 +13,8 @@ La base est reconstruite comme la réelle (scripts/tests/test_calendrier_compte_
 - la vérification en lecture : 6 « ok » après le collage, des « ÉCART » avant ;
 - l'inverse : refusé tant qu'un calendrier dure plus de 30 jours ; sur une base propre, il rend exactement
   l'empreinte d'avant 0004 ; puis 0004 se recolle ;
+- l'indépendance avec vacances_0003 : 0003 puis 0004, et 0004 puis 0003, donnent la même empreinte ; la
+  vérification de 0003 reste « ok » ; l'inverse de 0003 passe avec 0004 en base.
 Code de retour : 0 si tout passe, 1 sinon.
 """
 import argparse
@@ -28,6 +30,9 @@ ECHECS = []
 M4 = "calendrier/supabase/0004-duree-35-jours.sql"
 M4I = "calendrier/supabase/0004-duree-35-jours-inverse.sql"
 M4V = "calendrier/supabase/0004-duree-35-jours-verification.sql"
+M3 = "calendrier/supabase/0003-compte-commun.sql"
+M3V = "calendrier/supabase/0003-compte-commun-verification.sql"
+M3I = "calendrier/supabase/0003-compte-commun-inverse.sql"
 
 
 def verifier(cond, quoi):
@@ -121,16 +126,20 @@ def main():
     T.fichier(M4)
     verifier(True, "0004 se recolle après l'inverse")
 
-    # --- le script complet : socle puis Calendrier (0001, 0002, 0004), dans une base neuve -------------
-    migrations = T.sql(T.EMPREINTE)
-    T.sql("drop database if exists essai_t298_schema;", "postgres")
-    T.sql("create database essai_t298_schema;", "postgres")
-    T.sql("create schema extensions; create extension pgcrypto with schema extensions; create table public.snt_responses (id int); "
-          "create schema court_circuit; create schema grand_oral; create schema lagon; create schema gombessa;", "essai_t298_schema")
-    T.fichier("supabase/schema.sql", "essai_t298_schema")
-    T.fichier("calendrier/supabase/schema.sql", "essai_t298_schema")
-    verifier(T.sql(T.EMPREINTE, "essai_t298_schema") == migrations, "schema.sql (socle puis Calendrier, avec 0004) : même empreinte que les migrations")
-    T.sql("drop database essai_t298_schema;", "postgres")
+    # --- indépendance avec vacances_0003 --------------------------------------------------------------
+    T.construire(T.BASE)
+    T.fichier(M3)
+    T.fichier(M4)
+    e34 = T.sql(T.EMPREINTE)
+    l3 = verif(M3V)
+    verifier(l3 and all(x.endswith("|ok") for x in l3), "0003 puis 0004 : la vérification de 0003 reste « ok »")
+    T.construire(T.BASE)
+    T.fichier(M4)
+    T.fichier(M3)
+    verifier(T.sql(T.EMPREINTE) == e34, "0004 puis 0003 : même empreinte que 0003 puis 0004")
+    T.fichier(M3I)
+    l4 = verif(M4V)
+    verifier(all(x.endswith("|ok") for x in l4), "l'inverse de 0003 passe avec 0004 en base, et 0004 reste « ok »")
     T.sql(f"drop database {T.BASE};", "postgres")
 
     print(f"\n{'Tout passe' if not ECHECS else str(len(ECHECS)) + ' échec(s)'}.")

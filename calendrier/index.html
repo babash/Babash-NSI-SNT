@@ -13,6 +13,11 @@
 <main class="page" id="app">
   <noscript><p>Cette page a besoin de JavaScript pour les mini-jeux.</p></noscript>
 </main>
+<!-- T294 : les réglages du site (reglages.js) sont lus sans le reste du site : COMPTE_COMMUN_CODE_DANS dit si le
+     Calendrier se branche sur le compte commun (la planque). Sans eux, la page est celle d'avant. -->
+<script>window.reglages = function (r) { window.CV_SITE = r || {}; };</script>
+<script src="../reglages.js"></script>
+<script src="../assets/compte-commun.js"></script>
 <script src="config.js"></script>
 <script src="commun.js"></script>
 <script src="jeux.js"></script>

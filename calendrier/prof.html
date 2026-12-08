@@ -14,6 +14,10 @@
 <main class="page large" id="app">
   <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
 </main>
+<!-- T298 : les réglages du site (reglages.js), lus sans le reste du site : COMPTE_COMMUN_CODE_DANS dit si les élèves
+     entrent avec le code de leur planque (vacances_0003). Sans eux, les textes sont ceux d'avant. -->
+<script>window.reglages = function (r) { window.CV_SITE = r || {}; };</script>
+<script src="../reglages.js"></script>
 <script src="config.js"></script>
 <script src="commun.js"></script>
 <script src="vendor/qrcode.js"></script>
