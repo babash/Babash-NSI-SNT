@@ -13,12 +13,25 @@
    avatar, la base annonce les gains (crédits, hauts faits) ; un ancien code du Calendrier marche
    encore et se relie (cv_relier_planque) ; « Jouer sans compte » (cv_calendrier_sans_compte) ne
    garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot.
-   T298 : la session du Calendrier suit la planque. Entrée par la planque, elle est gardée là où la planque l'est :
-   dans l'onglet seulement (sessionStorage) sans « C'est mon téléphone », dans le navigateur (localStorage) avec ; et
-   elle porte la marque de la session de la planque (CompteCommun.qui().marque). Elle ne passe jamais avant la planque
-   ouverte : si la planque ouverte n'est plus celle-là (fermée, une autre, « Me déconnecter » dans la planque), la
-   session du Calendrier est abandonnée (fermée en base aussi), et on entre avec la planque ouverte, s'il y en a une.
-   Table des cas : calendrier/supabase/LISEZMOI.md, « Ce qui reste ouvert sur l'appareil ». */
+   LES INVARIANTS DE L'APPAREIL (T298, après le quatrième tour du Gardien T299), avec le réglage « vacances » ;
+   sans lui, la page est celle d'avant, mot pour mot. Ils sont tenus par construction :
+   - I1. Une session du Calendrier reliée à une planque (entrée par la planque, ou code relié, quel que soit le chemin
+     du lien) ne vit sur l'appareil que tant que CETTE planque y est ouverte (même marque : CompteCommun.qui().marque,
+     une empreinte du jeton). Planque fermée, expirée, absente de cet onglet, ou différente : la session est abandonnée
+     (fermée en base et sur l'appareil) avant tout affichage. Un code relié tapé ici n'ouvre pas de session : on entre
+     par sa planque. Pas de planque ouverte, pas de calendrier relié.
+   - I2. Le Calendrier n'affiche jamais le code d'un compte relié à une planque (ce code ouvre la planque) ; le code
+     d'un ancien compte non relié n'est montré qu'à la session qui lui est accordée.
+   - I3. L'intention de relier (« Aller à ma planque » depuis « Relier à ma planque ») est consommée au premier retour
+     de cette session, relié ou non, question ouverte ou non.
+   - I4. Rien d'une session non accordée n'est dessiné, lu ni atteignable : la question « Relier … ? » s'ouvre sur un
+     fond neutre, page inerte ; aucune session ne se relie sans que la personne présente retape le code.
+   - I5. Sans « C'est mon téléphone », toute session (planque ou code) vit dans l'onglet seulement, un jour au plus.
+   Où ils sont tenus : sessionAccordee() est le SEUL endroit qui décide (I1, I4) ; afficher(), ouvrirFeuille(),
+   jouer(), calendrier(), compte() et reverifier() le consultent avant tout rendu, et abandonnent la session sinon ;
+   codeAffichable() est le SEUL endroit qui donne un code à afficher (I2) ; demarrer() consomme l'intention (I3) ;
+   garderSession() choisit l'onglet ou le navigateur (I5). Table des états : calendrier/supabase/LISEZMOI.md.
+   Essai : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons). */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, racine = document.getElementById("app");
@@ -45,7 +58,7 @@
   // ce qui reste ouvert sur l'appareil : les mots de la planque et de QuizzNSI. Une fois entré·e, c'est la session du
   // Calendrier qui le dit (gardée dans l'onglet ou dans le navigateur, comme la planque) ; avant, celle de la planque.
   function phraseAppareil() {
-    var dansNavigateur = session && session.planque ? !session.onglet : !!(CC.qui() || {}).appareil;
+    var dansNavigateur = session && (session.planque || session.relie) ? !session.onglet : !!(CC.qui() || {}).appareil;
     return dansNavigateur ? "Tu restes connecté·e dans ce navigateur." : "Tu es connecté·e dans cet onglet seulement.";
   }
   // les gains annoncés par la base : sobres, sans total ni comparaison. T298 : les crédits des cases et ceux de chaque
@@ -143,11 +156,22 @@
   // - entrée par la planque : valable tant que la même planque est ouverte (même marque) ;
   // - un code du Calendrier : valable s'il n'y a aucune planque ouverte, ou si c'est celle à laquelle il a été relié
   //   sur cet appareil ; ou, une fois, au retour de « Relier à ma planque » (dans cet onglet, dans l'heure).
+  // LE SEUL ENDROIT qui décide si la session du Calendrier est accordée à la personne présente (I1, I4).
   function sessionAccordee() {
     if (!session || !BRANCHE) return true;
     var q = CC.qui();
-    if (session.planque) return !!(q && session.marque && q.marque === session.marque);
-    return !q || (!!session.marque && q.marque === session.marque) || relierAttendu();
+    // I1 : reliée à une planque (par l'entrée de la planque ou par un lien, quel qu'il soit) : seulement avec CETTE
+    // planque ouverte ici ; un code relié sans marque (relié ailleurs, ou en le tapant dans la planque) : jamais
+    if (session.planque || session.relie) return !!(q && session.marque && q.marque === session.marque);
+    // un ancien code non relié : seulement si aucune planque n'est ouverte ici (sinon : la question, ou l'abandon)
+    return !q;
+  }
+  // LE SEUL ENDROIT qui donne un code du Calendrier à afficher (I2) : jamais celui d'un compte relié à une planque,
+  // jamais celui d'une session qui n'est pas accordée à la personne présente
+  function codeAffichable() {
+    if (!session || !session.code) return null;
+    if (BRANCHE && (session.planque || session.relie || !sessionAccordee())) return null;
+    return session.code;
   }
   // T299 : l'intention de relier est notée quand l'élève touche « Aller à ma planque » dans la fenêtre « Relier » ;
   // elle vaut pour cette session du Calendrier seulement (son propriétaire et l'empreinte de son jeton), dans cet
@@ -215,7 +239,7 @@
         if (r.ok && r.gains) noterGains(r.gains);
         return envoyer().then(function (x) { return x || r; });
       }
-      if (/session a expiré/.test(r.message || "")) { planqueFermee = !!(session && session.planque); fermerSession(); }
+      if (/session a expiré/.test(r.message || "")) { planqueFermee = !!(session && (session.planque || session.relie)); fermerSession(); }
       return r;
     });
   }
@@ -236,6 +260,8 @@
   // ------------------------------------------------------------ affichage
   var vue = "";
   function afficher(v, html) {
+    // I1, I4 : rien d'une session non accordée n'est rendu (sauf l'attente et le fond neutre de la question)
+    if (BRANCHE && session && v !== "question" && v !== "attente" && !sessionAccordee()) { questionRelier = false; fermer(); abandonner(); return demarrer(); }
     vue = v; if (jeu && v !== "jeu") { jeu.arreter(); jeu = null; }
     racine.innerHTML = html + CV.pied();
     var h = racine.querySelector("h1, h2"); if (h && v !== "calendrier") { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -259,7 +285,11 @@
   // ------------------------------------------------------------ démarrage
   function demarrer() {
     if (!CV.enLigne) return afficher("hors", bandeau() + CV.horsService());
-    if (session && !sessionAccordee()) abandonner();
+    // I3 : l'intention de relier est consommée au premier retour, quoi qu'il arrive ensuite
+    var intention = !!(session && BRANCHE && !session.planque && relierAttendu());
+    if (intention) noterRelier(false);
+    var question = intention && !!CC.qui() && !session.relie;
+    if (session && !question && !sessionAccordee()) abandonner();
     if (session) {
       attendre("Je retrouve ton calendrier…");
       return envoyer().then(function () { return CV.rpc("cv_reprise", { p_jeton: session.jeton }); }).then(function (r) {
@@ -267,14 +297,15 @@
           if (r.reseau) return erreur(r.message);
           fermerSession(); return demarrer();
         }
-        if (BRANCHE) { session.relie = !!r.relie; if (!session.planque && !session.garder) session.onglet = true; ecrireSession(); noterGains(r.gains); }
-        if (BRANCHE && !session.planque && relierAttendu() && CC.qui() && !r.relie) {
-          // T299 (quatrième tour) : la question « Relier … ? » s'ouvre sur un fond neutre : rien de cette session
-          // (calendrier, score, code) n'est dessiné ni atteignable tant que la personne présente n'a pas relié
-          noterRelier(false);
+        if (BRANCHE) { session.relie = !!r.relie; if (!session.garder) session.onglet = true; ecrireSession(); }
+        if (BRANCHE && question && !session.relie && CC.qui()) {
+          // I4 : la question « Relier … ? » s'ouvre sur un fond neutre : rien de cette session n'est dessiné
           afficher("question", bandeauNeutre() + '<p class="doux" role="status">Une question avant d\'entrer.</p>');
           return relier();
         }
+        // I1 : la base peut apprendre ici que le code est relié (H7) : la décision est reprise avant tout affichage
+        if (!sessionAccordee()) { abandonner(); return demarrer(); }
+        if (BRANCHE) noterGains(r.gains);
         return apresEntree(r);
       });
     }
@@ -395,7 +426,7 @@
     });
   }
   function ecranCode(msg) {
-    afficher("code", bandeau() + '<section class="carte"><h2>Voici ton code, ' + esc(session.pseudo) + '</h2><div class="grand-code" aria-label="Ton code">' + esc(session.code) + "</div>" +
+    afficher("code", bandeau() + '<section class="carte"><h2>Voici ton code, ' + esc(session.pseudo) + '</h2><div class="grand-code" aria-label="Ton code">' + esc(codeAffichable() || "") + "</div>" +
       "<p>Note-le dans ton cahier. Il suffit pour revenir, depuis n'importe quel téléphone ou ordinateur. Garde-le pour toi.</p>" +
       '<label for="chiffres">Pour vérifier, tape les 3 chiffres de ton code</label><input type="text" id="chiffres" inputmode="numeric" maxlength="4" autocomplete="off">' +
       '<div class="message ko" role="alert">' + esc(msg || "") + '</div><div class="pile"><button class="btn plein large" data-act="note">Je l\'ai noté</button></div></section>');
@@ -417,6 +448,12 @@
     attendre("Je vérifie ton code…");
     CV.rpc("cv_connexion", { p_code: l.code }).then(function (r) {
       if (!r.ok) return ecranConnexion(r.message);
+      if (BRANCHE && r.relie) {
+        // I1 : un code relié à une planque n'ouvre pas de session ici : on entre par sa planque
+        CV.rpc("cv_deconnexion", { p_jeton: r.jeton });
+        var m = "Ce code du Calendrier est relié à une planque : entre avec le code de ta planque.";
+        return CC.qui() ? ecranContinuer(m) : afficher("connexion", bandeau() + '<div class="message info" role="status">' + esc(m) + "</div>" + cartePlanque());
+      }
       garderSession(r, garder); garde(cleEleve("note"), null); calId = repris(cleEleve("calendrier"), null);
       envoyer().then(function () { apresEntree(r); });
     });
@@ -451,7 +488,7 @@
         if (r.reseau && etatCal) return dessinerCalendrier(true);
         if (/expiré/.test(r.message || "")) {
           // T299 : entrée par la planque (par exemple après « Nouveau code » de l'enseignant·e) : on revient par la planque
-          if (session.planque) { fermerSession(); return demarrer(); }
+          if (session.planque || session.relie) { fermerSession(); return demarrer(); }
           fermerSession(); return ecranConnexion("Ta session a expiré : entre de nouveau ton code.", "info");
         }
         if (/pas dans ce calendrier/.test(r.message || "")) { garde(cleEleve("calendrier"), null); calId = null; return demarrer(); }
@@ -520,7 +557,7 @@
       "Ne relie que si les deux sont à toi.</p>" +
       '<label for="code-relier">Pour relier, retape ton code du Calendrier</label><input type="text" id="code-relier" class="code-saisie" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
       '<div class="message ko" role="alert"></div><div class="pile"><button class="btn large" data-act="fermer" id="pas-maintenant">Ne pas relier</button>' +
-      '<button class="btn plein large" data-act="relier-oui">Relier les deux</button><button class="btn large" data-act="pas-moi-code">Ce n\'est pas moi</button></div>', "Relier à ma planque");
+      '<button class="btn plein large" data-act="relier-oui">Relier les deux</button><button class="btn large" data-act="pas-moi-code">Ce n\'est pas moi</button></div>', "Relier à ma planque", true);
     questionRelier = !sessionAccordee();
     var b = document.getElementById("pas-maintenant"); if (b) b.focus();
   }
@@ -603,7 +640,8 @@
     }
     ouvrirFeuille(html, "Case du " + CV.dateLongue(c.jour));
   }
-  function ouvrirFeuille(html, titre) {
+  function ouvrirFeuille(html, titre, estQuestion) {
+    if (BRANCHE && session && !estQuestion && !sessionAccordee()) { questionRelier = false; fermer(); abandonner(); return demarrer(); }
     fermer();
     var v = document.createElement("div");
     v.className = "voile"; v.setAttribute("data-act", "fermer");
@@ -626,6 +664,7 @@
 
   // ------------------------------------------------------------ jouer, terminer, envoyer
   function jouer(n, niv) {
+    if (BRANCHE && session && !sansCompte && !sessionAccordee()) { fermer(); abandonner(); return demarrer(); }
     fermer();
     var c = trouverCase(n), x = exercice(c); if (!x) return;
     vue = "jeu"; racine.innerHTML = '<div id="jeu"></div>' + CV.pied();
@@ -682,8 +721,10 @@
     // T299 : jamais le code d'une session qui n'est pas accordée à la personne présente
     if (BRANCHE && (questionRelier || !sessionAccordee())) { questionRelier = false; fermer(); abandonner(); return demarrer(); }
     var n = attente().length;
-    if (BRANCHE && session.planque) {
-      return ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2><p>Tu es entré·e avec le code de ta planque. " + esc(phraseAppareil()) +
+    if (BRANCHE && (session.planque || session.relie)) {
+      // I2 : un compte relié à une planque : jamais son code du Calendrier, on entre par sa planque
+      return ouvrirFeuille("<h2>" + esc(session.pseudo) + "</h2><p>" + (session.planque ? "Tu es entré·e avec le code de ta planque. "
+        : "Ton compte du Calendrier est relié à ta planque : tu entres avec le code de ta planque. ") + esc(phraseAppareil()) +
         (session.onglet ? " Ferme l'onglet ou touche « Me déconnecter » : ta planque et ton calendrier se ferment ici." : "") + "</p>" +
         (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
         '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a><button class="btn large" data-act="changer">Changer de calendrier</button>' +
@@ -691,9 +732,9 @@
         '<button class="btn large" data-act="effacer">Effacer mes données du Calendrier</button></div>' +
         '<p class="doux">« Effacer mes données du Calendrier » efface tes calendriers et tes résultats ici. Ta planque (avatar, crédits, hauts faits) reste : elle s\'efface dans ta planque.</p>', "Mon compte");
     }
-    ouvrirFeuille("<h2>" + esc(session.pseudo) + '</h2><p>Ton code :</p><div class="grand-code">' + esc(session.code) + '</div><p class="doux">Garde-le pour toi. Avec lui, tu reviens depuis n\'importe quel appareil.</p>' +
+    ouvrirFeuille("<h2>" + esc(session.pseudo) + '</h2><p>Ton code :</p><div class="grand-code">' + esc(codeAffichable() || "") + '</div><p class="doux">Garde-le pour toi. Avec lui, tu reviens depuis n\'importe quel appareil.</p>' +
       (n ? '<p class="message info">' + n + " résultat" + (n > 1 ? "s attendent" : " attend") + " encore sur ce téléphone, jusqu'au " + esc(jusquA(attente())) + ".</p>" : "") +
-      (BRANCHE ? (session.relie ? '<p class="doux">Ton code du Calendrier est relié à ta planque.</p>' : '<div class="pile"><button class="btn large" data-act="relier">Relier à ma planque</button></div>') : "") +
+      (BRANCHE ? '<div class="pile"><button class="btn large" data-act="relier">Relier à ma planque</button></div>' : "") +
       '<div class="pile"><button class="btn large" data-act="changer">Changer de calendrier</button><button class="btn large" data-act="pas-moi">Ce n\'est pas moi (quitter sur cet appareil)</button>' +
       '<button class="btn large" data-act="effacer">Effacer mes données</button></div>', "Mon compte");
   }
@@ -767,7 +808,7 @@
       if (mes.length && !window.confirm("Des résultats attendent encore sur ce téléphone. Quitter quand même ? Ils y restent jusqu'au " + jusquA(mes) +
         " : ils partiront si tu reviens avant sur ce téléphone avec ton code. Personne d'autre ne peut les envoyer.")) return;
       // T298 : « Me déconnecter » ferme les deux, la session du Calendrier et la planque ouverte sur l'appareil
-      var parPlanque = BRANCHE && session.planque, planqueOuverte = BRANCHE && !!CC.qui();
+      var parPlanque = BRANCHE && (session.planque || session.relie), planqueOuverte = BRANCHE && !!CC.qui();
       fermer(); CV.rpc("cv_deconnexion", { p_jeton: session.jeton }); effacerAppareil(true); noterRelier(false);
       if (parPlanque || planqueOuverte) { avatarFiche = null; return CC.quitter().then(function () { if (parPlanque) return demarrer(); ecranConnexion("Session fermée sur cet appareil (ta planque aussi). Pour revenir, tape ton code.", "info"); }); }
       return ecranConnexion("Session fermée sur cet appareil. Pour revenir, tape ton code.", "info");

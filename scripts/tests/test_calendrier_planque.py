@@ -394,12 +394,12 @@ def appareil(m, code_prof, cap):
     pk1.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
     pk1.locator("#code").fill(k["code_affiche"])
     pk1.get_by_role("button", name="Entrer").click()
-    pk1.locator(".grille").first.wait_for(timeout=15000)
-    s, l = stockage(pk1)
-    verifier(s and not l, "I. un ancien code relié, sans « C'est mon téléphone » : la session est dans l'onglet seulement")
+    pk1.get_by_text("Ce code du Calendrier est relié à une planque").wait_for(timeout=15000)
+    verifier(stockage(pk1) == [None, None] and k["code_affiche"] not in texte(pk1) and not pk1.locator(".grille").count(),
+             "I. (invariant I1) un ancien code relié tapé dans le Calendrier n'ouvre pas de session : « entre avec le code de ta planque »")
     pk2 = m.page(ctx, "calendrier/?c=" + code)
     pk2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
-    verifier("Karim" not in texte(pk2), "I. un autre onglet : rien de Karim (l'élève suivant·e ne joue pas pour sa planque)")
+    verifier("Karim" not in texte(pk2), "I. un autre onglet : rien de Karim")
     ctx.close()
 
 
