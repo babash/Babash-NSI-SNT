@@ -207,6 +207,9 @@ def bloc_code_souple(lignes, langage):
         debut, reste = indentation(l) if blanc else ('', l)
         code = colorer_ligne(reste, langage).replace('&nbsp;', ' ')
         code = re.sub(r'\((?![^<]*>)', '(<wbr>', code)   # hors des balises
+        # un commentaire court (« # liste 2 ») passe à la ligne d'un bloc, jamais coupé après le « # » (T290)
+        ouvre = re.escape(_span('commentaire', '\x00').split('\x00')[0])
+        code = re.sub(ouvre + r'([^<]{1,12})</span>', lambda m: m.group(0).replace(m.group(1), m.group(1).replace(' ', '&nbsp;')), code)
         corps.append(_ligne_souple(debut + code, blanc))
     return f'<div style="{STYLE_BLOC}">{"".join(corps)}</div>'
 

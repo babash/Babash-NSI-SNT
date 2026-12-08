@@ -2,9 +2,9 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "qcm-nsit-arbres-revision",
   "titre": "QCM Pronote : Arbres binaires et ABR (révision)",
-  "accroche": "20 questions à importer dans Pronote pour réviser les arbres binaires, les ABR et la récursivité avant le contrôle.",
-  "resume": "QCM de révision de 20 questions au format XML Moodle, à importer dans Pronote : vocabulaire et mesures, parcours, arbres binaires de recherche, fonctions récursives. 15 questions sur 20 portent leur arbre dessiné ; chaque option a son retour, sauf l'association ; tout se corrige seul.",
-  "presentation": "Un QCM de révision de 20 questions, à importer dans Pronote (format XML Moodle), sur ce que les élèves ont travaillé dans la séquence des arbres (cours-quizz, TD en cinq feuilles, fiches). 15 questions sur 20 portent leur arbre dessiné (en SVG dans le texte) ; dans trois questions, les options sont elles-mêmes des dessins. Chaque question affiche son objectif. Les réponses varient : choix unique, choix multiple, nombre à saisir, une lettre à taper, association, texte à trous. Chaque mauvaise réponse vient d'une erreur typique. Chaque option a son retour, et chaque valeur fausse typique d'un nombre ou d'une lettre aussi, sauf l'association (question 7), qui n'a aucun retour dans Pronote (ses retours sont en essai). Tout se corrige seul, sans intervention. Les réponses et les phrases des retours qui citent un chemin ou un compte sont calculées par exécution (Python 3.13).\nObjectifs : nommer les parties d'un arbre et le mesurer ; dérouler les parcours, une recherche et une insertion dans un ABR ; lire, compléter et corriger une fonction récursive sur un arbre.\n**Pour l'utiliser** : télécharger le fichier XML ; dans le client Pronote, clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML » ; ne pas mélanger les questions ; coller dans la consigne du devoir ce texte (il est aussi, plus court, en tête de la question 1) : « Où en es-tu sur les arbres ? Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité. Tu vérifies que tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé. 20 questions, 40 minutes environ : tu cliques, coches ou tapes une réponse. Garde un brouillon. Une erreur t'aide : lis le retour. » Si les questions sont mélangées, seule la consigne reste en premier. Moment conseillé : après le TD type bac, quelques jours avant le contrôle. Durée : 40 minutes environ (une version de 18 questions en 35 minutes est prête dans la source).",
+  "accroche": "18 questions à importer dans Pronote pour réviser les arbres binaires, les ABR et la récursivité avant le contrôle.",
+  "resume": "QCM de révision de 18 questions au format XML Moodle, à importer dans Pronote : vocabulaire et mesures, parcours, arbres binaires de recherche, fonctions récursives. 13 questions sur 18 portent leur arbre dessiné ; chaque option a son retour, sauf l'association ; tout se corrige seul.",
+  "presentation": "Un QCM de révision de 18 questions, à importer dans Pronote (format XML Moodle), sur ce que les élèves ont travaillé dans la séquence des arbres (cours-quizz, TD en cinq feuilles, fiches). 13 questions sur 18 portent leur arbre dessiné (en SVG dans le texte) ; dans deux questions, les options sont elles-mêmes des dessins. Chaque question affiche son objectif. Les réponses varient : choix unique, choix multiple, nombre à saisir, une lettre à taper, association, texte à trous. Chaque mauvaise réponse vient d'une erreur typique. Chaque option a son retour, et chaque valeur fausse typique d'un nombre ou d'une lettre aussi, sauf l'association (question 7), qui n'a aucun retour dans Pronote (ses retours sont en essai). Quand une réponse est presque juste, son retour dit d'abord ce qui est juste, puis pose une question sur le pas qui ne l'est pas, sans donner la réponse. Tout se corrige seul, sans intervention. Les réponses et les phrases des retours qui citent un chemin ou un compte sont calculées par exécution (Python 3.13).\nObjectifs : nommer les parties d'un arbre et le mesurer ; dérouler les parcours, une recherche et une insertion dans un ABR ; lire, compléter et corriger une fonction récursive sur un arbre.\n**Pour l'utiliser** : télécharger le fichier XML ; dans le client Pronote, clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML » ; ne pas mélanger les questions ; coller dans la consigne du devoir ce texte (il est aussi, plus court, en tête de la question 1) : « Où en es-tu sur les arbres ? Ce QCM révise les arbres, leurs parcours, les ABR et la récursivité. Tu vérifies que tu sais mesurer un arbre, le parcourir, y chercher et y insérer une clé. 18 questions, 35 minutes environ : tu cliques, coches ou tapes une réponse. Garde un brouillon. Une erreur t'aide : lis le retour. » Si les questions sont mélangées, seule la consigne reste en premier. Moment conseillé : après le TD type bac, quelques jours avant le contrôle. Durée : 35 minutes environ, lecture des retours comprise.",
   "objectif": "Réviser les arbres binaires, leurs parcours, les ABR et les fonctions récursives sur les arbres.",
   "enseignements": [
     "nsi"
@@ -54,7 +54,8 @@
     "récursivité"
   ],
   "donnees_eleves": {
-    "collecte": false
+    "collecte": false,
+    "detail": "Non : le fichier XML et ses deux aperçus n'envoient rien. Une fois le QCM importé, c'est Pronote qui enregistre les réponses des élèves, comme pour tout devoir ; l'enseignant·e y voit les résultats de ses classes."
   },
   "statut": "brouillon",
   "dates": {
@@ -64,6 +65,10 @@
     {
       "date": "2026-12-08",
       "texte": "Brouillon de l'Atelier des quiz (T282) : à relire par la ou le Critique puis le Gardien. Type « evaluation », comme les 16 autres QCM Pronote (le référentiel des types n'a pas de type « QCM Pronote »). Les arbres sont dessinés en SVG dans le texte (essais d'import de l'enseignant du 8/12) ; quatre dessins à comparer sont les options elles-mêmes. Le fichier complet a été donné à essayer sous le nom « Essai 20 » avant publication."
+    },
+    {
+      "date": "2026-12-08",
+      "texte": "Atelier des quiz (T290), décisions de l'enseignant du 8/12 : version publiée de 18 questions en 35 minutes (retirées : justifier qu'un arbre n'est pas un ABR, et construire un ABR par insertions ; le parcours préfixe reste une question à part entière) ; consignes au tutoiement, comme les TD ; retours des réponses presque justes qui disent d'abord ce qui est juste. Essai d'import complet : « Essai 23 »."
     }
   ],
   "documents": [

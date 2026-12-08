@@ -142,9 +142,11 @@ REGLAGES = {
     'code_souple': False,            # le code et les consoles passent à la ligne (retrait de suite) au lieu de sortir du cadre
     'consignes': 'tu',               # tu (« Écris un nombre. ») | impersonnel (« Écrire un nombre. », table de la source)
     'questions_retirees': [],        # une version plus courte du quiz (voir appliquer_variante, qcm_commun.py)
-    'pied_ia': False,                # « conçu avec l'aide de l'IA » au pied de l'aperçu et du corrigé       # la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit
-                                     # le thème de Pronote (lisible aussi en mode sombre)
+    'pied_ia': False,                # « conçu avec l'aide de l'IA » au pied de l'aperçu et du corrigé
+    'positions': '',                 # les lettres justes des choix uniques, imposées (T290) ; sinon tirées de l'identifiant
 }
+# objectif_couleur : la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit le thème de Pronote
+# (lisible aussi en mode sombre).
 # Résultats des essais d'import du 8/12 (enseignant) : retours par valeur et par choix affichés (essai 05) ;
 # type description retiré à l'import (06) ; <img> filtré (07) ; <info>, <idnumber> et <tags> ignorés (08).
 
@@ -347,11 +349,12 @@ def ecran_ouverture(quiz, court=False):
 def bloc_enseignant(quiz):
     """Les informations pour l'enseignant·e (description de la catégorie, commentaire en tête du fichier)."""
     e = quiz['enseignant']
-    types = {'qcu': 'choix unique', 'qcm': 'choix multiple', 'numerique': 'nombre à saisir',
-             'reponse_courte': 'réponse courte', 'appariement': 'association', 'trous': 'texte à trous à listes'}
+    types = {'qcu': ('choix unique', 'choix uniques'), 'qcm': ('choix multiple', 'choix multiples'),
+             'numerique': ('nombre à saisir', 'nombres à saisir'), 'reponse_courte': ('réponse courte', 'réponses courtes'),
+             'appariement': ('association', 'associations'), 'trous': ('texte à trous à listes', 'textes à trous à listes')}
     from collections import Counter
     c = Counter(q.get('type', 'qcu') for q in quiz['questions'])
-    detail = ', '.join(f'{n} {types[t]}' for t, n in c.items())
+    detail = ', '.join(f'{n} {types[t][n > 1]}' for t, n in c.most_common())
     morceaux = [f'<p><strong>{html.escape(quiz["titre"])}</strong>. {html.escape(NIVEAUX[quiz["niveau"]])}.</p>',
                 '<p>Notions : ' + html.escape(' ; '.join(e['notions_libelles'])) + '. Programme (2019) : '
                 + html.escape(' ; '.join(p.split(' : ', 1)[-1] for p in quiz['programme'])) + '.</p>',
@@ -369,6 +372,10 @@ def bloc_enseignant(quiz):
 
 def positions_du_quiz(quiz):
     n = sum(1 for q in quiz['questions'] if C.est_qcu(q))
+    impose = reglage(quiz, 'positions')
+    if impose:   # contrôlées comme les autres par verifier_qcm.py (équilibre, séries, période)
+        assert len(impose) == n and set(impose) <= set(C.LETTRES), f'{quiz["id"]} : positions {impose} pour {n} QCU'
+        return impose
     return C.positions_equilibrees(n, quiz['id'])
 
 

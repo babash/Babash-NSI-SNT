@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QCM Pronote : Arbres binaires et ABR (révision) : calcul de toutes les réponses, numérotées comme le QCM (q01 … q20).
+"""QCM Pronote : Arbres binaires et ABR (révision) : calcul de toutes les réponses, numérotées comme le QCM (q01 … q18).
 
 Usage, depuis la racine du dépôt :
   python3 -I qcm/sources/nsi-terminale/nsit-arbres-revision-calculs.py
@@ -280,54 +280,13 @@ def plus_proche_libre(a, v):
     return proche, cote, (n.gauche if cote == 'gauche' else n.droit) is None
 
 
-def construire_niveaux(cles):
-    """« On remplit niveau par niveau, dans l'ordre d'insertion » (sans comparer) : arbre complet en largeur."""
-    noeuds = [Noeud(c) for c in cles]
-    for i, n in enumerate(noeuds):
-        if 2 * i + 1 < len(noeuds):
-            n.gauche = noeuds[2 * i + 1]
-        if 2 * i + 2 < len(noeuds):
-            n.droit = noeuds[2 * i + 2]
+def construire_niveaux_complets(n):
+    """Un arbre de n nœuds rempli niveau par niveau (le plus bas possible)."""
+    noeuds = [Noeud(i) for i in range(n)]
+    for i, x in enumerate(noeuds):
+        x.gauche = noeuds[2 * i + 1] if 2 * i + 1 < n else None
+        x.droit = noeuds[2 * i + 2] if 2 * i + 2 < n else None
     return noeuds[0]
-
-
-def construire_racine_seule(cles):
-    """« On compare seulement à la racine » : chaque clé devient l'enfant de la dernière clé posée de son côté."""
-    racine = Noeud(cles[0])
-    dernier = {'g': racine, 'd': racine}
-    for c in cles[1:]:
-        cote = 'g' if c < racine.valeur else 'd'
-        n = Noeud(c)
-        p = dernier[cote]
-        if cote == 'g':
-            p.gauche = n
-        else:
-            p.droit = n
-        dernier[cote] = n
-    return racine
-
-
-def construire_inverse(cles, cle_fautive, niveau):
-    """Comme inserer, mais pour cle_fautive, la comparaison au niveau donné est inversée (erreur d'Inès)."""
-    abr = None
-    for c in cles:
-        if c != cle_fautive or abr is None:
-            abr = inserer(abr, c)
-            continue
-        n, i = abr, 0
-        while True:
-            gauche = c < n.valeur
-            if i == niveau:
-                gauche = not gauche
-            suivant = n.gauche if gauche else n.droit
-            if suivant is None:
-                if gauche:
-                    n.gauche = Noeud(c)
-                else:
-                    n.droit = Noeud(c)
-                break
-            n, i = suivant, i + 1
-    return abr
 
 
 def appels_rechercher(a, v):
@@ -375,7 +334,7 @@ def note(num, texte):
 
 
 
-# ==================================================================== le plan, numéroté comme le QCM (q01 … q20)
+# ==================================================================== le plan, numéroté comme le QCM (q01 … q18)
 # Pour chaque question : l'arbre, la bonne réponse et chaque distracteur (erreur programmée), calculés ;
 # puis AFFIRMATIONS[qid] : les phrases des retours qui affirment un chemin, un côté, un compte ou une valeur,
 # produites ici à partir du calcul. comparer_source() vérifie qu'elles sont, mot pour mot, dans les retours
@@ -387,6 +346,17 @@ def affirme(qid, *phrases):
     AFFIRMATIONS.setdefault(qid, []).extend(phrases)
 
 
+PRESQUE = []   # (qid, option de l'élève, options compatibles avec « ce qui est juste »)
+
+
+def ne_designe_pas(qid, eleve, options, compatible):
+    """Style du 8/12 : le retour d'une réponse presque juste dit ce qui est juste. Ce qui est dit juste ne doit pas
+    suffire à cocher la bonne case : en plus de l'option de l'élève, au moins deux options restent compatibles."""
+    autres = [o for o in options if o != eleve and compatible(o)]
+    verifier(len(autres) >= 2, f'{qid} : « ce qui est juste » dans le retour de {eleve} ne laisse que {autres}')
+    PRESQUE.append((qid, eleve, autres))
+
+
 def parent_seulement(a):
     """Le test faux : chaque enfant gauche plus petit, chaque enfant droit plus grand que son parent."""
     if a is None:
@@ -396,6 +366,10 @@ def parent_seulement(a):
     if a.droit is not None and a.droit.valeur <= a.valeur:
         return False
     return parent_seulement(a.gauche) and parent_seulement(a.droit)
+
+
+def tous_noeuds(a):
+    return [] if a is None else [a] + tous_noeuds(a.gauche) + tous_noeuds(a.droit)
 
 
 def noeud(a, v):
@@ -425,7 +399,9 @@ T01 = lire('J(H(L,Q(_,U)),W(V,_))')
 q01 = {'juste': taille(T01.gauche), "l'enfant gauche seul": 1, "tout l'arbre": taille(T01),
        'oublier la racine du sous-arbre': taille(T01.gauche) - 1}
 distincts('q01', q01.values())
-affirme('q01', f'H et tous ses descendants : {liste_fr(prefixe(T01.gauche))}')
+affirme('q01', f'H et tous ses descendants : {liste_fr(prefixe(T01.gauche))}',
+        f'Les nœuds placés sous {T01.gauche.valeur} sont bien comptés')
+verifier(q01['oublier la racine du sous-arbre'] == len(prefixe(T01.gauche)[1:]), 'q01 : 3 = les nœuds sous H')
 note('q01', f'arbre {ecrire(T01)} ; {q01}')
 
 # q02. La hauteur (QCU)
@@ -451,7 +427,9 @@ def branche_gauche_noeuds(a):
 
 
 affirme('q02', f'{" → ".join(map(str, plus_long_chemin(T02)))}, avec {hauteur(T02)} arêtes',
-        f'{" → ".join(map(str, branche_gauche_noeuds(T02)))}')
+        f'{" → ".join(map(str, branche_gauche_noeuds(T02)))} en a {len(branche_gauche_noeuds(T02)) - 1}')
+verifier(q02['compter les nœuds du chemin'] == len(plus_long_chemin(T02)), 'q02 : 4 = les nœuds du plus long chemin')
+verifier(q02['suivre la branche de gauche'] == len(branche_gauche_noeuds(T02)) - 1, 'q02 : 2 = les arêtes de la branche gauche')
 note('q02', f'arbre {ecrire(T02)} ; {q02}')
 
 # q03. Les feuilles (choix multiple)
@@ -472,6 +450,8 @@ distincts('q04', q04.values())
 affirme('q04', f'`a.gauche` est le nœud {T04.gauche.valeur}, et l\'enfant droit de {T04.gauche.valeur} est {T04.gauche.droit.valeur}',
         f'L est l\'enfant droit de {T04.valeur if False else T04.droit.valeur}')
 verifier(T04.droit.droit.valeur == 'L', 'q04 : L enfant droit de R')
+affirme('q04', f'`a.gauche` mène bien au nœud {T04.gauche.valeur}')
+verifier(T04.gauche.droit.gauche.valeur == 'S', 'q04 : S, deux pas justes (.gauche, .droit) puis un de trop')
 note('q04', f'arbre {ecrire(T04)} ; {q04}')
 
 # q05. Préfixe (QCU)
@@ -509,7 +489,8 @@ q08 = {'juste': hauteur(T08) + 1, 'convention du cours': hauteur(T08), 'la taill
        'ajouter 1 de trop': hauteur(T08) + 2}
 distincts('q08', q08.values())
 affirme('q08', f'{" → ".join(map(str, plus_long_chemin(T08)))}, a {hauteur(T08) + 1} nœuds',
-        f'on trouverait {hauteur(T08)}')
+        f'on trouverait {hauteur(T08)}', f'{hauteur(T08)} est juste avec la convention du cours')
+verifier(q08['convention du cours'] == len(plus_long_chemin(T08)) - 1, 'q08 : 3 = les arêtes du bon chemin')
 note('q08', f'arbre {ecrire(T08)} ; {q08}')
 
 # q09. Du code au dessin (QCU, options dessinées)
@@ -521,7 +502,12 @@ q09 = {'juste': ecrire(T09), "le None ignoré : l'enfant seul 3 à gauche": '4(2
        'gauche et droite inversées partout': '4(6(_,5),2(3,_))', "l'enfant écrit seul dessiné à droite": '4(2(_,3),6(_,5))'}
 distincts('q09', q09.values())
 verifier(T09.gauche.droit.valeur == 3 and T09.droit.gauche.valeur == 5, 'q09 : 3 à droite de 2, 5 à gauche de 6')
-affirme('q09', '3 est à droite de 2', '5 est à gauche de 6')
+affirme('q09', '3 est à droite de 2', '5 est à gauche de 6',
+        f'{T09.gauche.valeur} à gauche de {T09.valeur}, {T09.droit.valeur} à droite')
+racine_juste = lambda spec: (lire(spec).gauche.valeur, lire(spec).droit.valeur) == (T09.gauche.valeur, T09.droit.valeur)
+for faux in ("le None ignoré : l'enfant seul 3 à gauche", "l'enfant écrit seul dessiné à droite"):
+    verifier(racine_juste(q09[faux]), f'q09 : la racine et ses enfants sont bien placés dans « {faux} »')
+    ne_designe_pas('q09', q09[faux], list(q09.values()), racine_juste)
 note('q09', f'{code09} ; {q09}')
 
 # q10. Quels arbres sont des ABR (choix multiple, options dessinées)
@@ -530,96 +516,90 @@ r10 = [est_abr(lire(x)) for x in q10]
 verifier(r10 == [False, True, False, True], f'q10 : {r10}')
 verifier(parent_seulement(lire(q10[2])), 'q10 : l\'arbre 3 doit passer le test du parent seul')
 verifier(lire(q10[0]).gauche.valeur == 25, 'q10 : 25 à gauche de 20')
-affirme('q10', 'Regarde 25 : il est à gauche de 20', '22 est bien à droite de son parent 10, mais il est dans le sous-arbre gauche de 20')
+a3 = lire(q10[2])
+verifier(noeud(a3, 10).droit.valeur == 22 and noeud(a3, 22) in tous_noeuds(a3.gauche), 'q10 : 22 à droite de 10, sous 20 à gauche')
+affirme('q10', 'Regarde 25 : il est à gauche de 20', 'Chaque enfant y est bien placé par rapport à son parent',
+        '22 est bien à droite de son parent 10')
 note('q10', f'{dict(zip(q10, r10))}')
 
-# q11. Est-ce un ABR, et pourquoi (QCU) : énoncé neutre
-T11 = lire('15(8(3,17),20(_,26))')
-verifier(not est_abr(T11) and parent_seulement(T11), 'q11 : l\'erreur doit être cachée au parent')
-verifier(17 in infixe(T11.gauche) and 17 > T11.valeur, 'q11 : 17 dans le sous-arbre gauche de 15 et plus grand')
-contre = lire('20(10(5,15),30(25,_))')   # un ABR qui contredit chacune des règles fausses
-verifier(est_abr(contre), 'q11 : le contre-exemple doit être un ABR')
-verifier(contre.droit.droit is None and contre.droit.gauche is not None, 'q11 : « zéro ou deux enfants » est contredit')
-verifier(contre.valeur != min(infixe(contre)), 'q11 : « la racine porte la plus petite clé » est contredite')
-verifier(len(enfants(T11, 20)) == 1, 'q11 : 20 n\'a qu\'un enfant')
-affirme('q11', '17 est mal placé par rapport à son ancêtre 15')
-note('q11', f'arbre {ecrire(T11)} ; infixe {joindre(infixe(T11))} ; passe le test du parent seul : {parent_seulement(T11)}')
-
-# q12. Encadrer la hauteur (nombre)
+# q11. Encadrer la hauteur (nombre)
 import math  # noqa: E402
-n12 = 7
-q12 = {'juste': math.ceil(math.log2(n12 + 1)) - 1, 'compter les niveaux (nœuds)': math.ceil(math.log2(n12 + 1)),
-       'la plus grande hauteur (filiforme)': n12 - 1, 'le nombre de nœuds': n12, 'hauteur 1 (deux niveaux)': 1}
-q12_juste = q12['juste']
-distincts('q12', q12.values())
-verifier(2 ** (q12_juste + 1) - 1 >= n12 > 2 ** q12_juste - 1, 'q12 : encadrement de la hauteur')
-verifier(2 ** (1 + 1) - 1 < n12, 'q12 : avec une hauteur 1, 7 nœuds ne tiennent pas')
-affirme('q12', '1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2', f'avec {q12_juste} arêtes')
-note('q12', f'{n12} nœuds ; {q12}')
+n11 = 7
+q11 = {'juste': math.ceil(math.log2(n11 + 1)) - 1, 'compter les niveaux (nœuds)': math.ceil(math.log2(n11 + 1)),
+       'la plus grande hauteur (filiforme)': n11 - 1, 'le nombre de nœuds': n11, 'hauteur 1 (deux niveaux)': 1}
+q11_juste = q11['juste']
+distincts('q11', q11.values())
+verifier(2 ** (q11_juste + 1) - 1 >= n11 > 2 ** q11_juste - 1, 'q11 : encadrement de la hauteur')
+verifier(2 ** (1 + 1) - 1 < n11, 'q11 : avec une hauteur 1, 7 nœuds ne tiennent pas')
+bas11 = construire_niveaux_complets(n11)
+verifier(hauteur(bas11) == q11_juste and hauteur(bas11) + 1 == q11['compter les niveaux (nœuds)'],
+         'q11 : l\'arbre rempli niveau par niveau est le plus bas, et 3 compte ses niveaux')
+affirme('q11', '1 nœud à la profondeur 0, 2 à la profondeur 1, 4 à la profondeur 2', f'avec {q11_juste} arêtes')
+note('q11', f'{n11} nœuds ; {q11}')
 
-# q13. Place d'une clé insérée (QCU)
-A13 = construire([30, 14, 45, 9, 22, 38, 18, 26])
-v13 = 24
+# q12. Place d'une clé insérée (QCU)
+A12 = construire([30, 14, 45, 9, 22, 38, 18, 26])
+v12 = 24
 place = lambda pc: f'Enfant {pc[1]} de {pc[0]}'
-q13 = {'juste': place(place_insertion(A13, v13)), 'bon chemin, dernier côté inversé': place(place_insertion(A13, v13, 'dernier')),
-       'se tromper de côté à la racine': place(place_insertion(A13, v13, ('inverse', 0))),
-       'se tromper de côté à 14': place(place_insertion(A13, v13, ('inverse', 1)))}
-distincts('q13', q13.values())
-pas13 = []
-n = A13
+q12 = {'juste': place(place_insertion(A12, v12)), 'bon chemin, dernier côté inversé': place(place_insertion(A12, v12, 'dernier')),
+       'se tromper de côté à la racine': place(place_insertion(A12, v12, ('inverse', 0))),
+       'se tromper de côté à 14': place(place_insertion(A12, v12, ('inverse', 1)))}
+distincts('q12', q12.values())
+pas12 = []
+n = A12
 while n is not None:
-    cote = 'gauche' if v13 < n.valeur else 'droite'
-    pas13.append(f'{compare_mots(v13, n.valeur)} {n.valeur}, à {cote}')
-    n = n.gauche if v13 < n.valeur else n.droit
-affirme('q13', f'{v13} est ' + ' ; '.join(pas13) + ' : la place est libre')
-note('q13', f'ABR {ecrire(A13)} ; clé {v13} ; {q13}')
+    cote = 'gauche' if v12 < n.valeur else 'droite'
+    pas12.append(f'{compare_mots(v12, n.valeur)} {n.valeur}, à {cote}')
+    n = n.gauche if v12 < n.valeur else n.droit
+affirme('q12', f'{v12} est ' + ' ; '.join(pas12) + ' : la place est libre',
+        f'Le premier pas est juste : {v12} est {pas12[0]}', f'compare {v12} et {A12.gauche.valeur}')
+juste12, parent12 = place_insertion(A12, v12)[1], place_insertion(A12, v12)[0]
+verifier(place_insertion(A12, v12, 'dernier')[0] == parent12 and v12 < parent12,
+         'q12 : « droit de 26 » a le bon chemin jusqu\'au dernier nœud, et 24 y est la clé la plus petite')
+verifier(v12 < A12.valeur and v12 > A12.gauche.valeur, 'q12 : 24 à gauche de 30, puis la clé la plus grande face à 14')
+sous_gauche = {x.valeur for x in tous_noeuds(A12.gauche)}
+ne_designe_pas('q12', q12['se tromper de côté à 14'], list(q12.values()),
+               lambda o: int(o.split()[-1]) in sous_gauche)
+note('q12', f'ABR {ecrire(A12)} ; clé {v12} ; {q12}')
 
-# q14. Construire un ABR par insertions (QCU, options dessinées)
-C14 = [40, 25, 60, 30, 10, 50]
-q14 = {'juste': ecrire(construire(C14)), 'comparer seulement à la racine': ecrire(construire_racine_seule(C14)),
-       'se tromper de côté pour 50 sous 60': ecrire(construire_inverse(C14, 50, 1)),
-       'remplir niveau par niveau, sans comparer': ecrire(construire_niveaux(C14))}
-distincts('q14', q14.values())
-A14 = construire(C14)
-verifier(noeud(A14, 25).droit.valeur == 30 and noeud(A14, 25).gauche.valeur == 10 and noeud(A14, 60).gauche.valeur == 50,
-         'q14 : places de 30, 10, 50')
-mal = lire(q14['comparer seulement à la racine'])
-verifier(noeud(mal, 25).gauche.valeur == 30, 'q14 : dans l\'arbre « racine seule », 30 est à gauche de 25')
-affirme('q14', '30 est plus grand que 25, à droite de 25', '10 est plus petit que 25, à gauche',
-        '50 est plus petit que 60, à gauche de 60', 'Où va 30 en passant par 25')
-note('q14', f'clés {C14} ; {q14}')
-
-# q15. Compléter somme (QCU, code exécuté)
-arbre15 = 'Noeud(7, Noeud(2, None, Noeud(5)), Noeud(4))'
-options15 = {'juste': 'return a.valeur + g + d', 'recopier taille': 'return 1 + g + d',
+# q13. Compléter somme (QCU, code exécuté)
+arbre13 = 'Noeud(7, Noeud(2, None, Noeud(5)), Noeud(4))'
+options13 = {'juste': 'return a.valeur + g + d', 'recopier taille': 'return 1 + g + d',
              'oublier la racine': 'return g + d', 'recopier hauteur': 'return a.valeur + max(g, d)'}
-s15 = {}
-for k, ligne in list(options15.items()) + [('une ligne', None)]:
+s13 = {}
+for k, ligne in list(options13.items()) + [('une ligne', None)]:
     corps = (f'    g = somme(a.gauche)\n    d = somme(a.droit)\n    {ligne}' if ligne else
              '    return a.valeur + somme(a.gauche) + somme(a.droit)')
-    out, err = executer(f'def somme(a):\n    if a is None:\n        return 0\n{corps}\n\na = {arbre15}\nprint(somme(a))\n')
-    verifier(not err, f'q15 {k} : {err}')
-    s15[k] = out.strip()
-verifier(s15['une ligne'] == s15['juste'], 'q15 : l\'autre écriture, en une ligne, donne le même résultat')
-distincts('q15', [v for k, v in s15.items() if k != 'une ligne'])
-note('q15', f'arbre {arbre15} ; sorties {s15}')
+    out, err = executer(f'def somme(a):\n    if a is None:\n        return 0\n{corps}\n\na = {arbre13}\nprint(somme(a))\n')
+    verifier(not err, f'q13 {k} : {err}')
+    s13[k] = out.strip()
+verifier(s13['une ligne'] == s13['juste'], 'q13 : l\'autre écriture, en une ligne, donne le même résultat')
+distincts('q13', [v for k, v in s13.items() if k != 'une ligne'])
+for faux in ('recopier taille', 'oublier la racine'):
+    ne_designe_pas('q13', options13[faux], list(options13.values()), lambda o: o.endswith('g + d'))
+out, err = executer('def somme(a):\n    if a is None:\n        return 0\n    g = somme(a.gauche)\n'
+                    '    d = somme(a.droit)\n    return g + d\n\nprint(somme(Noeud(7)))\n')
+verifier(out.strip() == '0' and not err, 'q13 : return g + d renvoie 0 pour un seul nœud de valeur 7')
+note('q13', f'arbre {arbre13} ; sorties {s13}')
 
-# q16. Prévoir ce que renvoie f (QCU)
-T16 = lire('8(3(1,_),9(_,6(2,7)))')
-code16 = ('def f(a):\n    if a is None:\n        return 0\n    if a.gauche is None and a.droit is None:\n'
+# q14. Prévoir ce que renvoie f (QCU)
+T14 = lire('8(3(1,_),9(_,6(2,7)))')
+code14 = ('def f(a):\n    if a is None:\n        return 0\n    if a.gauche is None and a.droit is None:\n'
           '        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\n\n'
           'a = Noeud(8, Noeud(3, Noeud(1)), Noeud(9, None, Noeud(6, Noeud(2), Noeud(7))))\nprint(f(a))\n')
-out16, err16 = executer(code16)
-q16 = {'juste': nb_feuilles(T16), 'la taille': taille(T16), 'les nœuds qui ne sont pas des feuilles': nb_internes(T16),
-       'feuilles et nœuds à un seul enfant': nb_feuilles(T16) + len(noeuds_un_enfant(T16))}
-verifier(out16.strip() == str(q16['juste']) and not err16, f'q16 : {out16} {err16}')
-distincts('q16', q16.values())
-verifier(sorted(noeuds_un_enfant(T16)) == [3, 9], 'q16 : 3 et 9 n\'ont qu\'un enfant')
-affirme('q16', f'ici {liste_fr(feuilles(T16))}', '3 et 9 n\'ont qu\'un enfant')
-note('q16', f'sortie {out16.strip()} ; {q16}')
+out14, err14 = executer(code14)
+q14 = {'juste': nb_feuilles(T14), 'la taille': taille(T14), 'les nœuds qui ne sont pas des feuilles': nb_internes(T14),
+       'feuilles et nœuds à un seul enfant': nb_feuilles(T14) + len(noeuds_un_enfant(T14))}
+verifier(out14.strip() == str(q14['juste']) and not err14, f'q14 : {out14} {err14}')
+distincts('q14', q14.values())
+verifier(sorted(noeuds_un_enfant(T14)) == [3, 9], 'q14 : 3 et 9 n\'ont qu\'un enfant')
+verifier(q14['feuilles et nœuds à un seul enfant'] - len(noeuds_un_enfant(T14)) == q14['juste'],
+         'q14 : dans 5, chaque feuille compte bien pour 1')
+affirme('q14', f'ici {liste_fr(feuilles(T14))}', '3 et 9 n\'ont qu\'un enfant')
+note('q14', f'sortie {out14.strip()} ; {q14}')
 
-# q17. Lire une AttributeError (QCU) : message réel, et chaque option fausse est fausse
-code17 = 'def taille(a):\n    g = taille(a.gauche)\n    d = taille(a.droit)\n    return 1 + g + d\n\na = Noeud(5, Noeud(3))\nprint(taille(a))\n'
+# q15. Lire une AttributeError (QCU) : message réel, et chaque option fausse est fausse
+code15 = 'def taille(a):\n    g = taille(a.gauche)\n    d = taille(a.droit)\n    return 1 + g + d\n\na = Noeud(5, Noeud(3))\nprint(taille(a))\n'
 LANCEUR = PRELUDE + '''
 import traceback
 source = open('taille.py', encoding='utf-8').read()
@@ -630,54 +610,56 @@ except Exception as e:
 '''
 with tempfile.TemporaryDirectory() as dossier:
     with open(os.path.join(dossier, 'taille.py'), 'w', encoding='utf-8') as f:
-        f.write(code17)
+        f.write(code15)
     with open(os.path.join(dossier, 'lanceur.py'), 'w', encoding='utf-8') as f:
         f.write(LANCEUR)
-    message17 = subprocess.run([sys.executable, '-I', 'lanceur.py'], cwd=dossier, capture_output=True, text=True).stderr
-verifier(message17.strip().splitlines()[-1] == "AttributeError: 'NoneType' object has no attribute 'gauche'", 'q17 : message')
-verifier('line 7, in <module>' in message17.splitlines()[1], 'q17 : la ligne 7 est le premier appel, en haut du message')
-out, err = executer(code17.replace('Noeud(5, Noeud(3))', 'Noeud(5, Noeud(3), None)'))
-verifier('AttributeError' in err, 'q17 : avec None écrit, l\'erreur reste (l\'option est fausse)')
-out, err = executer(code17.replace('def taille(a):\n', 'def taille(a):\n    if a is None:\n        return 0\n'))
-verifier(out.strip() == '2' and not err, 'q17 : avec le test de l\'arbre vide, le programme marche (l\'option juste)')
-verifier('RecursionError' not in message17, 'q17 : ce n\'est pas une RecursionError')
-affirme('q17', 'La ligne 7 est le premier appel, en haut du message')
-note('q17', 'message réel (taille.py) :\n' + message17)
+    message15 = subprocess.run([sys.executable, '-I', 'lanceur.py'], cwd=dossier, capture_output=True, text=True).stderr
+verifier(message15.strip().splitlines()[-1] == "AttributeError: 'NoneType' object has no attribute 'gauche'", 'q15 : message')
+verifier('line 7, in <module>' in message15.splitlines()[1], 'q15 : la ligne 7 est le premier appel, en haut du message')
+out, err = executer(code15.replace('Noeud(5, Noeud(3))', 'Noeud(5, Noeud(3), None)'))
+verifier('AttributeError' in err, 'q15 : avec None écrit, l\'erreur reste (l\'option est fausse)')
+out, err = executer(code15.replace('def taille(a):\n', 'def taille(a):\n    if a is None:\n        return 0\n'))
+verifier(out.strip() == '2' and not err, 'q15 : avec le test de l\'arbre vide, le programme marche (l\'option juste)')
+verifier('RecursionError' not in message15, 'q15 : ce n\'est pas une RecursionError')
+affirme('q15', 'La ligne 7 est le premier appel, en haut du message')
+note('q15', 'message réel (taille.py) :\n' + message15)
 
-# q18. Compter les appels de rechercher (nombre) : un autre ABR que q13, clé absente cherchée à droite
-C18 = [50, 30, 70, 20, 60, 80, 75, 90]
-A18 = construire(C18)
-v18 = 72
-q18 = {'juste': appels_rechercher(A18, v18), "oublier l'appel sur l'arbre vide": appels_rechercher(A18, v18) - 1,
-       'le nombre de nœuds': taille(A18), 'comme taille, arbres vides compris': 2 * taille(A18) + 1}
-distincts('q18', q18.values())
-ch18 = chemin_recherche(A18, v18)
-dernier = noeud(A18, ch18[-1])
-cote18 = 'gauche' if v18 < dernier.valeur else 'droite'
-verifier((dernier.gauche if cote18 == 'gauche' else dernier.droit) is None, 'q18 : l\'arbre vide de la fin')
-affirme('q18', f'{", ".join(map(str, ch18))}, puis l\'arbre vide à {cote18} de {dernier.valeur} '
-               f'({v18} est {compare_mots(v18, dernier.valeur)} {dernier.valeur})',
-        f'{taille(A18)}, c\'est le nombre de nœuds', f'la recherche s\'arrête-t-elle sur {dernier.valeur}')
-verifier(ecrire(A18) != ecrire(A13) and ecrire(A18).replace('_', '') != '', 'q18 : un autre arbre que q13')
-note('q18', f'ABR {ecrire(A18)} ; chemin {ch18} ; {q18}')
+# q16. Compter les appels de rechercher (nombre) : un autre ABR que q12, clé absente cherchée à droite
+C16 = [50, 30, 70, 20, 60, 80, 75, 90]
+A16 = construire(C16)
+v16 = 72
+q16 = {'juste': appels_rechercher(A16, v16), "oublier l'appel sur l'arbre vide": appels_rechercher(A16, v16) - 1,
+       'le nombre de nœuds': taille(A16), 'comme taille, arbres vides compris': 2 * taille(A16) + 1}
+distincts('q16', q16.values())
+ch16 = chemin_recherche(A16, v16)
+dernier = noeud(A16, ch16[-1])
+cote16 = 'gauche' if v16 < dernier.valeur else 'droite'
+verifier((dernier.gauche if cote16 == 'gauche' else dernier.droit) is None, 'q16 : l\'arbre vide de la fin')
+affirme('q16', f'{", ".join(map(str, ch16))}, puis l\'arbre vide à {cote16} de {dernier.valeur} '
+               f'({v16} est {compare_mots(v16, dernier.valeur)} {dernier.valeur})',
+        f'{taille(A16)}, c\'est le nombre de nœuds', f'arrivée sur {dernier.valeur}')
+verifier(q16["oublier l'appel sur l'arbre vide"] == len(ch16), 'q16 : 4 = un appel par nœud visité')
+verifier(ecrire(A16) != ecrire(A12) and ecrire(A16).replace('_', '') != '', 'q16 : un autre arbre que q12')
+note('q16', f'ABR {ecrire(A16)} ; chemin {ch16} ; {q16}')
 
-# q19. Les horaires de la barge (nombre) : 8 horaires d'un matin, de 06:00 à 09:30, toutes les 30 minutes
-H19 = [f'{h:02d}:{m:02d}' for h in range(6, 10) for m in (0, 30)]
-verifier(len(H19) == 8 and H19[0] == '06:00' and H19[-1] == '09:30', 'q19 : 8 horaires de 06:00 à 09:30')
-A19 = construire(H19)
-pire19 = max(len(chemin_recherche(A19, h)) for h in H19 + ['05:00', '10:00'])
-eq19 = construire(['07:30', '06:30', '08:30', '06:00', '07:00', '08:00', '09:00', '09:30'])
-q19 = {'juste': pire19, 'la hauteur en arêtes': hauteur(A19), "croire l'ABR équilibré": hauteur(eq19) + 1,
-       'le meilleur cas': 1, "compter l'appel sur l'arbre vide": appels_rechercher(A19, '10:00')}
-distincts('q19', q19.values())
-verifier(hauteur(A19) == 7 and pire19 == 8 and q19["compter l'appel sur l'arbre vide"] == 9, 'q19 : 8 clés, hauteur 7, 9 appels')
-affirme('q19', 'une branche de 8 nœuds', '7, c\'est la hauteur de cet arbre')
-note('q19', f'{q19}')
+# q17. Les horaires de la barge (nombre) : 8 horaires d'un matin, de 06:00 à 09:30, toutes les 30 minutes
+H17 = [f'{h:02d}:{m:02d}' for h in range(6, 10) for m in (0, 30)]
+verifier(len(H17) == 8 and H17[0] == '06:00' and H17[-1] == '09:30', 'q17 : 8 horaires de 06:00 à 09:30')
+A17 = construire(H17)
+pire17 = max(len(chemin_recherche(A17, h)) for h in H17 + ['05:00', '10:00'])
+eq17 = construire(['07:30', '06:30', '08:30', '06:00', '07:00', '08:00', '09:00', '09:30'])
+q17 = {'juste': pire17, 'la hauteur en arêtes': hauteur(A17), "croire l'ABR équilibré": hauteur(eq17) + 1,
+       'le meilleur cas': 1, "compter l'appel sur l'arbre vide": appels_rechercher(A17, '10:00')}
+distincts('q17', q17.values())
+verifier(hauteur(A17) == 7 and pire17 == 8 and q17["compter l'appel sur l'arbre vide"] == 9, 'q17 : 8 clés, hauteur 7, 9 appels')
+affirme('q17', 'une branche de 8 nœuds', f'{hauteur(A17)}, c\'est sa hauteur, en arêtes')
+verifier(q17["compter l'appel sur l'arbre vide"] == pire17 + 1, 'q17 : 9 = le pire chemin, plus l\'appel sur l\'arbre vide')
+note('q17', f'{q17}')
 
-# q20. Compléter inserer (texte à trous) : les 16 combinaisons exécutées
+# q18. Compléter inserer (texte à trous) : les 16 combinaisons exécutées
 choix1 = ['Noeud(v)', 'None', 'a', 'v']
 choix2 = ['inserer(a.gauche, v)', 'Noeud(v)', 'inserer(a, v)', 'a.gauche']
-res20 = {}
+res18 = {}
 for c1 in choix1:
     for c2 in choix2:
         prog = (f'def inserer(a, v):\n    if a is None:\n        return {c1}\n    if v < a.valeur:\n        a.gauche = {c2}\n'
@@ -685,11 +667,11 @@ for c1 in choix1:
                 '        return []\n    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)\n\nabr = None\n'
                 'for v in [12, 5, 18, 2, 9, 15]:\n    abr = inserer(abr, v)\nprint(infixe(abr))\n')
         out, err = executer(prog)
-        res20[(c1, c2)] = out.strip() if not err else err.strip().splitlines()[-1]
-justes20 = [k for k, v in res20.items() if v == '[2, 5, 9, 12, 15, 18]']
-verifier(justes20 == [('Noeud(v)', 'inserer(a.gauche, v)')], f'q20 : combinaisons justes {justes20}')
-verifier('RecursionError' in res20[('Noeud(v)', 'inserer(a, v)')], 'q20 : inserer(a, v) ne s\'arrête pas')
-note('q20', 'combinaison juste : ' + repr(justes20))
+        res18[(c1, c2)] = out.strip() if not err else err.strip().splitlines()[-1]
+justes18 = [k for k, v in res18.items() if v == '[2, 5, 9, 12, 15, 18]']
+verifier(justes18 == [('Noeud(v)', 'inserer(a.gauche, v)')], f'q18 : combinaisons justes {justes18}')
+verifier('RecursionError' in res18[('Noeud(v)', 'inserer(a, v)')], 'q18 : inserer(a, v) ne s\'arrête pas')
+note('q18', 'combinaison juste : ' + repr(justes18))
 
 
 # ==================================================================== la source est-elle conforme au calcul ?
@@ -755,16 +737,13 @@ def comparer_source(chemin):
     if 'q10' in Q:
         d = Q['q10']['dessins_qcm']
         verifier([x['spec'] for x in d] == q10 and [bool(x.get('juste')) for x in d] == r10, 'q10 : dessins ou justes')
-    if 'q11' in Q:
-        verifier(Q['q11']['arbre'] == ecrire(T11), 'q11 : arbre')
-    nombre('q12', list(q12.values()))
-    meme('q13', list(q13.values()), ecrire(A13))
-    dessins('q14', list(q14.values()))
-    if 'q15' in Q:
-        meme('q15', list(options15.values()))
-    meme('q16', list(q16.values()), ecrire(T16))
-    nombre('q18', list(q18.values()), ecrire(A18))
-    nombre('q19', list(q19.values()))
+    nombre('q11', list(q11.values()))
+    meme('q12', list(q12.values()), ecrire(A12))
+    if 'q13' in Q:
+        meme('q13', list(options13.values()))
+    meme('q14', list(q14.values()), ecrire(T14))
+    nombre('q16', list(q16.values()), ecrire(A16))
+    nombre('q17', list(q17.values()))
     # Règle 5 (T287) : deux questions ne réutilisent pas la même forme d'arbre.
     formes = {}
     for q in quiz['questions']:
@@ -800,6 +779,10 @@ if __name__ == '__main__':
     print(f'Python {sys.version.split()[0]}')
     for num, texte in PLAN:
         print(f'{num}  {texte}')
+    if PRESQUE:
+        print('\nRetours presque justes : options encore compatibles avec « ce qui est juste » (2 au moins) :')
+        for qid, eleve, autres in PRESQUE:
+            print(f'  {qid} : {eleve} -> {autres}')
     if VERIFIEES:
         print('\nAffirmations des retours vérifiées (règle 3) :')
         for qid, p in VERIFIEES:
