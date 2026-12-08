@@ -10,24 +10,27 @@ begin;
 --  ne revient pas.
 --
 --  Ce qui est perdu (le jeu tourne dans la base unique depuis le 19/11, et
---  rien de ce qui suit n'y sert plus) :
---   - les salles de l'ancien jeu, leurs joueurs (pseudos), leurs programmes
---     de tortues, leurs scores et leurs secrets de pilotage ;
---   - l'ancien Panthéon (ses tortues, pseudos et codes Panthéon) : décision
---     de l'enseignant du 19/11, « On repart avec un panthéon de 0 » ; le
---     Panthéon de la base unique est parti de zéro ;
+--  rien de ce qui suit n'y sert plus). Nombres lus le 8/12 par count(*),
+--  sans aucune valeur :
+--   - les salles de l'ancien jeu (7 salles), leurs joueur·euse·s (70, des
+--     pseudos), leurs programmes de tortues (67), leurs scores (110) et
+--     leurs secrets de pilotage ;
+--   - l'ancien Panthéon (4 entrées : tortues, pseudos et codes Panthéon) :
+--     décision de l'enseignant du 19/11, « On repart avec un panthéon de 0 » ;
+--     le Panthéon de la base unique est parti de zéro ;
 --   - les anciens compteurs de l'accueil : ils ont été recopiés dans la base
 --     unique le 19/11 (4 lignes, lagon.compteurs) ; ceux de l'ancien projet
---     ne servent plus ;
---   - l'ancien mot de passe de l'administration du Panthéon (admin_secret).
---  Le bilan affiché à la fin donne les nombres de lignes retirées.
+--     ne servent plus.
+--  Aucun mot de passe n'est perdu : la table admin_secret est vide (0 ligne),
+--  l'ancien projet n'a jamais eu de mot de passe d'administration.
+--  Le bilan affiché à la fin donne les nombres de lignes retirées le jour du
+--  collage.
 --
 --  Ce que ce fichier retire, dans le schéma public de l'ancien projet :
 --   - les 9 tables de l'ancien Lagon Arena (salles, salles_secret, joueurs,
 --     joueurs_secret, tortues, scores, compteurs, pantheon, admin_secret),
 --     avec leurs index, leurs contraintes, leurs règles d'accès (RLS), leurs
---     droits, leur place dans la publication du temps réel et la séquence
---     du Panthéon ;
+--     droits et la séquence du Panthéon ;
 --   - ses fonctions : toutes celles qui portent l'un des 32 noms de l'ancien
 --     jeu (liste plus bas), quelle que soit leur signature.
 --  Celles qui existent seulement : une table ou une fonction déjà retirée est

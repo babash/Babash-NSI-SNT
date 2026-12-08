@@ -9,9 +9,11 @@ begin;
 --  (décision de l'enseignant du 8/12), à un moment sans élève connecté·e.
 -- =============================================================================
 --  IRRÉVERSIBLE. L'offre gratuite n'a aucune sauvegarde : ce qui est effacé
---  ne revient pas. Écrit pour la base du 8/12/2026 ; si une migration passe
---  d'ici le collage, il s'arrête sans rien faire (voir plus bas), et il faut
---  le revoir.
+--  ne revient pas. Écrit pour la base du 8/12/2026 ; si une migration qui
+--  ajoute, déplace ou retire une table d'application passe d'ici le collage,
+--  il s'arrête sans rien faire (voir plus bas), et il faut le revoir. Une
+--  migration qui ne touche pas aux tables (ajout au catalogue, colonne,
+--  fonction) ne l'arrête pas.
 --
 --  Ce qui est effacé : tous les comptes d'élèves et d'enseignant·e·s, et tout
 --  ce qui en dépend, dans toutes les applications sauf Hello GO. Lu le 8/12
@@ -33,9 +35,11 @@ begin;
 --  Ce qui est gardé : les référentiels et ce qui n'est pas un compte (liste
 --  complète plus bas, avec la raison de chaque table) : le catalogue de
 --  l'avatar, les hauts faits, les mots des codes, les barèmes, les
---  applications, le sel secret, le mot de passe d'administration du Panthéon
---  de Lagon Arena (un réglage), les réponses du questionnaire de SNT 1er jour
---  (exception décidée par l'enseignant le 8/12).
+--  applications, le sel secret, la table du mot de passe d'administration du
+--  Panthéon de Lagon Arena (lagon.pantheon_admin, un réglage : elle est vide
+--  le 8/12, aucun mot de passe n'est choisi ; on en choisit un, le jour venu,
+--  par select lagon.definir_mot_de_passe_admin('…');), les réponses du
+--  questionnaire de SNT 1er jour (exception décidée par l'enseignant le 8/12).
 --  Hello GO (schéma grand_oral, fonctions go_) : rien n'est touché ; le
 --  fichier le vérifie (lignes et définitions identiques avant et après).
 --

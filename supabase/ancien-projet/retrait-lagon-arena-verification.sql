@@ -35,7 +35,7 @@ r(controle, attendu, trouve) as (
   union all select 'Guilde : objets (tables, séquences, fonctions) [à comparer au bilan]', 'à comparer',
          ((select count(*) from pg_class c where c.relnamespace = 'public'::regnamespace and c.relname like 'guilde\_%' and c.relkind <> 'i')
           + (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'guilde\_%'))::text
-  union all select 'Guilde : fonctions appelables par anon [à comparer : 4 attendues]', 'à comparer',
+  union all select 'Guilde : fonctions appelables par anon [à comparer : 3 attendues]', 'à comparer',
          (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'guilde\_%'
             and has_function_privilege('anon', p.oid, 'execute'))::text
   union all select 'Guilde : lignes de guilde_progression [à comparer au bilan]', 'à comparer',
