@@ -251,6 +251,22 @@ donnent 7,0:1 et 13,0:1 ; on le regarde sur la capture.
 
 Le retour de la planque vers une application (`eleve/?retour=…`, T281) se contrôle comme une redirection commandée par l'adresse : `scripts/tests/test_retour_planque.py` (en démonstration, et en ligne avec une API imitée par des réponses inventées ; 290 vérifications avec `--avant` depuis T288, dont tous les états de la planque avec `?retour=` et un guet, `GUET_CADRE_VIDE`, qui compte à chaque image affichée tout bandeau visible et vide : il doit rester à 0), puis des valeurs hostiles en plus, jouées par `CompteCommun.adresseDeRetour` dans la page ; la vraie fonction peut aussi s'extraire de `assets/compte-commun.js` (de `var APPLICATIONS_RELIEES` à `lienPlanque`) et se jouer dans Node, qui lit les adresses comme le navigateur (T285 : 145 valeurs hostiles, toutes refusées : schémas `javascript:`, `data:`, `vbscript:` sous toutes leurs formes, hôtes déguisés, `@`, ports, barres et points encodés, Unicode qui se normalise en `/` ou `.`, noms de domaine internationalisés, clés personnelles). Une valeur acceptée doit rester sous l'adresse de l'application une fois lue par le navigateur ; une clé encodée (`?%63ode=`) est refusée aussi depuis T288 (suite S6 : les clés interdites sont cherchées une fois décodées par `URLSearchParams`, sans espaces autour, en minuscules, sans `[]` final). T289 en a essayé 2 430 formes (les neuf noms, encodés en tout ou en partie, en majuscules, avec une espace, `+`, une tabulation, un saut de ligne, une espace insécable, `[]` ou une marque d'ordre des octets, avec ou sans valeur, dans la requête et dans le fragment) : toutes refusées, dans Node comme dans Chromium ; et, sur 2 612 valeurs, aucune n'est acceptée de plus que par la fonction d'avant (aucun contrôle relâché). Restent permises, sans effet, les clés qu'une page ne lit pas comme interdites (`?xcode=`, `?code.=`, `?code%3D1`, `?x=1;code=2`, `#/route?%63ode=1`). On vérifie aussi que la seule trace de l'adresse dans la page est l'attribut `href` du bouton, et que la requête vers l'application, Referer compris, ne porte ni code, ni pseudo, ni jeton.
 
+Un QCM Pronote (`qcm/`, depuis le 8 décembre 2026, T293) se contrôle d'abord avec les outils de son dossier :
+- `qcm/outils/construire_qcm.py` : la reconstruction ne change aucun fichier, et les QCM déjà publiés restent identiques à l'octet près, sauf un changement voulu de leurs pages, comparé ligne à ligne ;
+- `qcm/outils/verifier_qcm.py` : 0 erreur ;
+- le script de calcul du quiz (`qcm/sources/<niveau>/<id>-calculs.py --source …`) : « Tout est cohérent » ;
+- `qcm/outils/essais_a_l_envers.py` : 0 essai raté.
+
+Le Gardien recalcule ensuite, par son propre code, chaque réponse et chaque fait des retours (chemins, côtés, comptes), et reconstruit les dessins depuis la géométrie des SVG.
+
+Il relit chaque retour d'une valeur fausse qui a plusieurs causes. La règle R1 veut qu'il ne dise « c'est juste » que si c'est vrai pour toutes ces causes. Il énumère lui-même ces causes, car le script ne voit que celles qu'on lui a données : la marque `retour_toutes_causes`, l'empreinte du texte relu, est une attestation, pas une preuve.
+
+Il compare la structure du XML (balises, attributs, formes HTML) à celle des fichiers que l'enseignant a importés (`qcm/essais/`, et le tableau « Ce qui passe dans Pronote » de `qcm/LISEZMOI.md`) :
+- toute forme que le fichier est le premier à contenir est un risque d'import, à dire avant la publication ;
+- un fichier d'essai qui ne diffère du fichier publié que par des textes garde l'import valable.
+
+Enfin, il regarde l'aperçu et le corrigé à 320, 768 et 1440 px, en clair et en obscur : rien ne déborde, et leurs liens sont à 7:1 au moins sur les fonds clairs (`#0a4f96` depuis le 8 décembre 2026).
+
 Les tests de non-régression du Gardien se lancent d'un coup :
 `python3 -I .github/gardien/tests/lancer.py --ref origin/<branche>`. Ils vérifient notamment que
 la validation des données détecte toujours les fautes graves, applique les règles 19 et 20 et

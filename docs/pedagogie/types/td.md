@@ -36,7 +36,7 @@ La correction se fait **dans le navigateur**. Rien n'est envoyé ailleurs : pas 
 |---|---|
 | **Des exercices variés et gradués** : traduire du code en français, trouver l'erreur, compléter, suivre un programme pas à pas, écrire | Lire avant d'écrire ; une première réussite rapide |
 | **Un cours-TD** (l'auteur, 1er décembre 2026 : « Les feuilles de TD doivent contenir des rappels de cours : ce sont des cours-TD (sauf celles type bac) ») : « À retenir » en tête, puis un exemple résolu avant chaque exercice | Le dosage des TD des arbres binaires, validé par l'auteur le 1er décembre 2026, est le modèle |
-| **Des consignes impersonnelles**, comme au bac ; le tutoiement dans la page en ligne | [Le ton](../regles-universelles.md#22-le-ton--consignes-impersonnelles-tutoiement-ailleurs) |
+| **Des consignes au tutoiement** (« Écris », « Complète », « Dessine »), sur papier comme dans la page en ligne ; un énoncé de bac repris garde ses mots | [Le ton](../regles-universelles.md#22-le-ton--le-tutoiement-sauf-dans-un-contrôle-ou-un-sujet-de-bac) |
 | **Un tronc commun, fini par tous, puis « Pour aller plus loin »** (l'auteur, 1er décembre 2026 : un tronc de 35 à 40 minutes ; cible donnée par délégation : 30 minutes pour un·e élève moyen·ne, 45 au plus pour un·e élève fragile) | La classe est hétérogène |
 | **Des coups de pouce gradués**, offerts après un premier essai, puis la correction après deux essais faux, ou une fois les coups de pouce lus (l'échelle d'aide, depuis le 1er décembre 2026) | On aide sans donner la solution ; on essaie d'abord |
 | **En terminale, le format du bac** | [Les exercices de bac](exercices-de-bac.md) |

@@ -99,8 +99,11 @@ qcm/                        les QCM Pronote (qcm/LISEZMOI.md) : par niveau (snt/
                             nsi-terminale/), le fichier XML Moodle à importer dans Pronote, l'aperçu
                             élève et le corrigé enseignant·e de chaque quiz, liés depuis sa fiche de la
                             bibliothèque (pas depuis les onglets) ;
-                            sources/ (les sources JSON, d'où tout est construit) et outils/
-                            (construire_qcm.py, verifier_qcm.py)
+                            sources/ (les sources JSON, d'où tout est construit, et le script
+                            de calcul d'un quiz, <id>-calculs.py) et outils/ (construire_qcm.py,
+                            verifier_qcm.py, essais_a_l_envers.py, et les dessins des arbres :
+                            dessiner_arbres_qcm.py, qcm_dessins.py) ; essais/ (les fichiers
+                            d'essai d'import dans Pronote, un par chose essayée)
 donnees/                    les fiches et les référentiels de la bibliothèque (BIBLIOTHEQUE.md) ;
                             ses fichiers bibliotheque*.json sont construits à la publication
   annales/                  l'inventaire des sujets du bac de NSI, mis à jour chaque 1er janvier et

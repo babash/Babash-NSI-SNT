@@ -106,14 +106,17 @@ publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 ```
 donnees/
   README.md                     le format en détail, pour l'enseignant et pour les agents
-  ressources/<id>.json          une fiche par ressource : 237 fiches (238 créées, dont une retirée le
+  ressources/<id>.json          une fiche par ressource : 238 fiches (239 créées, dont une retirée le
                                 1er décembre 2026 à la demande de l'enseignant : « Sujets du bac 2023
                                 en LaTeX (eval-nsi) », dont l'adresse ne répondait plus ; créée le
                                 même jour, ZType, le jeu de frappe au clavier, exception de mise en
-                                avant en seconde, pas encore dans l'onglet SNT ; la dernière créée,
-                                le 2 décembre 2026, est l'escape game de première « Le Margouillat
-                                a parlé » (dépôt escape-nsi), que l'enseignant a voulu dans la
-                                bibliothèque seulement).
+                                avant en seconde, pas encore dans l'onglet SNT ; le 2 décembre 2026,
+                                l'escape game de première « Le Margouillat a parlé » (dépôt
+                                escape-nsi), que l'enseignant a voulu dans la bibliothèque
+                                seulement ; la dernière créée, le 8 décembre 2026, est le QCM
+                                Pronote « Arbres binaires et ABR (révision) », dans la bibliothèque
+                                seulement, au type « Évaluation » des 16 autres QCM en attendant
+                                un type « QCM Pronote »).
                                 Les 174 premières : 82 pour les 90 entrées des
                                 listes (une ressource placée dans deux rubriques n'a qu'une fiche),
                                 8 pour des fichiers récupérés des conversations de l'enseignant,

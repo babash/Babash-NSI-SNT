@@ -12,7 +12,7 @@
 
 ## Comment s'en servir en classe
 
-1. **Importe le fichier dans Pronote** : le quiz est au format XML Moodle, celui que Pronote lit.
+1. **Importe le fichier dans Pronote** : le quiz est au format XML Moodle, celui que Pronote lit. Dans le client Pronote : clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML ». Le mode d'emploi complet est dans [qcm/LISEZMOI.md](../../../qcm/LISEZMOI.md).
 2. **En rituel de début de séance.** En SNT, l'auteur commence par un quiz noté d'une vingtaine de minutes ; en NSI, le quiz ouvre le temps de lancement.
 3. **À la maison**, en entraînement : c'est un des engagements que l'élève peut choisir en fin de séance.
 4. **Reviens sur les erreurs les plus choisies** : elles disent ce qu'il faut reprendre.
@@ -37,7 +37,11 @@ Une note de cadrage décrit le quiz : ses objectifs d'apprentissage, son découp
 | **Des contextes d'aujourd'hui et de Mayotte**, sans cliché ; des illustrations dessinées dans le fichier (SVG) | [Règles universelles](../regles-universelles.md#25-des-exemples-connus-à-mayotte-sans-cliché) |
 | **Un français sans anglicisme** ; le terme technique anglais est expliqué | Le français est une langue seconde pour beaucoup |
 | **Aucune question de genre**, aucune étiquette ni norme de genre | Décision de l'auteur du 20 novembre 2026 |
-| **Des énoncés impersonnels, des feedbacks au tutoiement** | [Le ton](../regles-universelles.md#22-le-ton--consignes-impersonnelles-tutoiement-ailleurs) |
+| **Des consignes et des retours au tutoiement**, comme dans les TD (« Écris un nombre. », « Coche toutes les bonnes réponses, et seulement elles. ») | Décision de l'auteur du 8 décembre 2026 ; [Le ton](../regles-universelles.md#22-le-ton--le-tutoiement-sauf-dans-un-contrôle-ou-un-sujet-de-bac) |
+| **Un texte d'ouverture adressé à l'élève** : à quoi sert le QCM, ses notions, le nombre de questions et la durée, comment on répond, un mot de mise en confiance, sans aucune réponse ; en tête de la question 1 (40 mots au plus) et dans la consigne du devoir (60 mots au plus) | Décision de l'auteur du 8 décembre 2026 ; Pronote retire l'écran sans question |
+| **Tout se corrige seul**, sans intervention de l'enseignant·e : chaque type de question est noté par Pronote | Décision de l'auteur du 8 décembre 2026 |
+| **Le retour d'une réponse presque juste dit d'abord ce qui est juste, puis pose une question** sur le seul pas fautif, sans donner la réponse ; il ne dit « c'est juste » que si c'est vrai pour toutes les causes possibles de l'erreur | Décision de l'auteur du 8 décembre 2026, et règle du chef d'orchestre du même jour, par délégation |
+| **Une durée annoncée tenable** : le temps d'un·e élève moyen·ne, calculé question par question, multiplié par 1,5, plus la lecture des retours (le QCM de révision des arbres : 18 questions, 35 minutes, au choix de l'auteur le 8 décembre 2026) | L'auteur, 8 décembre 2026 : « Compte que mes élèves sont 1,5 fois plus lents que ce que tu penses » |
 
 ### La bonne réponse ne se devine pas
 
@@ -49,6 +53,7 @@ Une note de cadrage décrit le quiz : ses objectifs d'apprentissage, son découp
 - Le **format XML Moodle** de Pronote, avec **toutes les balises obligatoires** de chaque type de question. Leur oubli est la première cause d'échec à l'import.
 - Les **caractères spéciaux** sont gérés.
 - Le **code est coloré**, de la même façon dans tout le quiz, et reste lisible sur un écran peu contrasté.
+- **Seulement des formes que Pronote accepte** : celles de ses propres exports, et celles que les essais de l'auteur ont vues passer le 8 décembre 2026 (des arbres en SVG dans l'énoncé ou à la place des options, des retours par valeur fausse et par choix de liste ; le QCM des arbres entier s'importe). Un dessin dans un retour fait échouer l'import, et une seule forme refusée peut faire disparaître tout le QCM, sans message. Le tableau à jour est dans [qcm/LISEZMOI.md](../../../qcm/LISEZMOI.md), à « Ce qui passe dans Pronote ».
 
 ### Avant de livrer, et après
 
@@ -57,8 +62,8 @@ Une note de cadrage décrit le quiz : ses objectifs d'apprentissage, son découp
 
 ## Un exemple du site
 
-Aucun quiz Pronote n'est encore publié dans ce dépôt. Pour voir ces règles à l'œuvre, ouvre les questions du cours-quiz **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)** : chacune a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option. Elles s'impriment aussi, avec leur corrigé.
+Dix-sept QCM Pronote sont publiés (dossier `qcm/`) ; chacun a sa fiche dans la bibliothèque, avec l'aperçu élève, le corrigé enseignant·e et le fichier à importer. Le plus complet est le **[QCM de révision des arbres](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision)** (terminale, 8 décembre 2026) : des arbres dessinés, six façons de répondre, un retour par option et par valeur fausse typique (sauf l'association, dont les retours ne sont pas essayés à ce jour), un texte d'ouverture, et un corrigé qui donne l'erreur visée par chaque distracteur des choix uniques et par chaque dessin. Les cours-quiz de QuizzNSI, comme **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)**, montrent les mêmes règles en classe : chaque question a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option.
 
 ## Où on en est
 
-Les quiz Pronote de l'auteur doivent être relus selon ces règles, puis publiés ici, avec un aperçu de chacun. Il est prévu d'en avoir pour chaque chapitre.
+Les 16 premiers QCM, publiés le 20 novembre 2026, restent à mettre à jour : consignes au tutoiement, texte d'ouverture et nom « QCM Pronote : … » (décisions du 8 décembre 2026), et la mention « conçu avec l'aide de l'IA » au pied de leurs aperçus et de leurs corrigés, comme sur toutes les pages du site. Il est prévu d'en avoir pour chaque chapitre.
