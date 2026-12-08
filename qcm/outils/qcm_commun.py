@@ -191,6 +191,37 @@ def bloc_code(lignes, langage):
     return f'<div style="{STYLE_BLOC}">{corps}</div>'
 
 
+def _ligne_souple(html_ligne, blanc):
+    """Une ligne qui passe à la suite au lieu de sortir du cadre (décision de l'enseignant du 7/12 ; T287) :
+    espaces ordinaires (sécables), white-space: pre-wrap, une coupure permise après chaque « ( » (<wbr>), et un
+    retrait de suite de 2 caractères sous le début du code de la ligne."""
+    retrait = blanc + 2
+    return (f'<div style="white-space: pre-wrap; padding-left: {retrait}ch; '
+            f'text-indent: -{retrait}ch;">{html_ligne or "&nbsp;"}</div>')
+
+
+def bloc_code_souple(lignes, langage):
+    corps = []
+    for l in lignes:
+        blanc = len(l) - len(l.lstrip(' '))
+        debut, reste = indentation(l) if blanc else ('', l)
+        code = colorer_ligne(reste, langage).replace('&nbsp;', ' ')
+        code = re.sub(r'\((?![^<]*>)', '(<wbr>', code)   # hors des balises
+        # un commentaire court (« # liste 2 ») passe à la ligne d'un bloc, jamais coupé après le « # » (T290)
+        ouvre = re.escape(_span('commentaire', '\x00').split('\x00')[0])
+        code = re.sub(ouvre + r'([^<]{1,12})</span>', lambda m: m.group(0).replace(m.group(1), m.group(1).replace(' ', '&nbsp;')), code)
+        corps.append(_ligne_souple(debut + code, blanc))
+    return f'<div style="{STYLE_BLOC}">{"".join(corps)}</div>'
+
+
+def bloc_console_souple(lignes):
+    corps = []
+    for l in lignes:
+        blanc = len(l) - len(l.lstrip(' '))
+        corps.append(_ligne_souple('&nbsp;' * blanc + ligne_console(l.lstrip(' ')).replace('&nbsp;', ' '), blanc))
+    return f'<div style="{STYLE_CONSOLE}">{"".join(corps)}</div>'
+
+
 def ligne_console(ligne):
     """Une ligne de console ; un message d'erreur est coloré, avec son type en gras."""
     m = RE_ERREUR.match(ligne)
@@ -238,8 +269,58 @@ def lire_sources(dossier=DOSSIER_SOURCES):
                     q = json.load(fh)
                 q['_chemin'] = chemin
                 q['_niveau_dossier'] = niveau
+                appliquer_replis(q)
+                appliquer_variante(q)
                 quiz.append(q)
     return quiz
+
+
+def appliquer_variante(quiz):
+    """« questions_retirees » (réglage) : une version plus courte du quiz, sans ces questions ; la durée annoncée
+    devient alors « duree_minutes_reduite » de l'ouverture (T287 : 20 questions en 40 minutes, ou 18 en 35)."""
+    retirees = quiz.get('reglages', {}).get('questions_retirees', [])
+    if retirees:
+        quiz['questions'] = [q for q in quiz['questions'] if q['id'] not in retirees]
+        if quiz.get('ouverture', {}).get('duree_minutes_reduite'):
+            quiz['ouverture']['duree_minutes'] = quiz['ouverture']['duree_minutes_reduite']
+    consignes = quiz.get('reglages', {}).get('consignes', 'tu')
+    if consignes == 'impersonnel':
+        table = quiz.get('consignes_impersonnelles', {})
+        for q in quiz.get('questions', []):
+            for cle in ('enonce', 'question'):
+                q[cle] = [table.get(t, t) if t in table else _remplacer(t, table) for t in q.get(cle, [])]
+
+
+def _remplacer(t, table):
+    for a, b in table.items():
+        t = t.replace(a, b)
+    return t
+
+
+def appliquer_replis(quiz):
+    """« en_qcu » : la liste des questions à poser en choix unique au lieu de leur type (réponse courte,
+    association, texte à trous) ; chacune porte son « repli_qcu » (options, et au besoin « question »).
+    Un mot à changer dans la source, sans rien réécrire (T282 : selon l'essai d'import dans Pronote)."""
+    for q in quiz.get('questions', []):
+        if q['id'] in quiz.get('en_qcu', []):
+            r = q['repli_qcu']
+            q['_type_d_origine'] = q.get('type', 'qcu')
+            q['type'] = 'qcu'
+            q['options'] = r['options']
+            for cle in ('question', 'enonce', 'code', 'lignes'):
+                if cle in r:
+                    q[cle] = r[cle]
+            if 'lignes' in q and 'lignes' not in r:
+                del q['lignes']
+        # Les questions à dessins : leurs options « Arbre k » (pour un QCU, l'ordre réel dépend de la lettre
+        # juste et vient de ordonner_options ; ici, la liste sert aux contrôles qui ne dépendent pas de l'ordre).
+        if q.get('dessins'):
+            q['options'] = [{'texte': f'Arbre ({d["spec"]})', 'juste': bool(d.get('juste')), 'feedback': d['feedback'],
+                             **{k: d[k] for k in ('erreur', 'erreur_si_non_coche') if d.get(k)}} for d in q['dessins']]
+        if q.get('dessins_qcm'):
+            q['options'] = [{'texte': f'Arbre {i}', 'juste': bool(d.get('juste')), 'feedback': d['feedback'],
+                             'spec': d['spec'], **{k: d[k] for k in ('erreur', 'erreur_si_non_coche') if d.get(k)}}
+                            for i, d in enumerate(q['dessins_qcm'], 1)]
 
 
 def est_qcu(q):
@@ -296,7 +377,11 @@ def dans_l_ordre(valeurs):
 
 
 def ordonner_options(question, lettre):
-    """Place la bonne réponse à la lettre voulue ; les distracteurs gardent leur ordre."""
+    """Place la bonne réponse à la lettre voulue ; les distracteurs gardent leur ordre.
+    Un QCU à dessins (« dessins ») : options « Arbre 1 » à « Arbre 4 », le bon dessin à la lettre juste."""
+    if question.get('dessins'):
+        import qcm_dessins
+        return qcm_dessins.options_dessins(question, lettre)
     opts = question['options']
     juste = [o for o in opts if o.get('juste')]
     autres = [o for o in opts if not o.get('juste')]

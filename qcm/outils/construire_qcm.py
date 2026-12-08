@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qcm_commun as C  # noqa: E402
+import qcm_dessins as DS  # noqa: E402
 
 DEPOT = 'https://github.com/babash/Babash-NSI-SNT'
 NIVEAUX = {'snt': 'Seconde, SNT', 'nsi-premiere': 'Première NSI', 'nsi-terminale': 'Terminale NSI', 'transversal': 'Transversal'}
@@ -72,24 +73,34 @@ def paires_melangees(q):
     return paires
 
 
-def trous_vers_cloze(segment, ordres):
-    """[[a|b]] : réponse courte (variantes) ; [[*juste|faux|faux]] : liste déroulante (ordre mélangé)."""
+def echapper_cloze(t):
+    """Les caractères spéciaux du format cloze de Moodle (}, #, ~, /, \", \\) sont précédés d'une barre inverse."""
+    for c in '\\}#~/"':
+        t = t.replace(c, '\\' + c)
+    return t
+
+
+def trous_vers_cloze(segment, ordres, retours=None):
+    """[[a|b]] : réponse courte (variantes) ; [[*juste|faux|faux]] : liste déroulante (ordre mélangé).
+    retours : un itérateur de {choix: retour}, un par liste (facultatif) ; le retour suit le choix, après #."""
     def remplace(m):
         contenu = m.group(1)
         morceaux = contenu.split('|')
         if any(p.startswith('*') for p in morceaux):
             parts = []
+            r = next(retours) if retours else None
             for p in next(ordres):
+                fb = echapper_cloze(C.texte_brut(r[p.lstrip('*')])) if r else ''
                 if p.startswith('*'):
-                    parts.append(f'%100%{p[1:]}#')
+                    parts.append(f'%100%{p[1:]}#{fb}')
                 else:
-                    parts.append(f'%0%{p}#')
+                    parts.append(f'%0%{p}#{fb}')
             return '{:MULTICHOICE:' + '~'.join(parts) + '}'
         return '{:SHORTANSWER:' + '~'.join(f'%100%{p}#' for p in morceaux) + '}'
     return re.sub(r'\[\[(.+?)\]\]', remplace, segment)
 
 
-def ligne_a_trous(ligne, langage, pour_apercu, ordres):
+def ligne_a_trous(ligne, langage, pour_apercu, ordres, retours=None):
     sortie = []
     pos = 0
     for m in re.finditer(r'\[\[(.+?)\]\]', ligne):
@@ -109,92 +120,262 @@ def ligne_a_trous(ligne, langage, pour_apercu, ordres):
             bonnes = [p.lstrip('*') for p in morceaux if p.startswith('*')] or morceaux
             sortie.append(f'<span class="trou">{html.escape(" ou ".join(bonnes) if not liste else bonnes[0])}</span>')
         else:
-            sortie.append(trous_vers_cloze(m.group(0), ordres))
+            sortie.append(trous_vers_cloze(m.group(0), ordres, retours))
         pos = m.end()
     sortie.append(C.colorer_ligne(ligne[pos:], langage))
     return ''.join(sortie)
 
 
-def texte_question(q, pour_apercu=False):
+REGLAGES = {
+    # Les réglages d'un quiz pour Pronote (T282). Chacun se change d'un mot dans la source, selon les essais
+    # d'import (qcm/essais/arbres/). Les valeurs par défaut sont celles des 16 QCM publiés, plus l'image de Pronote.
+    'forme_image': 'pronote',        # pronote | svg | html (| fichier | data, non retenus) : voir qcm_dessins.py
+    'editeur': False,                # <editeur>0</editeur> après <defaultgrade>, comme l'export de Pronote avec image
+    'ouverture_forme': 'consigne',   # consigne (hors XML : texte à coller dans la consigne du devoir) | question1 | description
+    'enseignant_forme': 'commentaire',  # commentaire (en tête du fichier) | info (<info> et <idnumber> dans la catégorie)
+    'mots_cles_tags': False,         # <tags> sur chaque question
+    'retours_association': False,    # correctfeedback, partiallycorrectfeedback, incorrectfeedback d'une association
+    'retours_par_valeur': False,     # réponses fausses précises (nombre, réponse courte) avec leur retour, et « * »
+    'retours_par_choix': False,      # un retour par choix des listes d'un texte à trous (après #)
+    'dessins_en_options': False,     # en SVG : les quatre dessins à comparer sont les options (sinon une grille étiquetée)
+    'objectif_couleur': False,
+    'code_souple': False,            # le code et les consoles passent à la ligne (retrait de suite) au lieu de sortir du cadre
+    'consignes': 'tu',               # tu (« Écris un nombre. ») | impersonnel (« Écrire un nombre. », table de la source)
+    'questions_retirees': [],        # une version plus courte du quiz (voir appliquer_variante, qcm_commun.py)
+    'pied_ia': False,                # « conçu avec l'aide de l'IA » au pied de l'aperçu et du corrigé
+    'positions': '',                 # les lettres justes des choix uniques, imposées (T290) ; sinon tirées de l'identifiant
+}
+# objectif_couleur : la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit le thème de Pronote
+# (lisible aussi en mode sombre).
+# Résultats des essais d'import du 8/12 (enseignant) : retours par valeur et par choix affichés (essai 05) ;
+# type description retiré à l'import (06) ; <img> filtré (07) ; <info>, <idnumber> et <tags> ignorés (08).
+
+
+def reglage(quiz, cle):
+    return (quiz or {}).get('reglages', {}).get(cle, REGLAGES[cle])
+
+
+def texte_question(q, pour_apercu=False, quiz=None, lettre=None, ouverture=False):
     morceaux = ['<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">']
-    morceaux.append(f'<p style="color: {C.TEXTE_OBJECTIF};"><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
+    if ouverture:
+        morceaux.append(ecran_ouverture(quiz, court=True) + '<hr>')
+    if quiz and not reglage(quiz, 'objectif_couleur'):
+        morceaux.append(f'<p><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
+    else:
+        morceaux.append(f'<p style="color: {C.TEXTE_OBJECTIF};"><strong>Objectif :</strong> {C.texte_html(q["objectif"])}</p>')
     for p in q.get('enonce', []):
         morceaux.append(f'<p>{C.texte_html(p)}</p>')
+    image = DS.image_de_la_question(q, lettre, quiz) if quiz else None
+    # l'image dans le texte : dans les aperçus toujours, dans le XML seulement si la forme n'est pas celle de Pronote
+    dans_le_texte = image and (pour_apercu or DS.forme(quiz) != 'pronote')
+    if dans_le_texte and q.get('arbre'):
+        morceaux.append('<p>' + DS.balise(quiz, image[0], image[1], bool(pour_apercu)) + '</p>')
+    souple = bool(quiz) and reglage(quiz, 'code_souple')
     if q.get('code'):
-        morceaux.append(C.bloc_code(q['code'], q.get('langage', 'python')))
+        morceaux.append((C.bloc_code_souple if souple else C.bloc_code)(q['code'], q.get('langage', 'python')))
     if q.get('console'):
         morceaux.append('<p>Console :</p>')
-        morceaux.append(C.bloc_console(q['console']))
+        morceaux.append((C.bloc_console_souple if souple else C.bloc_console)(q['console']))
     if q.get('type') == 'trous':
         ordres = iter(ordres_trous(q))
-        lignes = [ligne_a_trous(l, q.get('langage', 'texte'), pour_apercu, ordres) for l in q['lignes']]
-        if q.get('langage', 'texte') in ('python', 'sql', 'bash'):
+        retours = (iter(q['retours_trous']) if q.get('retours_trous') and reglage(quiz, 'retours_par_choix')
+                   and not pour_apercu else None)
+        lang = q.get('langage_trous', q.get('langage', 'texte'))   # « texte » : des listes sous le code
+        lignes = [ligne_a_trous(l, lang, pour_apercu, ordres, retours) for l in q['lignes']]
+        if lang in ('python', 'sql', 'bash') and souple:
+            corps = ''.join(C._ligne_souple(re.sub(r'&nbsp;(?![^<]*</span>)', ' ', h) if False else h.replace('&nbsp;', ' ')
+                                            if not h.startswith('<span style="' + C.STYLE_INDENT) else
+                                            _souple_indente(h), len(l) - len(l.lstrip(' ')))
+                            for h, l in zip(lignes, q['lignes']))
+            morceaux.append(f'<div style="{C.STYLE_BLOC}">{corps}</div>')
+        elif lang in ('python', 'sql', 'bash'):
             morceaux.append(f'<div style="{C.STYLE_BLOC}">' + C.lignes_en_blocs(lignes) + '</div>')
         else:
             morceaux.append('<p>' + '<br>'.join(lignes) + '</p>')
     for p in q.get('question', []):
         morceaux.append(f'<p>{C.texte_html(p)}</p>')
+    if dans_le_texte and not q.get('arbre'):
+        morceaux.append('<p>' + DS.balise(quiz, image[0], image[1], bool(pour_apercu)) + '</p>')
     morceaux.append('</div>')
     return ''.join(morceaux)
 
 
-def xml_question(q, lettre):
+def _souple_indente(h):
+    """Une ligne de texte à trous déjà colorée : garde les filets d'indentation (leurs espaces insécables), rend
+    sécables les autres espaces."""
+    fin_indent = 0
+    motif = re.compile(r'(<span style="' + re.escape(C.STYLE_INDENT) + r'">(?:&nbsp;)+</span>&nbsp;)')
+    m = re.match(r'(?:' + motif.pattern + r')+', h)
+    if m:
+        fin_indent = m.end()
+    return h[:fin_indent] + h[fin_indent:].replace('&nbsp;', ' ')
+
+
+def balises_mots_cles(quiz, q):
+    mots = list(quiz.get('mots_cles', [])) + list(q.get('mots_cles', []))
+    if not mots or not reglage(quiz, 'mots_cles_tags'):
+        return []
+    return ['\t\t<tags>' + ''.join(f'<tag><text>{cdata(m)}</text></tag>' for m in mots) + '</tags>']
+
+
+def xml_question(q, lettre, quiz=None, ouverture=False):
     t = q.get('type', 'qcu')
     typ = {'qcu': 'multichoice', 'qcm': 'multichoice', 'appariement': 'matching', 'numerique': 'numerical',
            'reponse_courte': 'shortanswer', 'trous': 'cloze'}[t]
+    image = DS.image_de_la_question(q, lettre, quiz) if quiz else None
+    fichiers = DS.fichier_xml(quiz, image[0]) if image and DS.forme(quiz) == 'fichier' else ''
+    texte = texte_question(q, quiz=quiz, lettre=lettre, ouverture=ouverture) if quiz else texte_question(q)
     x = [f'\t<question type="{typ}">',
          f'\t\t<name>\n\t\t\t<text>{cdata(q["nom"])}</text>\n\t\t</name>',
-         f'\t\t<questiontext format="html">\n\t\t\t<text>{cdata(texte_question(q))}</text>\n\t\t</questiontext>',
-         '\t\t<externallink/>']
+         f'\t\t<questiontext format="html">\n\t\t\t<text>{cdata(texte)}</text>{fichiers}\n\t\t</questiontext>']
+    if image and DS.forme(quiz) == 'pronote':
+        x += DS.image_base64_xml(quiz, image[0])
+    x.append('\t\t<externallink/>')
     usecase = '1' if (t == 'reponse_courte' and q.get('casse')) else ('0' if t in ('reponse_courte', 'numerique') else '1')
     x.append(f'\t\t<usecase>{usecase}</usecase>')
     x.append(f'\t\t<defaultgrade>{q.get("points", 1)}</defaultgrade>')
+    if quiz and reglage(quiz, 'editeur'):
+        x.append('\t\t<editeur>0</editeur>')
 
-    def reponse(fraction, texte, fb, extra=''):
+    def reponse(fraction, texte, fb, extra='', spec=None):
+        if spec and DS.dessins_en_options(quiz):   # une option qui est un dessin (le retour reste du texte)
+            return (f'\t\t<answer fraction="{fraction}" format="html">\n\t\t\t<text>{cdata(DS.svg_option(spec)[0])}</text>\n'
+                    f'\t\t\t<feedback>\n\t\t\t\t<text>{cdata(C.texte_brut(fb))}</text>\n\t\t\t</feedback>\n\t\t</answer>')
         return (f'\t\t<answer fraction="{fraction}" format="plain_text">\n\t\t\t<text>{cdata(C.texte_brut(texte))}</text>{extra}\n'
                 f'\t\t\t<feedback>\n\t\t\t\t<text>{cdata(C.texte_brut(fb))}</text>\n\t\t\t</feedback>\n\t\t</answer>')
     if t == 'qcu':
         x.append('\t\t<single>true</single>')
         x.append('\t\t<shuffleanswers>false</shuffleanswers>')
         for o in C.ordonner_options(q, lettre):
-            x.append(reponse(100 if o.get('juste') else 0, o['texte'], o['feedback']))
+            x.append(reponse(100 if o.get('juste') else 0, o['texte'], o['feedback'], spec=o.get('spec')))
     elif t == 'qcm':
         x.append('\t\t<single>false</single>')
         x.append('\t\t<shuffleanswers>false</shuffleanswers>')
         justes = [o for o in q['options'] if o.get('juste')]
         fr = iter(fractions_qcm(len(justes)))
+        # « penalite_qcm » : une case fausse retire autant qu'une case juste rapporte (sans effet si Pronote
+        # note en tout ou rien, son réglage par défaut)
+        faux = f'-{100 // len(justes)}' if (quiz or {}).get('penalite_qcm') else 0
         for o in q['options']:
-            x.append(reponse(next(fr) if o.get('juste') else 0, o['texte'], o['feedback']))
+            x.append(reponse(next(fr) if o.get('juste') else faux, o['texte'], o['feedback'], spec=o.get('spec')))
     elif t == 'appariement':
         for g, d in paires_melangees(q):
             x.append(f'\t\t<subquestion>\n\t\t\t<text>{cdata(C.texte_brut(g))}</text>\n'
                      f'\t\t\t<answer>\n\t\t\t\t<text>{cdata(C.texte_brut(d))}</text>\n\t\t\t</answer>\n\t\t</subquestion>')
         x.append('\t\t<shuffleanswers>true</shuffleanswers>')
+        if reglage(quiz, 'retours_association'):
+            for balise, cle in (('correctfeedback', 'juste'), ('partiallycorrectfeedback', 'partiel'),
+                                ('incorrectfeedback', 'faux')):
+                if q.get('retours', {}).get(cle):
+                    x.append(f'\t\t<{balise} format="html">\n\t\t\t<text>{cdata(C.texte_html(q["retours"][cle]))}</text>'
+                             f'\n\t\t</{balise}>')
     elif t == 'numerique':
         x.append(reponse(100, str(q['reponse']), q['feedback'],
                          f'\n\t\t\t<tolerance>{q.get("tolerance", 0)}</tolerance>'))
+        if reglage(quiz, 'retours_par_valeur'):
+            for v in q.get('valeurs_fausses', []):
+                x.append(reponse(0, str(v['valeur']), v['feedback'], '\n\t\t\t<tolerance>0</tolerance>'))
+            if q.get('feedback_autre'):
+                x.append(reponse(0, '*', q['feedback_autre']))
     elif t == 'reponse_courte':
         for r in q['reponses']:
             x.append(reponse(100, r, q['feedback']))
+        if reglage(quiz, 'retours_par_valeur'):
+            for v in q.get('valeurs_fausses', []):
+                x.append(reponse(0, str(v['valeur']), v['feedback']))
+            if q.get('feedback_autre'):
+                x.append(reponse(0, '*', q['feedback_autre']))
+    if quiz:
+        x += balises_mots_cles(quiz, q)
     x.append('\t</question>')
     return '\n'.join(x)
 
 
 def construire_xml(quiz, positions):
-    x = ['<?xml version="1.0" encoding="UTF-8"?>', '<quiz>', f'\t<!--{quiz["titre"]} : Babash - NSI Tani Malandi, CC BY-SA 4.0-->',
+    nouveau = bool(quiz.get('ouverture') or quiz.get('enseignant') or quiz.get('reglages') or DS.a_des_dessins(quiz))
+    commentaire = f'{quiz["titre"]} : Babash - NSI Tani Malandi, CC BY-SA 4.0'
+    if quiz.get('enseignant'):
+        commentaire = 'Pour l\'enseignant·e. ' + html.unescape(C.texte_brut(re.sub(r'</p>', ' ', re.sub(r'<(?!/p>)[^>]+>', '', bloc_enseignant(quiz)))))
+        if quiz.get('ouverture') and reglage(quiz, 'ouverture_forme') == 'consigne':
+            commentaire += ' Consigne du devoir, à coller dans Pronote : ' + ' '.join(phrases_ouverture(quiz))
+        elif quiz.get('ouverture'):
+            commentaire += (' Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : '
+                            + ' '.join(phrases_ouverture(quiz)))
+        commentaire = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', commentaire)).replace('--', '-').strip()
+    x = ['<?xml version="1.0" encoding="UTF-8"?>', '<quiz>', f'\t<!--{commentaire}-->',
          '\t<question type="category">', '\t\t<category>',
          '\t\t\t<text>' + cdata(f'<infos><name>{html.escape(quiz["titre"], quote=False)}</name><answernumbering>123</answernumbering>'
                                f'<niveau>{C.NIVEAU_PRONOTE[quiz["niveau"]]}</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>') + '</text>',
-         '\t\t</category>', '\t</question>']
+         '\t\t</category>']
+    if quiz.get('enseignant') and reglage(quiz, 'enseignant_forme') == 'info':
+        x += [f'\t\t<info format="html">\n\t\t\t<text>{cdata(bloc_enseignant(quiz))}</text>\n\t\t</info>',
+              f'\t\t<idnumber>qcm-{quiz["id"]}</idnumber>']
+    x.append('\t</question>')
+    if quiz.get('ouverture') and reglage(quiz, 'ouverture_forme') == 'description':
+        x += ['\t<question type="description">',
+              f'\t\t<name>\n\t\t\t<text>{cdata(quiz["ouverture"]["nom"])}</text>\n\t\t</name>',
+              f'\t\t<questiontext format="html">\n\t\t\t<text>{cdata(ecran_ouverture(quiz))}</text>\n\t\t</questiontext>',
+              '\t\t<externallink/>', '\t\t<usecase>1</usecase>', '\t\t<defaultgrade>0</defaultgrade>'] \
+            + balises_mots_cles(quiz, {}) + ['\t</question>']
+    tete_q1 = bool(quiz.get('ouverture')) and reglage(quiz, 'ouverture_forme') == 'question1'
     it = iter(positions)
-    for q in quiz['questions']:
-        x.append(xml_question(q, next(it) if C.est_qcu(q) else None))
+    for i, q in enumerate(quiz['questions']):
+        x.append(xml_question(q, next(it) if C.est_qcu(q) else None, quiz if nouveau else None,
+                              ouverture=tete_q1 and i == 0))
     x.append('</quiz>')
     return '\n'.join(x) + '\n'
 
 
+def phrases_ouverture(quiz, court=False):
+    """Le texte d'ouverture, adressé à l'élève (règle de l'enseignant du 8/12). Version longue (60 mots au plus) :
+    la consigne du devoir. Version courte (40 mots au plus, sans « À la fin ») : en tête de la question 1."""
+    o = quiz['ouverture']
+    p = [o['accroche'], o['revise']]
+    if not court and o.get('a_la_fin'):
+        p.append(o['a_la_fin'])
+    p += [f'{len(quiz["questions"])} questions, {o["duree_minutes"]} minutes environ : {o["reponses"]}.',
+          o.get('fin', 'Garde un brouillon. Une erreur t\'aide : lis le retour.')]
+    return p
+
+
+def ecran_ouverture(quiz, court=False):
+    p = phrases_ouverture(quiz, court)
+    if court:   # en tête de la question 1 : des paragraphes simples (un bloc à style serait pris pour du code)
+        return f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:])
+    return ('<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;">'
+            f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:]) + '</div>')
+
+
+def bloc_enseignant(quiz):
+    """Les informations pour l'enseignant·e (description de la catégorie, commentaire en tête du fichier)."""
+    e = quiz['enseignant']
+    types = {'qcu': ('choix unique', 'choix uniques'), 'qcm': ('choix multiple', 'choix multiples'),
+             'numerique': ('nombre à saisir', 'nombres à saisir'), 'reponse_courte': ('réponse courte', 'réponses courtes'),
+             'appariement': ('association', 'associations'), 'trous': ('texte à trous à listes', 'textes à trous à listes')}
+    from collections import Counter
+    c = Counter(q.get('type', 'qcu') for q in quiz['questions'])
+    detail = ', '.join(f'{n} {types[t][n > 1]}' for t, n in c.most_common())
+    morceaux = [f'<p><strong>{html.escape(quiz["titre"])}</strong>. {html.escape(NIVEAUX[quiz["niveau"]])}.</p>',
+                '<p>Notions : ' + html.escape(' ; '.join(e['notions_libelles'])) + '. Programme (2019) : '
+                + html.escape(' ; '.join(p.split(' : ', 1)[-1] for p in quiz['programme'])) + '.</p>',
+                f'<p>Objectif : {html.escape(e["objectif"])} Moment conseillé : {html.escape(e["moment"])}</p>',
+                f'<p>{len(quiz["questions"])} questions ({detail}), '
+                f'{quiz["ouverture"]["duree_minutes"] if quiz.get("ouverture") else ""} minutes environ '
+                f'({html.escape(e["duree"])}). {html.escape(e["bareme"])} '
+                'Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte '
+                'd\'ouverture, et la difficulté monte.</p>',
+                f'<p>Auteur : {html.escape(quiz["auteur"])}. Licence {html.escape(quiz.get("licence", "CC BY-SA 4.0"))}. '
+                f'Conçu avec l\'aide de l\'IA. Fiche : <a href="{html.escape(e["fiche"])}">{html.escape(e["fiche"])}</a>. '
+                f'Version {html.escape(e["version"])}, {html.escape(e["date"])}.</p>']
+    return ''.join(morceaux)
+
+
 def positions_du_quiz(quiz):
     n = sum(1 for q in quiz['questions'] if C.est_qcu(q))
+    impose = reglage(quiz, 'positions')
+    if impose:   # contrôlées comme les autres par verifier_qcm.py (équilibre, séries, période)
+        assert len(impose) == n and set(impose) <= set(C.LETTRES), f'{quiz["id"]} : positions {impose} pour {n} QCU'
+        return impose
     return C.positions_equilibrees(n, quiz['id'])
 
 
@@ -205,7 +386,7 @@ def positions_du_quiz(quiz):
 #   <id>-corrige.html  corrigé enseignant·e : la bonne réponse est écrite en toutes lettres
 #                      (« Bonne réponse »), pas seulement indiquée par une couleur, avec tous les retours.
 CSS = """
-:root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0b57a4;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
+:root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
 :root[data-theme="dark"]{--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}
 *{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
@@ -224,6 +405,11 @@ li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etique
 p.reponse{margin:.4em 0}
 """
 
+# Sur un téléphone, l'aperçu a les marges d'un écran de Pronote (et non plus 100 px de cadres autour du texte) :
+# on y voit ce que l'élève verra (quiz écrits depuis le 8/12 seulement).
+CSS_TELEPHONE = ('@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}'
+                 'ol.opts{padding-left:1.4em}}')
+
 TYPES = {'qcu': 'QCU, une seule réponse', 'qcm': 'Choix multiple', 'appariement': 'Appariement',
          'numerique': 'Réponse numérique', 'reponse_courte': 'Réponse courte', 'trous': 'Texte à trous'}
 
@@ -233,13 +419,20 @@ def options_dans_l_ordre(q, lettre):
     return C.ordonner_options(q, lettre) if q.get('type', 'qcu') == 'qcu' else q['options']
 
 
-def bloc_eleve(q, lettre):
+def texte_option(o, quiz):
+    """Le texte d'une option dans un aperçu : son texte, ou son dessin si les dessins sont les options."""
+    if o.get('spec') and DS.dessins_en_options(quiz):
+        return DS.svg_option(o['spec'])[0]
+    return html.escape(C.texte_brut(o['texte']))
+
+
+def bloc_eleve(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
     b = []
     if t in ('qcu', 'qcm'):
         b.append('<ol class="opts" type="A">')
-        b += [f'<li>{e(C.texte_brut(o["texte"]))}</li>' for o in options_dans_l_ordre(q, lettre)]
+        b += [f'<li>{texte_option(o, quiz)}</li>' for o in options_dans_l_ordre(q, lettre)]
         b.append('</ol>')
     elif t == 'appariement':
         # Pronote propose, pour chaque élément, une liste des réponses : on les montre triées, sans les relier.
@@ -253,7 +446,10 @@ def bloc_eleve(q, lettre):
     return b
 
 
-def bloc_corrige(q, lettre):
+ORDINAUX = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième']
+
+
+def bloc_corrige(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
     b = []
@@ -261,13 +457,25 @@ def bloc_corrige(q, lettre):
         opts = options_dans_l_ordre(q, lettre)
         bonnes = ['ABCDEFGHIJKL'[i] for i, o in enumerate(opts) if o.get('juste')]
         b.append(f'<p class="reponse"><span class="etiquette">{"Bonne réponse" if len(bonnes) == 1 else "Bonnes réponses"} :</span> {", ".join(bonnes)}</p>')
+        if quiz and quiz.get('reglages'):
+            # T293 : Pronote peut numéroter les options de 1 à 4 ; le rang de l'option reste vrai dans les deux cas
+            rangs = [ORDINAUX['ABCDEFGHIJKL'.index(x)] for x in bonnes]
+            nums = [str('ABCDEFGHIJKL'.index(x) + 1) for x in bonnes]
+            et = lambda l: l[0] if len(l) == 1 else ', '.join(l[:-1]) + ' et ' + l[-1]
+            b.append(f'<p class="fb">{et(bonnes)} : {et(["la " + r for r in rangs])} option{"s" if len(rangs) > 1 else ""} '
+                     f'dans l\'ordre du fichier ({"numéro " if len(nums) == 1 else "numéros "}{et(nums)} si Pronote numérote '
+                     f'les options de 1 à {len(opts)}).</p>')
         b.append('<ol class="opts" type="A">')
         for o in opts:
             if o.get('juste'):
-                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{e(C.texte_brut(o["texte"]))}'
+                # choix multiple : l'erreur de qui ne coche pas cette bonne case (T291, R3 : clé des statistiques)
+                oubli = (f'<span class="fb">Erreur visée, si la case n\'est pas cochée : {e(o["erreur_si_non_coche"])}</span>'
+                         if o.get('erreur_si_non_coche') else '')
+                b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{texte_option(o, quiz)}{oubli}'
                          f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
             else:
-                b.append(f'<li><span class="etiquette-faux">Distracteur : </span>{e(C.texte_brut(o["texte"]))}'
+                vise = f'<span class="fb">Erreur visée : {e(o["erreur"])}</span>' if o.get('erreur') else ''
+                b.append(f'<li><span class="etiquette-faux">Distracteur : </span>{texte_option(o, quiz)}{vise}'
                          f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
         b.append('</ol>')
     elif t == 'appariement':
@@ -280,8 +488,29 @@ def bloc_corrige(q, lettre):
                  f' ({"casse respectée" if q.get("casse") else "majuscules indifférentes"})</p>')
     elif t == 'trous':
         b.append('<p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>')
-    if t not in ('qcu', 'qcm') and q.get('feedback'):
-        b.append(f'<p class="fb">Retour : {e(q["feedback"])}</p>')
+    if t == 'appariement' and q.get('feedback') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_association'):
+        b.append(f'<p class="fb">Explication (pour l\'enseignant·e, non envoyée) : {e(C.texte_brut(q["feedback"]))}</p>')
+    elif t not in ('qcu', 'qcm') and q.get('feedback'):
+        b.append(f'<p class="fb">Retour : {e(C.texte_brut(q["feedback"]))}</p>')
+    if q.get('valeurs_fausses') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_par_valeur'):
+        b.append('<p class="fb"><strong>Retours des valeurs fausses : écrits, non envoyés dans le fichier.</strong></p>')
+    if q.get('valeurs_fausses'):
+        b.append('<ul>' + ''.join(f'<li><span class="etiquette-faux">Réponse fausse {e(str(v["valeur"]))} : </span>'
+                                  f'<span class="fb">Retour : {e(C.texte_brut(v["feedback"]))}</span></li>'
+                                  for v in q['valeurs_fausses']) + '</ul>')
+    if q.get('feedback_autre'):
+        b.append(f'<p class="fb">Retour : toute autre réponse : {e(C.texte_brut(q["feedback_autre"]))}</p>')
+    if q.get('retours') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_association'):
+        b.append('<p class="fb"><strong>Retours écrits, non envoyés dans le fichier</strong> (pas essayés à ce jour dans '
+                 'Pronote) : dans Pronote, cette question n\'a aucun retour.</p>')
+    for cle, lib in (('juste', 'tout juste'), ('partiel', 'en partie juste'), ('faux', 'tout faux')):
+        if q.get('retours', {}).get(cle):
+            b.append(f'<p class="fb">Retour : {lib} : {e(C.texte_brut(q["retours"][cle]))}</p>')
+    if q.get('retours_trous') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_par_choix'):
+        b.append('<p class="fb"><strong>Retours des choix : écrits, non envoyés dans le fichier.</strong></p>')
+    for n, r in enumerate(q.get('retours_trous', []), 1):
+        b.append(f'<p class="fb">Liste {n} :</p><ul>' + ''.join(
+            f'<li><code>{e(k)}</code><span class="fb">Retour : {e(C.texte_brut(v))}</span></li>' for k, v in r.items()) + '</ul>')
     return b
 
 
@@ -292,13 +521,25 @@ def apercu_html(quiz, positions, corrige=False):
     for i, q in enumerate(quiz['questions'], 1):
         t = q.get('type', 'qcu')
         lettre = next(it) if C.est_qcu(q) else None
+        mode = 'corrige' if corrige else 'eleve'
+        tete = i == 1 and bool(quiz.get('ouverture')) and reglage(quiz, 'ouverture_forme') == 'question1'
+        texte = (texte_question(q, pour_apercu=mode, quiz=quiz, lettre=lettre, ouverture=tete)
+                 if DS.a_des_dessins(quiz) or tete else texte_question(q, pour_apercu=mode))
         bloc = [f'<section class="q" id="{e(q["id"])}"><h2>{i}. {e(q["nom"])}</h2>',
                 f'<p class="type">{e(TYPES[t])}</p>',
-                '<div class="pronote">' + texte_question(q, pour_apercu='corrige' if corrige else 'eleve') + '</div>']
-        bloc += bloc_corrige(q, lettre) if corrige else bloc_eleve(q, lettre)
+                '<div class="pronote">' + texte + '</div>']
+        bloc += bloc_corrige(q, lettre, quiz) if corrige else bloc_eleve(q, lettre, quiz)
         bloc.append('</section>')
         corps.append('\n'.join(bloc))
     ident = e(quiz['id'])
+    if quiz.get('ouverture'):
+        if corrige:
+            corps.insert(0, '<section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2>'
+                         f'<div class="pronote">{ecran_ouverture(quiz)}</div><p class="meta">Si les questions sont '
+                         'mélangées dans Pronote, seule cette consigne reste en premier.</p></section>')
+    if corrige and quiz.get('enseignant'):
+        corps.insert(0, '<section class="q" id="enseignant"><h2>Pour l\'enseignant·e</h2>'
+                     f'{bloc_enseignant(quiz)}</section>')
     if corrige:
         titre = f'Corrigé enseignant·e : {quiz["titre"]}'
         tete = (f'<p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. '
@@ -315,7 +556,7 @@ def apercu_html(quiz, positions, corrige=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{e(titre)}</title>
-<style>{CSS}</style>
+<style>{CSS}{CSS_TELEPHONE if quiz.get('reglages') else ''}</style>
 </head>
 <body>
 <main>
@@ -324,7 +565,7 @@ def apercu_html(quiz, positions, corrige=False):
 <p class="meta">{len(quiz['questions'])} questions · fichier à importer dans Pronote : <a href="{ident}.xml">{ident}.xml</a></p>
 {tete}
 {''.join(corps)}
-<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · <a href="{DEPOT}">Code source sur GitHub</a></footer>
+<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0{" · conçu avec l'aide de l'IA" if reglage(quiz, 'pied_ia') else ""} · <a href="{DEPOT}">Code source sur GitHub</a></footer>
 </main>
 </body>
 </html>
@@ -381,12 +622,20 @@ def avant_apres(quiz):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--livrables')
+    ap.add_argument('--dessins', action='store_true', help='rend les PNG des arbres qui manquent ou ont changé')
     a = ap.parse_args()
     tous = C.lire_sources()
     for quiz in tous:
         assert quiz['niveau'] == quiz['_niveau_dossier'], quiz['id']
         quiz['niveau_affiche'] = NIVEAUX[quiz['niveau']]
         pos = positions_du_quiz(quiz)
+        if DS.a_des_dessins(quiz):
+            if a.dessins:
+                rendus = DS.rendre(quiz, pos)
+                print(f'{quiz["id"]} : {len(rendus)} dessin(s) rendu(s)')
+            manque = DS.problemes(quiz, pos)
+            if manque:
+                sys.exit(f'{quiz["id"]} : dessins à refaire ({"; ".join(manque[:3])}…) : lancer avec --dessins')
         d = os.path.join(C.RACINE_QCM, quiz['niveau'])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, quiz['id'] + '.xml'), 'w', encoding='utf-8') as f:

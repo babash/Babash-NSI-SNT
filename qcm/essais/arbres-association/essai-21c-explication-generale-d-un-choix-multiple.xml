@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Essai 21c : explication générale d'un choix multiple (QCM d'essai, à supprimer après lecture) : Babash - NSI Tani Malandi, CC BY-SA 4.0-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 21c : explication générale d'un choix multiple</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Essai] Choix multiple : explication générale]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Repérer les feuilles d'un arbre binaire.</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud(5, Noeud(3, None, Noeud(4)), Noeud(8))</code>.</p><p>Quels nœuds sont des feuilles ? Plusieurs réponses possibles. Coche toutes les bonnes réponses, et seulement elles.</p></div>]]></text>
+		</questiontext>
+		<generalfeedback format="html">
+			<text><![CDATA[<p>Explication générale : une feuille n'a aucun enfant ; elle peut être à n'importe quelle profondeur.</p>]]></text>
+		</generalfeedback>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>false</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[5]]></text>
+			<feedback>
+				<text><![CDATA[C'est la racine : elle a deux enfants.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<feedback>
+				<text><![CDATA[3 a un enfant, 4.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 4 n'a aucun enfant.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="plain_text">
+			<text><![CDATA[8]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 8 n'a aucun enfant.]]></text>
+			</feedback>
+		</answer>
+	</question>
+</quiz>
