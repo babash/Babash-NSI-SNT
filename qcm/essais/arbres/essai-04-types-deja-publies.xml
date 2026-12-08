@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Essai 4 : types deja publies (QCM d'essai, à supprimer après lecture) : Babash - NSI Tani Malandi, CC BY-SA 4.0-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 4 : types deja publies</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Essai] Choix multiple]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Repérer les feuilles d'un arbre binaire.</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud(5, Noeud(3, None, Noeud(4)), Noeud(8))</code>.</p><p>Quels nœuds sont des feuilles ? Plusieurs réponses possibles. Le point est donné si toutes tes cases sont justes.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>false</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[5]]></text>
+			<feedback>
+				<text><![CDATA[C'est la racine : elle a deux enfants, ce n'est pas une feuille.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[3]]></text>
+			<feedback>
+				<text><![CDATA[3 a un enfant, 4 : ce n'est pas une feuille.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="plain_text">
+			<text><![CDATA[4]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 4 n'a aucun enfant, c'est une feuille.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="50" format="plain_text">
+			<text><![CDATA[8]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 8 n'a aucun enfant, c'est une feuille.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="numerical">
+		<name>
+			<text><![CDATA[[Essai] Nombre à saisir]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Mesurer la hauteur d'un arbre (convention du cours : un nœud seul 0).</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud(5, Noeud(3, None, Noeud(4)), Noeud(8))</code>.</p><p>Quelle est sa hauteur ? Écris un nombre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[2]]></text>
+			<tolerance>0</tolerance>
+			<feedback>
+				<text><![CDATA[Le plus long chemin, 5 → 3 → 4, a 2 arêtes.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="shortanswer">
+		<name>
+			<text><![CDATA[[Essai] Réponse courte (une lettre)]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Suivre les attributs gauche et droit.</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud("T", Noeud("O", None, Noeud("U")), Noeud("R"))</code>.</p><p>Que vaut <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a.gauche.droit.valeur</code> ? Écris une seule lettre.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>0</usecase>
+		<defaultgrade>1</defaultgrade>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[U]]></text>
+			<feedback>
+				<text><![CDATA[a.gauche est O, et l'enfant droit de O est U.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA["U"]]></text>
+			<feedback>
+				<text><![CDATA[a.gauche est O, et l'enfant droit de O est U.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA['U']]></text>
+			<feedback>
+				<text><![CDATA[a.gauche est O, et l'enfant droit de O est U.]]></text>
+			</feedback>
+		</answer>
+	</question>
+	<question type="matching">
+		<name>
+			<text><![CDATA[[Essai] Association]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître les parcours d'un arbre.</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud(2, Noeud(1), Noeud(3))</code>.</p><p>Associe chaque suite au parcours qui la donne.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<subquestion>
+			<text><![CDATA[1 3 2]]></text>
+			<answer>
+				<text><![CDATA[suffixe]]></text>
+			</answer>
+		</subquestion>
+		<subquestion>
+			<text><![CDATA[2 1 3]]></text>
+			<answer>
+				<text><![CDATA[préfixe]]></text>
+			</answer>
+		</subquestion>
+		<subquestion>
+			<text><![CDATA[1 2 3]]></text>
+			<answer>
+				<text><![CDATA[infixe]]></text>
+			</answer>
+		</subquestion>
+		<shuffleanswers>true</shuffleanswers>
+	</question>
+	<question type="cloze">
+		<name>
+			<text><![CDATA[[Essai] Texte à trous à listes]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Compléter l'insertion dans un ABR.</p><p>Choisis dans chaque liste.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #00309c; font-weight: bold;">def</span>&nbsp;<span style="color: #5c3c00; text-decoration: underline;">inserer</span>(a,&nbsp;v):</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span>&nbsp;a&nbsp;<span style="color: #6a0f8e; font-weight: bold;">is</span>&nbsp;<span style="color: #00309c; font-weight: bold;">None</span>:</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span>&nbsp;{:MULTICHOICE:%0%None#~%100%Noeud(v)#~%0%a#~%0%v#}</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">if</span>&nbsp;v&nbsp;&lt;&nbsp;a.valeur:</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.gauche&nbsp;=&nbsp;{:MULTICHOICE:%0%Noeud(v)#~%0%inserer(a, v)#~%100%inserer(a.gauche, v)#~%0%a.gauche#}</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">else</span>:</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;a.droit&nbsp;=&nbsp;inserer(a.droit,&nbsp;v)</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="border-left: 2px solid #6e6e6e; background-color: #e8e8e8;">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color: #6a0f8e; font-weight: bold;">return</span>&nbsp;a</div></div></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+	</question>
+</quiz>

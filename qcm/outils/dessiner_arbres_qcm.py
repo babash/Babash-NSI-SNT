@@ -126,6 +126,37 @@ def svg_arbre(spec, etiquette=None, prenoms=False):
     return ''.join(morceaux), titre, largeur, hauteur
 
 
+def svg_grille(arbres, colonnes=2, ecart=14):
+    """Plusieurs arbres étiquetés dans une seule image (Pronote n'accepte qu'une image par question) :
+    arbres = [(spec, étiquette)], rangés en grille de `colonnes` colonnes, chaque case à la taille du plus grand.
+    Renvoie (svg, description, largeur, hauteur)."""
+    import re
+    dessins = [svg_arbre(spec, etiq) for spec, etiq in arbres]
+    lc = max(d[2] for d in dessins)
+    hc = max(d[3] for d in dessins)
+    lignes = -(-len(dessins) // colonnes)
+    largeur = colonnes * lc + (colonnes - 1) * ecart
+    hauteur = lignes * hc + (lignes - 1) * ecart
+    morceaux = []
+    for i, (svg, alt, l, h) in enumerate(dessins):
+        x = (i % colonnes) * (lc + ecart) + (lc - l) / 2
+        y = (i // colonnes) * (hc + ecart)
+        interieur = re.sub(r'^<svg[^>]*>', '', svg).replace('</svg>', '')
+        interieur = re.sub(r'<title>.*?</title>', '', interieur)
+        morceaux.append(f'<g transform="translate({x:.1f} {y:.1f})">{interieur}</g>')
+    for i in range(1, colonnes):
+        xs = i * lc + (i - 0.5) * ecart
+        morceaux.append(f'<path d="M{xs:.1f} 4V{hauteur - 4}" stroke="{ENCRE_DOUCE}" stroke-width="1" stroke-dasharray="3 4"/>')
+    for j in range(1, lignes):
+        ys = j * hc + (j - 0.5) * ecart
+        morceaux.append(f'<path d="M4 {ys:.1f}H{largeur - 4}" stroke="{ENCRE_DOUCE}" stroke-width="1" stroke-dasharray="3 4"/>')
+    description = ' '.join(d[1] for d in dessins)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}" width="{largeur}" '
+           f'height="{hauteur}" role="img" aria-label="{html.escape(description)}"><title>{html.escape(description)}</title>'
+           f'<rect width="{largeur}" height="{hauteur}" fill="#FFFFFF"/>' + ''.join(morceaux) + '</svg>')
+    return svg, description, largeur, hauteur
+
+
 def _police_css():
     regles = []
     for graisse, fichier in ((400, 'atkinson-hyperlegible-latin-400-normal.woff2'),

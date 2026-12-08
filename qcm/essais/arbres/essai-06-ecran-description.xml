@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Essai 6 : ecran description (QCM d'essai, à supprimer après lecture) : Babash - NSI Tani Malandi, CC BY-SA 4.0-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 6 : ecran description</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="description">
+		<name>
+			<text><![CDATA[[Ouverture] Avant de commencer]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px;"><p><strong>Où en es-tu sur les arbres ?</strong></p><p>Cet écran n'a pas de réponse : il doit s'afficher en premier.</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>0</defaultgrade>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[POO] Le rôle de __init__]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Nommer la méthode exécutée à la création d'un objet.</p><p>La méthode <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">__init__</code> d'une classe est exécutée automatiquement à la création de chaque instance.</p><p>Comment l'appelle-t-on dans les sujets de bac ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[Le constructeur]]></text>
+			<feedback>
+				<text><![CDATA[Oui. Au bac, on appelle __init__ le constructeur : elle s'exécute à chaque création d'objet et initialise ses attributs (en Python, c'est précisément une méthode d'initialisation).]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Un accesseur]]></text>
+			<feedback>
+				<text><![CDATA[Un accesseur est une méthode qui renvoie la valeur d'un attribut (comme get_solde). __init__, elle, donne leurs premières valeurs aux attributs quand l'objet naît.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[La méthode principale]]></text>
+			<feedback>
+				<text><![CDATA[Le « programme principal » (ou le main d'autres langages) est autre chose : c'est la suite d'instructions qui lance le programme. __init__, elle, prépare chaque nouvel objet.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[Un attribut de classe]]></text>
+			<feedback>
+				<text><![CDATA[Un attribut est une donnée (comme self.solde), pas une fonction. __init__ est une méthode : elle s'écrit avec def et reçoit self.]]></text>
+			</feedback>
+		</answer>
+	</question>
+</quiz>
