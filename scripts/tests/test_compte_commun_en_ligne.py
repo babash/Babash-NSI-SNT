@@ -217,7 +217,14 @@ async def parcours(monde, captures):
     # Aucune phrase n'annonce ce qui n'existe pas encore (aucune application branchée)
     await pg.get_by_role("tab", name="Applications").click()
     t = await pg.locator("#panneau-applications").inner_text()
-    verifier("Bientôt, ton code marchera" in t and "reconnaissent toutes seules" not in t, "onglet Applications : « bientôt », pas de promesse")
+    # T281 : avec COMPTE_COMMUN_CODE_DANS: ["quizz_nsi"] (reglages.js), la planque dit que le code marche déjà dans QuizzNSI
+    code_dans = re.search(r'COMPTE_COMMUN_CODE_DANS:\s*\[([^\]]*)\]', open(os.path.join(RACINE, "reglages.js"), encoding="utf-8").read())
+    if code_dans and "quizz_nsi" in code_dans.group(1):
+        verifier("Ton code marche déjà dans QuizzNSI ; bientôt, il marchera dans les autres." in t and "ton code marche ici" in t
+                 and "reconnaissent toutes seules" not in t, "onglet Applications : le code marche dans QuizzNSI, « bientôt » pour les autres")
+    else:
+        verifier("Bientôt, ton code marchera" in t and "reconnaissent toutes seules" not in t and "chacune a encore son propre code" not in t,
+                 "onglet Applications : « bientôt », pas de promesse")
     await pg.get_by_role("tab", name="Crédits et codes").click()
     t = await pg.locator("#panneau-credits").inner_text()
     verifier("seul·e ton enseignant·e peut t'en donner" in t and "Ajouter un autre de mes codes" not in t and "applications qui le permettent" not in t,
