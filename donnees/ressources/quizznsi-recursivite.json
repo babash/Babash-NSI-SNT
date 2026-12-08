@@ -1,10 +1,10 @@
 {
   "$schema": "../schema/ressource.schema.json",
   "id": "quizznsi-recursivite",
-  "titre": "QuizzNSI : cours-quiz « Récursivité »",
+  "titre": "QuizzNSI : cours-quizz « Récursivité »",
   "accroche": "L'essentiel sur « Récursivité » en 12 questions, 20 minutes environ, projeté en classe et joué sur les téléphones.",
-  "resume": "Cours-quiz d'introduction (Terminale NSI) : 7 écrans de cours très courts et 12 questions auxquelles les élèves répondent sur leur téléphone ; on apprend par la question, l'enseignant·e présente. 20 minutes environ, en classe ou en autonomie.",
-  "presentation": "Une introduction à lancer en premier, avant le cours, le TD ou le TP : 7 écrans de cours (peu de texte) mêlés à 12 questions (11 questions à choix, plus une ligne fautive à trouver). Les notions vues : Une fonction récursive, La factorielle, La pile d'appels, Une récursion sans fin, Le return oublié, Sur une liste. Chaque question a un objectif, quatre options tirées d'erreurs fréquentes et un feedback pour chacune ; pour la ligne fautive, l'erreur affichée est le message réel de Python 3.13.\nEn classe, l'enseignant·e projette la page d'animation ; les élèves rejoignent avec un code de séance ou un QR code, un prénom ou un pseudo, depuis leur téléphone ou un ordinateur, et voient l'explication de leur réponse. L'écran projeté montre la répartition des réponses et l'erreur la plus fréquente. Pendant une question, l'enseignant·e ajoute 15 s autant de fois qu'il ou elle veut, met la minuterie en pause ou change le temps des questions suivantes ; les élèves peuvent changer d'avis tant que la question est ouverte (seule leur dernière réponse compte). Une petite flamme salue les bonnes réponses d'affilée (à partir de 2, dans la séance seulement, sans point en plus ; le réglage « Afficher les séries » la cache). À la fin, chacun·e peut rejouer le quiz seul·e. Compter 20 minutes environ. Le même cours se fait seul·e, en autonomie (essais illimités, correction quand on veut), et les questions s'impriment avec leur corrigé. Rien à installer.\nÀ lancer de préférence d'abord en mode démo, entre deux onglets du navigateur. Les 25 cours-quiz de QuizzNSI sont rangés à son accueil, par niveau, type (introduction ou révision) et notions travaillées.",
+  "resume": "Cours-quizz d'introduction (Terminale NSI) : 7 écrans de cours très courts et 12 questions auxquelles les élèves répondent sur leur téléphone ; on apprend par la question, l'enseignant·e présente. 20 minutes environ, en classe ou en autonomie.",
+  "presentation": "Une introduction à lancer en premier, avant le cours, le TD ou le TP : 7 écrans de cours (peu de texte) mêlés à 12 questions (11 questions à choix, plus une ligne fautive à trouver). Les notions vues : Une fonction récursive, La factorielle, La pile d'appels, Une récursion sans fin, Le return oublié, Sur une liste. Chaque question a un objectif, quatre options tirées d'erreurs fréquentes et un feedback pour chacune ; pour la ligne fautive, l'erreur affichée est le message réel de Python 3.13.\nEn classe, l'enseignant·e projette la page d'animation ; les élèves rejoignent avec un code de séance ou un QR code, avec le code de leur compte du site (ils arrivent avec leur pseudo et leur avatar) ou, sans compte, un prénom ou un pseudo, depuis leur téléphone ou un ordinateur, et voient l'explication de leur réponse. L'écran projeté montre la répartition des réponses et l'erreur la plus fréquente. Pendant une question, l'enseignant·e ajoute 15 s autant de fois qu'il ou elle veut, met la minuterie en pause ou change le temps des questions suivantes ; les élèves peuvent changer d'avis tant que la question est ouverte (seule leur dernière réponse compte). Une petite flamme salue les bonnes réponses d'affilée (à partir de 2, dans la séance seulement, sans point en plus ; le réglage « Afficher les séries » la cache). À la fin, chacun·e peut rejouer le quizz seul·e. Compter 20 minutes environ. Le même cours se fait seul·e, en autonomie (essais illimités, correction quand on veut), et les questions s'impriment avec leur corrigé. Rien à installer.\nÀ lancer de préférence d'abord en mode démo, entre deux onglets du navigateur. Les 25 cours-quizz de QuizzNSI sont rangés à son accueil, par niveau, type (introduction ou révision) et notions travaillées.",
   "objectif": "Découvrir l'essentiel de « Récursivité » par la question, en 20 minutes environ, avant le cours.",
   "duree": "20 minutes environ",
   "criteres_reussite": [
@@ -63,12 +63,12 @@
   "donnees_eleves": {
     "collecte": true,
     "facultative": true,
-    "detail": "Rien n'est enregistré en ligne (aucune table). Pendant la séance, un canal temps réel transmet seulement ce que montre l'écran projeté : les pseudos présents, la répartition des réponses en nombres, les « beaux rebonds », les flammes (si le réglage est sur « oui »), le podium quand il est affiché. La réponse de chaque élève part chiffrée pour la page projetée ; ses points et sa série sont calculés sur son téléphone et ne sont envoyés à personne. Un·e élève qui écoute le canal ne peut pas relier une réponse à un pseudo (seul cas rare : un choix jamais accusé, renvoyé après un rechargement). Sur l'appareil : code de séance, pseudo, réponses et points, effacés à la fin de la séance et sinon après 12 heures ; en mode autonome, la progression est gardée un jour au plus ou jusqu'à « Recommencer à zéro », sans rien envoyer. Risques acceptés : une fausse page projetée reçoit aussi les réponses ; de faux messages peuvent faire sortir un·e élève ou lui afficher de faux points jusqu'au message suivant, sans changer ce que compte la page projetée ; les bonnes réponses sont lisibles dans le fichier du cours, public."
+    "detail": "Sans compte, rien n'est enregistré en ligne. Avec son code du site, l'élève ouvre une session de son compte commun, comme dans « Ma planque » : la base garde un jeton et la date de sa visite ; un code faux compte un essai manqué pour le réseau (effacé après 24 h). QuizzNSI y lit le pseudo et l'avatar, sans rien changer. Ensuite, l'élève reste connecté·e : dans cet onglet, un jour au plus ; avec « C'est mon téléphone », dans ce navigateur, 30 jours après sa dernière visite ; « Me déconnecter » ferme la session. En séance, l'écran projeté montre les pseudos et avatars présents, les gestes et phrases du lobby, la répartition des réponses en nombres, les « beaux rebonds », les flammes (si le réglage le permet) et le podium ; les réponses et l'avatar partent chiffrés pour la page projetée, les points et la série restent sur le téléphone. Sur l'appareil : code de séance, pseudo, avatar, réponses et points, effacés en fin de séance, sinon après 12 h ; en mode autonome, la progression est gardée un jour au plus, sans rien envoyer. Risques acceptés : une fausse page projetée reçoit aussi les réponses ; de faux messages peuvent fausser l'écran d'un·e élève ; les bonnes réponses sont lisibles dans le fichier du cours. Détail : https://github.com/babash/quizz-nsi/blob/main/docs/DONNEES.md"
   },
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-20",
-    "modification": "2026-12-01"
+    "modification": "2026-12-08"
   },
   "notes": [
     {
@@ -82,12 +82,16 @@
     {
       "date": "2026-12-01",
       "texte": "Durée portée de 15 à 20 minutes environ, comme l'affiche désormais le cours-quiz (QuizzNSI main 42ffa74, publié le 01/12/2026 à 03 h 48, heure de Mayotte ; décision de l'enseignant du 1/12)."
+    },
+    {
+      "date": "2026-12-08",
+      "texte": "Mise à jour d'après QuizzNSI main 5faedb5 (8/12/2026, 19 h 33) : l'élève peut entrer avec son code du site (session du compte commun, avatar en séance) ; texte « Données d'élèves » refait d'après docs/DONNEES.md du dépôt ; « quizz » avec deux z dans les textes affichés ; titre accordé au catalogue."
     }
   ],
   "documents": [
     {
       "role": "page",
-      "titre": "Le cours-quiz : en autonomie",
+      "titre": "Le cours-quizz : en autonomie",
       "url": "https://babash.github.io/quizz-nsi/revision.html?cours=recursivite",
       "principal": true,
       "visible": {
@@ -115,7 +119,7 @@
     },
     {
       "role": "page",
-      "titre": "Tous les cours-quiz : l'accueil de QuizzNSI (par niveau, type et notions)",
+      "titre": "Tous les cours-quizz : l'accueil de QuizzNSI (par niveau, type et notions)",
       "url": "https://babash.github.io/quizz-nsi/",
       "visible": {
         "exterieur": true,
