@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Essai 17 : dessins dans les options (QCM d'essai, à supprimer après lecture) : Babash - NSI Tani Malandi, CC BY-SA 4.0-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 17 : dessins dans les options</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Essai] Des dessins dans les options]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Vérifier que des dessins s'affichent dans les options.</p><p>On construit <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a = Noeud(2, Noeud(1))</code>.</p><p>Quel dessin représente l'arbre <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 108" width="92" height="108" role="img" aria-label="Arbre binaire de racine 2 : 2 a seulement un enfant droit, 1."><title>Arbre binaire de racine 2 : 2 a seulement un enfant droit, 1.</title><rect width="92" height="108" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 40.2L65.5 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="26.6" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="24.1" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="87.4" font-size="16">1</text><text x="24.1" y="29.9" font-size="16">2</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Le seul sous-arbre écrit est-il le gauche ou le droit ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 108" width="92" height="108" role="img" aria-label="Arbre binaire de racine 2 : 2 a seulement un enfant gauche, 1."><title>Arbre binaire de racine 2 : 2 a seulement un enfant gauche, 1.</title><rect width="92" height="108" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 40.2L24.1 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="68.0" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="65.5" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="87.4" font-size="16">1</text><text x="65.5" y="29.9" font-size="16">2</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 1 est l'enfant gauche de 2.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 108" width="92" height="108" role="img" aria-label="Arbre binaire de racine 1 : 1 a seulement un enfant droit, 2."><title>Arbre binaire de racine 1 : 1 a seulement un enfant droit, 2.</title><rect width="92" height="108" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M24.1 40.2L65.5 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="68.0" cy="84.1" r="16.1"/><circle cx="26.6" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="65.5" cy="81.6" r="16.1"/><circle cx="24.1" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="65.5" y="87.4" font-size="16">2</text><text x="24.1" y="29.9" font-size="16">1</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Quelle est la racine ?]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="html">
+			<text><![CDATA[<svg style="max-width: 100%; height: auto; display: inline-block; vertical-align: top;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133 108" width="133" height="108" role="img" aria-label="Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3."><title>Arbre binaire de racine 2 : 2 a pour enfant gauche 1 et pour enfant droit 3.</title><rect width="133" height="108" fill="#FFFFFF"/><g fill="none" stroke="#121016" stroke-width="1.8" stroke-linecap="round"><path d="M65.5 40.2L24.1 65.5"/><path d="M65.5 40.2L106.9 65.5"/></g><g fill="none" stroke="#00D8F5" stroke-width="2.2" opacity="0.75"><circle cx="26.6" cy="84.1" r="16.1"/><circle cx="109.4" cy="84.1" r="16.1"/><circle cx="68.0" cy="26.6" r="16.1"/></g><g fill="#FFFFFF" stroke="#00566E" stroke-width="2.2"><circle cx="24.1" cy="81.6" r="16.1"/><circle cx="106.9" cy="81.6" r="16.1"/><circle cx="65.5" cy="24.1" r="16.1"/></g><g fill="#121016" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><text x="24.1" y="87.4" font-size="16">1</text><text x="106.9" y="87.4" font-size="16">3</text><text x="65.5" y="29.9" font-size="16">2</text></g></svg>]]></text>
+			<feedback>
+				<text><![CDATA[Combien de nœuds ?]]></text>
+			</feedback>
+		</answer>
+	</question>
+</quiz>

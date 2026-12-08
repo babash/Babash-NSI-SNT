@@ -51,6 +51,7 @@ ENCRE_DOUCE = '#45414D'
 ACCENT = '#00566E'
 NEON = '#00D8F5'
 POLICE = "'Atkinson Hyperlegible', Arial, Helvetica, sans-serif"
+POLICE_SYSTEME = "Arial, Helvetica, sans-serif"   # dans Pronote (SVG en ligne, HTML) : aucune police embarquée
 TEXTE = 16                    # px : 12 pt à l'impression, net sur téléphone
 
 
@@ -58,8 +59,9 @@ def largeur_texte(t, taille=TEXTE):
     return len(t) * taille * 0.58
 
 
-def svg_arbre(spec, etiquette=None, prenoms=False):
-    """Renvoie (svg, description, largeur, hauteur)."""
+def svg_arbre(spec, etiquette=None, prenoms=False, police=POLICE):
+    """Renvoie (svg, description, largeur, hauteur). police=POLICE_SYSTEME pour un SVG mis tel quel dans Pronote."""
+    POLICE_ = police
     racine, noeuds = TD.placer(TD.lire(spec))
     description = TD.decrire(racine)
     if prenoms:
@@ -113,25 +115,25 @@ def svg_arbre(spec, etiquette=None, prenoms=False):
         f'<rect width="{largeur}" height="{hauteur}" fill="#FFFFFF"/>',
     ]
     if etiquette:
-        morceaux.append(f'<text x="8" y="19" font-family="{html.escape(POLICE)}" font-size="14" font-weight="700" '
+        morceaux.append(f'<text x="8" y="19" font-family="{html.escape(POLICE_)}" font-size="14" font-weight="700" '
                         f'fill="{ENCRE_DOUCE}">{html.escape(etiquette)}</text>')
     morceaux += [
         f'<g fill="none" stroke="{ENCRE}" stroke-width="1.8" stroke-linecap="round">{"".join(traits)}</g>',
         f'<g fill="none" stroke="{NEON}" stroke-width="2.2" opacity="0.75">{"".join(neons)}</g>',
         f'<g fill="#FFFFFF" stroke="{ACCENT}" stroke-width="2.2">{"".join(formes)}</g>',
-        f'<g fill="{ENCRE}" font-family="{html.escape(POLICE)}" font-weight="700" text-anchor="middle">'
+        f'<g fill="{ENCRE}" font-family="{html.escape(POLICE_)}" font-weight="700" text-anchor="middle">'
         f'{"".join(textes)}</g>',
         '</svg>',
     ]
     return ''.join(morceaux), titre, largeur, hauteur
 
 
-def svg_grille(arbres, colonnes=2, ecart=14):
+def svg_grille(arbres, colonnes=2, ecart=14, police=POLICE):
     """Plusieurs arbres étiquetés dans une seule image (Pronote n'accepte qu'une image par question) :
     arbres = [(spec, étiquette)], rangés en grille de `colonnes` colonnes, chaque case à la taille du plus grand.
     Renvoie (svg, description, largeur, hauteur)."""
     import re
-    dessins = [svg_arbre(spec, etiq) for spec, etiq in arbres]
+    dessins = [svg_arbre(spec, etiq, police=police) for spec, etiq in arbres]
     lc = max(d[2] for d in dessins)
     hc = max(d[3] for d in dessins)
     lignes = -(-len(dessins) // colonnes)
@@ -155,6 +157,48 @@ def svg_grille(arbres, colonnes=2, ecart=14):
            f'height="{hauteur}" role="img" aria-label="{html.escape(description)}"><title>{html.escape(description)}</title>'
            f'<rect width="{largeur}" height="{hauteur}" fill="#FFFFFF"/>' + ''.join(morceaux) + '</svg>')
     return svg, description, largeur, hauteur
+
+
+def html_arbre(spec, etiquette=None):
+    """L'arbre en HTML et CSS en ligne seulement (aucune image, aucun SVG, aucune classe) : un bloc
+    position:relative de taille fixe ; chaque nœud est un <span> rond ; chaque arête un <span> fin, tourné
+    (transform: rotate). Même géométrie que svg_arbre. Renvoie (html, description, largeur, hauteur)."""
+    import math
+    racine, noeuds = TD.placer(TD.lire(spec))
+    description = (etiquette + ' : ' if etiquette else '') + TD.decrire(racine)
+    hmax = max(n['p'] for n in noeuds)
+    haut_etiquette = 26 if etiquette else 0
+    gauche = R + 8
+    haut = R + 8 + haut_etiquette
+    X = lambda n: gauche + n['col'] * DX
+    Y = lambda n: haut + n['p'] * DY
+    largeur = round(gauche + (len(noeuds) - 1) * DX + R + 10)
+    hauteur = round(haut + hmax * DY + R + 10)
+    m = [f'<div role="img" aria-label="{html.escape(description)}" style="position: relative; display: inline-block; '
+         f'width: {largeur}px; height: {hauteur}px; background-color: #FFFFFF; vertical-align: top; '
+         f'margin: 4px 10px 4px 0; font-family: {POLICE_SYSTEME};">']
+    if etiquette:
+        m.append(f'<span aria-hidden="true" style="position: absolute; left: 8px; top: 4px; font-size: 14px; '
+                 f'font-weight: bold; color: {ENCRE_DOUCE};">{html.escape(etiquette)}</span>')
+    for n in noeuds:
+        for c in ('g', 'd'):
+            e = n[c]
+            if e:
+                x1, y1, x2, y2 = X(n), Y(n), X(e), Y(e)
+                longueur = math.hypot(x2 - x1, y2 - y1)
+                angle = math.degrees(math.atan2(y2 - y1, x2 - x1))
+                m.append(f'<span aria-hidden="true" style="position: absolute; left: {x1:.1f}px; top: {y1 - 0.9:.1f}px; '
+                         f'width: {longueur:.1f}px; height: 0; border-top: 1.8px solid {ENCRE}; '
+                         f'transform-origin: 0 0; transform: rotate({angle:.2f}deg);"></span>')
+    for n in noeuds:
+        taille = TEXTE if len(n['v']) < 3 else TEXTE - 2
+        m.append(f'<span aria-hidden="true" style="position: absolute; left: {X(n) - R:.1f}px; top: {Y(n) - R:.1f}px; '
+                 f'width: {2 * R:.1f}px; height: {2 * R:.1f}px; box-sizing: border-box; border: 2.2px solid {ACCENT}; '
+                 f'border-radius: 50%; background-color: #FFFFFF; box-shadow: 2.5px 2.5px 0 0 {NEON}; '
+                 f'color: {ENCRE}; font-size: {taille}px; font-weight: bold; line-height: {2 * R - 4.4:.1f}px; '
+                 f'text-align: center;">{html.escape(n["v"])}</span>')
+    m.append('</div>')
+    return ''.join(m), description, largeur, hauteur
 
 
 def _police_css():
