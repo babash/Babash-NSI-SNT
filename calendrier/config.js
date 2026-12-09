@@ -17,10 +17,10 @@ window.CV_CONFIG = {
   DUREE_MAX: 30,
   // Les dates proposées par défaut à l'enseignant·e. Vacances de Noël 2026-2027 à Mayotte : du vendredi 11/12/2026
   // au lundi 11/01/2027, 32 jours (décision de l'enseignant du 8/12) ; si la durée permise est plus courte, la page
-  // avance la fin et le dit. Février 2027 : fin des cours le samedi 20/02, reprise le lundi 08/03 (à vérifier au
-  // calendrier officiel de l'académie). À tenir à jour chaque année.
+  // avance la fin et le dit. Aucune autre période n'est proposée (décision de l'enseignant du 9/12 : rien pour
+  // février) : l'enseignant·e saisit ses dates à la main. Une période ne s'ajoute ici qu'avec des dates vérifiées au
+  // calendrier officiel de l'académie, après accord de l'enseignant. À tenir à jour chaque année.
   VACANCES: [
-    { nom: 'Vacances de Noël 2026-2027', debut: '2026-12-11', fin: '2027-01-11' },
-    { nom: 'Vacances de février 2027', debut: '2027-02-20', fin: '2027-03-07' }
+    { nom: 'Vacances de Noël 2026-2027', debut: '2026-12-11', fin: '2027-01-11' }
   ]
 };
