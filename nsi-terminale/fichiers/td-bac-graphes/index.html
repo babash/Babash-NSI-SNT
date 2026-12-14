@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-graphes-1" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-graphes-1" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -122,8 +122,8 @@
   <p>Une matrice d'adjacence est un tableau à deux entrées dans lequel on trouve en lignes et en colonnes les sommets du graphe.</p>
   <p>Un lien d'amitié sera représenté par la valeur 1 à l'intersection de la ligne et de la colonne qui représentent les deux amis alors que l'absence de lien d'amitié sera représentée par un 0.</p>
 
-  <section class="td-q" data-type="trous" id="q2">
-    <p class="td-consigne"><b>2.</b> Recopier et compléter l'implémentation de la déclaration de la matrice d'adjacence du graphe.</p>
+  <section class="td-q" data-type="trous" id="q2" data-trous-papier="reponse">
+    <p class="td-consigne"><b>2.</b> Compléter l'implémentation de la déclaration de la matrice d'adjacence du graphe.</p>
     <pre class="td-code">
 # sommets : G, J, Y, E, N, M, A, L
 matrice_adj = [[0, 1, 1, 0, 1, 1, 0, 0],   # G
@@ -159,8 +159,8 @@ position(sommets, 'Z')</pre>
     </div>
   </section>
 
-  <section class="td-q" data-type="trous" id="q4">
-    <p class="td-consigne"><b>4.</b> Recopier et compléter le code de la fonction <code>nb_amis(L, m, s)</code> qui prend en paramètres une liste de noms de sommets <code>L</code>, une matrice d'adjacence <code>m</code> d'un graphe et un nom de sommet <code>s</code> et qui renvoie le nombre d'amis du sommet <code>s</code> s'il est présent dans <code>L</code> et <code>None</code> sinon.</p>
+  <section class="td-q" data-type="trous" id="q4" data-trous-papier="reponse">
+    <p class="td-consigne"><b>4.</b> Compléter le code de la fonction <code>nb_amis(L, m, s)</code> qui prend en paramètres une liste de noms de sommets <code>L</code>, une matrice d'adjacence <code>m</code> d'un graphe et un nom de sommet <code>s</code> et qui renvoie le nombre d'amis du sommet <code>s</code> s'il est présent dans <code>L</code> et <code>None</code> sinon.</p>
     <pre class="td-code">
 def nb_amis(L, m, s):
     pos_s = [[position(L, s)]]
@@ -217,8 +217,8 @@ nb_amis(sommets, matrice_adj, 'G')</pre>
 
   <p>On appelle <code>graphe</code> le dictionnaire de listes d'adjacence associé au graphe des amis. On rappelle que Gabriel est ami avec Jade, Yanis, Nina et Milo.</p>
 
-  <section class="td-q" data-type="trous" id="q7">
-    <p class="td-consigne"><b>7.</b> Recopier et compléter le dictionnaire de listes d'adjacence <code>graphe</code> sur votre copie pour qu'il modélise complètement le groupe d'amis.</p>
+  <section class="td-q" data-type="trous" id="q7" data-trous-papier="reponse">
+    <p class="td-consigne"><b>7.</b> Compléter le dictionnaire de listes d'adjacence <code>graphe</code> pour qu'il modélise complètement le groupe d'amis.</p>
     <p><b>Pour répondre ici :</b> écris les voisins dans l'ordre de la liste <code>sommets</code>, comme pour <code>'G'</code>.</p>
     <pre class="td-code">
 graphe = {'G': ['J', 'Y', 'N', 'M'],
@@ -311,8 +311,8 @@ fonction parcours_en_profondeur(d, s)
             parcours_en_profondeur(d, v)
     retourner la liste visités</pre>
 
-  <section class="td-q" data-type="trous" id="q10">
-    <p class="td-consigne"><b>10.</b> Recopier et compléter le code de la fonction <code>parcours_en_profondeur(d, s)</code> qui prend en paramètres un dictionnaire d'adjacence <code>d</code> et un sommet <code>s</code> et qui renvoie la liste des sommets issue du parcours en profondeur du graphe modélisé par <code>d</code> à partir du sommet <code>s</code>.</p>
+  <section class="td-q" data-type="trous" id="q10" data-trous-papier="reponse">
+    <p class="td-consigne"><b>10.</b> Compléter le code de la fonction <code>parcours_en_profondeur(d, s)</code> qui prend en paramètres un dictionnaire d'adjacence <code>d</code> et un sommet <code>s</code> et qui renvoie la liste des sommets issue du parcours en profondeur du graphe modélisé par <code>d</code> à partir du sommet <code>s</code>.</p>
     <pre class="td-code">
 def parcours_en_profondeur(d, s, visites = []):
     [[visites.append(s)|visites += [s] |visites.extend([s])]]
