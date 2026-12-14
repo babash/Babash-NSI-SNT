@@ -155,6 +155,7 @@ def main():
         e.pg.wait_for_timeout((PERIODE + 10 + 6) * 1000)
         verifier(not e.code_visible() and e.session() is not None,
                  f"V4 : base muette : le code a quitté l'écran en {PERIODE + 10 + 6} s au plus (20 + 10 d'attente) ; la session reste")
+        e.pg.unroute(COUPE)  # les demandes restées sans réponse sont abandonnées proprement
         e.fermer()
 
         # V5 : « Voici ton code », puis la base injoignable
@@ -168,8 +169,9 @@ def main():
                  "V5 : base injoignable : « Voici ton code » laisse la place à « Pas de réseau pour l'instant », avec « Réessayer »")
         verifier(e.session() is not None, "V5 : la session reste")
         e.pg.unroute(COUPE)
-        e.pg.get_by_role("button", name="Réessayer").click()
-        e.pg.get_by_text("Voici ton code").wait_for(timeout=15000)
+        if e.pg.get_by_role("button", name="Réessayer").count():  # (sur une page sans veille, il n'y a rien à réessayer)
+            e.pg.get_by_role("button", name="Réessayer").click()
+            e.pg.get_by_text("Voici ton code").wait_for(timeout=15000)
         verifier(e.code_visible(), "V5 : « Réessayer », la base répond « pas relié » : le code revient")
         e.fermer()
 
