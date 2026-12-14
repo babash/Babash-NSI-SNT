@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSI 1re · Les listes Python</title>
+<title>QCM Pronote : NSI 1re · Les listes Python</title>
 <style>
 :root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
@@ -22,17 +22,20 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
-</style>
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
+.pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
 </head>
 <body>
 <main>
 <p class="meta">Aperçu d'un QCM Pronote · Première NSI</p>
-<h1>NSI 1re · Les listes Python</h1>
+<h1>QCM Pronote : NSI 1re · Les listes Python</h1>
 <p class="meta">16 questions · fichier à importer dans Pronote : <a href="nsi1-listes.xml">nsi1-listes.xml</a></p>
 <p class="meta">Les questions et les options telles que l'élève les voit, dans l'ordre du fichier, sans les réponses ni les retours.</p>
 <section class="q" id="q01"><h2>1. [Listes] Reconnaître un type à son écriture</h2>
 <p class="type">QCU, une seule réponse</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître le type d'une valeur à son écriture.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">valeurs&nbsp;=&nbsp;[<span style="color: #0a4f24;">2</span>,&nbsp;<span style="color: #0a4f24;">4</span>,&nbsp;<span style="color: #0a4f24;">7</span>,&nbsp;<span style="color: #0a4f24;">34</span>,&nbsp;<span style="color: #0a4f24;">23</span>]</div></div><p>Quel est le type de la valeur rangée dans <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">valeurs</code> ?</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Où en es-tu sur les tableaux de Python&nbsp;?</strong></p><p>Ce QCM t'entraîne à lire, modifier et parcourir un tableau.</p><p>16 questions, 25 minutes environ&nbsp;: tu cliques ou coches.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p><hr><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître le type d'une valeur à son écriture.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">valeurs&nbsp;=&nbsp;[<span style="color: #0a4f24;">2</span>,&nbsp;<span style="color: #0a4f24;">4</span>,&nbsp;<span style="color: #0a4f24;">7</span>,&nbsp;<span style="color: #0a4f24;">34</span>,&nbsp;<span style="color: #0a4f24;">23</span>]</div></div><p>Quel est le type de la valeur rangée dans <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">valeurs</code> ?</p></div></div>
 <ol class="opts" type="A">
 <li>Un dictionnaire (dict)</li>
 <li>Un tuple</li>
@@ -179,7 +182,7 @@ p.reponse{margin:.4em 0}
 <li>[2, 3]</li>
 </ol>
 </section>
-<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
+<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
 </body>
 </html>

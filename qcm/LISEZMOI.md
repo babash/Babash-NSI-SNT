@@ -11,45 +11,45 @@ Chaque quiz suit la règle 22 de la philosophie éducative :
 
 ## Les quiz
 
-17 quiz, 314 questions. Chaque quiz a trois fichiers, dans `qcm/<niveau>/` :
+17 quiz, 314 questions. Chacun s'ouvre sur un texte adressé à l'élève, en tête de la question 1 (voir « Ouverture et informations »). Chaque quiz a trois fichiers, dans `qcm/<niveau>/` :
 - `<id>.xml` : le fichier à importer dans Pronote ;
 - `<id>.html` : l'aperçu **élève**, avec les questions et les options dans l'ordre du fichier, sans aucune marque de la bonne réponse et sans les retours ;
 - `<id>-corrige.html` : le **corrigé enseignant·e**, où chaque bonne réponse est écrite en toutes lettres (« Bonne réponse : C »), avec tous les retours. Il ne se donne pas aux élèves.
 
 | Niveau | Notion | Questions | Fichier à importer | Aperçu élève | Corrigé |
 |---|---|---|---|---|---|
-| Seconde (SNT) | Photographie numérique : pixels, couleurs RVB, traitement d'image | 19 | [`snt/snt-pixels-couleurs.xml`](snt/snt-pixels-couleurs.xml) | [aperçu](snt/snt-pixels-couleurs.html) | [corrigé](snt/snt-pixels-couleurs-corrige.html) |
-| Première | Écriture binaire, texte en ASCII, transistor et mémoires | 12 | [`nsi-premiere/nsi1-binaire-architecture.xml`](nsi-premiere/nsi1-binaire-architecture.xml) | [aperçu](nsi-premiere/nsi1-binaire-architecture.html) | [corrigé](nsi-premiere/nsi1-binaire-architecture-corrige.html) |
-| Première | Écriture d'un entier en base 2 et en base 16 | 21 (QCU, choix multiples, réponses courtes et numériques, textes à trous, appariements) | [`nsi-premiere/nsi1-bases-2-et-16.xml`](nsi-premiere/nsi1-bases-2-et-16.xml) | [aperçu](nsi-premiere/nsi1-bases-2-et-16.html) | [corrigé](nsi-premiere/nsi1-bases-2-et-16-corrige.html) |
-| Première | Types, expressions et affectations | 20 (dont 1 appariement, 1 réponse numérique) | [`nsi-premiere/nsi1-types-expressions.xml`](nsi-premiere/nsi1-types-expressions.xml) | [aperçu](nsi-premiere/nsi1-types-expressions.html) | [corrigé](nsi-premiere/nsi1-types-expressions-corrige.html) |
-| Première | Conditions : if, elif, else | 21 | [`nsi-premiere/nsi1-conditions-1.xml`](nsi-premiere/nsi1-conditions-1.xml) | [aperçu](nsi-premiere/nsi1-conditions-1.html) | [corrigé](nsi-premiere/nsi1-conditions-1-corrige.html) |
-| Première | Conditions : blocs imbriqués et erreurs | 17 | [`nsi-premiere/nsi1-conditions-2.xml`](nsi-premiere/nsi1-conditions-2.xml) | [aperçu](nsi-premiere/nsi1-conditions-2.html) | [corrigé](nsi-premiere/nsi1-conditions-2-corrige.html) |
-| Première | Listes Python | 16 (dont 1 choix multiple) | [`nsi-premiere/nsi1-listes.xml`](nsi-premiere/nsi1-listes.xml) | [aperçu](nsi-premiere/nsi1-listes.html) | [corrigé](nsi-premiere/nsi1-listes-corrige.html) |
-| Première | Dictionnaires Python | 20 | [`nsi-premiere/nsi1-dictionnaires.xml`](nsi-premiere/nsi1-dictionnaires.xml) | [aperçu](nsi-premiere/nsi1-dictionnaires.html) | [corrigé](nsi-premiere/nsi1-dictionnaires-corrige.html) |
-| Première | Lire les erreurs de Python (sans fonctions) | 15 | [`nsi-premiere/nsi1-erreurs-python-1.xml`](nsi-premiere/nsi1-erreurs-python-1.xml) | [aperçu](nsi-premiere/nsi1-erreurs-python-1.html) | [corrigé](nsi-premiere/nsi1-erreurs-python-1-corrige.html) |
-| Première | Lire les erreurs de Python (avec des fonctions) | 15 | [`nsi-premiere/nsi1-erreurs-python-2.xml`](nsi-premiere/nsi1-erreurs-python-2.xml) | [aperçu](nsi-premiere/nsi1-erreurs-python-2.html) | [corrigé](nsi-premiere/nsi1-erreurs-python-2-corrige.html) |
-| Première | Coût d'un algorithme : compter les opérations | 20 | [`nsi-premiere/nsi1-cout-1-compter.xml`](nsi-premiere/nsi1-cout-1-compter.xml) | [aperçu](nsi-premiere/nsi1-cout-1-compter.html) | [corrigé](nsi-premiere/nsi1-cout-1-compter-corrige.html) |
-| Première | Coût d'un algorithme : ordres de grandeur | 20 | [`nsi-premiere/nsi1-cout-2-ordres-de-grandeur.xml`](nsi-premiere/nsi1-cout-2-ordres-de-grandeur.xml) | [aperçu](nsi-premiere/nsi1-cout-2-ordres-de-grandeur.html) | [corrigé](nsi-premiere/nsi1-cout-2-ordres-de-grandeur-corrige.html) |
-| Première | Ligne de commande (Linux) | 20 (dont 1 appariement, 3 textes à trous) | [`nsi-premiere/nsi1-ligne-de-commande.xml`](nsi-premiere/nsi1-ligne-de-commande.xml) | [aperçu](nsi-premiere/nsi1-ligne-de-commande.html) | [corrigé](nsi-premiere/nsi1-ligne-de-commande-corrige.html) |
-| Terminale | Programmation orientée objet | 20 | [`nsi-terminale/nsit-poo-1.xml`](nsi-terminale/nsit-poo-1.xml) | [aperçu](nsi-terminale/nsit-poo-1.html) | [corrigé](nsi-terminale/nsit-poo-1-corrige.html) |
-| Terminale | SQL : modèle relationnel et requêtes | 20 | [`nsi-terminale/nsit-sql-1-requetes.xml`](nsi-terminale/nsit-sql-1-requetes.xml) | [aperçu](nsi-terminale/nsit-sql-1-requetes.html) | [corrigé](nsi-terminale/nsit-sql-1-requetes-corrige.html) |
-| Terminale | SQL : jointures et mises à jour | 20 | [`nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml`](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml) | [aperçu](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.html) | [corrigé](nsi-terminale/nsit-sql-2-jointures-mises-a-jour-corrige.html) |
+| Seconde (SNT) | Photographie numérique : pixels, couleurs RVB, traitement d'image | 19, 25 minutes | [`snt/snt-pixels-couleurs.xml`](snt/snt-pixels-couleurs.xml) | [aperçu](snt/snt-pixels-couleurs.html) | [corrigé](snt/snt-pixels-couleurs-corrige.html) |
+| Première | Écriture binaire, texte en ASCII, transistor et mémoires | 12, 20 minutes | [`nsi-premiere/nsi1-binaire-architecture.xml`](nsi-premiere/nsi1-binaire-architecture.xml) | [aperçu](nsi-premiere/nsi1-binaire-architecture.html) | [corrigé](nsi-premiere/nsi1-binaire-architecture-corrige.html) |
+| Première | Écriture d'un entier en base 2 et en base 16 | 21 (QCU, choix multiples, réponses courtes et numériques, textes à trous à compléter au clavier, appariements), 45 minutes | [`nsi-premiere/nsi1-bases-2-et-16.xml`](nsi-premiere/nsi1-bases-2-et-16.xml) | [aperçu](nsi-premiere/nsi1-bases-2-et-16.html) | [corrigé](nsi-premiere/nsi1-bases-2-et-16-corrige.html) |
+| Première | Types, expressions et affectations | 20 (dont 1 appariement, 1 réponse numérique), 25 minutes | [`nsi-premiere/nsi1-types-expressions.xml`](nsi-premiere/nsi1-types-expressions.xml) | [aperçu](nsi-premiere/nsi1-types-expressions.html) | [corrigé](nsi-premiere/nsi1-types-expressions-corrige.html) |
+| Première | Conditions : if, elif, else | 21, 30 minutes | [`nsi-premiere/nsi1-conditions-1.xml`](nsi-premiere/nsi1-conditions-1.xml) | [aperçu](nsi-premiere/nsi1-conditions-1.html) | [corrigé](nsi-premiere/nsi1-conditions-1-corrige.html) |
+| Première | Conditions : blocs imbriqués et erreurs | 17, 30 minutes | [`nsi-premiere/nsi1-conditions-2.xml`](nsi-premiere/nsi1-conditions-2.xml) | [aperçu](nsi-premiere/nsi1-conditions-2.html) | [corrigé](nsi-premiere/nsi1-conditions-2-corrige.html) |
+| Première | Listes Python | 16 (dont 1 choix multiple), 25 minutes | [`nsi-premiere/nsi1-listes.xml`](nsi-premiere/nsi1-listes.xml) | [aperçu](nsi-premiere/nsi1-listes.html) | [corrigé](nsi-premiere/nsi1-listes-corrige.html) |
+| Première | Dictionnaires Python | 20, 25 minutes | [`nsi-premiere/nsi1-dictionnaires.xml`](nsi-premiere/nsi1-dictionnaires.xml) | [aperçu](nsi-premiere/nsi1-dictionnaires.html) | [corrigé](nsi-premiere/nsi1-dictionnaires-corrige.html) |
+| Première | Lire les erreurs de Python (sans fonctions) | 15, 25 minutes | [`nsi-premiere/nsi1-erreurs-python-1.xml`](nsi-premiere/nsi1-erreurs-python-1.xml) | [aperçu](nsi-premiere/nsi1-erreurs-python-1.html) | [corrigé](nsi-premiere/nsi1-erreurs-python-1-corrige.html) |
+| Première | Lire les erreurs de Python (avec des fonctions) | 15, 25 minutes | [`nsi-premiere/nsi1-erreurs-python-2.xml`](nsi-premiere/nsi1-erreurs-python-2.xml) | [aperçu](nsi-premiere/nsi1-erreurs-python-2.html) | [corrigé](nsi-premiere/nsi1-erreurs-python-2-corrige.html) |
+| Première | Coût d'un algorithme : compter les opérations | 20, 30 minutes | [`nsi-premiere/nsi1-cout-1-compter.xml`](nsi-premiere/nsi1-cout-1-compter.xml) | [aperçu](nsi-premiere/nsi1-cout-1-compter.html) | [corrigé](nsi-premiere/nsi1-cout-1-compter-corrige.html) |
+| Première | Coût d'un algorithme : ordres de grandeur | 20, 25 minutes | [`nsi-premiere/nsi1-cout-2-ordres-de-grandeur.xml`](nsi-premiere/nsi1-cout-2-ordres-de-grandeur.xml) | [aperçu](nsi-premiere/nsi1-cout-2-ordres-de-grandeur.html) | [corrigé](nsi-premiere/nsi1-cout-2-ordres-de-grandeur-corrige.html) |
+| Première | Ligne de commande (Linux) | 20 (dont 1 appariement, 3 textes à trous à listes), 25 minutes | [`nsi-premiere/nsi1-ligne-de-commande.xml`](nsi-premiere/nsi1-ligne-de-commande.xml) | [aperçu](nsi-premiere/nsi1-ligne-de-commande.html) | [corrigé](nsi-premiere/nsi1-ligne-de-commande-corrige.html) |
+| Terminale | Programmation orientée objet | 20, 35 minutes | [`nsi-terminale/nsit-poo-1.xml`](nsi-terminale/nsit-poo-1.xml) | [aperçu](nsi-terminale/nsit-poo-1.html) | [corrigé](nsi-terminale/nsit-poo-1-corrige.html) |
+| Terminale | SQL : modèle relationnel et requêtes | 20, 30 minutes | [`nsi-terminale/nsit-sql-1-requetes.xml`](nsi-terminale/nsit-sql-1-requetes.xml) | [aperçu](nsi-terminale/nsit-sql-1-requetes.html) | [corrigé](nsi-terminale/nsit-sql-1-requetes-corrige.html) |
+| Terminale | SQL : jointures et mises à jour | 20, 30 minutes | [`nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml`](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.xml) | [aperçu](nsi-terminale/nsit-sql-2-jointures-mises-a-jour.html) | [corrigé](nsi-terminale/nsit-sql-2-jointures-mises-a-jour-corrige.html) |
 | Terminale | Arbres binaires et ABR (révision), avec les arbres dessinés | 18 (9 QCU, 2 choix multiples, 4 nombres, 1 réponse courte, 1 association, 1 texte à trous), 35 minutes | [`nsi-terminale/nsit-arbres-revision.xml`](nsi-terminale/nsit-arbres-revision.xml) | [aperçu](nsi-terminale/nsit-arbres-revision.html) | [corrigé](nsi-terminale/nsit-arbres-revision-corrige.html) |
 
 Les deux quiz de conditions conviennent aussi en seconde (SNT, partie programmation), comme « Types, expressions et affectations ».
 
 Le coût des algorithmes est rangé en première : c'est là qu'il est au programme (parcours séquentiel, tris, dichotomie). Les deux quiz servent aussi de rappel en terminale.
 
-« Binaire et architecture » réunit les 12 questions retirées du quiz SNT (le binaire, le texte et l'architecture sont au programme de NSI 1re). Il est plus court que les autres : il se prête à une séance de 15 minutes.
+« Binaire et architecture » réunit les 12 questions retirées du quiz SNT (le binaire, le texte et l'architecture sont au programme de NSI 1re). Il est plus court que les autres : il se prête à une séance courte (20 minutes environ).
 
 **Les fichiers XML restent dans ce dépôt public**, même s'ils contiennent les réponses (Pronote en a besoin à l'import) : l'enseignant a décidé le 20/11/2026 que la fuite d'un corrigé ne l'inquiète pas à ce stade.
 
 ## Importer un quiz dans Pronote
 1. Télécharger le fichier `.xml` du quiz (et non un des aperçus `.html`) : sur GitHub, ouvrir le fichier, puis « Download raw file » (télécharger le fichier brut).
 2. Dans le **client** Pronote : clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML » (le geste de l'enseignant pour les essais du 8/12).
-3. Choisir le fichier. Pronote crée les questions, avec le titre du quiz (par exemple « NSI 1re · Les listes Python »), le niveau et la matière indiqués dans le fichier.
+3. Choisir le fichier. Pronote crée les questions, avec le titre du quiz (par exemple « QCM Pronote : NSI 1re · Les listes Python »), le niveau et la matière indiqués dans le fichier. **Un QCM déjà importé sous son ancien nom n'est pas remplacé** : le nouvel import en ajoute un second, sous le nouveau nom (« QCM Pronote : … ») ; supprimer l'ancien à la main dans Pronote si l'on n'en veut qu'un.
 4. Relire le QCM dans Pronote avant de le donner, surtout la première fois : le code doit être coloré et bien indenté, et chaque option doit avoir son retour. Le corrigé `…-corrige.html` aide à cette relecture.
-5. Le donner aux élèves comme un devoir ou une évaluation, avec la correction et les retours affichés après la réponse : ce sont des quiz formatifs.
+5. Le donner aux élèves comme un devoir ou une évaluation, avec la correction et les retours affichés après chaque réponse : ce sont des quiz formatifs, et l'ouverture dit à l'élève « lis le retour » (ce réglage du devoir n'a pas encore été vu dans Pronote : à essayer ; la notation des choix multiples en tout ou rien aussi). Coller dans la consigne du devoir le texte « Consigne du devoir », en tête du corrigé (et dans le commentaire en tête du fichier XML).
 
 La bonne réponse est déjà placée dans un ordre équilibré et sans motif : le mélange des réponses n'est pas nécessaire. S'il est activé dans Pronote, il reste sans danger.
 
@@ -71,7 +71,9 @@ La référence pour tout nouveau QCM. Essais : `essais/arbres/` (première séri
 
 | Ce qu'on met dans le fichier | Résultat |
 |---|---|
-| La forme des 16 QCM publiés (choix unique, choix multiple, nombre, réponse courte, association, texte à trous à listes) | s'importe et s'affiche (essais 00 et 04) |
+| Choix unique, choix multiple, nombre, réponse courte, association, texte à trous **à listes** (`{:MULTICHOICE:}`) : les types de l'essai 04 (l'essai 00 est un choix unique copié d'un QCM publié) | s'importent et s'affichent (essais 00 et 04) |
+| Les 16 QCM publiés avant le 8/12, fichiers entiers (exports de Pronote retouchés), dont les 3 textes à trous **à compléter au clavier** (`{:SHORTANSWER:}`) de « base 2 et base 16 » (questions 16, 20 et 21) | s'importent (enseignant, 8/12, 11:15 : « les 16 QCM du site s'importent bien ») ; **l'affichage des cases à taper dans le code et leur notation n'ont pas été regardés : à essayer dans Pronote** (essai 26) |
+| Les 16 QCM avec leur ouverture (T313, T317 : texte en tête de la question 1, `&nbsp;` avant « ? » et « : ») | **à essayer dans Pronote** : même forme que l'ouverture du QCM des arbres (importé), mais pas encore importés ; essai 26 (`essais/ouvertures/`, le QCM « base 2 et base 16 » sous un nom d'essai) |
 | Retours d'une réponse fausse précise (nombre, réponse courte, avec `*` pour toute autre réponse) et d'un choix de liste (`#retour` du texte à trous) | affichés après la réponse (05) |
 | Image PNG à la façon de Pronote : `<image_base64>` après `<questiontext>`, base64 en lignes de 76 caractères, `<editeur>0</editeur>` | affichée, à la bonne taille avec un PNG à 2 pixels par pixel (01, 02, 03) |
 | **SVG écrit dans le texte de l'énoncé** (attributs de présentation seulement, fond blanc dessiné, police du système) | **affiché** (10), quatre arbres aussi (15) |
@@ -128,6 +130,15 @@ Chaque QCM Pronote s'ouvre sur un texte adressé à l'élève : à quoi il sert,
 
 Pour l'enseignant·e, Pronote ne garde que le nom du QCM (« QCM Pronote : … »), le niveau et la matière de la catégorie. Le reste (notions et programme, objectif, moment conseillé, durée, nombre et types de questions, « tout se corrige seul », barème, auteur, licence, adresse de la fiche, version et date) est dans le commentaire en tête du fichier, dans le corrigé et dans la fiche du site. Sources : champs `ouverture` et `enseignant` (modèle : `sources/nsi-terminale/nsit-arbres-revision.json`).
 
+**Les 17 QCM ont leur ouverture et leur bloc pour l'enseignant·e (T313, 14/12)**, sous la forme exacte du QCM des arbres, la seule dont l'import est confirmé : nom « QCM Pronote : … » (le titre de la fiche du site), niveau et matière dans la catégorie ; ouverture en tête de la question 1 ; consigne du devoir et bloc pour l'enseignant·e dans le commentaire en tête du fichier et dans le corrigé. Pour les 16 QCM écrits avant le 8/12 :
+- **rien d'autre ne change dans le fichier** : leurs réglages (`objectif_couleur: true`, code sans passage à la ligne, positions tirées de l'identifiant) gardent chaque question à l'octet près. `python3 -I qcm/outils/controler_ouverture.py` le prouve contre `origin/main` (ou `--ref <commit>`) : en-tête identique hors commentaire et nom ; question 1 identique une fois l'ouverture retirée ; questions 2 à n identiques à l'octet ;
+- **la durée** est calculée par `python3 -I qcm/outils/duree_qcm.py` (`--detail <id>` pour le détail) : temps de chaque question selon un barème écrit (lecture, lignes de code, réflexion selon le type, et, depuis T317, **15 s par étape de calcul** pour une question à calcul en plusieurs étapes : champ `calcul` de la question dans la source, une étape = un produit, une division, une somme, la conversion d'un chiffre ou un état à noter dans une trace longue), calé sur la table du QCM des arbres, × 1,5 (« mes élèves sont 1,5 fois plus lents »), + 15 s de retour par question, + 30 s d'ouverture, arrondi aux 5 minutes supérieures ;
+- durées avant / après le temps de calcul (T317, Critique T314) : base 2 et 16, 35 → 45 minutes ; binaire et architecture, 15 → 20 ; coût 1, 25 → 30 ; programmation objet, 30 → 35 ; les 12 autres ne changent pas ; le QCM des arbres reste à 35 (il n'a pas de champ `calcul`) ;
+- `nombres_en_lettres` (champ de l'ouverture) écrit « Douze questions, vingt minutes » quand la réponse de la question 1 est ce nombre (binaire et architecture : 1100 en binaire, réponse 12) ;
+- le réglage `regles_t287: false` les dispense des règles de la Critique T287, écrites pour les QCM conçus depuis ; leurs écarts à ces règles et ceux de leurs fiches sont des points « à relire », pas des erreurs ;
+- `verifier_qcm.py` refuse un QCM sans ouverture, avec une ouverture ailleurs qu'en tête de la question 1, de plus de 40 mots en tête de la question 1 ou de plus de 60 mots dans la consigne du devoir, sans bloc pour l'enseignant·e, ou dont le nom n'est pas « QCM Pronote : … » (essayé à l'envers par `essais_a_l_envers.py`) ;
+- **le bloc pour l'enseignant·e se lit dans le fichier produit** (T317, Critique T314) : le libellé d'un texte à trous vient de ses trous dans le XML (`{:MULTICHOICE:}` : « à listes » ; `{:SHORTANSWER:}` : « à compléter au clavier ») ; les lignes « Programme (2019) » sont les intitulés exacts de `donnees/referentiels/programmes.json` ; le bloc ne dit plus « et la difficulté monte » (non vérifié, faux pour « Conditions 2 ») ; il dit le réglage du devoir dont dépend « lis le retour » (à essayer) ; « comment on répond » est écrit par le générateur à partir des types (« tu cliques sur une seule réponse », sinon « tu cliques, coches, tapes, relies ou choisis » selon les types présents) ; espace insécable avant « ? » et « : » dans l'ouverture et la consigne. Le réglage `bloc_t317: false` garde le QCM des arbres tel qu'il a été importé et publié. `verifier_qcm.py` contrôle les trois premiers points, et `essais_a_l_envers.py` les essaie à l'envers.
+
 La ligne « Objectif » du QCM des arbres n'a pas de couleur imposée (réglage `objectif_couleur`) : elle suit le thème de Pronote. Les 16 QCM publiés l'écrivent en gris `#3b3b3b`, sans fond : à revoir si Pronote a un mode sombre.
 
 ## Le code affiché
@@ -169,7 +180,7 @@ python3 -I qcm/outils/verifier_qcm.py     # contrôle tout ; code de sortie 1 en
   - chaque extrait Python est lancé avec `python3 -I` (Python 3.13 est la référence pour les messages d'erreur) ;
   - chaque requête SQL est lancée dans SQLite, en mémoire, sur la petite base décrite dans la source.
 
-Le reste se relit à la main : les distracteurs viennent-ils d'erreurs typiques ? Les énoncés sont-ils impersonnels et courts, le vocabulaire anglais traduit, le contexte de Mayotte sans cliché ?
+Le reste se relit à la main : les distracteurs viennent-ils d'erreurs typiques ? Les énoncés sont-ils courts et au tutoiement (les QCM Pronote tutoient, comme les TD : décision de l'enseignant du 8/12 ; les 16 QCM écrits avant le 8/12 ont encore des énoncés impersonnels, à reprendre dans une tâche à part), le vocabulaire anglais traduit, le contexte de Mayotte sans cliché ?
 
 ### Le format d'une source
 Un quiz est un fichier JSON, proche du format des cours-quiz de QuizzNSI. Ses champs :

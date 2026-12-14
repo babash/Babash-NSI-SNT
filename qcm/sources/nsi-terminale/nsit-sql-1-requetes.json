@@ -1,12 +1,12 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsit-sql-1-requetes",
- "titre": "NSI Tle · SQL 1 : modèle relationnel et requêtes",
+ "titre": "QCM Pronote : NSI Tle · SQL 1 : modèle relationnel et requêtes",
  "niveau": "nsi-terminale",
  "justification_niveau": "modèle relationnel et langage SQL : programme de terminale, rubrique Bases de données.",
  "programme": [
-  "nsi-tle-2019.bases-de-donnees.modele-relationnel : Modèle relationnel (relation, attribut, domaine, clé primaire, clé étrangère, schéma relationnel)",
-  "nsi-tle-2019.bases-de-donnees.sql : Langage SQL : requêtes d'interrogation (SELECT, FROM, WHERE)"
+  "nsi-tle-2019.bases-de-donnees.modele-relationnel : Modèle relationnel",
+  "nsi-tle-2019.bases-de-donnees.sql : Langage SQL : requêtes d'interrogation et de mise à jour"
  ],
  "notions": [
   "donnees.bdd.relationnel",
@@ -65,6 +65,36 @@
   "q11 : la cannelle remplace, dans les données, un exemple de la liste des clichés à éviter."
  ],
  "retirees": [],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur les bases de données ?",
+  "revise": "Ce QCM t'entraîne sur le modèle relationnel et les requêtes d'interrogation.",
+  "a_la_fin": "Tu vérifies que tu sais lire un schéma et écrire une requête qui filtre, trie ou compte.",
+  "duree_minutes": 30,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Modèle relationnel",
+   "Langage SQL",
+   "Requêtes d'interrogation"
+  ],
+  "objectif": "S'entraîner sur le vocabulaire du modèle relationnel et les requêtes d'interrogation en SQL.",
+  "moment": "après le cours et le TD sur le modèle relationnel et SQL, avant « SQL 2 » ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-sql-1-requetes",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

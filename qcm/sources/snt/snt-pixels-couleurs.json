@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "snt-pixels-couleurs",
- "titre": "SNT · Pixels et couleurs",
+ "titre": "QCM Pronote : SNT · Pixels et couleurs",
  "niveau": "snt",
  "justification_niveau": "thème « La photographie numérique » de SNT : photosites, pixels, résolution, profondeur de couleur, traitement d'image par programme.",
  "programme": [
@@ -52,6 +52,38 @@
    "raison": "représentation d'un texte : programme de NSI 1re. Déplacée dans « NSI 1re · Binaire et architecture » (`nsi-premiere/nsi1-binaire-architecture`)."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur l'image numérique ?",
+  "revise": "Ce QCM t'entraîne sur les pixels, le codage des couleurs et le traitement d'image.",
+  "a_la_fin": "Tu vérifies que tu sais calculer la taille d'une image et coder une couleur.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Pixels et définition",
+   "Codage des couleurs",
+   "Traitement d'image",
+   "Photographie numérique",
+   "Écriture binaire et hexadécimale"
+  ],
+  "objectif": "S'entraîner sur la photographie numérique : définition, codage RVB, traitement d'image.",
+  "moment": "après le cours et les activités sur la photographie numérique, ou avant une évaluation ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 19 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-snt-pixels-couleurs",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",
@@ -372,6 +404,7 @@
    "id": "q11",
    "nom": "[Pixels] La taille d'une image sans compression",
    "objectif": "Calculer la taille d'une image : définition × octets par pixel.",
+   "calcul": 2,
    "question": [
     "Une image de 1 000 × 500 pixels est codée en RVB, un octet par composante, sans compression. Quelle est sa taille ?"
    ],
@@ -444,6 +477,7 @@
    "id": "q13",
    "nom": "[Pixels] La résolution",
    "objectif": "Comprendre la résolution d'une image imprimée, en pixels par pouce.",
+   "calcul": 2,
    "question": [
     "Une image est imprimée avec une résolution de 300 ppp (pixels par pouce ; un pouce mesure 2,54 cm). Que veut dire ce nombre ?"
    ],

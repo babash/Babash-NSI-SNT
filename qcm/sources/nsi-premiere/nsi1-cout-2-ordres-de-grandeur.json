@@ -1,13 +1,13 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-cout-2-ordres-de-grandeur",
- "titre": "NSI 1re · Coût d'un algorithme 2 : ordres de grandeur",
+ "titre": "QCM Pronote : NSI 1re · Coût d'un algorithme 2 : ordres de grandeur",
  "niveau": "nsi-premiere",
  "justification_niveau": "le coût (constant, linéaire, quadratique, logarithmique) est au programme de première ; la notation O, non exigée par le BO, est employée comme écriture courte de ces familles. Sert aussi de rappel en terminale.",
  "programme": [
-  "nsi-1re-2019.algorithmique.parcours-sequentiel : coût linéaire",
-  "nsi-1re-2019.algorithmique.tris : coût quadratique",
-  "nsi-1re-2019.algorithmique.dichotomie : coût logarithmique"
+  "nsi-1re-2019.algorithmique.parcours-sequentiel : Parcours séquentiel d'un tableau",
+  "nsi-1re-2019.algorithmique.tris : Tris par insertion, par sélection",
+  "nsi-1re-2019.algorithmique.dichotomie : Recherche dichotomique dans un tableau trié"
  ],
  "notions": [
   "algo.complexite",
@@ -42,6 +42,37 @@
    "raison": "copie exacte des questions 25 à 40 du quiz de 40 : elles sont toutes dans ce quiz."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur les ordres de grandeur ?",
+  "revise": "Ce QCM t'entraîne à reconnaître la famille de coût d'un programme.",
+  "a_la_fin": "Tu vérifies que tu sais simplifier un coût et donner le coût des recherches séquentielle et dichotomique.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Coût et complexité",
+   "Recherche séquentielle",
+   "Recherche dichotomique",
+   "Dictionnaires"
+  ],
+  "objectif": "S'entraîner à reconnaître et à classer les familles de coût, dont celles des recherches séquentielle et dichotomique.",
+  "moment": "après « Coût d'un algorithme 1 » et le cours sur la dichotomie (sert aussi de rappel en terminale) ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-cout-2-ordres-de-grandeur",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

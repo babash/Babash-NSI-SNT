@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Corrigé enseignant·e : NSI 1re · La ligne de commande (Linux)</title>
+<title>Corrigé enseignant·e : QCM Pronote : NSI 1re · La ligne de commande (Linux)</title>
 <style>
 :root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
@@ -23,18 +23,22 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
-</style>
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
+.pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
 </head>
 <body>
 <main>
 <p class="meta">Corrigé d'un QCM Pronote · Première NSI</p>
-<h1>Corrigé enseignant·e : NSI 1re · La ligne de commande (Linux)</h1>
+<h1>Corrigé enseignant·e : QCM Pronote : NSI 1re · La ligne de commande (Linux)</h1>
 <p class="meta">20 questions · fichier à importer dans Pronote : <a href="nsi1-ligne-de-commande.xml">nsi1-ligne-de-commande.xml</a></p>
-<p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. Elle sert à relire le quiz ; elle ne se donne pas aux élèves. L'aperçu sans réponses : <a href="nsi1-ligne-de-commande.html">nsi1-ligne-de-commande.html</a>.</p>
-<section class="q" id="q01"><h2>1. [Navigation] La commande pwd</h2>
+<p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. Elle sert à relire le quizz ; elle ne se donne pas aux élèves. L'aperçu sans réponses : <a href="nsi1-ligne-de-commande.html">nsi1-ligne-de-commande.html</a>.</p>
+<section class="q" id="enseignant"><h2>Pour l'enseignant·e</h2><p><strong>QCM Pronote : NSI 1re · La ligne de commande (Linux)</strong>. Première NSI.</p><p>Notions : Ligne de commande ; Fichiers, arborescence et droits. Programme (2019) : Systèmes d&#x27;exploitation.</p><p>Objectif : S&#x27;entraîner aux commandes de base de Linux, à l&#x27;arborescence et aux droits. Moment conseillé : après le cours et le TP sur la ligne de commande ; à la maison ou en classe, sur téléphone ou ordinateur.</p><p>20 questions (16 choix uniques, 3 textes à trous à listes, 1 association), 25 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 20 points. Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d&#x27;ouverture. Régler le devoir pour afficher la correction et les retours après chaque réponse : l&#x27;ouverture dit à l&#x27;élève de lire le retour (réglage à essayer dans Pronote).</p><p>Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : <a href="https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande">https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande</a>. Version 1.1, 14/12/2026.</p></section><section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2><div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;"><p><strong>Où en es-tu sur la ligne de commande&nbsp;?</strong></p><p>Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.</p><p>Tu vérifies que tu sais te repérer dans l'arborescence et modifier des droits.</p><p>20 questions, 25 minutes environ&nbsp;: tu cliques, relies ou choisis.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p></div></div><p class="meta">Si les questions sont mélangées dans Pronote, seule cette consigne reste en premier.</p></section><section class="q" id="q01"><h2>1. [Navigation] La commande pwd</h2>
 <p class="type">QCU, une seule réponse</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir ce qu'affiche la commande pwd.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">pwd</span></div></div><p>Que fait exactement cette commande ?</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Où en es-tu sur la ligne de commande&nbsp;?</strong></p><p>Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.</p><p>20 questions, 25 minutes environ&nbsp;: tu cliques, relies ou choisis.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p><hr><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir ce qu'affiche la commande pwd.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">pwd</span></div></div><p>Que fait exactement cette commande ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Elle change le mot de passe de l&#x27;utilisateur<span class="fb">Retour : C&#x27;est une confusion fréquente : pour changer de mot de passe, la commande est passwd. pwd veut dire print working directory, « affiche le répertoire de travail ».</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Elle affiche le contenu du dossier courant<span class="fb">Retour : Pour lister les fichiers et sous-dossiers, la commande est ls (list). pwd affiche seulement le chemin du dossier où tu es.</span></li>
@@ -45,6 +49,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir le répertoire atteint avec un chemin relatif ..</p><p>Le répertoire de travail est /home/eleve/sauvegardes. On saisit la commande suivante.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">cd</span>&nbsp;..</div></div><p>Quel est le nouveau répertoire de travail ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>/home/eleve<span class="fb">Retour : Oui : .. désigne le répertoire parent. Depuis /home/eleve/sauvegardes, on remonte d&#x27;un niveau, dans /home/eleve.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>/home<span class="fb">Retour : Ce serait remonter de deux niveaux, avec cd ../.. ; .. ne fait monter que d&#x27;un niveau.</span></li>
@@ -55,6 +60,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Distinguer un chemin absolu d'un chemin relatif.</p><p>Parmi ces chemins, lequel est un chemin absolu ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>sauvegardes/note.txt<span class="fb">Retour : Ce chemin ne commence pas par / : il est relatif, il part du répertoire de travail.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>/var/log/sys.log<span class="fb">Retour : Oui : un chemin absolu commence toujours par la racine /. Il désigne le même fichier, quel que soit le répertoire de travail.</span></li>
@@ -65,6 +71,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Lister aussi les fichiers dont le nom commence par un point.</p><p>Un dossier de configuration au nom qui commence par un point (par exemple .secret) n'apparaît pas avec ls.</p><p>Quelle commande l'affiche aussi ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>ls -a<span class="fb">Retour : Oui : l&#x27;option -a (all, « tout ») liste tous les éléments, y compris les fichiers et dossiers cachés, ceux dont le nom commence par un point.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>ls -l<span class="fb">Retour : -l (long) affiche les détails : droits, taille, propriétaire. Mais les éléments cachés restent cachés sans -a.</span></li>
@@ -75,6 +82,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Créer un fichier vide sans ouvrir d'éditeur.</p><p>Quelle commande crée un fichier texte vide nommé script.sh ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>mkdir script.sh<span class="fb">Retour : mkdir (make directory) crée un dossier, pas un fichier : on aurait un dossier nommé script.sh.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>cat script.sh<span class="fb">Retour : cat affiche le contenu d&#x27;un fichier qui existe. Ici, il répondrait « No such file or directory » (fichier ou dossier introuvable).</span></li>
@@ -85,6 +93,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire une copie dans le bon ordre : source puis destination.</p><p>Quelle commande copie le fichier note.txt dans le dossier sauvegardes/ du répertoire de travail ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>mv note.txt sauvegardes/<span class="fb">Retour : mv (move) déplace le fichier : il n&#x27;y aurait plus de note.txt à sa place d&#x27;origine. Pour garder l&#x27;original, on copie avec cp.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>cp note.txt sauvegardes/<span class="fb">Retour : Oui : cp (copy) s&#x27;écrit cp source destination. note.txt reste en place, et une copie arrive dans sauvegardes/.</span></li>
@@ -95,6 +104,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Renommer un fichier avec mv.</p><p>Quelle commande renomme ancien.txt en nouveau.txt, dans le même répertoire ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>rename ancien.txt nouveau.txt<span class="fb">Retour : rename existe sur certains systèmes, mais pour renommer beaucoup de fichiers à la fois, avec une autre syntaxe. Pour un seul fichier, on utilise mv.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>cp ancien.txt nouveau.txt<span class="fb">Retour : cp fait une copie : ancien.txt existerait toujours, à côté de nouveau.txt.</span></li>
@@ -105,6 +115,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Choisir la commande qui supprime un dossier et son contenu.</p><p>Quelle commande supprime définitivement le dossier archives, qui contient déjà plusieurs fichiers ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>rm archives<span class="fb">Retour : Sans option, rm refuse de supprimer un dossier : « cannot remove &#x27;archives&#x27;: Is a directory » (c&#x27;est un dossier).</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>rm -r archives<span class="fb">Retour : Oui : l&#x27;option -r (récursif) supprime le dossier et tout ce qu&#x27;il contient. Attention : sous Linux, il n&#x27;y a pas de corbeille.</span></li>
@@ -115,6 +126,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Afficher tout le contenu d'un fichier dans le terminal.</p><p>Quelle commande affiche tout le contenu du fichier sys.log dans le terminal ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>cat sys.log<span class="fb">Retour : Oui : cat (de concatenate, « mettre bout à bout ») affiche le contenu du fichier directement dans le terminal.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>read sys.log<span class="fb">Retour : read lit ce qu&#x27;on tape au clavier et le range dans une variable. Ici, Bash refuse aussitôt le nom : « read: sys.log&#x27;: not a valid identifier ». Pour afficher un fichier, on utilise cat.</span></li>
@@ -125,6 +137,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir quelle commande cherche un texte dans un fichier.</p><p>Quelle commande recherche un texte dans un fichier ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>ls<span class="fb">Retour : ls liste les fichiers d&#x27;un dossier ; il ne regarde pas à l&#x27;intérieur des fichiers.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>grep<span class="fb">Retour : Oui : grep motif fichier affiche les lignes du fichier qui contiennent le motif. Par exemple, grep erreur sys.log.</span></li>
@@ -135,6 +148,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir obtenir le mode d'emploi détaillé d'une commande.</p><p>Quelle commande affiche le fonctionnement détaillé d'une autre commande ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>help<span class="fb">Retour : help n&#x27;explique que les commandes internes de Bash, comme cd. Pour une commande comme chmod, la page de manuel s&#x27;ouvre avec man.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>sudo<span class="fb">Retour : sudo lance une commande avec les droits du super-utilisateur ; il n&#x27;explique rien.</span></li>
@@ -145,6 +159,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir décompresser un fichier .zip.</p><p>Quelle commande décompresse le fichier archive.zip ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>man archive.zip<span class="fb">Retour : man affiche le manuel d&#x27;une commande ; avec un nom de fichier, il ne trouverait pas de page de manuel.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>chmod archive.zip<span class="fb">Retour : chmod change les droits d&#x27;un fichier, et il attend des droits avant le nom. Il ne décompresse rien.</span></li>
@@ -155,6 +170,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir ce que fait sudo.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">sudo</span>&nbsp;apt&nbsp;update</div></div><p>Quel est le rôle de <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">sudo</code> au début de cette ligne ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Supprimer des fichiers<span class="fb">Retour : La suppression se fait avec rm. sudo ne fait rien seul : il donne des droits à la commande qui le suit.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Aller à la racine du système<span class="fb">Retour : Pour aller à la racine, on écrit cd /. sudo ne change pas de répertoire.</span></li>
@@ -165,11 +181,12 @@ p.reponse{margin:.4em 0}
 <p class="type">Appariement</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque droit à sa valeur dans la notation octale de chmod.</p><p>Dans la notation octale de chmod (comme chmod 754), chaque droit a une valeur.</p><p>Associer chaque droit à sa valeur.</p></div></div>
 <table><tr><th>Élément</th><th>Association attendue</th></tr><tr><td>Lire (r)</td><td>4</td></tr><tr><td>Exécuter (x)</td><td>1</td></tr><tr><td>Écrire (w)</td><td>2</td></tr></table>
-<p class="fb">Retour : r vaut 4, w vaut 2, x vaut 1 : on additionne les droits accordés. rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, r-- = 4.</p>
+<p class="fb">Explication (pour l'enseignant·e, non envoyée) : r vaut 4, w vaut 2, x vaut 1 : on additionne les droits accordés. rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, r-- = 4.</p>
 </section><section class="q" id="q15"><h2>15. [Droits] L&#x27;ordre des trois groupes de droits</h2>
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir dans quel ordre s'écrivent les droits d'un fichier.</p><p>Dans <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">-rwxr-x---</code>, dans quel ordre sont écrits les trois groupes de droits ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Groupe, propriétaire, autres<span class="fb">Retour : Le premier bloc rwx est celui du propriétaire, qui a en général le plus de droits. Le groupe vient ensuite.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Propriétaire, autres, groupe<span class="fb">Retour : Le groupe passe avant les autres : on va du plus proche (le propriétaire) au plus éloigné (tous les autres utilisateurs).</span></li>
@@ -180,6 +197,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Lire les droits accordés au groupe dans une écriture -rwxr-xr--.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #474747; font-style: italic;">$</span>&nbsp;<span style="color: #5c3c00; text-decoration: underline;">ls</span>&nbsp;<span style="color: #00507a;">-l</span>&nbsp;rapport.sh</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">-rwxr-xr--</span>&nbsp;1&nbsp;eleve&nbsp;gp1&nbsp;120&nbsp;nov.&nbsp;20&nbsp;10:00&nbsp;rapport.sh</div></div><p>Quels droits a le groupe gp1 sur le fichier rapport.sh ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>L&#x27;exécution seulement<span class="fb">Retour : Le bloc du groupe est r-x : il contient aussi r, la lecture. Découpe -rwxr-xr-- en rwx, r-x et r--.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La lecture seulement<span class="fb">Retour : r-- est le bloc des autres utilisateurs. Le groupe, au milieu, a r-x : lecture et exécution.</span></li>
@@ -190,6 +208,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Choisir la notation de chmod qui fixe exactement les droits voulus.</p><p>Quelle commande donne à tous les utilisateurs le droit de lecture, et uniquement ce droit, sur le fichier UnFichier ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>chmod 444 UnFichier<span class="fb">Retour : Oui : 4 est la lecture ; 444 donne r-- au propriétaire, au groupe et aux autres, et retire tous les autres droits : r--r--r--.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>chmod a+r UnFichier<span class="fb">Retour : +r ajoute la lecture, mais garde les droits existants : un fichier en rw-r----- deviendrait rw-r--r--, avec encore l&#x27;écriture. Pour fixer exactement les droits, on utilise l&#x27;octal.</span></li>
@@ -212,7 +231,7 @@ p.reponse{margin:.4em 0}
 <p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>
 <p class="fb">Retour : On écrit d&#x27;abord la commande qu&#x27;on lance, man, puis le nom de la commande dont on veut le manuel : man chmod. On quitte le manuel avec la touche q.</p>
 </section>
-<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
+<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
 </body>
 </html>

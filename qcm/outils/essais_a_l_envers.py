@@ -74,6 +74,84 @@ with tempfile.TemporaryDirectory() as d:
         essai(nom, arbres, lambda q: V.verifier_fiche_et_corrige(q, corrige, chemin))
 essai('témoin : la vraie fiche', arbres, lambda q: V.verifier_fiche_et_corrige(q, corrige), refuse=False)
 
+# T313 : l'ouverture de tous les QCM (règle de l'enseignant du 8/12), essayée sur un QCM de 2026-11 (les listes)
+import xml.etree.ElementTree as ET  # noqa: E402
+import construire_qcm as B  # noqa: E402
+listes = [q for q in C.lire_sources() if q['id'] == 'nsi1-listes'][0]
+
+
+def questions_du_xml(quiz, retouche=lambda x: x):
+    x = retouche(B.construire_xml(quiz, B.positions_du_quiz(quiz)))
+    return ET.fromstring(x).findall('question')[1:]
+
+
+def sans(quiz, *cles):
+    q = copy.deepcopy(quiz)
+    for k in cles:
+        q.pop(k, None)
+    return q
+
+
+def regle(quiz, **kw):
+    q = copy.deepcopy(quiz)
+    q['reglages'] = dict(q['reglages'], **kw)
+    return q
+
+
+def long(quiz):
+    q = copy.deepcopy(quiz)
+    q['ouverture']['revise'] = ' '.join(['mot'] * 40) + '.'
+    return q
+
+
+essai('T313 : QCM sans texte d\'ouverture', sans(listes, 'ouverture'), V.verifier_ouverture)
+essai('T313 : ouverture en écran « description » (retiré par Pronote)', regle(listes, ouverture_forme='description'),
+      V.verifier_ouverture)
+essai('T313 : ouverture dans la seule consigne, pas en tête de la question 1', regle(listes, ouverture_forme='consigne'),
+      V.verifier_ouverture)
+essai('T313 : QCM sans bloc pour l\'enseignant·e', sans(listes, 'enseignant'), V.verifier_ouverture)
+essai('T313 : nom sans « QCM Pronote : »', dict(listes, titre='NSI 1re · Les listes Python'), V.verifier_ouverture)
+essai('T313 : ouverture absente du fichier (question 1 d\'avant)', listes,
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q, lambda x: x.replace(B.ecran_ouverture(q, court=True) + '<hr>', ''))))
+essai('T313 : ouverture après l\'objectif', listes,
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q, lambda x: x.replace(
+          B.ecran_ouverture(q, court=True) + '<hr>', '', 1).replace('</p><div style="background', '</p>' + B.ecran_ouverture(q, court=True) + '<hr><div style="background', 1))))
+essai('T313 : ouverture de plus de 60 mots en tête de la question 1', long(listes),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+essai('témoin : le QCM des listes', listes,
+      lambda q: (V.verifier_ouverture(q), V.verifier_ouverture_q1(q, questions_du_xml(q))), refuse=False)
+essai('témoin : le QCM des arbres', arbres,
+      lambda q: (V.verifier_ouverture(q), V.verifier_ouverture_q1(q, questions_du_xml(q))), refuse=False)
+
+# T317 (Critique T314) : 40 mots en tête de la question 1, 60 dans la consigne ; le bloc pour l'enseignant·e lu dans
+# le fichier produit (B1 : trous à taper ou à listes ; I2 : « la difficulté monte » ; I3 : intitulés du référentiel)
+def mots_en_plus(quiz, cle, n):
+    q = copy.deepcopy(quiz)
+    q['ouverture'][cle] = q['ouverture'][cle].rstrip('.') + ' ' + ' '.join(['mot'] * n) + '.'
+    return q
+
+
+essai('T317 : tête de la question 1 de plus de 40 mots (et moins de 60)', mots_en_plus(listes, 'revise', 8),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+essai('T317 : consigne du devoir de plus de 60 mots (tête de 40 au plus)', mots_en_plus(listes, 'a_la_fin', 12),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+bases = [q for q in C.lire_sources() if q['id'] == 'nsi1-bases-2-et-16'][0]
+xml_bases = B.construire_xml(bases, B.positions_du_quiz(bases))
+qs_bases = ET.fromstring(xml_bases).findall('question')[1:]
+for nom, avant, apres in (
+        ('T317 : trous à taper annoncés « à listes » (B1)', 'textes à trous à compléter au clavier', 'textes à trous à listes'),
+        ('T317 : « et la difficulté monte » (I2)', "porte le texte d'ouverture.", "porte le texte d'ouverture, et la difficulté monte."),
+        ('T317 : ligne du programme reformulée (I3)', "dans une base b", "en base b")):
+    assert xml_bases.count(avant) >= 1, avant
+    essai(nom, bases, lambda q, a=avant, b=apres: V.verifier_bloc_enseignant(q, xml_bases.replace(a, b, 1), qs_bases))
+essai('T317 : trous à listes annoncés « à compléter au clavier » (B1)', listes,
+      lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)).replace(
+          '1 choix multiple)', '1 choix multiple, 1 texte à trous à compléter au clavier)'), questions_du_xml(q)))
+essai('témoin : le bloc du QCM des bases', bases, lambda q: V.verifier_bloc_enseignant(q, xml_bases, qs_bases), refuse=False)
+lc = [q for q in C.lire_sources() if q['id'] == 'nsi1-ligne-de-commande'][0]
+essai('témoin : le bloc du QCM de la ligne de commande (trous à listes)', lc,
+      lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)), questions_du_xml(q)), refuse=False)
+
 # Règles 3 et R1 : le script de calcul du QCM des arbres
 script = os.path.join(racine, 'qcm', 'sources', 'nsi-terminale', 'nsit-arbres-revision-calculs.py')
 source = json.load(open(arbres['_chemin'], encoding='utf-8'))

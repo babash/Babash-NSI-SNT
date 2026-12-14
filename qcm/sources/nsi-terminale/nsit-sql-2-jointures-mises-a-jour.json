@@ -1,12 +1,12 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsit-sql-2-jointures-mises-a-jour",
- "titre": "NSI Tle · SQL 2 : jointures et mises à jour",
+ "titre": "QCM Pronote : NSI Tle · SQL 2 : jointures et mises à jour",
  "niveau": "nsi-terminale",
  "justification_niveau": "jointures (JOIN … ON) et requêtes de mise à jour (INSERT, UPDATE, DELETE) : programme de terminale, rubrique Bases de données.",
  "programme": [
-  "nsi-tle-2019.bases-de-donnees.sql : Construire des requêtes d'interrogation (SELECT, FROM, WHERE, JOIN) et de mise à jour (UPDATE, INSERT, DELETE)",
-  "nsi-tle-2019.bases-de-donnees.modele-relationnel : contraintes d'intégrité (clé étrangère)"
+  "nsi-tle-2019.bases-de-donnees.sql : Langage SQL : requêtes d'interrogation et de mise à jour",
+  "nsi-tle-2019.bases-de-donnees.modele-relationnel : Modèle relationnel"
  ],
  "notions": [
   "donnees.bdd.sql.jointure",
@@ -113,6 +113,37 @@
    "raison": "doublons de SQL 40 Q24 et de SQL Q32 et Q26 (questions 6, 3 et 4 de ce quiz)."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur les jointures ?",
+  "revise": "Ce QCM t'entraîne aux jointures et aux requêtes qui modifient une table.",
+  "a_la_fin": "Tu vérifies que tu sais relier deux tables et prévoir l'effet d'une mise à jour.",
+  "duree_minutes": 30,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Jointures",
+   "Requêtes de mise à jour",
+   "Requêtes d'interrogation",
+   "Modèle relationnel"
+  ],
+  "objectif": "S'entraîner sur les jointures, les requêtes de mise à jour et l'intégrité référentielle.",
+  "moment": "après « SQL 1 », le cours et le TD sur les jointures, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-sql-2-jointures-mises-a-jour",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

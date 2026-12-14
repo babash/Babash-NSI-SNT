@@ -144,6 +144,10 @@ REGLAGES = {
     'questions_retirees': [],        # une version plus courte du quiz (voir appliquer_variante, qcm_commun.py)
     'pied_ia': False,                # « conçu avec l'aide de l'IA » au pied de l'aperçu et du corrigé
     'positions': '',                 # les lettres justes des choix uniques, imposées (T290) ; sinon tirées de l'identifiant
+    'regles_t287': True,             # les règles de la Critique T287 (verifier_qcm.py) ; false : QCM écrit avant le 8/12 (T313)
+    'bloc_t317': True,               # T317 (Critique T314) : espaces insécables de l'ouverture, « comment on répond » tiré des
+                                     # types, bloc sans « la difficulté monte », réglage des retours ; false : le modèle des
+                                     # arbres, publié avant, dont le fichier ne change pas
 }
 # objectif_couleur : la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit le thème de Pronote
 # (lisible aussi en mode sombre).
@@ -301,7 +305,7 @@ def construire_xml(quiz, positions):
         elif quiz.get('ouverture'):
             commentaire += (' Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : '
                             + ' '.join(phrases_ouverture(quiz)))
-        commentaire = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', commentaire)).replace('--', '-').strip()
+        commentaire = re.sub(r'[ \t\n]+([.,])', r'\1', re.sub(r'[ \t\n]+', ' ', commentaire))  # T317 : garde les insécables.replace('--', '-').strip()
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<quiz>', f'\t<!--{commentaire}-->',
          '\t<question type="category">', '\t\t<category>',
          '\t\t\t<text>' + cdata(f'<infos><name>{html.escape(quiz["titre"], quote=False)}</name><answernumbering>123</answernumbering>'
@@ -326,6 +330,9 @@ def construire_xml(quiz, positions):
     return '\n'.join(x) + '\n'
 
 
+EN_LETTRES = {12: 'douze', 15: 'quinze', 16: 'seize', 20: 'vingt', 25: 'vingt-cinq', 30: 'trente', 35: 'trente-cinq'}
+
+
 def phrases_ouverture(quiz, court=False):
     """Le texte d'ouverture, adressé à l'élève (règle de l'enseignant du 8/12). Version longue (60 mots au plus) :
     la consigne du devoir. Version courte (40 mots au plus, sans « À la fin ») : en tête de la question 1."""
@@ -333,17 +340,55 @@ def phrases_ouverture(quiz, court=False):
     p = [o['accroche'], o['revise']]
     if not court and o.get('a_la_fin'):
         p.append(o['a_la_fin'])
-    p += [f'{len(quiz["questions"])} questions, {o["duree_minutes"]} minutes environ : {o["reponses"]}.',
+    n, d = len(quiz['questions']), o['duree_minutes']
+    if o.get('nombres_en_lettres'):   # T313 : quand la réponse de la question 1 est ce nombre (« 12 »), en lettres
+        n, d = EN_LETTRES[n].capitalize(), EN_LETTRES[d]
+    reponses = facons_de_repondre(quiz) if reglage(quiz, 'bloc_t317') else o['reponses']
+    p += [f'{n} questions, {d} minutes environ : {reponses}.',
           o.get('fin', 'Garde un brouillon. Une erreur t\'aide : lis le retour.')]
+    if reglage(quiz, 'bloc_t317'):   # T317 (D5) : espace insécable avant « ? » et « : », écrite par son code
+        p = [re.sub(r' ([?:;!])', chr(0xA0) + r'\1', t) for t in p]
     return p
+
+
+VERBES = (('qcu', 'cliques'), ('qcm', 'coches'), ('numerique', 'tapes'), ('reponse_courte', 'tapes'),
+          ('trous_a_taper', 'tapes'), ('appariement', 'relies'), ('trous_a_listes', 'choisis'))
+
+
+def facons_de_repondre(quiz):
+    """T317 (D3) : les mêmes mots pour les mêmes façons de répondre, tirés des types des questions."""
+    t = set()
+    for q in quiz['questions']:
+        t |= types_fins(q)
+    v = []
+    for cle, verbe in VERBES:
+        if cle in t and verbe not in v:
+            v.append(verbe)
+    if v == ['cliques']:
+        return 'tu cliques sur une seule réponse'
+    return 'tu ' + (', '.join(v[:-1]) + ' ou ' + v[-1] if len(v) > 1 else v[0])
+
+
+def types_fins(q):
+    """Le type d'une question, et pour un texte à trous la forme de ses trous, telle qu'elle s'écrit dans le
+    fichier : [[*juste|faux]] devient une liste ({:MULTICHOICE:}), [[a|b]] une case à taper ({:SHORTANSWER:})."""
+    t = q.get('type', 'qcu')
+    if t != 'trous':
+        return {t}
+    trous = re.findall(r'\[\[(.+?)\]\]', ' '.join(q['lignes']))
+    return {'trous_a_listes' if any(p.startswith('*') for p in x.split('|')) else 'trous_a_taper' for x in trous}
 
 
 def ecran_ouverture(quiz, court=False):
     p = phrases_ouverture(quiz, court)
+    if reglage(quiz, 'bloc_t317'):   # dans le XML, l'espace insécable s'écrit &nbsp; (comme le code du modèle)
+        p = [C.texte_html(t).replace(chr(0xA0), '&nbsp;') for t in p]
+    else:
+        p = [C.texte_html(t) for t in p]
     if court:   # en tête de la question 1 : des paragraphes simples (un bloc à style serait pris pour du code)
-        return f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:])
+        return f'<p><strong>{p[0]}</strong></p>' + ''.join(f'<p>{t}</p>' for t in p[1:])
     return ('<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;">'
-            f'<p><strong>{C.texte_html(p[0])}</strong></p>' + ''.join(f'<p>{C.texte_html(t)}</p>' for t in p[1:]) + '</div>')
+            f'<p><strong>{p[0]}</strong></p>' + ''.join(f'<p>{t}</p>' for t in p[1:]) + '</div>')
 
 
 def bloc_enseignant(quiz):
@@ -351,19 +396,30 @@ def bloc_enseignant(quiz):
     e = quiz['enseignant']
     types = {'qcu': ('choix unique', 'choix uniques'), 'qcm': ('choix multiple', 'choix multiples'),
              'numerique': ('nombre à saisir', 'nombres à saisir'), 'reponse_courte': ('réponse courte', 'réponses courtes'),
-             'appariement': ('association', 'associations'), 'trous': ('texte à trous à listes', 'textes à trous à listes')}
+             'appariement': ('association', 'associations'),
+             'trous_a_listes': ('texte à trous à listes', 'textes à trous à listes'),
+             'trous_a_taper': ('texte à trous à compléter au clavier', 'textes à trous à compléter au clavier'),
+             'trous_mixtes': ('texte à trous à listes et à cases à taper', 'textes à trous à listes et à cases à taper')}
     from collections import Counter
-    c = Counter(q.get('type', 'qcu') for q in quiz['questions'])
+    # T317 (B1) : le libellé d'un texte à trous vient de la forme de ses trous dans le fichier, pas de son type
+    c = Counter(('trous_mixtes' if len(types_fins(q)) > 1 else next(iter(types_fins(q)))) for q in quiz['questions'])
     detail = ', '.join(f'{n} {types[t][n > 1]}' for t, n in c.most_common())
+    v2 = reglage(quiz, 'bloc_t317')
+    programme = ' ; '.join(p.split(' : ', 1)[-1] for p in quiz['programme'])
+    if v2:   # T317 (I3) : les intitulés exacts du référentiel du site
+        programme = ' ; '.join(C.intitule_programme(p.split(' : ', 1)[0]) for p in quiz['programme'])
+    ordre = ('Ne pas mélanger les questions : la question 1 porte le texte d\'ouverture. '
+             'Régler le devoir pour afficher la correction et les retours après chaque réponse : l\'ouverture dit '
+             'à l\'élève de lire le retour (réglage à essayer dans Pronote).' if v2 else
+             'Ne pas mélanger les questions : la question 1 porte le texte d\'ouverture, et la difficulté monte.')
     morceaux = [f'<p><strong>{html.escape(quiz["titre"])}</strong>. {html.escape(NIVEAUX[quiz["niveau"]])}.</p>',
                 '<p>Notions : ' + html.escape(' ; '.join(e['notions_libelles'])) + '. Programme (2019) : '
-                + html.escape(' ; '.join(p.split(' : ', 1)[-1] for p in quiz['programme'])) + '.</p>',
+                + html.escape(programme) + '.</p>',
                 f'<p>Objectif : {html.escape(e["objectif"])} Moment conseillé : {html.escape(e["moment"])}</p>',
                 f'<p>{len(quiz["questions"])} questions ({detail}), '
                 f'{quiz["ouverture"]["duree_minutes"] if quiz.get("ouverture") else ""} minutes environ '
                 f'({html.escape(e["duree"])}). {html.escape(e["bareme"])} '
-                'Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte '
-                'd\'ouverture, et la difficulté monte.</p>',
+                'Tout se corrige seul, sans intervention. ' + html.escape(ordre) + '</p>',
                 f'<p>Auteur : {html.escape(quiz["auteur"])}. Licence {html.escape(quiz.get("licence", "CC BY-SA 4.0"))}. '
                 f'Conçu avec l\'aide de l\'IA. Fiche : <a href="{html.escape(e["fiche"])}">{html.escape(e["fiche"])}</a>. '
                 f'Version {html.escape(e["version"])}, {html.escape(e["date"])}.</p>']
@@ -403,6 +459,9 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
+.pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 """
 
 # Sur un téléphone, l'aperçu a les marges d'un écran de Pronote (et non plus 100 px de cadres autour du texte) :
@@ -543,7 +602,7 @@ def apercu_html(quiz, positions, corrige=False):
     if corrige:
         titre = f'Corrigé enseignant·e : {quiz["titre"]}'
         tete = (f'<p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. '
-                f'Elle sert à relire le quiz ; elle ne se donne pas aux élèves. L\'aperçu sans réponses : <a href="{ident}.html">{ident}.html</a>.</p>')
+                f'Elle sert à relire le quizz ; elle ne se donne pas aux élèves. L\'aperçu sans réponses : <a href="{ident}.html">{ident}.html</a>.</p>')
         robots = '<meta name="robots" content="noindex">\n'
     else:
         titre = quiz['titre']

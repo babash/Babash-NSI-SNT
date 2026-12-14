@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-binaire-architecture",
- "titre": "NSI 1re · Binaire et architecture",
+ "titre": "QCM Pronote : NSI 1re · Binaire et architecture",
  "niveau": "nsi-premiere",
  "justification_niveau": "écriture d'un entier positif en base 2, représentation d'un texte, et modèle d'architecture (transistor, mémoires) : programme de première.",
  "programme": [
@@ -38,6 +38,38 @@
   "Noms ou objectifs reformulés sans le mot de la réponse (q11) : l'objectif dit la compétence, pas la réponse."
  ],
  "retirees": [],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur le binaire et l'ordinateur ?",
+  "revise": "Ce QCM t'entraîne sur le binaire, le codage du texte et l'architecture.",
+  "a_la_fin": "Tu vérifies que tu sais passer du binaire au décimal et inversement, et coder un mot.",
+  "duree_minutes": 20,
+  "reponses": "tu cliques sur une seule réponse",
+  "nombres_en_lettres": true
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Écriture binaire et hexadécimale",
+   "Représentation du texte",
+   "Circuits et portes logiques",
+   "Mémoires"
+  ],
+  "objectif": "S'entraîner sur l'écriture binaire, le codage ASCII et les composants d'un ordinateur.",
+  "moment": "après le cours sur le binaire et l'architecture ; il se prête à une séance courte ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 12 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-binaire-architecture",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",
@@ -197,6 +229,7 @@
    "origine": "Quiz SNT Q5",
    "nom": "[Binaire] Lire un octet",
    "objectif": "Passer de l'écriture binaire d'un octet à son écriture décimale.",
+   "calcul": 1,
    "question": [
     "Quel nombre décimal représente l'octet 11000001 ?"
    ],
@@ -234,6 +267,7 @@
    "origine": "Quiz SNT Q6",
    "nom": "[Binaire] Écrire 150 sur 8 bits",
    "objectif": "Décomposer un entier en somme de puissances de 2 pour l'écrire en binaire.",
+   "calcul": 2,
    "question": [
     "Quelle est l'écriture binaire sur 8 bits du nombre 150 ?"
    ],
@@ -276,6 +310,7 @@
    "origine": "Quiz SNT Q8",
    "nom": "[Binaire] Écrire 200 sur 8 bits",
    "objectif": "Décomposer un entier en somme de puissances de 2 pour l'écrire en binaire.",
+   "calcul": 2,
    "question": [
     "Quelle est l'écriture binaire sur 8 bits du nombre 200 ?"
    ],
@@ -318,6 +353,7 @@
    "origine": "Quiz SNT Q9",
    "nom": "[Binaire] Un octet qui alterne",
    "objectif": "Passer de l'écriture binaire d'un octet à son écriture décimale.",
+   "calcul": 1,
    "question": [
     "Quel nombre décimal représente l'octet 01010101 ?"
    ],
@@ -400,6 +436,7 @@
    "origine": "Quiz SNT Q20",
    "nom": "[Texte] Un mot en ASCII",
    "objectif": "Coder un texte en binaire avec la table ASCII.",
+   "calcul": 2,
    "enonce": [
     "Dans la table ASCII, L a le code 76, E a le code 69 et A a le code 65."
    ],
