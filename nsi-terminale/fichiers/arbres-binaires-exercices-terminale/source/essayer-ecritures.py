@@ -76,6 +76,11 @@ CAS = [
     ('arbre/index.html', 'q18b', 'courte', ['2'], ['1'], ['(les arêtes)']),
     ('arbre/index.html', 'q11c', 'courte', ['2'], ['3'], ['hauteur de I']),
     ('arbre/index.html', 'q19', 'courte', ['4'], ['3'], ['(les arêtes)']),
+    # T347 (C3) : questions 18 et 19, les écritures de 44 à 49 caractères
+    ('arbre/index.html', 'q12a', 'courte', ['Noeud(3, None, Noeud(1))', 'racine = Noeud(3, g=None, d=Noeud(1, None, None))',
+     'arbre = Noeud(3, None, Noeud(1, None, None))', 'n3 = Noeud(3, g=None, d=Noeud(1, None, None))'], ['Noeud(3, Noeud(1))', 'racine = Noeud(3, g=Noeud(1, None, None))'], []),
+    ('arbre/index.html', 'q12d', 'courte', ['Noeud(8, Noeud(7))', 'racine = Noeud(8, g=Noeud(7, None, None), d=None)',
+     'noeud = Noeud(8, Noeud(7, None, None), None)'], ['Noeud(8, None, Noeud(7))', 'a = Noeud(8, d=Noeud(7, None, None))'], []),
     ('arbre/feuille-2.html', 'q2', 'courte', ['6', '6 nœuds', 'taille 6'], ['2', '5'], ["c'est la hauteur"]),   # T347 : l'arbre 6(4(_, 5(2, _)), 9(8, _))
     ('arbre/feuille-2.html', 'q1', 'courte', ['2 8', '2, 8', '2 et 8'], ['8 2', '5 8', '4 9'], []),
     ('arbre/feuille-2.html', 'q3', 'courte', ['3', '3 arêtes', 'hauteur 3'], ['2', '4'], ['6 → 4 → 5']),
