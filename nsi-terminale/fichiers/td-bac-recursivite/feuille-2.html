@@ -80,7 +80,7 @@
     <li>soit elle est de la forme <code>"b"+chaine+"b"</code>, où <code>chaine</code> est une chaîne de caractères construite suivant la règle A ;</li>
     <li>soit elle est de la forme <code>"b"+chaine+"b"</code>, où <code>chaine</code> est une chaîne de caractères construite suivant la règle B.</li>
   </ul>
-  <p>On a reproduit ci-dessous l'aide de la fonction <code>choice</code> du module <code>random</code>.</p>
+  <p data-avec-suivant>On a reproduit ci-dessous l'aide de la fonction <code>choice</code> du module <code>random</code>.</p>
   <pre class="td-code td-sans-num">
 &gt;&gt;&gt;from random import choice
 &gt;&gt;&gt;help(choice)
@@ -194,7 +194,7 @@ def A(n):
     <p class="td-consigne"><b>2. b.</b> Justifier le fait qu'un appel de la forme <code>A(n)</code> avec <code>n</code> un nombre entier positif inférieur à 50, termine toujours.</p>
   </section>
 
-  <p>On donne ci-après le code de la fonction récursive <code>B</code> qui prend en paramètre un entier <code>n</code> et qui renvoie une chaîne de caractères construite suivant la règle B.</p>
+  <p data-avec-suivant>On donne ci-après le code de la fonction récursive <code>B</code> qui prend en paramètre un entier <code>n</code> et qui renvoie une chaîne de caractères construite suivant la règle B.</p>
   <pre class="td-code">
 def B(n):
     if n &lt;= 0 or choice([True, False]):
