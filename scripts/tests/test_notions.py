@@ -314,10 +314,10 @@ def main():
           thesaurus(lambda t, n: t["historique"][-1].setdefault("ajoutees", []).append("prog.boucles")), 1,
           presents=[("ERREUR", T, r"historique\[\d+\]\.ajoutees\[\d+\] : aucune notion « prog\.boucles »")])
     e.cas("historique : notion ajoutée deux fois",
-          thesaurus(lambda t, n: t["historique"][0].setdefault("ajoutees", []).append(t["historique"][-1]["ajoutees"][0])), 1,
+          thesaurus(lambda t, n: t["historique"][0].setdefault("ajoutees", []).append(next(h for h in reversed(t["historique"]) if h.get("ajoutees"))["ajoutees"][0])), 1,
           presents=[("ERREUR", T, r"est déjà ajoutée par historique\[0\] : une notion s'ajoute une seule fois")])
     e.cas("historique : notion modifiée avant d'être ajoutée",
-          thesaurus(lambda t, n: t["historique"][0].setdefault("modifiees", []).append(t["historique"][-1]["ajoutees"][0])), 1,
+          thesaurus(lambda t, n: t["historique"][0].setdefault("modifiees", []).append(next(h for h in reversed(t["historique"]) if h.get("ajoutees"))["ajoutees"][0])), 1,
           presents=[("ERREUR", T, r"elle ne peut pas être modifiée avant")])
     e.cas("historique : date après la version", thesaurus(lambda t, n: t["historique"][-1].__setitem__("date", "2099-01-01")), 1,
           presents=[("ERREUR", T, r"est après la version du thésaurus")])

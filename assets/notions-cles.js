@@ -356,7 +356,8 @@
     var nav = el('nav', { class: 'nc-rangee', 'aria-labelledby': idTitre });
     var tete = el('div', { class: 'nc-tete' }, [
       el('h2', { class: 'nc-titre', id: idTitre }, L.titre + (o.avecNiveau ? ' · ' + o.nomNiveau : '')),
-      L.aide ? el('p', { class: 'nc-aide' }, L.aide) : null
+      /* T325 : le chiffre d'une pastille compte toute la bibliothèque, pas seulement la vitrine de la page de niveau */
+      el('p', { class: 'nc-aide' }, (L.aide ? L.aide + ' ' : '') + 'Le chiffre compte les ressources de la bibliothèque.')
     ]);
     if (o.choixNiveaux) tete.appendChild(o.choixNiveaux);
     nav.appendChild(tete);

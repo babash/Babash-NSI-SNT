@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/notions.schema.json",
-  "version": "2026-11-13",
+  "version": "2026-12-14",
   "statut": "validé par l'enseignant le 13/11/2026 (« très bien comme ça ») ; publié le 12/11/2026 (T50a), complété le même jour (T60) ; il peut revenir sur chaque notion",
   "explication": "Le thésaurus des notions de la bibliothèque : chaque notion a un identifiant stable, un libellé, des libellés alternatifs (synonymes, termes anglais, mots du code) et cachés (fautes et graphies fréquentes, utilisés par la recherche sans être affichés), des notions plus larges et associées, une note d'usage, ses correspondances avec le référentiel des programmes et avec trois référentiels internationaux, et parfois les difficultés connues des élèves, avec leurs sources. Modèle : SKOS (W3C) et ISO 25964-1. Les fiches citent les notions dans « notions » : travaillées ou prérequises ; « travaillees » réunit les propriétés teaches et assesses de schema.org (issues de LRMI), « prerequises » correspond à competencyRequired. Qu'une ressource évalue se lit à son type pédagogique et à ses usages. Un identifiant ne change jamais une fois publié, même si la hiérarchie change : une notion abandonnée reste, marquée « obsolete », avec « remplacee_par ».",
   "modele": {
@@ -257,6 +257,23 @@
       "resume": "Validé par l'enseignant (« très bien comme ça », 13/11/2026). Une notion ajoutée, Compréhension globale d'un programme. Le constat de l'enseignant (la trace, la modélisation et la compréhension globale du code) est inscrit comme un relevé, distinct des études, avec une étude de plus (Lister et al., 2006). Dans les fiches, une seule liste « travaillees » remplace « enseignees » et « evaluees ».",
       "ajoutees": ["prog.comprehension"],
       "modifiees": ["prog.trace", "algo.pensee-informatique"]
+    },
+    {
+      "date": "2026-12-14",
+      "tache": "T325",
+      "resume": "Les textes courts des pastilles de la recherche par notions (donnees/referentiels/notions-cles.json) deviennent des libellés alternatifs, pour un seul vocabulaire (C2) : « piles et files », « mise au point », « paradigmes », « calculabilité », « flottants et texte », « Web », « architecture », « conditions et boucles », « gloutons », « parcours d'un tableau ». Aucune notion ajoutée, retirée ni renommée. À valider par l'enseignant avec la liste des notions clés.",
+      "modifiees": [
+        "donnees.pile",
+        "prog.debogage",
+        "prog.paradigme",
+        "prog.calculabilite",
+        "donnees.flottants",
+        "web",
+        "archi.von-neumann",
+        "prog.controle",
+        "algo.glouton",
+        "algo.parcours"
+      ]
     }
   ],
   "notions": [
