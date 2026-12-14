@@ -292,11 +292,12 @@
   // non accordée n'est rendu (sauf l'attente, sans bouton, et le fond neutre de la question). La seule autre porte est
   // celle de la fenêtre, ouvrirFeuille(), gardée de même. Rien d'autre n'écrit dans #app ni n'ouvre de fenêtre
   // (scripts/tests/test_calendrier_structure.py le vérifie).
-  // Un écran qui tourne (le jeu ; demain, la carte) se déclare dans actif ({ vue, arreter }) : afficher() l'arrête dès
-  // qu'un autre écran prend la page. o.telQuel : ni focus ni défilement (le jeu les règle lui-même).
+  // Un écran qui tourne (le jeu ; demain, la marche de la carte) se déclare dans actif ({ vue, arreter }) après s'être
+  // dessiné : afficher() l'arrête dès que la page est redessinée, même pour le même écran (la carte redessinée ne doit
+  // pas laisser tourner l'ancienne). o.telQuel : ni focus ni défilement (le jeu les règle lui-même).
   function afficher(v, html, o) {
     if (BRANCHE && session && v !== "question" && v !== "attente" && !sessionAccordee()) return renoncer();
-    vue = v; if (actif && v !== actif.vue) { actif.arreter(); actif = null; }
+    vue = v; if (actif) { actif.arreter(); actif = null; }
     racine.innerHTML = html + CV.pied();
     if (o && o.telQuel) return;
     var h = racine.querySelector("h1, h2"); if (h && v !== "calendrier") { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
