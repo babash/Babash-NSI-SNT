@@ -4,10 +4,12 @@
 
 ## L'état au 9/12/2026
 
+Relu en métadonnées le 14/12 (Gardien T308) : rien n'a changé. `vacances_0003` et `vacances_0004` ne sont pas collés (ni `vacances.lien_commun`, ni durée de 35 jours) ; `commun` : 148 éléments, 10 emplacements, 33 hauts faits, 35 fonctions `commun_`, 0 compte ; l'historique des migrations finit à `vacances_0002` ; l'ancien projet ne garde que la table `guilde_progression`.
+
 ### La base unique (`cukahpyqkljiddmimpyi`, « Babash - applications »)
 - Organisation « babash », offre gratuite : 2 projets au plus, aucune sauvegarde ; les limites du temps réel sont partagées par toutes les applications.
 - **Collé par l'enseignant le 24/11**, hors historique des migrations : le socle du compte commun (`0007` v2.3, puis `0008`).
-- **Collé le 8/12 à 09:19 : `0010`** (catalogue, hauts faits, trophées). Lu ensuite : 147 éléments, 9 trophées de la classe, 33 hauts faits, 9 emplacements, 35 fonctions `commun_`, 24 tables, 0 compte.
+- **Collé le 8/12 à 09:19 : `0010`** (catalogue, hauts faits, trophées). Lu ensuite : 147 éléments, 9 trophées de la classe, 33 hauts faits, 9 emplacements, 35 fonctions `commun_`, 24 tables (23 tables et la vue `registre`, relu le 14/12), 0 compte.
 - **Collé le 8/12 à 09:21 : `0014`** (le haut à gagner). Lu ensuite : 148 éléments, 10 trophées de la classe, 10 emplacements, 0 compte ; vérification de `0014` : 11 « ok » sur 11.
 - Le Calendrier des vacances est en service depuis le 20/11 ; `vacances_0002` (un index) est la dernière migration de l'historique (24/11, par l'outil).
 - **Montrés à l'enseignant, pas collés au 9/12 à midi** : `vacances_0004` (durée portée à 35 jours ; fichier C3 envoyé le 8/12, sa vérification C4 après le collage) et `vacances_0003` (Calendrier relié au compte commun ; fichier C1 envoyé le 9/12, sa vérification C2 ensuite). Les deux ordres de collage donnent la même base. Le jour de chaque collage, une petite branche de réglage est à publier : `archi/t298e-duree-35-repli` après `0004`, `archi/t294b-code-dans-calendrier` après `0003`.
