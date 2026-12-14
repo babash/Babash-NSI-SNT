@@ -18,7 +18,7 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 
 **Écran et papier** (Nouveautés du 21/11, décision 1). Une question ouverte sur papier et un choix à l'écran : deux jumelles `data-support="papier"` et `data-support="ecran"`, au même numéro. Une consigne différente sur papier : `data-consigne-papier`. Sur papier, on dit « Complète », jamais « Recopie et complète » (Nouveautés du 07/12, « Pour C22 »).
 
-**Les bonus.** Une question bonus du tronc : `data-bonus`. Le moteur pose le coffre et sa légende, `<span class="td-legende-bonus"></span>`. N'écris ni ★ ni coffre : ★ ne marque que « À retenir » (Nouveautés du 07/12).
+**Les bonus.** Une question bonus du tronc : `data-bonus`. Le moteur pose le coffre et sa légende, `<span class="td-legende-bonus"></span>`. N'écris ni ★ ni coffre : ★ ne marque que « À retenir » (Nouveautés du 07/12). Dans l'en-tête, « 9 questions et 1 bonus `<span class="td-marque-bonus"></span>` » : le moteur y met le coffre (T331).
 
 **La mise en page** (`MISE-EN-PAGE.md`, avec les exemples rendus de `charte/exemples-mise-en-page/`). Ce qui va ensemble est côte à côte : `div.td-cote-a-cote` avec `data-proportions`, `div.td-colonnes`, des `courte` qui se suivent (le moteur en fait un tableau). Une colonne à la largeur de son code ou de son dessin : `data-largeur-papier="contenu"`. Plusieurs petits dessins : `data-disposition="ligne"`. Le moteur garde une question avec sa réponse et un titre avec ce qui le suit.
 
@@ -33,10 +33,17 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
+## Nouveautés du 14/12 (T331) : les ★ des bonus, `data-ensemble`
+
+- **Un ★ écrit pour un bonus devient le coffre**, à l'écran comme sur papier (★ ne marque que « À retenir », 7/12) : « N bonus ★ » dans l'en-tête, « ★ bonus », et tout ★ d'une question `data-bonus` ou de la partie « Pour aller plus loin ». Un titre « Pour aller plus loin » écrit hors d'une section `.td-aller-plus-loin` porte aussi le coffre. Le ★ d'« À retenir » (posé par la feuille de style) ne change pas. Une page neuve n'écrit pas de ★ : `<span class="td-marque-bonus"></span>` là où le coffre doit être.
+- **Le coffre d'une phrase** (la légende, « 1 bonus [coffre] ») est lu « coffre » par un lecteur d'écran ; celui qui accompagne un numéro ou le mot « bonus » reste caché aux lecteurs d'écran (la question est déjà annoncée « bonus »).
+- **`data-ensemble` posé sur une question** était sans effet quand la question avait un code, un tableau ou une figure : des règles plus précises de la feuille de style la laissaient se couper. Il l'emporte maintenant toujours (sur papier).
+- **Essai** : `python3 -I charte/tester-moteur.py --etoiles` parcourt toutes les pages de TD, à l'écran et sur papier : aucun ★ ne désigne un bonus, aucun coffre dans « À retenir », et il liste les ★ que le moteur ne reconnaît pas sûrement (fichier, lignes, texte).
+
 ## Nouveautés du 14/12 (T326) : petites suites du moteur
 
 Rien à écrire dans les pages ; essais : `charte/tester-moteur.py` (question `e-elision` de `charte/essais/moteur.html`) et `--tout`.
-- **Espaces insécables partout** : avant « ? », « ! », « : », « ; », « » » et après « « », aussi dans ce que le moteur écrit après coup (le retour `data-retour` d'une option, les messages de la zone de retour), à l'écran comme sur papier.
+- **Espaces insécables partout** : avant « ? », « ! », « : », « ; », « » » et après « « », aussi dans ce que le moteur écrit après coup (le retour `data-retour` d'une option, les messages de la zone de retour, et depuis T331 « Avancement : » de la barre et « Rien n'est envoyé : » du pied), à l'écran comme sur papier.
 - **`data-avant` et l'élision** : « l'enfant droit d'Ibrahim » est accepté avec `l'enfant droit de` (voir « `data-avant` et les articles »).
 - **Téléphone (moins de 769 px)** : une ligne alignée sur une autre (ligne « figée ») qui porte une case passe à la suite, avec « → », pour que la case reste dans le cadre (Golden Sac, questions 12 et 13), sauf si sa première rangée resterait vide ; un cadre qui défile encore porte une ombre à droite, l'indice qu'il y a plus loin.
 - **Papier** : la suite d'une ligne de message d'erreur passée à la ligne est décalée de deux caractères (« … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message).
@@ -166,7 +173,7 @@ Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-
 | « ci-contre » coupé à son trait d'union | `<span class="td-insecable">ci-contre</span>` (`white-space: nowrap` ; le trait d'union insécable U+2011 n'est pas dans la police non plus) | écran et papier |
 | À l'écran, une ligne de code passée à la ligne : les bandes grises et les filets d'indentation descendaient sur ses rangées de suite, qu'on lisait comme un niveau de plus | ils s'arrêtent à la première rangée de la ligne ; « → » marque la suite | écran |
 | À l'écran, un code large coupé, avec ses « → », même à 1440 px | trois causes : la mesure (`ajusterCodes`) ne voyait jamais déborder une ligne qui avait un `<wbr>` (posé après « , », « ( », « [ »), ni une case de code à trous (plafonnée à la largeur de sa rangée) ; la réduction s'arrêtait à 8 % ; et le cadre gardait ses marges. En T265, un code plus large débordait dans la marge de droite : **retiré en T268** (l'enseignant : pas de débord hors du cadre). Maintenant, à partir de 769 px : 1. toute la largeur du cadre ; 2. une police plus petite, jusqu'à **10 pt** ; 3. seulement ensuite, la ligne passe à la suite avec « → » (détail : « Le code à l'écran ») | écran |
-| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : 10 % de hauteur en moins pour un code de 4 lignes (essai 11) ; une seule page l'emploie (le TP « Arbre phylogénétique », sans papier) | papier |
+| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : 10 % de hauteur en moins pour un code de 4 lignes (essai 11) ; deux pages l'emploient : le TP « Arbre phylogénétique » (sans papier) et la feuille 2 d'« Arbres binaires de recherche » (`abr/feuille-2.html`, sur papier) | papier |
 | `data-erreur="dessous"` : un vide à droite d'un code court (le code prenait la moitié de la largeur) | le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend le reste ; aucune page publiée ne l'emploie | papier |
 | `verifier-td.py` ne contrôlait ni `data-largeur-papier`, ni `data-equilibre` | il refuse une valeur ou une place inconnue, et un 6e bloc entre la consigne et la réponse de la zone que `data-equilibre` fait grandir (le 6e passait sous la réponse) | outil |
 | `imprimer-td.py` ne mesurait pas les cases d'un code à trous | « réponse à l'étroit » pour une case plus étroite que sa réponse modèle (la première permise) écrite à la main, à 2,5 mm par caractère ; le remède : `data-largeur` (en caractères) plus grand sur la question | outil |
