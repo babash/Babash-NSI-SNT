@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Essais de 0015 (« quizz » avec deux z dans les textes affichés du catalogue, T333), sur une base Postgres
+"""Essais de 0015 (« quizz » avec deux z dans 32 textes du catalogue, dont 3 seulement s'affichent aujourd'hui, T333), sur une base Postgres
 LOCALE. Jamais la base réelle. Données inventées.
 
 Usage (depuis la racine du dépôt) :
