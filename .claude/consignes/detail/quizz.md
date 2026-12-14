@@ -24,6 +24,8 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 - **QCM-7.** Un retour ne dit « c'est juste » que si c'est juste pour toutes les causes de la valeur fausse. Si deux causes donnent la même valeur, le retour ne dit juste que ce qui est vrai pour les deux. *(Critique du QCM Pronote des arbres, second passage (T291, sa règle R1), 8/12 ; appliquée sur ce QCM.)*
 - **QCM-8.** Un contrôle de règle s'essaie à l'envers sur chaque forme de la règle, pas seulement sur le cas qui l'a fait naître. *(Critique du QCM Pronote des arbres, second passage (T291, sa règle R2), 8/12 ; appliquée sur ce QCM.)*
 - **QCM-9.** Dans un QCM à options-dessins, le corrigé donne pour chaque dessin son erreur visée. Pour un choix multiple, il donne aussi l'erreur de qui ne coche pas une bonne case. *(Critique du QCM Pronote des arbres, second passage (T291, sa règle R3), 8/12 ; appliquée sur ce QCM.)*
+- **QCM-10.** Une durée compte le travail, pas seulement la lecture : un calcul à plusieurs étapes a un temps propre dans le barème ; on essaie le barème sur la question la plus calculatoire de la ressource. *(Critique T314, 14/12 ; appliquée par délégation.)*
+- **QCM-11.** Un texte produit par un générateur se lit dans le fichier produit (type, ordre, notation) ; ce qui n'a pas été essayé dans Pronote est dit « à essayer ». *(Critique T314, 14/12 ; appliquée par délégation.)*
 
 ## Décisions, cas limites et exceptions
 ### Les QCM Pronote (8/12)
@@ -46,12 +48,13 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 ### Écriture et types (7/12 et 8/12)
 - « Quizz avec deux z partout » ; « QCM reste QCM » ; « Tout devrait être écrit comme l'URL du quizz, qu'on ne souhaite pas changer » (`quizz-nsi`). « quiz » à un z reste un synonyme pour la recherche ; le type d'agent `quiz` et les clés `cours-quiz` du site ne sont pas renommés.
 - « Dans les types du site j'aimerais rajouter quizz et quizz Pronote ; les types ne sont pas exclusifs : le cas de quizz cours. »
+- **Préfixe du titre d'un QCM Pronote** : la forme en usage et publiée est « QCM Pronote : … » (le site, le QCM modèle des arbres et les 16 autres QCM). La todo list de l'enseignant du 8/12 portait les deux : « QCM » dans la liste des abréviations, « QCM Pronote : … » dans la règle des écrans d'ouverture. Lecture prudente du chef d'orchestre : « QCM : … » ou « QCM Pronote : … » est une question posée à l'enseignant le 14/12 ; on ne renomme rien d'ici sa réponse.
 
 ## Décisions remplacées
 | Décision remplacée | Remplacée par |
 |---|---|
-| « Des énoncés impersonnels, comme au bac, et des feedbacks au tutoiement » (fiche de l'Atelier des quiz ; philosophie, règle 3) | Les QCM Pronote tutoient, consignes comprises (enseignant, 8/12) |
-| Cours-quiz d'introduction : « 15 minutes » (20/11) | « 20 minutes environ » (enseignant, 1/12) |
+| « Des énoncés impersonnels, comme au bac, et des feedbacks au tutoiement » (fiche de l'Atelier des quizz ; philosophie, règle 3) | Les QCM Pronote tutoient, consignes comprises (enseignant, 8/12) |
+| Cours-quizz d'introduction : « 15 minutes » (20/11) | « 20 minutes environ » (enseignant, 1/12) |
 | Libellé du type « Quiz » (clic du 7/12, 23:18) | « Quizz », deux z partout (enseignant, 7/12, 23:24) |
 | Les QCM Pronote en type « Évaluation », les cours-quizz en « Exerciseur » | Types « QCM Pronote » et « Quizz » (7/12) |
 | La note de cadrage « validée par l'enseignant » (philosophie, règle 22) | Validée par le chef d'orchestre, par délégation (20/11, 14:45 : « corrige et valide sans moi ») |

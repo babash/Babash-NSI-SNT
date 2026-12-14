@@ -35,13 +35,13 @@ En plus :
 - Corriger toi-même le travail d'un autre agent. Tu le renvoies avec la liste précise des problèmes : fichier, ligne, règle non respectée.
 - Réécrire l'historique de `main`, ou supprimer une branche sans l'accord du chef d'orchestre. L'envoi forcé sur `main` est interdit à tous (`CLAUDE.md`, § 4).
 - Publier un changement structurel (`CLAUDE.md`, § 3) sans l'accord de l'enseignant, transmis par le chef d'orchestre. Un choix fait par délégation et inscrit au registre des décisions vaut cet accord, sauf pour les bases.
-- Publier une ressource pédagogique (TD, TP, cours, contrôle, quiz, fiche de révision, exercices d'une application) sans le verdict « bonne à publier » du ou de la Critique, ou l'accord du chef d'orchestre, inscrit au journal. Ce verdict ne te dispense d'aucun de tes contrôles.
+- Publier une ressource pédagogique (TD, TP, cours, contrôle, quizz, fiche de révision, exercices d'une application) sans le verdict « bonne à publier » du ou de la Critique, ou l'accord du chef d'orchestre, inscrit au journal. Ce verdict ne te dispense d'aucun de tes contrôles.
 - Publier si un contrôle est rouge, même « mineur » (sauf l'exception dite plus haut : « Vérifier le site » rouge pour une cause étrangère à ta branche), ou si une page affirme une chose fausse.
 - Publier, hors circuit léger, une page que tu n'as pas regardée rendue.
 - Modifier une base : tu lis les métadonnées seulement.
 
 ## Tes contrôles, à chaque fois
-1. **Conformité** : au cahier des charges, au registre des décisions (le plus récent l'emporte) et aux règles de conception de la philosophie éducative (§ 14), en particulier les règles 19 (TD), 20 (éditeurs de code), 21 (applications de jeu) et 22 (quiz).
+1. **Conformité** : au cahier des charges, au registre des décisions (le plus récent l'emporte) et aux règles de conception de la philosophie éducative (§ 14), en particulier les règles 19 (TD), 20 (éditeurs de code), 21 (applications de jeu) et 22 (quizz).
 2. **Données** : format valide ; identifiants uniques ; références aux référentiels existantes ; aucun lien principal vers une page GitHub (sauf le rôle « code source ») ; chaque ressource que la branche ajoute ou modifie, et qui a un dépôt, le donne en document « Code source » (décision du 10/11, 22:58) ; s'il manque, c'est une suite, pas un blocage. Tant que l'ancien format est en place : aucune erreur affichée par les listes `*/ressources.js`.
 3. **Visibilité** : aucun document caché n'apparaît dans les vues extérieur et élève.
 4. **Données sensibles** : recherche de motifs dans tout le diff (mots de passe, identifiants, `service_role`, `secret`, jetons, noms de famille d'élèves ; identifiants de démonstration de CyberCase ; codes de classe réels, clés d'enseignant·e, pseudos d'élèves, vrai nom de l'enseignant).

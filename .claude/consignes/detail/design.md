@@ -6,7 +6,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 
 | N° | Date | Ce que l'enseignant a dit | La règle qu'on en a tirée | Concerne |
 |---|---|---|---|---|
-| C4 | 24/11 | « Pour les questions je préférais le style d'avant, plus lisible, notamment le code : une couleur et une forme par réponse, coloration syntaxique et indentation marquée. » | Le code montré à l'élève est toujours coloré, avec l'indentation marquée ; la lisibilité passe avant l'habillage. | Quiz, TD, applications |
+| C4 | 24/11 | « Pour les questions je préférais le style d'avant, plus lisible, notamment le code : une couleur et une forme par réponse, coloration syntaxique et indentation marquée. » | Le code montré à l'élève est toujours coloré, avec l'indentation marquée ; la lisibilité passe avant l'habillage. | Quizz, TD, applications |
 
 ## Les règles proposées par les Critiques
 

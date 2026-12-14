@@ -27,6 +27,7 @@ Aucune pour ce domaine.
 - **N6 à N14** : numéros **attribués par la refonte (T305, le 14/12)** à des règles qui n'en avaient pas ou plus : N6 à N10, les cinq règles du Critique du cours-quizz des arbres (T172, 30/11) ; N11 à N14, quatre décisions par délégation du 2/12 sur le papier des TD des arbres.
 - **N15 à N17** : règles de la Critique des feuilles ABR (T260, 3/12). Son rapport est perdu ; leur contenu est **reconstitué** d'après les décisions par délégation que le journal en a gardées. À confirmer par le chef d'orchestre.
 - **QCM-1 à QCM-9** : règles des Critiques du QCM Pronote des arbres (T287 : 1 à 6 ; T291 : 7 à 9, que son rapport appelle R1 à R3). Rapports : `critique/t287-qcm-arbres-revision.md` et `critique/t291-qcm-arbres-second-passage.md` du projet.
+- **QCM-10 et QCM-11** : deux règles proposées par la Critique T314 (14/12), appliquées par délégation ; elles valent au-delà du QCM des arbres.
 - Dans le portrait du goût : P (partout), 2de, 1re, Tle, et G (réponses au clic du 25/11).
 
 ## Décisions remplacées

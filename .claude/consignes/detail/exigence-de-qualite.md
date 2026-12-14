@@ -6,7 +6,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 
 | N° | Date | Ce que l'enseignant a dit | La règle qu'on en a tirée | Concerne |
 |---|---|---|---|---|
-| C1 | 24/11 | « Pas de pièges de niveau costaud propres à Python et non pertinents pour le bac : le but est de mettre les élèves en confiance. » | Aucune question ne repose sur une subtilité du langage ou sur du hors programme. Les premières questions sont réussies par tout le monde. | Quiz, TD, contrôles, exercices |
+| C1 | 24/11 | « Pas de pièges de niveau costaud propres à Python et non pertinents pour le bac : le but est de mettre les élèves en confiance. » | Aucune question ne repose sur une subtilité du langage ou sur du hors programme. Les premières questions sont réussies par tout le monde. | Quizz, TD, contrôles, exercices |
 | C6 | 25/11 | « Certaines choses sont mal homogénéisées ou non fonctionnelles, par exemple le TP Linux des premières et des terminales. » | Deux ressources jumelles ont la même structure, les mêmes mots et le même comportement, sauf différence voulue et dite. Tout ce qui est annoncé a été essayé réellement et marche. | Tout |
 | C9 | 25/11 | « De manière générale tout ce que tu rends doit être d'une extrême qualité. Passe-y tout le temps nécessaire. » | Rien n'est rendu « conforme aux outils » : le résultat rendu est regardé page par page ; un doute se déclare. | Tout |
 | C10 | 25/11 | « Mes vieilles ressources sont moins pertinentes que les nouvelles : tout ce que tu dois faire doit être mieux que ce que j'ai fait. » | Une reprise améliore l'original (consignes, progression, exemples, mise en page) et liste ses changements de fond, avant et après. | Tout |
@@ -15,7 +15,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 | C24 | 08/12 | « Compte que mes élèves sont 1,5 fois plus lents que ce que tu penses : c'était le cas sur les TD des arbres, bonus exclus. On peut et on doit donc faire plus court. » | Le temps calculé d'un tronc (barème commun) est **multiplié par 1,5** avant d'être comparé à la durée annoncée : un tronc annoncé « 30 minutes » ne dépasse pas 20 minutes au barème. Les troncs existants sont raccourcis en conséquence (des questions du tronc passent en bonus) ; on ne remplit toujours la page que par des bonus. Constat de terrain : les feuilles des arbres, calculées à 27 à 30 minutes, ont pris environ 1,5 fois plus, bonus exclus. | TD, TP, contrôles, cours-quizz : tout ce qui annonce une durée |
 
 Précisions et remplacements :
-- **C24** : Précisée sur les TD des arbres au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (annoncé 30 minutes, 20 au plus au barème). Le × 1,5 vaut partout ; pour les autres TD, la durée annoncée (le tronc de 35 à 40 minutes du 1/12 ou 30 minutes) est une question posée à l'enseignant.
+- **C24** : Précisée sur les TD des arbres au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (annoncé 30 minutes, 20 au plus au barème). Le × 1,5 vaut partout ; pour les autres TD, la durée annoncée (le tronc de 35 à 40 minutes du 1/12 ou 30 minutes) est une question posée à l'enseignant le 14/12.
 
 ## Les règles proposées par les Critiques
 
