@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-abr-python" data-premiere-question="47" data-td-version="4" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-pages-cible="4" data-td="tle-abr-python" data-premiere-question="47" data-td-version="5" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -39,8 +39,8 @@
 
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> programmer la recherche et l'insertion dans un ABR, récursives, et les dérouler à la main.</p>
-      <p><b>Dans la séance&nbsp;:</b> après la feuille 1&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, le TD type bac «&nbsp;Arbres de recherche&nbsp;». Question marquée&nbsp;★&nbsp;: en plus, pour aller plus loin.</p>
-      <p class="td-duree">30 minutes environ · 13 questions, puis 14 en plus (11 corrigées en ligne)</p>
+      <p><b>Dans la séance&nbsp;:</b> après la feuille 1&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, le TD type bac «&nbsp;Arbres de recherche&nbsp;». <span class="td-legende-bonus"></span></p>
+      <p class="td-duree">30 minutes environ · 9 questions, puis 18 en plus <span class="td-marque-bonus"></span> (15 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -89,7 +89,7 @@ def rechercher(a, v):
     <p class="td-retour" data-si="40 20 10 30 50 60">C'est le préfixe. En infixe, la racine 40 est au milieu.</p>
     <div class="td-correction"><p><b>10 20 30 40 50 60</b>.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q2" data-reponse="oui|oui, c'est un ABR|c'est un ABR|vrai">
+  <section class="td-q" data-type="courte" id="q2" data-bonus data-reponse="oui|oui, c'est un ABR|c'est un ABR|vrai">
     <p class="td-consigne">Est-ce un ABR (oui ou non)&nbsp;?</p>
     <p class="td-retour" data-si="non|faux|False">Compare chaque clé à tous ses ancêtres&nbsp;: est-elle du bon côté de chacun&nbsp;?</p>
     <p class="td-aide">Écris son parcours infixe&nbsp;: est-il croissant&nbsp;?</p>
@@ -100,7 +100,7 @@ def rechercher(a, v):
     <p class="td-retour" data-si="3">3, ce sont les nœuds du plus long chemin. La hauteur compte ses arêtes.</p>
     <div class="td-correction"><p><b>2</b>.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q4" data-comparer="liste" data-reponse="40 20 30">
+  <section class="td-q" data-type="courte" id="q4" data-bonus data-comparer="liste" data-reponse="40 20 30">
     <p class="td-consigne">Pour chercher 30, les clés comparées&nbsp;?</p>
     <p class="td-retour" data-si="40 20 10 30">Compare 30 et 20&nbsp;: de quel côté va-t-on&nbsp;? 10 est-il de ce côté&nbsp;?</p>
     <div class="td-correction"><p><b>40 20 30</b>.</p></div>
@@ -158,7 +158,7 @@ renvoie True</pre>
           <div class="td-correction"><p><b><code>False</code></b>&nbsp;: 12, 5, 9, puis l'arbre vide à gauche de 9&nbsp;: 7 est absente.</p></div>
         </section>
   <div class="td-cote-a-cote" data-proportions="1/2" data-equilibre>
-    <div class="td-col">
+    <div class="td-col" data-largeur-papier="contenu">
     <section class="td-q" data-type="trous" id="q6" data-largeur="6">
       <p class="td-consigne">À ton tour&nbsp;: complète la trace de <code>rechercher(abr, 16)</code>.</p>
       <pre class="td-code" data-langage="texte" data-numeros="non" data-compact>
@@ -215,7 +215,7 @@ TypeError: rechercher() missing 1 required positional argument: 'v'</pre>
 </section>
   <h2 class="td-partie">3. Insérer</h2>
   <div class="td-cote-a-cote" data-proportions="3/5" data-equilibre>
-    <div class="td-col">
+    <div class="td-col" data-largeur-papier="contenu">
       <pre class="td-code" data-langage="texte" data-numeros="non" data-compact>
 inserer(nœud 12, 7)
     7 &lt; 12 : à gauche
@@ -235,9 +235,9 @@ inserer(nœud 12, 7)
     </div>
   </div>
   <div class="td-cote-a-cote" data-proportions="3/5" data-equilibre>
-    <div class="td-col">
-      <section class="td-q" data-type="trous" id="q8d" data-largeur="9" data-a-ton-tour>
-        <p class="td-consigne">Complète la trace d'<code>inserer(abr, 16)</code>.</p>
+    <div class="td-col" data-largeur-papier="contenu">
+      <section class="td-q" data-type="trous" id="q8d" data-bonus data-largeur="9" data-a-ton-tour>
+        <p class="td-consigne">Complète la trace <span style="white-space: nowrap">d'<code>inserer(abr, 16)</code>.</span></p>
         <pre class="td-code" data-langage="texte" data-numeros="non" data-compact>
 inserer(nœud 12, 16)
     a.droit = inserer(nœud 18, 16)
@@ -252,7 +252,7 @@ inserer(nœud 12, 16)
       </section>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="courte" id="q8e" data-reponse="4|quatre" data-unite="appels|appel">
+      <section class="td-q" data-type="courte" id="q8e" data-bonus data-reponse="4|quatre" data-unite="appels|appel">
         <p class="td-consigne">Combien d'appels d'<code>inserer</code> pour insérer 16&nbsp;?</p>
         <p class="td-retour" data-si="3">Il y a aussi l'appel sur l'arbre vide&nbsp;: c'est lui qui crée le nœud.</p>
         <div class="td-correction"><p><b>4</b>&nbsp;: sur 12, 18, 15, puis sur l'arbre vide.</p></div>
@@ -450,11 +450,11 @@ def infixe(a):
     </div>
     <div class="td-col">
       <section class="td-q" data-type="sortie" id="q10a">
-        <p class="td-consigne">Ici, on a oublié de ranger le résultat des appels. Qu'affiche ce programme&nbsp;?</p>
+        <p class="td-consigne">Ici, on a oublié de ranger le résultat des appels (<code>feuille(v)</code> renvoie un nouveau nœud de clé <code>v</code>, sans enfant). Qu'affiche ce programme&nbsp;?</p>
         <pre class="td-code">
 def inserer2(a, v):
     if a is None:
-        return Noeud(v)
+        return feuille(v)
     if v &lt; a.valeur:
         inserer2(a.gauche, v)
     else:
@@ -464,6 +464,19 @@ abr = None
 for v in [5, 2, 8]:
     abr = inserer2(abr, v)
 print(infixe(abr))</pre>
+        <script type="text/x-python" class="td-preambule">
+class Noeud:
+    def __init__(self, valeur, g=None, d=None):
+        self.valeur = valeur
+        self.gauche = g
+        self.droit = d
+def feuille(v):
+    return Noeud(v)
+def infixe(a):
+    if a is None:
+        return []
+    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)
+</script>
         <pre class="td-attendu">
 [5]</pre>
         <p class="td-aide">Le nœud créé pour 2 est-il rangé quelque part&nbsp;?</p>

@@ -8,8 +8,9 @@ data-reponse) :
 - après la valeur (data-unite) : « 25, à gauche », « 25 (enfant gauche) », « 25 à gauche », « 25, fils gauche »… ;
 - un article seul devant la valeur (« le 25 ») : le moteur l'accepte dès que data-avant est posé.
 Le côté écrit doit être le bon : « enfant droit de 25 » reste refusé quand la clé va à gauche de 25.
-Le moteur exige une espace entre le mot et la valeur : « d'Ibrahim » (élision) ne passe pas par data-avant ; ses
-écritures sont donc dans data-reponse, sans dépasser sa plus longue écriture d'avant (la case garde sa largeur).
+Depuis le moteur du 14/12 (T326), l'élision passe par data-avant (« l'enfant droit d'Ibrahim » avec « l'enfant droit
+de ») : la question 40 n'a plus que « Ibrahim » et « d'Ibrahim » dans data-reponse (T348). T348 ajoute les phrases avec
+la clé insérée ou un pronom : « 22 devient l'enfant gauche de 25 », « 22 est… », « il sera… », « elle aurait dû être… ».
 
 Usage : python3 -I source/ecritures-enfant.py [--verifier]   (écrit les attributs ; --verifier : rien n'est écrit,
 et le script sort en erreur si une page est à refaire)
@@ -20,13 +21,15 @@ RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 # (page, question, côté) : la valeur est dans data-reponse
 QUESTIONS = [('abr/index.html', 'q5b', 'gauche'), ('abr/index.html', 'q9d', 'droit'), ('abr/index.html', 'qi2', 'gauche'),
              ('abr/index.html', 'qp2', 'droit'), ('abr/index.html', 'q32b', 'droit')]
+# T348 : la clé insérée de chaque question, pour « 22 devient l'enfant gauche de 25 », « 22 est… », « 22 sera… »
+CLES = {'q5b': '22', 'q9d': '16', 'qi2': '22', 'qp2': 'Kamal', 'q32b': '60'}
 # Kamal devient l'enfant droit d'Ibrahim : les écritures élidées, dans data-reponse (24 caractères au plus, comme avant)
 IBRAHIM = ["Ibrahim", "d'Ibrahim", "enfant droit d'Ibrahim", "l'enfant droit d'Ibrahim", "à droite d'Ibrahim",
            "a droite d'Ibrahim", "droite d'Ibrahim", "enfant d'Ibrahim", "l'enfant d'Ibrahim", "fils d'Ibrahim",
            "le fils d'Ibrahim", "fils droit d'Ibrahim", "le fils droit d'Ibrahim", "fille droite d'Ibrahim"]
 
 
-def avant(s):
+def avant(s, cle=None):
     a = 'gauche' if s == 'gauche' else 'droite'
     noms = []
     for nom, art in (('enfant', "l'"), ('fils', 'le '), ('fille', 'la ')):
@@ -42,7 +45,13 @@ def avant(s):
     base = ['nœud', 'noeud', 'clé', 'cle', 'de', 'du', 'du nœud', 'du noeud', 'de la clé', 'de la cle', 'parent',
             'le parent', 'son parent', 'parent :']
     tout = base + noms + lieux
-    for tete in ("c'est", 'il devient', 'elle devient'):
+    # T348 : « 22 devient l'enfant gauche de 25 », « il sera l'enfant gauche de 25 », « 22 est l'enfant gauche de 25 »,
+    # « elle aurait dû être l'enfant gauche de 25 » (question 29) ; le nœud et le côté écrits restent contrôlés.
+    tetes = ["c'est", 'il devient', 'elle devient', 'il est', 'elle est', 'il sera', 'elle sera', 'il va',
+             'elle va', 'il aurait dû être', 'elle aurait dû être']
+    if cle:
+        tetes += [cle + ' devient', cle + ' est', cle + ' sera', cle + ' va', cle + ' aurait dû être']
+    for tete in tetes:
         tout += [tete + ' ' + x for x in noms + lieux]
     vus, out = set(), []
     for x in tout:
@@ -77,8 +86,10 @@ def main():
             b = re.sub(r' data-avant="[^"]*"', '', balise)
             b = re.sub(r' data-unite="[^"]*"', '', b)
             if qid == 'qp2':
-                b = re.sub(r' data-reponse="[^"]*"', ' data-reponse="' + '|'.join(IBRAHIM) + '"', b)
-            b = b[:-1] + f' data-avant="{avant(s)}" data-unite="{unite(s)}">'
+                # T348 : le moteur du 14/12 essaie l'élision (« l'enfant droit d'Ibrahim » avec « l'enfant droit de ») :
+                # la réponse modèle seule suffit, avec « d'Ibrahim » écrit seul.
+                b = re.sub(r' data-reponse="[^"]*"', ' data-reponse="Ibrahim|d\'Ibrahim"', b)
+            b = b[:-1] + f' data-avant="{avant(s, CLES[qid])}" data-unite="{unite(s)}">'
             neuf = neuf.replace(balise, b)
         if neuf != t:
             a_refaire += 1
