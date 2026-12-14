@@ -225,12 +225,14 @@
       var s0 = session;
       CV.rpc("cv_reprise", { p_jeton: s0.jeton }).then(function (r) {
         if (session !== s0 || !r.ok || !r.relie) return;
-        session.relie = true; ecrireSession(); fermer(); abandonner(); demarrer();
+        session.relie = true; ecrireSession(); renoncer();
       });
     }
     if (questionRelier && session && !CC.qui()) return renoncer();
     if (!session || sansCompte || sessionAccordee()) return;
-    fermer(); abandonner(); demarrer();
+    // T402 : renoncer() (et non plus « fermer(); abandonner(); demarrer(); ») : la question « Relier … ? » ouverte au
+    // départ ne survit pas à l'abandon (avant, le premier clic sur l'écran suivant était perdu)
+    renoncer();
   }
   window.addEventListener("pageshow", function (ev) { if (ev.persisted) reverifier(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reverifier(); });
@@ -577,7 +579,10 @@
     var z = document.getElementById("mon-avatar"); if (!z) return;
     function dessiner(av) { var zz = document.getElementById("mon-avatar"); if (zz && av) CC.dessinerAvatar(zz, av, { taille: "petit", pseudo: session.pseudo }); }
     if (avatarFiche) return dessiner(avatarFiche);
-    CC.reprendre().then(function (r) { if (r.ok && r.fiche) { avatarFiche = r.fiche.avatar; dessiner(avatarFiche); } else z.remove(); });
+    // T402 (I1) : la réponse ne vaut que pour la session qui l'a demandée : si la planque a changé entre-temps, l'avatar
+    // de l'ancienne n'est ni dessiné ni gardé pour la nouvelle
+    var s0 = session;
+    CC.reprendre().then(function (r) { if (session !== s0) return; if (r.ok && r.fiche) { avatarFiche = r.fiche.avatar; dessiner(avatarFiche); } else z.remove(); });
   }
   // « Relier à ma planque » : avec la planque ouverte sur l'appareil, tout de suite ; sinon, d'abord la planque
   function relier() {
@@ -605,7 +610,10 @@
     if (l.erreur || !session.code || l.code !== session.code) { if (m) m.textContent = l.erreur || "Ce n'est pas le code du Calendrier de ce compte : rien n'est relié."; return; }
     var q = CC.qui();
     if (!q) { if (m) m.textContent = "Ta planque n'est plus ouverte sur cet appareil : rien n'est relié."; return; }
+    var s0 = session;
     CC.calendrier.relier(session.jeton).then(function (r) {
+      // T402 : la session a changé pendant la demande (planque fermée ou changée ailleurs) : rien n'est noté sur l'autre
+      if (session !== s0) return;
       if (!r.ok) { if (m) m.textContent = r.message; return; }
       questionRelier = false;
       session.relie = true; session.marque = q.marque; if (!session.garder) session.onglet = true;
@@ -625,8 +633,9 @@
     clearInterval(minuterie);
     minuterie = setInterval(function () {
       if (vue !== "calendrier" || document.visibilityState !== "visible" || !session) return;
+      var s0 = session, c0 = calId; // T402 : la jauge d'un calendrier ne se dessine que sur ce calendrier, pour cette session
       CV.rpc("cv_classe", { p_jeton: session.jeton, p_calendrier: calId }).then(function (r) {
-        if (r.ok && vue === "calendrier") { var j = document.getElementById("jauge"); if (j) j.outerHTML = jauge(r.classe); }
+        if (r.ok && vue === "calendrier" && session === s0 && calId === c0) { var j = document.getElementById("jauge"); if (j) j.outerHTML = jauge(r.classe); }
       });
     }, 30000);
   }
