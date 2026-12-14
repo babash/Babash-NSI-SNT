@@ -305,7 +305,7 @@ def construire_xml(quiz, positions):
         elif quiz.get('ouverture'):
             commentaire += (' Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : '
                             + ' '.join(phrases_ouverture(quiz)))
-        commentaire = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', commentaire)).replace('--', '-').strip()
+        commentaire = re.sub(r'[ \t\n]+([.,])', r'\1', re.sub(r'[ \t\n]+', ' ', commentaire))  # T317 : garde les insécables.replace('--', '-').strip()
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<quiz>', f'\t<!--{commentaire}-->',
          '\t<question type="category">', '\t\t<category>',
          '\t\t\t<text>' + cdata(f'<infos><name>{html.escape(quiz["titre"], quote=False)}</name><answernumbering>123</answernumbering>'
