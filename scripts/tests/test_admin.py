@@ -69,6 +69,13 @@ def preparer(racine, travail):
     construits = {"bibliotheque.json", "bibliotheque-complete.json", "bibliotheque-textes.json"}
     shutil.copytree(source, os.path.join(d, "donnees"),
                     ignore=lambda dossier, noms: [x for x in noms if dossier == source and (x in construits or x.endswith(".provisoire"))])
+    # Les scénarios font passer la fiche d'essai de « a-revoir » à « prete » : la copie part de « a-revoir », quel que
+    # soit le statut de la fiche dans le dépôt (T307 : la fiche du TD 1 de POO est « prete » depuis T231, 1/12)
+    chemin = os.path.join(d, CHEMIN)
+    texte = open(chemin, encoding="utf-8").read()
+    nouveau = re.sub(r'("statut": )"[a-z-]+"', r'\1"a-revoir"', texte, count=1)
+    with open(chemin, "w", encoding="utf-8") as fh:
+        fh.write(nouveau)
     subprocess.run([sys.executable, "-B", os.path.join(racine, "scripts", "construire_bibliotheque.py"),
                     "--racine", d, "--sans-textes"], check=True, capture_output=True)
     return d
