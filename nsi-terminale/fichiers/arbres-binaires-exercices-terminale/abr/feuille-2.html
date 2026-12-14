@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-abr-python" data-premiere-question="47" data-td-version="5" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-pages-cible="4" data-td="tle-abr-python" data-premiere-question="47" data-td-version="6" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> programmer la recherche et l'insertion dans un ABR, récursives, et les dérouler à la main.</p>
       <p><b>Dans la séance&nbsp;:</b> après la feuille 1&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, le TD type bac «&nbsp;Arbres de recherche&nbsp;». <span class="td-legende-bonus"></span></p>
-      <p class="td-duree">30 minutes environ · 9 questions, puis 18 en plus <span class="td-marque-bonus"></span> (15 corrigées en ligne)</p>
+      <p class="td-duree">30 minutes environ · 7 questions, puis 20 en plus <span class="td-marque-bonus"></span> (17 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -119,7 +119,7 @@ def rechercher(a, v):
     <p class="td-consigne">On insère 55&nbsp;: où va-t-elle&nbsp;?</p>
     <div class="td-correction"><p>Enfant gauche de 60.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q5b" data-reponse="False|false|Faux|faux">
+  <section class="td-q" data-type="courte" id="q5b" data-bonus data-reponse="False|false|Faux|faux">
     <p class="td-consigne">Que renvoie <code>rechercher(None, 7)</code>&nbsp;?</p>
     <p class="td-retour" data-si="None">Relis le cas de base de <code>rechercher</code>&nbsp;: que renvoie-t-il&nbsp;?</p>
     <div class="td-correction"><p><b><code>False</code></b>&nbsp;: c'est le cas de base, l'arbre vide ne contient aucune clé.</p></div>
@@ -186,7 +186,7 @@ renvoie False</pre>
     </div>
   </div>
 
-<section class="td-q" data-type="erreur" id="q8" data-cote="oui" data-cote-reponse="dessous" data-fichier="rechercher.py" data-ligne="7" data-reponse="return rechercher(a.gauche, v)|return rechercher(a.gauche, v=v)">
+<section class="td-q" data-type="erreur" id="q8" data-bonus data-cote="oui" data-cote-reponse="dessous" data-fichier="rechercher.py" data-ligne="7" data-reponse="return rechercher(a.gauche, v)|return rechercher(a.gauche, v=v)">
   <p class="td-consigne">Cette version de <code>rechercher</code> plante. Trouve la ligne fausse et corrige-la.</p>
   <pre class="td-code">
 def rechercher(a, v):
@@ -343,7 +343,6 @@ def minimum(a):
   <h2 class="td-partie">Je sais…</h2>
   <ul class="td-criteres" data-ensemble>
     <li>dérouler un appel de <code>rechercher</code>, et compter ses appels&nbsp;;</li>
-    <li>corriger un appel récursif incomplet&nbsp;;</li>
     <li>compléter l'insertion récursive&nbsp;;</li>
     <li>compléter une fonction récursive sur un ABR&nbsp;: la plus petite clé.</li>
   </ul>

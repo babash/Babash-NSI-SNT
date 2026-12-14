@@ -9,6 +9,7 @@ Reprend la mécanique de essayer-ecritures.py (T269) sur les seules questions de
 
 Usage : python3 -I source/essayer-abr.py          ABR 1 (questions 6, 12, 29, 40, 44 et les bonus de T348)
         python3 -I source/essayer-abr.py --abr2   ABR 2 (bonus de T348, trace 57, sortie 70)
+        python3 -I source/essayer-abr.py --t349   les questions passées en bonus par T349 (feuille 1, ABR 1, ABR 2)
 Un serveur local est lancé ; code de retour 1 si un essai échoue.
 Babash - NSI Tani Malandi · MIT.
 """
@@ -62,7 +63,9 @@ CAS = [
 
 
 def main():
-    if '--abr2' in sys.argv:
+    if '--t349' in sys.argv:
+        E.CAS = CAS_T349
+    elif '--abr2' in sys.argv:
         essais_saisis()
         E.CAS = CAS_ABR2
     else:
@@ -75,6 +78,17 @@ CAS_ABR2 = [
     (A2, 'q2', 'courte', ['oui', "oui, c'est un ABR"], ['non'], []),
     (A2, 'q4', 'courte', ['40 20 30', '40, 20, 30'], ['40 20 10 30', '40 50 30'], []),
     (A2, 'q8e', 'courte', ['4', '4 appels'], ['3', '5'], []),
+]
+
+
+# T349 (barème réuni, temps-tronc.py) : les questions passées en bonus restent corrigées, sur les feuilles 1, ABR 1 et ABR 2
+CAS_T349 = [
+    ('arbre/index.html', 'q13', 'courte', ['6', '6 arêtes', 'hauteur 6'], ['7', '2'], []),
+    ('arbre/index.html', 'q18', 'courte', ['4', 'hauteur 4', '4 nœuds'], ['3', '5'], []),
+    (A1, 'q4', 'courte', ['5 10 20 25 27 30 40', '5, 10, 20, 25, 27, 30, 40'], ['20 10 5 30 25 27 40', '5 10 20 25 30 27 40'], []),
+    (A1, 'q8', 'courte', ['9', 'clé 9'], ['aucune', '10', '8'], []),
+    (A1, 'q15', 'courte', ['8', '8 arêtes', 'hauteur 8'], ['9', '4'], []),
+    (A2, 'q5b', 'courte', ['False', 'faux'], ['True', 'None'], []),
 ]
 
 

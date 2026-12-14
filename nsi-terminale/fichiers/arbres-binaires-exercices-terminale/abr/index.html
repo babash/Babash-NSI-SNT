@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-abr-main" data-td-version="5" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-pages-cible="4" data-td="tle-abr-main" data-td-version="6" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> reconnaître un arbre binaire de recherche (ABR), y chercher et y insérer une clé à la main, et relier le coût d'une recherche à la hauteur.</p>
       <p><b>Dans la séance&nbsp;:</b> avant, le cours-quiz (QR code)&nbsp;; cette feuille sur papier, puis en ligne&nbsp;; ensuite, la feuille 2. <span class="td-legende-bonus"></span></p>
-      <p class="td-duree">30 minutes environ · 12 questions, puis 34 en plus <span class="td-marque-bonus"></span> (31 corrigées en ligne)</p>
+      <p class="td-duree">30 minutes environ · 8 questions, puis 38 en plus <span class="td-marque-bonus"></span> (35 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -81,7 +81,7 @@
     <p class="td-retour" data-si="4">Tu as compté des nœuds. La hauteur compte les arêtes du plus long chemin.</p>
     <div class="td-correction"><p>20 → 30 → 25 → 27&nbsp;: <b>3</b> arêtes.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q4" data-comparer="liste" data-reponse="5 10 20 25 27 30 40">
+  <section class="td-q" data-type="courte" id="q4" data-bonus data-comparer="liste" data-reponse="5 10 20 25 27 30 40">
     <p class="td-consigne">Son parcours infixe&nbsp;?</p>
     <p class="td-retour" data-si="20 10 5 30 25 27 40">C'est le préfixe. En infixe, où est la racine&nbsp;?</p>
     <div class="td-correction"><p><b>5 10 20 25 27 30 40</b>&nbsp;: les clés sont triées.</p></div>
@@ -129,7 +129,7 @@
     <p class="td-retour" data-si="12">12 est plus grand que 9 et que 6&nbsp;: est-il du bon côté de chacun&nbsp;?</p>
     <div class="td-correction"><p><b>10</b>&nbsp;: il est à gauche de 9, mais 10 &gt; 9.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q8" data-reponse="9" data-avant="nœud|noeud|clé|cle">
+  <section class="td-q" data-type="courte" id="q8" data-bonus data-reponse="9" data-avant="nœud|noeud|clé|cle">
     <p class="td-consigne">Arbre C&nbsp;: la clé mal placée, ou «&nbsp;aucune&nbsp;»&nbsp;?</p>
     <p class="td-retour" data-si="aucune|aucun|rien">Compare chaque clé à <b>tous</b> ses ancêtres, pas seulement à son parent.</p>
     <p class="td-retour" data-si="12">12 est plus grand que 10 et que 8&nbsp;: est-il du bon côté de chacun&nbsp;?</p>
@@ -232,7 +232,7 @@
     <div class="td-correction"><p><b>8 3 6 4</b>&nbsp;: 5 &lt; 8, 5 &gt; 3, 5 &lt; 6, 5 &gt; 4, puis l'arbre vide&nbsp;: 5 est absente.</p></div>
   </section>
   </div>
-  <section class="td-q" data-type="qcu" id="q14" data-ordre="fixe">
+  <section class="td-q" data-type="qcu" id="q14" data-bonus data-ordre="fixe">
     <p class="td-consigne">Si on insère 5, où va-t-elle&nbsp;?</p>
     <ul class="td-options">
       <li data-retour="La place à gauche de 6 est-elle libre ?">enfant gauche de 6</li>
@@ -245,7 +245,7 @@
   </section>
     </div>
   </div>
-  <section class="td-q" data-type="courte" id="q15" data-reponse="8|huit" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+  <section class="td-q" data-type="courte" id="q15" data-bonus data-reponse="8|huit" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
     <p class="td-consigne">Dans un ABR vide, on insère 2, 4, 5, 9, 11, 16, 17, 20, 23, dans cet ordre (croissant). Hauteur de l'ABR obtenu&nbsp;?</p>
     <p class="td-retour" data-si="9">Tu as compté des nœuds. On compte les arêtes.</p>
     <p class="td-aide">Chaque clé est plus grande que toutes les précédentes&nbsp;: de quel côté va-t-elle à chaque fois&nbsp;?</p>
