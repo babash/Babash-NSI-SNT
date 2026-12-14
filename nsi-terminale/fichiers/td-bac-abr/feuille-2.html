@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-abr-2" data-premiere-question="6" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-abr-2" data-premiere-question="6" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -159,8 +159,8 @@ abr=Noeud(Noeud(None,13,None),15,Noeud(None,21,None))</pre>
     </div>
   </section>
 
-  <section class="td-q" data-type="code" id="q7" data-obligatoire data-fichier="ins.py" data-lignes="2" data-depart-papier="non">
-    <p class="td-consigne"><b>b.</b> Recopier et compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
+  <section class="td-q" data-type="code" id="q7" data-obligatoire data-fichier="ins.py" data-support="ecran">
+    <p class="td-consigne"><b>b.</b> Compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
     <pre class="td-code">
 def ins(v, abr):
     if abr is None:
@@ -225,6 +225,22 @@ def ins(v, abr):
         return abr</pre>
       <p>Ligne 7 : <code>return Noeud(ins(v, abr.gauche), abr.valeur, abr.droit)</code>. On ne modifie pas l'arbre : on renvoie un nouveau nœud, dont le sous-arbre gauche a reçu <code>v</code>.</p>
     </div>
+  </section>
+
+  <!-- C22 (7/12) : sur papier, le code du sujet imprimé avec sa case à la ligne 7, à la taille de l'écriture (au lieu des
+       pointillés et de deux lignes d'écriture dessous) ; à l'écran, la même question dans l'éditeur, avec ses tests. -->
+  <section class="td-q" data-type="trous" id="q7-papier" data-support="papier" data-trous-papier="reponse">
+    <p class="td-consigne"><b>b.</b> Compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
+    <pre class="td-code">
+def ins(v, abr):
+    if abr is None:
+        return Noeud(None, v, None)
+    if v &gt; abr.valeur:
+        return Noeud(abr.gauche,abr.valeur,ins(v,abr.droit))
+    elif v &lt; abr.valeur:
+        return [[Noeud(ins(v, abr.gauche), abr.valeur, abr.droit)]]
+    else:
+        return abr</pre>
   </section>
 
   <p><b>3.</b> La fonction <code>nb_sup</code> prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et renvoie le nombre de valeurs supérieures ou égales à la valeur <code>v</code> dans l’arbre <code>abr</code>. Le code de cette fonction <code>nb_sup</code> est donné ci-dessous :</p>
