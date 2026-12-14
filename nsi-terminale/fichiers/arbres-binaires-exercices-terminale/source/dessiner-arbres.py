@@ -283,16 +283,16 @@ FIGURES = {
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
-    'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
+    'f2-auto': lambda: svg('6(4(_,5(2,_)),9(8,_))', dy=40),   # T347 (C23) : asymétrique, la hauteur ne se lit pas d'un seul côté
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
     'f2-trace-g': lambda: svg('5(3,8)', dy=40),
     'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=72),
     'f2-nf': lambda: svg('6(5(4,_),8)', dx=44, dy=40),   # T249c : la trace de nb_feuilles (bonus)
     'f2-trace-q': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté des questions 63 et 64 (bonus)
-    'f2-trace-v': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté de l'exemple résolu de la partie 2
-    'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
-    'f2-r2': lambda: svg(R2, dy=40),
+    'f2-trace-v': lambda: svg('5(3,8(_,9))', vides=True, dx=30, dy=40),   # T347 (C23) : asymétrique, avec ses 5 arbres vides, dont un sous 8 qui n'a qu'un enfant
+    'f2-auto-m': lambda: svg('6(4,9(8(_,7),_))', dx=30, dy=46),   # T347 (C23) : asymétrique ; un seul côté ou une erreur de côté donne une autre valeur
+    'f2-r2': lambda: svg(R2, vides=True, dy=52),   # T347 (C23) : les arbres vides de la question 55 se voient et se comptent
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=46),
@@ -395,6 +395,79 @@ FIGURES.update({
         titre="L'ABR obtenu en insérant 50, 30, 70, 20, 40 : racine 50 (insérée en 1er) ; à gauche 30 (2e), avec 20 (4e) à gauche et 40 (5e) à droite ; à droite 70 (3e)."),
     'f4-prenoms-p': lambda: note_racine(prenoms('Mariam(Faïza(Anli,Ibrahim),Soilihi(Nathan,Zaïnaba))',
         "ABR de prénoms, rangés par ordre alphabétique : racine Mariam ; à gauche Faïza, avec Anli à gauche et Ibrahim à droite ; à droite Soilihi, avec Nathan à gauche et Zaïnaba à droite.", PX=36, PY=52), 33 + 2 + 3 * 36 + 33, 3 + 12),
+})
+
+
+# T348 (C3 bis, décision de l'enseignant du 8/12 : « cinq petits dessins ») : l'exemple résolu de l'insertion
+# d'ABR 1 montre l'arbre après chaque clé ; la clé insérée est en cercle épais, ses comparaisons sous le dessin.
+# Clés 50, 30, 70, 60, 65 (C23) : un arbre asymétrique, et la dernière descente va à droite, à gauche, puis à droite.
+def etapes_insertion(cles, montrer=None, ecart=22, dx=32, dy=40):
+    import itertools
+    arbre, morceaux = None, []
+
+    def inserer(a, v):
+        if a is None:
+            return [v, None, None]
+        if v < a[0]:
+            a[1] = inserer(a[1], v)
+        else:
+            a[2] = inserer(a[2], v)
+        return a
+
+    def ecrire(a):
+        if a is None:
+            return '_'
+        if a[1] is None and a[2] is None:
+            return str(a[0])
+        return f'{a[0]}({ecrire(a[1])},{ecrire(a[2])})'
+
+    def chemin(a, v):
+        out = []
+        while a is not None and a[0] != v:
+            out.append(('<' if v < a[0] else '>', a[0]))
+            a = a[1] if v < a[0] else a[2]
+        return out
+
+    for v in cles:
+        arbre = inserer(arbre, v)
+        dessin = svg(ecrire(arbre), gras=[str(v)], dx=dx, dy=dy, titre='')
+        cmp = chemin(arbre, v)
+        if not cmp:
+            leg = [f'{v} : racine']
+        else:
+            leg = [f'{v} : ' + ', '.join(f'{s} {k}' for s, k in cmp)]
+        morceaux.append((dessin, leg))
+    if montrer:
+        morceaux = morceaux[montrer[0]:montrer[1]]
+    x, h, dedans, legendes = 0, 0, [], []
+    LIGNE = 17
+    for dessin, leg in morceaux:
+        w, hh, corps = re.search(r'viewBox="0 0 (\d+) (\d+)"[^>]*>(.*)</svg>', dessin, re.S).groups()
+        corps = re.sub(r'<title>.*?</title>', '', corps, flags=re.S)
+        lt = max(len(s) for s in leg) * FONTE * 0.52
+        slot = max(int(w), lt)
+        dedans.append(f'<g transform="translate({x + (slot - int(w)) / 2:.1f} 0)">{corps}</g>')
+        legendes.append((x + slot / 2, leg))
+        x += slot + ecart
+        h = max(h, int(hh))
+    x -= ecart
+    nl = max(len(l) for _, l in legendes)
+    textes = ''.join(f'<text x="{cx:.1f}" y="{h + 14 + i * LIGNE}">{html.escape(s)}</text>'
+                     for cx, l in legendes for i, s in enumerate(l))
+    H = h + 18 + (nl - 1) * LIGNE
+    titre = {(0, 3): "Insertion de 50, 30, 70 dans un ABR vide, l'arbre après chaque clé (la clé insérée en cercle épais) : "
+                     '50 devient la racine ; 30 < 50, à gauche de 50 ; 70 > 50, à droite de 50.',
+             (3, 5): "Suite : l'arbre après l'insertion de 60, puis de 65 (la clé insérée en cercle épais) : "
+                     '60 > 50 puis 60 < 70 : enfant gauche de 70 ; 65 > 50, 65 < 70, 65 > 60 : enfant droit de 60.'}[tuple(montrer)]
+    t = html.escape(titre)
+    return (f'<svg class="td-arbre" viewBox="0 0 {round(x)} {H}" width="{round(x)}" height="{H}" role="img" aria-label="{t}"><title>{t}</title>'
+            + ''.join(dedans)
+            + f'<g fill="currentColor" font-family="inherit" font-size="{FONTE}" font-weight="400" text-anchor="middle">{textes}</g></svg>')
+
+
+FIGURES.update({
+    'f4-etapes5a': lambda: etapes_insertion([50, 30, 70, 60, 65], montrer=(0, 3)),
+    'f4-etapes5b': lambda: etapes_insertion([50, 30, 70, 60, 65], montrer=(3, 5)),
 })
 
 

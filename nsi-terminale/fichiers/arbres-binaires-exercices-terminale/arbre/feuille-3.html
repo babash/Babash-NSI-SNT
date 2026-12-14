@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="3" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="6" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -39,8 +39,8 @@
 
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> donner à la main les quatre parcours d'un arbre binaire, puis les programmer.</p>
-      <p><b>Dans la séance&nbsp;:</b> après la feuille 2&nbsp;; les parties 1 et 2 sur papier, la partie 3 sur écran&nbsp;; ensuite, le TD type bac «&nbsp;Arbres binaires&nbsp;», feuille 1. Question marquée&nbsp;★&nbsp;: en plus, pour aller plus loin.</p>
-      <p class="td-duree">30 minutes environ · 13 questions, puis 22 en plus (21 corrigées en ligne)</p>
+      <p><b>Dans la séance&nbsp;:</b> après la feuille 2&nbsp;; les parties 1 et 2 sur papier, la partie 3 sur écran&nbsp;; ensuite, le TD type bac «&nbsp;Arbres binaires&nbsp;», feuille 1. <span class="td-legende-bonus"></span></p>
+      <p class="td-duree">30 minutes environ · 10 questions, puis 25 en plus <span class="td-marque-bonus"></span> (24 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -276,7 +276,7 @@ file                     sort
       </section>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="trous" id="q13">
+      <section class="td-q" data-type="trous" id="q13" data-bonus>
         <p class="td-consigne">Complète les deux lignes qui ajoutent les sous-arbres à la file.</p>
         <pre class="td-code">
 def largeur(a):
@@ -303,12 +303,12 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
       <figure class="td-schema"><!--arbre:f3-r2-l--><svg class="td-arbre" viewBox="0 0 186 156" width="186" height="156" role="img" aria-label="Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4."><title>Arbre binaire de racine 7 : 7 a pour enfant gauche 3 et pour enfant droit 9 ; 3 a pour enfant gauche 1 et pour enfant droit 5 ; 5 a seulement un enfant gauche, 4.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M108.0 112.0L78.0 124.0"/><path d="M48.0 72.0L18.0 84.0"/><path d="M48.0 72.0L108.0 84.0"/><path d="M138.0 32.0L48.0 44.0"/><path d="M138.0 32.0L168.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="98.0" r="14"/><circle cx="78.0" cy="138.0" r="14"/><circle cx="108.0" cy="98.0" r="14"/><circle cx="48.0" cy="58.0" r="14"/><circle cx="168.0" cy="58.0" r="14"/><circle cx="138.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="103.0" font-size="14">1</text><text x="78.0" y="143.0" font-size="14">4</text><text x="108.0" y="103.0" font-size="14">5</text><text x="48.0" y="63.0" font-size="14">3</text><text x="168.0" y="63.0" font-size="14">9</text><text x="138.0" y="23.0" font-size="14">7</text></g></svg><!--/arbre--><figcaption>L'arbre 7.</figcaption></figure>
     </div>
     <div class="td-col">
-      <section class="td-q" data-type="courte" id="q15" data-comparer="liste" data-reponse="1 3 4 5 7 9">
+      <section class="td-q" data-type="courte" id="q15" data-comparer="liste" data-reponse="1 3 4 5 7 9" data-bonus>
         <p class="td-consigne">Le parcours infixe de l'arbre 7&nbsp;?</p>
         <p class="td-retour" data-si="7 3 1 5 4 9">C'est le préfixe. En infixe, le sous-arbre gauche passe avant la racine.</p>
         <div class="td-correction"><p><b>1 3 4 5 7 9</b>.</p></div>
       </section>
-<section class="td-q" data-type="qcu" id="q16" data-support="ecran">
+<section class="td-q" data-type="qcu" id="q16" data-support="ecran" data-bonus>
   <p class="td-consigne">Que remarques-tu sur le parcours infixe de l'arbre 7&nbsp;?</p>
   <ul class="td-options">
     <li data-juste>Les valeurs sont dans l'ordre croissant.</li>
@@ -318,7 +318,7 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
   </ul>
   <div class="td-correction"><p>Les valeurs sortent triées&nbsp;: 1 3 4 5 7 9. Dans l'arbre 7, chaque nœud a des valeurs plus petites à sa gauche et plus grandes à sa droite&nbsp;: c'est un <b>arbre binaire de recherche</b>, le sujet de la suite.</p></div>
 </section>
-<section class="td-q" data-type="libre" id="q16-papier" data-support="papier" data-lignes="2">
+<section class="td-q" data-type="libre" id="q16-papier" data-support="papier" data-lignes="2" data-bonus>
   <p class="td-consigne">Que remarques-tu sur le parcours infixe de l'arbre 7&nbsp;?</p>
   <div class="td-correction"><p>Les valeurs sont dans l'ordre croissant&nbsp;: l'arbre 7 est un arbre binaire de recherche.</p></div>
 </section>
@@ -329,11 +329,9 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
 
   <h2 class="td-partie">Je sais…</h2>
   <ul class="td-criteres" data-ensemble>
-    <li>donner les parcours préfixe, infixe, suffixe&nbsp;;</li>
-    <li>donner le parcours en largeur&nbsp;;</li>
-    <li>dérouler et compléter un parcours récursif&nbsp;;</li>
-    <li>compléter le parcours en largeur, avec une file&nbsp;;</li>
-    <li>dire ce que l'infixe de l'arbre 7 a de particulier.</li>
+    <li>donner les parcours préfixe, infixe, suffixe et en largeur, à la main&nbsp;;</li>
+    <li>dérouler un parcours récursif&nbsp;;</li>
+    <li>compléter un parcours récursif.</li>
   </ul>
   <section class="td-aller-plus-loin">
   <h2 class="td-partie">Pour aller plus loin</h2>
