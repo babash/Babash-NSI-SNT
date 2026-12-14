@@ -283,16 +283,16 @@ FIGURES = {
     # F2
     'f2-retenir': lambda: svg('5(3,8)', vides=True, notes=[('5', 'racine', 'd')],
                               titre="Arbre de trois nœuds : 5, avec 3 à gauche et 8 à droite. Sous 3 et sous 8, deux arbres vides chacun, dessinés en petits carrés : quatre arbres vides en tout."),
-    'f2-auto': lambda: svg('6(4(_,5),9(8,_))'),
+    'f2-auto': lambda: svg('6(4(_,5(2,_)),9(8,_))', dy=40),   # T347 (C23) : asymétrique, la hauteur ne se lit pas d'un seul côté
     'f2-trace': lambda: svg('5(3,8)'),
     'f2-trace-p': lambda: svg('5(3,8)', dy=40),
     'f2-trace-g': lambda: svg('5(3,8)', dy=40),
     'f2-trace-m': lambda: svg('5(3,8)', vides=True, dx=40, dy=72),
     'f2-nf': lambda: svg('6(5(4,_),8)', dx=44, dy=40),   # T249c : la trace de nb_feuilles (bonus)
     'f2-trace-q': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté des questions 63 et 64 (bonus)
-    'f2-trace-v': lambda: svg('5(3,8)', vides=True, dx=30, dy=40),   # T249c : à côté de l'exemple résolu de la partie 2
-    'f2-auto-m': lambda: svg('6(4(_,5),9(8,_))', dx=30, dy=54),
-    'f2-r2': lambda: svg(R2, dy=40),
+    'f2-trace-v': lambda: svg('5(3,8(_,9))', vides=True, dx=30, dy=40),   # T347 (C23) : asymétrique, avec ses 5 arbres vides, dont un sous 8 qui n'a qu'un enfant
+    'f2-auto-m': lambda: svg('6(4,9(8(_,7),_))', dx=30, dy=46),   # T347 (C23) : asymétrique ; un seul côté ou une erreur de côté donne une autre valeur
+    'f2-r2': lambda: svg(R2, vides=True, dy=52),   # T347 (C23) : les arbres vides de la question 55 se voient et se comptent
     # F3
     'f3-retenir': lambda: svg(R1, dy=40),
     'f3-auto': lambda: svg('M(L,R(N(_,P),S))', dy=46),

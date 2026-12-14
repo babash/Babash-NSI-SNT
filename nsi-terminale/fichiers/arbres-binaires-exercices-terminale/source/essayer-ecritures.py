@@ -3,7 +3,7 @@
 acceptée, chaque réponse fausse refusée, et les retours et coups de pouce lus ne donnent pas la réponse d'une autre
 question (on cherche dans leur texte des réponses interdites, données pour chaque question).
 
-Usage : python3 -I source/essayer-ecritures.py   (depuis le dossier du TD ou d'ailleurs ; un serveur local est lancé)
+Usage : python3 -I source/essayer-ecritures.py [arbre/feuille-2.html#q10 …]   (un serveur local est lancé ; sans argument, tous les cas)
 Sortie : une ligne par essai ; code de retour 1 si un essai échoue.
 """
 import functools, http.server, os, sys, threading
@@ -76,10 +76,17 @@ CAS = [
     ('arbre/index.html', 'q18b', 'courte', ['2'], ['1'], ['(les arêtes)']),
     ('arbre/index.html', 'q11c', 'courte', ['2'], ['3'], ['hauteur de I']),
     ('arbre/index.html', 'q19', 'courte', ['4'], ['3'], ['(les arêtes)']),
-    ('arbre/feuille-2.html', 'q2', 'courte', ['5'], ['2'], ["c'est la hauteur"]),
+    ('arbre/feuille-2.html', 'q2', 'courte', ['6', '6 nœuds', 'taille 6'], ['2', '5'], ["c'est la hauteur"]),   # T347 : l'arbre 6(4(_, 5(2, _)), 9(8, _))
+    ('arbre/feuille-2.html', 'q1', 'courte', ['2 8', '2, 8', '2 et 8'], ['8 2', '5 8', '4 9'], []),
+    ('arbre/feuille-2.html', 'q3', 'courte', ['3', '3 arêtes', 'hauteur 3'], ['2', '4'], ['6 → 4 → 5']),
     ('arbre/feuille-2.html', 'q8c', 'courte', ['7'], ['13'], ["c'est taille", '13']),
     ('arbre/feuille-2.html', 'q8b', 'courte', ['201'], ['200'], ['7 arbres vides', '6 nœuds']),
-    ('arbre/feuille-2.html', 'q11', 'qcu', ['hauteur'], ['profondeur_racine'], ['renvoie 2']),
+    ('arbre/feuille-2.html', 'q11', 'qcu', ['hauteur'], ['profondeur_racine'], ['renvoie 3']),
+    # T347 (C23) : la partie 2 sur 5(3, 8(_, 9)), la partie 3 sur 6(4, 9(8(_, 7), _)), les arbres vides de l'arbre 7 dessinés
+    ('arbre/feuille-2.html', 'q7', 'trous', [['-1', '-1', '0', '-1', '0', '1', '2'], ['−1', '−1', '0', '−1', '0', '1', '2']],
+     [['-1', '-1', '0', '-1', '0', '0', '1'], ['0', '0', '1', '0', '1', '2', '3'], ['-1', '-1', '0', '-1', '0', '1', '1']], []),
+    ('arbre/feuille-2.html', 'q10', 'courte', ['3', '3 arêtes', 'mystere 3'], ['1', '2', '4', '5'], ['renvoie 3', '3 arêtes']),
+    ('arbre/feuille-2.html', 'q8a', 'courte', ['7', '7 arbres vides'], ['6', '8', '4'], ['13']),
 ]
 
 
@@ -107,6 +114,11 @@ def poser(p, qid, genre, v):
               const l = i.closest('label, li') || i.parentElement;
               if (net(l.textContent).includes(net(t))) { i.click(); return 1; } } return 0; }""", [qid, v])
         ok(n == 1, f'option « {v} » trouvée')
+    elif genre == 'trous':                          # T347 : les cases d'un code à trous, dans l'ordre de la page
+        champs = p.locator(f'#{qid} input.td-champ, #{qid} input.td-trou')
+        ok(champs.count() == len(v), f'{champs.count()} cases pour {len(v)} valeurs')
+        for k, x in enumerate(v):
+            champs.nth(k).fill(x)
     elif genre == 'erreur':
         ligne, texte = v
         p.locator(f'#{qid} input[type=radio]').nth(ligne - 1).check(force=True)
@@ -142,6 +154,8 @@ def main():
         erreurs_js = []
         p.on('pageerror', lambda e: erreurs_js.append(str(e)))
         for page, qid, genre, justes, fausses, interdits in CAS:
+            if len(sys.argv) > 1 and not any(f'{page}#{qid}'.startswith(x) for x in sys.argv[1:]):   # T347 : un filtre
+                continue
             print(f'{page} #{qid}')
             for v in justes:
                 p.goto(base + page); p.evaluate('localStorage.clear()'); p.goto(base + page)

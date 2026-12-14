@@ -170,7 +170,7 @@ def suite(l):
 
 R1, R2, R3 = lire('A(B(D,E(G,_)),C(_,F))'), lire('7(3(1,5(4,_)),9)'), lire('12(5(2,9),18(15,_))')
 I = lire('I(D(B,_),E(K(_,C),Z))')
-A1, A2, A3 = lire('6(4(_,5),9(8,_))'), lire('M(L,R(N(_,P),S))'), lire('20(10(5,_),30(25(_,27),40))')
+A1, A2, A3 = lire('6(4(_,5(2,_)),9(8,_))'), lire('M(L,R(N(_,P),S))'), lire('20(10(5,_),30(25(_,27),40))')
 A5 = lire('40(20(10,30),50(_,60))')
 A8 = construire([8, 3, 6, 10, 1, 14, 7, 4, 13])
 assert structure(A8) == structure(lire('8(3(1,6(4,7)),10(_,14(13,_)))')), "l'ordre d'insertion de la feuille ABR 1 ne donne pas l'ABR dessiné"
@@ -311,8 +311,8 @@ REPONSES = {
          'q15a': hauteur(lire('1(2(3(4,_),_),_)')) + 1, 'q15e': 2 ** 5 - 1, 'q15b': hauteur_mini(10), 'q15c': 10 - 1,
          'q19b': hauteur(construire(range(7))) + 1, 'q19d': hauteur(CALCUL) + 1},
     F2: {'q1': suite(feuilles(A1)), 'q2': taille(A1), 'q3': hauteur(A1), 'q4': A1.droit.gauche.valeur, 'q5': taille(None),
-         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(A1),
-         'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q8c': appels_nb_feuilles(R2), 'q10b': taille(A1), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
+         'q6': hauteur(None), 'q8': appels_taille(R2), 'q10': mystere(lire('6(4,9(8(_,7),_))')),
+         'q8a': nb_vides(R2), 'q8b': 2 * 100 + 1, 'q8c': appels_nb_feuilles(R2), 'q10b': taille(lire('6(4,9(8(_,7),_))')), 'q12a2': nb_vides(TROIS), 'q12c': somme(R2),
          'q13b': positifs(Noeud(4, Noeud(-2)))},
     F3: {'q11w': tours_largeur(lire('5(3(1,4),8(7(6,_),9(_,10(_,11))))')) if taille(lire('5(3(1,4),8(7(6,_),9(_,10(_,11))))')) == 10 else 'arbre de 10 nœuds faux', 'q10p': suite(infixe(lire('2(_,3)'))), 'q10r': suite(infixe(lire('2(1,_)'))), 'q4c': profondeur(A2, 'P'), 'q4d': taille(A2.droit.gauche), 'q1': suite(feuilles(A2)), 'q2': taille(A2), 'q3': hauteur(A2), 'q4': A2.droit.gauche.valeur, 'q5': appels_taille(A2),
          'q6': suite(prefixe(I)), 'q7': suite(infixe(I)), 'q8': suite(suffixe(I)), 'q9': suite(largeur(I)),
@@ -413,6 +413,36 @@ assert hauteur(construire(_complet(TRENTE_ET_UN))) == 4 and max(len(chemin(const
 # l'exemple ne donne plus les réponses des questions 33, 34 et 37 (7 clés : hauteur 2, 3 comparaisons, hauteur 6)
 assert hauteur_mini(7) == 2 and hauteur(construire([10, 20, 30, 40, 50, 60, 70])) == 6
 
+
+# T347 (C23) : la partie 2 de la feuille 2 sur un arbre asymétrique, 5(3, 8(_, 9)) ; la partie 3 sur 6(4, 9(8(_, 7), _))
+TRACE = lire('5(3,8(_,9))')
+assert hauteur(A1.droit) + 1 == 2 and len([6, 4, 5, 2]) == hauteur(A1) + 1 and A1.gauche.droit.valeur == 5   # retours des questions 44 et 45
+METH = lire('6(4,9(8(_,7),_))')
+assert mystere(METH) == hauteur(METH) == 3
+assert mystere(METH.gauche) + 1 == 1 and taille(METH) == 5          # retour « un seul côté » (1), « nœuds comptés » (5)
+assert len([6, 9, 8, 7]) == hauteur(METH) + 1       # retour « nœuds du plus long chemin » (4)
+assert appels_taille(METH) == 11                                    # le retour de la question 50
+def _trace(f, base, combine, a, niv=0):
+    """Les lignes d'une trace de f, comme dans la page (un retrait de 4 espaces par appel)."""
+    if a is None:
+        return ['    ' * niv + f'{f}(None) → {base}'], base
+    lignes = ['    ' * niv + f'{f}(nœud {a.valeur})']
+    lg, g = _trace(f, base, combine, a.gauche, niv + 1)
+    ld, d = _trace(f, base, combine, a.droit, niv + 1)
+    texte, r = combine(g, d)
+    return lignes + lg + ld + ['    ' * (niv + 1) + f'renvoie {texte} = {r}'], r
+lignes, r = _trace('taille', 0, lambda g, d: (f'1 + {g} + {d}', 1 + g + d), TRACE)
+assert r == taille(TRACE) == 4 and appels_taille(TRACE) == 9 and nb_vides(TRACE) == 5
+_t2 = open(os.path.join(RACINE, F2), encoding='utf-8').read()
+_ex = re.search(r'<pre class="td-code" data-langage="texte" data-numeros="non">\n(taille\(nœud 5\).*?)</pre>', _t2, re.S).group(1)
+assert _ex.split('\n') == lignes, ('exemple résolu de la partie 2', _ex.split('\n'), lignes)
+# la trace de hauteur (question 48) : les cases, dans l'ordre de la page
+_h = [hauteur(None), hauteur(None), hauteur(TRACE.gauche), hauteur(None), hauteur(TRACE.droit.droit),
+      hauteur(TRACE.droit), hauteur(TRACE)]
+_bloc = re.search(r'id="q7".*?</pre>', _t2, re.S).group(0)
+_cases = [c.split('|')[0] for c in re.findall(r'\[\[(.*?)\]\]', _bloc)]
+assert _cases == [str(x) for x in _h], ('question 48', _cases, _h)
+assert hauteur(TRACE.droit) != hauteur(TRACE.gauche)                # asymétrique : max ne compare pas deux valeurs égales
 
 def ordres_acceptes(page, qid):
     t = open(os.path.join(RACINE, page), encoding='utf-8').read()
