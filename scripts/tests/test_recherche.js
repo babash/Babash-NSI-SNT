@@ -225,5 +225,51 @@ console.log('Types Quizz, QCM Pronote et Escape game (T307)');
   cas('« quizz » ne trouve ni le TD ni le contrôle', aucun('quizz', ['td-boucles', 'cc-sql']), 'trouvées : ' + idsT('quizz'));
 }
 
+/* T315 : avec les vraies fiches (donnees/ressources), classées comme la page sans filtre (texte, puis bonus de
+   l'enseignant, puis titre ; sans le texte des documents ni les intitulés du programme). « questionnaire » n'est
+   plus un synonyme de « Quizz » : il mettait le questionnaire d'orientation Parcoursup en tête des recherches
+   « quiz », « quizz », « QCM » et « cours-quiz ». */
+console.log('Vraies fiches : « quiz », « QCM » et « questionnaire » (T315)');
+{
+  const listesV = {};
+  Object.keys(valeurs).forEach(k => { if (Array.isArray(valeurs[k])) listesV[k] = valeurs[k]; });
+  const refsV = R.references({ valeurs: listesV, programmes: [], notions: notions });
+  const dossier = path.join(racine, 'donnees', 'ressources');
+  const FV = fs.readdirSync(dossier).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(dossier, x), 'utf8')));
+  const parV = {};
+  FV.forEach(f => { parV[f.id] = f; });
+  const ixV = new R.Index({ notions });
+  ixV.ajouterSynonymes(R.groupesSynonymes({ valeurs: listesV }));
+  FV.forEach(f => ixV.ajouter(f.id, R.champsFiche(f, refsV), f.notions));
+  ixV.preparer();
+  const PV = new R.Pertinence(FV, []);
+  const notreV = f => ['ma-creation', 'collegue'].includes(f.origine);
+  const classe = q => {
+    const res = ixV.chercher(q).resultats;
+    const max = Math.max(0, ...res.map(r => r.score));
+    const cle = {};
+    res.forEach(r => { cle[r.id] = PV.cle(parV[r.id], {}, { couverture: r.couverture, score: r.score, max }, notreV(parV[r.id]) ? 1.25 : 1); });
+    return res.map(r => r.id).sort((a, b) => R.comparerCles(cle[a], cle[b]) || (notreV(parV[b]) ? 1 : 0) - (notreV(parV[a]) ? 1 : 0)
+      || R.normaliser(parV[a].titre).localeCompare(R.normaliser(parV[b].titre)));
+  };
+  const QUESTIONNAIRE = 'questionnaire-orientation-parcoursup';
+  const estQuiz = id => (parV[id].types || []).some(t => t === 'quizz' || t === 'qcm-pronote');
+  cas('la fiche du questionnaire Parcoursup existe', !!parV[QUESTIONNAIRE]);
+  ['quiz', 'quizz', 'QCM', 'cours-quiz'].forEach(q => {
+    const l = classe(q), tete = l.slice(0, 5);
+    cas('« ' + q + ' » : le questionnaire Parcoursup n\'est pas dans les dix premiers', !l.slice(0, 10).includes(QUESTIONNAIRE),
+      'rang : ' + (l.indexOf(QUESTIONNAIRE) + 1));
+    cas('« ' + q + ' » : les cinq premiers sont des quizz ou des QCM Pronote', tete.length === 5 && tete.every(estQuiz), 'tête : ' + tete.join(', '));
+    /* « quiz » : le quiz de lyceum.fr (ressource d'ailleurs, « Quiz » dans son titre et ses mots-clés) peut passer
+       devant, comme le veut le bonus léger de T218 ; les quatre suivants au moins sont de l'enseignant. */
+    cas('« ' + q + ' » : au moins quatre des cinq premiers sont de l\'enseignant',
+      tete.filter(id => notreV(parV[id])).length >= 4, 'tête : ' + tete.map(id => id + ' (' + parV[id].origine + ')').join(', '));
+  });
+  cas('« questionnaire » trouve toujours le questionnaire Parcoursup, en tête', classe('questionnaire')[0] === QUESTIONNAIRE,
+    'trouvées : ' + classe('questionnaire').slice(0, 5).join(', '));
+  cas('« questionnaire » n\'est plus un synonyme de « Quizz »',
+    !(valeurs.types.find(t => t.id === 'quizz').alternatifs || []).some(a => R.normaliser(a) === 'questionnaire'));
+}
+
 console.log('\n' + n + ' cas, ' + echecs + ' échec(s)');
 process.exit(echecs ? 1 : 0);

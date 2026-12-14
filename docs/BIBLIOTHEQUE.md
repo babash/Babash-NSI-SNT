@@ -47,8 +47,8 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   Aucun score n'est montré. Sans recherche ni filtre, l'ordre reste celui des titres. Un tri choisi
   dans le menu s'écrit dans l'adresse (`tri=`), et un ancien lien qui en porte un le garde. Le même
   jour, un mot de trois lettres au plus déjà connu de la bibliothèque n'est plus pris pour un début
-  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (53 cas) et
-  `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
+  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (79 cas le
+  14 décembre 2026) et `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
 
@@ -178,7 +178,11 @@ Une fiche décrit une ressource et ses documents (activité, version PDF, corrig
 source…). Chaque document a deux réglages de visibilité, pour l'extérieur et pour les élèves.
 Pour l'instant, on ne cache rien : tous les documents sont visibles de l'extérieur comme des
 élèves, et l'enseignant réglera lui-même la visibilité, à la main (consigne du 12 novembre 2026).
-La fiche signale aussi si la ressource collecte des données d'élèves (`donnees_eleves`).
+La fiche signale aussi si la ressource collecte des données d'élèves (`donnees_eleves`). Depuis
+le 14 décembre 2026 (T315), un détail qui commence par la réponse (« Non : rien n'est envoyé… »)
+ne la redit pas : la ligne s'écrit « aucune collecte : rien n'est envoyé… », et non plus
+« aucune collecte : Non : … » (20 fiches) ; un détail qui contredit la case cochée reste affiché
+tel quel.
 Elle crédite ses auteurs et autrices (`auteurs`, `credits`) ; une ressource reprise et
 modifiée crédite toute la chaîne. Par exemple, la fiche de la version notebook (Capytale) de
 SQL Murder Mystery cite le jeu de Joon Park et Cathy He (Knight Lab, Northwestern University),
@@ -203,10 +207,14 @@ mot-clé `cours-quiz` est toujours lu) ; un quizz de révision porte « Quizz »
 n'a pas l'étiquette ; un QCM Pronote porte « QCM Pronote » seul (17 fiches, qui ne sont plus au
 type « Évaluation ») ; les deux escape games portent « Escape game » et « Jeu ». Le « Quiz piles et
 files » de lyceum.fr, une ressource externe, porte « Quizz » et « Exerciseur ». Le filtre « Type »
-compte donc 26 quizz, 17 QCM Pronote et 2 escape games. Pour la recherche, « quiz », « QCM »,
-« cours-quiz » et « questionnaire » sont des synonymes de « Quizz », « quizz Pronote » et « QCM »
-de « QCM Pronote », « escape » et « énigmes » d'« Escape game » ; « QCM » n'est plus un synonyme
-d'« Évaluation », ni « escape game » de « Jeu ». `scripts/types_quizz.py` vérifie les types de
+compte donc 26 quizz, 17 QCM Pronote et 2 escape games. Pour la recherche, « quiz », « QCM » et
+« cours-quiz » sont des synonymes de « Quizz », « quizz Pronote » et « QCM » de « QCM Pronote »,
+« escape » et « énigmes » d'« Escape game » ; « QCM » n'est plus un synonyme d'« Évaluation », ni
+« escape game » de « Jeu », ni, depuis le 14 décembre 2026 (T315), « questionnaire » de « Quizz » :
+il mettait le questionnaire d'orientation pour Parcoursup en tête des recherches « quiz », « quizz »,
+« QCM » et « cours-quiz » (la recherche « questionnaire » le trouve toujours, en tête), ce que
+`scripts/tests/test_recherche.js` vérifie sur les vraies fiches. Le même jour, le fichier XML d'un
+QCM Pronote est affiché « Fichier de données », et non plus « Page web ». `scripts/types_quizz.py` vérifie les types de
 ces fiches, et `scripts/tests/test_types_quizz.py` les essaie dans Chromium (filtres, recherche,
 étiquette). Règle de l'enseignant du 8 décembre 2026 pour les titres : « tout ce qui est TD
 commence par TD, idem pour le reste », sous la forme « Type : titre », avec une espace insécable

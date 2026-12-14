@@ -6,7 +6,21 @@ Ce dossier contient les migrations qui ne relèvent d'aucune application : les p
 - **Une exception :** `0004` et `ancien-projet/` visent l'ancien projet de Lagon Arena, `gkyvaugipddjqjvvpopw`. Ils ne touchent à aucun objet `guilde_*`.
 - **Les règles suivies :** `architecture/regles-supabase.md` (P2, P4, P8 corrigée, M1 à M8) et la spécification des codes, `architecture/codes-acces.md` (§ 1.10).
 
-## L'état au 8 décembre 2026
+## L'état au 14 décembre 2026
+
+Ce fichier est le document d'état des bases (depuis la refonte des consignes du 14/12, les états datés ne sont plus dans les règles ; `.claude/consignes/detail/etat-des-bases.md` n'en est qu'un relais). Les règles : `.claude/consignes/bases.md`.
+
+- **Lu en métadonnées le 14/12/2026 vers 06:20 (heure de Mayotte), par l'Architecte (T315)**, après la relecture du Gardien T308 le même jour (« rien n'a changé ») ; métadonnées et `count(*)` seulement, aucune valeur d'élève :
+  - **base unique** (`cukahpyqkljiddmimpyi`) : l'historique des migrations finit toujours à `vacances_0002_index_resultats` (24/11) ; `commun` a 24 objets (23 tables et la vue `registre`) et 35 fonctions `commun_` ; 148 éléments, 10 emplacements, 33 hauts faits, 21 récompenses, 134 activités ; **0 compte d'élève, 0 espace d'enseignant·e, 0 classe** ;
+  - **`0010` et `0014` sont en base** (collés le 8/12, hors historique, détail ci-dessous) ;
+  - **`vacances_0003` n'est pas collé** : aucune fonction `vacances.lien_commun` (15 fonctions dans `vacances`) ;
+  - **`vacances_0004` n'est pas collé** : la contrainte `calendriers_check` dit encore `fin - debut <= 29` (30 jours), et `cases_numero_check` `numero <= 600` ;
+  - **ancien projet** (`gkyvaugipddjqjvvpopw`) : `public` ne garde que la table `guilde_progression` (la Guilde) ; plus de séquence ni de table de l'ancien Lagon Arena.
+- **Montrés à l'enseignant, pas collés** : `vacances_0004` (fichier C3 envoyé le 8/12, sa vérification C4 après le collage) et `vacances_0003` (fichier C1 envoyé le 9/12, sa vérification C2 ensuite) ; tous deux relus par un Gardien (T296, T299). Les deux ordres de collage donnent la même base. Le jour de chaque collage, une petite branche de réglage est à publier : `archi/t298e-duree-35-repli` après `vacances_0004`, `archi/t294b-code-dans-calendrier` après `vacances_0003` (d'après le relais du chef d'orchestre, état au 9/12).
+- **À réécrire, puis à faire relire** (fichiers perdus, voir plus bas) : `0011` (les séances de QuizzNSI), `0012` (le niveau), Alien Python `0002`, `0003` et `0004`. `0013` (les avis des élèves) est sur sa branche, jamais relu.
+- **La remise à zéro des comptes** (`remise-a-zero-des-comptes.sql`) : prête et relue, pas collée ; irréversible ; montrée seulement au moment de la coller, après une nouvelle relecture (détail plus bas).
+
+### Le 8 décembre 2026 (pour mémoire)
 
 - **`0010` (le catalogue) a été collé le 8/12 à 09:19, puis `0014` (le haut à gagner) à 09:21 (heure de Mayotte)**, par l'enseignant lui-même, dans l'éditeur SQL du projet `cukahpyqkljiddmimpyi`. Comme le 24/11, ces collages ne sont **pas inscrits à l'historique des migrations** (il s'arrête toujours à `vacances_0002_index_resultats`, le 24/11).
 - **Dans la base** (lecture du 8/12, métadonnées et `count(*)`) : 148 éléments au catalogue, dont 10 trophées de la classe ; 33 hauts faits ; 10 emplacements, dont « Le haut » ; 35 fonctions `commun_` ; **aucun compte** (0 compte d'élève, 0 espace d'enseignant·e, 0 classe).
@@ -121,7 +135,7 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 
 **Aucune page n'est touchée, et il n'y a aucune interruption.** Aucune ligne n'est modifiée : l'export des tables (règle M8) n'est pas nécessaire.
 
-**Les migrations qui attendent** (8/12) : aucune n'est prête à coller. `0011`, `0012`, `vacances_0003` et Alien Python `0002` à `0004` sont à réécrire (fichiers perdus, voir plus haut) ; `0013` est à relire. L'ordre retenu le 1/12 reste le point de départ : Alien Python `0002`, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. Chacun suppose désormais `0010` et `0014`, qui sont en base. En arrière, l'inverse de `0014` passe avant celui de `0010`.
+**Les migrations qui attendent** (14/12) : `vacances_0003` (réécrit le 8/12) et `vacances_0004` sont relus et montrés à l'enseignant, pas collés ; `0011`, `0012` et Alien Python `0002` à `0004` sont à réécrire (fichiers perdus, voir plus haut) ; `0013` est à relire. L'ordre retenu le 1/12 reste le point de départ : Alien Python `0002`, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. Chacun suppose désormais `0010` et `0014`, qui sont en base. En arrière, l'inverse de `0014` passe avant celui de `0010`.
 
 Autour de `0010` et `0014` (fait le 8/12, gardé pour mémoire) : `0010` collé à 09:19, puis `0014` à 09:21 (heure de Mayotte) ; la vérification de `0010` donne, lancée juste après lui, 147 éléments et 9 trophées de la classe, et après `0014` 148 et 10 (elle reconnaît d'elle-même l'état de la base). Le même jour, T273 a publié **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) (`main` `92ddbef`) : la marche du 1/12 est faite, et le tee-shirt peut désormais être offert.
 
@@ -309,10 +323,10 @@ select pg_get_viewdef('commun.registre') like '%court_circuit%' as schema_lu,
 select application, schema_nom, table_nom, donnees_eleves from commun.registre where application = 'court_circuit';
 ```
 
-**Pour 0004, sur l'autre projet** (attendu : `false`) :
+**Pour 0004, sur l'autre projet** : jusqu'au 8/12, `select has_sequence_privilege('anon', 'public.pantheon_id_seq', 'usage, select, update');` rendait `false`. Depuis le retrait de l'ancien Lagon Arena (8/12), la séquence n'existe plus et cette requête échoue (« relation does not exist ») ; on vérifie donc qu'elle est bien partie (attendu : `true` ; lu le 14/12 : seule `guilde_progression` reste dans `public`) :
 
 ```sql
-select has_sequence_privilege('anon', 'public.pantheon_id_seq', 'usage, select, update');
+select to_regclass('public.pantheon_id_seq') is null as sequence_retiree;
 ```
 
 **Les conseillers (`get_advisors`) :**
