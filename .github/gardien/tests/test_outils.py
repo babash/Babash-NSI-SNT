@@ -180,6 +180,14 @@ code, sortie = outil("td_papier.py", os.path.join(travail, "td-papier", "papier.
 attendre("td_papier.py : variante papier qui recopie [[ ]] : code 1", code, sortie, 1, presents=[
     r"question papier q4-papier : \[\[ \]\] \(une réponse peut s'imprimer\)",
     r"\(information\) question papier q4-papier sans question écran à côté"])
+# T353 (C22, 7/12) : une question papier « à trous » imprime une case vide à la place de [[ ]] : rien à signaler
+TROUS_PAPIER = ('<section class="td-q" data-type="code" id="q5" data-support="ecran"><p class="td-consigne">Compléter.</p></section>'
+                '<section class="td-q" data-type="trous" id="q5-papier" data-support="papier">'
+                '<p class="td-consigne">Compléter.</p><pre class="td-code">x = [[3]]</pre></section>')
+ecrire(os.path.join(travail, "td-papier", "trous-papier.html"), page_q([TROUS_PAPIER]))
+code, sortie = outil("td_papier.py", os.path.join(travail, "td-papier", "trous-papier.html"))
+attendre("td_papier.py : question papier à trous (case imprimée vide) : rien à signaler", code, sortie, 0,
+         presents=[r"trous-papier\.html : 2 question\(s\), 0 point\(s\)$"], absents=[r"q5-papier : \[\["])
 
 # ── chemins_readme.py ───────────────────────────────────────────────────────
 site = os.path.join(travail, "site-readme")

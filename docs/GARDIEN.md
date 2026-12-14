@@ -204,11 +204,20 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   elle est nettement la plus longue (10 % de plus que chacune des autres) dans au moins la moitié de
   ses QCU, et l'outil signale aussi, à relire, une bonne option seule avec du code, du gras ou un
   point final, ou au premier mot à part ;
+- `recopier.py` (T353) lit l'énoncé de chaque page de TD (consignes, texte du sujet entre les questions,
+  `data-consigne-papier`) et signale « recopi… » ou « reprodui… » près d'un « compl… », et « sur la (votre,
+  ta) copie » : la décision de l'enseignant du 7/12 (C22) veut « Compléter », jamais « recopier et
+  compléter », et plus de « sur la copie » ; hors champ : les contrôles de terminale (`cc-term-*`), les
+  essais du moteur, l'en-tête, le pied, les textes d'écran seuls (« Sur la copie, on rédige… Ici,
+  choisis… »), les coups de pouce, retours, corrections, options et le code. Au 14/12 : 0 sur 131 pages
+  (49 sur `main` avant la publication de T350) ;
 - `td_papier.py` (T124) cherche dans la source d'un TD ce qui ferait voir une réponse, à l'écran
   ou sur papier, sans qu'elle soit un texte caché (que cherchent `imprimer-td.py` et le contrôle des
   PDF) : une balise de question cassée (un attribut inséré dans la valeur d'un autre, dont la fin
   s'affiche alors en clair), une variante papier qui recopie un code à compléter avec ses réponses
-  (`[[…]]`), une réponse attendue ou des options dans une question papier ;
+  (`[[…]]`), une réponse attendue ou des options dans une question papier ; une question papier « à
+  trous » (`data-type="trous"`, C22) n'est pas signalée pour ses `[[…]]` : le moteur imprime une case
+  vide à leur place, et `imprimer-td.py` vérifie que le PDF reste vierge (T353) ;
 - `zones.py` situe les différences de rendu entre avant et après, pour vérifier par exemple
   qu'un changement se limite au pied de page ; `contraste_zone.py` donne le contraste le plus
   faible d'une zone de la page, le pied de page par défaut ;

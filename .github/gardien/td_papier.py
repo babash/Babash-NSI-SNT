@@ -19,7 +19,10 @@ L'outil signale, pour chaque page :
   - du texte visible qui finit comme une balise (« "> » ou « '> ») : reste d'une balise cassée ;
   - dans une question papier, ce que le moteur imprime tel quel : [[ ]] (réponses d'une question à
     compléter), pre.td-attendu, des options (.td-options, data-juste) ; les .td-correction, .td-aide
-    et .td-retour y sont cachés par le moteur (imprimer-td.py le vérifie) ;
+    et .td-retour y sont cachés par le moteur (imprimer-td.py le vérifie) ; depuis le 14/12 (T353), les
+    [[ ]] d'une question papier « à trous » (data-type="trous" : « Compléter », code imprimé avec ses
+    cases, C22 du 7/12) ne sont plus signalés : le moteur imprime une case vide à leur place, et
+    imprimer-td.py vérifie que le PDF reste vierge ;
 Pour information (sans compter comme un point, car une question peut être à l'écran seulement ou sur
 papier seulement) : une question papier sans question écran juste avant ou juste après.
 Code de sortie : 0 rien à signaler ; 1 au moins un point.
@@ -53,7 +56,7 @@ class Lecteur(html.parser.HTMLParser):
         cl = (a.get('class') or '').split()
         if tag == 'section' and 'td-q' in cl:
             self.q = {'id': a.get('id'), 'support': a.get('data-support', ''), 'ligne': ligne, 'prof': len(self.pile) + 1,
-                      'marques': set()}
+                      'marques': set(), 'type': a.get('data-type', '')}
             self.questions.append(self.q)
         elif self.q is not None and self.q['support'] == 'papier':
             for c in VISIBLES_PAPIER:
@@ -75,7 +78,7 @@ class Lecteur(html.parser.HTMLParser):
     def handle_data(self, d):
         if re.search(r'["\']>\s*$', d.strip() + ' ') and re.search(r'\|', d):
             self.points.append((self.getpos()[0], f'texte visible qui finit comme une balise : {d.strip()[:80]!r}'))
-        if self.q is not None and self.q['support'] == 'papier' and '[[' in d and ']]' in d:
+        if self.q is not None and self.q['support'] == 'papier' and self.q['type'] != 'trous' and '[[' in d and ']]' in d:
             self.q['marques'].add('[[ ]]')
 
 
