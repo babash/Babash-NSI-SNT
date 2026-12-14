@@ -38,7 +38,7 @@
    Essai : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons). */
 (function () {
   "use strict";
-  var CV = window.CV, esc = CV.esc, racine = document.getElementById("app");
+  var CV = window.CV, esc = CV.esc, P = CV.portier, racine = document.getElementById("app");
   var UN_JOUR = 86400000, TRENTE_JOURS = 30 * UN_JOUR;
   var params = new URLSearchParams(location.search);
   var codeLien = (params.get("c") || params.get("classe") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
@@ -86,15 +86,8 @@
   }
 
   // ------------------------------------------------------------ ce que garde l'appareil
-  // une empreinte du code (cyrb53) : elle rattache les données à l'élève sans écrire son code
-  function empreinte(t) {
-    var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, c;
-    t = "cv:" + String(t || "");
-    for (i = 0; i < t.length; i++) { c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
-  }
+  // une empreinte du code (cyrb53) : elle rattache les données à l'élève sans écrire son code (le portier)
+  var empreinte = P.empreinte;
   function duree() { return session && session.garder ? TRENTE_JOURS : UN_JOUR; }
   function cleEleve(nom) { return nom + ":" + (session ? session.proprio : "?"); }
   // une valeur gardée avec son échéance ; lue seulement avant l'échéance
@@ -133,14 +126,12 @@
     if (!session) return;
     if (session.onglet) { ecrireOnglet(session); CV.ecrire("session", null); } else { CV.ecrire("session", session); ecrireOnglet(null); }
   }
+  // I5 : où vit la session (l'onglet ou le navigateur) et combien de temps, le portier le décide (nouvelleSession).
+  // T299 (quatrième tour) : avec le réglage, tout code du Calendrier entré sans « C'est mon téléphone », relié ou
+  // non, vit dans l'onglet seulement : un autre onglet ne peut ni l'y lire ni le relier à sa planque (sans le
+  // réglage, comme avant : dans le navigateur, un jour)
   function garderSession(r, garder, marque) {
-    session = { jeton: r.jeton, pseudo: r.pseudo, code: r.code_affiche || null, proprio: r.proprio ? "p" + r.proprio : empreinte(r.code_affiche), garder: !!garder,
-      planque: !!r.planque, relie: !!r.relie, expire: Date.now() + (garder ? TRENTE_JOURS : UN_JOUR) };
-    if (r.planque) { session.onglet = !garder; session.marque = marque || null; }
-    // T299 (quatrième tour) : avec le réglage, tout code du Calendrier entré sans « C'est mon téléphone », relié ou
-    // non, vit dans l'onglet seulement : un autre onglet ne peut ni l'y lire ni le relier à sa planque (sans le
-    // réglage, comme avant : dans le navigateur, un jour)
-    else if (BRANCHE && !garder) session.onglet = true;
+    session = P.nouvelleSession(r, garder, marque, BRANCHE, Date.now());
     ecrireSession();
   }
   // « Effacer mes données » : tout ce que l'appareil garde de cet·te élève (session, parties, attente, choix) ;
@@ -161,29 +152,18 @@
   // - un code du Calendrier : valable s'il n'y a aucune planque ouverte, ou si c'est celle à laquelle il a été relié
   //   sur cet appareil ; ou, une fois, au retour de « Relier à ma planque » (dans cet onglet, dans l'heure).
   // LE SEUL ENDROIT qui décide si la session du Calendrier est accordée à la personne présente (I1, I4).
-  function sessionAccordee() {
-    if (!session || !BRANCHE) return true;
-    var q = CC.qui();
-    // I1 : reliée à une planque (par l'entrée de la planque ou par un lien, quel qu'il soit) : seulement avec CETTE
-    // planque ouverte ici ; un code relié sans marque (relié ailleurs, ou en le tapant dans la planque) : jamais
-    if (session.planque || session.relie) return !!(q && session.marque && q.marque === session.marque);
-    // un ancien code non relié : seulement si aucune planque n'est ouverte ici (sinon : la question, ou l'abandon)
-    return !q;
-  }
+  // La règle est celle du portier (accordee) : reliée à une planque, seulement avec CETTE planque ouverte ici ; un ancien
+  // code non relié, seulement si aucune planque n'est ouverte ici (sinon : la question, ou l'abandon).
+  function sessionAccordee() { return P.accordee(session, BRANCHE, function () { return CC.qui(); }); }
   // LE SEUL ENDROIT qui donne un code du Calendrier à afficher (I2) : jamais celui d'un compte que la base dit relié,
   // jamais celui d'une session qui n'est pas accordée à la personne présente
-  function codeAffichable(rep) {
-    if (!session || !session.code) return null;
-    if (!BRANCHE) return session.code;
-    // I2 par construction : seulement sur une réponse fraîche de la base qui dit « pas relié » (jamais sur la foi
-    // d'un drapeau gardé, qui peut dater : le compte a pu être relié depuis, dans un autre onglet)
-    if (!rep || !rep.ok || rep.relie !== false || session.planque || session.relie || !sessionAccordee()) return null;
-    return session.code;
-  }
+  // I2 par construction (le portier, codeAffichable) : seulement sur une réponse fraîche de la base qui dit « pas relié »
+  // (jamais sur la foi d'un drapeau gardé, qui peut dater : le compte a pu être relié depuis, dans un autre onglet)
+  function codeAffichable(rep) { return P.codeAffichable(session, BRANCHE, rep, sessionAccordee); }
   // I2 : avant de montrer un code, demander à la base si ce compte est relié ; relié : I1 (abandon) ; base injoignable :
   // pas de code. suite(code) reçoit le code à montrer, ou null.
   function avecCodeVerifie(suite) {
-    if (!BRANCHE) return suite(session.code);
+    if (!BRANCHE) return suite(codeAffichable(null));
     var s0 = session;
     CV.rpc("cv_reprise", { p_jeton: s0.jeton }).then(function (r) {
       if (session !== s0) return;
@@ -200,13 +180,12 @@
   var DELAI_RELIER = 15 * 60000;
   function relierAttendu() {
     try {
-      var r = JSON.parse(sessionStorage.getItem("cv:relier") || "null");
-      return !!(r && session && !session.planque && r.proprio === session.proprio && r.jeton === empreinte(session.jeton) && r.exp > Date.now());
+      return P.intentionValide(JSON.parse(sessionStorage.getItem("cv:relier") || "null"), session, Date.now());
     } catch (e) { return false; }
   }
   function noterRelier(oui) {
     try {
-      if (oui && session) sessionStorage.setItem("cv:relier", JSON.stringify({ proprio: session.proprio, jeton: empreinte(session.jeton), exp: Date.now() + DELAI_RELIER }));
+      if (oui && session) sessionStorage.setItem("cv:relier", JSON.stringify(P.intention(session, Date.now(), DELAI_RELIER)));
       else sessionStorage.removeItem("cv:relier");
     } catch (e) { /* rien */ }
   }
