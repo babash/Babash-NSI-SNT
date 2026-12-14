@@ -67,7 +67,7 @@
   "objectif": "S'entraîner aux conversions entre les bases 2, 10 et 16, à la main et en Python.",
   "moment": "après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
   "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
-  "bareme": "1 point par question, 21 points ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer).",
+  "bareme": "1 point par question, 21 points (notation des textes à trous et des associations : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer).",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16",
   "version": "1.1",
   "date": "14/12/2026"
@@ -80,7 +80,7 @@
    "nom": "[Bases] La base de chaque numération",
    "objectif": "Associer chaque numération à la valeur de sa base.",
    "question": [
-    "Associer chaque numération à sa base."
+    "Associe chaque numération à sa base."
    ],
    "paires": [
     [
@@ -110,7 +110,7 @@
    "nom": "[Bases] Dans quelles bases lire 10111 ?",
    "objectif": "Reconnaître les bases dans lesquelles une écriture est possible.",
    "question": [
-    "Sans autre indication, le nombre 10111 peut être écrit dans quelles bases ? Cocher toutes les bonnes réponses."
+    "Sans autre indication, le nombre 10111 peut être écrit dans quelles bases ? Coche toutes les bonnes réponses."
    ],
    "options": [
     {
@@ -145,7 +145,7 @@
    "nom": "[Bases] Dans quelles bases lire 10113 ?",
    "objectif": "Écarter une base quand un chiffre n'y existe pas.",
    "question": [
-    "Sans autre indication, le nombre 10113 peut être écrit dans quelles bases ? Cocher toutes les bonnes réponses."
+    "Sans autre indication, le nombre 10113 peut être écrit dans quelles bases ? Coche toutes les bonnes réponses."
    ],
    "options": [
     {
@@ -383,7 +383,7 @@
    "objectif": "Convertir un nombre hexadécimal en binaire, chiffre par chiffre.",
    "calcul": 2,
    "question": [
-    "Écrire en binaire le nombre hexadécimal A340. Écrire seulement des 0 et des 1, sans préfixe (par exemple : 1101000000)."
+    "Écris en binaire le nombre hexadécimal A340. Écris seulement des 0 et des 1, sans préfixe (par exemple : 1101000000)."
    ],
    "reponses": [
     "1010001101000000",
@@ -412,7 +412,7 @@
    "nom": "[Bases] Bits nécessaires pour un chiffre hexadécimal",
    "objectif": "Savoir qu'un chiffre hexadécimal s'écrit sur 4 bits.",
    "question": [
-    "Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal (de 0 à F) ? Répondre par un nombre."
+    "Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal (de 0 à F) ? Réponds par un nombre."
    ],
    "reponse": 4,
    "tolerance": 0,
@@ -516,7 +516,7 @@
    "objectif": "Reconnaître un même nombre écrit dans plusieurs bases.",
    "calcul": 3,
    "question": [
-    "Quelles écritures ont la même valeur que le nombre hexadécimal F16 ? Cocher toutes les bonnes réponses."
+    "Quelles écritures ont la même valeur que le nombre hexadécimal F16 ? Coche toutes les bonnes réponses."
    ],
    "options": [
     {
@@ -642,7 +642,7 @@
     "La fonction `dec_vers_hex` prend un entier de 0 à 255 (une composante d'une couleur RVB) et renvoie son écriture hexadécimale sur deux chiffres, sous forme de chaîne."
    ],
    "question": [
-    "Compléter les cases."
+    "Complète les cases."
    ],
    "langage": "python",
    "lignes": [
@@ -687,7 +687,7 @@
     "Les lignes ci-dessous forment un programme qui convertit un nombre hexadécimal de deux chiffres en décimal. La fonction auxiliaire `indice_hex` donne la valeur d'un chiffre ; sa définition est la ligne 1."
    ],
    "question": [
-    "Associer chaque ligne à son numéro (indentation non montrée)."
+    "Associe chaque ligne à son numéro (indentation non montrée)."
    ],
    "paires": [
     [
@@ -767,7 +767,7 @@
     "La couleur grenadine a pour code hexadécimal 0xe9383f. On le lit comme un code couleur : trois composantes rouge, vert, bleu."
    ],
    "question": [
-    "Quelles sont ses composantes RVB en décimal ? Écrire les trois nombres séparés par des virgules (par exemple : 255,0,12)."
+    "Quelles sont ses composantes RVB en décimal ? Écris les trois nombres séparés par des virgules (par exemple : 255,0,12)."
    ],
    "reponses": [
     "233,56,63",
@@ -801,7 +801,7 @@
     "Cette fois, 0xe9383f n'est pas lu comme une couleur, mais comme un seul nombre."
    ],
    "question": [
-    "Quelle est sa valeur en décimal ? Écrire le nombre avec des chiffres, sans espace."
+    "Quelle est sa valeur en décimal ? Écris le nombre avec des chiffres, sans espace."
    ],
    "reponse": 15284287,
    "tolerance": 0,
@@ -826,7 +826,7 @@
     "On convertit 44933 en hexadécimal en divisant par 16 jusqu'à obtenir un quotient nul. Les lettres s'écrivent en majuscules."
    ],
    "question": [
-    "Compléter les divisions, puis le résultat."
+    "Complète les divisions, puis le résultat."
    ],
    "langage": "texte",
    "lignes": [
@@ -859,7 +859,7 @@
    "objectif": "Écrire un nombre hexadécimal comme une somme de puissances de 16.",
    "calcul": 5,
    "question": [
-    "Compléter l'écriture de FAC03 (en base 16), puis sa valeur décimale."
+    "Complète l'écriture de FAC03 (en base 16), puis sa valeur décimale."
    ],
    "langage": "texte",
    "lignes": [
