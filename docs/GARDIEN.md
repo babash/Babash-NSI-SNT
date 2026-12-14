@@ -141,6 +141,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   même feuille (C21), on cherche la première réponse acceptée de chaque question courte et de chaque case dans le texte
   du PDF vierge (`pdftotext`) ; chaque occurrence se relit : un « À retenir » peut la contenir sans la donner, une
   consigne non (T267 : la consigne de la question 90 de la feuille 3 donne les deux cases de la question 81).
+  Les cinq feuilles des arbres ont depuis leur propre recherche (T269, publiée le 14 décembre 2026 par T306),
+  `nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/reponses-ailleurs.py`, qui lit les pages
+  elles-mêmes (consignes, retours, coups de pouce, options, codes, exemples résolus, « À retenir », « Je sais… ») ;
+  chacune de ses occurrences (91 le 14 décembre 2026) se relit, comme celles du PDF. Une réponse qui est un nœud
+  (« de quel nœud devient-il l'enfant ? ») accepte les écritures que pose `source/ecritures-enfant.py`
+  (`data-avant`, `data-unite`) : on les essaie dans Chromium avec des écritures que l'Atelier n'a pas listées (T306,
+  question 6 d'ABR 1 : 41 écritures justes sur 53 acceptées, contre 17 avant la branche ; aucune du mauvais côté).
+  Chaque PDF qu'une branche refait se compare à celui qu'imprime `charte/imprimer-td.py` sur la fusion, et chaque
+  recueil à la mise bout à bout (`pdfunite`) : même texte (`pdftotext`) et mêmes pixels, page par page
+  (`pdftoppm`). Pour essayer `data-td-version` (une question réussie sur la page de `main`, puis la page de la
+  fusion à la même adresse, dans le même navigateur), le serveur local ne doit jamais répondre « 304 » : les deux
+  copies n'ont pas les mêmes dates de fichiers, et le navigateur garderait la page de `main` (T306 : sans cette
+  précaution, l'essai dit à tort que la version montée ne remet pas l'avancement à zéro).
   `impression.py` (étape 6 de `controler.py`) imprime sans l'événement `beforeprint` : sur une page de TD, l'éditeur
   d'une question « Écris le programme » dont le code de départ n'est pas imprimé (`data-depart-papier="non"`) reste
   alors en place, invisible, et peut y être dit « trop large » (T267 : feuille ABR 2, question 71, `pre.td-ed-rendu`,
