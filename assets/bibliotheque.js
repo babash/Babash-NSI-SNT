@@ -23,9 +23,12 @@
   var derive = {};            // id → valeurs de chaque filtre (calculées une fois)
   var textes = { etat: 'absent' };
   var PAR_PAGE = 30;
+  var NC = null;            // T171 : les notions clés (assets/notions-cles.js), si la page les a
+  var listeMontree = '';      // T171 : la liste de notions clés montrée en tête (terminale, premiere, seconde)
 
-  /* T192 : « sans » garde les valeurs exclues de chaque filtre (un « − » à côté de la case : « sans les évaluations ») */
-  var etat = { q: '', filtres: {}, sans: {}, tri: '', vue: 'liste', r: '', nombre: PAR_PAGE };
+  /* T192 : « sans » garde les valeurs exclues de chaque filtre (un « − » à côté de la case : « sans les évaluations ») ;
+     T325 : nivLu, le niveau lu dans la recherche (« arbres terminale ») */
+  var etat = { q: '', filtres: {}, sans: {}, tri: '', vue: 'liste', r: '', nombre: PAR_PAGE, nivLu: [] };
   var ui = {};                // éléments de la page
   var ouverts = {};           // branches dépliées des filtres en arbre
   var minuterie = null;
@@ -132,8 +135,12 @@
         libelle: function (v) { return libelle('enseignements', v); }, ordre: ordreReferentiel('enseignements') },
       { id: 'niv', titre: 'Niveau', ouvert: true, valeurs: function (f) { return f.niveaux || []; },
         libelle: function (v) { return libelle('niveaux', v); }, ordre: ordreReferentiel('niveaux') },
+      /* T171 : les notions clés, celles des sujets du bac en terminale ; l'arbre complet du thésaurus reste plus bas */
+      { id: 'cle', titre: 'Notions clés', ouvert: true, valeurs: function (f) { return NC ? NC.clesDe[f.id] || [] : []; },
+        libelle: function (v) { var k = NC && NC.cle(v); return k ? k.court + ' (' + NC.nomNiveau(k.liste.niveau) + ')' : v; },
+        ordre: null, limite: 8 },
       { id: 'prog', titre: 'Programme officiel', arbre: 'programme', valeurs: function (f) { return derive[f.id].programme; } },
-      { id: 'notion', titre: 'Notions travaillées', arbre: 'notions', valeurs: function (f) { return derive[f.id].notions; },
+      { id: 'notion', titre: 'Toutes les notions (thésaurus)', arbre: 'notions', valeurs: function (f) { return derive[f.id].notions; },
         aide: 'Les fiches ne sont pas encore classées par notion.' },
       { id: 'type', titre: 'Type', ouvert: true, valeurs: function (f) { return f.types || []; },
         libelle: function (v) { return libelle('types', v); }, ordre: ordreReferentiel('types') },
@@ -230,6 +237,9 @@
 
   /* Les ressources qui passent la recherche et tous les filtres, sauf celui qu'on excepte */
   function passe(f, sauf) {
+    /* T325 : un niveau nommé dans la recherche (« arbres terminale ») filtre comme le filtre Niveau */
+    if (etat.nivLu.length && sauf !== 'niv' && !filtreActif('niv') &&
+        !etat.nivLu.some(function (n) { return (f.niveaux || []).indexOf(n) >= 0; })) return false;
     /* Les « + » d'un filtre s'ajoutent (l'un ou l'autre) ; un « − » retire toujours (T192) */
     return FILTRES.every(function (F) {
       if (F.id === sauf) return true;
@@ -254,7 +264,7 @@
     try { p = new URLSearchParams(location.search); } catch (e) { p = { get: function () { return null; } }; }
     etat.q = p.get('q') || '';
     etat.r = p.get('r') || '';
-    etat.vue = p.get('vue') === 'cartes' ? 'cartes' : 'liste';
+    etat.vue = ['cartes', 'liste'].indexOf(p.get('vue')) >= 0 ? p.get('vue') : 'etapes';
     etat.tri = TRIS.some(function (t) { return t.id === p.get('tri'); }) ? p.get('tri') : '';
     viderFiltres();
     FILTRES.forEach(function (F) {
@@ -275,7 +285,7 @@
       if (exclus(F.id).length) p.set('sans-' + F.id, exclus(F.id).join(','));
     });
     if (etat.tri) p.set('tri', etat.tri);
-    if (etat.vue !== 'liste') p.set('vue', etat.vue);
+    if (etat.vue !== 'etapes') p.set('vue', etat.vue);
     if (etat.r && sans !== 'r') p.set('r', etat.r);
     var s = p.toString();
     return s ? '?' + s : '';
@@ -302,8 +312,16 @@
   var pertinence = null; // T218 : R.Pertinence sur toutes les fiches et tous les filtres
 
   function chercher() {
+    etat.nivLu = [];
+    etat.lu = null;
     if (!etat.q.trim()) { resultat = null; return; }
-    var brut = index.chercher(etat.q);
+    var texte = etat.q;
+    if (NC) {
+      etat.lu = NC.lire(etat.q);
+      var reste = NC.sansNiveaux(etat.q);
+      if (etat.lu.niveaux.length && reste !== etat.q.trim()) { etat.nivLu = etat.lu.niveaux; texte = reste; }
+    }
+    var brut = index.chercher(texte);
     var par = {};
     brut.resultats.forEach(function (r, i) { r.rang = i; par[r.id] = r; });
     resultat = { brut: brut, parId: par };
@@ -356,6 +374,11 @@
     seconde: ['compute-it-python', 'ztype'],
     premiere: ['algorea-preparation']
   };
+
+  /* T325 : mise en avant à un niveau donné (la page d'une notion clé est celle d'un niveau) */
+  function notreAuNiveau(f, niveau) {
+    return NOTRES.indexOf(f.origine) >= 0 || (MISES_EN_AVANT[niveau] || []).indexOf(f.id) >= 0;
+  }
 
   function notre(f) {
     if (NOTRES.indexOf(f.origine) >= 0) return true;
@@ -710,8 +733,11 @@
     });
     tri.addEventListener('change', function () { etat.tri = tri.value; ecrireAdresse(false); rendre(); document.getElementById('tri').focus(); });
     var vue = el('div', { class: 'mode', role: 'group', 'aria-label': 'Vue' });
-    [['liste', 'Liste'], ['cartes', 'Cartes']].forEach(function (v) {
-      var b = el('button', { type: 'button', class: 'mode-btn', 'aria-pressed': etat.vue === v[0] ? 'true' : 'false' }, v[1]);
+    var modes = [['liste', 'Liste'], ['cartes', 'Cartes']];
+    if (cleUnique() && !etat.q) modes.unshift(['etapes', 'Par étape']);
+    var effective = vueEffective();
+    modes.forEach(function (v) {
+      var b = el('button', { type: 'button', class: 'mode-btn', 'aria-pressed': effective === v[0] ? 'true' : 'false' }, v[1]);
       b.addEventListener('click', function () { etat.vue = v[0]; ecrireAdresse(false); rendre(); });
       vue.appendChild(b);
     });
@@ -720,6 +746,149 @@
       el('div', { class: 'tri' }, [el('label', { for: 'tri' }, 'Trier par '), tri]),
       vue
     ]);
+  }
+
+  /* ── T171 : les notions clés ─────────────────────────────────── */
+
+  /* La notion clé choisie, quand il n'y en a qu'une */
+  function cleUnique() {
+    var c = etat.filtres.cle || [];
+    return NC && c.length === 1 && NC.cle(c[0]) ? NC.cle(c[0]) : null;
+  }
+
+  /* « Par étape » vaut pour une notion clé seule, sans recherche ; sinon, la liste */
+  function vueEffective() {
+    if (etat.vue === 'etapes') return cleUnique() && !etat.q ? 'etapes' : 'liste';
+    return etat.vue;
+  }
+
+  function adresseCle(k) {
+    return location.pathname + '?cle=' + encodeURIComponent(k.cle);
+  }
+
+  function choisirCle(k) {
+    var deja = cleUnique() === k;
+    etat.filtres = deja ? {} : { cle: [k.cle] };
+    etat.q = ''; ui.input.value = ''; etat.r = ''; etat.nombre = PAR_PAGE; etat.vue = 'etapes';
+    listeMontree = k.liste.id;
+    chercher();
+    ecrireAdresse(true);
+    rendre();
+    var x = document.querySelector('.nc-pastille[aria-current="true"]') || document.querySelector('.nc-pastille');
+    if (x) x.focus();
+  }
+
+  /* La liste montrée : celle de la notion choisie, sinon celle du niveau filtré ou lu, sinon la terminale */
+  function listeEnTete() {
+    var k = cleUnique();
+    if (k) return k.liste;
+    var niv = (etat.filtres.niv || []).length === 1 ? etat.filtres.niv[0] : (etat.nivLu.length === 1 ? etat.nivLu[0] : '');
+    var L = listeMontree && NC.liste(listeMontree);
+    if (!L || (niv && L.niveau !== niv)) L = NC.listes.filter(function (x) { return x.niveau === niv; })[0] || L;
+    return L || NC.listes[0];
+  }
+
+  function rangeeCles() {
+    if (!NC || !NC.listes.length) return null;
+    var L = listeEnTete();
+    var choix = el('div', { class: 'mode nc-niveaux', role: 'group', 'aria-label': 'Niveau des notions' });
+    NC.listes.forEach(function (x) {
+      var b = el('button', { type: 'button', class: 'mode-btn', 'aria-pressed': x === L ? 'true' : 'false' }, NC.nomNiveau(x.niveau));
+      b.addEventListener('click', function () {
+        listeMontree = x.id;
+        rendre();
+        var y = document.querySelector('.nc-niveaux [aria-pressed="true"]');
+        if (y) y.focus();
+      });
+      choix.appendChild(b);
+    });
+    var k = cleUnique();
+    return NC.rangee({ el: el, liste: L, active: k ? k.cle : '', lien: adresseCle, clic: choisirCle, choixNiveaux: choix });
+  }
+
+  function lienAnnales(k, texte) {
+    return el('a', { href: O.racine + 'bibliotheque/annales/' + (O.surDisque ? 'index.html' : '') + '?' + k.annales_requete }, texte);
+  }
+
+  /* La recherche nomme une notion clé : une carte vers sa page, en tête des résultats */
+  function carteRecherche() {
+    if (!NC || !etat.lu || (!etat.lu.cles.length && !etat.nivLu.length)) return null;
+    var out = el('div', { class: 'nc-cartes' });
+    etat.lu.cles.slice(0, 3).forEach(function (c) {
+      var k = NC.cle(c), n = NC.nombre(c);
+      var a = el('a', { href: adresseCle(k) }, k.libelle + ' (' + NC.nomNiveau(k.liste.niveau) + ')');
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        choisirCle(k);
+      });
+      var lignes = [el('p', { class: 'nc-carte-titre' }, ['Notion clé : ', a])];
+      var detail = O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, TD type bac, réviser, contrôle.';
+      lignes.push(el('p', null, detail));
+      if (k.bac && k.annales_requete) {
+        lignes.push(el('p', null, [lienAnnales(k, O.pluriel(k.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'),
+          etat.lu.bac ? ' (vous cherchez un sujet de bac).' : '.']));
+      }
+      out.appendChild(el('div', { class: 'nc-carte' }, lignes));
+    });
+    if (etat.nivLu.length) {
+      out.appendChild(el('p', { class: 'note' }, '« ' + NC.motsDeNiveau(etat.q).join(' ') +
+        ' » est lu comme le niveau : ' + etat.nivLu.map(function (n) { return NC.nomNiveau(n); }).join(', ') + '.'));
+    }
+    return out;
+  }
+
+  /* Une ressource, en une ligne, dans une étape */
+  function ligneEtape(f) {
+    var li = el('li');
+    li.appendChild(lienPrincipal(f, null, 'titre'));
+    var p = el('p', null, [el('span', { class: 'chemin' }, (f.types || []).map(function (x) { return libelle('types', x); }).join(', ') +
+      (f.duree ? ' · ' + f.duree : '')), ' · ', lienFiche(f, 'Fiche complète')]);
+    li.appendChild(p);
+    return li;
+  }
+
+  /* La page d'une notion : ses ressources rangées par étape de séquence, puis les sujets du bac */
+  function vueEtapes(liste) {
+    var k = cleUnique(), L = k.liste;
+    var out = el('div', { class: 'nc-notion' });
+    var fines = Object.keys(k.fines).map(function (nid) { return refs.notions[nid] ? refs.notions[nid].libelle : nid; });
+    out.appendChild(el('div', { class: 'nc-entete' }, [
+      el('h2', null, k.libelle),
+      el('p', null, NC.nomNiveau(L.niveau) + ' · ' + O.pluriel(liste.length, 'ressource', 'ressources') +
+        (liste.length < NC.nombre(k.cle) ? ' avec ces filtres (' + NC.nombre(k.cle) + ' sans eux)' : '') +
+        ', rangées par étape de séquence (proposition déduite du type de chaque ressource).'),
+      fines.length ? el('p', { class: 'nc-fines' }, 'Notions du thésaurus réunies : ' + fines.join(', ') + '.') : null
+    ]));
+    if (k.bac && k.annales_requete) {
+      out.appendChild(el('div', { class: 'nc-bac' }, [
+        el('p', null, el('strong', null, 'Sujets du bac')),
+        el('p', null, [O.pluriel(k.bac, 'exercice', 'exercices') + ' des sujets de l\'écrit (2021 à 2026) portent sur cette notion, '
+          + 'd\'après le classement de la page des annales (en partie automatique, signalé exercice par exercice). ',
+          lienAnnales(k, k.annales_requete.indexOf('chapitre=') === 0 ? 'Les voir, avec le PDF de chaque sujet' : 'Les chercher dans les annales'), '.'])
+      ]));
+    }
+    var groupes = {};
+    liste.forEach(function (f) {
+      var e = NC.etape(f, notreAuNiveau(f, L.niveau));
+      (groupes[e] = groupes[e] || []).push(f);
+    });
+    Object.keys(groupes).forEach(function (e) {
+      groupes[e].sort(function (a, b) { return R.normaliser(a.titre).localeCompare(R.normaliser(b.titre)); });
+    });
+    var ul = el('ol', { class: 'nc-etapes' });
+    NC.ordreEtapes(L.niveau).forEach(function (e) {
+      var g = groupes[e] || [];
+      var secondaire = e === 'enseignant' || e === 'ailleurs';
+      if (!g.length && (secondaire || e === 'td-bac' && L.niveau !== 'terminale')) return;
+      var li = el('li', { class: 'nc-etape' + (g.length ? '' : ' nc-vide-etape') + (secondaire ? ' nc-secondaire' : '') });
+      li.appendChild(el('h3', null, [NC.ETAPES[e] || e, g.length ? el('span', { class: 'nc-nb' }, ' · ' + g.length) : null]));
+      if (g.length) li.appendChild(el('ul', null, g.map(ligneEtape)));
+      else li.appendChild(el('p', null, 'Pas encore de ressource à cette étape.'));
+      ul.appendChild(li);
+    });
+    out.appendChild(ul);
+    return out;
   }
 
   /* Pourquoi une ressource est trouvée : les champs, les notions, un extrait du document */
@@ -880,10 +1049,14 @@
     var liste = selection();
     var main = ui.main;
     O.vider(main);
+    var rangee = rangeeCles();
+    if (rangee) main.appendChild(rangee);
     main.appendChild(el('h2', { class: 'invisible' }, 'Résultats'));
     main.appendChild(outilsResultats(liste.length));
     var p = puces();
     if (p) main.appendChild(p);
+    var carte = carteRecherche();
+    if (carte) main.appendChild(carte);
     var brut = resultat && resultat.brut;
     if (brut && brut.corrections.length && liste.length) {
       main.appendChild(el('p', { class: 'note' }, brut.corrections.map(function (c) {
@@ -899,6 +1072,8 @@
     if (!liste.length) {
       var sans = nbFiltresActifs() ? fiches.filter(function (f) { return !resultat || resultat.parId[f.id]; }).length : 0;
       main.appendChild(blocVide(sans));
+    } else if (vueEffective() === 'etapes') {
+      main.appendChild(vueEtapes(liste));
     } else {
       var montrees = liste.slice(0, etat.nombre);
       if (etat.vue === 'cartes') {
@@ -1052,6 +1227,10 @@
     [['travaillees', 'Notions travaillées'], ['prerequises', 'Notions prérequises']].forEach(function (x) {
       ligne(dl, x[1], (notions[x[0]] || []).map(function (nid) { return lienFiltre('notion', nid, refs.notions[nid] ? refs.notions[nid].libelle : nid); }));
     });
+    if (NC) ligne(dl, 'Notions clés', (NC.clesDe[f.id] || []).map(function (c) {
+      var k = NC.cle(c);
+      return lienFiltre('cle', c, k.court + ' (' + NC.nomNiveau(k.liste.niveau) + ')');
+    }));
     ligne(dl, 'Type', (f.types || []).map(function (x) { return lienFiltre('type', x, libelle('types', x)); }));
     ligne(dl, 'Modalités', (f.usages || []).filter(function (u) { return famille(u) === 'modalite'; }).map(function (x) { return libelle('usages', x); }));
     var pre = (f.usages || []).filter(function (u) { return famille(u) === 'prerequis'; });
@@ -1173,6 +1352,7 @@
     });
     index.preparer();
     fiches.forEach(deriver);
+    if (window.NotionsCles && bib.referentiels.notions_cles) NC = window.NotionsCles.preparer(bib);
     definirFiltres();
     pertinence = new R.Pertinence(fiches, FILTRES);
     lireAdresse();

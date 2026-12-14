@@ -31,7 +31,10 @@
   var classement = null;     // notions-par-exercice.json
   var annales = null;
 
-  var etat = { q: '', chapitre: [], annee: [], region: [], corrige: false, tri: 'recent', vue: 'liste', nombre: PAR_PAGE, mesure: 'nombre' };
+  /* T325 : « notion », les notions des en-têtes d'exercices (avec leurs notions plus étroites), pour une notion clé
+     de la bibliothèque qui n'a pas de chapitre (chiffrement, programmation dynamique…) : ?notion=secu.chiffrement */
+  var etat = { q: '', chapitre: [], annee: [], region: [], notion: [], corrige: false, tri: 'recent', vue: 'liste', nombre: PAR_PAGE, mesure: 'nombre' };
+  var etroites = {};         // T325 : notion → ses notions plus étroites (thésaurus)
   var H = window.AnnalesHistogramme || null;   // T189 : l'histogramme (assets/annales-histogramme.js)
 
   /* La région d'un sujet : son centre sans la précision entre parenthèses ; les sujets zéro à part (T189) */
@@ -136,7 +139,11 @@
     var problemes = [];
     annales = donnees;
     classement = classes;
-    O.liste(notionsJson && notionsJson.notions).forEach(function (n) { if (n && n.id) libelles[n.id] = n.libelle || n.id; });
+    O.liste(notionsJson && notionsJson.notions).forEach(function (n) {
+      if (!n || !n.id) return;
+      libelles[n.id] = n.libelle || n.id;
+      O.liste(n.plus_larges).forEach(function (p) { (etroites[p] = etroites[p] || []).push(n.id); });
+    });
 
     chapitres = O.liste(classes && classes.chapitres).filter(function (c) { return c && c.id && c.titre; });
     chapitres.forEach(function (c) { chapitreParId[c.id] = c; });
@@ -192,6 +199,7 @@
     etat.q = p.get('q') || '';
     etat.chapitre = plusieurs('chapitre');
     etat.annee = plusieurs('annee');
+    etat.notion = plusieurs('notion');
     /* T189 : le filtre « centre » devient « région » ; une ancienne adresse ?centre=… garde son sens */
     etat.region = plusieurs('region').concat(plusieurs('centre').map(function (c) { return H ? H.region(c) : c; }))
       .filter(function (x, i, t) { return t.indexOf(x) === i; });
@@ -204,8 +212,9 @@
   function ecrireAdresse() {
     try {
       var u = new URL(location.href);
-      ['q', 'chapitre', 'annee', 'centre', 'region', 'corrige', 'tri', 'vue', 'mesure'].forEach(function (k) { u.searchParams.delete(k); });
+      ['q', 'chapitre', 'annee', 'centre', 'region', 'notion', 'corrige', 'tri', 'vue', 'mesure'].forEach(function (k) { u.searchParams.delete(k); });
       if (etat.q) u.searchParams.set('q', etat.q);
+      if (etat.notion.length) u.searchParams.set('notion', etat.notion.join(','));
       if (etat.chapitre.length) u.searchParams.set('chapitre', etat.chapitre.join(','));
       if (etat.annee.length) u.searchParams.set('annee', etat.annee.join(','));
       if (etat.region.length) u.searchParams.set('region', etat.region.join(','));
@@ -247,6 +256,17 @@
     }
   ];
 
+  /* T325 : les notions choisies par ?notion=, avec toutes leurs notions plus étroites (comme scripts/construire_bibliotheque.py) */
+  var choisiesCache = { cle: null, ens: {} };
+  function notionsChoisies() {
+    var cle = etat.notion.join(',');
+    if (choisiesCache.cle === cle) return choisiesCache.ens;
+    var ens = {};
+    (function aller(t) { t.forEach(function (n) { if (!ens[n]) { ens[n] = true; aller(etroites[n] || []); } }); })(etat.notion);
+    choisiesCache = { cle: cle, ens: ens };
+    return ens;
+  }
+
   function passe(x, sauf) {
     sauf = [].concat(sauf || []);
     if (etat.q) {
@@ -254,6 +274,7 @@
       if (!mots.every(function (m) { return x.texte.indexOf(m) >= 0; })) return false;
     }
     if (etat.corrige && sauf.indexOf('corrige') < 0 && !x.corriges.length) return false;
+    if (etat.notion.length && !x.notions.some(function (n) { return notionsChoisies()[n]; })) return false;
     return FACETTES.every(function (F) {
       if (sauf.indexOf(F.id) >= 0 || !etat[F.id].length) return true;
       var v = F.valeurs(x);
@@ -417,6 +438,9 @@
       p.appendChild(b);
     }
     if (etat.q) puce('Recherche', etat.q, function () { etat.q = ''; if (ui.recherche) ui.recherche.input.value = ''; });
+    etat.notion.forEach(function (n) {
+      puce('Notion de l\'en-tête', libelles[n] || n, function () { etat.notion = etat.notion.filter(function (x) { return x !== n; }); });
+    });
     FACETTES.forEach(function (F) {
       etat[F.id].forEach(function (v) {
         puce(F.nom.replace(/ \(.*\)$/, ''), F.texte(v), function () { etat[F.id] = etat[F.id].filter(function (x) { return x !== v; }); });
@@ -426,7 +450,7 @@
     if (p.childNodes.length > 1) {
       var tout = el('button', { type: 'button', class: 'lien-bouton' }, 'Tout effacer');
       tout.addEventListener('click', function () {
-        etat.q = ''; etat.chapitre = []; etat.annee = []; etat.region = []; etat.corrige = false; etat.nombre = PAR_PAGE;
+        etat.q = ''; etat.chapitre = []; etat.annee = []; etat.region = []; etat.notion = []; etat.corrige = false; etat.nombre = PAR_PAGE;
         if (ui.recherche) ui.recherche.input.value = '';
         ecrireAdresse(); rendre();
       });
