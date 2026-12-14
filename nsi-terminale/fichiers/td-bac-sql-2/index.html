@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-sql-2-1" data-td-version="3" data-code="obligatoire" data-ordre="melange" data-langage="sql">
+<main class="td" data-td="tle-td-bac-sql-2-1" data-td-version="4" data-code="obligatoire" data-ordre="melange" data-langage="sql">
 
   <!-- les tables de l'énoncé, pour vérifier les requêtes (charte/verifier-td.py) -->
   <script type="text/x-sql" class="td-tables">
@@ -82,6 +82,9 @@ CREATE TABLE emploi (id_emp INTEGER PRIMARY KEY, description TEXT, id_ind INTEGE
   </ul>
   <p>Les clés primaires sont soulignées et les clés étrangères sont précédées d'un #. Ainsi <code>emploi.id_ind</code> est une clé étrangère faisant référence à <code>individu.id_ind</code>.</p>
   <p>Voici un extrait des tables <code>individu</code> et <code>realisation</code> :</p>
+  <!-- les deux extraits côte à côte (papier et grand écran) -->
+  <div class="td-cote-a-cote" data-proportions="2/5">
+  <div class="td-col">
   <div class="td-table"><table>
     <caption>extrait de individu</caption>
     <thead><tr><th>id_ind</th><th>nom</th><th>prenom</th><th>naissance</th></tr></thead>
@@ -92,6 +95,8 @@ CREATE TABLE emploi (id_emp INTEGER PRIMARY KEY, description TEXT, id_ind INTEGE
       <tr><td>695</td><td>'Pollock'</td><td>'Daniel'</td><td>'24-08-1968'</td></tr>
     </tbody>
   </table></div>
+  </div>
+  <div class="td-col">
   <div class="td-table"><table>
     <caption>extrait de realisation</caption>
     <thead><tr><th>id_rea</th><th>titre</th><th>annee</th><th>type</th></tr></thead>
@@ -102,6 +107,8 @@ CREATE TABLE emploi (id_emp INTEGER PRIMARY KEY, description TEXT, id_ind INTEGE
       <tr><td>950</td><td>'Mourir pour attendre'</td><td>2021</td><td>'action'</td></tr>
     </tbody>
   </table></div>
+  </div>
+  </div>
 
   <section class="td-q" data-type="courte" data-comparer="liste" id="q1" data-reponse="Crog, Daniel, 07-07-1968" data-etiquette="Le résultat (valeurs séparées par des virgules) :">
     <p class="td-consigne"><b>1.</b> On s'intéresse ici à la récupération de données dans une relation.</p>
@@ -197,7 +204,7 @@ Runtime error: UNIQUE constraint failed: individu.id_ind (19)</pre>
 
   <section class="td-q" data-type="trous" id="q5">
     <p class="td-consigne"><b>3.</b> Cette question porte sur la notion de clés étrangères.</p>
-    <p><b>a.</b> Recopier sur votre copie les demandes ci-dessous, dans leur intégralité, et les compléter correctement pour qu'elles ajoutent dans la relation <code>emploi</code> les rôles de Daniel Crog en tant que James Bond dans le film nommé 'Casino Impérial' puis dans le film 'Ciel tombant'.</p>
+    <p><b>a.</b> Compléter correctement les demandes ci-dessous pour qu'elles ajoutent dans la relation <code>emploi</code> les rôles de Daniel Crog en tant que James Bond dans le film nommé 'Casino Impérial' puis dans le film 'Ciel tombant'.</p>
     <pre class="td-code">
 INSERT INTO emploi
 VALUES (5400, 'Acteur(James Bond)', [[688]], [[105]]);
@@ -239,7 +246,7 @@ Runtime error: FOREIGN KEY constraint failed (19)</pre>
 
   <section class="td-q" data-ensemble data-type="trous" id="q7">
     <p class="td-consigne"><b>4.</b> Cette question traite des jointures.</p>
-    <p><b>a.</b> Recopier sur votre copie la requête SQL ci-dessous, dans son intégralité, et la compléter de façon à ce qu'elle renvoie le nom de l'acteur, le titre du film et l'année de sortie du film, à partir de tous les enregistrements de la relation <code>emploi</code> pour lesquels la description de l'emploi est 'Acteur(James Bond)'.</p>
+    <p><b>a.</b> Compléter la requête SQL ci-dessous de façon à ce qu'elle renvoie le nom de l'acteur, le titre du film et l'année de sortie du film, à partir de tous les enregistrements de la relation <code>emploi</code> pour lesquels la description de l'emploi est 'Acteur(James Bond)'.</p>
     <pre class="td-code">
 SELECT [[individu.nom, realisation.titre, realisation.annee|nom,titre,annee|individu.nom,titre,annee|nom,realisation.titre,realisation.annee]]
 FROM emploi

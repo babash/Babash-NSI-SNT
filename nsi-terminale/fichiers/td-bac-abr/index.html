@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-abr-1" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-abr-1" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -98,13 +98,17 @@
 
   <p>La fonction <code>filsgauche(a)</code> retourne le sous arbre gauche du nœud <code>a</code> et <code>null</code> si le nœud <code>a</code> n'a pas de fils gauche. Il en est de même pour la fonction <code>filsdroit(a)</code> avec le fils droit.</p>
 
-  <p><b>2.</b> On rappelle que la taille d’un arbre est le nombre de nœuds. Recopier et compléter les ………… de l’algorithme suivant pour que la fonction <code>taille(a)</code> renvoie la taille d’un arbre <code>a</code>.</p>
+  <!-- C22 (7/12) : « Compléter » sur papier comme à l'écran. À l'écran, l'algorithme du sujet (pointillés) puis sa version
+       Python à trous ; sur papier, la question 2 est l'algorithme du sujet imprimé avec ses cases, à la taille de l'écriture. -->
+  <div data-support="ecran">
+  <p><b>2.</b> On rappelle que la taille d’un arbre est le nombre de nœuds. Compléter les ………… de l’algorithme suivant pour que la fonction <code>taille(a)</code> renvoie la taille d’un arbre <code>a</code>.</p>
   <pre class="td-code td-sans-num">
 fonction taille(a)
     si a est null
         alors renvoyer …………
     sinon
         renvoyer 1 + ……………………… + ……………………………</pre>
+  </div>
 
   <section class="td-q" data-type="trous" id="q3" data-support="ecran">
     <p class="td-consigne"><b>2.</b> Complète les ………… de l'algorithme <code>taille</code> ci-dessus.</p>
@@ -128,8 +132,14 @@ fonction taille(a)
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne"><b>2.</b> Complète les ………… de l'algorithme <code>taille</code> ci-dessus (écris ici les deux expressions de la dernière ligne).</p>
+  <section class="td-q" data-type="trous" id="q3-papier" data-support="papier" data-trous-papier="reponse">
+    <p class="td-consigne"><b>2.</b> On rappelle que la taille d’un arbre est le nombre de nœuds. Compléter les ………… de l’algorithme suivant pour que la fonction <code>taille(a)</code> renvoie la taille d’un arbre <code>a</code>.</p>
+    <pre class="td-code td-sans-num" data-langage="texte">
+fonction taille(a)
+    si a est null
+        alors renvoyer [[0]]
+    sinon
+        renvoyer 1 + [[taille(filsgauche(a))]] + [[taille(filsdroit(a))]]</pre>
   </section>
 
   <p>Si <code>a</code> n'est pas <code>null</code>, la fonction <code>billet(a)</code> retourne la première valeur du nœud <code>a</code> (c'est-à-dire le numéro du billet) et <code>reference(a)</code> retourne la deuxième valeur du nœud <code>a</code> (c'est-à-dire le lieu de vente du billet <code>billet(a)</code>).</p>
@@ -172,7 +182,7 @@ fonction mystere(a, n)
   </section>
 
   <section class="td-q" data-type="courte" id="q5" data-comparer="code" data-reponse="n &lt; billet(a)|billet(a) &gt; n|n &lt; billet(a) alors|billet(a) &gt; n alors|billet(a) &gt; n:|n &lt; billet(a):|n&lt;billet(a)|billet(a)&gt;n|n &lt;= billet(a)|billet(a) &gt;= n|si n &lt; billet(a)|si billet(a) &gt; n" data-etiquette="Ligne 6 : sinon si">
-    <p class="td-consigne"><b>3. b.</b> La fonction précédente est applicable à tout arbre binaire. L’arbre construit à la première question est un arbre binaire de recherche. Recopier et compléter le …………………… de la ligne 6 de l’algorithme ci-dessous pour améliorer la fonction <code>mystere</code> en tenant compte de cette remarque.</p>
+    <p class="td-consigne"><b>3. b.</b> La fonction précédente est applicable à tout arbre binaire. L’arbre construit à la première question est un arbre binaire de recherche. Compléter le …………………… de la ligne 6 de l’algorithme ci-dessous pour améliorer la fonction <code>mystere</code> en tenant compte de cette remarque.</p>
     <pre class="td-code">
 fonction mystereABR(a, n)
     si a est null

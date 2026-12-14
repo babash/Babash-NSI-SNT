@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-abr-2" data-premiere-question="6" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-abr-2" data-premiere-question="6" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -76,7 +76,7 @@
   </section>
 
   <section class="td-q" data-type="courte" id="q3" data-reponse="21 18 27 20|21, 18, 27, 20|21,18,27,20|21 - 18 - 27 - 20|21-18-27-20|21 ; 18 ; 27 ; 20|21;18;27;20" data-etiquette="Le sous-arbre, niveau par niveau :" data-support="ecran">
-    <p class="td-consigne"><b>c.</b> Représenter sur la copie le sous-arbre droit du nœud de valeur 15.</p>
+    <p class="td-consigne"><b>c.</b> Représenter le sous-arbre droit du nœud de valeur 15.</p>
     <p class="td-ecran-seul">Dessine-le au brouillon, puis écris ici ses valeurs niveau par niveau (de haut en bas, de gauche à droite), séparées par des espaces.</p>
     <p class="td-retour" data-si="13 11 14|13, 11, 14|13,11,14">C'est le sous-arbre gauche de 15. Le droit est à droite de la racine.</p>
     <p class="td-retour" data-si="15 21 18 27 20|15, 21, 18, 27, 20">Le sous-arbre droit ne contient pas le nœud 15 : il commence à son fils droit.</p>
@@ -87,8 +87,8 @@
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne"><b>c.</b> Représenter sur la copie le sous-arbre droit du nœud de valeur 15.</p>
+  <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-zone="cadre" data-lignes="3">
+    <p class="td-consigne"><b>c.</b> Représenter le sous-arbre droit du nœud de valeur 15.</p>
   </section>
 
   <section class="td-q" data-type="qcu" id="q4" data-support="ecran">
@@ -112,7 +112,7 @@
   </section>
 
   <section class="td-q" data-type="courte" id="q5" data-reponse="15 13 21 11 14 18 27 17 20|15, 13, 21, 11, 14, 18, 27, 17, 20|15,13,21,11,14,18,27,17,20|15 - 13 - 21 - 11 - 14 - 18 - 27 - 17 - 20|15-13-21-11-14-18-27-17-20" data-etiquette="Le nouvel arbre, niveau par niveau :" data-support="ecran">
-    <p class="td-consigne"><b>e.</b> On insère la valeur 17 dans l’arbre de la figure 1 de telle sorte que 17 soit une nouvelle feuille de l’arbre et que le nouvel arbre obtenu soit encore un arbre binaire de recherche. Représenter sur la copie ce nouvel arbre.</p>
+    <p class="td-consigne"><b>e.</b> On insère la valeur 17 dans l’arbre de la figure 1 de telle sorte que 17 soit une nouvelle feuille de l’arbre et que le nouvel arbre obtenu soit encore un arbre binaire de recherche. Représenter ce nouvel arbre.</p>
     <p class="td-ecran-seul">Écris les valeurs du nouvel arbre niveau par niveau, séparées par des espaces.</p>
     <p class="td-retour" data-si="15 13 21 11 14 18 27 20 17|15, 13, 21, 11, 14, 18, 27, 20, 17">17 est plus petit que 18 : il devient le fils <b>gauche</b> de 18, donc il est lu avant 20.</p>
     <p class="td-aide">Pars de la racine : 17 &gt; 15, on descend à droite. Puis compare 17 à 21.</p>
@@ -123,8 +123,8 @@
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-lignes="4">
-    <p class="td-consigne"><b>e.</b> On insère la valeur 17 dans l’arbre de la figure 1 de telle sorte que 17 soit une nouvelle feuille de l’arbre et que le nouvel arbre obtenu soit encore un arbre binaire de recherche. Représenter sur la copie ce nouvel arbre.</p>
+  <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-zone="cadre" data-lignes="4">
+    <p class="td-consigne"><b>e.</b> On insère la valeur 17 dans l’arbre de la figure 1 de telle sorte que 17 soit une nouvelle feuille de l’arbre et que le nouvel arbre obtenu soit encore un arbre binaire de recherche. Représenter ce nouvel arbre.</p>
   </section>
 
   <p><b>2.</b> On considère la classe <code>Noeud</code> définie de la façon suivante en Python :</p>
@@ -137,7 +137,7 @@ class Noeud:
   <p><b>Attention :</b> ici, la valeur est le <b>deuxième</b> paramètre : <code>Noeud(gauche, valeur, droit)</code>. Dans le cours, c'est le premier.</p>
 
   <section class="td-q" data-type="qcu" id="q6" data-ordre="fixe">
-    <p class="td-consigne"><b>a.</b> Parmi les trois instructions (A), (B) et (C) suivantes, écrire sur la copie la lettre correspondant à celle qui construit et stocke dans la variable <code>abr</code> l’arbre représenté ci-dessous.</p>
+    <p class="td-consigne"><b>a.</b> Parmi les trois instructions (A), (B) et (C) suivantes, écrire la lettre correspondant à celle qui construit et stocke dans la variable <code>abr</code> l’arbre représenté ci-dessous.</p>
     <svg viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="Un arbre : racine 15, fils gauche 13, fils droit 21." style="display:block;max-width:100%;height:auto;margin:.4rem auto" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="51.9" y1="27.2" x2="38.1" y2="44.8"/><line x1="68.1" y1="27.2" x2="81.9" y2="44.8"/><circle cx="30.0" cy="55.0" r="13"/><circle cx="90.0" cy="55.0" r="13"/><circle cx="60.0" cy="17.0" r="13"/><g fill="currentColor" stroke="none" font-size="14" font-weight="700" text-anchor="middle"><text x="30.0" y="60.0">13</text><text x="90.0" y="60.0">21</text><text x="60.0" y="22.0">15</text></g></svg>
     <p><b>(A)</b></p>
     <pre class="td-code">
@@ -159,8 +159,8 @@ abr=Noeud(Noeud(None,13,None),15,Noeud(None,21,None))</pre>
     </div>
   </section>
 
-  <section class="td-q" data-type="code" id="q7" data-obligatoire data-fichier="ins.py" data-lignes="2" data-depart-papier="non">
-    <p class="td-consigne"><b>b.</b> Recopier et compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
+  <section class="td-q" data-type="code" id="q7" data-obligatoire data-fichier="ins.py" data-support="ecran">
+    <p class="td-consigne"><b>b.</b> Compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
     <pre class="td-code">
 def ins(v, abr):
     if abr is None:
@@ -227,6 +227,22 @@ def ins(v, abr):
     </div>
   </section>
 
+  <!-- C22 (7/12) : sur papier, le code du sujet imprimé avec sa case à la ligne 7, à la taille de l'écriture (au lieu des
+       pointillés et de deux lignes d'écriture dessous) ; à l'écran, la même question dans l'éditeur, avec ses tests. -->
+  <section class="td-q" data-type="trous" id="q7-papier" data-support="papier" data-trous-papier="reponse">
+    <p class="td-consigne"><b>b.</b> Compléter la ligne 7 du code de la fonction <code>ins</code> ci-dessous qui prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et qui renvoie l’arbre obtenu suite à l’insertion de la valeur <code>v</code> dans l’arbre <code>abr</code>. Les lignes 8 et 9 permettent de ne pas insérer la valeur <code>v</code> si celle-ci est déjà présente dans <code>abr</code>.</p>
+    <pre class="td-code">
+def ins(v, abr):
+    if abr is None:
+        return Noeud(None, v, None)
+    if v &gt; abr.valeur:
+        return Noeud(abr.gauche,abr.valeur,ins(v,abr.droit))
+    elif v &lt; abr.valeur:
+        return [[Noeud(ins(v, abr.gauche), abr.valeur, abr.droit)]]
+    else:
+        return abr</pre>
+  </section>
+
   <p><b>3.</b> La fonction <code>nb_sup</code> prend en paramètres une valeur <code>v</code> et un arbre binaire de recherche <code>abr</code> et renvoie le nombre de valeurs supérieures ou égales à la valeur <code>v</code> dans l’arbre <code>abr</code>. Le code de cette fonction <code>nb_sup</code> est donné ci-dessous :</p>
   <pre class="td-code">
 def nb_sup(v, abr):
@@ -251,7 +267,7 @@ def nb_sup(v, abr):
   </section>
 
   <section class="td-q" data-type="code" id="q9" data-obligatoire data-fichier="nb_sup.py" data-lignes="8" data-depart-papier="non">
-    <p class="td-consigne"><b>b.</b> L’arbre passé en paramètre étant un arbre binaire de recherche, on peut améliorer la fonction <code>nb_sup</code> précédente afin de réduire ce nombre d’appels. Écrire sur la copie le code modifié de cette fonction.</p>
+    <p class="td-consigne"><b>b.</b> L’arbre passé en paramètre étant un arbre binaire de recherche, on peut améliorer la fonction <code>nb_sup</code> précédente afin de réduire ce nombre d’appels. Écrire le code modifié de cette fonction.</p>
     <pre class="td-depart">
 class Noeud:
     def __init__(self, g, v, d):

@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-recursivite-1" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-recursivite-1" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -68,10 +68,13 @@
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="1">
+  <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="2">
     <p class="td-consigne"><b>1. a.</b> Expliquer en quelques mots ce qu’est une fonction récursive.</p>
   </section>
 
+  <!-- sur papier : le code à gauche, à sa largeur ; la question 1. b. à côté -->
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col" data-largeur-papier="contenu">
   <p><b>1. b.</b> On considère la fonction Python suivante :</p>
   <pre class="td-code">
 def compte_rebours(n):
@@ -79,7 +82,8 @@ def compte_rebours(n):
     if n &gt;= 0:
         print(n)
         compte_rebours(n - 1)</pre>
-
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="qcu" id="q2" data-support="ecran">
     <p class="td-consigne"><b>1. b.</b> L’appel <code>compte_rebours(3)</code> affiche successivement les nombres 3, 2, 1 et 0. Expliquer pourquoi le programme s’arrête après l’affichage du nombre 0.</p>
     <p class="td-ecran-seul">Sur la copie, on rédige l'explication. Ici, choisis-la.</p>
@@ -96,10 +100,15 @@ def compte_rebours(n):
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q2-papier" data-support="papier" data-lignes="2">
+  <section class="td-q" data-type="libre" id="q2-papier" data-support="papier" data-lignes="4">
     <p class="td-consigne"><b>1. b.</b> L’appel <code>compte_rebours(3)</code> affiche successivement les nombres 3, 2, 1 et 0. Expliquer pourquoi le programme s’arrête après l’affichage du nombre 0.</p>
   </section>
+  </div>
+  </div>
 
+  <!-- sur papier : la définition à gauche, la question 2 (code à sa largeur) à droite -->
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col">
   <p><b>2.</b> En mathématiques, la factorielle d'un entier naturel <i>n</i> est le produit des nombres entiers strictement positifs inférieurs ou égaux à <i>n</i>. Par convention, la factorielle de 0 est 1. Par exemple :</p>
   <ul>
     <li>la factorielle de 1 est 1</li>
@@ -107,9 +116,10 @@ def compte_rebours(n):
     <li>la factorielle de 3 est 3 x 2 x 1 = 6</li>
     <li>la factorielle de 4 est 4 x 3 x 2 x 1 = 24…</li>
   </ul>
-
+  </div>
+  <div class="td-col" data-largeur-papier="contenu">
   <section class="td-q" data-type="trous" id="q3">
-    <p class="td-consigne"><b>2.</b> Recopier et compléter sur votre copie le programme donné ci-dessous afin que la fonction récursive <code>fact</code> renvoie la factorielle de l’entier passé en paramètre de cette fonction.</p>
+    <p class="td-consigne"><b>2.</b> Compléter le programme donné ci-dessous afin que la fonction récursive <code>fact</code> renvoie la factorielle de l’entier passé en paramètre de cette fonction.</p>
     <p>Exemple : <code>fact(4)</code> renvoie 24.</p>
     <pre class="td-code">
 def fact(n):
@@ -131,7 +141,11 @@ def fact(n):
       <p><b>Remarque sur le sujet :</b> la documentation de la fonction dit « inférieurs à n » ; il faut lire « inférieurs <b>ou égaux</b> à n », comme dans l'énoncé (4 fait partie du produit de <code>fact(4)</code>).</p>
     </div>
   </section>
+  </div>
+  </div>
 
+  <!-- T350 : « ci-dessous » ne renvoie pas à la page suivante : l'introduction de la partie 3 reste avec la question 3. a. et son code -->
+  <div data-ensemble data-avec-suivant>
   <p><b>3.</b> La fonction <code>somme_entiers_rec</code> ci-dessous permet de calculer la somme des entiers, de 0 à l'entier naturel <code>n</code> passé en paramètre.</p>
   <p>Par exemple :</p>
   <ul>
@@ -140,6 +154,7 @@ def fact(n):
     <li>…</li>
     <li>Pour <code>n</code> = 4, la fonction renvoie la valeur 0 + 1 + 2 + 3 + 4 = 10.</li>
   </ul>
+  </div>
 
   <section class="td-q" data-type="sortie" id="q4">
     <p class="td-consigne"><b>3. a.</b> Écrire ce qui sera affiché dans la console après l'exécution de la ligne suivante : <code>res = somme_entiers_rec(3)</code></p>
@@ -178,7 +193,7 @@ res = somme_entiers_rec(3)</pre>
     </div>
   </section>
 
-  <section class="td-q" data-ensemble data-type="code" id="q6" data-obligatoire data-fichier="somme_entiers.py" data-lignes="5" data-depart-papier="non">
+  <section class="td-q" data-ensemble data-type="code" id="q6" data-obligatoire data-fichier="somme_entiers.py" data-lignes="8" data-depart-papier="non">
     <p class="td-consigne"><b>4.</b> Écrire en Python une fonction <code>somme_entiers</code> non récursive : cette fonction devra prendre en argument un entier naturel <code>n</code> et renvoyer la somme des entiers de 0 à <code>n</code> compris. Elle devra donc renvoyer le même résultat que la fonction <code>somme_entiers_rec</code> définie à la question 3.</p>
     <p>Exemple : <code>somme_entiers(4)</code> renvoie 10.</p>
     <pre class="td-depart">

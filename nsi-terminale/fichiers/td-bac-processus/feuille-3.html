@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-processus-3" data-premiere-question="12" data-td-version="3" data-pages-max="5" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-processus-3" data-premiere-question="12" data-td-version="4" data-pages-max="5" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -118,8 +118,12 @@ class File:
 f = File()
 print(f.defile())</pre>
 
+  <!-- sur papier : la question 3 (code étroit) à gauche ; à droite, la suite de l'énoncé et le tableau des processus.
+       À l'écran, l'une sous l'autre. -->
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col" data-largeur-papier="contenu">
   <section class="td-q" data-type="trous" id="q14">
-    <p class="td-consigne">3. Rectifier sur votre copie le code de la classe <code>File</code> pour que la fonction <code>defile</code> renvoie <code>None</code> lorsque la file est vide.</p>
+    <p class="td-consigne">3. Rectifier le code de la classe <code>File</code> pour que la fonction <code>defile</code> renvoie <code>None</code> lorsque la file est vide.</p>
     <p>Complète les deux lignes ajoutées dans <code>defile</code>. Le test du sujet doit alors afficher <code>None</code>.</p>
     <pre class="td-code">
 class File:
@@ -152,7 +156,8 @@ None</pre>
       <p>Sans ce test, <code>pop(0)</code> sur une liste vide lève <code>IndexError: pop from empty list</code>.</p>
     </div>
   </section>
-
+  </div>
+  <div class="td-col">
   <p>On se propose d'ordonnancer les processus avec une méthode du type <i>tourniquet</i> telle qu'à chaque cycle :</p>
   <ul>
     <li>si un nouveau processus est créé, il est mis dans la file d'attente ;</li>
@@ -170,6 +175,8 @@ None</pre>
       <tr><td>D</td><td>0</td><td>5</td></tr>
     </tbody>
   </table>
+  </div>
+  </div>
   <svg viewBox="0 0 600 208" width="100%" height="180" style="max-width:520px;display:block" role="img" aria-labelledby="fig3-titre fig3-desc">
     <title id="fig3-titre">Figure 1. Chronogramme pour les processus A, B, C et D</title>
     <desc id="fig3-desc">Processus élu à chaque cycle, de 0 à 14 : D, D, B, D, A, B, D, C, A, B, D, C, A, B, C.</desc>
@@ -242,17 +249,24 @@ None</pre>
     </g>
   </svg>
   <p>Autrement dit : A s'exécute aux cycles 4, 8 et 12 ; B aux cycles 2, 5, 9 et 13 ; C aux cycles 7, 11 et 14 ; D aux cycles 0, 1, 3, 6 et 10.</p>
+  <!-- T350 : les données (depart_proc, durées) restent sur la même page que la question 4 qui s'en sert (C21, R10) -->
+  <div class="td-cote-a-cote" data-ecran="pile" data-avec-suivant>
+  <div class="td-col">
   <p>Pour décrire les processus et le moment de leur création, on utilise le code suivant, dans lequel <code>depart_proc</code> associe à un cycle donné le processus qui sera créé à ce moment :</p>
+  </div>
+  <div class="td-col" data-largeur-papier="contenu">
   <pre class="td-code">
 p1 = Processus("p1", 4)
 p2 = Processus("p2", 3)
 p3 = Processus("p3", 5)
 p4 = Processus("p4", 3)
 depart_proc = {0: p1, 1: p3, 2: p2, 3: p4}</pre>
-  <p>Il s'agit d'une modélisation de la situation précédente où un seul processus peut être créé lors d'un cycle donné.</p>
+  </div>
+  </div>
+  <p data-avec-suivant>Il s'agit d'une modélisation de la situation précédente où un seul processus peut être créé lors d'un cycle donné.</p>
 
   <section class="td-q" data-type="trous" id="q15">
-    <p class="td-consigne">4. Recopier et compléter sur votre copie le chronogramme pour les processus p1, p2, p3 et p4.</p>
+    <p class="td-consigne">4. Compléter le chronogramme pour les processus p1, p2, p3 et p4.</p>
     <p>Ici, le chronogramme est la liste des processus élus, cycle par cycle (cycles 0 à 14).</p>
     <pre class="td-code">
 chronogramme = [

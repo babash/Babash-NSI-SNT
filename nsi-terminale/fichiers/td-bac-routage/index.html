@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-routage-1" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-routage-1" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -75,6 +75,9 @@
   </section>
 
   <p>2. On rappelle que le protocole RIP cherche à minimiser le nombre de routeurs traversés (qui correspond à la métrique). On donne les tables de routage d'un réseau informatique composé de 5 routeurs (appelés A, B, C, D et E), chacun associé directement à un réseau du même nom, obtenues avec le protocole RIP. Dans le sujet, il y a une table par routeur ; ici, chaque colonne est la table d'un routeur.</p>
+  <!-- la table RIP à côté des deux questions qui la lisent -->
+  <div class="td-cote-a-cote" data-proportions="2/5">
+  <div class="td-col">
   <table border="1">
     <caption>Métrique (RIP) vers chaque destination (ligne), dans la table du routeur A, B, C, D ou E (colonne)</caption>
     <thead><tr><th scope="col">Destination</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
@@ -86,7 +89,8 @@
       <tr><th scope="row">E</th><td>2</td><td>2</td><td>2</td><td>1</td><td>0</td></tr>
     </tbody>
   </table>
-
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="cases" id="q3" data-support="ecran">
     <p class="td-consigne">2. a. Donner la liste des routeurs avec lesquels le routeur A est directement relié.</p>
     <ul class="td-options">
@@ -127,11 +131,16 @@
     </div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q4-papier" data-support="papier" data-lignes="6">
+  <section class="td-q" data-type="libre" id="q4-papier" data-support="papier" data-zone="cadre" data-lignes="6">
     <p class="td-consigne">2. b. Représenter graphiquement et de manière sommaire les 5 routeurs ainsi que les liaisons existantes entre ceux-ci.</p>
   </section>
+  </div>
+  </div>
 
-  <p>3. Le protocole OSPF est un protocole de routage qui cherche à minimiser la somme des métriques des liaisons entre routeurs. Dans le protocole de routage OSPF le débit des liaisons entre routeurs agit sur la métrique via la relation : <b>métrique = 10<sup>8</sup> / débit</b>, dans laquelle le débit est exprimé en bit par seconde (bps). On rappelle qu'un kbps est égal à 10<sup>3</sup> bps et qu'un Mbps est égal à 10<sup>6</sup> bps. Recopier sur votre copie et compléter le tableau suivant :</p>
+  <p>3. Le protocole OSPF est un protocole de routage qui cherche à minimiser la somme des métriques des liaisons entre routeurs. Dans le protocole de routage OSPF le débit des liaisons entre routeurs agit sur la métrique via la relation : <b>métrique = 10<sup>8</sup> / débit</b>, dans laquelle le débit est exprimé en bit par seconde (bps). On rappelle qu'un kbps est égal à 10<sup>3</sup> bps et qu'un Mbps est égal à 10<sup>6</sup> bps. Compléter le tableau suivant :</p>
+  <!-- le tableau à compléter à côté de ses deux cases -->
+  <div class="td-cote-a-cote" data-proportions="2/5">
+  <div class="td-col">
   <table border="1">
     <caption>Débit et métrique OSPF associée</caption>
     <thead><tr><th scope="col">Débit</th><th scope="col">Métrique associée</th></tr></thead>
@@ -142,7 +151,8 @@
       <tr><td>100 Mbps</td><td>1</td></tr>
     </tbody>
   </table>
-
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="courte" id="q5" data-reponse="200">
     <p class="td-consigne">3. Quelle est la métrique associée au débit de 500 kbps ?</p>
     <p class="td-retour" data-si="2000|0,005|0.005">Attention aux unités : 500 kbps = 500 × 10<sup>3</sup> bps = 5 × 10<sup>5</sup> bps.</p>
@@ -161,8 +171,13 @@
       <p>Débit = 10<sup>8</sup> / 10 = 10<sup>7</sup> bps = <b>10 Mbps</b>.</p>
     </div>
   </section>
+  </div>
+  </div>
 
   <p>4. Voici la représentation d'un réseau et la table de routage incomplète du routeur F obtenue avec le protocole OSPF. Les nombres présents sur les liaisons représentent les coûts des routes avec le protocole OSPF.</p>
+  <!-- le réseau et la table du routeur F côte à côte, comme dans le sujet ; ses cases vides se remplissent (question 4. b.) -->
+  <div class="td-cote-a-cote" data-proportions="3/5">
+  <div class="td-col">
   <svg viewBox="0 0 500 390" width="100%" height="260" role="img" aria-labelledby="fig1-titre fig1-desc">
     <title id="fig1-titre">Réseau de sept routeurs F, G, H, I, J, K et L, avec le coût OSPF de chaque liaison</title>
     <desc id="fig1-desc">Liaisons et coûts : F-G 10, F-H 5, F-I 20, H-I 10, H-J 1, G-J 2, G-L 10, L-J 5, I-J 10, I-K 5, J-K 2.</desc>
@@ -211,6 +226,8 @@
       <text x="232" y="358">K</text>
     </g>
   </svg>
+  </div>
+  <div class="td-col">
   <!-- sur papier, les cases vides de la table se remplissent (question 4. b.) -->
   <table border="1" data-case-largeur="25" data-case-hauteur="1">
     <caption>Routeur F (table incomplète)</caption>
@@ -220,6 +237,8 @@
       <tr><td>I</td><td></td></tr><tr><td>J</td><td></td></tr><tr><td>K</td><td></td></tr><tr><td>L</td><td></td></tr>
     </tbody>
   </table>
+  </div>
+  </div>
 
   <section class="td-q" data-type="courte" id="q7" data-comparer="code" data-reponse="F-H-J-K-I|F,H,J,K,I|FHJKI|F→H→J→K→I|F-&gt;H-&gt;J-&gt;K-&gt;I|f-h-j-k-i|f,h,j,k,i|fhjki" data-support="ecran">
     <p class="td-consigne">4. a. Indiquer le chemin emprunté par un message d'un ordinateur du réseau F à destination d'un ordinateur du réseau I. Justifier votre réponse.</p>
@@ -238,7 +257,7 @@
   </section>
 
   <section class="td-q" data-type="trous" id="q8" data-support="ecran">
-    <p class="td-consigne">4. b. Recopier et compléter la table de routage du routeur F.</p>
+    <p class="td-consigne">4. b. Compléter la table de routage du routeur F.</p>
     <p>Ici, la table est écrite comme un dictionnaire Python : destination → métrique.</p>
     <pre class="td-code">
 table_F = {"F": 0, "G": 8, "H": 5,
@@ -254,7 +273,7 @@ table_F = {"F": 0, "G": 8, "H": 5,
   </section>
 
   <section class="td-q" data-type="libre" id="q8-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">4. b. Recopier et compléter la table de routage du routeur F. <span class="td-papier-seul">(Complète les cases vides de la table ci-dessus.)</span></p>
+    <p class="td-consigne">4. b. Compléter la table de routage du routeur F.</p>
   </section>
 
   <section class="td-q" data-type="courte" id="q9" data-reponse="F-H|H-F|FH|HF|liaison F-H|liaison H-F|la liaison F-H|la liaison H-F|lien F-H|lien H-F|le lien F-H|le lien H-F|liaison entre F et H|la liaison entre F et H|liaison entre H et F|la liaison entre H et F|câble F-H|cable F-H|H|routeur H|le routeur H|panne de H|panne du routeur H|panne de la liaison F-H|panne du lien F-H|liaison F – H|la liaison F – H|F – H|F–H|liaison F - H|F - H|panne de la liaison entre F et H|la liaison entre F et H est coupée|panne de la liaison F – H" data-support="ecran">
