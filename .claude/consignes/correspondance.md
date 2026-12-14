@@ -269,7 +269,7 @@ Les fiches gardent la mission, les fichiers, la méthode et les verdicts du rôl
 | N16 (3/12) : « L'exemple résolu précède sa question dans l'ordre de… » | `.claude/consignes/td.md` « Le plan d'une feuille » | `.claude/consignes/detail/td.md` « Les règles proposées par les Critiques » |
 | N17 (3/12) : « Une case se mesure sur l'écriture du corrigé. » | `.claude/consignes/td.md` « Le papier » | `.claude/consignes/detail/td.md` « Les règles proposées par les Critiques » |
 
-## Les règles des Critiques du QCM Pronote des arbres (QCM-1 à QCM-9)
+## Les règles des Critiques du QCM Pronote des arbres (QCM-1 à QCM-9) et de la Critique T314 (QCM-10 et QCM-11)
 
 | Numéro (date, premiers mots) | Résumé | Détail |
 |---|---|---|
@@ -282,6 +282,8 @@ Les fiches gardent la mission, les fichiers, la méthode et les verdicts du rôl
 | QCM-7 (8/12) : « Un retour ne dit « c'est juste »… » | `.claude/consignes/exigence-de-qualite.md` « L'aide et les retours » ; `.claude/consignes/quizz.md` « Les QCM Pronote » | `.claude/consignes/detail/quizz.md` « Les règles proposées par les Critiques » |
 | QCM-8 (8/12) : « Un contrôle de règle s'essaie à l'envers sur… » | `.claude/consignes/exigence-de-qualite.md` « Regarder et essayer » | `.claude/consignes/detail/quizz.md` « Les règles proposées par les Critiques » |
 | QCM-9 (8/12) : « Dans un QCM à options-dessins, le corrigé donne… » | `.claude/consignes/quizz.md` « Les QCM Pronote » | `.claude/consignes/detail/quizz.md` « Les règles proposées par les Critiques » |
+| QCM-10 (14/12) : « Une durée compte le travail, pas seulement la lecture… » | `.claude/consignes/quizz.md` « Pour tous les quizz » | `.claude/consignes/detail/quizz.md` « Les règles proposées par les Critiques » |
+| QCM-11 (14/12) : « Un texte produit par un générateur se lit… » | `.claude/consignes/quizz.md` « Les QCM Pronote » | `.claude/consignes/detail/quizz.md` « Les règles proposées par les Critiques » |
 
 ## Les règles et décisions du 2 au 9/12 sans numéro
 
@@ -303,7 +305,7 @@ Les fiches gardent la mission, les fichiers, la méthode et les verdicts du rôl
 | 8/12, 10:20 : « Finir en 30 min pour de vrai » | `.claude/consignes/td.md` « Le tronc et les bonus » ; `.claude/consignes/exigence-de-qualite.md` « La durée » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
 | 2/12 : « en une phrase » = deux lignes ; recueil = feuilles bout à bout | `.claude/consignes/td.md` « Le papier » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
 | 1/12 : neuvième dépôt `escape-nsi` | `.claude/consignes/ecriture.md` « Les liens et les adresses » ; `.claude/consignes/applications.md` « Les escape games (dépôt `babash/escape-nsi`) » | `.claude/consignes/detail/ecriture.md` « Décisions, cas limites et exceptions » |
-| 1/12 : « Une vraie bombe, assumée », pour l'escape game seulement | `.claude/consignes/applications.md` « Les escape games (dépôt `babash/escape-nsi`) » ; `.claude/consignes/ecriture.md` « Les exemples » | `.claude/consignes/detail/applications.md` « Décisions, cas limites et exceptions » |
+| 1/12 : une vraie bombe, assumée, pour l'escape game seulement (clic de l'enseignant, noté par le chef d'orchestre) | `.claude/consignes/applications.md` « Les escape games (dépôt `babash/escape-nsi`) » ; `.claude/consignes/ecriture.md` « Les exemples » | `.claude/consignes/detail/applications.md` « Décisions, cas limites et exceptions » |
 | 8/12 : le code d'un·e élève se crée à un seul endroit, la planque | `.claude/consignes/applications.md` « Le modèle commun » | `.claude/consignes/detail/applications.md` « Décisions, cas limites et exceptions » |
 | 8/12, clic : le Panthéon de Lagon Arena, « exception assumée » | `.claude/consignes/applications.md` « Ni classement ni comparaison » | `.claude/consignes/detail/applications.md` « Décisions, cas limites et exceptions » |
 | 7/12 : le dossier de travail est effacé sans prévenir ; journal et rapports dans le projet au fil de l'eau | `CLAUDE.md` « 4. Git » ; `.claude/consignes/publication.md` « Après la publication » | `.claude/consignes/detail/socle.md` « Décisions, cas limites et exceptions » |

@@ -6,7 +6,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 
 | N° | Date | Ce que l'enseignant a dit | La règle qu'on en a tirée | Concerne |
 |---|---|---|---|---|
-| C2 | 24/11 | « Il faudrait le même choix de libellé partout, même si on peut les connecter intelligemment en cas de recherche. » | Les notions et mots-clés sont ceux des référentiels du site ; les synonymes ne servent qu'à la recherche. | Fiches, quiz, applications |
+| C2 | 24/11 | « Il faudrait le même choix de libellé partout, même si on peut les connecter intelligemment en cas de recherche. » | Les notions et mots-clés sont ceux des référentiels du site ; les synonymes ne servent qu'à la recherche. | Fiches, quizz, applications |
 | C3 | 24/11 | « Enlève partout toutes les mentions de chapitre 1, etc. : la numérotation ne fait plus aucun sens. » | Aucun numéro de chapitre, nulle part. | Tout |
 
 ## Les règles proposées par les Critiques
@@ -23,7 +23,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 - **Tutoiement** : `docs/pedagogie/regles-universelles.md` dit « le tutoiement, sauf dans un contrôle ou un sujet de bac » ; les QCM Pronote tutoient depuis le 8/12 ; les énoncés officiels du bac restent mot pour mot. Dans ses feuilles récentes, l'enseignant mêle tu, vous et l'impersonnel, sans l'avoir relevé (portrait, § 7 : à confirmer).
 - **Clichés** : « Le problème n'est pas de dire banane ou coco, mais que les élèves voient systématiquement des exos avec ça, comme si c'était la seule spécificité de Mayotte. » On ne remplace pas un mot isolé. Autre mot de l'enseignant : « tu es extrêmement puritain » (20/11) : pas de frilosité.
 - **Religions** : « On ne promeut aucune religion, mais on ne fait pas comme si c'était problématique qu'elles existent ou d'en avoir une. » Admis : le croissant et les étoiles du drapeau des Comores sur un maillot.
-- **Armes** : « Une vraie bombe, assumée : exception voulue à "aucune arme", pour ce jeu » (1/12, l'escape game du binaire).
+- **Armes** : une vraie bombe, assumée : exception voulue à « aucune arme », pour ce jeu seulement (clic de l'enseignant du 1/12, noté par le chef d'orchestre : ce ne sont pas ses mots ; l'escape game du binaire).
 - **Arbres** : choix par délégation du 30/11, que l'enseignant n'a pas encore confirmé ; dans le Calendrier, les élèves voient `Noeud` et `ArbreBinaire`. Décision plus ancienne (17/11) : un seul nœud a la hauteur 0, et la convention est toujours rappelée.
 - **Crédits** : CyberCase est une ressource externe, d'Etienne Clave sur exomorphisme.fr, d'après une idée de Marion Dufour et le moteur SQL Noir de Hristo Bogoev ; l'enseignant n'y a pas participé (25/11) ; crédits à vérifier sur le site d'origine. Une vidéo ou une série se crédite à ses auteurs (Hello GO, 8/12).
 - **Adresses** : Hello GO garde son adresse (autre session). Le dépôt `escape-nsi` a été décidé le 1/12 (« un dépôt à part, "escape NSI" ») : `https://babash.github.io/escape-nsi/`.

@@ -4,7 +4,7 @@
 Lancement, depuis la racine du dépôt :  python3 -I .claude/consignes/outils/verifier-consignes.py
 
 Vérifie que :
-  1. chaque numéro (C1 à C24, R1 à R29, N1 à N17, QCM-1 à QCM-9) est défini dans le détail
+  1. chaque numéro (C1 à C24, R1 à R29, N1 à N17, QCM-1 à QCM-11) est défini dans le détail
      (.claude/consignes/detail/) et cité par au moins un résumé (.claude/consignes/*.md) ;
   2. chaque ligne de la table de correspondance pointe vers un fichier et un titre qui existent ;
   3. chaque résumé a sa note d'intention et sa ligne « Quand lire le détail », et renvoie à un détail qui existe ;
@@ -25,7 +25,7 @@ MOTS_MAX_RESUME = 800
 MOTS_MAX_SOCLE = 1800
 
 NUMEROS = ([f"C{i}" for i in range(1, 25)] + [f"R{i}" for i in range(1, 30)]
-           + [f"N{i}" for i in range(1, 18)] + [f"QCM-{i}" for i in range(1, 10)])
+           + [f"N{i}" for i in range(1, 18)] + [f"QCM-{i}" for i in range(1, 12)])
 
 
 def lire(chemin):
