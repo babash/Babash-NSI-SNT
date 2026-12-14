@@ -47,8 +47,8 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   Aucun score n'est montré. Sans recherche ni filtre, l'ordre reste celui des titres. Un tri choisi
   dans le menu s'écrit dans l'adresse (`tri=`), et un ancien lien qui en porte un le garde. Le même
   jour, un mot de trois lettres au plus déjà connu de la bibliothèque n'est plus pris pour un début
-  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (53 cas) et
-  `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
+  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (79 cas le
+  14 décembre 2026) et `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
 
