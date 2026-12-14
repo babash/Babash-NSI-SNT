@@ -299,9 +299,9 @@
   var APPLIS = [
     /* alignés sur la migration 0010 de l'Architecte (identifiants, noms, catégories, conditions au tutoiement) ;
        décision du chef d'orchestre (24/11) : de_flottille = quizz_nsi/jusqu-au-bout, monocle_hublot = gombessa/premiere-plongee */
-    ['de_flottille', 'Le dé de la Flottille', 'main', 'quizz_nsi', 'jusqu-au-bout', 'Jusqu’au bout', 'premiers_pas', 'Suis ton premier cours-quiz jusqu’au bout, en classe.'],
-    ['chapeau_pion', 'Le chapeau-pion', 'tete', 'quizz_nsi', 'tour-du-plateau', 'Tour du plateau', 'exploration', 'Suis en classe des cours-quiz de trois thèmes différents du programme.'],
-    ['flamme_apprivoisee', 'La flamme apprivoisée', 'autour', 'quizz_nsi', 'rebond', 'Rebond', 'perseverance', 'Trouve la bonne réponse juste après une erreur, pendant un cours-quiz en classe.'],
+    ['de_flottille', 'Le dé de la Flottille', 'main', 'quizz_nsi', 'jusqu-au-bout', 'Jusqu’au bout', 'premiers_pas', 'Suis ton premier cours-quizz jusqu’au bout, en classe.'],
+    ['chapeau_pion', 'Le chapeau-pion', 'tete', 'quizz_nsi', 'tour-du-plateau', 'Tour du plateau', 'exploration', 'Suis en classe des cours-quizz de trois thèmes différents du programme.'],
+    ['flamme_apprivoisee', 'La flamme apprivoisée', 'autour', 'quizz_nsi', 'rebond', 'Rebond', 'perseverance', 'Trouve la bonne réponse juste après une erreur, pendant un cours-quizz en classe.'],
     ['micro_paillettes', 'Le micro à paillettes', 'main', 'grand_oral', 'premier-passage', 'Premier passage', 'premiers_pas', 'Évalue-toi après ton premier oral blanc.'],
     ['noeud_chrono', 'Le nœud pap’ à chrono', 'cou', 'grand_oral', 'ni-trop-ni-trop-peu', 'Ni trop ni trop peu', 'maitrise', 'Construis un plan qui tient en dix minutes (30 à 50 points).'],
     ['projecteur_poursuite', 'Le projecteur de poursuite', 'autour', 'grand_oral', 'vous-avez-un-sujet', 'Tu as un sujet !', 'creation', 'Fais valider ta question par ton enseignant·e.'],

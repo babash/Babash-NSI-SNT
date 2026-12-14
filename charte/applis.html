@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Habillage des applications</title>
-  <meta name="description" content="Démonstration du socle d'habillage des applications (assets/applis.css) et de l'interface du moteur d'avatars : entrée, lobby, question, podium, annonces, liens rapides, bibliothèque de quiz, les 18 objets des applications, états, gestes et bulles.">
+  <meta name="description" content="Démonstration du socle d'habillage des applications (assets/applis.css) et de l'interface du moteur d'avatars : entrée, lobby, question, podium, annonces, liens rapides, bibliothèque de quizz, les 18 objets des applications, états, gestes et bulles.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -83,7 +83,7 @@
       <div class="ap-pile">
         <div class="ap-message">Sans compte, tu joues avec l'Esprit en capuche, le même pour tout le monde : rien n'est gardé.</div>
         <div class="ap-message ap-message-encore">Code inconnu : vérifie les lettres au tableau.</div>
-        <p><span class="ap-puce">Cours-quiz</span> <span class="ap-puce">12 questions</span></p>
+        <p><span class="ap-puce">Cours-quizz</span> <span class="ap-puce">12 questions</span></p>
         <div class="ap-commandes"><button class="ap-bt">Secondaire</button><button class="ap-bt ap-bt-principal">Principal</button><button class="ap-bt" disabled>Pas encore</button></div>
       </div>
     </div>
@@ -154,21 +154,21 @@
   </section>
 
   <section class="dm-sec" id="bibliotheque">
-    <h2><span class="dm-n">5</span>La bibliothèque des quiz</h2>
-    <p class="dm-but">Par niveau puis par thème du programme ; « Cours-quiz » au cadre plein, « Révision » au cadre pointillé (et toujours le mot).</p>
+    <h2><span class="dm-n">5</span>La bibliothèque des quizz</h2>
+    <p class="dm-but">Par niveau puis par thème du programme ; « Cours-quizz » au cadre plein, « Révision » au cadre pointillé (et toujours le mot).</p>
     <div class="ap-biblio">
       <form class="ap-filtres" onsubmit="return false">
         <label class="ap-label" for="dm-cherche">Chercher</label><input class="ap-champ" id="dm-cherche" type="search" placeholder="pile, arbre…">
         <fieldset><legend>Niveau</legend><label><input type="radio" name="niv" checked> Terminale NSI</label><label><input type="radio" name="niv"> Première NSI</label><label><input type="radio" name="niv"> SNT</label></fieldset>
-        <fieldset><legend>Type</legend><label><input type="checkbox" checked> Cours-quiz</label><label><input type="checkbox" checked> Révision</label></fieldset>
+        <fieldset><legend>Type</legend><label><input type="checkbox" checked> Cours-quizz</label><label><input type="checkbox" checked> Révision</label></fieldset>
         <fieldset><legend>Thème du programme</legend><label><input type="checkbox" checked> Structures de données</label><label><input type="checkbox" checked> Langages et programmation</label></fieldset>
       </form>
       <div>
         <h3 class="ap-theme-titre">Structures de données</h3>
         <div class="ap-grille-quiz">
-          <article class="ap-carte-quiz"><span class="ap-puce">Cours-quiz</span><h4>Piles et files</h4><span class="ap-petit">12 questions</span><div class="ap-actions"><a class="ap-bt ap-bt-principal ap-bt-mini" href="#">Animer en classe</a><a class="ap-bt ap-bt-mini" href="#">Réviser seul·e</a></div></article>
+          <article class="ap-carte-quiz"><span class="ap-puce">Cours-quizz</span><h4>Piles et files</h4><span class="ap-petit">12 questions</span><div class="ap-actions"><a class="ap-bt ap-bt-principal ap-bt-mini" href="#">Animer en classe</a><a class="ap-bt ap-bt-mini" href="#">Réviser seul·e</a></div></article>
           <article class="ap-carte-quiz ap-revision"><span class="ap-puce">Révision</span><h4>Listes chaînées</h4><span class="ap-petit">10 questions</span><div class="ap-actions"><a class="ap-bt ap-bt-principal ap-bt-mini" href="#">Animer en classe</a><a class="ap-bt ap-bt-mini" href="#">Réviser seul·e</a></div></article>
-          <article class="ap-carte-quiz"><span class="ap-puce">Cours-quiz</span><h4>Arbres binaires</h4><span class="ap-petit">14 questions</span><div class="ap-actions"><a class="ap-bt ap-bt-principal ap-bt-mini" href="#">Animer en classe</a><a class="ap-bt ap-bt-mini" href="#">Réviser seul·e</a></div></article>
+          <article class="ap-carte-quiz"><span class="ap-puce">Cours-quizz</span><h4>Arbres binaires</h4><span class="ap-petit">14 questions</span><div class="ap-actions"><a class="ap-bt ap-bt-principal ap-bt-mini" href="#">Animer en classe</a><a class="ap-bt ap-bt-mini" href="#">Réviser seul·e</a></div></article>
         </div>
       </div>
     </div>
