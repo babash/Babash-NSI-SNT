@@ -3,8 +3,8 @@
   "id": "python-boucle-for-cours-td",
   "titre": "La boucle for : cours et TD",
   "accroche": "Un cours d'une page et un TD en trois feuilles sur la boucle fermée for : range, accumulateur, parcours d'une chaîne.",
-  "resume": "Cours A4 d'une page (répéter un nombre de fois connu, range(début, fin, pas), accumulateur, parcours d'une chaîne, for ou while) et TD A4 en trois feuilles (PDF de 6 pages) : traduire, trouver l'erreur, compléter, suivre un robot, écrire le code d'un objectif (fonctions table, somme des carrés…).",
-  "presentation": "Le **cours** tient sur une page A4 : répéter un nombre de fois connu avec `for i in range(n)`, les valeurs prises par `i` selon `range(début, fin, pas)` (la fin est exclue), l'accumulateur (`somme = somme + i`), le parcours d'une chaîne lettre par lettre, et comment choisir entre `for` et `while`.\nLe **TD** compte trois feuilles (PDF de 6 pages A4) : traduire un programme, trouver l'erreur, compléter le code, suivre un robot dont les déplacements sont répétés, puis écrire de petites fonctions à partir d'un objectif. Cinq questions bonus portent un coffre. Tout se fait au stylo.\nPDF imprimable et page HTML lisible sur téléphone. Il n'y a pas de corrigé.",
+  "resume": "Cours A4 d'une page (répéter un nombre de fois connu, range(début, fin, pas), accumulateur, parcours d'une chaîne, for ou while) et TD en trois feuilles (pages en ligne auto-correctives ; PDF de 6 pages) : traduire, trouver l'erreur, compléter, suivre un robot, écrire le code d'un objectif (fonctions table, somme des carrés…).",
+  "presentation": "Le **cours** tient sur une page A4 : répéter un nombre de fois connu avec `for i in range(n)`, les valeurs prises par `i` selon `range(début, fin, pas)` (la fin est exclue), l'accumulateur (`somme = somme + i`), le parcours d'une chaîne lettre par lettre, et comment choisir entre `for` et `while`.\nLe **TD** compte trois feuilles (PDF de 6 pages A4) : traduire un programme, trouver l'erreur, compléter le code, suivre un robot dont les déplacements sont répétés, puis écrire de petites fonctions à partir d'un objectif. Cinq questions bonus portent un coffre.\n**En ligne** : le cours existe en page HTML et en PDF d'une page ; le TD est fait de trois pages auto-correctives (une par feuille), corrigées dans le navigateur, sans compte : réponses courtes, choix, codes à compléter, suivi du robot sur la grille, et, sur la feuille 3, programmes à écrire exécutés dans la page (Python 3.13, que la page charge depuis Internet au premier lancement). Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Sur la feuille 1, une question (une phrase à écrire) reste à corriger à la main : l'en-tête de la page le dit (« 8 corrigées en ligne »). Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. Chaque page a un bouton « Imprimer la feuille ». Le PDF (6 pages A4) réunit les trois feuilles vierges, sans réponse, à imprimer. Il n'y a pas de corrigé à part : la correction est dans les pages en ligne. Il faut seulement un navigateur.",
   "objectif": "Écrire et lire une boucle for avec range, et utiliser la variable de boucle et un accumulateur.",
   "criteres_reussite": [
     "Je sais dire quelles valeurs prend i dans un range(début, fin, pas).",
@@ -27,12 +27,15 @@
   ],
   "usages": [
     "a-imprimer",
+    "en-ligne",
+    "sur-telephone",
+    "sans-installation",
     "en-autonomie"
   ],
   "td_en_ligne": {
     "responsive": true,
-    "auto_corrective": false,
-    "remarque": "Page à imprimer reprise à l'écran, sans défilement horizontal de 320 px à 1440 px. Pas de formulaire ni de correction en ligne (règle 19 : à faire). Pas de corrigé."
+    "auto_corrective": true,
+    "remarque": "Trois pages en ligne (une par feuille), sans défilement horizontal à 320 px (relevé le 14/12). Formulaire, coups de pouce après un essai faux et correction après deux essais, dans le navigateur, sans compte ni envoi de données. Aucun corrigé à part : la correction est dans les pages."
   },
   "origine": "ma-creation",
   "auteurs": [
@@ -81,7 +84,8 @@
     }
   ],
   "donnees_eleves": {
-    "collecte": false
+    "collecte": false,
+    "detail": "Non : rien n'est envoyé ; les réponses sont gardées un jour sur l'appareil, puis effacées."
   },
   "statut": "a-revoir",
   "dates": {
@@ -96,6 +100,10 @@
     {
       "date": "2026-11-16",
       "texte": "Rendu non validé par l'enseignant : statut « à revoir ». Le mode de production (aide ou non d'un assistant IA) n'est pas indiqué dans l'archive : à préciser pour le champ « crédits »."
+    },
+    {
+      "date": "2026-12-14",
+      "texte": "T345 : la fiche disait « tout se fait au stylo », « pas de formulaire ni de correction en ligne » ; or les trois pages de chaque TD sont des TD en ligne auto-correctifs (moteur assets/td-en-ligne.js). Texte, td_en_ligne, usages, durée et documents refaits d'après les pages ouvertes dans un navigateur (320 et 1440 px) et le PDF (pdfinfo)."
     }
   ],
   "documents": [
@@ -111,8 +119,26 @@
     },
     {
       "role": "enonce",
-      "titre": "Le TD en ligne (trois feuilles)",
+      "titre": "TD, feuille 1 : page en ligne, auto-corrective",
       "fichier": "nsi-premiere/fichiers/bases-python/td-for.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "enonce",
+      "titre": "TD, feuille 2 : page en ligne, auto-corrective",
+      "fichier": "nsi-premiere/fichiers/bases-python/td-for-2.html",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
+      "role": "enonce",
+      "titre": "TD, feuille 3 : page en ligne, auto-corrective",
+      "fichier": "nsi-premiere/fichiers/bases-python/td-for-3.html",
       "visible": {
         "exterieur": true,
         "eleve": true
@@ -129,7 +155,7 @@
     },
     {
       "role": "version-pdf",
-      "titre": "Le TD en PDF (6 pages)",
+      "titre": "TD en PDF : les trois feuilles vierges à imprimer (6 pages)",
       "fichier": "nsi-premiere/fichiers/bases-python/td-for.pdf",
       "visible": {
         "exterieur": true,
@@ -154,5 +180,6 @@
         "eleve": true
       }
     }
-  ]
+  ],
+  "duree": "3 feuilles de 30, 40 et 40 minutes"
 }
