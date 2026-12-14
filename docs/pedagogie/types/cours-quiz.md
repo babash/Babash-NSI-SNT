@@ -27,7 +27,7 @@
 | **En tête de séquence, sur le gabarit « introduction »** : 20 minutes environ, 12 questions, peu de texte | C'est une introduction : on apprend par la question, et l'enseignant·e présente |
 | **Le cours et les questions sont mêlés** : jamais un long cours, puis un quizz | On vérifie pendant qu'on explique |
 | **Une partie « Pourquoi ? » au début**, ancrée dans des exemples connus à Mayotte | [Règles universelles](../regles-universelles.md#25-des-exemples-connus-à-mayotte-sans-cliché) |
-| **Les questions suivent les règles du quizz** : un objectif affiché, quatre options dont trois tirées d'erreurs typiques, une explication pour chaque option | [Le quizz Pronote](quiz.md) |
+| **Les questions suivent les règles du quizz** : un objectif affiché, quatre options dont trois tirées d'erreurs typiques, une explication pour chaque option | [Le QCM Pronote](quiz.md) |
 | **De l'analyse de code et de la recherche d'erreur**, pas seulement des définitions | On fait travailler le raisonnement |
 | **« Trouve l'erreur » : toujours le message d'erreur réel** (celui de Python, ou de SQLite pour le SQL), avec la coloration syntaxique | Lire une erreur s'apprend |
 | **Aucune question de genre**, aucune étiquette ni norme de genre | Décision de l'auteur du 20 novembre 2026 |

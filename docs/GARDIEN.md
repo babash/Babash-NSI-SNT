@@ -21,7 +21,10 @@ lisent les liens dans les documents des fiches (ils lisent encore les anciennes 
 pour une version du site d'avant la bascule) ; il lance aussi le contrôle
 des pages de [la vérification automatique](VERIFICATION.md). Depuis le 1er décembre 2026, il lance enfin les tests des rubriques et de l'accueil de la branche
 (`scripts/tests/test_rubriques.py`, dans Chromium : la vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources
-distinctes, une ressource citée deux fois affichée dans ses deux groupes mais une seule fois dans la recherche de l'accueil),
+distinctes, une ressource citée deux fois affichée dans ses deux groupes mais une seule fois dans la recherche de l'accueil)
+et, depuis le 14 décembre 2026 (T311), ceux des types « Quizz », « QCM Pronote » et « Escape game »
+(`scripts/tests/test_types_quizz.py`, dans Chromium : le filtre « Type » et ses nombres, la recherche « quiz », « quizz »,
+« QCM » et « escape », l'étiquette « Cours-quizz » sur les seuls cours-quizz),
 qui ne tournent pas dans « Vérifier le site » ; celui-ci contrôle en ligne, depuis le 1er décembre 2026, le nombre écrit
 dans l'en-tête de chaque rubrique et sur sa carte de l'accueil. La conformité, elle, se vérifie à la lecture : cahier des charges,
 décisions de l'enseignant et règles de conception (voir [L'équipe d'agents](AGENTS.md)). Il vérifie de
@@ -289,7 +292,7 @@ Le retour de la planque vers une application (`eleve/?retour=…`, T281) se cont
 Un QCM Pronote (`qcm/`, depuis le 8 décembre 2026, T293) se contrôle d'abord avec les outils de son dossier :
 - `qcm/outils/construire_qcm.py` : la reconstruction ne change aucun fichier, et les QCM déjà publiés restent identiques à l'octet près, sauf un changement voulu de leurs pages, comparé ligne à ligne ;
 - `qcm/outils/verifier_qcm.py` : 0 erreur ;
-- le script de calcul du quiz (`qcm/sources/<niveau>/<id>-calculs.py --source …`) : « Tout est cohérent » ;
+- le script de calcul du QCM (`qcm/sources/<niveau>/<id>-calculs.py --source …`) : « Tout est cohérent » ;
 - `qcm/outils/essais_a_l_envers.py` : 0 essai raté.
 
 Le Gardien recalcule ensuite, par son propre code, chaque réponse et chaque fait des retours (chemins, côtés, comptes), et reconstruit les dessins depuis la géométrie des SVG.

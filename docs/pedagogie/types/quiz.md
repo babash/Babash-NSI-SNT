@@ -1,8 +1,8 @@
-# Le quizz Pronote
+# Le QCM Pronote
 
 *Des questions à choix unique, avec une explication pour chaque réponse. Retour aux [types de ressources](../types-de-ressources.md).*
 
-**En bref.** Un quizz est un QCM court, importé dans Pronote, pour installer des automatismes ou faire un diagnostic. Sa force est dans ses mauvaises réponses : chacune vient d'une erreur typique des élèves, et chacune a son explication. Ces règles viennent du « Générateur de Quizz Pronote » de l'auteur (sa règle 22).
+**En bref.** Un QCM Pronote est un QCM court, importé dans Pronote, pour installer des automatismes ou faire un diagnostic. Sa force est dans ses mauvaises réponses : chacune vient d'une erreur typique des élèves, et chacune a son explication. Ces règles viennent du « Générateur de Quizz Pronote » de l'auteur (sa règle 22).
 
 ## À quoi ça sert
 
@@ -62,7 +62,7 @@ Une note de cadrage décrit le quizz : ses objectifs d'apprentissage, son décou
 
 ## Un exemple du site
 
-Dix-sept QCM Pronote sont publiés (dossier `qcm/`) ; chacun a sa fiche dans la bibliothèque, avec l'aperçu élève, le corrigé enseignant·e et le fichier à importer. Le plus complet est le **[QCM de révision des arbres](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision)** (terminale, 8 décembre 2026) : des arbres dessinés, six façons de répondre, un retour par option et par valeur fausse typique (sauf l'association, dont les retours ne sont pas essayés à ce jour), un texte d'ouverture, et un corrigé qui donne l'erreur visée par chaque distracteur des choix uniques et par chaque dessin. Les cours-quizz de QuizzNSI, comme **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)**, montrent les mêmes règles en classe : chaque question a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option.
+Dix-sept QCM Pronote sont publiés (dossier `qcm/`) ; chacun a sa fiche dans la bibliothèque, avec l'aperçu élève, le corrigé enseignant·e et le fichier à importer. Depuis le 14 décembre 2026, ces fiches portent le type « QCM Pronote », seul (« QCM reste QCM », décision de l'enseignant du 7 décembre 2026) : le filtre « Type » de la bibliothèque les réunit, et la recherche « QCM » les trouve tous. Le QCM des arbres est aussi dans l'onglet NSI Terminale, aux arbres binaires et aux arbres binaires de recherche. Le plus complet est le **[QCM de révision des arbres](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision)** (terminale, 8 décembre 2026) : des arbres dessinés, six façons de répondre, un retour par option et par valeur fausse typique (sauf l'association, dont les retours ne sont pas essayés à ce jour), un texte d'ouverture, et un corrigé qui donne l'erreur visée par chaque distracteur des choix uniques et par chaque dessin. Les cours-quizz de QuizzNSI, comme **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)**, montrent les mêmes règles en classe : chaque question a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option.
 
 ## Où on en est
 

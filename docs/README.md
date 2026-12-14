@@ -20,11 +20,11 @@ Un document par type de ressource (à quoi ça sert, comment s'en servir en clas
 | Type | Document |
 |---|---|
 | Fiche de révision | [types/fiche-de-revision.md](pedagogie/types/fiche-de-revision.md) |
-| Cours-quiz | [types/cours-quiz.md](pedagogie/types/cours-quiz.md) |
+| Cours-quizz | [types/cours-quiz.md](pedagogie/types/cours-quiz.md) |
 | TD | [types/td.md](pedagogie/types/td.md) |
 | Notebook (TP) | [types/notebook.md](pedagogie/types/notebook.md) |
 | Application de jeu | [types/application-de-jeu.md](pedagogie/types/application-de-jeu.md) |
-| Quiz Pronote | [types/quiz.md](pedagogie/types/quiz.md) |
+| QCM Pronote | [types/quiz.md](pedagogie/types/quiz.md) |
 | Contrôle et contrôle de notions | [types/controle.md](pedagogie/types/controle.md) |
 | Exercices de bac | [types/exercices-de-bac.md](pedagogie/types/exercices-de-bac.md) |
 | Frise | [types/frise.md](pedagogie/types/frise.md) |

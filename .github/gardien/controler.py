@@ -22,7 +22,9 @@ Usage (depuis n'importe quel dossier du dépôt) :
   7. contrôle du dépôt lui-même (.github/verifier-site.py) sur la branche servie en local : depuis
      T216, les cartes de chaque rubrique et le nombre écrit dans son en-tête et sur sa carte de l'accueil ;
   8. tests des rubriques et de l'accueil de la branche (scripts/tests/test_rubriques.py, dans Chromium) : la
-     vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources distinctes (T211), les cas limites.
+     vitrine rendue dans l'ordre, les nombres affichés égaux aux ressources distinctes (T211), les cas limites ;
+     puis, depuis T311, ceux des types « Quizz », « QCM Pronote » et « Escape game » (scripts/tests/test_types_quizz.py,
+     dans Chromium : filtres, recherche, étiquette « Cours-quizz »).
 Les polices Google, bloquées dans les sessions, sont servies depuis des paquets fontsource
 (téléchargés au besoin depuis npm dans --polices).
 Résumé à la fin. Code de sortie : 0 tout est vert ; 1 un contrôle est rouge ;
@@ -170,6 +172,13 @@ def main():
             etape("Tests des rubriques et de l'accueil (test_rubriques.py)",
                   [*PY, "-B", test_rub, "--racine", ap, "--travail", os.path.join(travail, "test-rubriques")],
                   resultats, "tests des rubriques")
+        # T311 : les types « Quizz », « QCM Pronote » et « Escape game » (T307) dans Chromium : filtres, recherche,
+        # étiquette « Cours-quizz » ; ceux de la branche, sur sa copie exportée
+        test_types = os.path.join(ap, "scripts", "tests", "test_types_quizz.py")
+        if os.path.exists(test_types):
+            etape("Types Quizz, QCM Pronote et Escape game (test_types_quizz.py)",
+                  [*PY, "-B", test_types, "--racine", ap, "--travail", os.path.join(travail, "test-types-quizz")],
+                  resultats, "types quizz")
     finally:
         srv_av.terminate()
         srv_ap.terminate()

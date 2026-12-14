@@ -49,7 +49,7 @@ la bibliothèque est à l'Architecte (notamment le format des données et les
 référentiels), sauf les fiches des ressources (`donnees/ressources/`) et la vitrine
 (`donnees/vitrine.json`), qui sont au Bibliothécaire ; l'Architecte peut y créer des fiches
 d'exemple pour illustrer le format, et un Atelier ou l'Atelier des quizz y écrit la fiche en
-brouillon de la ressource qu'il crée. Le dossier `qcm/` (les sources XML des quizz Pronote,
+brouillon de la ressource qu'il crée. Le dossier `qcm/` (les sources XML des QCM Pronote,
 leurs aperçus et leurs outils) est à l'Atelier des quizz. Le compte commun (`eleve/`,
 `enseignant/`, `assets/compte-commun.js`), le Calendrier des vacances (`calendrier/`) et le socle
 de la base (`supabase/`) sont à l'Architecte, sauf les banques d'exercices du Calendrier

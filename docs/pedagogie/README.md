@@ -17,7 +17,7 @@ Ils décrivent les choix de l'auteur des ressources, **Babash - NSI Tani Malandi
    [TD](types/td.md),
    [notebook](types/notebook.md),
    [application de jeu](types/application-de-jeu.md),
-   [quizz Pronote](types/quiz.md),
+   [QCM Pronote](types/quiz.md),
    [contrôle](types/controle.md),
    [exercices de bac](types/exercices-de-bac.md),
    [frise](types/frise.md).

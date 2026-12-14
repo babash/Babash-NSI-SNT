@@ -26,7 +26,7 @@ Les préfixes, selon le rôle :
 | `archi/` | le fonctionnement du site, ses pages, ses scripts et sa vérification automatique (Architecte) |
 | `design/` | la charte graphique et les styles (Designer) |
 | `atelier/` | une ressource en cours de création, dans ce dépôt ou dans celui d'une application (Atelier) |
-| `qcm/` | les quiz Pronote : leurs sources XML, leurs aperçus et leurs outils, dans le dossier `qcm/` (Atelier des quiz) |
+| `qcm/` | les QCM Pronote : leurs sources XML, leurs aperçus et leurs outils, dans le dossier `qcm/` (Atelier des quizz) |
 | `gardien/` | le README, la documentation, la licence et les outils de contrôle (Gardien) |
 | `orga/` | les règles de l'équipe (chef d'orchestre) |
 
@@ -40,7 +40,7 @@ Les préfixes, selon le rôle :
 
 - **Le Gardien** est le seul à fusionner une branche dans `main`. Il la contrôle d'abord (§ 6), la fusionne sans avance rapide (`git merge --no-ff`), vérifie ensuite le site en ligne, et note la publication au journal des publications. Une session Claude que l'enseignant lance lui-même pour développer une application, hors de l'équipe d'agents, suit les mêmes règles : son travail passe aussi par le Gardien (décision du 12 novembre 2026).
 - **L'enseignant**, propriétaire du dépôt, peut aussi modifier `main` directement depuis GitHub : une fiche de `donnees/ressources/`, ou le dossier `fichiers` d'une rubrique ([docs/LISTES.md](docs/LISTES.md)). Il modifie aussi les fiches et les onglets depuis l'espace administrateur, qui fait un commit « [admin] … » sur `main` à son nom ([docs/ADMIN.md](docs/ADMIN.md)). Chaque envoi sur `main` est mis en ligne par le workflow « Publier le site », qui valide d'abord les données ([la mise en ligne](docs/VERIFICATION.md#la-mise-en-ligne)).
-- **Une ressource pédagogique passe d'abord par le ou la Critique** (depuis le 25 novembre 2026, à la demande de l'enseignant) : TD, TP, cours, contrôle, quiz, fiche de révision, exercices d'une application, sauf accord du chef d'orchestre, inscrit au journal. Le ou la Critique la juge (attendus du bac, pédagogie, notation, compétence travaillée, critiques déjà faites par l'enseignant), sans rien modifier, et rend « à refaire », « à corriger » ou « bonne à publier » ; le Gardien fait ensuite tous ses contrôles.
+- **Une ressource pédagogique passe d'abord par le ou la Critique** (depuis le 25 novembre 2026, à la demande de l'enseignant) : TD, TP, cours, contrôle, quizz, fiche de révision, exercices d'une application, sauf accord du chef d'orchestre, inscrit au journal. Le ou la Critique la juge (attendus du bac, pédagogie, notation, compétence travaillée, critiques déjà faites par l'enseignant), sans rien modifier, et rend « à refaire », « à corriger » ou « bonne à publier » ; le Gardien fait ensuite tous ses contrôles.
 - **On publie dès que c'est sûr** (consigne de l'enseignant du 10 novembre 2026). Une branche conforme part tout de suite. Un point d'écriture mineur (une coquille, une apostrophe, un masculin générique oublié) ne bloque pas : il est corrigé ensuite, dans une branche de suite. **Un fait faux à l'écran, jamais** : une phrase qui annonce ce que la page ou la base ne fait pas encore, un chiffre faux ou une réponse fausse renvoient la branche.
 - **Un changement structurel attend l'accord de l'enseignant** : le format des données, les référentiels, les adresses, les rubriques ou les thèmes, la charte graphique, une nouvelle partie du site, et tout ce qui touche aux données d'élèves. Un choix que le chef d'orchestre fait par délégation de l'enseignant, et qu'il inscrit au registre des décisions, vaut cet accord, sauf pour les bases de données : leur code SQL exact est toujours montré à l'enseignant avant d'être appliqué (décision du 12 novembre 2026).
 - **La structure du site suit les textes officiels** : les programmes de SNT et de NSI de 2019, et la circulaire n° 2018-108 pour la rubrique Professeur principal, qui garde ses thèmes actuels (décision du 7 novembre 2026). Tout autre écart se soumet à l'enseignant.
@@ -62,7 +62,7 @@ Le Gardien rend l'un de ces verdicts : **publié** ; **publié avec suites** (la
 
 Avant de publier une branche, le Gardien vérifie :
 
-1. **La conformité** : au cahier des charges, aux décisions de l'enseignant (la plus récente l'emporte) et aux règles de conception des ressources, en particulier celles des TD, des éditeurs de code et des quiz ([docs/AGENTS.md](docs/AGENTS.md)).
+1. **La conformité** : au cahier des charges, aux décisions de l'enseignant (la plus récente l'emporte) et aux règles de conception des ressources, en particulier celles des TD, des éditeurs de code et des quizz ([docs/AGENTS.md](docs/AGENTS.md)).
 2. **Les données** : un format valide, des identifiants uniques, des références qui existent, aucun lien principal vers une page GitHub (§ 12) ; aucune erreur affichée par les pages.
 3. **La visibilité** : un document caché n'apparaît ni au public ni aux élèves ; depuis le 17 novembre 2026, cela vaut aussi pour les rubriques, qui lisent les fiches. Pour l'instant, on ne cache rien : l'enseignant réglera lui-même la visibilité, à la main (consigne du 12 novembre 2026).
 4. **Les données sensibles** (§ 7), cherchées dans tout ce que la branche ajoute.

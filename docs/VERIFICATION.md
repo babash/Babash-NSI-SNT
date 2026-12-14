@@ -99,7 +99,11 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
     branche a cassé, et non la panne d'un site qu'elle n'a pas touché.
 
   Un lien en échec est revérifié par un second job, « Liens en échec, seconde passe », donc sur une
-  autre machine de GitHub, une à deux minutes plus tard. **Seul un lien qui répond 404
+  autre machine de GitHub, une à deux minutes plus tard. Depuis le 14 décembre 2026 (T307), sur
+  `main`, ce job attend d'abord que GitHub Pages ait mis en ligne le commit envoyé
+  (`scripts/attendre_deploiement.py`, 15 minutes au plus ; si l'attente échoue, la seconde passe a
+  lieu quand même) : un lien vers une ressource que ce même envoi ajoute n'est plus vu mort à son
+  premier envoi. **Seul un lien qui répond 404
   (« introuvable ») ou 410 (« supprimé ») aux deux passes est déclaré mort** et fait échouer le
   contrôle. Un lien en panne aux deux passes pour une autre raison (erreur 5xx du serveur, délai
   dépassé, réseau, certificat) est un avertissement, sans échec : il est compté dans le tableau en

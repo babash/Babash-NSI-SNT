@@ -111,12 +111,13 @@ donnees/
                                 en LaTeX (eval-nsi) », dont l'adresse ne répondait plus ; créée le
                                 même jour, ZType, le jeu de frappe au clavier, exception de mise en
                                 avant en seconde, pas encore dans l'onglet SNT ; le 2 décembre 2026,
-                                l'escape game de première « Le Margouillat a parlé » (dépôt
-                                escape-nsi), que l'enseignant a voulu dans la bibliothèque
-                                seulement ; la dernière créée, le 8 décembre 2026, est le QCM
-                                Pronote « Arbres binaires et ABR (révision) », dans la bibliothèque
-                                seulement, au type « Évaluation » des 16 autres QCM en attendant
-                                un type « QCM Pronote »).
+                                l'escape game de première, « Escape game : Le Margouillat a
+                                parlé (représentation des données) » (dépôt escape-nsi), que
+                                l'enseignant a voulu dans la bibliothèque seulement ; la dernière
+                                créée, le 8 décembre 2026, est le QCM Pronote « Arbres binaires
+                                et ABR (révision) », placé le 14 décembre 2026 dans l'onglet NSI
+                                Terminale, aux arbres binaires et aux arbres binaires de
+                                recherche, après le TD type bac de chacun).
                                 Les 174 premières : 82 pour les 90 entrées des
                                 listes (une ressource placée dans deux rubriques n'a qu'une fiche),
                                 8 pour des fichiers récupérés des conversations de l'enseignant,
@@ -132,16 +133,16 @@ donnees/
                                 les 10 nouvelles sont dans la bibliothèque ; depuis le 1er décembre
                                 2026, celle des arbres binaires de recherche est aussi dans l'onglet
                                 NSI Terminale, les 9 autres pas encore)
-                                et 1 pour le cours-quiz « Piles et files » de QuizzNSI (dans son propre
+                                et 1 pour le cours-quizz « Piles et files » de QuizzNSI (dans son propre
                                 dépôt, et dans l'onglet NSI Terminale depuis le 19 novembre 2026).
                                 Depuis, 48 de plus : les trois contrôles de notions de terminale
                                 (arbres, piles et files, programmation objet), le contrôle, la séance
-                                et le quiz de révision de première « Conditions, boucles, fonctions »,
+                                et le quizz de révision de première « Conditions, boucles, fonctions »,
                                 deux recueils d'annales (l'écrit de Math93, la pratique de KXS), la
                                 page des annales par notion (dans l'onglet NSI Terminale), le
-                                Calendrier des vacances, les 22 autres cours-quiz de QuizzNSI
+                                Calendrier des vacances, les 22 autres cours-quizz de QuizzNSI
                                 (21 d'introduction et la révision « Piles et files ») : dans les
-                                onglets NSI, chaque cours-quiz ouvre son thème, et les deux quiz de
+                                onglets NSI, chaque cours-quizz ouvre son thème, et les deux quizz de
                                 révision ferment le leur (21 novembre 2026) ; et les 16 QCM Pronote
                                 du dossier qcm/, dans la bibliothèque seulement : l'aperçu élève en
                                 lien principal, puis le corrigé enseignant·e, le fichier XML et la
@@ -150,7 +151,7 @@ donnees/
                                 21 novembre 2026 ; arbres binaires, arbres binaires de recherche,
                                 POO et récursivité, 24 novembre 2026) et, le 24 novembre 2026, le contrôle de terminale
                                 « POO, pile, file et rappels de 1re », dans la bibliothèque seulement,
-                                et le quiz de révision « POO, piles, files et rappels » de QuizzNSI,
+                                et le quizz de révision « POO, piles, files et rappels » de QuizzNSI,
                                 qui ferme les piles et les files dans l'onglet NSI Terminale. Puis 1,
                                 le 1er décembre 2026 : le TP « Arbre phylogénétique », sur machine seule,
                                 dans la bibliothèque seulement
@@ -191,6 +192,27 @@ collection le portent et, depuis le 7 décembre 2026, les 25 fiches qui s'appuie
 (cours-quizz et quizz de révision de QuizzNSI, contrôles de notions, annales par notion) la citent
 sous ce nom. « FichesNSI », l'ancien nom de la collection, reste un mot-clé de la fiche « Les
 variables et les opérateurs en Python » : la recherche de ce mot la trouve encore.
+
+Une fiche porte un ou plusieurs **types** (`types`, le principal en premier) : les types ne sont
+pas exclusifs (enseignant, 7 décembre 2026 : « le cas de quizz cours »). Depuis le 14 décembre
+2026, trois types de plus, à sa demande : « Quizz » (`quizz`, avec deux z partout), « QCM Pronote »
+(`qcm-pronote` : « QCM reste QCM ») et « Escape game » (`escape-game`, 8 décembre 2026). Un
+cours-quizz d'introduction de QuizzNSI porte « Cours » et « Quizz » (22 fiches) : c'est ce qui lui
+donne, dans les onglets et dans la bibliothèque, le cadre et l'étiquette « Cours-quizz » (l'ancien
+mot-clé `cours-quiz` est toujours lu) ; un quizz de révision porte « Quizz » seul (3 fiches), et
+n'a pas l'étiquette ; un QCM Pronote porte « QCM Pronote » seul (17 fiches, qui ne sont plus au
+type « Évaluation ») ; les deux escape games portent « Escape game » et « Jeu ». Le « Quiz piles et
+files » de lyceum.fr, une ressource externe, porte « Quizz » et « Exerciseur ». Le filtre « Type »
+compte donc 26 quizz, 17 QCM Pronote et 2 escape games. Pour la recherche, « quiz », « QCM »,
+« cours-quiz » et « questionnaire » sont des synonymes de « Quizz », « quizz Pronote » et « QCM »
+de « QCM Pronote », « escape » et « énigmes » d'« Escape game » ; « QCM » n'est plus un synonyme
+d'« Évaluation », ni « escape game » de « Jeu ». `scripts/types_quizz.py` vérifie les types de
+ces fiches, et `scripts/tests/test_types_quizz.py` les essaie dans Chromium (filtres, recherche,
+étiquette). Règle de l'enseignant du 8 décembre 2026 pour les titres : « tout ce qui est TD
+commence par TD, idem pour le reste », sous la forme « Type : titre », avec une espace insécable
+avant les deux-points. Les deux escape games la suivent depuis le 14 décembre 2026 (« Escape game :
+six énigmes en SNT »), et leur ancien titre se retrouve toujours par la recherche ; les autres
+titres n'ont pas encore été repris.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec

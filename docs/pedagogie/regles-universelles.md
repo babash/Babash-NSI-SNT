@@ -29,7 +29,7 @@ Les règles propres à un type (TD, quizz, application de jeu…) sont dans [le 
 
 - **La règle.** Des documents clairs, avec des contrastes forts : 7:1 au moins pour le texte courant et pour chaque couleur de code, sur tous les fonds (décision de l'enseignant du 20 novembre 2026), 4,5:1 pour le petit texte, 3:1 pour les traits utiles.
 - **La raison.** Le même document est lu sur une photocopie, projeté au tableau ou affiché sur un écran peu contrasté. Il doit rester lisible dans les trois cas.
-- **Un exemple.** Dans un quizz, le code est coloré, mais chaque couleur doit rester lisible sur un écran peu contrasté : c'est une des vérifications avant la livraison ([le quizz Pronote](types/quiz.md)).
+- **Un exemple.** Dans un quizz, le code est coloré, mais chaque couleur doit rester lisible sur un écran peu contrasté : c'est une des vérifications avant la livraison ([le QCM Pronote](types/quiz.md)).
 
 ### 1.3 Jamais la couleur seule
 
