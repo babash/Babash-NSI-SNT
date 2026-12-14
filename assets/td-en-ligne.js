@@ -1199,6 +1199,7 @@
   // ce qui en dit plus que « juste ou faux » (une explication, une case marquée, la sortie attendue) : gardé pour le clic
   // sur « Voir la correction » (goût G8) ; tout de suite avec data-retours="aussitot", ou si la correction est déjà vue
   Question.prototype.plusTard = function (noeud) {
+    espacesSignes(noeud);
     if (this.aussitot || this.etat.vu) { this.retour.appendChild(noeud); return; }
     (this.differes = this.differes || []).push(noeud);
     this.majBoutons();
@@ -1217,7 +1218,7 @@
   Question.prototype.dire = function (html, genre) {
     this.retour.className = 'td-retour-zone ' + (genre || '');
     this.retour.innerHTML = '';
-    if (html) this.retour.appendChild(el('p', { html: html }));
+    if (html) this.retour.appendChild(espacesSignes(el('p', { html: html })));
   };
   Question.prototype.conclure = function (juste, cible) {
     this.etat.essais++;
@@ -1363,12 +1364,18 @@
     if (!u && !a) return false;
     var t = normTexte(v), liste = alternatives(this.s.getAttribute('data-reponse')), mode = this.mode;
     var debuts = a ? alternatives(a).map(normTexte).filter(Boolean) : [], fins = u ? alternatives(u).map(normTexte).filter(Boolean) : [];
+    // T326 : l'élision devant la valeur (« l'enfant droit d'Ibrahim » pour « l'enfant droit de ») : un début qui finit
+    // par « de », « le », « la » ou « que » est aussi essayé élidé (« d' », « l' », « qu' »), collé à la valeur
+    debuts.slice().forEach(function (d) {
+      var m = d.match(/(^|\s)(de|le|la|que)$/);
+      if (m) debuts.push(d.slice(0, d.length - m[2].length) + (m[2] === 'que' ? 'qu' : m[2].charAt(0)) + "'");
+    });
     var essais = [t, t.replace(ARTICLE, '')];
     essais.slice().forEach(function (x) {
       debuts.forEach(function (d) {
         if (x.indexOf(d) !== 0) return;
         var reste = x.slice(d.length);
-        if (reste && !/^[\s=:]/.test(reste)) return;            // « h » n'est pas le début de « hauteur3 »
+        if (reste && d.slice(-1) !== "'" && !/^[\s=:]/.test(reste)) return;   // « h » n'est pas le début de « hauteur3 »
         essais.push(reste.replace(/^\s*(?:=|:|est de|est|vaut|egale?)?\s*/, '').trim());
       });
     });
@@ -1927,15 +1934,19 @@
      page n'a rien à écrire. Pour un mot à trait d'union (« ci-contre ») : <span class="td-insecable">ci-contre</span>
      (le trait d'union insécable U+2011 n'est pas non plus dans la police). */
   var INSECABLE = String.fromCharCode(0xA0);
-  Feuille.prototype.espacesInsecables = function () {
-    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+  // T326 : aussi dans ce que le moteur écrit plus tard (retour d'une option data-retour, message de la zone de retour),
+  // par espacesSignes(noeud) dans plusTard et dire : à l'écran comme sur papier.
+  Feuille.prototype.espacesInsecables = function () { espacesSignes(this.r); };
+  function espacesSignes(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
       return n.parentElement.closest('pre, code, kbd, samp, textarea, script, style, svg, .td-code, .td-mono') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     } }), noeuds = [];
     while (w.nextNode()) if (/[ \t\n\r]+[?!:;»]|«[ \t\n\r]+/.test(w.currentNode.nodeValue)) noeuds.push(w.currentNode);
     noeuds.forEach(function (n) {
       n.nodeValue = n.nodeValue.replace(/[ \t\n\r]+([?!:;»])/g, INSECABLE + '$1').replace(/«[ \t\n\r]+/g, '«' + INSECABLE);
     });
-  };
+    return racine;
+  }
   // Un code trop large pour son cadre, sur un écran de 769 px et plus (T268, décision de l'enseignant du 7/12 : « couper
   // la ligne, mais éviter au maximum » ; plus aucun débord hors du cadre) : le moteur essaie, dans l'ordre,
   //   1. toute la largeur du cadre (classe td-serre) : la marge des numéros resserrée (2,6 em → 1,75 em, assez pour deux

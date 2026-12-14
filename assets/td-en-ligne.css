@@ -623,6 +623,9 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-code { overflow: visible; white-space: pre-wrap; padding-top: .4mm; padding-bottom: .4mm; margin: .7mm 0; border-width: 1px; border-left-width: 3px; }
   /* un message d'erreur long passe à la ligne (il n'est jamais coupé hors de la page) */
   .td pre.td-console, .td pre.td-erreur { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; padding: .6mm 2mm .4mm; margin: 0 0 .8mm; border-width: 1px; border-left-width: 3px; line-height: 1.22; }
+  /* T326 : la suite d'une ligne de message passée à la ligne est décalée de 2 caractères (feuille 1 des arbres, question
+     35 : « … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message) ; la 1re rangée ne bouge pas */
+  .td pre.td-erreur .td-l { padding-left: 2ch; text-indent: -2ch; }
   .td-etiquette-console { font-size: 13pt; margin: 1.2mm 2mm -2.2mm auto !important; }
   .td-num { width: 2.4em; padding-right: .55em; margin-right: .5em; }
 
@@ -962,6 +965,12 @@ textarea.td-libre { width: 100%; resize: vertical; }
     white-space: pre; position: absolute; top: calc(var(--td-interligne-code) * 1em); left: 0; right: .7em; text-align: right; }
   /* une ligne figée (alignée sur une autre) : jamais à la ligne */
   .td pre.td-code .td-l.td-l-fige > .td-c { white-space: pre; flex: none; }
+  /* T326 : sur téléphone, une ligne figée qui porte une case de code à trous passe quand même à la suite (Golden Sac,
+     questions 12 et 13, à 320 px : les cases « poids » et « place » sortaient du cadre, sans indice de défilement) ;
+     l'alignement des colonnes y compte moins qu'une case qu'on ne voit pas */
+  @media (max-width: 768px) {
+    .td pre.td-code:not(.td-aligne) .td-l.td-l-fige:has(.td-trou) > .td-c { white-space: pre-wrap; flex: 1 1 0; min-width: 0; }
+  }
   .td pre.td-mesure .td-l { display: block !important; }
   .td pre.td-mesure .td-c { white-space: pre !important; }
   /* T265 : un <wbr> (posé par le moteur après « , » « ( » « [ ») restait une occasion de coupure, même en white-space: pre :

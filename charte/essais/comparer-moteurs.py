@@ -3,6 +3,7 @@
 
 Usage (à la racine du dépôt) :
   python3 -I charte/essais/comparer-moteurs.py [--ref origin/main] [--ecran] [--sortie fichier.jsonl] [page.html …]
+  (--garder dossier : les deux PDF de chaque page y sont gardés, pour les mesurer avec mesurer-blancs.py)
   python3 -I charte/essais/comparer-moteurs.py --resume --sortie fichier.jsonl   (le résumé seul, sans rien rendre)
 
 Les pages de TD de la copie de travail (toutes, sans argument) sont rendues deux fois : avec le moteur de REF
@@ -49,6 +50,7 @@ def argument(nom, defaut):
 REF = argument('--ref', 'origin/main')
 SORTIE = argument('--sortie', os.path.join(tempfile.gettempdir(), 'comparer-moteurs.jsonl'))
 ECRAN = '--ecran' in sys.argv
+GARDER = argument('--garder', None)    # dossier où garder les deux PDF de chaque page (avant, après), pour les mesurer
 PAGES = [a for a in sys.argv[1:] if not a.startswith('--')]
 
 
@@ -208,6 +210,12 @@ def main():
                     imprimer(b, vieux, url, fa)
                     causes = imprimer(b, None, url, fb)
                     ra, rb = rasters(fa), rasters(fb)
+                    if GARDER:
+                        import shutil
+                        os.makedirs(GARDER, exist_ok=True)
+                        nom = pg.replace('/', '--')[:-5]
+                        shutil.copy(fa, os.path.join(GARDER, nom + '--avant.pdf'))
+                        shutil.copy(fb, os.path.join(GARDER, nom + '--apres.pdf'))
                     r.update(pa=len(ra), pb=len(rb), diff=[k + 1 for k in range(max(len(ra), len(rb)))
                                                           if k >= len(ra) or k >= len(rb) or ra[k] != rb[k]],
                              causes=dict(causes, **causes_source(pg)), publie=pdf_publie(pg))
