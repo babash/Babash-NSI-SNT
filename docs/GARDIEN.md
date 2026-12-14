@@ -80,7 +80,13 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   sont identiques en texte et en pages (dont les 8 des TD type bac publiés le 24/11) ; les 8 autres (`golden-sac`,
   `dm-cryptographie`, `exercices-liste-ou-dictionnaire`, `dm-conversion-binaire-liste`, `dm-poo-fraction`, `dm-poo-itineraire`,
   `dm-recherche-lineaire-dict`, `dm-trouver-max`) n'ont pas encore eu leur passe finale et se comparent au moteur d'avant le
-  21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Le moteur du 1er décembre 2026
+  21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Sauf `golden-sac` et `dm-cryptographie`,
+  refaits le 14 décembre 2026 (T310, publiée par T312) avec le moteur publié ce jour-là : ils se comparent à
+  `charte/imprimer-td.py` de `main` (4 et 5 pages, comme avant ; leur ligne « Code source sur GitHub », en fin de feuille,
+  écrit l'adresse du dépôt en entier, et ni elle ni la licence ne sont plus des liens cliquables : il n'y reste qu'un
+  lien, vers le cours-quizz). Leurs pages sont moins pleines qu'avec l'ancien moteur ; la page de `main` d'avant T310,
+  imprimée avec le moteur de `main`, donne les mêmes mesures et le même lien unique : ces deux changements viennent du
+  moteur. La remise en page papier de ces deux TD est une suite. Le moteur du 1er décembre 2026
   (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
   lignes pour une réponse longue) : les PDF figés n'ont pas été régénérés (plus de 10 auraient changé ; la liste
   est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Quand seul l'en-tête d'une page change
@@ -110,7 +116,11 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   laissée vide n'est pas lue comme « rien » (T249, T252 : arbres binaires, feuille 1, q6 et q8b). Quand les autres
   cases de la question attendent des noms Python (`stop`, `a`, `i`, `cube`), les variantes se déclarent dans la case
   (`[[aucun|Aucun|AUCUN|…]]`), et non par `data-tolerer="casse"`, qui ferait accepter `Stop` ou `A` (T253, T254 :
-  exercices sur les fonctions de première, q1 et q2 ; Golden Sac, feuille 2, q4, où `none` reste refusé).
+  exercices sur les fonctions de première, q1 et q2 ; Golden Sac, feuille 2, q4, la question 18 depuis T310, où `none`
+  reste refusé : la réponse y est la valeur que renvoie Python). À l'inverse, dans les deux tableaux de la feuille 1 de
+  Golden Sac (q12 et q13 ; T310), les autres cases sont des noms d'objets et des nombres : la casse y est tolérée pour
+  toute la question, et « Non », « Non. » sont déclarés pour le prix `None` (essayé par T312 dans Chromium : « none »,
+  « NON », « non. » acceptés ; « Oui », « 0 », « N », « No », « Non, » et une case vide refusés).
   `nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/chercher-mots-vides.py` (T249) cherche ce défaut
   dans toutes les pages de TD quand le mot suit le verbe (« écris `aucun` ») ; il ne voit ni « écris ses variables
   locales (`aucune` s'il n'y en a pas) », ni une réponse « rien » qu'aucune consigne n'annonce : chaque soupçon est
