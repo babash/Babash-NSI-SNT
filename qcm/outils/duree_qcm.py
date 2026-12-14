@@ -11,7 +11,13 @@ Le temps d'une question (en minutes) est un barème écrit une fois pour toutes,
   d'un·e élève moyen·ne ; le × 1,5 la ramène à 87 mots par minute) ;
 - code et console : 0,04 minute par ligne lue (on suit le code ligne à ligne) ;
 - réflexion, selon le type : choix unique 0,3 ; choix multiple 0,5 ; nombre à saisir 0,5 ; réponse courte 0,4 ;
-  association 0,15 par paire ; texte à trous 0,25 par trou ; un arbre dessiné 0,2 (option dessinée : 0,1).
+  association 0,15 par paire ; texte à trous 0,25 par trou ; un arbre dessiné 0,2 (option dessinée : 0,1) ;
+- calcul (T317, après la Critique T314) : 0,25 minute par étape de calcul que l'élève fait au brouillon, pour une
+  question à calcul en plusieurs étapes. Le nombre d'étapes est écrit dans la source (champ « calcul » de la
+  question) : une étape = un produit, une division, une somme ou une conversion d'un chiffre, ou un état à noter
+  dans une trace longue. Une question de souvenir ou de lecture n'en a pas. Sans ce terme, « 0xBAC en décimal »
+  recevait moins de temps que « Que signifient les lettres RVB ? ». Le QCM des arbres n'a pas de champ « calcul » :
+  son barème a été calé question par question (T282), ses 35 minutes ne changent pas.
 Calé sur le QCM des arbres : ce barème donne 17,8 minutes pour ses 18 questions, contre 17,6 dans la note de
 cadrage (table question par question de T282, moins les deux questions retirées), soit 35 minutes annoncées.
 
@@ -34,6 +40,7 @@ PAR_PAIRE = 0.15
 PAR_TROU = 0.25
 PAR_ARBRE = 0.2
 PAR_OPTION_DESSINEE = 0.1
+PAR_ETAPE_DE_CALCUL = 0.25  # T317 : 15 s par étape de calcul (champ « calcul » de la question)
 LENTEUR = 1.5            # décision de l'enseignant (8/12)
 RETOUR = 0.25            # 15 s par question pour lire le retour
 OUVERTURE = 0.5
@@ -59,7 +66,8 @@ def minutes_question(q):
         reflexion = REFLEXION[t]
     dessins = (PAR_ARBRE if q.get('arbre') else 0) + PAR_OPTION_DESSINEE * sum(
         1 for o in q.get('options', []) if o.get('spec'))
-    return lecture + code + reflexion + dessins
+    calcul = PAR_ETAPE_DE_CALCUL * q.get('calcul', 0)
+    return lecture + code + reflexion + dessins + calcul
 
 
 def duree(quiz):

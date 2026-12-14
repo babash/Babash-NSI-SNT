@@ -123,6 +123,35 @@ essai('témoin : le QCM des listes', listes,
 essai('témoin : le QCM des arbres', arbres,
       lambda q: (V.verifier_ouverture(q), V.verifier_ouverture_q1(q, questions_du_xml(q))), refuse=False)
 
+# T317 (Critique T314) : 40 mots en tête de la question 1, 60 dans la consigne ; le bloc pour l'enseignant·e lu dans
+# le fichier produit (B1 : trous à taper ou à listes ; I2 : « la difficulté monte » ; I3 : intitulés du référentiel)
+def mots_en_plus(quiz, cle, n):
+    q = copy.deepcopy(quiz)
+    q['ouverture'][cle] = q['ouverture'][cle].rstrip('.') + ' ' + ' '.join(['mot'] * n) + '.'
+    return q
+
+
+essai('T317 : tête de la question 1 de plus de 40 mots (et moins de 60)', mots_en_plus(listes, 'revise', 8),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+essai('T317 : consigne du devoir de plus de 60 mots (tête de 40 au plus)', mots_en_plus(listes, 'a_la_fin', 12),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+bases = [q for q in C.lire_sources() if q['id'] == 'nsi1-bases-2-et-16'][0]
+xml_bases = B.construire_xml(bases, B.positions_du_quiz(bases))
+qs_bases = ET.fromstring(xml_bases).findall('question')[1:]
+for nom, avant, apres in (
+        ('T317 : trous à taper annoncés « à listes » (B1)', 'textes à trous à compléter au clavier', 'textes à trous à listes'),
+        ('T317 : « et la difficulté monte » (I2)', "porte le texte d'ouverture.", "porte le texte d'ouverture, et la difficulté monte."),
+        ('T317 : ligne du programme reformulée (I3)', "dans une base b", "en base b")):
+    assert xml_bases.count(avant) >= 1, avant
+    essai(nom, bases, lambda q, a=avant, b=apres: V.verifier_bloc_enseignant(q, xml_bases.replace(a, b, 1), qs_bases))
+essai('T317 : trous à listes annoncés « à compléter au clavier » (B1)', listes,
+      lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)).replace(
+          '1 choix multiple)', '1 choix multiple, 1 texte à trous à compléter au clavier)'), questions_du_xml(q)))
+essai('témoin : le bloc du QCM des bases', bases, lambda q: V.verifier_bloc_enseignant(q, xml_bases, qs_bases), refuse=False)
+lc = [q for q in C.lire_sources() if q['id'] == 'nsi1-ligne-de-commande'][0]
+essai('témoin : le bloc du QCM de la ligne de commande (trous à listes)', lc,
+      lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)), questions_du_xml(q)), refuse=False)
+
 # Règles 3 et R1 : le script de calcul du QCM des arbres
 script = os.path.join(racine, 'qcm', 'sources', 'nsi-terminale', 'nsit-arbres-revision-calculs.py')
 source = json.load(open(arbres['_chemin'], encoding='utf-8'))

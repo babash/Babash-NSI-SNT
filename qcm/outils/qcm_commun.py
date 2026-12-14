@@ -387,3 +387,27 @@ def ordonner_options(question, lettre):
     autres = [o for o in opts if not o.get('juste')]
     i = LETTRES.index(lettre)
     return autres[:i] + juste + autres[i:]
+
+
+_INTITULES = {}
+
+
+def intitule_programme(ident):
+    """L'intitulé exact d'un contenu du programme, lu dans le référentiel du site
+    (donnees/referentiels/programmes.json) : le même libellé partout (T317, Critique T314, I3)."""
+    if not _INTITULES:
+        import json
+        with open(os.path.join(RACINE_QCM, '..', 'donnees', 'referentiels', 'programmes.json'), encoding='utf-8') as f:
+            arbre = json.load(f)['programmes']
+
+        def parcourir(x):
+            if isinstance(x, dict):
+                if x.get('id') and x.get('intitule'):
+                    _INTITULES[x['id']] = x['intitule']
+                for v in x.values():
+                    parcourir(v)
+            elif isinstance(x, list):
+                for v in x:
+                    parcourir(v)
+        parcourir(arbre)
+    return _INTITULES[ident]

@@ -305,6 +305,7 @@ def verifier_xml(quiz, chemin):
     verifier_balises(quiz, racine, chemin)
     qs = qs[1:]
     verifier_ouverture_q1(quiz, qs)
+    verifier_bloc_enseignant(quiz, brut, qs)
     if quiz.get('ouverture') and B.reglage(quiz, 'ouverture_forme') == 'description':
         if not qs or qs[0].get('type') != 'description':
             err(quiz['id'], None, 'écran d\'ouverture (question description) absent ou pas en premier')
@@ -433,8 +434,46 @@ def verifier_ouverture_q1(quiz, qs):
     else:
         tete = re.sub(r'<[^>]+>', ' ', texte[:texte.find('<hr>')])
         n = len([m for m in tete.split() if re.search(r'\w', m)])
-        if n > 60:
-            err(quiz['id'], None, f'question 1 : texte d\'ouverture de {n} mots (60 au plus)')
+        if n > 40:   # T317 (D8) : 40 mots en tête de la question 1, 60 dans la consigne du devoir
+            err(quiz['id'], None, f'question 1 : texte d\'ouverture de {n} mots (40 au plus)')
+    consigne = ' '.join(B.phrases_ouverture(quiz))
+    n = len([m for m in consigne.split() if re.search(r'\w', m)])
+    if n > 60:
+        err(quiz['id'], None, f'consigne du devoir de {n} mots (60 au plus)')
+
+
+LIBELLES_TROUS = {('MULTICHOICE',): 'à listes', ('SHORTANSWER',): 'à compléter au clavier',
+                  ('MULTICHOICE', 'SHORTANSWER'): 'à listes et à cases à taper'}
+
+
+def verifier_bloc_enseignant(quiz, brut, qs):
+    """T317 (Critique T314, B1, I2, I3) : le bloc pour l'enseignant·e se lit dans le fichier produit. Le libellé de
+    chaque texte à trous vient des trous écrits dans le XML ({:MULTICHOICE:} : à listes ; {:SHORTANSWER:} : à
+    compléter au clavier) ; les lignes du programme sont les intitulés du référentiel ; pas de « la difficulté
+    monte », non vérifié, hors du modèle des arbres."""
+    if not quiz.get('enseignant'):
+        return
+    m = re.search(r'<!--(.*?)-->', brut, re.S)
+    commentaire = m.group(1) if m else ''
+    from collections import Counter
+    c = Counter()
+    for q in qs:
+        if q.get('type') == 'cloze':
+            formes = tuple(sorted(set(re.findall(r'\{\d*:(MULTICHOICE|SHORTANSWER)[_A-Z]*:', q.findtext('questiontext/text') or ''))))
+            c[formes] += 1
+    for formes, n in c.items():
+        libelle = LIBELLES_TROUS.get(formes)
+        attendu = f'{n} {"textes" if n > 1 else "texte"} à trous {libelle}'
+        if not libelle or not re.search(re.escape(attendu) + r'[,)]', commentaire):
+            err(quiz['id'], None, f'bloc enseignant·e : « {attendu} » attendu (lu dans les trous du fichier)')
+    if not c and 'à trous' in commentaire:
+        err(quiz['id'], None, 'bloc enseignant·e : il annonce un texte à trous que le fichier n\'a pas')
+    if B.reglage(quiz, 'bloc_t317'):
+        if 'difficulté monte' in commentaire:
+            err(quiz['id'], None, 'bloc enseignant·e : « la difficulté monte », non vérifié')
+        for p in quiz['programme']:
+            if C.intitule_programme(p.split(' : ', 1)[0]) not in commentaire:
+                err(quiz['id'], None, f'bloc enseignant·e : intitulé du référentiel absent pour {p.split(" : ", 1)[0]}')
 
 
 # Les balises que montrent les exports de Pronote (les 18 exports de l'enseignant, et l'export avec image cité sur

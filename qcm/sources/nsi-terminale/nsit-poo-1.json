@@ -5,7 +5,7 @@
  "niveau": "nsi-terminale",
  "justification_niveau": "le vocabulaire de la programmation objet (classe, attribut, méthode, objet) est au programme de terminale, rubrique Structures de données.",
  "programme": [
-  "nsi-tle-2019.structures-de-donnees.poo : Vocabulaire de la programmation objet : classes, attributs, méthodes, objets"
+  "nsi-tle-2019.structures-de-donnees.poo : Vocabulaire de la programmation objet"
  ],
  "notions": [
   "prog.poo",
@@ -61,7 +61,7 @@
   "accroche": "Où en es-tu sur la programmation objet ?",
   "revise": "Ce QCM t'entraîne à lire des classes Python et à utiliser des objets.",
   "a_la_fin": "Tu vérifies que tu sais lire une classe et prévoir l'état d'un objet.",
-  "duree_minutes": 30,
+  "duree_minutes": 35,
   "reponses": "tu cliques sur une seule réponse"
  },
  "enseignant": {
@@ -74,7 +74,7 @@
   ],
   "objectif": "S'entraîner sur le vocabulaire et la lecture de classes en programmation orientée objet.",
   "moment": "après le cours et le TD sur la programmation orientée objet, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
-  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
   "bareme": "1 point par question, 20 points.",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-poo-1",
   "version": "1.1",
@@ -246,6 +246,7 @@
    "origine": "POO Q5",
    "nom": "[POO] Suivre un attribut modifié par des méthodes",
    "objectif": "Prévoir la valeur d'un attribut après plusieurs appels de méthodes.",
+   "calcul": 2,
    "enonce": [
     "On considère le programme suivant."
    ],
@@ -416,6 +417,7 @@
    "origine": "POO Q8",
    "nom": "[POO] Appeler une méthode sur la classe au lieu de l'objet",
    "objectif": "Repérer qu'une méthode s'appelle sur une instance.",
+   "calcul": 1,
    "code": [
     "class Triangle:",
     "    def __init__(self, a, b, c):",
@@ -601,6 +603,7 @@
    "origine": "POO Q11",
    "nom": "[POO] Modifier un attribut puis appeler une méthode",
    "objectif": "Suivre la valeur d'un attribut modifié directement, puis utilisé par une méthode.",
+   "calcul": 2,
    "code": [
     "class Bizarre:",
     "    def __init__(self, v):",
@@ -1090,6 +1093,7 @@
    "origine": "POO Q22",
    "nom": "[POO] Ce qu'affiche print avec __str__",
    "objectif": "Prévoir l'affichage d'un objet qui contient d'autres objets et a une méthode __str__.",
+   "calcul": 2,
    "code": [
     "class Point:",
     "    def __init__(self, x, y):",

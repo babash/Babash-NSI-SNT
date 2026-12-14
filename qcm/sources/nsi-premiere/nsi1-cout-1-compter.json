@@ -5,8 +5,8 @@
  "niveau": "nsi-premiere",
  "justification_niveau": "le coût d'un algorithme est au programme de première (parcours séquentiel : coût linéaire ; tris : coût quadratique ; dichotomie). Le quiz d'origine était rangé en terminale ; il sert aussi de rappel en terminale.",
  "programme": [
-  "nsi-1re-2019.algorithmique.parcours-sequentiel : Parcours séquentiel d'un tableau (coût linéaire)",
-  "nsi-1re-2019.algorithmique.tris : Tris par insertion, par sélection (coût quadratique)"
+  "nsi-1re-2019.algorithmique.parcours-sequentiel : Parcours séquentiel d'un tableau",
+  "nsi-1re-2019.algorithmique.tris : Tris par insertion, par sélection"
  ],
  "notions": [
   "algo.complexite",
@@ -53,7 +53,7 @@
   "accroche": "Où en es-tu sur le coût d'un algorithme ?",
   "revise": "Ce QCM t'entraîne à compter les opérations d'un programme.",
   "a_la_fin": "Tu vérifies que tu sais écrire un coût et prévoir comment il grandit avec n.",
-  "duree_minutes": 25,
+  "duree_minutes": 30,
   "reponses": "tu cliques sur une seule réponse"
  },
  "enseignant": {
@@ -64,7 +64,7 @@
   ],
   "objectif": "S'entraîner à compter les opérations d'un programme et à prévoir l'évolution de son coût.",
   "moment": "après le cours sur le coût des algorithmes, avant « Coût d'un algorithme 2 » (sert aussi de rappel en terminale) ; à la maison ou en classe, sur téléphone ou ordinateur.",
-  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
   "bareme": "1 point par question, 20 points.",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-cout-1-compter",
   "version": "1.1",
@@ -190,6 +190,7 @@
    "origine": "Complexité Q4",
    "nom": "[Coût] Deux boucles l'une après l'autre",
    "objectif": "Additionner le coût de deux boucles écrites à la suite.",
+   "calcul": 1,
    "enonce": [
     "On compte les affectations `x = 1` et `y = 2`."
    ],
@@ -398,6 +399,7 @@
    "origine": "Complexité Q8",
    "nom": "[Coût] Une affectation dans chaque boucle imbriquée",
    "objectif": "Compter des affectations placées à deux niveaux d'imbrication.",
+   "calcul": 1,
    "code": [
     "for i in range(n):",
     "    x = 1",
@@ -684,6 +686,7 @@
    "origine": "Complexité Q14",
    "nom": "[Coût] Écrire T(n) avec une instruction avant la boucle",
    "objectif": "Écrire le coût exact d'une boucle précédée d'une instruction.",
+   "calcul": 1,
    "enonce": [
     "Une opération élémentaire est faite avant une boucle de n tours. Chaque tour de la boucle contient 3 opérations élémentaires."
    ],
