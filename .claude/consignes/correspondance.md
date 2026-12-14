@@ -22,7 +22,7 @@ Contrôle : `python3 -I .claude/consignes/outils/verifier-consignes.py` vérifie
 
 | Ancienne règle (section, ligne, premiers mots) | Résumé | Détail |
 |---|---|---|
-| § 0, l. 3 : « Ce fichier s'applique à toute session Claude qui travaille… » | `CLAUDE.md` « 2. Deux niveaux de lecture » | `.claude/consignes/detail/socle.md` « Le texte d'avant la refonte » |
+| § en-tête, l. 3 : « Ce fichier s'applique à toute session Claude qui travaille… » | `CLAUDE.md` « 2. Deux niveaux de lecture » | `.claude/consignes/detail/socle.md` « Le texte d'avant la refonte » |
 | § 1, l. 6 : « Site publié par GitHub Pages : https://babash.github.io/Babash-NSI-SNT/ (dépôt public… » | `CLAUDE.md` « 1. Le contexte » | `.claude/consignes/detail/socle.md` « Le texte d'avant la refonte » |
 | § 1, l. 7 : « Le site : une bibliothèque unique de ressources et… » | `CLAUDE.md` « 1. Le contexte » | `.claude/consignes/detail/socle.md` « Le texte d'avant la refonte » |
 | § 1, l. 8 : « Documents du projet à lire avant tout travail (outil… » | `CLAUDE.md` « 2. Deux niveaux de lecture » | `.claude/consignes/detail/socle.md` « Le texte d'avant la refonte » |
