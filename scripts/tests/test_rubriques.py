@@ -136,9 +136,9 @@ def nombres_affiches(nav, base, d, v, verifier_, quoi):
         ctx.close()
 
 
-# Les étiquettes des onglets, comme ETIQUETTES dans assets/site.js (T51b, T85)
+# Les étiquettes des onglets, comme ETIQUETTES dans assets/site.js (T51b, T85, T404 : Quizz)
 ETIQUETTES = [("usages", "en-ligne", "En ligne"), ("usages", "a-imprimer", "À imprimer"), ("usages", "debranche", "Débranché"),
-              ("usages", "compte-ent", "Connexion ENT"), ("types", "cours", "Cours"), ("types", "jeu", "Jeu"),
+              ("usages", "compte-ent", "Connexion ENT"), ("types", "cours", "Cours"), ("types", "quizz", "Quizz"), ("types", "jeu", "Jeu"),
               ("langages", "python", "Python"), ("langages", "sql", "SQL"), ("formats", "notebook", "Notebook"),
               ("usages", "sans-installation", "Rien à installer"),
               ("usages", "pour-aller-plus-loin", "Pour aller plus loin"), ("usages", "a-adapter", "À adapter")]

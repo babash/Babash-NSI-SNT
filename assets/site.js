@@ -271,7 +271,7 @@
      usages (en autonomie, éditeur de code…) restent dans la fiche et dans les filtres de la bibliothèque. */
   var ETIQUETTES = [
     ['usages', 'en-ligne', 'En ligne'], ['usages', 'a-imprimer', 'À imprimer'], ['usages', 'debranche', 'Débranché'],
-    ['usages', 'compte-ent', 'Connexion ENT'], ['types', 'cours', 'Cours'], ['types', 'jeu', 'Jeu'],
+    ['usages', 'compte-ent', 'Connexion ENT'], ['types', 'cours', 'Cours'], ['types', 'quizz', 'Quizz'], ['types', 'jeu', 'Jeu'],
     ['langages', 'python', 'Python'], ['langages', 'sql', 'SQL'], ['formats', 'notebook', 'Notebook'],
     ['usages', 'sans-installation', 'Rien à installer'],
     ['usages', 'pour-aller-plus-loin', 'Pour aller plus loin'], ['usages', 'a-adapter', 'À adapter']
@@ -279,7 +279,8 @@
   /* Décision de l'enseignant du 18/11 (T85) : « Cours » (type), « Notebook » et « Rien à installer » (usage
      « sans-installation ») s'ajoutent. « Notebook » : un des documents montrés a le format « notebook »
      (déduit à la construction de la bibliothèque) ; une activité Capytale dont le document principal est
-     la page de lecture reste un notebook. */
+     la page de lecture reste un notebook. Décision de l'enseignant du 14/12 (T404) : « Quizz » (type) s'affiche
+     sous chaque ressource qui le porte (un cours-quizz a donc « Cours » et « Quizz », en plus de son cadre). */
   function valeursEtiquette(f, champ, formats) {
     if (champ === 'formats') {
       // une fiche modifiée dans l'admin (aperçu) n'a pas encore son format : il se déduit comme à la construction

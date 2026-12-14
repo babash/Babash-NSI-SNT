@@ -147,7 +147,8 @@ d'une notion : `bibliotheque/?cle=terminale:arbres`.
   navigateur, là où il faudrait d'habitude installer un logiciel ; c'est le contraire du prérequis `installation`,
   et une fiche qui porte les deux est refusée par la validation (le script et l'admin).
 - **Étiquettes des onglets** (sous chaque ressource des rubriques) : tirées de la fiche, avec les libellés des
-  anciennes listes : En ligne, À imprimer, Débranché, Connexion ENT, Cours (type), Jeu (type), Python, SQL,
+  anciennes listes : En ligne, À imprimer, Débranché, Connexion ENT, Cours (type), Quizz (type, décision de
+  l'enseignant du 14/12/2026), Jeu (type), Python, SQL,
   Notebook (un document montré au format `notebook`), Rien à installer, Pour aller plus loin, À adapter ;
   l'étiquette de « À la une » est retirée depuis le 25/11/2026. La liste est `ETIQUETTES`, dans `assets/site.js`.
 - **Compétences Pix** (facultatif, ressources de SNT) : `competences_pix`, identifiants de
