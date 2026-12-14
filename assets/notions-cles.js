@@ -130,6 +130,15 @@
     return this;
   };
 
+  /* Le rang d'une notion clé : terminale, puis première, puis SNT, chacune dans l'ordre du programme (filtre de la bibliothèque) */
+  Cles.prototype.rang = function (c) {
+    if (!this._rangs) {
+      var r = this._rangs = {}, i = 0;
+      this.listes.forEach(function (L) { (L.notions_cles || []).forEach(function (k) { r[k.cle] = i++; }); });
+    }
+    return c in this._rangs ? this._rangs[c] : 9999;
+  };
+
   Cles.prototype.liste = function (id) { return this.parListe[id] || null; };
   Cles.prototype.cle = function (c) { return this.parCle[c] || null; };
   Cles.prototype.nombre = function (c) { return (this.membres[c] || []).length; };
@@ -146,10 +155,10 @@
     'td-bac': 'TD type bac', revisions: 'Réviser', controle: 'Contrôle',
     enseignant: 'Pour l\'enseignant·e', ailleurs: 'Ailleurs sur le web'
   };
+  /* L'ordre des séquences de terminale (25/11), le même à chaque niveau (le cours-quizz en tête) ; une étape vide
+     est dite en une ligne par la page, et « TD type bac » vide ne l'est qu'en terminale */
   var ORDRE = {
-    terminale: ['cours-quiz', 'fiches', 'td', 'tp-activites', 'td-bac', 'revisions', 'controle'],
-    premiere: ['cours-quiz', 'fiches', 'td', 'tp-activites', 'revisions', 'controle', 'td-bac'],
-    seconde: ['tp-activites', 'revisions', 'fiches', 'td', 'controle', 'cours-quiz', 'td-bac']
+    terminale: ['cours-quiz', 'fiches', 'td', 'tp-activites', 'td-bac', 'revisions', 'controle']
   };
 
   function aMot(f, liste) {
@@ -315,7 +324,11 @@
     '.nc-etape li:last-child { border-bottom: 0; }',
     '.nc-etape li .titre { font-weight: 700; }',
     '.nc-etape li p { margin: .15rem 0 0; font-size: .92rem; }',
-    '.nc-etape.nc-vide-etape p { margin: 0; font-style: italic; color: var(--td-encre-douce); padding: .4rem .6rem; border: 1px dashed var(--td-trait); }',
+    '.nc-repli { margin: 0 0 1rem; }',
+    '.nc-repli > summary { cursor: pointer; width: max-content; max-width: 100%; padding: .2rem 0; font-weight: 700; }',
+    '.nc-repli[open] > summary { margin-bottom: .5rem; }',
+    '.nc-repli > summary:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 2px; }',
+    '.nc-vides { margin: 0 0 1.1rem; padding: .4rem .6rem; border: 1px dashed var(--td-trait); font-size: .92rem; }',
     '.nc-etape.nc-secondaire > h3 { border-bottom-width: 1px; }',
     '.nc-bac { margin: 0 0 1.3rem; padding: .7rem .8rem; border: var(--td-trait-ep, 2px) solid var(--td-encre); box-shadow: 4px 4px 0 var(--td-neon-3); background: var(--td-fond); }',
     '.nc-bac p { margin: 0 0 .25rem; }',

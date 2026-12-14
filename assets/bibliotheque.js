@@ -24,6 +24,7 @@
   var textes = { etat: 'absent' };
   var PAR_PAGE = 30;
   var NC = null;            // T171 : les notions clés (assets/notions-cles.js), si la page les a
+  var repliOuvert = false;    // T325 : la rangée repliée pendant une recherche, ouverte par l'utilisateur·rice
   var listeMontree = '';      // T171 : la liste de notions clés montrée en tête (terminale, premiere, seconde)
 
   /* T192 : « sans » garde les valeurs exclues de chaque filtre (un « − » à côté de la case : « sans les évaluations ») ;
@@ -138,7 +139,7 @@
       /* T171 : les notions clés, celles des sujets du bac en terminale ; l'arbre complet du thésaurus reste plus bas */
       { id: 'cle', titre: 'Notions clés', ouvert: true, valeurs: function (f) { return NC ? NC.clesDe[f.id] || [] : []; },
         libelle: function (v) { var k = NC && NC.cle(v); return k ? k.court + ' (' + NC.nomNiveau(k.liste.niveau) + ')' : v; },
-        ordre: null, limite: 8 },
+        ordre: function (a, b) { return NC ? NC.rang(a) - NC.rang(b) : 0; }, limite: 8 },
       { id: 'prog', titre: 'Programme officiel', arbre: 'programme', valeurs: function (f) { return derive[f.id].programme; } },
       { id: 'notion', titre: 'Toutes les notions (thésaurus)', arbre: 'notions', valeurs: function (f) { return derive[f.id].notions; },
         aide: 'Les fiches ne sont pas encore classées par notion.' },
@@ -823,7 +824,8 @@
         choisirCle(k);
       });
       var lignes = [el('p', { class: 'nc-carte-titre' }, ['Notion clé : ', a])];
-      var detail = O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, TD type bac, réviser, contrôle.';
+      var detail = O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, '
+        + (k.liste.niveau === 'terminale' ? 'TD type bac, ' : '') + 'réviser, contrôle.';
       lignes.push(el('p', null, detail));
       if (k.bac && k.annales_requete) {
         lignes.push(el('p', null, [lienAnnales(k, O.pluriel(k.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'),
@@ -877,16 +879,23 @@
       groupes[e].sort(function (a, b) { return R.normaliser(a.titre).localeCompare(R.normaliser(b.titre)); });
     });
     var ul = el('ol', { class: 'nc-etapes' });
+    var vides = [];   // T325 : les étapes sans ressource, dites en une ligne (le manque se voit, sans allonger la page)
     NC.ordreEtapes(L.niveau).forEach(function (e) {
       var g = groupes[e] || [];
       var secondaire = e === 'enseignant' || e === 'ailleurs';
-      if (!g.length && (secondaire || e === 'td-bac' && L.niveau !== 'terminale')) return;
-      var li = el('li', { class: 'nc-etape' + (g.length ? '' : ' nc-vide-etape') + (secondaire ? ' nc-secondaire' : '') });
-      li.appendChild(el('h3', null, [NC.ETAPES[e] || e, g.length ? el('span', { class: 'nc-nb' }, ' · ' + g.length) : null]));
-      if (g.length) li.appendChild(el('ul', null, g.map(ligneEtape)));
-      else li.appendChild(el('p', null, 'Pas encore de ressource à cette étape.'));
+      if (!g.length) {
+        if (!secondaire && (e !== 'td-bac' || L.niveau === 'terminale')) vides.push(NC.ETAPES[e] || e);
+        return;
+      }
+      var li = el('li', { class: 'nc-etape' + (secondaire ? ' nc-secondaire' : '') });
+      li.appendChild(el('h3', null, [NC.ETAPES[e] || e, el('span', { class: 'nc-nb' }, ' · ' + g.length)]));
+      li.appendChild(el('ul', null, g.map(ligneEtape)));
       ul.appendChild(li);
     });
+    if (vides.length) {
+      out.appendChild(el('p', { class: 'nc-vides' }, (vides.length > 1 ? 'Pas encore de ressource à ces étapes : ' : 'Pas encore de ressource à cette étape : ')
+        + vides.join(', ') + '.'));
+    }
     out.appendChild(ul);
     return out;
   }
@@ -1049,14 +1058,22 @@
     var liste = selection();
     var main = ui.main;
     O.vider(main);
+    /* T325 : pendant une recherche, la carte de la notion nommée vient d'abord et la rangée se replie
+       (sur téléphone, elle repousserait les résultats d'un écran entier) */
     var rangee = rangeeCles();
+    var carte = carteRecherche();
+    if (rangee && etat.q) {
+      rangee = el('details', { class: 'nc-repli', open: repliOuvert ? true : null }, [
+        el('summary', null, 'Les notions clés par niveau (' + NC.listes.map(function (x) { return NC.nomNiveau(x.niveau); }).join(', ') + ')'), rangee]);
+    }
+    if (rangee && etat.q) rangee.addEventListener('toggle', function () { repliOuvert = rangee.open; });
+    if (carte && etat.q) main.appendChild(carte);
     if (rangee) main.appendChild(rangee);
     main.appendChild(el('h2', { class: 'invisible' }, 'Résultats'));
     main.appendChild(outilsResultats(liste.length));
     var p = puces();
     if (p) main.appendChild(p);
-    var carte = carteRecherche();
-    if (carte) main.appendChild(carte);
+    if (carte && !etat.q) main.appendChild(carte);
     var brut = resultat && resultat.brut;
     if (brut && brut.corrections.length && liste.length) {
       main.appendChild(el('p', { class: 'note' }, brut.corrections.map(function (c) {
