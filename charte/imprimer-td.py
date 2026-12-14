@@ -38,20 +38,28 @@ Le script :
    dans le PDF (pdffonts), et tout ce que l'élève remplit (lignes, cases du code, cases à cocher,
    ronds, cadres) tracé d'un trait plein d'au moins 0,5 pt et de contraste 7:1 au moins ;
 6. signale (« Attention », sans bloquer) une réponse à l'étroit : réponse modèle plus longue que sa place sur
-   papier, à 2,5 mm par caractère écrit à la main (T123e) ;
+   papier, à 2,5 mm par caractère écrit à la main (T123e) ; aussi chaque case d'un code à trous (T265) ;
 7. signale (« Attention : mise en page », sans bloquer, T140) les défauts de page, lus dans le PDF : une question
    dont la consigne et la place pour répondre tombent sur deux pages, un titre (partie, exercice, encadré) orphelin
    en bas de page, une page (sauf la dernière) avec plus d'un tiers de blanc en bas, une dernière page remplie à
    moins d'un tiers. Une ligne de code trop longue pour sa colonne (elle passerait à la ligne) est une erreur (5) ;
 8. mesure le blanc de chaque page (T177, C14 « pleines feuilles A4 » ; T250, C20 « une page dense partout ») avec
    charte/mesurer-blancs.py, sur un PDF de contrôle identique où les lignes, les cases et les cadres à remplir sont
-   grisés (la place pour répondre n'est pas un blanc) : le blanc en bas de chaque page (dernière comprise), la densité
+   grisés (la place pour répondre n'est pas un blanc), ainsi que la boîte des dessins (T261) et les cadres de code, de
+   console ou d'erreur à la largeur de leur contenu (T265 : le blanc à droite de leurs lignes courtes est la forme du
+   code ; un cadre plus large que son contenu n'est pas grisé) : le blanc en bas de chaque page (dernière comprise), la densité
    de chaque page (alerte sous 80 %) et les TROUS à l'intérieur des pages (15 × 13 mm à côté d'un bloc ou sous une
    colonne courte, 8 mm de haut entre deux blocs, 40 mm de large ou 1000 mm² dans un cadre trop large ; seuils et
    calibrage : charte/gabarit-td/LISEZMOI.md, « Nouveautés du 02/12 ») ; « Attention : blanc » pour chacun, avec la
    page, la position et ce qui le borde, et pour un nombre de pages différent de data-pages-cible="N" (sur <main>) ;
    « Remarque » pour un petit blanc dans un cadre un peu plus large que son contenu. Une ligne « blancs : » résume
    chaque feuille.
+   Avec --cadres-non-occupes (T268, pour un essai seulement) : les cadres de code à leur largeur ne sont pas grisés
+   (charte/essais/essai-cadre-occupe.py chiffre ainsi la règle).
+   Avec --image DOSSIER (T261) : chaque page de la feuille, les trous surlignés en rouge et numérotés comme les
+   alertes (les mêmes mesures que la ligne « blancs : », faites sur le PDF de contrôle ; mesurer-blancs.py --image,
+   lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 0 à 5
+   points de densité de moins, mesuré le 3/12 sur la feuille 3 des arbres).
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util
@@ -298,6 +306,11 @@ def main():
     dossier = sys.argv[sys.argv.index('--polices') + 1] if '--polices' in sys.argv else None
     if dossier in args:
         args.remove(dossier)
+    global IMAGE
+    if '--image' in sys.argv:
+        IMAGE = sys.argv[sys.argv.index('--image') + 1]
+        if IMAGE in args:
+            args.remove(IMAGE)
     if len(args) < 2 or not args[-1].endswith('.pdf'):
         sys.exit(__doc__)
     urls, sortie = args[:-1], args[-1]
@@ -331,14 +344,14 @@ def main():
 
 # T123e : les réponses à l'étroit sur papier. Pour chaque « courte » et chaque « libre » à data-lignes="1" imprimées :
 # la place pour écrire (case d'un tableau de questions, moins l'étiquette si elle est sur la ligne ; rangée ; ligne
-# pleine) et la réponse modèle (variante acceptée la plus longue ; pour une « libre », sa jumelle d'écran ou sa
+# pleine) et la réponse modèle (la première réponse permise, T261 ; pour une « libre », sa jumelle d'écran ou sa
 # correction), à 2,5 mm par caractère écrit à la main. Le moteur règle les tableaux et les rangées ; une ligne
 # pleine trop courte se règle dans la page (data-lignes="2" sur une « libre »).
 ETROIT = r"""async () => {
   const doc = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
   const mm = px => Math.round(px * 25.4 / 96 * 10) / 10, norm = s => (s || '').replace(/\s+/g, ' ').trim();
   const vis = e => !!(e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
-  const longue = s => (s || '').split('|').map(x => x.trim()).reduce((a, b) => b.length > a.length ? b : a, '');
+  const longue = s => (s || '').split('|')[0].trim();      // la première réponse permise (T261)
   function modele(so) {
     if (!so) return '';
     if (so.dataset.type === 'courte') return longue(so.dataset.reponse);
@@ -380,6 +393,14 @@ ETROIT = r"""async () => {
     const nl = +(ch.dataset.lignesPapier || 1);
     out.push({ id: s.id, num: norm(t ? t.textContent : ''), ou: s.closest('.td-grille-reponses') ? 'case de grille' : s.classList.contains('td-courte-ligne') ? 'rangée' : (nl > 1 ? nl + ' lignes' : 'ligne pleine'), place: mm(ch.getBoundingClientRect().width * nl), modele: modele(doc.getElementById(s.id)) });
   });
+  // T265 : chaque case d'un code à trous (la place : la largeur de la case imprimée ; la réponse modèle : la première
+  // réponse permise de la case)
+  document.querySelectorAll('[data-td]').forEach(m => (m.tdFeuille ? m.tdFeuille.questions : []).forEach(q => (q.trous || []).forEach((t, i) => {
+    if (!vis(t.input) || q.support === 'ecran') return;
+    const cs = getComputedStyle(t.input);
+    out.push({ id: q.id, num: String(q.numPapier || q.rang), ou: 'case ' + (i + 1) + ' du code à trous',
+      place: mm(t.input.getBoundingClientRect().width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)), modele: (t.rep[0] || '').trim() });
+  })));
   return out.filter(x => x.modele.length * 2.5 > x.place);
 }"""
 
@@ -397,6 +418,23 @@ REPERES_POSER = r"""() => {
   // (:not(#td-mep-x) : la plus forte spécificité, devant les règles d'impression en !important)
   st.textContent += ' :is(textarea, input.td-champ, .td-trou, .td-editeur, td.td-vide, .td-cadre, .td-depart-papier):not(#td-mep-x)'
     + ' { background: #999 !important; }';
+  // T261 : la boîte d'un dessin (svg) est grisée aussi : le blanc entre ses cases ou ses branches n'est pas un trou, même
+  // pour un dessin tout en traits droits (arbre de dossiers à cases rectangulaires), que mesurer-blancs.py seul ne
+  // reconnaît pas ; le blanc AUTOUR du dessin (une figure étroite dans une colonne large) reste un trou
+  st.textContent += ' .td :is(.td-schema, .td-q, .td-col, .td-encadre, .td-automatismes, p) svg:not(.td-qr svg):not(#td-mep-x) { background: #ddd !important; }';
+  // T265 : un cadre de code, de console ou d'erreur À LA LARGEUR DE SON CONTENU (sa plus longue ligne le remplit, à 3 mm
+  // près) est grisé lui aussi : le blanc à droite de ses lignes courtes est la forme du code, comme la fin des lignes d'un
+  // paragraphe, pas un trou qu'une mise en page pourrait remplir. Un cadre plus large que son contenu (un code court
+  // dans un cadre pleine largeur) n'est pas grisé : son blanc reste mesuré (data-largeur-papier="contenu" le resserre).
+  st.textContent += ' pre[data-td-mep-plein]:not(#td-mep-x) { background: #ddd !important; }';
+  document.querySelectorAll('.td pre:is(.td-code, .td-console, .td-erreur)').forEach(p => {
+    if (!vis(p) || p.closest('.td-correction, .td-aide, .td-retour-zone')) return;
+    const avant = p.getBoundingClientRect().width, w0 = p.style.width, m0 = p.style.maxWidth;
+    p.style.width = 'max-content'; p.style.maxWidth = 'none';
+    const nat = p.getBoundingClientRect().width;
+    p.style.width = w0; p.style.maxWidth = m0;
+    if (avant - nat <= 3 * 96 / 25.4) p.setAttribute('data-td-mep-plein', '');
+  });
   document.head.appendChild(st);
   let k = 0; const liste = [];
   const libre = e => getComputedStyle(e, '::after').content === 'none';
@@ -430,8 +468,12 @@ REPERES_POSER = r"""() => {
   return out;
 }"""
 REPERES_RETIRER = r"""() => { document.querySelectorAll('[data-td-mep]').forEach(e => e.removeAttribute('data-td-mep'));
+  document.querySelectorAll('[data-td-mep-plein]').forEach(e => e.removeAttribute('data-td-mep-plein'));
   document.querySelectorAll('[data-td-mep-pos]').forEach(e => { e.style.removeProperty('position'); e.removeAttribute('data-td-mep-pos'); });
   const st = document.getElementById('td-mep-style'); if (st) st.remove(); }"""
+
+
+IMAGE = None      # --image DOSSIER (T261) : les images des trous, écrites à partir du PDF de contrôle
 
 
 def pages_des_reperes(pdf):
@@ -450,13 +492,20 @@ def defauts_de_page(p, sortie, pages, cible=None):
     """Les défauts de page (T140), en « Attention » : question coupée de sa réponse, titre orphelin, page presque
     vide, grand blanc en bas d'une page. Le PDF de repères est fait à côté, puis effacé."""
     att = []
-    info = p.evaluate(REPERES_POSER)
+    # --cadres-non-occupes (T268, essai seulement : charte/essais/essai-cadre-occupe.py) : le cadre de code à sa largeur
+    # n'est pas grisé, pour chiffrer la règle « un cadre de code à sa largeur compte comme occupé »
+    info = p.evaluate(REPERES_POSER.replace("pre[data-td-mep-plein]:not(#td-mep-x) { background: #ddd !important; }", "")
+                      if '--cadres-non-occupes' in sys.argv else REPERES_POSER)
     tmp = sortie[:-4] + '.reperes.pdf'
     mesures = []
     try:
         p.pdf(path=tmp, format='A4', print_background=True, prefer_css_page_size=True)
         pg = pages_des_reperes(tmp)
         mesures = blancs.mesurer(tmp)
+        if IMAGE:
+            # T261 : les images des trous, mesurés sur ce PDF de contrôle, surlignés sur la feuille elle-même
+            blancs.surligner(sortie, mesures, IMAGE)
+            print(f'  images des trous : {IMAGE}/')
     finally:
         p.evaluate(REPERES_RETIRER)
         if os.path.exists(tmp):
@@ -567,6 +616,7 @@ def controler(b, url, sortie, html=None, analyser=True):
                   f"environ {len(x['modele']) * 2.5:.0f} mm à la main, pour {x['place']} mm"
                   + (' : data-lignes="2"' if x['ou'] == 'ligne pleine' else ' : data-lignes plus grand' if x['ou'].endswith('lignes')
                      else ' : moins de colonnes dans la grille (data-colonnes), ou une variante acceptée plus courte' if x['ou'] == 'case de grille'
+                     else ' : data-largeur (en caractères) plus grand sur la question, ou une réponse plus courte' if 'code à trous' in x['ou']
                      else ' : à signaler au Designer (le moteur doit la régler)'))
         # un texte caché rendu sur papier (une règle d'impression qui l'affiche) : la fuite elle-même, sans lire le PDF
         rendus = p.evaluate("""() => [...document.querySelectorAll('.td-aide, .td-correction, .td-retour, pre.td-attendu, .td-retour-zone, .td-explication')]

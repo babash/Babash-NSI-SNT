@@ -25,6 +25,37 @@
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js';   // Python 3.13
   var DELAI_PYTHON = 6000;                // au-delà : boucle infinie probable
 
+  /* La marque des questions bonus (T268, choix de l'enseignant du 7/12 : le coffre ; ★ ne marque que « À retenir »,
+     et plus de « ★ bonus » en toutes lettres). UN réglage : SYMBOLE_BONUS, le nom d'un dessin de SYMBOLES_BONUS (les
+     deux autres dessins proposés, le cadeau et la pastille « + », sont dans l'historique : commit 9f0dd21). Le moteur
+     pose ce dessin partout : à côté du numéro d'une question bonus (titre, tableau sur papier, corrigé compact), dans
+     le titre « Pour aller plus loin », dans la pastille « bonus » à l'écran et dans la légende (span.td-legende-bonus,
+     ou « Question marquée ★ » déjà écrit).
+     Un petit SVG au trait, de la couleur du texte (aucune police, aucun emoji : le PDF ne le remplace jamais). */
+  var SYMBOLE_BONUS = 'coffre';
+  var SYMBOLES_BONUS = {
+    // un coffre au trait : couvercle bombé, deux ferrures, le fermoir plein
+    coffre: '<path d="M1.6 8h12.8v6H1.6z"/><path d="M1.6 8V6.6C1.6 4.6 3 3 5 3h6c2 0 3.4 1.6 3.4 3.6V8"/>' +
+      '<path d="M4.4 3.4V14M11.6 3.4V14"/><path d="M7 6.8h2v2.8H7z" fill="currentColor"/>'
+  };
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  // dit : le symbole tient lieu d'un mot dans une phrase (légende, « 1 bonus [coffre] ») : un lecteur d'écran lit
+  // « coffre » (T331) ; sinon, à côté du mot « bonus » ou d'un numéro déjà annoncé, il est caché aux lecteurs d'écran
+  function symboleBonus(cls, dit) {
+    var s = document.createElementNS(SVG_NS, 'svg');
+    s.setAttribute('class', 'td-symbole-bonus' + (cls ? ' ' + cls : ''));
+    s.setAttribute('viewBox', '0 0 16 16');
+    if (dit) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', SYMBOLE_BONUS); }
+    else s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    s.setAttribute('data-symbole', SYMBOLE_BONUS);
+    s.innerHTML = SYMBOLES_BONUS[SYMBOLE_BONUS] || SYMBOLES_BONUS.coffre;
+    return s;
+  }
+  // la légende, posée par le moteur : « Question marquée [symbole] : en plus, pour aller plus loin. » (espaces insécables
+  // autour du symbole : il ne commence ni ne finit jamais une ligne seul)
+  var LEGENDE_BONUS = ['Question marquée' + String.fromCharCode(0xA0), String.fromCharCode(0xA0) + ': en plus, pour aller plus loin.'];
+
   /* ── Petits outils ─────────────────────────── */
 
   function el(tag, attrs, enfants) {
@@ -185,6 +216,31 @@
     }
     out.push(l.slice(debut));
     return out;
+  }
+  // la largeur de chaque case d'un code à trous, en caractères (T123b, T123c ; sortie de monter_trous en T261 pour servir
+  // aussi à la largeur du cadre sur papier, comme verifier-td.py, largeurs_trous) : commune à toutes les cases de la
+  // question (data-largeur de la question ou de la page ; sinon la plus longue réponse, arrondie au palier supérieur :
+  // 6, 10, 16, 24, 32, 48) ; une ligne qui a plusieurs cases doit tenir sur la page (80 caractères, numéros compris) :
+  // la largeur commune est réduite s'il le faut, sans descendre sous la plus longue réponse de cette ligne ; une ligne
+  // trop chargée : chaque case garde sa propre largeur (comme avant le 21/11). Renvoie la fonction case -> largeur.
+  function reglageLargeurTrous(s) {
+    return parseInt((s.closest('[data-largeur]') || { getAttribute: function () { return ''; } }).getAttribute('data-largeur'), 10);
+  }
+  function largeurTrous(lignes, reglee) {
+    var longueur = 0;
+    lignes.forEach(function (l) { decouperTrous(l).forEach(function (m, k) { if (k % 2) alternatives(m).forEach(function (r) { longueur = Math.max(longueur, r.trim().length); }); }); });
+    var largeurCommune = reglee > 0 ? reglee : [6, 10, 16, 24, 32, 48].filter(function (x) { return x >= longueur; })[0] || longueur;
+    var parTrou = false;
+    if (!(reglee > 0)) lignes.forEach(function (l) {
+      var m = decouperTrous(l), n = (m.length - 1) / 2;
+      if (!n) return;
+      var texte = m.filter(function (_, k) { return k % 2 === 0; }).join('').length;
+      var propre = Math.max.apply(null, m.filter(function (_, k) { return k % 2; }).map(function (x) { return Math.max.apply(null, alternatives(x).map(function (r) { return r.trim().length; })); }));
+      var place = Math.floor((72 - texte) / n) - 4;
+      if (place < largeurCommune) largeurCommune = Math.max(place, propre, 4);
+      if (texte + n * (largeurCommune + 5) > 76) parTrou = true;
+    });
+    return function (m) { return parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) + 2 : largeurCommune + 2; };
   }
   // code à trous (T123c) : des commentaires alignés en fin de ligne restent alignés malgré les cases.
   // Un groupe = des lignes avec un commentaire précédé de 2 espaces au moins, qui se suivent ou dont le commentaire
@@ -628,7 +684,9 @@
   // console compacte : une ligne de sortie par ligne de texte
   function console_(texte, classe) {
     var lignes = String(texte).replace(/\s+$/, '').split('\n');
-    return el('pre', { class: 'td-console ' + (classe || ''), html: lignes.map(function (l) { return '<span class="td-l">' + (esc(l) || ' ') + '</span>'; }).join('') });
+    var c = el('pre', { class: 'td-console ' + (classe || ''), html: lignes.map(function (l) { return '<span class="td-l">' + (esc(l) || ' ') + '</span>'; }).join('') });
+    c.tdSource = lignes.join('\n');      // le texte, pour la largeur sur papier (T261)
+    return c;
   }
 
   /* ── Python à la demande, dans un Worker (on peut l'arrêter) ── */
@@ -1038,7 +1096,9 @@
     var titre = el(s.closest('.td-exercice') ? 'h4' : 'h3', { class: 'td-q-titre', id: idTitre }, [
       num,
       this.type === 'libre' && this.support !== 'papier' ? el('span', { class: 'td-q-bonus td-ecran-seul', text: 'non corrigée en ligne' }) : null,
-      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus', text: '★ bonus' }) : null,
+      // une question bonus du tronc : à l'écran, la pastille « [symbole] bonus » ; sur papier, le symbole seul, à côté du
+      // numéro (T268 ; la légende de la feuille le dit)
+      this.bonus && !this.loin ? el('span', { class: 'td-q-bonus td-q-marque-bonus' }, [symboleBonus(), el('span', { class: 'td-q-bonus-mot', text: 'bonus' })]) : null,
       // après un exemple résolu (encadré « Exemple » juste avant, ou à côté) : « À ton tour » (T140, goût G5)
       s.hasAttribute('data-a-ton-tour') ? el('span', { class: 'td-q-tour', text: 'À ton tour' }) : null,
       el('span', { class: 'td-q-etat', 'aria-hidden': 'true' })
@@ -1142,6 +1202,7 @@
   // ce qui en dit plus que « juste ou faux » (une explication, une case marquée, la sortie attendue) : gardé pour le clic
   // sur « Voir la correction » (goût G8) ; tout de suite avec data-retours="aussitot", ou si la correction est déjà vue
   Question.prototype.plusTard = function (noeud) {
+    espacesSignes(noeud);
     if (this.aussitot || this.etat.vu) { this.retour.appendChild(noeud); return; }
     (this.differes = this.differes || []).push(noeud);
     this.majBoutons();
@@ -1160,7 +1221,7 @@
   Question.prototype.dire = function (html, genre) {
     this.retour.className = 'td-retour-zone ' + (genre || '');
     this.retour.innerHTML = '';
-    if (html) this.retour.appendChild(el('p', { html: html }));
+    if (html) this.retour.appendChild(espacesSignes(el('p', { html: html })));
   };
   Question.prototype.conclure = function (juste, cible) {
     this.etat.essais++;
@@ -1217,6 +1278,9 @@
     // une réponse rédigée d'une ligne (libre, data-lignes="1") tient aussi sur une rangée (T123d)
     var uneLigne = this.type === 'libre' && (this.s.getAttribute('data-lignes') || '').trim() === '1';
     if ((this.type !== 'courte' && !uneLigne) || this.s.classList.contains('td-cote')) return false;
+    // data-largeur-papier="pleine" (T265) : sur papier, la ligne d'écriture sous la consigne, sur toute la largeur de sa
+    // colonne (ni rangée, ni tableau « N° | Consigne | Réponse »), quelle que soit la longueur de la réponse modèle
+    if (this.s.getAttribute('data-largeur-papier') === 'pleine') return false;
     var consignes = 0, ok = true;
     Array.prototype.forEach.call(this.s.children, function (c) {
       if (c.matches('script, [data-support="ecran"], .td-plus-loin:not([data-support="papier"])')) return;
@@ -1303,12 +1367,18 @@
     if (!u && !a) return false;
     var t = normTexte(v), liste = alternatives(this.s.getAttribute('data-reponse')), mode = this.mode;
     var debuts = a ? alternatives(a).map(normTexte).filter(Boolean) : [], fins = u ? alternatives(u).map(normTexte).filter(Boolean) : [];
+    // T326 : l'élision devant la valeur (« l'enfant droit d'Ibrahim » pour « l'enfant droit de ») : un début qui finit
+    // par « de », « le », « la » ou « que » est aussi essayé élidé (« d' », « l' », « qu' »), collé à la valeur
+    debuts.slice().forEach(function (d) {
+      var m = d.match(/(^|\s)(de|le|la|que)$/);
+      if (m) debuts.push(d.slice(0, d.length - m[2].length) + (m[2] === 'que' ? 'qu' : m[2].charAt(0)) + "'");
+    });
     var essais = [t, t.replace(ARTICLE, '')];
     essais.slice().forEach(function (x) {
       debuts.forEach(function (d) {
         if (x.indexOf(d) !== 0) return;
         var reste = x.slice(d.length);
-        if (reste && !/^[\s=:]/.test(reste)) return;            // « h » n'est pas le début de « hauteur3 »
+        if (reste && d.slice(-1) !== "'" && !/^[\s=:]/.test(reste)) return;   // « h » n'est pas le début de « hauteur3 »
         essais.push(reste.replace(/^\s*(?:=|:|est de|est|vaut|egale?)?\s*/, '').trim());
       });
     });
@@ -1346,24 +1416,8 @@
     var lang = langue(pre);
     // largeur commune à toutes les cases de la question (elle ne trahit pas la réponse) : data-largeur (en caractères)
     // sur la question ou la page ; sinon la plus longue réponse, arrondie au palier supérieur (6, 10, 16, 24, 32, 48)
-    var reglee = parseInt((this.s.closest('[data-largeur]') || { getAttribute: function () { return ''; } }).getAttribute('data-largeur'), 10);
-    var plusLongue = 0;
-    lignes.forEach(function (l) { decouperTrous(l).forEach(function (m, k) { if (k % 2) alternatives(m).forEach(function (r) { plusLongue = Math.max(plusLongue, r.trim().length); }); }); });
-    var largeurCommune = reglee > 0 ? reglee : [6, 10, 16, 24, 32, 48].filter(function (x) { return x >= plusLongue; })[0] || plusLongue;
-    // une ligne qui a plusieurs cases doit tenir sur la page (80 caractères, numéros compris) : la largeur commune
-    // est réduite s'il le faut, sans descendre sous la plus longue réponse de cette ligne
-    var parTrou = false;      // ligne trop chargée : chaque case garde sa propre largeur (comme avant le 21/11)
-    if (!(reglee > 0)) lignes.forEach(function (l) {
-      var m = decouperTrous(l), n = (m.length - 1) / 2;
-      if (!n) return;
-      var texte = m.filter(function (_, k) { return k % 2 === 0; }).join('').length;
-      var propre = Math.max.apply(null, m.filter(function (_, k) { return k % 2; }).map(function (x) { return Math.max.apply(null, alternatives(x).map(function (r) { return r.trim().length; })); }));
-      var place = Math.floor((72 - texte) / n) - 4;
-      if (place < largeurCommune) largeurCommune = Math.max(place, propre, 4);
-      if (texte + n * (largeurCommune + 5) > 76) parTrou = true;
-    });
+    var largeurDe = largeurTrous(lignes, reglageLargeurTrous(this.s));
     pre.innerHTML = '';
-    function largeurDe(m) { return parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) + 2 : largeurCommune + 2; }
     var alignes = lang === 'python' ? commentairesAlignes(lignes, largeurDe) : {};
     lignes.forEach(function (l, n) {
       var span = el('span', { class: 'td-l' });
@@ -1397,6 +1451,11 @@
             'aria-label': 'Case ' + (num + 1) + ', ligne ' + (n + 1)
           });
           input.style.width = (largeur + 1) + 'ch';
+          // T268 (C22) : data-trous-papier="reponse" (sur la question, son code ou la page) : sur papier, chaque case a sa
+          // propre largeur, la place de sa réponse modèle (la première permise) écrite à la main, à 2,5 mm par caractère,
+          // plus 2 mm (12 mm au moins) ; à l'écran, la largeur commune ne change pas (elle ne trahit pas la réponse)
+          if ((q.s.closest('[data-trous-papier]') || { getAttribute: function () { return ''; } }).getAttribute('data-trous-papier') === 'reponse')
+            input.style.setProperty('--td-trou-papier', trouPapierMm(m) + 'mm');
           input.value = (q.etat.valeur || [])[num] || '';
           input.addEventListener('input', function () { q.etat.valeur = q.trous.map(function (t) { return t.input.value; }); q.enregistrer(); });
           input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.verifier(); } });
@@ -1411,7 +1470,7 @@
     // largeur du code sur papier (chaque case compte pour sa largeur) : code étroit = réponse à côté
     commentairesAuDessus(pre);
     structurerLignes(pre, texte);
-    this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array((parTrou ? Math.max.apply(null, alternatives(m).map(function (r) { return r.length; })) : largeurCommune) + 6).join('x') : m; }).join(''); }).join('\n');
+    this.sourceTrous = lignes.map(function (l) { return decouperTrous(l).map(function (m, k) { return k % 2 ? new Array(largeurDe(m) + 4).join('x') : m; }).join(''); }).join('\n');
     this.mettreDeCote();
   };
   /* cases liées (T140b, Critique T150 ; retour du Gardien 45). Dans une question à trous qui donne sa sortie attendue
@@ -1813,6 +1872,15 @@
   Feuille.prototype.monter = function () {
     var f = this;
     this.r.classList.add('td-pret');
+    // T268 (C22) : une consigne qui change sur papier, sans écrire deux span : data-consigne-papier="…" (du texte) sur
+    // p.td-consigne. Le moteur en fait les deux span habituels (td-ecran-seul : la consigne écrite ; td-papier-seul : le
+    // texte de l'attribut), avant de lire les questions : les tableaux de questions et les outils les voient comme écrits.
+    this.r.querySelectorAll('p.td-consigne[data-consigne-papier]').forEach(function (c) {
+      var ecran = el('span', { class: 'td-ecran-seul' });
+      while (c.firstChild) ecran.appendChild(c.firstChild);
+      c.appendChild(ecran);
+      c.appendChild(el('span', { class: 'td-papier-seul', text: c.getAttribute('data-consigne-papier') }));
+    });
     // titre long : réduction mesurée (26 caractères tiennent à la taille normale, 31 à la taille réduite)
     var h1 = this.r.querySelector('.td-bandeau h1');
     if (h1) { var lg = h1.textContent.replace(/\s+/g, ' ').trim().length; if (lg > 31) h1.classList.add('td-titre-tres-long'); else if (lg > 26) h1.classList.add('td-titre-long'); }
@@ -1832,6 +1900,7 @@
       return q;
     });
     this.auteurs();
+    this.largeursContenu();
     // la réponse modèle de chaque question, lue avant le montage (T123e : la place sur papier)
     this.questions.forEach(function (q) { try { q.modele = q.lireModele(); } catch (e) { q.modele = null; } });
     this.questions.forEach(function (q) {
@@ -1840,6 +1909,7 @@
     this.questions.forEach(function (q) { if (q.courteSimple()) q.s.classList.add('td-courte-ligne'); });
     this.tableauxARemplir();
     this.allerPlusLoin();
+    this.legendesBonus();
     this.automatismesFigure();
     this.miseEnPage();
     this.automatismes();
@@ -1848,28 +1918,87 @@
     // le code affiché hors des questions (mémo, exemples)
     this.r.querySelectorAll('pre.td-code:not(.td-code-pret)').forEach(function (p) { afficherCode(p); });
     this.r.querySelectorAll('pre.td-erreur:not(.td-code-pret)').forEach(function (p) { p.parentNode.replaceChild(blocErreur(p.textContent.replace(/^\n/, '')), p); });
-    this.r.querySelectorAll('pre.td-sortie-exemple').forEach(function (p) { p.parentNode.replaceChild(console_(p.textContent.replace(/^\n/, '')), p); });
+    this.r.querySelectorAll('pre.td-sortie-exemple').forEach(function (p) {
+      var c = console_(p.textContent.replace(/^\n/, ''));
+      if (p.hasAttribute('data-largeur-papier')) c.setAttribute('data-largeur-papier', p.getAttribute('data-largeur-papier'));   // T261
+      p.parentNode.replaceChild(c, p);
+    });
+    this.espacesInsecables();
     this.monterBarre();
     this.maj(false);
     this.ajusterCodes();
   };
-  // sur un écran large (769 px et plus), un code qui ne dépasse que de quelques pixels (8 % au plus) est un peu réduit
-  // au lieu de défiler (T123c) ; un code bien plus large, ou sur téléphone, garde son défilement. Papier inchangé.
+  /* T261 : « ? », « ! », « : », « ; » et « » » jamais seuls en début de ligne, « « » jamais seul en fin de ligne (67 pages
+     avaient « ? » seul à la ligne à 320 px). L'espace ordinaire qui les sépare du mot devient une espace insécable
+     (U+00A0), posée à l'affichage, dans le texte de la feuille (consignes, paragraphes, tableaux, encadrés, corrections),
+     jamais dans le code (pre, code, kbd, samp), les champs ni les dessins. Pas d'espace FINE insécable (U+202F) : la
+     police Atkinson Hyperlegible ne l'a pas, le PDF passerait à une police de remplacement ; l'espace insécable a la
+     largeur d'une espace ordinaire, la mise en page ne bouge donc que là où la ligne se coupait devant le signe. Une
+     page n'a rien à écrire. Pour un mot à trait d'union (« ci-contre ») : <span class="td-insecable">ci-contre</span>
+     (le trait d'union insécable U+2011 n'est pas non plus dans la police). */
+  var INSECABLE = String.fromCharCode(0xA0);
+  // T326 : aussi dans ce que le moteur écrit plus tard (retour d'une option data-retour, message de la zone de retour),
+  // par espacesSignes(noeud) dans plusTard et dire : à l'écran comme sur papier.
+  Feuille.prototype.espacesInsecables = function () { espacesSignes(this.r); };
+  function espacesSignes(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, kbd, samp, textarea, script, style, svg, .td-code, .td-mono') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [];
+    while (w.nextNode()) if (/[ \t\n\r]+[?!:;»]|«[ \t\n\r]+/.test(w.currentNode.nodeValue)) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      n.nodeValue = n.nodeValue.replace(/[ \t\n\r]+([?!:;»])/g, INSECABLE + '$1').replace(/«[ \t\n\r]+/g, '«' + INSECABLE);
+    });
+    return racine;
+  }
+  // Un code trop large pour son cadre, sur un écran de 769 px et plus (T268, décision de l'enseignant du 7/12 : « couper
+  // la ligne, mais éviter au maximum » ; plus aucun débord hors du cadre) : le moteur essaie, dans l'ordre,
+  //   1. toute la largeur du cadre (classe td-serre) : la marge des numéros resserrée (2,6 em → 1,75 em, assez pour deux
+  //      chiffres), presque plus de blanc à droite, et, pour un code posé dans une question ou un encadré (hors colonnes),
+  //      ses marges intérieures de gauche et de droite (jusqu'à 3 px du bord : le code reste dans le cadre) ;
+  //   2. une police plus petite (classe td-ajuste), jamais sous CODE_MIN_PX = 10 pt (13,33 px), la taille minimale de la
+  //      charte (« 10 pt au moins ») ; à 1440 px, le code passe de 15,2 px à 13,33 px au plus (12 % de moins) ;
+  //   3. sinon, la ligne passe à la suite, avec « → » (comme avant), à la taille normale et cadre resserré.
+  // Un téléphone (moins de 769 px) garde sa règle : la ligne passe à la suite. Le papier a ses propres règles.
+  // tester-moteur.py --lignes-coupees relève, page par page, les lignes qui passent encore à la suite à 1440 et 1000 px.
+  var CODE_MIN_PX = 40 / 3;               // 10 pt
   Feuille.prototype.ajusterCodes = function () {
     var r = this.r, minuterie = null;
+    function deborde(p) {
+      p.classList.add('td-mesure');
+      var w = p.clientWidth, sw = p.scrollWidth;
+      p.classList.remove('td-mesure');
+      return { w: w, sw: sw, trop: sw > w + 0.5 };
+    }
     function ajuster() {
       r.querySelectorAll('pre.td-code, pre.td-erreur').forEach(function (p) {
-        p.classList.remove('td-ajuste'); p.style.removeProperty('--td-reduc');
+        p.classList.remove('td-ajuste', 'td-serre'); p.style.removeProperty('--td-reduc');
+        p.style.removeProperty('--td-serre-g'); p.style.removeProperty('--td-serre-d');
         if (!p.getClientRects().length || window.innerWidth < 769) return;     // téléphone : la ligne passe à la ligne
-        // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne) : un code qui ne
-        // dépasse que de 8 % au plus est un peu réduit plutôt que coupé
-        p.classList.add('td-mesure');
-        var w = p.clientWidth, sw = p.scrollWidth;
-        p.classList.remove('td-mesure');
-        if (sw > w + 0.5 && sw - w <= 0.08 * w) {
-          p.style.setProperty('--td-reduc', String(Math.floor((w - 2) / sw * 1000) / 1000));
-          p.classList.add('td-ajuste');
+        // mesuré sans retour à la ligne (T177 : à l'écran, une ligne trop longue passe à la ligne)
+        var m = deborde(p);
+        if (!m.trop) return;
+        // 1. toute la largeur du cadre (pas pour plus de 99 lignes : trois chiffres de numéro)
+        if (p.querySelectorAll('.td-num').length < 100) {
+          p.classList.add('td-serre');
+          var cadre = p.parentElement.closest('.td-q, .td-encadre');
+          if (cadre && !p.parentElement.closest('.td-col, .td-colonnes, .td-grille-reponses, .td-options')) {
+            var rc = cadre.getBoundingClientRect(), rp = p.getBoundingClientRect(), sc = getComputedStyle(cadre);
+            var g = rp.left - rc.left - parseFloat(sc.borderLeftWidth) - 3, d = rc.right - parseFloat(sc.borderRightWidth) - 3 - rp.right;
+            // seulement la marge intérieure du cadre (24 px au plus) : un code plus étroit que sa question ne bouge pas
+            if (g > 0 && g <= 24) p.style.setProperty('--td-serre-g', g + 'px');
+            if (d > 0 && d <= 24) p.style.setProperty('--td-serre-d', d + 'px');
+          }
+          m = deborde(p); if (!m.trop) return;
         }
+        // 2. une police plus petite, jusqu'à 10 pt
+        var px = parseFloat(getComputedStyle(p).fontSize), f = Math.floor((m.w - 2) / m.sw * 1000) / 1000;
+        if (f * px >= CODE_MIN_PX - 0.01) {
+          p.style.setProperty('--td-reduc', String(f));
+          p.classList.add('td-ajuste');
+          // les marges en em rétrécissent avec la police : une dernière vérification
+          if (deborde(p).trop) { p.style.setProperty('--td-reduc', String(Math.max(CODE_MIN_PX / px, f - 0.01))); }
+        }
+        // 3. sinon : la ligne passe à la suite, avec « → »
       });
       // une case et le mot qui la touche : gardés ensemble seulement s'ils tiennent sur une rangée (sinon, coupure entre eux)
       r.querySelectorAll('pre.td-code .td-colle').forEach(function (c) { c.classList.remove('td-colle-tient'); });
@@ -1879,6 +2008,30 @@
         c.classList.add('td-colle-tient');
         var st = getComputedStyle(l), droite = l.getBoundingClientRect().right - parseFloat(st.paddingRight) - parseFloat(st.borderRightWidth);
         if (c.getBoundingClientRect().right > droite + 1) c.classList.remove('td-colle-tient');
+      });
+      // T326 : sur téléphone (moins de 769 px), une ligne figée (alignée sur une autre) qui porte une case passe à la
+      // suite (td-fige-suite : Golden Sac, questions 12 et 13, cases « poids » et « place » hors du cadre à 320 px),
+      // sauf si sa première rangée resterait vide (son début ne tient pas après le retrait d'alignement) : elle défile
+      // alors dans son cadre, comme avant. Un cadre qui défile encore porte une ombre à droite (td-defile) : l'indice
+      // qu'il y a plus loin.
+      r.querySelectorAll('pre.td-code .td-l.td-fige-suite').forEach(function (l) { l.classList.remove('td-fige-suite'); });
+      r.querySelectorAll('pre.td-defile').forEach(function (p) { p.classList.remove('td-defile'); });
+      if (window.innerWidth >= 769) return;
+      r.querySelectorAll('pre.td-code:not(.td-aligne) .td-l.td-l-fige').forEach(function (l) {
+        if (!l.querySelector('.td-trou') || !l.getClientRects().length) return;
+        l.classList.add('td-fige-suite');
+        var c = l.querySelector('.td-c'); if (!c) return;
+        var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: function (n) {
+          return n.nodeType === 1 ? (n.matches('input') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : (/\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT);
+        } }), n = w.nextNode(), premier;
+        if (!n) return;
+        if (n.nodeType === 1) premier = n.getBoundingClientRect();
+        else { var i = n.nodeValue.search(/\S/), rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); premier = rg.getBoundingClientRect(); }
+        var lh = parseFloat(getComputedStyle(l.closest('pre')).lineHeight) || 20;
+        if (premier.top - l.getBoundingClientRect().top > lh * 0.6) l.classList.remove('td-fige-suite');
+      });
+      r.querySelectorAll('pre.td-code, pre.td-erreur, pre.td-console').forEach(function (p) {
+        if (p.getClientRects().length && !p.closest('.td-correction') && p.scrollWidth > p.clientWidth + 1) p.classList.add('td-defile');
       });
     }
     var f = this;
@@ -1895,7 +2048,7 @@
      Les numéros restent ceux de la suite papier. À l'écran, rien ne change : le tableau est papier seul, et les
      questions regroupées sont cachées à l'impression seulement.
      T123e : la réponse modèle doit tenir dans sa case, écrite à la main. Place demandée : 2,5 mm par caractère de la
-     réponse modèle (la variante acceptée la plus longue ; pour une « libre », sa jumelle d'écran ou sa correction),
+     réponse modèle (la première réponse permise, T261 ; pour une « libre », sa jumelle d'écran ou sa correction),
      20 mm au moins. Place d'une étiquette imprimée (10 pt) : 1,9 mm par caractère, plus 1 mm. La case « Réponse »
      fait 58 mm (64 mm avec une réponse rédigée) et s'élargit jusqu'à 100 mm pour la plus longue réponse du tableau ;
      une question qui ne tiendrait pas dans 100 mm reste hors tableau, avec sa ligne pleine. L'étiquette passe
@@ -1909,15 +2062,17 @@
   var CASE_MM = 58, CASE_REDIGE_MM = 64, CASE_MAX_MM = 100, CASE2_MM = 30, CASE2_REDIGE_MM = 40, CASE2_MAX_MM = 44, RANGEE_MM = 64, RANGEE_MAX_MM = 110;
   // la réponse modèle d'une question, lue avant le montage (les options sont encore dans la page) : null si aucune
   function texteNet(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
-  function plusLongue(s) { return alternatives(s).map(function (x) { return x.trim(); }).reduce(function (a, b) { return b.length > a.length ? b : a; }, ''); }
+  // la réponse modèle d'une « courte » : la PREMIÈRE réponse permise (T261 ; avant, la plus longue des variantes acceptées,
+  // qui donnait une place d'écriture faite pour une variante que l'élève n'écrit pas)
+  function premiere(s) { return alternatives(s)[0].trim(); }
   Question.prototype.lireModele = function () {
-    if (this.type === 'courte') return plusLongue(this.s.getAttribute('data-reponse'));
+    if (this.type === 'courte') return premiere(this.s.getAttribute('data-reponse'));
     if (this.type !== 'libre') return null;
     // la jumelle d'écran : la question data-support="ecran" qui la précède (sans autre question entre elles)
     var p = this.s.previousElementSibling;
     while (p && !p.matches('.td-q[data-support="ecran"]')) { if (p.matches('.td-q')) { p = null; break; } p = p.previousElementSibling; }
     if (p) {
-      if (p.getAttribute('data-type') === 'courte') return plusLongue(p.getAttribute('data-reponse'));
+      if (p.getAttribute('data-type') === 'courte') return premiere(p.getAttribute('data-reponse'));
       var justes = p.querySelectorAll('.td-options > li[data-juste]');
       if (justes.length) return Array.prototype.map.call(justes, texteNet).join(' ; ');
       if (p.querySelector('.td-correction')) return texteNet(p.querySelector('.td-correction'));
@@ -1990,7 +2145,8 @@
         Math.ceil(Math.max.apply(null, (uneLigne.length ? uneLigne : lignes).map(function (l) { return Math.min(maxi - MM_MARGES, utileMin(l.besoin, l.etiqMm, maxi)); })) + MM_MARGES)));
       lignes.forEach(function (l) { l.deuxLignes = etroit && !deux && l.besoin > largeur - MM_MARGES - (l.etiqMm && l.etiqMm <= (largeur - MM_MARGES) / 3 ? l.etiqMm + 1 : 0); });
       var parCol = deux ? Math.ceil(g.length / 2) : g.length, cols = deux ? 2 : 1;
-      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') });
+      var avecBonus = lignes.some(function (l) { return l.q.bonus && !l.q.loin; });
+      var table = el('table', { class: 'td-groupe' + (deux ? ' td-groupe-2' : '') + (redige ? ' td-groupe-redige' : '') + (etroit ? ' td-groupe-etroit' : '') + (avecBonus ? ' td-groupe-avec-bonus' : '') });
       if (largeur !== (deux ? base2 : (redige ? CASE_REDIGE_MM : CASE_MM))) table.style.setProperty('--td-groupe-r', Math.round(largeur * 10) / 10 + 'mm');
       var tete = el('tr');
       for (var k = 0; k < cols; k++) ['N°', 'Consigne', 'Réponse'].forEach(function (t, i) { tete.appendChild(el('th', { scope: 'col', class: ['td-groupe-n', 'td-groupe-q', 'td-groupe-r'][i], text: t })); });
@@ -2002,9 +2158,16 @@
           var l = lignes[k2 * parCol + r];
           if (!l) { tr.appendChild(el('td', { colspan: '3', class: 'td-groupe-rien' })); continue; }
           var cons = el('td', { class: 'td-groupe-q' });
+          // une question bonus du tronc : le symbole des bonus (SYMBOLE_BONUS) à côté du numéro, sur la même ligne, sans
+          // élargir la colonne ni doubler la rangée (T268 ; avant : « ★ » sous le numéro (la rangée doublait), puis, en
+          // T265, « ★ bonus » en tête de la consigne ; « ★ » marque « À retenir »). Dans « Pour aller plus loin », rien :
+          // le titre de la partie porte le symbole.
           if (l.c) Array.prototype.forEach.call(l.c.childNodes, function (n) { cons.appendChild(n.cloneNode(true)); });
           insecables(cons);
-          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' }, [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus ? el('span', { class: 'td-groupe-bonus', text: ' ★' }) : null]));
+          tr.appendChild(el('th', { scope: 'row', class: 'td-groupe-n' + (l.q.bonus && !l.q.loin ? ' td-groupe-n-bonus' : '') },
+            [el('span', { class: 'td-q-num', text: String(l.q.numPapier) }), l.q.bonus && !l.q.loin ? symboleBonus('td-groupe-bonus') : null]));
+          // (« bonus » en toutes lettres en tête de la consigne, montré seulement sur une feuille sans légende)
+          if (l.q.bonus && !l.q.loin) cons.insertBefore(el('span', { class: 'td-groupe-bonus-mot', text: 'bonus' }), cons.firstChild);
           tr.appendChild(cons);
           var place = l.etiq ? placerEtiq(l.besoin, l.etiqMm, largeur - MM_MARGES, deux) : 'aucune';
           if (l.deuxLignes) place = l.etiq ? 'dessus' : 'aucune';
@@ -2058,7 +2221,10 @@
     var w = PAGE_UTILE_MM, chaine = [];
     for (var x = e; x && !(x.matches && x.matches('[data-td]')); x = x.parentElement) chaine.unshift(x);
     chaine.forEach(function (x) {
-      if (x.matches('.td-cote-a-cote > .td-col')) {
+      if (x.matches('.td-cote-a-cote > .td-col') && x.parentElement.tdLargeurs) {
+        // une colonne à la largeur de son contenu (T261) : les deux largeurs sont calculées, en mm
+        w = x.parentElement.tdLargeurs[Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x) === 0 ? 0 : 1];
+      } else if (x.matches('.td-cote-a-cote > .td-col')) {
         // sur papier, data-proportions-papier l'emporte (T250)
         var p = PROPORTIONS[x.parentElement.getAttribute('data-proportions-papier') || x.parentElement.getAttribute('data-proportions') || '1/2'] || [1, 1];
         var k = Array.prototype.indexOf.call(x.parentElement.querySelectorAll(':scope > .td-col'), x);
@@ -2070,6 +2236,102 @@
     });
     return w;
   }
+  /* ── Une colonne à la largeur de son contenu, sur papier (T261) ──
+     data-largeur-papier="contenu" sur l'un des deux div.td-col d'un côte à côte : sur papier, cette colonne prend la
+     largeur de son plus large cadre (code, code à trous, code de départ, console, message d'erreur) ou dessin (un svg
+     dont l'attribut width est un nombre de px, un cadre à dessiner à data-largeur en mm) ; l'autre colonne prend le
+     reste. La largeur est CALCULÉE à partir du texte, avant le montage, par la même règle que verifier-td.py
+     (largeur_contenu_mm) : le moteur (place des réponses), l'outil (longueur des lignes de code) et l'impression
+     comptent la même largeur. Bornes : 30 mm au moins, et 50 mm au moins pour l'autre colonne (40 % de la place dans une colonne
+     étroite : un côte à côte imbriqué). L'écran ne change pas
+     (il garde data-proportions). Mesures (papier, 10 pt) : un caractère de code 2,117 mm ; le cadre d'un code 14,3 mm
+     avec ses numéros de ligne, 7 mm sans ; d'une console 6 mm ; une case 12 mm au moins, plus 1,2 mm de marges ; les
+     filets d'indentation. Vérifié sur les 131 pages de TD du dépôt (2/12) : la largeur calculée n'est jamais sous la
+     largeur imprimée de plus de 0,3 mm, sauf d'un commentaire aligné (d'où TROU_COM_MM) ; +1 mm de jeu à l'arrondi. */
+  var MM_CAR_CODE = 2.117, CADRE_NUM_MM = 14.3, CADRE_SANS_NUM_MM = 7.0, CADRE_CONSOLE_MM = 6.0;
+  // data-trous-papier="reponse" (T268) : la case, sur papier, à la place de sa réponse modèle (comme verifier-td.py)
+  function trouPapierMm(m) { return Math.max(12, Math.ceil(alternatives(m)[0].trim().length * 2.5 + 2)); }
+  var TROU_MIN_MM = 12, TROU_MARGES_MM = 1.2, PX_MM = 25.4 / 96, COL_CONTENU_MIN_MM = 30, COL_AUTRE_MIN_MM = 50;
+  var TROU_COM_MM = 2;      // un commentaire aligné dans un code à trous : 2 mm de jeu (l'alignement se calcule en CSS)
+  function lignesDe(pre) { return (pre.tdSource !== undefined ? pre.tdSource : pre.textContent).replace(/^\n/, '').replace(/\s+$/, '').replace(/\t/g, '    ').split('\n'); }
+  // la colonne d'un commentaire de fin de ligne (« # » hors d'une chaîne, précédé de 2 espaces au moins), ou -1
+  function debutCommentaire(t) {
+    var dans = null;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (dans) { if (c === dans) dans = null; } else if (c === '"' || c === "'") dans = c;
+      else if (c === '#') return /\S {2,}$/.test(t.slice(0, i)) ? i : -1;
+    }
+    return -1;
+  }
+  // largeur sur papier (mm) d'un cadre ou d'un dessin, 0 s'il n'en a pas de connue
+  function largeurContenuMm(x) {
+    var q = x.closest('.td-q'), type = q ? q.getAttribute('data-type') : '';
+    if (x.matches('svg')) { var px = Number(x.getAttribute('width')); return px > 0 ? px * PX_MM : 0; }
+    if (x.matches('.td-q[data-zone="cadre"][data-largeur]')) return parseFloat(x.getAttribute('data-largeur')) || 0;
+    if (x.matches('pre.td-console, pre.td-sortie-exemple, pre.td-erreur')) {
+      return Math.max.apply(null, lignesDe(x).map(function (l) { return l.length; })) * MM_CAR_CODE + CADRE_CONSOLE_MM;
+    }
+    if (!x.matches('pre.td-code, pre.td-depart')) return 0;
+    var lignes = lignesDe(x), texte = langue(x) === 'texte' || x.getAttribute('data-numeros') === 'non';
+    if (type === 'trous' && q.querySelector('pre.td-code') === x) {
+      // un code à trous : le texte, plus chaque case (sa largeur en caractères, 12 mm au moins, et ses marges) ; un
+      // commentaire de fin de ligne compté au plus loin (comme s'il était aligné sur la plus longue ligne qui en a un)
+      var largeurDe = largeurTrous(lignes, reglageLargeurTrous(q)), avantCom = 0, com = 0;
+      var papierRep = (q.closest('[data-trous-papier]') || { getAttribute: function () { return ''; } }).getAttribute('data-trous-papier') === 'reponse';
+      var mesures = lignes.map(function (l) {
+        var m = decouperTrous(l), mm = 0, k0 = -1;
+        m.forEach(function (t, k) {
+          if (k % 2) { mm += (papierRep ? trouPapierMm(t) : Math.max((largeurDe(t) + 1) * MM_CAR_CODE, TROU_MIN_MM)) + TROU_MARGES_MM; return; }
+          var c = k0 < 0 ? debutCommentaire(t) : -1;
+          if (c >= 0) { k0 = k; mm += c * MM_CAR_CODE; com = Math.max(com, (t.length - c) * MM_CAR_CODE); }
+          else mm += (k0 < 0 ? t.length : 0) * MM_CAR_CODE;
+        });
+        mm += bordsMm(l);
+        if (k0 >= 0) avantCom = Math.max(avantCom, mm);
+        return k0 >= 0 ? 0 : mm;
+      });
+      return Math.max(Math.max.apply(null, mesures), avantCom ? avantCom + com + TROU_COM_MM : 0) + (texte ? CADRE_SANS_NUM_MM : CADRE_NUM_MM);
+    }
+    var sansNum = texte || lignes.length < 2;
+    return Math.max.apply(null, lignes.map(function (l) { return l.length * MM_CAR_CODE + bordsMm(l); })) + (sansNum ? CADRE_SANS_NUM_MM : CADRE_NUM_MM);
+  }
+  // les filets d'indentation s'ajoutent à la largeur des caractères (BORDS_IND, en px, un par niveau)
+  function bordsMm(l) { var n = Math.floor(decalage(l) / 4), b = 0; for (var j = 0; j < n; j++) b += BORDS_IND[j % 4]; return b * PX_MM; }
+  // ce qui compte dans une colonne : ce qui s'imprime (ni correction, ni sortie attendue, ni écran seul, ni choix)
+  var HORS_PAPIER = '.td-correction, .td-attendu, .td-options, [data-support="ecran"], .td-ecran-seul, [hidden], template, script, .td-aide';
+  function candidatsPapier(col) {
+    return Array.prototype.filter.call(col.querySelectorAll('pre.td-code, pre.td-depart, pre.td-console, pre.td-sortie-exemple, pre.td-erreur, svg, .td-q[data-zone="cadre"][data-largeur]'), function (x) {
+      if (x.closest(HORS_PAPIER) || x.parentElement.closest('svg, pre')) return false;
+      var q = x.closest('.td-q');
+      return !(x.matches('pre.td-depart') && q && q.getAttribute('data-depart-papier') === 'non');
+    });
+  }
+  function largeurColContenuMm(col) {
+    return candidatsPapier(col).reduce(function (w, x) { return Math.max(w, largeurContenuMm(x)); }, 0);
+  }
+  Feuille.prototype.largeursContenu = function () {
+    // le texte de chaque cadre avant le montage (numéros de ligne, cases) : la largeur se calcule sur la source
+    this.r.querySelectorAll('pre').forEach(function (p) { p.tdSource = p.textContent; });
+    this.r.querySelectorAll('.td-cote-a-cote').forEach(function (c) {
+      var cols = c.querySelectorAll(':scope > .td-col');
+      if (cols.length !== 2) return;
+      var k = cols[0].getAttribute('data-largeur-papier') === 'contenu' ? 0 : cols[1].getAttribute('data-largeur-papier') === 'contenu' ? 1 : -1;
+      if (k < 0) return;
+      var w = largeurColContenuMm(cols[k]);
+      if (!w) { if (window.console) console.warn('data-largeur-papier="contenu" : rien de largeur connue dans la colonne', cols[k]); return; }
+      var place = largeurPapierMm(c) - ECART_COL_MM;
+      // l'autre colonne garde 50 mm, ou 40 % de la place dans une colonne étroite (un côte à côte imbriqué)
+      w = Math.min(Math.max(Math.ceil(w + 1), COL_CONTENU_MIN_MM), place - Math.min(COL_AUTRE_MIN_MM, 0.4 * place));
+      c.tdLargeurs = k === 0 ? [w, place - w] : [place - w, w];
+      c.classList.add('td-largeur-contenu');
+      c.style.setProperty('--td-cols-papier', k === 0 ? w + 'mm minmax(0, 1fr)' : 'minmax(0, 1fr) ' + w + 'mm');
+    });
+  };
+  // pour les essais (charte/tester-moteur.py) : la largeur calculée d'un cadre ou d'une colonne, en mm
+  window.tdLargeurPapier = function (x) { return x.matches('.td-col') ? largeurColContenuMm(x) : largeurContenuMm(x); };
+  // (et, pour une page entière lue par DOMParser : la largeur de chaque cadre ou dessin compté, dans l'ordre de la page)
+  window.tdLargeursPapier = function (racine) { return candidatsPapier(racine).map(largeurContenuMm); };
   // dans une case étroite, un code de la consigne ne se coupe qu'à une espace, jamais au milieu d'une expression
   // (pokemons[1] / ["types"]) ; un mot de code de plus de 24 caractères peut encore se couper (sinon il déborderait)
   function insecables(cellule) {
@@ -2141,20 +2403,94 @@
      question remplie ; chacune garde son état, son coup de pouce et sa correction (échelle d'aide). Sur papier, rien
      de propre au bloc : ses questions courtes forment le tableau « N° | Consigne | Réponse » habituel (à côté de la
      figure dans un côte à côte). Entrée dans une case : la question seule. */
-  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct, hors d'un côte à côte) : le
-  // moteur le met côte à côte, la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177)
-  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte « ★ » et la mention, en mots
+  // un bloc d'automatismes qui porte sa figure (figure, svg ou .td-schema enfant direct) : le moteur le met côte à côte,
+  // la figure à gauche (data-proportions du bloc, « 1/3 » par défaut) (T177) ; depuis T265, aussi dans une colonne d'un
+  // côte à côte (un côte à côte imbriqué : ses proportions sont les siennes, plus celles de son parent, T261)
+  // la partie « Pour aller plus loin » : son titre (le premier h2 de la section) porte le symbole des bonus et la mention, en mots
   Feuille.prototype.allerPlusLoin = function () {
     this.r.querySelectorAll('.td-aller-plus-loin').forEach(function (sec) {
       var h = sec.querySelector(':scope > h2');
       if (!h) { h = el('h2', { class: 'td-partie' }, ['Pour aller plus loin']); sec.insertBefore(h, sec.firstChild); }
       h.classList.add('td-titre-loin');
+      // T268 : le symbole des bonus en tête du titre (avant : « ★ » par la feuille de style, l'étoile d'« À retenir »)
+      if (!h.querySelector(':scope > .td-symbole-bonus')) { h.insertBefore(document.createTextNode(' '), h.firstChild); h.insertBefore(symboleBonus(), h.firstChild); }
       if (!sec.querySelector(':scope > .td-loin-note')) h.insertAdjacentElement('afterend', el('p', { class: 'td-loin-note', text: 'Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille.' }));
+    });
+  };
+  /* La légende du symbole des bonus (T268) : le moteur l'écrit, aucune page n'écrit le symbole. Une page pose
+     <span class="td-legende-bonus"></span> là où la légende doit être (dans « Dans la séance », par exemple) : le moteur
+     y met « Question marquée [symbole] : en plus, pour aller plus loin. ». Un texte déjà écrit « Question marquée ★ »
+     (les cinq feuilles des arbres, 7/12) est lu de même : son « ★ » devient le symbole (la légende reste vraie). */
+  Feuille.prototype.legendesBonus = function () {
+    // une feuille sans légende (ni span.td-legende-bonus, ni « Question marquée ★ ») : sur papier, « bonus » est écrit en
+    // toutes lettres à côté du coffre (classe td-sans-legende-bonus ; aucune page ne porte alors un symbole inexpliqué)
+    var legende = !!this.r.querySelector('.td-legende-bonus') || /Question marquée[ \u00a0]*\u2605/.test(this.r.textContent);
+    this.r.classList.toggle('td-sans-legende-bonus', !legende);
+    this.r.querySelectorAll('.td-legende-bonus').forEach(function (s) {
+      if (s.querySelector('.td-symbole-bonus')) return;
+      s.textContent = '';
+      s.appendChild(document.createTextNode(LEGENDE_BONUS[0])); s.appendChild(symboleBonus('', true)); s.appendChild(document.createTextNode(LEGENDE_BONUS[1]));
+    });
+    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, svg, textarea, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [], motif = /(Question marquée[ \u00a0]*)\u2605/;
+    while (w.nextNode()) if (motif.test(w.currentNode.nodeValue)) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      var m;
+      while ((m = motif.exec(n.nodeValue))) {
+        var apres = n.splitText(m.index + m[1].length);      // apres commence par « ★ »
+        apres.nodeValue = apres.nodeValue.slice(1);
+        n.nodeValue = n.nodeValue.replace(/[ \u00a0]*$/, String.fromCharCode(0xA0));
+        n.parentNode.insertBefore(symboleBonus('', true), apres);
+        n = apres;
+      }
+    });
+    this.etoilesBonus();
+  };
+  /* T331 : un « ★ » écrit dans une page pour un bonus devient le symbole des bonus (décision du 7/12 : ★ ne marque plus
+     que « À retenir »), à l'écran comme sur papier. Le moteur ne convertit que ce qu'il reconnaît sûrement :
+       1. « N bonus ★ » (l'en-tête « 9 questions et 1 bonus ★ ») et « ★ bonus » ;
+       2. un ★ dans une question bonus (data-bonus) ou dans la partie « Pour aller plus loin » (.td-aller-plus-loin).
+     Jamais dans un encadré « À retenir » (son ★ est posé par la feuille de style), ni dans le code ou un dessin. Un ★
+     ailleurs reste tel quel : charte/tester-moteur.py --etoiles le relève, page par page, pour l'Atelier.
+     Et un titre « Pour aller plus loin » écrit hors d'une section .td-aller-plus-loin porte aussi le symbole. Une page
+     neuve écrit <span class="td-marque-bonus"></span> là où le symbole doit être (l'en-tête « 1 bonus »). */
+  Feuille.prototype.etoilesBonus = function () {
+    var ETOILE = String.fromCharCode(0x2605);
+    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, kbd, samp, svg, textarea, script, style, .td-code, .td-encadre[data-genre="retenir"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [];
+    while (w.nextNode()) if (w.currentNode.nodeValue.indexOf(ETOILE) >= 0) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      var contexte = !!n.parentElement.closest('.td-q[data-bonus], .td-aller-plus-loin');
+      var v = n.nodeValue, i, morceaux = [], debut = 0;
+      for (i = 0; i < v.length; i++) {
+        if (v.charAt(i) !== ETOILE) continue;
+        var avant = v.slice(0, i), apres = v.slice(i + 1);
+        if (contexte || /bonus[ \u00a0]*$/.test(avant) || /^[ \u00a0]*bonus/.test(apres)) { morceaux.push([debut, i]); debut = i + 1; }
+      }
+      if (!morceaux.length) return;
+      var parent = n.parentNode, frag = document.createDocumentFragment();
+      morceaux.forEach(function (m) {
+        frag.appendChild(document.createTextNode(v.slice(m[0], m[1]).replace(/ $/, String.fromCharCode(0xA0))));
+        frag.appendChild(symboleBonus('', true));
+      });
+      frag.appendChild(document.createTextNode(v.slice(debut)));
+      parent.replaceChild(frag, n);
+    });
+    // une page neuve n'écrit pas le symbole : <span class="td-marque-bonus"></span> (« 9 questions et 1 bonus [coffre] »)
+    this.r.querySelectorAll('span.td-marque-bonus').forEach(function (m) {
+      if (!m.querySelector('.td-symbole-bonus')) { m.textContent = ''; m.appendChild(symboleBonus('', true)); }
+    });
+    this.r.querySelectorAll('h2.td-partie').forEach(function (h) {
+      if (h.closest('.td-aller-plus-loin') || h.querySelector('.td-symbole-bonus')) return;
+      if (h.textContent.replace(/\s+/g, ' ').trim() !== 'Pour aller plus loin') return;
+      h.classList.add('td-titre-loin');
+      h.insertBefore(document.createTextNode(' '), h.firstChild); h.insertBefore(symboleBonus(), h.firstChild);
     });
   };
   Feuille.prototype.automatismesFigure = function () {
     this.r.querySelectorAll('.td-automatismes').forEach(function (bloc) {
-      if (bloc.closest('.td-cote-a-cote')) return;
       var figs = Array.prototype.filter.call(bloc.children, function (c) { return c.matches('figure, svg, .td-schema'); });
       if (!figs.length) return;
       var cote = el('div', { class: 'td-cote-a-cote', 'data-proportions': bloc.getAttribute('data-proportions') || '1/3' });
@@ -2265,6 +2601,7 @@
     this.barre = barre;
     this.garderFocusVisible();
     var fin = el('div', { class: 'td-fin' }, [this.validee, el('p', { class: 'td-vie-privee', text: 'Rien n\'est envoyé : tout se corrige sur cet appareil. Tes réponses servent 24 heures, sur cet appareil seulement. Ensuite, elles sont effacées : à cette heure-là si la page est encore ouverte, sinon à la prochaine ouverture d\'un TD en ligne sur cet appareil.' }), this.expire]);
+    espacesSignes(fin);   // T331 : « envoyé : », « effacées : » (le texte est posé après espacesInsecables)
     var pied = this.r.querySelector('.td-pied');
     this.r.insertBefore(fin, pied || null);
   };
@@ -2279,11 +2616,11 @@
     var txt = faites + ' question' + (faites > 1 ? 's' : '') + ' réussie' + (faites > 1 ? 's' : '') + ' sur ' + req.length;
     // « 18 sur 18, et 3 sur 9 pour aller plus loin » quand la feuille a une partie « Pour aller plus loin » (T177)
     var loin = bonus.some(function (q) { return q.loin; });
-    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus : ' + bf + ' sur ' + bonus.length;
-    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
+    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus' + INSECABLE + ': ' + bf + ' sur ' + bonus.length;
+    this.texteJauge.textContent = 'Avancement' + INSECABLE + ': ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
     // une feuille sans question corrigée en ligne (réponses rédigées, papier) n'est jamais « validée » d'office (T123c)
     if (!req.length) {
-      txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus : ' + bf + ' sur ' + bonus.length : '');
+      txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus' + INSECABLE + ': ' + bf + ' sur ' + bonus.length : '');
       this.texteJauge.textContent = txt;
       this.jauge.firstChild.style.width = '0%';
     }
@@ -2394,7 +2731,7 @@
         var jumelle = p && f.questions.filter(function (x) { return x.s === p; })[0];
         if (jumelle) { rep = rep || f.reponseDe(jumelle); corr = corr || jumelle.correction; }
       }
-      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus', text: '★' }) : null]);
+      var tete = el('p', { class: 'td-cc-tete' }, [el('span', { class: 'td-cc-n', text: String(q.numPapier) }), q.bonus ? el('span', { class: 'td-cc-bonus' }, [symboleBonus()]) : null]);
       if (rep && rep.texte) tete.appendChild(el(rep.code ? 'code' : 'b', { class: 'td-cc-rep', text: rep.texte }));
       var item = el('div', { class: 'td-cc-q' }, [tete]);
       var large = false;

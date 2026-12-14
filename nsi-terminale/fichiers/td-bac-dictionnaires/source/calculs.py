@@ -104,7 +104,11 @@ assert reponses('q1')[0] == alpha["D"]
 assert reponses('q3')[0] == chiffrer("BAGAGE", alpha)
 for r in reponses('q9'):                                     # chaque écriture acceptée vaut le bon dictionnaire
     assert eval(r.replace('effectif = ', '')) == {1: 3, 2: 4, 4: 1}, r
-assert len(reponses('q9')) == 2 * len(list(itertools.permutations(effectif)))
+# les 6 ordres d'écriture du dictionnaire, avec et sans « effectif = », sont tous acceptés ; T225 a ajouté une
+# 13e écriture juste, effectif = dict([(1, 3), (2, 4), (4, 1)]), vérifiée par la boucle ci-dessus
+ordres = ['{' + ', '.join('%d: %d' % (k, effectif[k]) for k in p) + '}' for p in itertools.permutations(effectif)]
+assert all(o in reponses('q9') and 'effectif = ' + o in reponses('q9') for o in ordres)
+assert len(reponses('q9')) == 2 * len(ordres) + 1
 g = {'prix': prix, 'effectif': {10: 2, 5: 1}}
 for r in reponses('q10'):
     assert eval(r, g) == 60, r

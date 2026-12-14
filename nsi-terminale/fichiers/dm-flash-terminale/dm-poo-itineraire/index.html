@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="nsit-dm-poo-itineraire" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-trous-lignes="toutes" data-td="nsit-dm-poo-itineraire" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -154,7 +154,7 @@ S**.....
     </div>
   </section>
 
-  <section class="td-q" data-type="code" data-lignes="9" id="q4" data-fichier="chemin.py" data-obligatoire>
+  <section class="td-q" data-type="code" data-ensemble data-lignes="9" id="q4" data-fichier="chemin.py" data-obligatoire>
     <p class="td-consigne">Écris la méthode <code>tracer_chemin</code> : elle affiche la représentation graphique de l'itinéraire, comme dans l'énoncé (une case vide s'affiche comme un espace). On l'appelle après <code>remplir_grille</code>.</p>
     <pre class="td-depart">
 class Chemin:
@@ -296,7 +296,7 @@ class Chemin:
 
   <h2 class="td-partie">3. Un itinéraire au hasard</h2>
 
-  <section class="td-q" data-type="trous" id="q6">
+  <section class="td-q" data-type="trous" data-ensemble id="q6">
     <p class="td-consigne">Complète la fonction <code>itineraire_aleatoire</code> : elle crée un itinéraire aléatoire de taille <code>taille</code> (la taille est longueur + largeur, le nombre de lettres). La dernière ligne vérifie la taille.</p>
     <pre class="td-code">
 from random import choice

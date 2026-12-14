@@ -6,6 +6,217 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
+## Résumé : ce qu'il faut savoir pour écrire une feuille
+
+Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ceci suffit.
+
+**La page.** Une page HTML par feuille : corrigée à l'écran, elle est aussi la feuille papier. Le squelette : `nouveau-td.py` (§ 1). Ni style ni script dans la page : ce qui manque se demande au Designer.
+
+**Le plan** (§ 3 ; `.claude/consignes/td.md`). « À retenir » (`div.td-encadre[data-genre="retenir"]`), « Automatismes » (4 à 6 questions), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » sur le tronc. Le tronc est fini par tous : temps au barème × 1,5 ≤ durée annoncée. Puis `section.td-aller-plus-loin`. Les numéros continuent d'une feuille à l'autre.
+
+**Les questions** (§ 3, tableau des types). La réponse modèle en premier dans `data-reponse` : elle seule donne la place pour écrire. `data-avant` et `data-unite` acceptent le mot de la consigne devant la valeur, l'unité après, et l'élision (« d'Ibrahim »). Les coups de pouce (`p.td-aide`) et les retours (`data-retour`, `p.td-retour`) ne donnent jamais la réponse (Nouveautés du 30/11, § 5 et 7).
+
+**Écran et papier** (Nouveautés du 21/11, décision 1). Une question ouverte sur papier et un choix à l'écran : deux jumelles `data-support="papier"` et `data-support="ecran"`, au même numéro. Une consigne différente sur papier : `data-consigne-papier`. Sur papier, on dit « Complète », jamais « Recopie et complète » (Nouveautés du 07/12, « Pour C22 »).
+
+**Les bonus.** Une question bonus du tronc : `data-bonus`. Le moteur pose le coffre et sa légende, `<span class="td-legende-bonus"></span>`. N'écris ni ★ ni coffre : ★ ne marque que « À retenir » (Nouveautés du 07/12). Dans l'en-tête, « 9 questions et 1 bonus `<span class="td-marque-bonus"></span>` » : le moteur y met le coffre (T331).
+
+**La mise en page** (`MISE-EN-PAGE.md`, avec les exemples rendus de `charte/exemples-mise-en-page/`). Ce qui va ensemble est côte à côte : `div.td-cote-a-cote` avec `data-proportions`, `div.td-colonnes`, des `courte` qui se suivent (le moteur en fait un tableau). Une colonne à la largeur de son code ou de son dessin : `data-largeur-papier="contenu"`. Plusieurs petits dessins : `data-disposition="ligne"`. Le moteur garde une question avec sa réponse et un titre avec ce qui le suit.
+
+**Le papier** (§ 5 ; Nouveautés du 02/12). 2 ou 4 pages A4 pleines par feuille, jamais 3, denses partout : aucun trou signalé, 80 % au moins par page. On remplit par la composition et par des bonus, jamais en gonflant marges ou zones de réponse.
+
+**Le code.** 80 caractères au plus par ligne. « Trouve l'erreur » : le message de Python 3.13, en entier (`verifier-td.py --erreur`). À l'écran, une ligne trop large passe à la suite avec « → » : `tester-moteur.py --lignes-coupees` donne la liste des lignes à raccourcir.
+
+**Avant de rendre** (§ 4 et 5).
+1. `verifier-td.py` : « tout est juste ».
+2. `imprimer-td.py` : PDF vierge, pages, blancs ; `--image` pour voir les trous.
+3. Plusieurs feuilles : `numeroter-feuilles.py <dossier> --verifier`.
+4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
+5. `caracteres.py`.
+
+## Nouveautés du 14/12 (T331) : les ★ des bonus, `data-ensemble`
+
+- **Un ★ écrit pour un bonus devient le coffre**, à l'écran comme sur papier (★ ne marque que « À retenir », 7/12) : « N bonus ★ » dans l'en-tête, « ★ bonus », et tout ★ d'une question `data-bonus` ou de la partie « Pour aller plus loin ». Un titre « Pour aller plus loin » écrit hors d'une section `.td-aller-plus-loin` porte aussi le coffre. Le ★ d'« À retenir » (posé par la feuille de style) ne change pas. Une page neuve n'écrit pas de ★ : `<span class="td-marque-bonus"></span>` là où le coffre doit être.
+- **Le coffre d'une phrase** (la légende, « 1 bonus [coffre] ») est lu « coffre » par un lecteur d'écran ; celui qui accompagne un numéro ou le mot « bonus » reste caché aux lecteurs d'écran (la question est déjà annoncée « bonus »).
+- **`data-ensemble` posé sur une question** était sans effet quand la question avait un code, un tableau ou une figure : des règles plus précises de la feuille de style la laissaient se couper. Il l'emporte maintenant toujours (sur papier).
+- **Essai** : `python3 -I charte/tester-moteur.py --etoiles` parcourt toutes les pages de TD, à l'écran et sur papier : aucun ★ ne désigne un bonus, aucun coffre dans « À retenir », et il liste les ★ que le moteur ne reconnaît pas sûrement (fichier, lignes, texte).
+
+## Nouveautés du 14/12 (T326) : petites suites du moteur
+
+Rien à écrire dans les pages ; essais : `charte/tester-moteur.py` (question `e-elision` de `charte/essais/moteur.html`) et `--tout`.
+- **Espaces insécables partout** : avant « ? », « ! », « : », « ; », « » » et après « « », aussi dans ce que le moteur écrit après coup (le retour `data-retour` d'une option, les messages de la zone de retour, et depuis T331 « Avancement : » de la barre et « Rien n'est envoyé : » du pied), à l'écran comme sur papier.
+- **`data-avant` et l'élision** : « l'enfant droit d'Ibrahim » est accepté avec `l'enfant droit de` (voir « `data-avant` et les articles »).
+- **Téléphone (moins de 769 px)** : une ligne alignée sur une autre (ligne « figée ») qui porte une case passe à la suite, avec « → », pour que la case reste dans le cadre (Golden Sac, questions 12 et 13), sauf si sa première rangée resterait vide ; un cadre qui défile encore porte une ombre à droite, l'indice qu'il y a plus loin.
+- **Papier** : la suite d'une ligne de message d'erreur passée à la ligne est décalée de deux caractères (« … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message).
+
+## Nouveautés du 07/12 (T261, T265, T268) : ce qui empêchait de remplir les pages de code ; le coffre des bonus ; le code large à l'écran
+
+**Deux décisions de l'enseignant (7/12), appliquées en T268 :**
+- **★ ne marque que « À retenir » ; le coffre marque une question en plus.** Une question bonus porte un petit coffre au trait (dessin du moteur, `SYMBOLE_BONUS` dans `assets/td-en-ligne.js`) : à côté de son numéro sur papier (titre ou tableau), dans la pastille « bonus » à l'écran, dans le corrigé compact, et en tête du titre « Pour aller plus loin ». Ni étoile, ni « ★ bonus » en toutes lettres. La légende, c'est le moteur qui l'écrit : `<span class="td-legende-bonus"></span>` là où elle doit être (dans « Dans la séance », par exemple) devient « Question marquée [coffre] : en plus, pour aller plus loin. » ; une légende déjà écrite « Question marquée ★ » (les cinq feuilles des arbres) est lue de même, son « ★ » devient le coffre. Aucune page n'écrit le symbole.
+- **Un code trop large à l'écran ne sort plus de son cadre** (« couper la ligne, mais éviter au maximum ») : voir « Le code à l'écran », plus bas. Ce qui passe encore à la suite se relève par `python3 -I charte/tester-moteur.py --lignes-coupees` : c'est la liste des lignes à raccourcir.
+
+Trois Ateliers ont recomposé les cinq feuilles des arbres : les pages de dessins montent à 85-90 %, les pages de code plafonnent à 69-78 %. Ce qu'ils ont signalé, vérifié puis levé dans le moteur et les outils (T261, repris et fini en T265). Essais : `charte/tester-moteur.py`, essai 11 (page `charte/essais/moteur.html`, parties « Remplir la page (T261) » et « Remplir la page, suites (T265) »), et `charte/tester-outils.py`, essais 10 et 11.
+
+### Le mode d'emploi en cinq lignes
+
+1. Un code, une console ou un dessin plus étroit que sa colonne : `data-largeur-papier="contenu"` sur **sa** colonne (`div.td-col`) ; elle prend la largeur du cadre, l'autre colonne prend le reste. Sur un `pre` seul : le cadre s'arrête à sa plus longue ligne.
+2. Puis **remplir** la place gagnée : la figure à côté de son exemple (un côte à côte imbriqué, avec ses `data-proportions` écrites), une question courte à côté de son code. Un cadre plus étroit ne remplit rien à lui seul.
+3. Plusieurs petits dessins : `data-disposition="ligne"` sur leur `figure.td-schema`. Une courte dont la ligne doit prendre toute sa colonne : `data-largeur-papier="pleine"` sur la question.
+4. La réponse attendue **en premier** dans `data-reponse` : elle seule donne la place pour écrire (les variantes acceptées n'y changent rien).
+5. Rien à écrire pour « ? » ou « : » seuls à la ligne, ni pour la marque des bonus (le coffre) : le moteur s'en charge ; la légende : `<span class="td-legende-bonus"></span>` ; « ci-contre » : `<span class="td-insecable">ci-contre</span>`.
+
+### Pour C22 (7/12) : « recopier et compléter » devient « compléter » sur papier
+
+L'enseignant : « Sur le papier, les "recopier et compléter" deviennent juste des "compléter", avec la place nécessaire, sauf pour les CC de term. » Ce que le moteur donne (T268 ; essais : `tester-moteur.py`, essai 11, page `charte/essais/moteur.html`, question `t1`) :
+
+| Besoin | Écrire | Effet |
+|---|---|---|
+| Une autre consigne sur papier | `<p class="td-consigne" data-consigne-papier="Complète la fonction dans les cases.">Recopie et complète la fonction.</p>` (du texte seulement) | le moteur en fait les deux `span` (`td-ecran-seul`, `td-papier-seul`) : à l'écran la consigne écrite, sur papier celle de l'attribut |
+| Des cases à la taille de l'écriture à la main | `data-trous-papier="reponse"` sur la question (ou son code, ou `<main>`) | sur papier, chaque case a sa largeur : 2,5 mm par caractère de sa réponse modèle (la **première** permise), plus 2 mm, 12 mm au moins (« 0 » : 12 mm ; « taille(a.droit) » : 40 mm) ; à l'écran, la largeur commune ne change pas (elle ne trahit pas la réponse). `verifier-td.py` et la largeur d'un cadre à son contenu en tiennent compte |
+| Un côte à côte sur papier seulement | `data-ecran="pile"` sur le `div.td-cote-a-cote` | à l'écran, les deux colonnes l'une sous l'autre, à la largeur du texte ; sur papier, côte à côte |
+| (automatique) | rien | dans un code à trous imprimé, la hauteur d'écriture (6,2 mm) ne vaut que pour les lignes qui ont une case ; les autres gardent la hauteur d'un code ordinaire (4,7 mm à 10 pt). Essai (7/12) : le pilote de l'Atelier T270 (feuille 2 du TD type bac « processus », branche `atelier/t270-completer-papier` 652e4e1), à 3 pages avec le moteur de `main`, tient en 2 pages avec celui-ci (densité 80 et 71 %, 17 mm de blanc en bas de la page 2 : encore à resserrer). Tous les PDF à code à trous changent (liste : `comparer-moteurs.py`) |
+
+### Une colonne, un cadre à la largeur de leur contenu
+
+```html
+<div class="td-cote-a-cote" data-proportions="2/3">
+  <div class="td-col" data-largeur-papier="contenu">
+    <pre class="td-code">…</pre>
+  </div>
+  <div class="td-col">… les questions qui lisent le code …</div>
+</div>
+```
+
+- **Sur papier seulement** : l'écran garde `data-proportions` (à 1000 px et plus) et sa colonne unique en dessous.
+- **Ce qui compte** dans la colonne : ses cadres de code (et de code à trous, de code de départ), ses consoles, ses messages d'erreur, ses dessins (`svg` dont `width` est un nombre de px) et ses cadres à dessiner (`data-largeur` en mm), ce qui s'imprime seulement (ni correction, ni sortie attendue, ni bloc d'écran, ni choix). Le plus large donne la largeur, plus 1 mm, arrondie au mm ; 30 mm au moins ; l'autre colonne garde 50 mm au moins (40 % de la place dans un côte à côte imbriqué). Une colonne où rien n'a de largeur connue est refusée par `verifier-td.py`.
+- **La même largeur partout** : elle est **calculée** à partir du texte (pas mesurée à l'écran), par la même règle dans le moteur (`assets/td-en-ligne.js`, `largeurContenuMm`) et dans `verifier-td.py` (`largeur_contenu_mm`) : 2,117 mm par caractère de code, le cadre (14,3 mm avec les numéros de ligne, 7 mm sans, 6 mm pour une console), chaque case d'un code à trous (sa largeur en caractères, 12 mm au moins, plus 1,2 mm), le filet de chaque niveau d'indentation. Le moteur s'en sert pour la place des réponses, `verifier-td.py` pour la longueur des lignes de l'autre colonne, et l'impression pour la grille. Essais (`tester-moteur.py`, essai 11) : sur 132 pages de TD du dépôt, les 964 cadres et dessins ont la même largeur dans le moteur et dans `verifier-td.py` ; sur la page d'essai, les colonnes imprimées ont la largeur calculée, à 0,3 mm près, sans ligne coupée.
+- **Refusé** par `verifier-td.py` : `contenu` sur les deux colonnes, avec `data-proportions-papier` sur le même côte à côte, ou sur une colonne sans rien de largeur connue ; `data-largeur-papier` ailleurs que sur une figure ou une question courte (`pleine`), une colonne, un `pre.td-code` ou une console (`contenu`).
+- **Ce qui ne change pas** : une page sans l'attribut.
+
+**L'essai sur des pages de code** : `python3 -I charte/essais/essai-contenu.py feuille.html` pose l'attribut, à l'aveugle, sur chaque colonne de code d'une copie de la page, et imprime la page et sa copie. Sur les pages de code des branches en cours (7/12 ; la mesure d'`imprimer-td.py` de cette version) :
+
+**feuille 2 des arbres (`atelier/t249c-arbres-f2-f3`, 0da2b58)** (4 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
+
+| Page | Densité | Trous |
+|---|---|---|
+| 1 | 81 % → 81 % | 15×29 → 15×29 |
+| 2 | 87 % → 88 % | 20×56 → 20×56 |
+| 3 | 82 % → 88 % | aucun → 58×15, 15×22, 16×15 |
+| 4 | 88 % → 95 % | 27×43 → aucun |
+| 5 | — → 1 % | aucun → aucun |
+| pages | 4 → 5 | |
+
+**feuille 3 des arbres (même branche)** (3 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
+
+| Page | Densité | Trous |
+|---|---|---|
+| 1 | 84 % → 84 % | aucun → aucun |
+| 2 | 85 % → 87 % | 40×14 → 40×14 |
+| 3 | 86 % → 86 % | aucun → aucun |
+| 4 | 85 % → 87 % | 17×42 → 24×46, 19×41 |
+| pages | 4 → 4 | |
+
+**feuille ABR 2 (`atelier/t257-abr-papier-dense`, dc55c92)** (7 colonnes à la largeur de leur code ; `verifier-td.py` : tout est juste)
+
+| Page | Densité | Trous |
+|---|---|---|
+| 1 | 83 % → 81 % | 57×13 → 57×13 |
+| 2 | 79 % → 82 % | 25×14 → 24×14, 17×46, 22×14 |
+| 3 | 72 % → 79 % | aucun → aucun |
+| 4 | 83 % → 86 % | aucun → aucun |
+| pages | 4 → 4 | |
+
+Ce que l'essai montre : posé à l'aveugle, l'attribut fait gagner quelques points sur une page dont la colonne voisine du code est la plus haute ; ailleurs, il déplace le blanc, et il peut même allonger la feuille (une colonne de code plus étroite et plus haute pousse un bloc à la page suivante). **Il libère de la largeur ; c'est la composition qui la remplit** (MISE-EN-PAGE.md, § 5).
+
+### Un cadre de code à sa largeur n'est plus compté comme troué (la mesure)
+
+Dans le PDF de contrôle d'`imprimer-td.py`, un cadre de code, de console ou de message d'erreur **dont la plus longue ligne remplit la largeur** (à 3 mm près) est grisé, comme la place pour répondre : le blanc à droite de ses lignes courtes est la forme du code, comme la fin des lignes d'un paragraphe, pas un trou qu'une mise en page pourrait remplir. Un cadre **plus large que son contenu** (un code court dans un cadre pleine largeur) n'est pas grisé : son blanc reste mesuré et signalé, et `data-largeur-papier="contenu"` le resserre. Essai (`tester-outils.py`, essai 11) : un code de 9 lignes dont une seule est longue, dans un cadre à sa largeur, n'a aucun blanc mesuré dans le cadre ; le même code dans un cadre pleine largeur est signalé « dans un cadre plus large que son contenu ». Règle gardée par le chef d'orchestre (7/12). Son effet, chiffré par `python3 -I charte/essais/essai-cadre-occupe.py` (7/12, moteur de la branche, pages de `main`) : densité de chaque page avec la règle, sans elle (`imprimer-td.py --cadres-non-occupes`, pour l'essai seulement), et `mesurer-blancs.py` seul :
+
+| Feuille | Page | Avec la règle | Sans | `mesurer-blancs.py` seul |
+|---|---|---|---|---|
+| arbres, feuille 2 | 2 | 83 % | 80 % | 78 %, un trou 27×13 |
+| arbres, feuille 3 | 2 | 77 % | 73 % | 73 % |
+| arbres, feuille 3 | 4 | 83 % | 78 % | 78 %, un trou de plus (23×13) |
+| ABR, feuille 2 | 2 | 76 % | 70 % | 69 % |
+
+Elle ne change aucun trou signalé sur ces trois feuilles (seulement la densité, de 3 à 6 points sur les pages de code) ; les autres pages ne bougent pas. `mesurer-blancs.py` lancé seul sur un PDF publié ne grise rien : il compte toujours ce blanc.
+
+### Les capacités des colonnes (MISE-EN-PAGE.md, § 3)
+
+Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-td.py` acceptait 40 caractères dans une colonne 1/2, il n'en tient que 39 ; et chaque niveau d'indentation ajoute son filet (0,3 à 0,7 mm), d'où les lignes de 38 ou 39 caractères coupées que les Ateliers ont vues. `verifier-td.py` compte maintenant le cadre juste et les filets, ligne par ligne ; il compte aussi sans numéros un texte (`data-langage="texte"`) et un code d'une seule ligne, comme le moteur. Le tableau est écrit par `python3 -I charte/verifier-td.py --capacites` et essayé dans le navigateur (essai 11 : une ligne de chaque longueur tient sur une rangée, une ligne de 2 caractères de plus passe à la ligne).
+
+### Un côte à côte imbriqué
+
+`data-proportions="1/2"` (et son absence) a maintenant sa règle : un côte à côte placé dans une colonne, sans `data-proportions` ou avec `1/2`, est en 1/2 ; avant, il prenait les proportions de son parent. **Une page publiée en dépendait** : la feuille 1 des arbres (`arbre/index.html`, partie 5, le côte à côte des deux petits arbres, écrit `data-proportions="1/2"` dans un parent `2/5`) ; elle passerait de 4 à 5 pages. Pour garder son rendu : y écrire `data-proportions="2/5"` (essai : 4 pages, le rendu de `main`). C'est aussi le moyen de mettre une figure **à côté** d'un bloc d'automatismes placé dans une colonne ; depuis T265, le moteur le fait aussi seul (ci-dessous).
+
+```html
+<div class="td-col">
+  <div class="td-cote-a-cote" data-proportions="1/3">
+    <div class="td-col" data-largeur-papier="contenu"><figure class="td-schema">…</figure></div>
+    <div class="td-col"><div class="td-automatismes">…</div></div>
+  </div>
+</div>
+```
+
+À l'écran large (1000 px et plus), un côte à côte imbriqué fait deux colonnes dans la colonne : à regarder à 1000 et à 1440 px.
+
+### Les autres corrections
+
+| Défaut signalé | Ce qui change | Où |
+|---|---|---|
+| Dans un tableau de questions, la rangée d'une question bonus deux fois plus haute (« ★ » seul sous le numéro) ; et « ★ » seul marque aussi « À retenir » | (T268, choix de l'enseignant) le **coffre** à côté du numéro, sur la même ligne : la rangée garde sa hauteur. Une colonne des numéros de 17 mm ne change pas ; une colonne étroite (10 mm, tableau dans une colonne ; 12 mm, tableau sur deux colonnes) passe à 14 mm, seulement dans un tableau qui a une question bonus du tronc (un numéro à deux chiffres et le coffre n'y tiennent pas). Dans un tableau de « Pour aller plus loin », rien (le titre de la partie porte le coffre et la mention en mots). La légende est posée par le moteur | papier |
+| Une courte dont la ligne d'écriture doit prendre toute sa colonne : les Ateliers allongeaient la liste des réponses acceptées | `data-largeur-papier="pleine"` sur la question : sur papier, la ligne sous la consigne, après « Ta réponse : », jusqu'au bord droit de la colonne (ni rangée, ni tableau) ; et la place suit la **première** réponse permise de `data-reponse`, la réponse modèle (aussi dans la mesure « réponse à l'étroit » d'`imprimer-td.py`), et non plus la plus longue variante acceptée | papier |
+| À 320 px, une question bonus et « À ton tour » d'un bloc d'automatismes : la consigne serrée à côté du titre débordait, la page défilait | sous 560 px, le titre d'une telle question prend sa rangée, la consigne passe dessous | écran |
+| Dans un bloc d'automatismes étroit (une colonne, 1000 à 1100 px de fenêtre), la consigne réduite à quelques mots par ligne | le bloc ne met la case sur la rangée de la consigne que s'il a **420 px au moins** (la consigne a alors 170 px environ, ou plus) ; plus étroit, la case passe sous la consigne, comme sur téléphone | écran |
+| Un bloc d'automatismes qui porte sa figure, placé dans une colonne : la figure restait au-dessus du tableau | le moteur pose le côte à côte (la figure à gauche, `data-proportions` du bloc, `1/3` par défaut) aussi dans une colonne ; dans une colonne trop étroite pour un tableau, les questions restent en rangées | papier et écran |
+| Plusieurs `svg` d'une figure empilés dans une colonne | `data-disposition="ligne"` sur la figure : côte à côte (sans lui, rien ne change) | écran et papier |
+| « ? », « : » seuls à la ligne (67 pages à 320 px) | le moteur pose une espace insécable (U+00A0) à l'affichage devant « ? », « ! », « : », « ; », « » » et après « « », jamais dans le code ni les champs. Pas d'espace **fine** insécable (U+202F) : la police Atkinson Hyperlegible ne l'a pas, le PDF passerait à une police de remplacement ; l'espace insécable a la largeur d'une espace ordinaire | écran et papier |
+| « ci-contre » coupé à son trait d'union | `<span class="td-insecable">ci-contre</span>` (`white-space: nowrap` ; le trait d'union insécable U+2011 n'est pas dans la police non plus) | écran et papier |
+| À l'écran, une ligne de code passée à la ligne : les bandes grises et les filets d'indentation descendaient sur ses rangées de suite, qu'on lisait comme un niveau de plus | ils s'arrêtent à la première rangée de la ligne ; « → » marque la suite | écran |
+| À l'écran, un code large coupé, avec ses « → », même à 1440 px | trois causes : la mesure (`ajusterCodes`) ne voyait jamais déborder une ligne qui avait un `<wbr>` (posé après « , », « ( », « [ »), ni une case de code à trous (plafonnée à la largeur de sa rangée) ; la réduction s'arrêtait à 8 % ; et le cadre gardait ses marges. En T265, un code plus large débordait dans la marge de droite : **retiré en T268** (l'enseignant : pas de débord hors du cadre). Maintenant, à partir de 769 px : 1. toute la largeur du cadre ; 2. une police plus petite, jusqu'à **10 pt** ; 3. seulement ensuite, la ligne passe à la suite avec « → » (détail : « Le code à l'écran ») | écran |
+| `data-compact` ne gagnait presque rien sur papier | l'interligne serré s'applique aussi aux rangées et aux bandes d'indentation : 10 % de hauteur en moins pour un code de 4 lignes (essai 11) ; deux pages l'emploient : le TP « Arbre phylogénétique » (sans papier) et la feuille 2 d'« Arbres binaires de recherche » (`abr/feuille-2.html`, sur papier) | papier |
+| `data-erreur="dessous"` : un vide à droite d'un code court (le code prenait la moitié de la largeur) | le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend le reste ; aucune page publiée ne l'emploie | papier |
+| `verifier-td.py` ne contrôlait ni `data-largeur-papier`, ni `data-equilibre` | il refuse une valeur ou une place inconnue, et un 6e bloc entre la consigne et la réponse de la zone que `data-equilibre` fait grandir (le 6e passait sous la réponse) | outil |
+| `imprimer-td.py` ne mesurait pas les cases d'un code à trous | « réponse à l'étroit » pour une case plus étroite que sa réponse modèle (la première permise) écrite à la main, à 2,5 mm par caractère ; le remède : `data-largeur` (en caractères) plus grand sur la question | outil |
+| Un blanc sous un dessin, dans un encadré (« À retenir » : le texte à gauche, la figure à droite, rien sous la figure), n'était pas vu : 78 × 16 mm dans « À retenir » d'ABR 1 | c'est un trou (« dans un encadré, sous un dessin ») : un dessin, ou une boîte grisée du PDF de contrôle, couvre au moins la moitié du blanc, juste au-dessus (12 mm au plus : sa légende peut être entre eux) ou juste au-dessous | outil |
+
+### Les images des trous : `imprimer-td.py --image dossier/`
+
+`imprimer-td.py --image dossier/ adresse feuille.pdf` écrit chaque page de la feuille avec ses trous surlignés, **mesurés sur le PDF de contrôle** : les mêmes que la ligne « blancs : » et les alertes. Dans ce PDF de contrôle, la boîte de chaque dessin (`svg`) est grisée, comme la place pour répondre (et, depuis T265, un cadre de code à sa largeur) : le blanc entre les cases d'un arbre de dossiers ou de prénoms (des cases rectangulaires reliées par des traits droits) n'est plus compté comme un trou ; le blanc **autour** d'un dessin, si. `mesurer-blancs.py`, lancé seul sur un PDF publié, ne voit ni la place pour répondre grisée, ni la boîte des dessins à traits droits, ni les cadres à leur largeur : il donne une autre densité, le plus souvent plus basse : sur le même PDF de la feuille 3 des arbres (branche `atelier/t249c-arbres-f2-f3`), pages 1 à 4, 85/84, 78/85, 81/86, 80/85 % (seul / `imprimer-td.py`). Pour les images, utiliser `imprimer-td.py --image`. (Un essai pour reconnaître ces dessins dans le PDF seul a été écarté en T261 : il prenait aussi pour des dessins les cases d'un code à trous et des tableaux.)
+
+### Ce qui change pour les TD existants
+
+Mesuré de nouveau le 14/12 (T326) sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (a65e73b) contre moteur de la branche, page par page (PDF A4 de la feuille vierge, imprimé comme `imprimer-td.py`, comparé à 50 ppp ; écran en pleine page à 320, 768 et 1440 px). Pour le rejouer : `python3 -I charte/essais/comparer-moteurs.py --ecran --sortie /tmp/cmp.jsonl` (15 à 30 minutes ; reprend là où il s'est arrêté ; `--garder dossier` garde les deux PDF de chaque page), puis `--resume --sortie /tmp/cmp.jsonl` pour le résumé seul. La liste feuille par feuille (pages, densités, ce qu'il faut poser) est un livrable de T326, hors du dépôt.
+
+Le résumé, tel que l'écrit le script :
+
+```
+Moteur de origin/main → moteur de la copie, 131 pages de TD.
+Papier : 102 feuilles changent (96 publiées, 192 pages de feuilles publiées).
+Feuilles qui changent de nombre de pages : 8
+Écran à 320 px : 119 pages changent
+Écran à 768 px : 68 pages changent
+Écran à 1440 px : 88 pages changent
+PDF publiés touchés : 75
+```
+
+- **Papier** : les causes possibles, par feuille, sont dans la sortie du script (ce qui est présent sur la page : espaces insécables, code à trous, réponse modèle, coffre, légende, côte à côte imbriqué, ligne pleine, colonne des numéros à 14 mm ; depuis T326, la suite décalée d'une ligne de message d'erreur). Le TP « Arbre phylogénétique », sans papier, est compté mais n'a rien à régénérer.
+- **Huit feuilles changent de nombre de pages** ; la correction de chacune, essayée (même mesure : la feuille garde ses pages) :
+
+| Feuille | Pages | Cause | Correction dans la page |
+|---|---|---|---|
+| `nsi-terminale/…/arbres-binaires-exercices-terminale/arbre/index.html` | 4 → 5 | côte à côte imbriqué en 1/2 | ligne 328 : `data-proportions="1/2"` → `data-proportions="2/5"` (4 pages) |
+| `nsi-premiere/…/algorithmes-gloutons-premiere/casse-du-siecle/index.html` | 4 → 3 | code à trous | `data-trous-lignes="toutes"` sur `<main>` (4 pages) ; mieux, à terme : recomposer en 2 ou 4 pages pleines |
+| `nsi-premiere/…/dm-flash-premiere/dm-noel/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
+| `nsi-terminale/…/dm-flash-terminale/dm-poo-itineraire/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
+| `nsi-terminale/…/td-bac-recursivite/feuille-2.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
+| `nsi-premiere/…/algorithmes-gloutons-premiere/odyssee-du-livreur/index.html` | 3 → 2 | code à trous | aucune : une feuille de 3 pages (interdit) passe à 2 (densité 87 et 74 %, bas de la page 2 : 16 mm) |
+| `nsi-premiere/…/bases-python/td-recapitulatif-3.html` | 3 → 2 | code à trous | aucune : 3 → 2 (densité 74 et 81 %, bas : 13 et 4 mm) |
+| `nsi-terminale/…/td-bac-processus/feuille-3.html` | 5 → 4 | code à trous | aucune (`data-pages-max="5"`) ; la page 4 a 77 mm de blanc en bas : à remplir à la recomposition (C22, Atelier T270) |
+
+- **Écran** : causes, à 320 px, les bandes d'indentation arrêtées à la première rangée, les espaces insécables et (T326) les lignes figées à cases passées à la suite ; à 768 et 1440 px, le code qui prend toute la largeur de son cadre puis est réduit (jusqu'à 10 pt) au lieu de passer à la suite, et la pastille « [coffre] bonus ».
+- **Corrigés** : non mesurés par `comparer-moteurs.py` ; un corrigé compact change dès qu'une de ses feuilles a une question bonus (le coffre remplace « ★ ») ou un code à trous ; à régénérer avec les feuilles.
+- **Outils** : `verifier-td.py` : les 131 pages passent (12 reçoivent une note : une question bonus du tronc imprimée sans légende ; le moteur écrit alors « bonus » en toutes lettres à côté du coffre).
+
 ## Nouveautés du 02/12 (T250) : une page dense partout (critique C20)
 
 L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont plutôt bien, mais la version papier, quand on l'imprime, il y a des trous partout : c'est vraiment quelque chose à vérifier. On avait dit que tout devait être tassé, et là ce n'est pas du tout le cas. » Les pages allaient jusqu'en bas (C14), mais elles étaient trouées **à l'intérieur**. L'ancienne mesure ne voyait que le bas de page et les vides de 50 × 20 mm. Règle C20 : **une page imprimée est dense partout, pas seulement en bas.**
@@ -23,10 +234,10 @@ L'enseignant, sur le TD des arbres (2/12) : « Les TD version numérique sont pl
 
 Ne sont pas des trous : une gouttière (6 mm), un interligne, l'espace ordinaire entre deux blocs (2 à 5 mm) ; la ligne d'un titre de partie, posé sur son filet (seul compte le blanc au-dessus du titre) ; les 7 mm au-dessus d'une ligne d'écriture (un trait seul, sans montant à ses bouts : pas le haut ni le bas d'un cadre ou d'un tableau) ; la fin de lignes courtes d'un paragraphe contre la marge droite ; un petit écart à l'intérieur d'un cadre (un commentaire aligné dans un code).
 
-Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait, si ce trait est foncé (moteur actuel) : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Deux limites : les lignes claires d'un PDF ancien ne sont pas reconnues (« Exercices sur les variables », page 1, question 3 : un trou de 189 × 27 mm) ; et un cadre de code à écrire dont le code de départ est imprimé en tête compte comme un trou (« TP boucles, sapin, juste prix, dés », `tp-boucles-sapin-juste-prix-des.pdf`, page 2, question 3 : 120 × 9 mm à droite de `from random import randint`, 187 × 10 mm au bas du cadre). `imprimer-td.py`, lui, mesure un PDF de contrôle où toute la place pour répondre est grisée : ces deux limites ne le touchent pas. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
+Sur un PDF publié (`mesurer-blancs.py` appelé seul), la place pour écrire est reconnue à son trait, si ce trait est foncé (moteur actuel) : un essai de huit questions courtes en tableau pleine largeur n'a aucun trou. Deux limites : les lignes claires d'un PDF ancien ne sont pas reconnues (« Exercices sur les variables », page 1, question 3 : un trou de 189 × 27 mm) ; et un cadre de code à écrire dont le code de départ est imprimé en tête compte comme un trou (« TP boucles, sapin, juste prix, dés », `nsi-premiere/fichiers/tp-python-premiere/tp-boucles-sapin-juste-prix-des.pdf`, page 2, question 3 : 120 × 9 mm à droite de `from random import randint`, 187 × 10 mm au bas du cadre). `imprimer-td.py`, lui, mesure un PDF de contrôle où toute la place pour répondre est grisée (et, depuis T261, la boîte de chaque dessin ; depuis T265, un cadre de code à sa largeur) : ces deux limites ne le touchent pas. Un cadre dont le trait n'est pas imprimé n'est pas reconnu comme cadre : son blanc est signalé comme un trou ordinaire.
 
 **Calibrage, en regardant les pages** (2/12) :
-- les cinq PDF des arbres, jugés troués par l'enseignant : les 20 pages sont signalées (densité 61 à 89 %, 60 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
+- les cinq PDF des arbres, jugés troués par l'enseignant (les versions d'avant T249 ; la feuille 1 recomposée est publiée depuis le 3/12, les quatre autres sont en cours) : les 20 pages sont signalées (densité 61 à 89 %, 60 trous, vérifiés sur l'image). La page 1 de « Parcourir un arbre » (89 %) n'a qu'un trou : le cadre du code de « À retenir » est 40 mm plus large que sa plus longue ligne ;
 - les pages denses du dépôt : « Commandes Linux » (terminale) page 2 : 92 %, aucune alerte ; « Fonctions sur les listes » pages 1 et 2 : 89 et 88 %, aucun trou ni alerte de densité (la page 2 a 33 mm de blanc en bas, signalés par C14) ;
 - les témoins du Gardien T255 (`temoins_seuils.py`, rejoué le 2/12) : un blanc de 12 mm entre deux paragraphes, au-dessus d'un encadré, au-dessus d'un tableau, à côté d'un dessin avec ou sans trait dessous, un code de longueurs inégales dans un cadre trop large : signalés. Son code court dans un cadre pleine largeur, au trait de 1 px, n'est pas signalé : un trait aussi fin échappe à la grille de 1 mm, et les lignes courtes du code comptent alors comme de la prose. Dans un cadre de code du moteur, le code court dans un cadre pleine largeur est signalé (essai de `tester-outils.py`) ;
 - les contrôles LaTeX de l'enseignant ne servent pas de repère : on y répond sur copie, et leurs figures sont centrées avec du blanc de part et d'autre (40 à 60 %).
@@ -39,7 +250,7 @@ L'outil ne remplace pas le regard : il compte un cadre vide comme occupé, et ne
 
 | Le trou | Le moyen | Écriture |
 |---|---|---|
-| Blanc de part et d'autre d'une figure ou d'un code étroit, dans une colonne trop large | une proportion plus étroite pour cette colonne | `data-proportions` (`1/4`, `1/3`, `2/5`…) ; **nouveau** : `data-proportions-papier="1/4"`, la proportion sur papier seulement (l'écran garde `data-proportions`) |
+| Blanc de part et d'autre d'une figure ou d'un code étroit, dans une colonne trop large | une proportion plus étroite pour cette colonne ; depuis T261, la colonne à la largeur de son code ou de son dessin | `data-proportions` (`1/4`, `1/3`, `2/5`…) ; `data-proportions-papier="1/4"`, la proportion sur papier seulement (l'écran garde `data-proportions`) ; `data-largeur-papier="contenu"` sur la colonne (T261, ci-dessus) |
 | Une colonne plus courte que sa voisine (tableau de questions à côté d'un grand arbre, cadre à côté d'un long code) | les deux colonnes finissent ensemble : la **dernière zone imprimée** de la colonne courte grandit | **nouveau** : `data-equilibre` sur le côte à côte (ou sur un `div.td-automatismes` qui porte sa figure) ; mieux encore : passer une question d'une colonne à l'autre, dans l'ordre de lecture |
 | Une petite figure seule dans une colonne large, et rien à mettre à côté | le dessin à la largeur de sa colonne (il grandit aussi en hauteur) | **nouveau** : `data-largeur-papier="pleine"` sur `figure.td-schema` |
 | Une question courte seule sur toute la largeur, ou deux petites questions l'une sous l'autre | deux colonnes, ou le tableau « N° \| Consigne \| Réponse » | `div.td-colonnes`, ou des `courte` qui se suivent (le moteur fait le tableau) |
@@ -61,7 +272,7 @@ Les trois moyens nouveaux n'agissent **que sur papier**, et **que sur une page q
 
 ![Avant / après : la feuille 1 des arbres, pages 1 et 2, avec data-equilibre et data-proportions-papier (essai, la page n'a pas été modifiée)](images-mise-en-page/remplir-avant-apres.jpg)
 
-**L'essai sur la feuille 1 des arbres** (script `charte/essais/essai-remplir.py`, sur une copie de travail ; la page n'est pas modifiée). Attributs posés : `data-equilibre` sur les dix côte à côte de premier niveau de la feuille et sur le bloc d'automatismes de la partie 1 ; `data-proportions-papier="1/3"` sur le côte à côte du tournoi (partie 2). La copie passe `verifier-td.py` (« tout est juste »), son PDF est vierge, toujours en 4 pages. Mesure d'`imprimer-td.py`, avant → après :
+**L'essai sur la feuille 1 des arbres** (2/12, la version d'avant T249 ; script `charte/essais/essai-remplir.py`, sur une copie de travail ; la page n'est pas modifiée). Attributs posés : `data-equilibre` sur les dix côte à côte de premier niveau de la feuille et sur le bloc d'automatismes de la partie 1 ; `data-proportions-papier="1/3"` sur le côte à côte du tournoi (partie 2). La copie passe `verifier-td.py` (« tout est juste »), son PDF est vierge, toujours en 4 pages. Mesure d'`imprimer-td.py`, avant → après :
 
 Tableau écrit par le script (« remarques » : les petits blancs dans un cadre, comptés à part) :
 
@@ -77,11 +288,11 @@ Ce qu'on voit sur les pages : en page 1, le tableau des automatismes descend jus
 
 ### Pourquoi les pages des arbres sont trouées (et le remède, pour l'Atelier)
 
-Mesuré sur `arbre-1.pdf` à `abr-2.pdf` ; les numéros sont ceux de l'outil (`--image`).
+Mesuré le 2/12 sur `arbre-1.pdf` à `abr-2.pdf`, les versions d'avant T249 (la feuille 1 recomposée est publiée depuis le 3/12) ; les numéros sont ceux de l'outil (`--image`).
 
 1. **Figures à leur taille fixe, centrées dans une colonne plus large** (le tournoi, l'arbre 7, les arbres de la partie 5) : la largeur du SVG est fixée en pixels (57 mm pour un arbre de 216 px), la colonne fait 90 mm, et une figure seule dans sa colonne est centrée. Remède : une proportion plus étroite (`data-proportions` ou `data-proportions-papier`), ou la figure à la largeur de sa colonne.
 2. **Colonnes déséquilibrées** : un tableau de 5 questions (41 mm) à côté d'un arbre de 49 mm ; une `courte` (« Combien de matchs ? ») à côté d'un tournoi de 30 mm ; un code de 7 lignes à côté d'un cadre de 50 mm. Le côte à côte aligne ses colonnes en haut : la plus courte laisse un blanc dessous. Remède : `data-equilibre`, ou une question de plus dans la colonne courte.
-3. **Cadres de code pleine largeur pour un code étroit** : un `pre.td-code` prend toute sa colonne, même pour 25 caractères. Remède : le code dans un côte à côte à sa mesure, ses questions à côté.
+3. **Cadres de code pleine largeur pour un code étroit** : un `pre.td-code` prend toute sa colonne, même pour 25 caractères. Remède : le code dans un côte à côte à sa mesure, ses questions à côté (depuis T261 : `data-largeur-papier="contenu"` sur la colonne du code, ou sur le `pre` seul).
 4. **Cadres à dessiner à hauteur fixe** (`data-hauteur="50"`), choisis avant la mise en page : ils fixent la hauteur de la colonne et creusent la voisine. Remède : la taille du dessin attendu, puis l'équilibre.
 5. **Paragraphes sur toute la largeur après un bloc en colonnes** : le paragraphe suit la plus haute des deux colonnes, la plus courte reste vide (« vide entre deux blocs »). Remède : mettre le paragraphe dans la colonne courte.
 
@@ -109,9 +320,11 @@ Rien n'est automatique : sans ces attributs, la mise en page ne change pas. `imp
 
 Un article devant la valeur est un mot entier suivi d'une espace (sauf « l' », qui peut être collé), essayé du plus long au plus court : « les Mammifères » est accepté (avant : « le » était retiré, il restait « s Mammifères », refusé) ; « une … » aussi (avant : « un » était retiré, il restait « e … ») ; « l'… » comme avant. Un article collé à la suite n'est plus retiré : « le3 », « lahauteur 3 » étaient acceptés, ils sont maintenant refusés. « lesMammifères », « les Oiseaux » restent refusés. Seules les réponses avec `data-avant` ou `data-unite` sont concernées.
 
+**L'élision (T326, 14/12)** : un début de `data-avant` qui finit par « de », « le », « la » ou « que » est aussi essayé élidé, collé à la valeur : avec `l'enfant droit de`, « l'enfant droit d'Ibrahim » est accepté (avant : refusé) ; « l'enfant droit d'Anli » reste refusé quand la réponse est Ibrahim, comme « dIbrahim ». La valeur est toujours comparée seule : aucune réponse fausse ne passe (essai : `charte/tester-moteur.py`, essai 12).
+
 ### Les cases d'un code à trous à l'écran
 
-Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler, hors d'une ligne alignée ou d'un code `data-retour-ligne="non"`, qui ne passent jamais à la ligne et défilent dans leur cadre comme avant (§ 6) (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
+Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler, hors d'une ligne alignée ou d'un code `data-retour-ligne="non"`, qui ne passent jamais à la ligne et défilent dans leur cadre comme avant (§ 6) ; depuis T326, sur un écran de moins de 769 px, une ligne alignée qui porte une case passe quand même à la suite (Golden Sac, questions 12 et 13 : les cases sortaient du cadre à 320 px) (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
 
 ### Une feuille sans papier : `data-papier="non"`
 
@@ -131,7 +344,7 @@ Démonstration de tout ce qui suit : [`demonstration.html`](demonstration.html) 
 
 ### 1. La figure à côté de ses questions, même avec un tableau d'automatismes
 
-Un côte à côte (T140) accepte maintenant les questions courtes que le moteur regroupe sur papier en tableau « N° | Consigne | Réponse » : le tableau se construit **dans la colonne**, à la largeur de la colonne (numéro de 10 mm, case « Réponse » de 30 mm au moins, élargie pour la plus longue réponse). Avant, un tableau empêchait la mise côte à côte.
+Un côte à côte (T140) accepte maintenant les questions courtes que le moteur regroupe sur papier en tableau « N° | Consigne | Réponse » : le tableau se construit **dans la colonne**, à la largeur de la colonne (numéro de 10 mm ; case « Réponse » de 30 mm au moins, élargie pour la plus longue réponse). Avant, un tableau empêchait la mise côte à côte.
 
 ```html
 <div class="td-cote-a-cote" data-proportions="1/3">
@@ -165,7 +378,7 @@ Une figure seule dans sa colonne est centrée dans la colonne.
 
 ### 2. Le bloc « Automatismes »
 
-`div.td-automatismes` autour de petites questions (`courte`, `qcu`, `cases`, `libre` ; un paragraphe et la figure sont admis ; `verifier-td.py` refuse le reste). **La figure peut être dans le bloc** (`figure`, `svg` ou `.td-schema` enfant direct) : le moteur pose alors lui-même le côte à côte, la figure à gauche (`data-proportions` du bloc, `1/3` par défaut ; `data-coupable` passe au côte à côte) :
+`div.td-automatismes` autour de petites questions (`courte`, `qcu`, `cases`, `libre` ; un paragraphe et la figure sont admis ; `verifier-td.py` refuse le reste). **La figure peut être dans le bloc** (`figure`, `svg` ou `.td-schema` enfant direct) : le moteur pose alors lui-même le côte à côte, la figure à gauche (`data-proportions` du bloc, `1/3` par défaut ; `data-coupable` passe au côte à côte), depuis T265 aussi dans une colonne d'un côte à côte :
 
 ```html
 <div class="td-automatismes" data-proportions="1/3">
@@ -174,7 +387,7 @@ Une figure seule dans sa colonne est centrée dans la colonne.
   <section class="td-q" data-type="courte" id="q2" data-reponse="3"><p class="td-consigne">Sa hauteur ?</p>…</section>
 </div>
 ```
- **À l'écran** : des rangées compactes (numéro, consigne, case sur une même rangée dès 560 px) et **un seul bouton** « Vérifier les N réponses » : il juge chaque question remplie, laisse les vides, et dit l'état du bloc (« Tout est juste », « Reprends celles marquées « à reprendre » », « 2 questions ne sont pas encore remplies »). Chaque question garde son état, son coup de pouce et sa correction (échelle d'aide) ; Entrée dans une case vérifie cette question seule. **Sur papier** : rien de propre au bloc, ses questions courtes forment le tableau habituel. Le titre de la partie (« 1. Automatismes ») reste dans la page (`h2.td-partie`).
+ **À l'écran** : des rangées compactes (numéro, consigne, case sur une même rangée dès 560 px, si le bloc a 420 px au moins : T265) et **un seul bouton** « Vérifier les N réponses » : il juge chaque question remplie, laisse les vides, et dit l'état du bloc (« Tout est juste », « Reprends celles marquées « à reprendre » », « 2 questions ne sont pas encore remplies »). Chaque question garde son état, son coup de pouce et sa correction (échelle d'aide) ; Entrée dans une case vérifie cette question seule. **Sur papier** : rien de propre au bloc, ses questions courtes forment le tableau habituel. Le titre de la partie (« 1. Automatismes ») reste dans la page (`h2.td-partie`).
 
 ### 3. Pleines pages A4 (C14) : mesurer le blanc
 
@@ -203,14 +416,14 @@ python3 -I charte/imprimer-td.py --corrige http://localhost:8000/…/arbre/index
 
 **Le nom du PDF doit finir par `-corrige.pdf`** (sinon le script refuse : une feuille vierge n'est jamais écrasée).
 
-- **`--corrige` : le corrigé compact** (C14 vaut aussi pour un corrigé). Toutes les feuilles d'un seul tenant (comme le PDF réuni) ; chacune garde son bandeau (avec « Corrigé ») et est remplacée par une liste serrée sur deux colonnes : pour chaque question imprimée, son numéro papier (★ pour une question « pour aller plus loin » ou bonus), la réponse attendue en gras (en code pour du code ; la ligne d'un « Trouve l'erreur » avec son retrait ; la sortie attendue ; les lignes d'une question « ordre » dans l'ordre) et l'explication de sa correction (celle de sa jumelle d'écran pour une question papier qui n'en a pas). Un code de plus de 38 caractères, une figure de plus de 330 px de large ou un tableau prennent toute la largeur ; une petite figure reste dans sa colonne. Les consignes, figures de l'énoncé et « À retenir » ne sont pas recopiés : le corrigé se lit avec la feuille. Les blancs sont mesurés ; un nombre impair de pages est signalé (recto verso). Exemple réel : les trois feuilles « arbres » de T168, 5 pages au lieu de 22 ; les deux feuilles ABR, 4 au lieu de 13.
+- **`--corrige` : le corrigé compact** (C14 vaut aussi pour un corrigé). Toutes les feuilles d'un seul tenant (comme le PDF réuni) ; chacune garde son bandeau (avec « Corrigé ») et est remplacée par une liste serrée sur deux colonnes : pour chaque question imprimée, son numéro papier (le coffre pour une question « pour aller plus loin » ou bonus), la réponse attendue en gras (en code pour du code ; la ligne d'un « Trouve l'erreur » avec son retrait ; la sortie attendue ; les lignes d'une question « ordre » dans l'ordre) et l'explication de sa correction (celle de sa jumelle d'écran pour une question papier qui n'en a pas). Un code de plus de 38 caractères, une figure de plus de 330 px de large ou un tableau prennent toute la largeur ; une petite figure reste dans sa colonne. Les consignes, figures de l'énoncé et « À retenir » ne sont pas recopiés : le corrigé se lit avec la feuille. Les blancs sont mesurés ; un nombre impair de pages est signalé (recto verso). Exemple réel : les trois feuilles « arbres » de T168, 5 pages au lieu de 22 ; les deux feuilles ABR, 4 au lieu de 13.
 - **`--corrige-feuille` : le corrigé sur la feuille** (l'ancien `--corrige` du 30/11) : chaque feuille remplie par le moteur (`window.tdCorrige()`) : la première réponse permise dans chaque case, les bonnes options cochées et marquées ✓, les cases des codes à trous, la sortie attendue, la ligne et la correction des « Trouve l'erreur » (avec son retrait) ; la correction de chaque question dans un cadre « Correction » ; dans les tableaux de questions courtes, la réponse et son explication. « Nom et prénom » disparaît, « Corrigé » s'ajoute au bandeau ; les feuilles sont mises bout à bout, chacune sur ses pages. Plus long : à réserver à une feuille qu'on veut corrigée telle quelle.
 
 Rien ne change à l'écran ni sur la feuille vierge. Le `source/corrige-pdf.py` de l'Atelier T168 n'est plus utile.
 
 ### « Pour aller plus loin » : la partie bonus d'une feuille (décision de l'enseignant, 01/12)
 
-Chaque feuille a un tronc (35 à 40 minutes, fini par tous), puis, au besoin, des exercices pour aller plus loin :
+Chaque feuille a un tronc fini par tous (sa durée : le temps calculé au barème × 1,5 ne dépasse pas la durée annoncée ; `.claude/consignes/td.md`, règle 6), puis, au besoin, des exercices pour aller plus loin :
 
 ```html
 <section class="td-aller-plus-loin">
@@ -219,8 +432,8 @@ Chaque feuille a un tronc (35 à 40 minutes, fini par tous), puis, au besoin, de
 </section>
 ```
 
-- Le titre porte « ★ » (écran et papier) et le moteur ajoute dessous, en mots : « Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille. » La section est séparée du tronc par un trait en tirets. Sans `h2`, le moteur pose le titre « Pour aller plus loin ».
-- Ses questions sont hors du tronc : « Feuille validée » ne dépend que du tronc, et l'avancement les compte à part : « Avancement : 18 sur 18, et 3 sur 9 pour aller plus loin ». Elles ne portent pas chacune la mention « ★ bonus » (la section le dit).
+- Le titre porte le coffre des bonus (écran et papier ; avant T268 : « ★ ») et le moteur ajoute dessous, en mots : « Pour aller plus loin, quand le reste de la feuille est fini : ces questions ne comptent pas pour valider la feuille. » La section est séparée du tronc par un trait en tirets. Sans `h2`, le moteur pose le titre « Pour aller plus loin ».
+- Ses questions sont hors du tronc : « Feuille validée » ne dépend que du tronc, et l'avancement les compte à part : « Avancement : 18 sur 18, et 3 sur 9 pour aller plus loin ». Elles ne portent pas chacune le coffre (le titre de la section le porte).
 - Imprimée comme le reste de la feuille (ce n'est pas `.td-plus-loin`, bloc d'écran seulement, qui reste inchangé). Les numéros continuent.
 - Une feuille sans cette section ne change pas (l'avancement garde « · bonus 0 sur 3 » pour ses questions `data-bonus`).
 
@@ -246,17 +459,17 @@ Le message d'un essai faux dit toujours ce que proposent les boutons visibles (�
 
 Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (défaut : essais faux avant le coup de pouce, avant la correction) ; **`data-retours="aussitot"`** : le retour ciblé tout de suite, sans clic (comportement d'avant). Le message d'erreur de Python d'une question « code » reste toujours affiché tout de suite. Les messages tirés au hasard ont disparu (R3) : plus de « Presque ? », de « Suis le programme ligne par ligne », de « Un coup de pouce peut t'aider ».
 
-**Au contenu (Ateliers)** : un retour ciblé ou un coup de pouce ne donne jamais la valeur attendue ni la fin du raisonnement (règle R27 proposée) ; le moteur ne peut pas le vérifier.
+**Au contenu (Ateliers)** : un retour ciblé ou un coup de pouce ne donne jamais la valeur attendue ni la fin du raisonnement (l'aide en trois temps, décision de l'enseignant du 25/11 : `.claude/consignes/exigence-de-qualite.md`, règle 14) ; le moteur ne peut pas le vérifier.
 
 ### 6. Le code sur téléphone (R23), sans fausser la structure (revu après le Gardien T181)
 
 À l'écran, à toute largeur, une ligne de **code** trop longue pour son cadre passe à la ligne ainsi :
 - le moteur range chaque ligne en trois parts : son numéro, ses bandes d'indentation, son contenu (`span.td-c`). **Seul le contenu passe à la ligne** : la première rangée garde toujours le vrai retrait de la ligne (jamais de rangée vide avant le premier mot) ;
-- chaque rangée de suite porte **« → » dans la marge des numéros** (comme la suite d'une ligne coupée sur papier), est décalée de **6 caractères** de plus que le début de la ligne (plus qu'un niveau d'indentation, pour ne pas ressembler au bloc suivant), et les bandes d'indentation descendent avec elle ;
+- chaque rangée de suite porte **« → » dans la marge des numéros** (comme la suite d'une ligne coupée sur papier), est décalée de **6 caractères** de plus que le début de la ligne (plus qu'un niveau d'indentation, pour ne pas ressembler au bloc suivant), sans bande grise ni filet d'indentation (depuis T265 ; avant, les bandes descendaient avec elle, et se lisaient comme un niveau de plus) ;
 - la coupure se fait à une espace, ou juste après `,`, `(`, `[`, ou un `.` suivi d'un nom ; **jamais au milieu d'un nom** : un nom plus long que la largeur restante fait défiler cette ligne dans son cadre ;
 - **une ligne alignée sur la précédente** (retrait qui n'est pas un multiple de 4 : la suite d'une parenthèse alignée, les rangées d'une matrice, un dictionnaire aligné) **et la ligne qu'elle continue ne passent jamais à la ligne** : elles défilent dans leur cadre, leurs colonnes gardent leur sens. `data-retour-ligne="non"` sur un `pre.td-code` l'impose à tout le code ;
 - **un message d'erreur de Python et une console ne passent jamais à la ligne** : ils défilent dans leur cadre, et les carets `^^^` restent sous le bon mot ;
-- un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (à partir de 769 px) ; la mesure est refaite au chargement complet de la page et quand une police arrive ;
+- **avant de passer une ligne à la suite** (à partir de 769 px ; T268, décision de l'enseignant : « couper la ligne, mais éviter au maximum ») : le code prend **toute la largeur de son cadre** (la marge des numéros resserrée de 2,6 à 1,75 em, presque plus de blanc à droite, et, dans une question ou un encadré hors colonnes, ses marges intérieures, jusqu'à 3 px du bord : le code ne sort jamais du cadre) ; s'il ne tient toujours pas, sa police est réduite, **jamais sous 10 pt** (13,33 px ; la taille d'écran est 15,2 px, soit 12 % de moins au plus) ; s'il ne tient pas à 10 pt, il garde sa taille et la ligne passe à la suite. Ce qui passe encore à la suite : `python3 -I charte/tester-moteur.py --lignes-coupees` (page par page, à 1440 et 1000 px) ; une ligne de 80 caractères au plus, dans une question pleine largeur, tient (essai : question 8 de la démonstration) ; la mesure est refaite au chargement complet de la page et quand une police arrive (et, depuis T265, elle voit une ligne qui a un `<wbr>` : avant, une telle ligne n'était jamais mesurée comme trop longue) ;
 - sur téléphone (560 px et moins), un commentaire de fin de ligne passe au-dessus de sa ligne (avec ses bandes), un commentaire aligné de code à trous perd son alignement, et une case de code à trous plus large que la ligne est réduite à la largeur disponible ;
 - les lignes d'une question « ordre » suivent les mêmes règles (sans numéro ni « → ») ;
 - l'éditeur (« Écris le programme ») garde son défilement : c'est l'élève qui tape.
@@ -337,7 +550,7 @@ Rien ne change **à l'écran** (comparé au pixel sur toutes les pages de TD, à
 
 | Mesure | Règle |
 |---|---|
-| **Place demandée** par une réponse | **2,5 mm par caractère** de la réponse modèle (écriture d'un·e élève, prévue large), **20 mm au moins**. Réponse modèle : pour une `courte`, la variante acceptée **la plus longue** de `data-reponse` ; pour une `libre`, sa jumelle d'écran (la question `data-support="ecran"` qui la précède : `data-reponse`, options justes ou correction), sinon sa propre correction. Une `libre` sans réponse modèle n'entre jamais dans un tableau. |
+| **Place demandée** par une réponse | **2,5 mm par caractère** de la réponse modèle (écriture d'un·e élève, prévue large), **20 mm au moins**. Réponse modèle : pour une `courte`, la **première** réponse permise de `data-reponse` (depuis T261 ; avant : la variante acceptée la plus longue) ; pour une `libre`, sa jumelle d'écran (la question `data-support="ecran"` qui la précède : `data-reponse`, options justes ou correction), sinon sa propre correction. Une `libre` sans réponse modèle n'entre jamais dans un tableau. |
 | Place d'une **étiquette** imprimée (10 pt) | 1,9 mm par caractère, plus 1 mm. |
 | **Tableau** « N° \| Consigne \| Réponse » | Une question n'y entre que si sa réponse tient dans la case. La case fait 58 mm (64 mm avec une réponse rédigée) et **s'élargit jusqu'à 100 mm** pour la plus longue réponse du tableau ; une question qui ne tiendrait pas dans 100 mm reste hors tableau, et coupe le groupe. |
 | **Étiquette** dans une case | sur la ligne d'écriture si elle en prend **un tiers au plus** et laisse la place de la réponse ; sinon **au-dessus**, avec une ligne d'écriture entière dessous. |
@@ -367,7 +580,7 @@ Sans rien changer aux pages :
 
 | Quoi | Sur papier |
 |---|---|
-| **Questions courtes qui se suivent** : `courte` sur une rangée, et `libre` à `data-lignes="1"` à consigne courte (150 caractères au plus, sans code ni tableau) | **automatique** à partir de 2 : un tableau « N° \| Consigne \| Réponse » (numéros de la suite papier, `data-etiquette` dans la case de réponse, ★ pour un bonus) ; **deux colonnes de questions** à partir de 4 si chaque consigne a 48 caractères au plus. Case de réponse : 58 mm (64 mm s'il y a une réponse rédigée), une ligne de 7 mm. **Depuis T123e** : seulement si la réponse tient dans la case (voir plus haut). Le tableau peut passer d'une page à l'autre entre deux rangées (l'en-tête est répété). Les questions `data-support="ecran"` placées entre elles ne coupent pas le groupe. |
+| **Questions courtes qui se suivent** : `courte` sur une rangée, et `libre` à `data-lignes="1"` à consigne courte (150 caractères au plus, sans code ni tableau) | **automatique** à partir de 2 : un tableau « N° \| Consigne \| Réponse » (numéros de la suite papier, `data-etiquette` dans la case de réponse, le coffre à côté du numéro d'un bonus du tronc) ; **deux colonnes de questions** à partir de 4 si chaque consigne a 48 caractères au plus. Case de réponse : 58 mm (64 mm s'il y a une réponse rédigée), une ligne de 7 mm. **Depuis T123e** : seulement si la réponse tient dans la case (voir plus haut). Le tableau peut passer d'une page à l'autre entre deux rangées (l'en-tête est répété). Les questions `data-support="ecran"` placées entre elles ne coupent pas le groupe. |
 | `libre` à `data-lignes="1"` et consigne courte, seule | ~~sur une rangée~~ : **retiré en T123e**, elle garde sa ligne pleine |
 | Code de **plus de 15 lignes**, code à trous de **plus de 10 lignes** (plus d'un tiers de page avec la consigne) | il peut se couper **entre deux lignes**, 3 lignes au moins de chaque côté (avant : 40 lignes) |
 | « Écris le programme » avec **une grille ou un schéma** (le robot), code de départ de 48 caractères au plus | la figure **à droite**, le cadre à remplir à sa gauche, la question entière |
@@ -477,7 +690,7 @@ Dans un tableau qui porte l'un de ces attributs, le texte passe à la ligne (les
 - Code à trous : des commentaires alignés en fin de ligne restent alignés malgré les cases.
 - « Je sais » sur papier : un espace entre les deux colonnes.
 - Une figure à plusieurs SVG les met côte à côte.
-- À l'écran (769 px et plus), un code qui dépassait de quelques pixels (8 % au plus de sa largeur) est un peu réduit au lieu de défiler.
+- À l'écran (769 px et plus), un code qui dépassait de quelques pixels (8 % au plus de sa largeur) est un peu réduit au lieu de défiler (depuis T268 : toute la largeur du cadre, puis jusqu'à 10 pt ; voir « Le code à l'écran »).
 - Cases à trous : `t[[[i]]]` (après un nom, une parenthèse ou un crochet) est « `t[` + case `i` + `]` » ; `= [[[1, 2]]]` reste une case qui contient la liste `[1, 2]` (moteur et `verifier-td.py`).
 - `verifier-td.py` exécute aussi les **tests cachés** (`script.td-tests`) après chaque correction d'une question « code » ; une correction qui ne donne que la partie à compléter est posée sur le code de départ (sans les blocs qu'elle réécrit), comme le fait l'élève.
 - `imprimer-td.py` voit une correction, un coup de pouce ou un retour imprimé : il les lit dans la source de la page, ligne par ligne, et contrôle qu'aucun n'est rendu sur papier. Une question « ordre » `data-support="ecran"` n'est plus cherchée dans le PDF.
@@ -615,7 +828,7 @@ python3 -I charte/nouveau-td.py nsi1/fichiers/boucles-td1 \
 | `--titre` | le titre ; un mot entre accents graves devient du code (`` `while` ``). Court : il tient sur une ligne du bandeau (26 caractères environ, en capitales). |
 | `--niveau`, `--chapitre` | la ligne au-dessus du titre. Ensemble, **40 caractères au plus** (au-delà, elle passe à la ligne et le bandeau grandit, sur papier aussi). |
 | `--bandeau` | facultatif : force le paysage. Sans lui, le bandeau est **tiré de l'identifiant** (le même sur toutes les branches ; voir § 2). |
-| `--quiz` | l'adresse du cours-quiz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quiz. |
+| `--quiz` | l'adresse du cours-quizz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quizz. |
 | `--accroche` | une ligne sous le titre, facultative (25 caractères environ). |
 
 | `--controle` | variante de contrôle : bandeau de 20 mm, puce « Contrôle ». |
@@ -645,11 +858,11 @@ Chaque bandeau a sa variante de 20 mm pour les contrôles (`bandeau-N-controle.s
 
 ## 3. Écrire le TD, pas à pas
 
-Le plan d'une feuille est toujours le même (`CLAUDE.md`, § 5, 30/11 et 1/12) : « À retenir », « Automatismes » (4 à 6 questions rapides), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » ; c'est le **tronc** (35 à 40 minutes, fini par tous ; cible de 30 minutes pour un·e élève moyen·ne) ; puis, au besoin, « Pour aller plus loin » (`section.td-aller-plus-loin`), qui remplit la page sans allonger le tronc. Une feuille fait **2 ou 4 pages A4 pleines, jamais 3**, et chaque page est **dense partout** (C20, 02/12) : pas seulement jusqu'en bas, mais sans trou à côté d'un dessin, d'un tableau ou d'un code, sans colonne à moitié vide ni vide entre deux blocs (« Remplir la page », Nouveautés du 02/12 ; guide : `MISE-EN-PAGE.md`).
+Le plan d'une feuille est toujours le même (`.claude/consignes/td.md`, « Le plan d'une feuille ») : « À retenir », « Automatismes » (4 à 6 questions rapides), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » ; c'est le **tronc**, fini par tous : le temps calculé au barème, multiplié par 1,5, ne dépasse pas la durée annoncée (arbres : « 30 minutes » annoncées, 20 au plus au barème ; pour les autres TD, la durée est une question posée à l'enseignant le 14/12) ; puis, au besoin, « Pour aller plus loin » (`section.td-aller-plus-loin`), qui remplit la page sans allonger le tronc. Une feuille fait **2 ou 4 pages A4 pleines, jamais 3**, et chaque page est **dense partout** (C20, 02/12) : pas seulement jusqu'en bas, mais sans trou à côté d'un dessin, d'un tableau ou d'un code, sans colonne à moitié vide ni vide entre deux blocs (« Remplir la page », Nouveautés du 02/12 ; guide : `MISE-EN-PAGE.md`).
 
 1. **L'objectif** : une phrase, un verbe d'action (« lire et écrire une boucle… »).
 2. **Les critères de réussite** : 3 à 5 « Je sais… », vérifiables par l'élève, sur le tronc seulement.
-3. **La durée** et le nombre de questions (`35 minutes · 11 questions, et 3 pour aller plus loin ★`).
+3. **La durée** et le nombre de questions (`30 minutes · 11 questions, et 3 pour aller plus loin`).
 4. **Les parties** : `<h2 class="td-partie">1. …</h2>`, du plus simple au plus dur ; « À retenir » (`div.td-encadre[data-genre="retenir"]`, imprimé) en tête, les automatismes (`div.td-automatismes`, avec leur figure) ensuite. Le moteur numérote les questions ; les numéros continuent d'une feuille à l'autre d'un même TD (`numeroter-feuilles.py`).
 5. **Les questions** : remplacez les exemples du squelette. Chaque question est une `<section class="td-q" data-type="…" id="qN">`, avec :
    - `<p class="td-consigne">` : la consigne, courte (tutoiement, langage inclusif) ;
@@ -702,7 +915,7 @@ Sur papier, l'en-tête demande **« Nom et prénom » et « Classe »** (la feui
 - [ ] Pas de débordement : la page à **320 px** sans défilement horizontal, en clair et en obscur ; puis 768 et 1440 px.
 - [ ] Contraste : ne changez aucune couleur dans la page ; tout est dans `assets/td-en-ligne.css` (7:1 pour le texte et le code, vérifié).
 - [ ] Rien d'essentiel par la couleur seule (une consigne ne dit jamais « la ligne rouge »).
-- [ ] Le **margouillat** est présent (`data-cachette`) ; le **QR code** pointe vers le bon cours-quiz (ou il n'y en a pas).
+- [ ] Le **margouillat** est présent (`data-cachette`) ; le **QR code** pointe vers le bon cours-quizz (ou il n'y en a pas).
 - [ ] **Sur papier, tout ce que l'élève remplit se voit nettement**, même en noir et blanc sur une imprimante fatiguée : lignes de réponse, cases du code, cases à cocher et ronds, cadre de l'éditeur, « Nom et prénom » et « Classe » ont un trait **plein, noir, de 0,5 pt au moins** (contrôlé par `imprimer-td.py`). Le rose et le cyan ne servent qu'au décor, jamais à une case à remplir ni à une information.
 - [ ] Le **pied de page** : auteur, licence CC BY-SA 4.0, « conçu avec l'aide de l'IA », « Code source sur GitHub ».
 - [ ] La **feuille imprimée est vierge** : ouvrez le PDF et regardez-le.

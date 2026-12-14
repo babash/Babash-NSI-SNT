@@ -63,7 +63,7 @@
   <p>Exemple : <code>len([1, 3, 12, 24, 3])</code> renvoie 5 ; avec <code>tab = [1, 3, 12, 24, 3]</code>, l'instruction <code>tab.append(7)</code> modifie <code>tab</code> en <code>[1, 3, 12, 24, 3, 7]</code> ; avec <code>tab = [1, 3, 12, 24, 3]</code>, l'instruction <code>tab.remove(3)</code> modifie <code>tab</code> en <code>[1, 12, 24, 3]</code>.</p>
   <p>Les deux parties de cet exercice forment un ensemble. Cependant, il n'est pas nécessaire d'avoir répondu à une question pour aborder la suivante. En particulier, on pourra utiliser les méthodes des questions précédentes même quand elles n'ont pas été codées.</p>
   <h3>Partie 1</h3>
-  <p>On considère la classe <code>Region</code> qui modélise une région sur une carte et dont le début de l'implémentation est :</p>
+  <p data-avec-suivant>On considère la classe <code>Region</code> qui modélise une région sur une carte et dont le début de l'implémentation est :</p>
   <pre class="td-code">
 class Region:
     '''Modélise une région d'un pays sur une carte.'''
@@ -411,7 +411,7 @@ def renvoie_max(self):
   <section class="td-q" data-type="libre" id="q18-papier" data-support="papier" data-lignes="2">
     <p class="td-consigne"><b>10.b.</b> Indiquer, dans le cas où cette méthode ne renvoie pas <code>None</code>, les deux particularités de la région renvoyée. </p>
   </section>
-  <section class="td-q" data-type="code" id="q19" data-fichier="pays.py" data-lignes="8" data-depart-papier="non">
+  <section class="td-q" data-type="code" data-ensemble id="q19" data-fichier="pays.py" data-lignes="8" data-depart-papier="non">
     <p class="td-consigne"><b>11.</b> Coder la méthode <code>colorie(self)</code> de la classe <code>Pays</code> qui choisit une couleur pour chaque région du pays de la façon suivante :</p>
     <ul>
       <li>On récupère la région non coloriée qui possède le plus de voisines.</li>

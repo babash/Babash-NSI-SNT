@@ -47,6 +47,12 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
      dans leur ordre ; data-proportions-papier : la largeur de la proportion ; rien ne change à l'écran ;
    - data-proportions-papier : verifier-td.py et l'impression disent la même chose d'un code trop long pour la
      colonne papier (refusé et coupé), et d'un code qui y tient (accepté, entier).
+10. T261 : imprimer-td.py --image écrit les images des trous mesurés sur le PDF de contrôle ; la boîte d'un dessin à
+   cases rectangulaires (arbre de dossiers) n'y est pas un trou, alors que mesurer-blancs.py seul en voit ; la place
+   pour écrire d'une réponse courte suit sa première réponse permise.
+11. T265 : imprimer-td.py signale une case de code à trous à l'étroit ; un cadre de code à la largeur de son contenu n'a
+   aucun blanc mesuré (il est grisé dans le PDF de contrôle), un cadre pleine largeur pour le même code est signalé ; un
+   blanc sous un dessin, dans un encadré, est un trou.
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -460,6 +466,86 @@ def essayer_densite(noter, base, pdf):
               f'{"refuse" if refuse_v else "accepte"}, imprimer-td.py {"le coupe" if coupe_i else "le garde entier"}')
 
 
+def essayer_t261(noter, base, pdf):
+    """T261 : imprimer-td.py --image (les trous du PDF de contrôle, surlignés) ; la boîte d'un dessin à cases
+    rectangulaires n'est pas un trou pour imprimer-td.py (sa boîte est grisée dans le PDF de contrôle), alors que
+    mesurer-blancs.py seul, sur le même PDF, y voit des trous ; la réponse modèle d'une courte est sa première réponse."""
+    cases = [(290, 10, 'Téléphone'), (60, 80, 'Photos'), (520, 80, 'Documents'), (0, 150, 'Plage'), (130, 150, 'Lycée'),
+             (450, 150, 'Cours'), (590, 150, 'Jeux')]
+    traits = [(350, 40, 350, 60), (120, 60, 580, 60), (120, 60, 120, 80), (580, 60, 580, 80), (120, 110, 120, 130),
+              (60, 130, 190, 130), (60, 130, 60, 150), (190, 130, 190, 150), (580, 110, 580, 130), (510, 130, 650, 130),
+              (510, 130, 510, 150), (650, 130, 650, 150)]
+    svg = ('<svg viewBox="0 0 710 182" width="710" height="182" role="img" aria-label="Un arbre de dossiers à cases rectangulaires.">'
+           '<title>Un arbre de dossiers à cases rectangulaires.</title><g fill="none" stroke="currentColor" stroke-width="2">'
+           + ''.join(f'<rect x="{x}" y="{y}" width="120" height="30"/>' for x, y, _ in cases)
+           + ''.join(f'<path d="M{a} {b}L{c} {d}"/>' for a, b, c, d in traits) + '</g><g fill="currentColor" font-size="16" text-anchor="middle">'
+           + ''.join(f'<text x="{x + 60}" y="{y + 21}">{t}</text>' for x, y, t in cases) + '</g></svg>')
+    contenu = (f'<h2 class="td-partie">Témoin T261</h2><figure class="td-schema">{svg}<figcaption>Les dossiers.</figcaption></figure>'
+               '<section class="td-q" data-type="courte" id="t1" data-reponse="ok|une réponse acceptée bien plus longue que la case ne '
+               'le permettrait à la main"><p class="td-consigne">Une réponse courte.</p></section>')
+    chemin = os.path.join(ICI, 'gabarit-td', '.temoin-t261.html')
+    dossier = os.path.join(RACINE, 'charte', '.essai-images')
+    open(chemin, 'w', encoding='utf-8').write(temoin_page(contenu))
+    try:
+        rc, out = lancer('charte/imprimer-td.py', '--image', dossier, base + 'charte/gabarit-td/.temoin-t261.html', pdf)
+        images = sorted(os.listdir(dossier)) if os.path.isdir(dossier) else []
+        spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(ICI, 'mesurer-blancs.py'))
+        mb = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mb)
+        seul = [a for a in mb.alertes(mb.mesurer(pdf)) if ' : trou ' in a]
+    finally:
+        os.remove(chemin)
+        for f in (os.listdir(dossier) if os.path.isdir(dossier) else []):
+            os.remove(os.path.join(dossier, f))
+        if os.path.isdir(dossier):
+            os.rmdir(dossier)
+    trous = [l for l in out.splitlines() if ' : trou ' in l]
+    noter(rc == 0 and bool(images) and 'images des trous' in out, f'imprimer-td.py --image : {len(images)} image(s) écrite(s), PDF vierge')
+    noter(not trous and bool(seul), f'un arbre de dossiers à cases rectangulaires : aucun trou pour imprimer-td.py (sa boîte est grisée dans le '
+          f'PDF de contrôle) ; mesurer-blancs.py seul y voit {len(seul)} trou(s) (sa limite, dite dans le LISEZMOI) ({trous[:1]})')
+    noter('t1' not in ' '.join(l for l in out.splitlines() if 'étroit' in l),
+          'la place pour écrire suit la première réponse permise (« ok ») : pas de « réponse à l\'étroit » pour une variante plus longue')
+
+
+def essayer_t265(noter, base, pdf):
+    """T265 : imprimer-td.py signale une case de code à trous à l'étroit ; un cadre de code à la largeur de son contenu est
+    grisé dans le PDF de contrôle (le blanc à droite de ses lignes courtes n'est pas mesuré), un cadre plus large que son
+    contenu reste signalé ; un blanc sous un dessin, dans un encadré, est un trou."""
+    chemin = os.path.join(ICI, 'gabarit-td', '.temoin-t265.html')
+    url = base + 'charte/gabarit-td/.temoin-t265.html'
+
+    def imprimer(contenu):
+        open(chemin, 'w', encoding='utf-8').write(temoin_page('<h2 class="td-partie">Témoin T265</h2>' + contenu))
+        try:
+            return lancer('charte/imprimer-td.py', url, pdf)
+        finally:
+            os.remove(chemin)
+    # 1. les cases d'un code à trous : la réponse modèle (la première permise), à 2,5 mm par caractère écrit à la main
+    rc, out = imprimer('<section class="td-q" data-type="trous" id="t1" data-largeur="10"><p class="td-consigne">Complète.</p>'
+                       '<pre class="td-code">\nx = [[3]]\nnom = [[premiere_valeur_de_la_liste|a]]\nprint(nom)</pre></section>')
+    etroit = [l for l in out.splitlines() if 'code à trous' in l and 'étroit' in l]
+    noter(rc == 0 and len(etroit) == 1 and 'case 2 du code à trous' in etroit[0] and '27 caractères' in etroit[0],
+          f'case de code à trous à l\'étroit (data-largeur="10") : la case de « premiere_valeur_de_la_liste » (27 caractères) signalée, pas celle de « 3 » ({etroit})')
+    # 2. un cadre à la largeur de son contenu : pas de trou ni de remarque dans le cadre ; le même code dans un cadre
+    #    pleine largeur : « dans un cadre plus large que son contenu »
+    code = '\n'.join(['resultat = calculer_la_moyenne_des_notes(liste_des_notes)'] + [f'x{k} = {k}' for k in range(8)])
+    # (le blanc dans le cadre de l'objectif, en tête du témoin, n'est pas celui du code)
+    dans = lambda o: [l for l in o.splitlines() if 'dans un cadre' in l and not l.startswith('  blancs') and ('x0' in l or 'resultat' in l)]
+    rc1, out1 = imprimer(f'<pre class="td-code" data-largeur-papier="contenu">\n{code}</pre>')
+    rc2, out2 = imprimer(f'<pre class="td-code">\n{code}</pre>')
+    noter(rc1 == 0 and not dans(out1) and rc2 == 0 and any('plus large que son contenu' in l for l in dans(out2)),
+          f'un cadre de code à sa largeur : aucun blanc mesuré dans le cadre ; pleine largeur : « plus large que son contenu » ({dans(out1)[:1]} ; {dans(out2)[:1]})')
+    # 3. un blanc sous un dessin, dans un encadré (texte à gauche, petit dessin à droite) : un trou
+    svg = ('<svg viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="Un petit arbre."><title>Un petit arbre.</title>'
+           '<g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 18L30 60M60 18L90 60"/><circle cx="60" cy="15" r="12" fill="#fff"/>'
+           '<circle cx="30" cy="66" r="12" fill="#fff"/><circle cx="90" cy="66" r="12" fill="#fff"/></g></svg>')
+    texte = ' '.join(['Un paragraphe de cours assez long pour remplir sa colonne sur plusieurs lignes, bien plus haut que le dessin.'] * 6)
+    rc, out = imprimer(f'<div class="td-encadre" data-genre="retenir"><p class="td-encadre-titre">À retenir</p><div class="td-cote-a-cote" data-proportions="2/3">'
+                       f'<div class="td-col"><p>{texte}</p></div><div class="td-col"><figure class="td-schema">{svg}<figcaption>Le petit arbre.</figcaption></figure></div></div></div>')
+    sous = [l for l in out.splitlines() if 'dans un encadré, sous un dessin' in l]
+    noter(rc == 0 and len(sous) == 1, f'un blanc sous un dessin, dans un encadré : un trou ({sous[:1]})')
+
+
 def main():
     serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencieux, directory=RACINE))
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -495,6 +581,8 @@ def main():
     essayer_etroit(noter, base, pdf)
     essayer_mise_en_page(noter, base, pdf)
     essayer_densite(noter, base, pdf)
+    essayer_t261(noter, base, pdf)
+    essayer_t265(noter, base, pdf)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):

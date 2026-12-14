@@ -151,9 +151,9 @@ def mise_a_jour(effectif, autre_effectif):
     </div>
   </section>
 
-  <p>Un client achète une planche et on a déjà vérifié qu'il y avait bien une planche de cette longueur dans le stock de la scierie.</p>
+  <p data-avec-suivant>Un client achète une planche et on a déjà vérifié qu'il y avait bien une planche de cette longueur dans le stock de la scierie.</p>
 
-  <section class="td-q" data-type="code" id="q14" data-fichier="vente.py" data-obligatoire data-lignes="4" data-depart-papier="non">
+  <section class="td-q" data-type="code" data-ensemble id="q14" data-fichier="vente.py" data-obligatoire data-lignes="4" data-depart-papier="non">
     <p class="td-consigne"><b>6.</b> Écrire une fonction <code>vendre</code> qui prend en paramètre l'effectif du stock nommé <code>effectif</code> et une longueur de planche nommée <code>longueur</code> et qui modifie le dictionnaire <code>effectif</code> en conséquence. Si le stock de planches de cette longueur devient nul, l'association devra être supprimée du dictionnaire <code>effectif</code>. On pourra utiliser <code>del d[c]</code> qui supprime la clé <code>c</code> du dictionnaire <code>d</code>.</p>
     <p>Exemple :</p>
     <pre class="td-sortie-exemple">

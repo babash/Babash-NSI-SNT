@@ -231,6 +231,11 @@ body.td-page {
 /* une question des deux supports dont le numéro diffère sur papier (T123c) : les deux numéros, un seul visible */
 .td-num-papier { display: none; }
 .td-q-bonus { font-family: var(--td-mono); font-size: .85rem; font-weight: 700; padding: 0 .45rem; border: var(--td-trait-ep) solid var(--td-encre); }
+/* T268 : le symbole des bonus (SYMBOLE_BONUS du moteur), un petit SVG au trait de la couleur du texte (aucun néon : à
+   cette taille, un néon décalé brouille le dessin) */
+.td-symbole-bonus { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; flex: none; }
+.td-q-marque-bonus { display: inline-flex; align-items: center; gap: .3em; }
 .td-q-etat { margin-left: auto; font-family: var(--td-texte); font-size: .88rem; font-weight: 700; }
 .td-est-juste .td-q-etat { color: var(--td-juste); }
 .td-est-encore .td-q-etat { color: var(--td-encore); }
@@ -317,6 +322,16 @@ textarea.td-sortie { width: 100%; line-height: var(--td-interligne-code); resize
 .td pre.td-code:not(.td-code-pret) { padding-left: .7rem; }
 /* à l'écran, un code qui dépassait de quelques pixels est réduit d'autant par le moteur (T123c) */
 @media screen { .td pre.td-code.td-ajuste, .td pre.td-erreur.td-ajuste { font-size: calc(var(--td-taille-code) * var(--td-reduc, 1)); } }
+/* T268 : un code trop large pour son cadre (écran de 769 px et plus) prend toute la largeur du cadre avant d'être réduit
+   (jusqu'à 10 pt) ou de passer à la suite (moteur, ajusterCodes) ; plus de débord hors du cadre (T265 retiré) */
+@media screen {
+  .td pre.td-code.td-serre { padding-right: .2rem; }
+  .td pre.td-code.td-serre .td-num { width: 1.75em; padding-right: .4em; margin-right: .4em; }
+  .td pre.td-code.td-serre:not(.td-aligne):not(.td-sans-num) .td-l > .td-num::after { right: .4em; }
+  /* la marge intérieure de la question (ou de l'encadré), mesurée par le moteur : le code s'étend jusqu'à 3 px de son
+     bord, à gauche et à droite, sans jamais en sortir */
+  .td pre.td-serre { margin-left: calc(-1 * var(--td-serre-g, 0px)); margin-right: calc(-1 * var(--td-serre-d, 0px)); }
+}
 .td-l { display: block; min-height: calc(var(--td-interligne-code) * 1em); }
 .td-num {
   display: inline-block; width: 2.6em; padding-right: .7em; margin-right: .6em;
@@ -593,6 +608,13 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-q > .td-consigne:first-of-type { min-height: 5.2mm; }
   .td-q-num { font-size: 11pt; padding: 0 1.6mm; box-shadow: .6mm .6mm 0 var(--td-neon-2); }
   .td-q-bonus { font-size: 10pt; }
+  /* T268 : sur papier, le symbole seul à côté du numéro (ni cadre ni mot : la légende de la feuille le dit) */
+  .td-q-marque-bonus { border: 0; padding: 0; }
+  .td-q-marque-bonus .td-q-bonus-mot { display: none; }
+  /* une feuille sans légende du coffre : « bonus » en toutes lettres à côté du coffre (titre et tableau) */
+  .td-sans-legende-bonus .td-q-marque-bonus .td-q-bonus-mot { display: inline; }
+  .td-symbole-bonus { color: #121016; }
+  .td-q-marque-bonus .td-symbole-bonus { width: 4.4mm; height: 4.4mm; vertical-align: middle; }
   .td-q p { margin: .5mm 0; }
   .td-consigne { margin: 0 0 .8mm; }
   .td-reponse { margin-top: .8mm; }
@@ -601,6 +623,9 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-code { overflow: visible; white-space: pre-wrap; padding-top: .4mm; padding-bottom: .4mm; margin: .7mm 0; border-width: 1px; border-left-width: 3px; }
   /* un message d'erreur long passe à la ligne (il n'est jamais coupé hors de la page) */
   .td pre.td-console, .td pre.td-erreur { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; padding: .6mm 2mm .4mm; margin: 0 0 .8mm; border-width: 1px; border-left-width: 3px; line-height: 1.22; }
+  /* T326 : la suite d'une ligne de message passée à la ligne est décalée de 2 caractères (feuille 1 des arbres, question
+     35 : « … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message) ; la 1re rangée ne bouge pas */
+  .td pre.td-erreur .td-l { padding-left: 2ch; text-indent: -2ch; }
   .td-etiquette-console { font-size: 13pt; margin: 1.2mm 2mm -2.2mm auto !important; }
   .td-num { width: 2.4em; padding-right: .55em; margin-right: .5em; }
 
@@ -608,8 +633,16 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-champ, .td-trou { color: #121016 !important; background: #fff !important; border: 0 !important; border-bottom: var(--td-saisie-ep) solid var(--td-saisie) !important; border-radius: 0; }
   /* case à compléter dans le code : cadre noir net, assez large pour écrire à la main */
   .td-trou { border: var(--td-saisie-ep) solid var(--td-saisie) !important; min-width: 12mm; height: 5.4mm; margin: .2mm .6mm; vertical-align: middle; }
-  .td pre.td-code-trous .td-l { min-height: 6.2mm; line-height: 6.2mm; }
-  .td pre.td-code-trous .td-ind, .td pre.td-code-trous .td-num { height: 6.2mm; vertical-align: top; }
+  /* la hauteur d'écriture (6,2 mm) seulement pour les lignes qui ont une case ; les autres lignes d'un code à trous
+     gardent la hauteur d'un code ordinaire (T268, pilote C22 de l'Atelier T270 : 11 à 14 mm gagnés sur une feuille) */
+  /* data-trous-papier="reponse" (T268, C22) : chaque case à la place de sa réponse modèle écrite à la main */
+  .td input.td-trou[style*="--td-trou-papier"] { width: var(--td-trou-papier) !important; min-width: 0; }
+  .td pre.td-code-trous .td-l:has(.td-trou), [data-trous-lignes="toutes"] pre.td-code-trous .td-l { min-height: 6.2mm; line-height: 6.2mm; }
+  .td pre.td-code-trous .td-l:has(.td-trou) > :is(.td-ind, .td-num),
+  [data-trous-lignes="toutes"] pre.td-code-trous .td-l > :is(.td-ind, .td-num) { height: 6.2mm; vertical-align: top; }
+  /* data-trous-lignes="toutes" (sur la question ou <main>) : l'ancien rendu, 6,2 mm pour toutes les lignes ; seulement pour
+     garder le nombre de pages d'une feuille publiée en attendant sa recomposition (T268 : quatre feuilles passeraient de
+     4 à 3 pages) ; jamais pour remplir une page */
   input.td-champ { min-height: 6mm; padding: 0 1mm; }
   .td-ligne-champ { margin: .6mm 0; }
   /* lignes à remplir : autant que data-lignes (sinon, que de lignes attendues), 7 mm chacune */
@@ -808,10 +841,15 @@ textarea.td-libre { width: 100%; resize: vertical; }
    L'ordre de lecture est TOUJOURS celui de la page (DOM) : au clavier, au lecteur d'écran, sur téléphone
    (une colonne) et dans la numérotation des questions. */
 
+/* un mot à trait d'union qui ne se coupe pas (« ci-contre ») : <span class="td-insecable">ci-contre</span> (T261) */
+.td .td-insecable { white-space: nowrap; }
+
 /* ── Côte à côte ── */
 .td-cote-a-cote { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; margin: .4rem 0 .6rem; align-items: start; }
 .td-cote-a-cote > .td-col { min-width: 0; }
 .td-cote-a-cote > .td-col > :first-child { margin-top: 0; }
+/* 1/2 (le défaut) est écrit : sans lui, un côte à côte imbriqué héritait des proportions de son parent (T261) */
+.td-cote-a-cote:not([data-proportions]), .td-cote-a-cote[data-proportions="1/2"] { --td-p1: 1fr; --td-p2: 1fr; }
 .td-cote-a-cote[data-proportions="1/3"] { --td-p1: 1fr; --td-p2: 2fr; }
 .td-cote-a-cote[data-proportions="2/3"] { --td-p1: 2fr; --td-p2: 1fr; }
 .td-cote-a-cote[data-proportions="2/5"] { --td-p1: 2fr; --td-p2: 3fr; }
@@ -829,6 +867,10 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td :is(.td-encadre, .td-col, .td-colonnes) :is(.td-cote-a-cote, .td-colonnes) { width: auto; margin-left: 0; margin-right: 0; }
   .td-cote-a-cote { grid-template-columns: minmax(0, var(--td-p1, 1fr)) minmax(0, var(--td-p2, 1fr)); }
   .td-cote-a-cote > .td-col.td-collant { position: sticky; top: var(--td-haut-collant, 3.5rem); }
+  /* T268 (C22) : un côte à côte « papier seulement » (data-ecran="pile") : à l'écran, les deux colonnes l'une sous
+     l'autre, à la largeur du texte ; sur papier, côte à côte comme les autres */
+  .td .td-cote-a-cote[data-ecran="pile"] { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; margin-right: 0; }
+  .td-cote-a-cote[data-ecran="pile"] > .td-col.td-collant { position: static; }
   /* dans une colonne de questions, le code des questions garde sa largeur (pas de réduction) */
 }
 
@@ -902,15 +944,18 @@ textarea.td-libre { width: 100%; resize: vertical; }
 /* ── Code à l'écran (T140, revu en T177 après le Gardien T181 ; R23, B1, B2) : une ligne de code trop longue passe à
    la ligne SANS FAUSSER LA STRUCTURE. Le moteur range chaque ligne en : numéro | bandes d'indentation | contenu
    (span.td-c). Seul le contenu passe à la ligne : la première rangée garde le vrai retrait ; les rangées de suite
-   sont décalées de 6 caractères de plus (plus qu'un niveau), portent « → » dans la marge des numéros, et les bandes descendent avec
+   sont décalées de 6 caractères de plus (plus qu'un niveau), portent « → » dans la marge des numéros, et (T265) les bandes ne descendent pas avec
    elles. Coupure aux espaces et après , ( [ ou un « . » devant un nom (<wbr> posés par le moteur), jamais au milieu
    d'un nom : un nom trop long fait défiler la ligne dans son cadre. Un code aligné en colonnes (td-aligne), un
    message d'erreur et une console ne passent jamais à la ligne : ils défilent dans leur cadre (les carets restent
-   sous le bon mot). Un code qui ne dépasse que de 8 % au plus est d'abord un peu réduit (classe td-ajuste, mesurée
-   sans retour à la ligne : td-mesure). Le papier a ses propres règles (@media print). ── */
+   sous le bon mot). Un code trop large prend d'abord toute la largeur du cadre (td-serre), puis est réduit jusqu'à 10 pt
+   (td-ajuste ; mesure sans retour à la ligne : td-mesure), et seulement ensuite passe à la suite (T268). Le papier a ses propres règles (@media print). ── */
 @media screen {
   .td pre.td-code:not(.td-aligne) .td-l:not(.td-l-com):has(> .td-c) { display: flex; align-items: stretch; }
   .td pre.td-code:not(.td-aligne) .td-l > .td-num, .td pre.td-code:not(.td-aligne) .td-l > .td-ind { flex: none; height: auto; min-height: calc(var(--td-interligne-code) * 1em); }
+  /* T265 : les bandes et filets d'indentation s'arrêtent à la première rangée de la ligne : sur les rangées de suite
+     (une ligne passée à la ligne), ni bande grise ni filet, qu'on aurait pris pour un niveau de plus ; « → » marque la suite */
+  .td pre.td-code:not(.td-aligne) .td-l:has(> .td-c) > .td-ind { align-self: flex-start; height: calc(var(--td-interligne-code) * 1em); }
   .td pre.td-code:not(.td-aligne) .td-l > .td-c { flex: 1 1 0; min-width: 0; white-space: pre-wrap; overflow-wrap: normal; word-break: normal;
     padding-left: 6ch; text-indent: -6ch; }
   .td pre.td-code:not(.td-aligne) .td-c > * { text-indent: 0; }
@@ -920,8 +965,22 @@ textarea.td-libre { width: 100%; resize: vertical; }
     white-space: pre; position: absolute; top: calc(var(--td-interligne-code) * 1em); left: 0; right: .7em; text-align: right; }
   /* une ligne figée (alignée sur une autre) : jamais à la ligne */
   .td pre.td-code .td-l.td-l-fige > .td-c { white-space: pre; flex: none; }
+  /* T326 : sur téléphone, une ligne figée qui porte une case de code à trous passe quand même à la suite (Golden Sac,
+     questions 12 et 13, à 320 px : les cases « poids » et « place » sortaient du cadre, sans indice de défilement) ;
+     l'alignement des colonnes y compte moins qu'une case qu'on ne voit pas. Posé par le moteur (td-fige-suite), sauf
+     quand la première rangée de la ligne resterait vide */
+  @media (max-width: 768px) {
+    .td pre.td-code:not(.td-aligne) .td-l.td-l-fige.td-fige-suite > .td-c { white-space: pre-wrap; flex: 1 1 0; min-width: 0; }
+    /* un cadre qui défile encore : une ombre à droite, l'indice qu'il y a plus loin (posée par le moteur, td-defile) */
+    .td pre.td-defile { box-shadow: inset -16px 0 12px -10px var(--td-encre); }
+  }
   .td pre.td-mesure .td-l { display: block !important; }
   .td pre.td-mesure .td-c { white-space: pre !important; }
+  /* T265 : un <wbr> (posé par le moteur après « , » « ( » « [ ») restait une occasion de coupure, même en white-space: pre :
+     la mesure ne voyait jamais déborder une ligne qui en avait un (le code n'était ni réduit, ni élargi) */
+  .td pre.td-mesure wbr { display: none; }
+  /* T268 : une case de code à trous se mesure à sa vraie largeur (son plafond « 100 % de la rangée » cachait le débord) */
+  .td pre.td-mesure .td-trou { max-width: none !important; }
   .td pre.td-code .td-trou { max-width: calc(100% - 1ch); }
   /* une case de code à trous (T207, revu après le Gardien T210) : 5 caractères au moins (lisible, on y tape), ou toute la
      place de sa rangée si la rangée est plus étroite ; jamais coupée au bord du cadre (hors d'une ligne figée ou d'un code
@@ -1005,10 +1064,14 @@ textarea.td-libre { width: 100%; resize: vertical; }
   /* sauts de page voulus, blocs gardés ensemble */
   .td [data-saut="avant"] { break-before: page; }
   .td [data-saut="apres"] { break-after: page; }
-  .td [data-ensemble] { break-inside: avoid; }
+  /* T331 : !important, car data-ensemble est une demande explicite de la page ; sans lui, les règles « break-inside: auto »
+     d'une question qui a un code, un tableau ou une figure (.td-q:has(…), plus spécifiques) l'emportaient : l'attribut
+     posé sur une question restait sans effet (td-bac-processus feuille 3, q17 ; dm-poo-liste, q8) */
+  .td [data-ensemble] { break-inside: avoid !important; }
   .td [data-avec-suivant] { break-after: avoid; }
   /* code compact : interligne serré (10 pt toujours) */
-  .td pre.td-code[data-compact] { line-height: 1.18; }
+  /* T261 : la variable aussi (les lignes et les bandes d'indentation en dépendent : sans elle, le gain était nul) */
+  .td pre.td-code[data-compact] { --td-interligne-code: 1.18; line-height: 1.18; }
   /* une réponse courte plus longue que sa ligne : deux lignes (ou plus) d'écriture de 7 mm (T140) */
   .td-q.td-courte-multi .td-ligne-champ { align-items: flex-start; flex-wrap: nowrap; }
   .td-q.td-courte-multi .td-ligne-champ > label { line-height: 7mm; white-space: nowrap; }
@@ -1067,12 +1130,27 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 .td-auto-actions { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: .55rem .7rem .6rem; }
 .td-auto-etat { margin: 0; font-weight: 700; }
 .td-auto-etat:empty { display: none; }
-/* à partir de 560 px : la consigne et la case sur une même rangée */
+/* T261 : sous 560 px, un titre chargé (« ★ bonus », « À ton tour », « non corrigée en ligne ») prend toute sa rangée et la
+   consigne passe dessous (avant : la consigne, serrée à côté du titre, débordait du bloc et la page défilait) */
+@media screen and (max-width: 559.98px) {
+  .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
+}
+/* T265 : la largeur minimale de la consigne. Le bloc est un conteneur : la consigne et la case ne se mettent sur une même
+   rangée que si le BLOC a 420 px au moins (la consigne a alors 170 px environ, ou plus) ; plus étroit (un bloc dans une
+   colonne étroite, à côté de sa figure ; la première colonne d'un côte à côte 1/3 ou 1/4), la case passe sous la consigne,
+   comme sur téléphone. Sans effet sur un bloc pleine largeur. */
+@media screen { .td-automatismes.td-auto-pret { container-type: inline-size; } }
+@container (max-width: 419.98px) {
+  .td-auto-pret > .td-q.td-auto-q:has(> .td-q-titre > :is(.td-q-bonus, .td-q-tour)) > :is(.td-q-titre, .td-consigne) { grid-column: 1 / -1; }
+}
+/* à partir de 560 px de fenêtre (et 420 px de bloc) : la consigne et la case sur une même rangée */
 @media screen and (min-width: 560px) {
-  .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
-  .td-auto-pret > .td-q.td-auto-q > .td-reponse { grid-column: 3; grid-row: 1; margin: 0; }
-  .td-auto-pret > .td-q.td-auto-q > :not(.td-q-titre):not(.td-consigne):not(.td-reponse) { grid-column: 1 / -1; }
-  .td-auto-pret .td-auto-q .td-reponse > .td-retour-zone, .td-auto-pret .td-auto-q .td-reponse > .td-actions { margin-top: .25rem; }
+  @container (min-width: 420px) {
+    .td-auto-pret > .td-q.td-auto-q { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 40%); }
+    .td-auto-pret > .td-q.td-auto-q > .td-reponse { grid-column: 3; grid-row: 1; margin: 0; }
+    .td-auto-pret > .td-q.td-auto-q > :not(.td-q-titre):not(.td-consigne):not(.td-reponse) { grid-column: 1 / -1; }
+    .td-auto-pret .td-auto-q .td-reponse > .td-retour-zone, .td-auto-pret .td-auto-q .td-reponse > .td-actions { margin-top: .25rem; }
+  }
 }
 .td-auto-pret .td-auto-q input.td-champ { width: 100%; min-width: 0; flex: 1 1 6rem; }
 /* une question à choix dans le bloc : ses options sous la consigne, sur toute la largeur */
@@ -1086,6 +1164,16 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-auto-pret .td-auto-q .td-q-titre .td-q-mot { position: static; width: auto; height: auto; clip: auto; }
   /* tableau « N° | Consigne | Réponse » dans une colonne étroite (côte à côte) : un numéro plus étroit */
   .td table.td-groupe.td-groupe-etroit .td-groupe-n { width: 10mm; padding-left: .8mm; padding-right: .8mm; }
+  /* T268 : une question bonus du tronc, dans un tableau : le symbole des bonus à côté du numéro, sur la même ligne ; la
+     colonne des numéros ne change pas de largeur (10, 12 ou 17 mm) et la rangée garde sa hauteur */
+  .td table.td-groupe th.td-groupe-n-bonus { white-space: nowrap; padding-left: .4mm; padding-right: .4mm; }
+  .td table.td-groupe .td-groupe-bonus-mot { display: none; }
+  .td-sans-legende-bonus table.td-groupe .td-groupe-bonus-mot { display: inline-block; margin-right: 1.4mm; padding: 0 1mm; font: 700 10pt/1.25 var(--td-mono);
+    border: 1px solid #121016; white-space: nowrap; }
+  .td table.td-groupe .td-groupe-bonus { width: 4mm; height: 4mm; margin-left: .9mm; vertical-align: middle; position: relative; top: -.2mm; }
+  /* une colonne des numéros étroite (10 ou 12 mm) n'a pas la place d'un numéro à deux chiffres et du symbole : elle passe
+     à 14 mm, seulement dans un tableau qui a une question bonus du tronc (la colonne d'un tableau de 17 mm ne change pas) */
+  .td table.td-groupe.td-groupe-avec-bonus.td-groupe-etroit .td-groupe-n, .td table.td-groupe.td-groupe-avec-bonus.td-groupe-2 .td-groupe-n { width: 14mm; }
 
   /* « Je sais… » : de vraies cases vides, à cocher au stylo (et non des carrés noirs pleins) */
   .td-criteres { list-style: none; }
@@ -1101,6 +1189,12 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 /* une figure seule dans sa colonne (côte à côte) : centrée dans la colonne */
 .td-cote-a-cote > .td-col > figure.td-schema { text-align: center; }
 .td-cote-a-cote > .td-col > figure.td-schema > svg { display: block; margin-left: auto; margin-right: auto; }
+/* T261 : data-disposition="ligne" sur une figure à plusieurs dessins : côte à côte, centrés, alignés en bas, à la ligne
+   s'ils ne tiennent pas (la légende dessous) ; sans lui, dans une colonne, ils s'empilent (comme avant) */
+.td .td-schema[data-disposition="ligne"] { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .4rem 1rem; }
+.td .td-schema[data-disposition="ligne"] > svg { display: block; margin: 0; flex: 0 1 auto; min-width: 0; }
+.td .td-schema[data-disposition="ligne"] > figcaption { flex: 1 1 100%; }
+@media print { .td .td-schema[data-disposition="ligne"] { gap: 1mm 4mm; } }
 
 /* commentaire de fin de ligne au-dessus de sa ligne, sur téléphone seulement (T177, R23) ; jamais sur papier */
 .td-l.td-l-com { display: none; }
@@ -1134,10 +1228,10 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
 }
 
 /* ── « Pour aller plus loin » (section.td-aller-plus-loin, T177, décision du 01/12) : la partie bonus d'une feuille,
-   après le tronc. Le titre porte « ★ » et un trait en tirets ; la mention est écrite en mots (jamais la couleur
+   après le tronc. Le titre porte le symbole des bonus (T268 ; avant : « ★ ») et un trait en tirets ; la mention est écrite en mots (jamais la couleur
    seule) ; imprimée, comme le reste de la feuille ── */
 .td-aller-plus-loin { margin-top: 1.6rem; padding-top: .3rem; border-top: 2px dashed var(--td-encre); }
-.td h2.td-titre-loin::before { content: "★ "; }
+.td h2.td-titre-loin > .td-symbole-bonus { width: 1em; height: 1em; vertical-align: -.12em; }
 .td-loin-note { font-style: italic; color: var(--td-encre-douce); margin: .2rem 0 .6rem; }
 @media print {
   .td-aller-plus-loin { margin-top: 3mm; padding-top: 1mm; border-top: 1.2px dashed #121016; }
@@ -1163,6 +1257,7 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-cc-tete { margin: 0 !important; }
   .td-cc-n { display: inline-block; min-width: 6mm; margin-right: 1.6mm; padding: 0 1mm; text-align: center; font-family: var(--td-titres); font-size: 11pt; color: #fff; background: #121016; }
   .td-cc-bonus { margin-right: 1.2mm; font-weight: 700; }
+  .td-cc-bonus .td-symbole-bonus { width: 3.8mm; height: 3.8mm; vertical-align: -.8mm; }
   .td-cc-rep { font-weight: 700; }
   code.td-cc-rep { font-family: var(--td-mono); font-size: 10pt; white-space: pre-wrap; }
   .td-cc-bloc { margin: .6mm 0 .4mm; padding: .4mm 2mm; font: 700 10pt/1.25 var(--td-mono); white-space: pre-wrap; border-left: 2px solid #121016; }
@@ -1178,6 +1273,10 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
    toute la largeur (la zone de réponse monte à droite du code) ; data-cote-reponse="dessous" : la réponse sous tout */
 @media print {
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > pre.td-code { grid-column: 1 / 3; grid-row: 2; }
+  /* T261 : le code à la largeur de ses lignes (35 mm au moins), la zone de réponse prend tout le reste (avant : le code
+     sur la moitié de la largeur, quelle que soit sa longueur, et un vide à sa droite dans son cadre) */
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) { grid-template-columns: auto minmax(0, max-content) minmax(60mm, 1fr); }
+  .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > pre.td-code { width: max-content; min-width: 35mm; max-width: 100%; }
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 3; grid-row: 2; margin: 0; align-self: start; }
   .td .td-q.td-cote[data-type="erreur"].td-erreur-dessous:has(> .td-erreur-bloc) > .td-erreur-bloc { grid-column: 1 / -1; grid-row: 3; margin: .6mm 0 0; }
   .td .td-q.td-cote[data-type="erreur"].td-reponse-dessous:has(> .td-erreur-bloc) > .td-reponse { grid-column: 1 / -1; grid-row: 4; margin: .6mm 0 0; }
@@ -1233,4 +1332,9 @@ body.td-page, body.td-page *, body.td-page *::before, body.td-page *::after {
   .td-cote-a-cote[data-equilibre] > .td-col > :is(.td-table, .td-automatismes):nth-last-child(1 of :not([data-support="ecran"], .td-groupe-membre, script, template, [hidden], .td-ecran-seul)) table { flex: 1 1 auto; }
   /* une figure à la largeur de sa colonne */
   .td-schema[data-largeur-papier="pleine"] > svg { width: 100% !important; height: auto; margin-left: 0; margin-right: 0; }
+  /* T261 : data-largeur-papier="contenu" sur un div.td-col : la colonne à la largeur de son plus large cadre ou dessin,
+     calculée par le moteur (largeursContenu, la même règle que verifier-td.py) ; l'autre colonne prend le reste */
+  .td-cote-a-cote.td-largeur-contenu { grid-template-columns: var(--td-cols-papier); }
+  /* data-largeur-papier="contenu" sur un cadre (pre.td-code, code à trous, console) : le cadre à la largeur de son contenu */
+  .td pre:is(.td-code, .td-console)[data-largeur-papier="contenu"] { width: max-content; max-width: 100%; }
 }
