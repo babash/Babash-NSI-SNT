@@ -17,6 +17,8 @@ Contrôles :
     12/11/2026, tout est visible par défaut : un document caché n'est qu'une information) ;
   - règles 19 et 20 (TD en PDF et en page HTML, critères de la page HTML et de l'éditeur de code),
     licences et auteurs : avertissements pour une création de l'enseignant, information sinon ;
+  - types « Quizz » et « QCM Pronote » (T307) : information pour une fiche qui porte le mot-clé
+    « cours-quiz » sans le type « Quizz », ou un QCM Pronote qui porte aussi un autre type ;
   - aucune donnée sensible : mot de passe, identifiant, clé secrète, jeton.
 
 Python 3 standard, sans dépendance. Si le module jsonschema est installé, il sert de
@@ -1281,6 +1283,19 @@ class Validation:
                 self.rapport.attention(fichier, "documents",
                                        f"TD sans {' ni '.join(manque)} : un TD existe toujours en PDF imprimable et en page "
                                        "HTML en ligne, responsive et auto-corrective (philosophie éducative, § 14, règle 19)")
+
+        # Types « Quizz » et « QCM Pronote » (demande de l'enseignant du 7/12/2026, T307) : les types ne sont pas
+        # exclusifs ; un cours-quizz d'introduction porte « Cours » et « Quizz », un QCM Pronote son type seul.
+        # Simples informations, pour aider la mise à jour des fiches.
+        types = f.get("types") if isinstance(f.get("types"), list) else []
+        mots = f.get("mots_cles") if isinstance(f.get("mots_cles"), list) else []
+        if "quizz" not in types and any(isinstance(m, str) and m.strip().lower() == "cours-quiz" for m in mots):
+            self.rapport.info(fichier, "types", "mot-clé « cours-quiz » : un cours-quizz porte le type « Quizz » "
+                                                "(et « Cours » pour un cours-quizz d'introduction)")
+        if "qcm-pronote" in types and len(types) > 1:
+            autres = ", ".join(f"« {self.valeurs.get('types', {}).get(t, {}).get('libelle', t)} »" for t in types if t != "qcm-pronote")
+            self.rapport.info(fichier, "types", f"un QCM Pronote porte d'ordinaire ce type seul (décision du 7/12/2026) ; "
+                                                f"ici aussi {autres} : est-ce voulu ?")
 
         # Visibilité (§ 3.2) : ce que voit chaque public
         vu = {}

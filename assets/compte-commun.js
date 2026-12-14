@@ -212,7 +212,7 @@
       ['td', 'premiere-feuille', 'Première feuille', 'Valider en ligne sa première feuille de TD.', 'premiers_pas', 'page', []],
       ['td', 'erreur-surmontee', 'Erreur surmontée', 'Valider un exercice après au moins un essai raté.', 'perseverance', 'page', ['compagnon:robot']],
       ['td', 'lecteur-de-traces', 'Lecteur de traces', 'Lire jusqu\'au bout le message d\'erreur de Python.', 'maitrise', 'page', [], 'Il paraît que certains messages d\'erreur cachent un indice.'],
-      ['quizz_nsi', 'jusqu-au-bout', 'Jusqu\'au bout', 'Suivre un cours-quiz jusqu\'à la dernière question.', 'perseverance', 'page', []],
+      ['quizz_nsi', 'jusqu-au-bout', 'Jusqu\'au bout', 'Suivre un cours-quizz jusqu\'à la dernière question.', 'perseverance', 'page', []],
       ['vacances', 'premiere-case', 'Première case', 'Ouvre et valide ta première case du calendrier.', 'premiers_pas', 'serveur', ['main:case_surprise']],
       ['court_circuit', 'premier-circuit', 'Premier circuit', 'Faire avancer son robot jusqu\'au bout d\'un circuit.', 'premiers_pas', 'serveur', []],
       ['court_circuit', 'sortie-de-la-grotte', 'Sortie de la grotte', 'Trouver la sortie de la grotte avec une boucle.', 'exploration', 'serveur', ['compagnon:roussette']],
@@ -228,7 +228,7 @@
     var bareme = [
       ['td', 'feuille_validee', 'Feuille de TD validée en ligne', 30, true],
       ['td', 'exercice_valide', 'Exercice de TD validé en ligne', 5, true],
-      ['quizz_nsi', 'cours_quiz_suivi', 'Cours-quiz suivi jusqu\'au bout', 15, true],
+      ['quizz_nsi', 'cours_quiz_suivi', 'Cours-quizz suivi jusqu\'au bout', 15, true],
       ['vacances', 'mini_jeu_fait', 'Mini-jeu du calendrier des vacances', 5, false],
       ['gombessa', 'mission_reussie', 'Mission réussie dans Expédition Gombessa', 10, false],
       ['court_circuit', 'challenge_reussi', 'Challenge réussi dans Court-circuit', 10, false],
@@ -241,7 +241,7 @@
       ['td', 'feuille_validee', 'td:poo-td1', 'TD 1 de POO'],
       ['td', 'feuille_validee', 'td:boucles-td2', 'TD 2 : les boucles'],
       ['td', 'exercice_valide', 'td:boucles-td2/ex3', 'TD 2 : les boucles, exercice 3'],
-      ['quizz_nsi', 'cours_quiz_suivi', 'quizz:piles-files', 'Cours-quiz : piles et files']
+      ['quizz_nsi', 'cours_quiz_suivi', 'quizz:piles-files', 'Cours-quizz : piles et files']
     ].map(function (a) { return { application: a[0], evenement: a[1], cle: a[2], nom: a[3], actif: true }; });
 
     /* Tableaux de bord : dans la démonstration, ils ouvrent la démonstration de chaque application */

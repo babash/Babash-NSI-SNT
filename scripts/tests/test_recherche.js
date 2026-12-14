@@ -182,5 +182,48 @@ console.log('Pertinence des filtres (T218)');
   cas('valeurs propres : « arbres » et « ABR » comptent pour une', feuilleTest.join() === 'donnees.arbre.abr,algo.parcours', feuilleTest.join());
 }
 
+/* T307 : les types « Quizz », « QCM Pronote » et « Escape game » (7/12 et 8/12/2026), avec les fiches telles que
+   la page les indexe (champsFiche, groupesSynonymes), dans l'état d'arrivée des fiches : un cours-quizz porte
+   « Cours » et « Quizz », un quizz de révision « Quizz » seul, un QCM Pronote son type seul. */
+console.log('Types Quizz, QCM Pronote et Escape game (T307)');
+{
+  const listesT = {}; // les listes seules, comme referentiels.valeurs de bibliotheque.json
+  Object.keys(valeurs).forEach(k => { if (Array.isArray(valeurs[k])) listesT[k] = valeurs[k]; });
+  const refsT = R.references({ valeurs: listesT, programmes: [], notions: notions });
+  const typesT = valeurs.types.map(t => t.id);
+  cas('référentiel : les trois types existent, avec leurs libellés',
+    ['quizz', 'qcm-pronote', 'escape-game'].every(t => typesT.includes(t))
+    && refsT.valeurs.types.quizz.libelle === 'Quizz' && refsT.valeurs.types['qcm-pronote'].libelle === 'QCM Pronote'
+    && refsT.valeurs.types['escape-game'].libelle === 'Escape game');
+  const FT = [
+    { id: 'cq-arbres', titre: 'Cours-quizz : les arbres binaires', types: ['cours', 'quizz'] },
+    { id: 'rq-piles', titre: 'Révision-Quizz : piles et files', types: ['quizz'] },
+    { id: 'pronote-sql', titre: 'Requêtes SELECT', types: ['qcm-pronote'] },
+    { id: 'eg-binaire', titre: 'Le margouillat a parlé', types: ['escape-game'] },
+    { id: 'td-boucles', titre: 'TD : les boucles', types: ['td'] },
+    { id: 'cc-sql', titre: 'Contrôle de SQL', types: ['evaluation'] },
+    { id: 'jeu-robot', titre: 'Un jeu de robot', types: ['jeu'] },
+  ];
+  const ixT = new R.Index({ notions });
+  ixT.ajouterSynonymes(R.groupesSynonymes({ valeurs: listesT }));
+  FT.forEach(f => ixT.ajouter(f.id, R.champsFiche(f, refsT), f.notions));
+  ixT.preparer();
+  const idsT = q => ixT.chercher(q).resultats.map(r => r.id);
+  const tous = (q, att) => att.every(a => idsT(q).includes(a));
+  const aucun = (q, ex) => ex.every(a => !idsT(q).includes(a));
+  cas('« quizz » trouve le cours-quizz et le quizz de révision', tous('quizz', ['cq-arbres', 'rq-piles']), 'trouvées : ' + idsT('quizz'));
+  cas('« quiz » (un z) aussi', tous('quiz', ['cq-arbres', 'rq-piles']), 'trouvées : ' + idsT('quiz'));
+  cas('« cours-quiz » trouve le cours-quizz', tous('cours-quiz', ['cq-arbres']), 'trouvées : ' + idsT('cours-quiz'));
+  cas('« QCM » trouve le QCM Pronote et les quizz', tous('QCM', ['pronote-sql', 'cq-arbres', 'rq-piles']), 'trouvées : ' + idsT('QCM'));
+  cas('« QCM » ne trouve plus un contrôle (évaluation) qui ne parle pas de QCM', aucun('QCM', ['cc-sql']), 'trouvées : ' + idsT('QCM'));
+  cas('« Pronote » trouve le QCM Pronote, pas les quizz', tous('Pronote', ['pronote-sql']) && aucun('Pronote', ['cq-arbres', 'rq-piles']),
+    'trouvées : ' + idsT('Pronote'));
+  cas('« quizz Pronote » trouve le QCM Pronote', idsT('quizz Pronote')[0] === 'pronote-sql', 'trouvées : ' + idsT('quizz Pronote'));
+  cas('« escape game » trouve l\'escape game, pas les autres jeux', tous('escape game', ['eg-binaire']) && aucun('escape game', ['jeu-robot']),
+    'trouvées : ' + idsT('escape game'));
+  cas('« escape » aussi', tous('escape', ['eg-binaire']), 'trouvées : ' + idsT('escape'));
+  cas('« quizz » ne trouve ni le TD ni le contrôle', aucun('quizz', ['td-boucles', 'cc-sql']), 'trouvées : ' + idsT('quizz'));
+}
+
 console.log('\n' + n + ' cas, ' + echecs + ' échec(s)');
 process.exit(echecs ? 1 : 0);
