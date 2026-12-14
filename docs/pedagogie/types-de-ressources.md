@@ -45,9 +45,9 @@ Une séquence, pour l'auteur, c'est : un cours bref, beaucoup de pratique, une t
 - **Exemples.** [Lagon Arena](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=lagon-arena), [Expédition Gombessa](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=expedition-gombessa), [Alien Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=alien-python), [Court-circuit](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=court-circuit). → [Le document](types/application-de-jeu.md)
 
 ### Le quiz Pronote
-- **Son rôle.** L'automatisme et le diagnostic : quelques questions à choix unique, avec une explication pour chaque réponse.
+- **Son rôle.** L'automatisme et le diagnostic : quelques questions, le plus souvent à choix unique, avec une explication pour chaque réponse.
 - **Quand.** En rituel de début de séance, ou à la maison, sur téléphone : un travail court et régulier.
-- **Exemple.** Aucun quiz Pronote n'est encore publié sur le site ; les questions du cours-quiz suivent les mêmes règles. → [Le document](types/quiz.md)
+- **Exemple.** [QCM Pronote : Arbres binaires et ABR (révision)](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision), l'un des dix-sept QCM Pronote publiés ; les questions du cours-quiz suivent les mêmes règles. → [Le document](types/quiz.md)
 
 ### Le contrôle et le contrôle de notions
 - **Son rôle.** Le contrôle de notions vérifie les briques de base à mi-chapitre. Le contrôle de fin de séquence évalue, au format du bac en terminale.

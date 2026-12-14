@@ -29,7 +29,9 @@ dossier de travail :
     document « Code source » ;
   - sensibles.py : des textes ordinaires avec « (sur) », « [point] », « (dot) », « [at] », puis deux
     adresses électroniques masquées pour les robots (T65), dans un petit dépôt git ; un code de classe
-    (trois caractères, tiret, trois caractères), signalé et masqué, mais pas « sud-est » (alerte du 20/11).
+    (trois caractères, tiret, trois caractères), signalé et masqué, mais pas « sud-est » (alerte du 20/11) ;
+  - impression.py (T306) : une page qui retire un élément trop large à l'événement beforeprint, comme un
+    TD en ligne, n'est pas signalée ; un bloc vraiment trop large l'est (Chrome).
 """
 import json
 import os
@@ -413,5 +415,26 @@ subprocess.run(["git", "-C", depot_classe, "add", "-A"], check=True)
 code, sortie = outil("sensibles.py", depot_classe)
 attendre("sensibles.py : un code de classe en commentaire, signalé et masqué, code 1", code, sortie, 1,
          presents=[r"^\[à examiner\] code de classe \| commentaire\.js:1 \|", r"Q…\(code masqué\)"], absents=[re.escape(CODE)])
+
+# ── impression.py : beforeprint et afterprint, comme l'impression réelle (T306, suite de T267) ─────
+# Un TD en ligne retire à beforeprint ce qui ne s'imprime pas (l'éditeur caché d'une question « Écris le
+# programme ») : sans l'événement, impression.py le disait « trop large ». Un élément vraiment trop large,
+# lui, reste signalé.
+imprime = os.path.join(travail, "site-impression")
+ecrire(os.path.join(imprime, "td.html"), """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>TD</title></head>
+<body style="margin:0;font:16px sans-serif"><p>Feuille.</p>
+<pre class="editeur" style="width:1600px;margin:0">éditeur, retiré à l'impression</pre>
+<script>addEventListener('beforeprint', () => { document.querySelector('pre.editeur').remove(); });</script>
+</body></html>
+""")
+ecrire(os.path.join(imprime, "large.html"), """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Large</title></head>
+<body style="margin:0;font:16px sans-serif"><div class="large" style="width:1600px">trop large, même imprimé</div></body></html>
+""")
+with cadre.servir(imprime) as url:
+    code, sortie = outil("impression.py", url, os.path.join(travail, "impression"), "--racine", imprime, "td.html", "large.html")
+    attendre("impression.py : beforeprint déclenché (l'éditeur retiré n'est plus « trop large »), un bloc large signalé, code 1",
+             code, sortie, 1, presents=[r"^td\.html +1 pages PDF, +0 feuilles +ok$",
+                                        r"^large\.html +1 pages PDF, +0 feuilles +trop large : div\.large$",
+                                        r"^1 problème\(s\)$"], absents=[r"pre\.editeur"])
 
 bilan.terminer()

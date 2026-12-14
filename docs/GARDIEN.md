@@ -154,11 +154,13 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   fusion à la même adresse, dans le même navigateur), le serveur local ne doit jamais répondre « 304 » : les deux
   copies n'ont pas les mêmes dates de fichiers, et le navigateur garderait la page de `main` (T306 : sans cette
   précaution, l'essai dit à tort que la version montée ne remet pas l'avancement à zéro).
-  `impression.py` (étape 6 de `controler.py`) imprime sans l'événement `beforeprint` : sur une page de TD, l'éditeur
-  d'une question « Écris le programme » dont le code de départ n'est pas imprimé (`data-depart-papier="non"`) reste
-  alors en place, invisible, et peut y être dit « trop large » (T267 : feuille ABR 2, question 71, `pre.td-ed-rendu`,
-  20 px de trop à 1200 px) ; avec `beforeprint`, comme à l'impression réelle, plus rien ne dépasse, et
-  `imprimer-td.py` (rien hors de la page) fait foi.
+  `impression.py` (étape 6 de `controler.py`) imprimait sans l'événement `beforeprint` : sur une page de TD, l'éditeur
+  d'une question « Écris le programme » dont le code de départ n'est pas imprimé (`data-depart-papier="non"`) restait
+  alors en place, invisible, et y était dit « trop large » (T267, puis T306 : feuille ABR 2, question 71,
+  `pre.td-ed-rendu`, 20 px de trop à 1200 px ; étape 6 rouge, avant comme après la branche). Depuis T306
+  (14 décembre 2026), il déclenche `beforeprint` avant de mesurer et d'imprimer, puis `afterprint`, comme
+  l'impression réelle : la feuille ABR 2 n'y dépasse plus, et un bloc vraiment trop large reste signalé (cas
+  ajouté à `tests/test_outils.py`). Pour un TD, `imprimer-td.py` (rien hors de la page) fait toujours foi.
   `imprimer-td.py` sert la page en local : un lien relatif de la
   feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
   1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels

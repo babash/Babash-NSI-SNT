@@ -5,6 +5,10 @@ Usage : python3 -I .github/gardien/impression.py URL_DE_BASE DOSSIER_SORTIE --ra
                               [--polices DOSSIER_FONTSOURCE] [FICHIER.html …]
 
 Pour chaque page HTML de */fichiers/ (ou celles données) :
+  - déclenche l'événement beforeprint avant de mesurer et d'imprimer, puis afterprint, comme le fait
+    l'impression réelle depuis le navigateur (T306, suite de T267 : un TD en ligne retire alors ce qui
+    ne s'imprime pas ; sans l'événement, l'éditeur caché d'une question « Écris le programme » était
+    dit « trop large ») ;
   - imprime en PDF A4 (format de page du document, arrière-plans) et compte les pages ;
   - si le document est fait de feuilles <section class="sheet">, vérifie qu'il y a autant de
     pages PDF que de feuilles et qu'aucune feuille ne déborde (contenu plus haut que la feuille) ;
@@ -61,10 +65,13 @@ def main():
                 print("%s : chargement incomplet (%s)" % (rel, str(e)[:80]))
             page.evaluate("() => document.fonts ? document.fonts.ready.then(() => 1) : 1")
             page.emulate_media(media="print")
+            # Comme l'impression réelle : beforeprint d'abord (page.pdf ne le déclenche pas), afterprint après.
+            page.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
             page.wait_for_timeout(500)
             m = page.evaluate(MESURES)
             sortie_pdf = os.path.join(o.sortie, rel.replace("/", "_") + ".pdf")
             page.pdf(path=sortie_pdf, format="A4", prefer_css_page_size=True, print_background=True)
+            page.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
             n = pages_pdf(sortie_pdf)
             etat = []
             if m["feuilles"] and n != m["feuilles"]:
