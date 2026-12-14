@@ -130,7 +130,7 @@ class Processus:
   </div>
 
   <section class="td-q" data-type="trous" id="q9" data-largeur="2">
-    <!-- la classe du sujet, imprimée juste au-dessus : exécutée avant le code rempli (verifier-td.py), jamais réimprimée -->
+    <!-- la classe du sujet : exécutée avant le code rempli (verifier-td.py) ; sur papier, elle est en bas de la page 1 et réimprimée, constructeur compris, à la 2. b) (même page que 2. a et 2. b ; T350, C21) -->
     <script type="text/x-python" class="td-preambule">
 class Processus:
     def __init__(self, pid, duree):
@@ -152,8 +152,14 @@ liste_attente = [Processus([[11]], [[4]]),
 
   <section class="td-q" data-type="trous" id="q10">
     <p class="td-consigne">2. b) Compléter les trois méthodes suivantes de la classe <code>Processus</code>.</p>
-    <pre class="td-code">
+    <pre class="td-code" data-compact>
 class Processus:
+    def __init__(self, pid, duree):
+        self.pid = pid
+        self.duree = duree
+        self.reste_a_faire = duree
+        self.etat = "Prêt"
+
     def execute_un_cycle(self):
         """Met à jour le reste à faire après l'exécution d'un cycle."""
         [[self.reste_a_faire = self.reste_a_faire - 1|self.reste_a_faire -= 1|self.reste_a_faire = -1 + self.reste_a_faire]]
@@ -214,7 +220,7 @@ def _td_apres(cadre, evenement, arg):
 sys.setprofile(_td_apres)
 </script>
     <p class="td-consigne">2. c) La fonction <code>tourniquet</code> ci-dessous implémente l'algorithme décrit dans l'exercice. Elle prend en paramètre une liste d'objets <code>Processus</code> donnés par ordre d'arrivée et un nombre entier positif correspondant au quantum. La fonction renvoie la liste des PID dans l'ordre de leur exécution par le processeur. Compléter le code manquant.</p>
-    <pre class="td-code">
+    <pre class="td-code" data-compact>
 def tourniquet(liste_attente, quantum):
     ordre_execution = []
     while liste_attente != []:
