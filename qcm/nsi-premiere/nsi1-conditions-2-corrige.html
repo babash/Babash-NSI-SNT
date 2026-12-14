@@ -26,7 +26,32 @@ p.reponse{margin:.4em 0}
 @media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
-@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+@page{size:A4;margin:12mm}
+html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
+html.impression .pronote>div{font-size:14px!important}
+html.impression .fb,html.impression .type,html.impression .meta{font-size:13.5px}
+html.impression h1{font-size:1.3rem;margin:1mm 0}
+html.impression main>p{margin:1.5mm 0}
+html.impression #enseignant p,html.impression #consigne p{margin:1.5mm 0}
+html.impression section.q{background:none;border:0;border-top:1px solid #8a8f98}
+html.impression .pronote{padding:0;margin:3px 0}
+html.impression main{width:186mm;max-width:none;padding:0;margin:0}
+html.impression section.q{margin:0 0 3mm;padding:2mm 3mm;border-radius:0}
+html.impression .pronote>div>div[style]{overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+html.impression ol.opts li{margin:.25em 0}
+html.impression ol.opts li.pg{float:left;width:calc(50% - 2mm);margin:0 0 .25em}
+html.impression ol.opts li.pd{margin:0 0 .25em 50%}
+html.impression ol.opts li.pd+li{clear:both}
+html.impression ol.opts::after{content:"";display:block;clear:both}
+html.impression section.cote .pronote>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4mm;align-items:start}
+html.impression section.cote .pronote>div>*{grid-column:1}
+html.impression section.cote .pronote>div>.fig{grid-column:2;grid-row:1 / span 30;max-width:110mm;margin-top:0}
+html.impression section.joint>p.reponse{display:inline}
+html.impression section.joint>p.reponse+p.fb{display:inline;margin-left:.4em}
+html.impression section.joint>p.fb+ol.opts{margin-top:.4em}
+html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
+</style>
 </head>
 <body>
 <main>
@@ -224,5 +249,107 @@ section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
-</body>
+<script>
+/* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
+(function () {
+  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
+  function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
+  var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function coupures() {   /* les éléments devant lesquels une page peut commencer, dans l'ordre */
+    var c = [];
+    Array.prototype.forEach.call(document.querySelector('main').children, function (e) {
+      c.push(e);
+      if (e.id === 'enseignant') {   /* le bloc pour l'enseignant·e : de la prose, coupable entre ses paragraphes */
+        Array.prototype.slice.call(e.children, 2).forEach(function (p) { c.push(p); });
+        return;
+      }
+      if (!e.matches('section.q')) return;
+      var hr = e.querySelector('.pronote>div>hr');   /* question 1 : l'ouverture, puis l'énoncé et son code */
+      if (hr && hr.nextElementSibling) c.push(hr.nextElementSibling);
+      var r = e.querySelector(':scope>p.reponse'); if (r) c.push(r);
+      var ol = e.querySelector(':scope>ol.opts');
+      if (ol) Array.prototype.slice.call(ol.children, 1).forEach(function (li) { c.push(li); });
+    });
+    return c;
+  }
+  /* les leviers : un bloc qu'on peut serrer (deux options côte à côte, code à côté du texte), avec sa zone :
+     un levier ne sert sur une page que si toute sa zone y est, et aucune page ne commence dans sa zone */
+  function leviers() {
+    var l = [];
+    tous('section.q').forEach(function (s) {
+      var pr = s.querySelector(':scope>.pronote'), code = null;   /* le code, ou le dessin, de l'énoncé */
+      if (pr && pr.firstElementChild) Array.prototype.forEach.call(pr.firstElementChild.children, function (e) {
+        if (!code && (e.matches('div[style]') || (e.matches('p') && e.querySelector('svg')))) code = e;
+      });
+      if (code) code.classList.add('fig');
+      if (code && !s.querySelector('.pronote img, .pronote>div>hr'))
+        l.push({ d: s, f2: pr, f: function (o) { s.classList.toggle('cote', o); }, code: code });
+      var li = s.querySelectorAll(':scope>ol.opts>li');   /* deux options côte à côte, paire par paire */
+      for (var k = 0; k + 1 < li.length; k += 2) (function (g, d) {
+        l.push({ d: g, f2: d, avant: 2, f: function (o) { g.classList.toggle('pg', o); d.classList.toggle('pd', o); } });
+      })(li[k], li[k + 1]);
+      var r = s.querySelector(':scope>p.reponse');
+      if (r && r.nextElementSibling && r.nextElementSibling.matches('p.fb'))
+        l.push({ d: r, f2: r.nextElementSibling, avant: 2, f: function (o) { s.classList.toggle('joint', o); } });
+    });
+    return l;
+  }
+  function paginer() {
+    document.documentElement.classList.add('impression');
+    tous('.saut,.cote,.pg,.pd,.joint').forEach(function (e) { e.classList.remove('saut', 'cote', 'pg', 'pd', 'joint'); });
+    /* la consigne du devoir d'abord, puis le bloc pour l'enseignant·e, qui remplit le bas de la page 1 */
+    var en = document.getElementById('enseignant'), co = document.getElementById('consigne');
+    if (en && co && en.nextElementSibling === co) en.parentNode.insertBefore(co, en);
+    /* tout se mesure déplié (une colonne) ; un levier ne change que la hauteur de son bloc (gains additifs) */
+    var main = document.querySelector('main'), y0 = haut(main), c = coupures();
+    var y = c.map(function (e) { return haut(e) - y0; }), fin = bas(main) - y0;
+    var lv = leviers().map(function (x) {
+      x.z = [haut(x.d) - y0 - (x.avant || 0), bas(x.f2) - y0];
+      var a = bas(main); x.f(true);
+      x.g = Math.floor((a - bas(main)) / MM);
+      if (x.code && x.code.offsetWidth > 110 * MM) x.g = 0;
+      x.f(false); return x;
+    }).filter(function (x) { return x.g >= 2; });
+    /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
+    var n = c.length, meilleur = [], choix = [], pris = [];
+    for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
+    meilleur[0] = 0;
+    function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
+      var g = lv.filter(function (x) { return x.z[0] >= ya - 1 && x.z[1] <= yb + 1; });
+      var tot = g.reduce(function (s, x) { return s + x.g; }, 0), t = [[]];
+      if (besoin <= 0) return { gain: 0, l: [] };
+      if (tot < besoin) return null;
+      for (var s = 1; s <= tot; s++) t[s] = null;
+      g.forEach(function (x) { for (var s = tot; s >= x.g; s--) if (!t[s] && t[s - x.g]) t[s] = t[s - x.g].concat([x]); });
+      for (var s2 = besoin; s2 <= tot; s2++) if (t[s2]) return { gain: s2, l: t[s2] };
+      return null;
+    }
+    for (var a = 0; a < n; a++) {
+      if (meilleur[a] === Infinity) continue;
+      for (var b = a + 1; b <= n; b++) {
+        var yb = b < n ? y[b] : fin, h = (yb - y[a]) / MM;
+        if (h > 273 * 1.6) break;
+        var r = serrer(y[a], yb, Math.ceil(h - H / MM));
+        if (!r) continue;
+        var reste = H / MM - h + r.gain;
+        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
+      }
+    }
+    if (meilleur[n] === Infinity) return;
+    for (var b2 = n; b2 > 0; b2 = choix[b2]) {
+      pris[b2].forEach(function (x) { x.f(true); });
+      if (b2 < n) c[b2].classList.add('saut');
+    }
+  }
+  window.paginerCorrige = paginer;
+  window.addEventListener('beforeprint', paginer);
+  window.addEventListener('afterprint', function () {
+    document.documentElement.classList.remove('impression');
+    var en = document.getElementById('enseignant'), co = document.getElementById('consigne');
+    if (en && co && co.nextElementSibling === en) co.parentNode.insertBefore(en, co);
+  });
+})();
+</script></body>
 </html>
