@@ -26,7 +26,32 @@ p.reponse{margin:.4em 0}
 @media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
-@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+@page{size:A4;margin:12mm}
+html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
+html.impression .pronote>div{font-size:14px!important}
+html.impression .fb,html.impression .type,html.impression .meta{font-size:13.5px}
+html.impression h1{font-size:1.3rem;margin:1mm 0}
+html.impression main>p{margin:1.5mm 0}
+html.impression #enseignant p,html.impression #consigne p{margin:1.5mm 0}
+html.impression section.q{background:none;border:0;border-top:1px solid #8a8f98}
+html.impression .pronote{padding:0;margin:3px 0}
+html.impression main{width:186mm;max-width:none;padding:0;margin:0}
+html.impression section.q{margin:0 0 3mm;padding:2mm 3mm;border-radius:0}
+html.impression .pronote>div>div[style]{overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+html.impression ol.opts li{margin:.25em 0}
+html.impression ol.opts li.pg{float:left;width:calc(50% - 2mm);margin:0 0 .25em}
+html.impression ol.opts li.pd{margin:0 0 .25em 50%}
+html.impression ol.opts li.pd+li{clear:both}
+html.impression ol.opts::after{content:"";display:block;clear:both}
+html.impression section.cote .pronote>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4mm;align-items:start}
+html.impression section.cote .pronote>div>*{grid-column:1}
+html.impression section.cote .pronote>div>.fig{grid-column:2;grid-row:1 / span 30;max-width:110mm;margin-top:0}
+html.impression section.joint>p.reponse{display:inline}
+html.impression section.joint>p.reponse+p.fb{display:inline;margin-left:.4em}
+html.impression section.joint>p.fb+ol.opts{margin-top:.4em}
+html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
+</style>
 </head>
 <body>
 <main>
@@ -34,7 +59,7 @@ section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:
 <h1>Corrigé enseignant·e : QCM Pronote : NSI 1re · La ligne de commande (Linux)</h1>
 <p class="meta">20 questions · fichier à importer dans Pronote : <a href="nsi1-ligne-de-commande.xml">nsi1-ligne-de-commande.xml</a></p>
 <p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. Elle sert à relire le quizz ; elle ne se donne pas aux élèves. L'aperçu sans réponses : <a href="nsi1-ligne-de-commande.html">nsi1-ligne-de-commande.html</a>.</p>
-<section class="q" id="enseignant"><h2>Pour l'enseignant·e</h2><p><strong>QCM Pronote : NSI 1re · La ligne de commande (Linux)</strong>. Première NSI.</p><p>Notions : Ligne de commande ; Fichiers, arborescence et droits. Programme (2019) : Systèmes d&#x27;exploitation.</p><p>Objectif : S&#x27;entraîner aux commandes de base de Linux, à l&#x27;arborescence et aux droits. Moment conseillé : après le cours et le TP sur la ligne de commande ; à la maison ou en classe, sur téléphone ou ordinateur.</p><p>20 questions (16 choix uniques, 3 textes à trous à listes, 1 association), 25 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 20 points. Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d&#x27;ouverture. Régler le devoir pour afficher la correction et les retours après chaque réponse : l&#x27;ouverture dit à l&#x27;élève de lire le retour (réglage à essayer dans Pronote).</p><p>Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : <a href="https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande">https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande</a>. Version 1.1, 14/12/2026.</p></section><section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2><div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;"><p><strong>Où en es-tu sur la ligne de commande&nbsp;?</strong></p><p>Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.</p><p>Tu vérifies que tu sais te repérer dans l'arborescence et modifier des droits.</p><p>20 questions, 25 minutes environ&nbsp;: tu cliques, relies ou choisis.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p></div></div><p class="meta">Si les questions sont mélangées dans Pronote, seule cette consigne reste en premier.</p></section><section class="q" id="q01"><h2>1. [Navigation] La commande pwd</h2>
+<section class="q" id="enseignant"><h2>Pour l'enseignant·e</h2><p><strong>QCM Pronote : NSI 1re · La ligne de commande (Linux)</strong>. Première NSI.</p><p>Notions : Ligne de commande ; Fichiers, arborescence et droits. Programme (2019) : Systèmes d&#x27;exploitation.</p><p>Objectif : S&#x27;entraîner aux commandes de base de Linux, à l&#x27;arborescence et aux droits. Moment conseillé : après le cours et le TP sur la ligne de commande ; à la maison ou en classe, sur téléphone ou ordinateur.</p><p>20 questions (16 choix uniques, 3 textes à trous à listes, 1 association), 25 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 20 points (notation des textes à trous et de l&#x27;association : à essayer dans Pronote). Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d&#x27;ouverture. Régler le devoir pour afficher la correction et les retours après chaque réponse : l&#x27;ouverture dit à l&#x27;élève de lire le retour (réglage à essayer dans Pronote).</p><p>Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : <a href="https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande">https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande</a>. Version 1.1, 14/12/2026.</p></section><section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2><div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;"><p><strong>Où en es-tu sur la ligne de commande&nbsp;?</strong></p><p>Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.</p><p>Tu vérifies que tu sais te repérer dans l'arborescence et modifier des droits.</p><p>20 questions, 25 minutes environ&nbsp;: tu cliques, relies ou choisis.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p></div></div><p class="meta">Si les questions sont mélangées dans Pronote, seule cette consigne reste en premier.</p></section><section class="q" id="q01"><h2>1. [Navigation] La commande pwd</h2>
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Où en es-tu sur la ligne de commande&nbsp;?</strong></p><p>Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.</p><p>20 questions, 25 minutes environ&nbsp;: tu cliques, relies ou choisis.</p><p>Garde un brouillon. Une erreur t'aide&nbsp;: lis le retour.</p><hr><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir ce qu'affiche la commande pwd.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">pwd</span></div></div><p>Que fait exactement cette commande ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
@@ -179,7 +204,7 @@ section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:
 </ol>
 </section><section class="q" id="q14"><h2>14. [Droits] La valeur de chaque droit</h2>
 <p class="type">Appariement</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque droit à sa valeur dans la notation octale de chmod.</p><p>Dans la notation octale de chmod (comme chmod 754), chaque droit a une valeur.</p><p>Associer chaque droit à sa valeur.</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque droit à sa valeur dans la notation octale de chmod.</p><p>Dans la notation octale de chmod (comme chmod 754), chaque droit a une valeur.</p><p>Associe chaque droit à sa valeur.</p></div></div>
 <table><tr><th>Élément</th><th>Association attendue</th></tr><tr><td>Lire (r)</td><td>4</td></tr><tr><td>Exécuter (x)</td><td>1</td></tr><tr><td>Écrire (w)</td><td>2</td></tr></table>
 <p class="fb">Explication (pour l'enseignant·e, non envoyée) : r vaut 4, w vaut 2, x vaut 1 : on additionne les droits accordés. rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, r-- = 4.</p>
 </section><section class="q" id="q15"><h2>15. [Droits] L&#x27;ordre des trois groupes de droits</h2>
@@ -217,21 +242,123 @@ section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:
 </ol>
 </section><section class="q" id="q18"><h2>18. [Syntaxe] Déplacer un fichier en super-utilisateur</h2>
 <p class="type">Texte à trous</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire dans l'ordre les éléments d'une commande sudo mv.</p><p>On veut déplacer, avec les droits du super-utilisateur, le fichier MonFichier dans le dossier MonDossier/.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">sudo</span>&nbsp;<span class="trou">mv</span>&nbsp;<span class="trou">MonFichier</span>&nbsp;<span class="trou">MonDossier/</span></div></div><p>Compléter la ligne de commande, élément par élément.</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire dans l'ordre les éléments d'une commande sudo mv.</p><p>On veut déplacer, avec les droits du super-utilisateur, le fichier MonFichier dans le dossier MonDossier/.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">sudo</span>&nbsp;<span class="trou">mv</span>&nbsp;<span class="trou">MonFichier</span>&nbsp;<span class="trou">MonDossier/</span></div></div><p>Complète la ligne de commande, élément par élément.</p></div></div>
 <p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>
 <p class="fb">Retour : sudo vient en premier, car il lance la commande qui le suit ; puis la commande mv, la source MonFichier, et la destination MonDossier/ : sudo mv MonFichier MonDossier/.</p>
 </section><section class="q" id="q19"><h2>19. [Syntaxe] Chercher un mot avec grep</h2>
 <p class="type">Texte à trous</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire dans l'ordre les éléments d'une commande grep.</p><p>On veut afficher les lignes du fichier FichierAChercher qui contiennent le mot MotCherché.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">grep</span>&nbsp;<span class="trou">MotCherché</span>&nbsp;<span class="trou">FichierAChercher</span></div></div><p>Compléter la ligne de commande, élément par élément.</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire dans l'ordre les éléments d'une commande grep.</p><p>On veut afficher les lignes du fichier FichierAChercher qui contiennent le mot MotCherché.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">grep</span>&nbsp;<span class="trou">MotCherché</span>&nbsp;<span class="trou">FichierAChercher</span></div></div><p>Complète la ligne de commande, élément par élément.</p></div></div>
 <p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>
 <p class="fb">Retour : La commande vient d&#x27;abord (grep), puis le motif cherché, puis le fichier : grep MotCherché FichierAChercher. Pas besoin de sudo pour lire un fichier qui t&#x27;appartient.</p>
 </section><section class="q" id="q20"><h2>20. [Syntaxe] Ouvrir le manuel de chmod</h2>
 <p class="type">Texte à trous</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire la commande qui affiche le manuel d'une autre commande.</p><p>On veut lire le mode d'emploi de la commande chmod.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">man</span>&nbsp;<span class="trou">chmod</span></div></div><p>Compléter la ligne de commande.</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écrire la commande qui affiche le manuel d'une autre commande.</p><p>On veut lire le mode d'emploi de la commande chmod.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span class="trou">man</span>&nbsp;<span class="trou">chmod</span></div></div><p>Complète la ligne de commande.</p></div></div>
 <p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>
 <p class="fb">Retour : On écrit d&#x27;abord la commande qu&#x27;on lance, man, puis le nom de la commande dont on veut le manuel : man chmod. On quitte le manuel avec la touche q.</p>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
-</body>
+<script>
+/* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
+(function () {
+  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
+  function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
+  var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function coupures() {   /* les éléments devant lesquels une page peut commencer, dans l'ordre */
+    var c = [];
+    Array.prototype.forEach.call(document.querySelector('main').children, function (e) {
+      c.push(e);
+      if (e.id === 'enseignant') {   /* le bloc pour l'enseignant·e : de la prose, coupable entre ses paragraphes */
+        Array.prototype.slice.call(e.children, 2).forEach(function (p) { c.push(p); });
+        return;
+      }
+      if (!e.matches('section.q')) return;
+      var hr = e.querySelector('.pronote>div>hr');   /* question 1 : l'ouverture, puis l'énoncé et son code */
+      if (hr && hr.nextElementSibling) c.push(hr.nextElementSibling);
+      var r = e.querySelector(':scope>p.reponse'); if (r) c.push(r);
+      var ol = e.querySelector(':scope>ol.opts');
+      if (ol) Array.prototype.slice.call(ol.children, 1).forEach(function (li) { c.push(li); });
+    });
+    return c;
+  }
+  /* les leviers : un bloc qu'on peut serrer (deux options côte à côte, code à côté du texte), avec sa zone :
+     un levier ne sert sur une page que si toute sa zone y est, et aucune page ne commence dans sa zone */
+  function leviers() {
+    var l = [];
+    tous('section.q').forEach(function (s) {
+      var pr = s.querySelector(':scope>.pronote'), code = null;   /* le code, ou le dessin, de l'énoncé */
+      if (pr && pr.firstElementChild) Array.prototype.forEach.call(pr.firstElementChild.children, function (e) {
+        if (!code && (e.matches('div[style]') || (e.matches('p') && e.querySelector('svg')))) code = e;
+      });
+      if (code) code.classList.add('fig');
+      if (code && !s.querySelector('.pronote img, .pronote>div>hr'))
+        l.push({ d: s, f2: pr, f: function (o) { s.classList.toggle('cote', o); }, code: code });
+      var li = s.querySelectorAll(':scope>ol.opts>li');   /* deux options côte à côte, paire par paire */
+      for (var k = 0; k + 1 < li.length; k += 2) (function (g, d) {
+        l.push({ d: g, f2: d, avant: 2, f: function (o) { g.classList.toggle('pg', o); d.classList.toggle('pd', o); } });
+      })(li[k], li[k + 1]);
+      var r = s.querySelector(':scope>p.reponse');
+      if (r && r.nextElementSibling && r.nextElementSibling.matches('p.fb'))
+        l.push({ d: r, f2: r.nextElementSibling, avant: 2, f: function (o) { s.classList.toggle('joint', o); } });
+    });
+    return l;
+  }
+  function paginer() {
+    document.documentElement.classList.add('impression');
+    tous('.saut,.cote,.pg,.pd,.joint').forEach(function (e) { e.classList.remove('saut', 'cote', 'pg', 'pd', 'joint'); });
+    /* la consigne du devoir d'abord, puis le bloc pour l'enseignant·e, qui remplit le bas de la page 1 */
+    var en = document.getElementById('enseignant'), co = document.getElementById('consigne');
+    if (en && co && en.nextElementSibling === co) en.parentNode.insertBefore(co, en);
+    /* tout se mesure déplié (une colonne) ; un levier ne change que la hauteur de son bloc (gains additifs) */
+    var main = document.querySelector('main'), y0 = haut(main), c = coupures();
+    var y = c.map(function (e) { return haut(e) - y0; }), fin = bas(main) - y0;
+    var lv = leviers().map(function (x) {
+      x.z = [haut(x.d) - y0 - (x.avant || 0), bas(x.f2) - y0];
+      var a = bas(main); x.f(true);
+      x.g = Math.floor((a - bas(main)) / MM);
+      if (x.code && x.code.offsetWidth > 110 * MM) x.g = 0;
+      x.f(false); return x;
+    }).filter(function (x) { return x.g >= 2; });
+    /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
+    var n = c.length, meilleur = [], choix = [], pris = [];
+    for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
+    meilleur[0] = 0;
+    function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
+      var g = lv.filter(function (x) { return x.z[0] >= ya - 1 && x.z[1] <= yb + 1; });
+      var tot = g.reduce(function (s, x) { return s + x.g; }, 0), t = [[]];
+      if (besoin <= 0) return { gain: 0, l: [] };
+      if (tot < besoin) return null;
+      for (var s = 1; s <= tot; s++) t[s] = null;
+      g.forEach(function (x) { for (var s = tot; s >= x.g; s--) if (!t[s] && t[s - x.g]) t[s] = t[s - x.g].concat([x]); });
+      for (var s2 = besoin; s2 <= tot; s2++) if (t[s2]) return { gain: s2, l: t[s2] };
+      return null;
+    }
+    for (var a = 0; a < n; a++) {
+      if (meilleur[a] === Infinity) continue;
+      for (var b = a + 1; b <= n; b++) {
+        var yb = b < n ? y[b] : fin, h = (yb - y[a]) / MM;
+        if (h > 273 * 1.6) break;
+        var r = serrer(y[a], yb, Math.ceil(h - H / MM));
+        if (!r) continue;
+        var reste = H / MM - h + r.gain;
+        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
+      }
+    }
+    if (meilleur[n] === Infinity) return;
+    for (var b2 = n; b2 > 0; b2 = choix[b2]) {
+      pris[b2].forEach(function (x) { x.f(true); });
+      if (b2 < n) c[b2].classList.add('saut');
+    }
+  }
+  window.paginerCorrige = paginer;
+  window.addEventListener('beforeprint', paginer);
+  window.addEventListener('afterprint', function () {
+    document.documentElement.classList.remove('impression');
+    var en = document.getElementById('enseignant'), co = document.getElementById('consigne');
+    if (en && co && co.nextElementSibling === en) co.parentNode.insertBefore(en, co);
+  });
+})();
+</script></body>
 </html>
