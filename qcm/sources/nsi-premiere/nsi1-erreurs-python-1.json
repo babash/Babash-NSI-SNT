@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-erreurs-python-1",
- "titre": "NSI 1re · Lire les erreurs de Python 1 (sans fonctions)",
+ "titre": "QCM Pronote : NSI 1re · Lire les erreurs de Python 1 (sans fonctions)",
  "niveau": "nsi-premiere",
  "justification_niveau": "la mise au point des programmes (lire une erreur, la corriger) est au programme de première ; ce premier quiz n'utilise pas de fonctions et convient dès le début de l'année.",
  "programme": [
@@ -36,6 +36,37 @@
   "Noms ou objectifs reformulés sans le mot de la réponse (q02, q03, q04, q07, q08, q09, q12, q13, q14, q15) : l'objectif dit la compétence, pas la réponse."
  ],
  "retirees": [],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Sais-tu lire un message d'erreur ?",
+  "revise": "Ce QCM t'entraîne à lire les erreurs de Python, dans des programmes sans fonction.",
+  "a_la_fin": "Tu vérifies que tu sais relier une erreur à sa cause, puis la corriger.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Mise au point et débogage",
+   "Types de données",
+   "Tableaux et listes Python",
+   "Dictionnaires"
+  ],
+  "objectif": "S'entraîner à lire un message d'erreur de Python et à relier son type à sa cause.",
+  "moment": "dès les premiers programmes, après les listes et les dictionnaires ; avant « Lire les erreurs de Python 2 » ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 15 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-erreurs-python-1",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

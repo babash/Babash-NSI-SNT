@@ -74,6 +74,55 @@ with tempfile.TemporaryDirectory() as d:
         essai(nom, arbres, lambda q: V.verifier_fiche_et_corrige(q, corrige, chemin))
 essai('témoin : la vraie fiche', arbres, lambda q: V.verifier_fiche_et_corrige(q, corrige), refuse=False)
 
+# T313 : l'ouverture de tous les QCM (règle de l'enseignant du 8/12), essayée sur un QCM de 2026-11 (les listes)
+import xml.etree.ElementTree as ET  # noqa: E402
+import construire_qcm as B  # noqa: E402
+listes = [q for q in C.lire_sources() if q['id'] == 'nsi1-listes'][0]
+
+
+def questions_du_xml(quiz, retouche=lambda x: x):
+    x = retouche(B.construire_xml(quiz, B.positions_du_quiz(quiz)))
+    return ET.fromstring(x).findall('question')[1:]
+
+
+def sans(quiz, *cles):
+    q = copy.deepcopy(quiz)
+    for k in cles:
+        q.pop(k, None)
+    return q
+
+
+def regle(quiz, **kw):
+    q = copy.deepcopy(quiz)
+    q['reglages'] = dict(q['reglages'], **kw)
+    return q
+
+
+def long(quiz):
+    q = copy.deepcopy(quiz)
+    q['ouverture']['revise'] = ' '.join(['mot'] * 40) + '.'
+    return q
+
+
+essai('T313 : QCM sans texte d\'ouverture', sans(listes, 'ouverture'), V.verifier_ouverture)
+essai('T313 : ouverture en écran « description » (retiré par Pronote)', regle(listes, ouverture_forme='description'),
+      V.verifier_ouverture)
+essai('T313 : ouverture dans la seule consigne, pas en tête de la question 1', regle(listes, ouverture_forme='consigne'),
+      V.verifier_ouverture)
+essai('T313 : QCM sans bloc pour l\'enseignant·e', sans(listes, 'enseignant'), V.verifier_ouverture)
+essai('T313 : nom sans « QCM Pronote : »', dict(listes, titre='NSI 1re · Les listes Python'), V.verifier_ouverture)
+essai('T313 : ouverture absente du fichier (question 1 d\'avant)', listes,
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q, lambda x: x.replace(B.ecran_ouverture(q, court=True) + '<hr>', ''))))
+essai('T313 : ouverture après l\'objectif', listes,
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q, lambda x: x.replace(
+          B.ecran_ouverture(q, court=True) + '<hr>', '', 1).replace('</p><div style="background', '</p>' + B.ecran_ouverture(q, court=True) + '<hr><div style="background', 1))))
+essai('T313 : ouverture de plus de 60 mots en tête de la question 1', long(listes),
+      lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
+essai('témoin : le QCM des listes', listes,
+      lambda q: (V.verifier_ouverture(q), V.verifier_ouverture_q1(q, questions_du_xml(q))), refuse=False)
+essai('témoin : le QCM des arbres', arbres,
+      lambda q: (V.verifier_ouverture(q), V.verifier_ouverture_q1(q, questions_du_xml(q))), refuse=False)
+
 # Règles 3 et R1 : le script de calcul du QCM des arbres
 script = os.path.join(racine, 'qcm', 'sources', 'nsi-terminale', 'nsit-arbres-revision-calculs.py')
 source = json.load(open(arbres['_chemin'], encoding='utf-8'))

@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-ligne-de-commande",
- "titre": "NSI 1re · La ligne de commande (Linux)",
+ "titre": "QCM Pronote : NSI 1re · La ligne de commande (Linux)",
  "niveau": "nsi-premiere",
  "justification_niveau": "utiliser les commandes de base en ligne de commande et gérer les droits sur les fichiers : programme de première, rubrique Systèmes d'exploitation. Le QCM Bash d'origine était rangé en terminale.",
  "programme": [
@@ -63,6 +63,35 @@
    "raison": "notion inexacte : help n'affiche que l'aide des commandes internes de Bash ; help reste un distracteur commenté de la question 11."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur la ligne de commande ?",
+  "revise": "Ce QCM t'entraîne aux commandes de Linux, aux fichiers et aux droits.",
+  "a_la_fin": "Tu vérifies que tu sais te repérer dans l'arborescence et modifier des droits.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques, relies ou choisis"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Ligne de commande",
+   "Fichiers, arborescence et droits"
+  ],
+  "objectif": "S'entraîner aux commandes de base de Linux, à l'arborescence et aux droits.",
+  "moment": "après le cours et le TP sur la ligne de commande ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-ligne-de-commande",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

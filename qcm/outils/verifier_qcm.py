@@ -304,6 +304,7 @@ def verifier_xml(quiz, chemin):
                 err(quiz['id'], None, f'texte d\'ouverture {"court " if court else ""}de {n} mots ({plafond} au plus)')
     verifier_balises(quiz, racine, chemin)
     qs = qs[1:]
+    verifier_ouverture_q1(quiz, qs)
     if quiz.get('ouverture') and B.reglage(quiz, 'ouverture_forme') == 'description':
         if not qs or qs[0].get('type') != 'description':
             err(quiz['id'], None, 'écran d\'ouverture (question description) absent ou pas en premier')
@@ -401,6 +402,39 @@ def verifier_xml(quiz, chemin):
         if f'<span style="color: {C.COULEURS[classe]};">' in brut:
             err(quiz['id'], None, f'{classe} marqué par la couleur seule ({forme} attendu)')
     caracteres(quiz['id'], chemin)
+
+
+def verifier_ouverture(quiz):
+    """Règle de l'enseignant (8/12) pour tous les QCM Pronote : un texte d'ouverture adressé à l'élève, en tête de
+    la question 1 (Pronote retire le type description), et le bloc pour l'enseignant·e (T313)."""
+    if not quiz.get('ouverture'):
+        err(quiz['id'], None, 'aucun texte d\'ouverture (champ « ouverture » de la source)')
+    elif B.reglage(quiz, 'ouverture_forme') != 'question1':
+        err(quiz['id'], None, 'ouverture hors de la question 1 : seule forme gardée par Pronote (essai 06)')
+    if not quiz.get('enseignant'):
+        err(quiz['id'], None, 'aucun bloc pour l\'enseignant·e (champ « enseignant » de la source)')
+    if not quiz['titre'].startswith('QCM Pronote : '):
+        err(quiz['id'], None, f'nom « {quiz["titre"]} » : pas de la forme « QCM Pronote : … »')
+
+
+def verifier_ouverture_q1(quiz, qs):
+    """T313 : l'ouverture est en tête de l'énoncé de la question 1, avant le filet, en 60 mots au plus
+    (qs : les questions du fichier, sans la catégorie)."""
+    if not (quiz.get('ouverture') and B.reglage(quiz, 'ouverture_forme') == 'question1'):
+        return
+    if not qs:
+        err(quiz['id'], None, 'aucune question')
+        return
+    # T313 : l'ouverture est bien en tête de l'énoncé de la question 1, avant le filet, en 60 mots au plus
+    texte = qs[0].findtext('questiontext/text') or ''
+    debut = '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">'
+    if not texte.startswith(debut + B.ecran_ouverture(quiz, court=True) + '<hr>'):
+        err(quiz['id'], None, 'question 1 : le texte d\'ouverture n\'est pas en tête de l\'énoncé, avant le filet')
+    else:
+        tete = re.sub(r'<[^>]+>', ' ', texte[:texte.find('<hr>')])
+        n = len([m for m in tete.split() if re.search(r'\w', m)])
+        if n > 60:
+            err(quiz['id'], None, f'question 1 : texte d\'ouverture de {n} mots (60 au plus)')
 
 
 # Les balises que montrent les exports de Pronote (les 18 exports de l'enseignant, et l'export avec image cité sur
@@ -652,7 +686,10 @@ def verifier_formes_arbres(quiz):
 
 
 def verifier_fiche_et_corrige(quiz, corrige, fiche=None):
-    """Règle 4 (T287) : la fiche et le corrigé ne décrivent que ce que contient le fichier importé."""
+    """Règle 4 (T287) : la fiche et le corrigé ne décrivent que ce que contient le fichier importé. Pour un QCM écrit
+    avant le 8/12 (réglage regles_t287 à false, T313), un écart de la fiche est un point à relire, pour le
+    Bibliothécaire, et non une erreur du QCM."""
+    err_fiche = err if B.reglage(quiz, 'regles_t287') else avert
     n = len(quiz['questions'])
     avec_dessin = sum(1 for q in quiz['questions'] if q.get('arbre') or q.get('dessins') or q.get('dessins_qcm'))
     sans_retour = [q['id'] for q in quiz['questions'] if q.get('type') == 'appariement'
@@ -672,20 +709,20 @@ def verifier_fiche_et_corrige(quiz, corrige, fiche=None):
         texte = ' '.join(str(v) for k, v in json.load(f).items() if k in ('resume', 'presentation', 'accroche', 'objectif'))
     for m in re.finditer(r'(?<!version de )\b(\d+) questions(?! sur)', texte):
         if int(m.group(1)) != n:
-            err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier en a {n}')
+            err_fiche(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier en a {n}')
     # T291 : « N questions sur M portent… » et la durée, comparés au fichier
     for m in re.finditer(r'\b(\d+) questions sur (\d+) portent', texte):
         if (int(m.group(1)), int(m.group(2))) != (avec_dessin, n):
-            err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier : {avec_dessin} sur {n}')
+            err_fiche(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier : {avec_dessin} sur {n}')
     duree = quiz.get('ouverture', {}).get('duree_minutes')
     if duree:
         for m in re.finditer(r'(?:[Dd]urée\s*:\s*|questions, )(\d+) minutes', texte):
             if int(m.group(1)) != duree:
-                err(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier annonce {duree} minutes')
+                err_fiche(quiz['id'], None, f'fiche : « {m.group(0)} », le fichier annonce {duree} minutes')
     if re.search(r'chaque question porte son arbre', texte, re.I) and avec_dessin < n:
-        err(quiz['id'], None, f'fiche : « chaque question porte son arbre », mais {avec_dessin} sur {n} seulement')
+        err_fiche(quiz['id'], None, f'fiche : « chaque question porte son arbre », mais {avec_dessin} sur {n} seulement')
     if sans_retour and re.search(r'(pour|à) chaque option|chaque option a son retour', texte, re.I) and 'sauf' not in texte:
-        err(quiz['id'], None, 'fiche : « un retour pour chaque option », mais une association n\'a aucun retour dans le fichier')
+        err_fiche(quiz['id'], None, 'fiche : « un retour pour chaque option », mais une association n\'a aucun retour dans le fichier')
 
 
 def verifier_calculs(quiz):
@@ -777,10 +814,11 @@ def main():
         return 1
     for quiz in tous:
         caracteres(quiz['id'], quiz['_chemin'])
+        verifier_ouverture(quiz)
         verifier_source(quiz, not a.sans_execution)
         if not a.sans_execution:
             verifier_calculs(quiz)
-        if quiz.get('reglages'):
+        if quiz.get('reglages') and B.reglage(quiz, 'regles_t287'):
             verifier_forme_options(quiz)
             verifier_retours_texte(quiz)
             verifier_formes_arbres(quiz)

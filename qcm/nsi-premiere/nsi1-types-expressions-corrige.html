@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Corrigé enseignant·e : NSI 1re · Types, expressions et affectations</title>
+<title>Corrigé enseignant·e : QCM Pronote : NSI 1re · Types, expressions et affectations</title>
 <style>
 :root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
@@ -23,18 +23,21 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
-</style>
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}}
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
 </head>
 <body>
 <main>
 <p class="meta">Corrigé d'un QCM Pronote · Première NSI</p>
-<h1>Corrigé enseignant·e : NSI 1re · Types, expressions et affectations</h1>
+<h1>Corrigé enseignant·e : QCM Pronote : NSI 1re · Types, expressions et affectations</h1>
 <p class="meta">20 questions · fichier à importer dans Pronote : <a href="nsi1-types-expressions.xml">nsi1-types-expressions.xml</a></p>
 <p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. Elle sert à relire le quiz ; elle ne se donne pas aux élèves. L'aperçu sans réponses : <a href="nsi1-types-expressions.html">nsi1-types-expressions.html</a>.</p>
-<section class="q" id="q01"><h2>1. [Types] Entier + flottant</h2>
+<section class="q" id="enseignant"><h2>Pour l'enseignant·e</h2><p><strong>QCM Pronote : NSI 1re · Types, expressions et affectations</strong>. Première NSI.</p><p>Notions : Types de données ; Opérateurs arithmétiques ; Opérateurs de comparaison ; Chaînes de caractères ; Affectation ; Variable. Programme (2019) : Représentation des données : types et valeurs de base ; Constructions élémentaires ; Affectations, variables.</p><p>Objectif : S&#x27;entraîner sur les types, les opérateurs et l&#x27;affectation en Python. Moment conseillé : en début d&#x27;année, après le cours sur les variables et les expressions (convient aussi en seconde) ; à la maison ou en classe, sur téléphone ou ordinateur.</p><p>20 questions (18 choix uniques, 1 nombre à saisir, 1 association), 25 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 20 points. Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d'ouverture, et la difficulté monte.</p><p>Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : <a href="https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-types-expressions">https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-types-expressions</a>. Version 1.1, 14/12/2026.</p></section><section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2><div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;"><p><strong>Types et calculs : où en es-tu ?</strong></p><p>Ce QCM t'entraîne à prévoir le type et la valeur d'une expression Python.</p><p>Tu vérifies que tu sais calculer avec les opérateurs et suivre des affectations.</p><p>20 questions, 25 minutes environ : tu cliques, tapes ou relies.</p><p>Garde un brouillon. Une erreur t'aide : lis le retour.</p></div></div><p class="meta">Si les questions sont mélangées dans Pronote, seule cette consigne reste en premier.</p></section><section class="q" id="q01"><h2>1. [Types] Entier + flottant</h2>
 <p class="type">QCU, une seule réponse</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir le type du résultat d'une opération entre un entier et un flottant.</p><p>Quel est le type de la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">3 + 2.0</code> ?</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Types et calculs : où en es-tu ?</strong></p><p>Ce QCM t'entraîne à prévoir le type et la valeur d'une expression Python.</p><p>20 questions, 25 minutes environ : tu cliques, tapes ou relies.</p><p>Garde un brouillon. Une erreur t'aide : lis le retour.</p><hr><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir le type du résultat d'une opération entre un entier et un flottant.</p><p>Quel est le type de la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">3 + 2.0</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>int<span class="fb">Retour : 3 est un entier, mais 2.0 est un flottant (il a un point). Dès qu&#x27;un flottant est dans le calcul, le résultat est un flottant : 5.0.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>str<span class="fb">Retour : Il n&#x27;y a pas de guillemets : ce sont des nombres, pas des textes. Le résultat est le nombre 5.0.</span></li>
@@ -45,6 +48,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir le type du résultat d'une multiplication avec un flottant.</p><p>Quel est le type de la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">3 * 1.0</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>int<span class="fb">Retour : Le résultat a la même valeur que 3, mais il s&#x27;écrit 3.0 : c&#x27;est un float, car 1.0 est un float.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>str<span class="fb">Retour : Il n&#x27;y a pas de guillemets : c&#x27;est un calcul sur des nombres.</span></li>
@@ -55,6 +59,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître une valeur booléenne.</p><p>Quel est le type de la valeur <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">False</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>int<span class="fb">Retour : False s&#x27;écrit sans guillemets et avec une majuscule : c&#x27;est une valeur de vérité, pas un nombre entier.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>str<span class="fb">Retour : Sans guillemets, False n&#x27;est pas un texte. &quot;False&quot;, avec des guillemets, serait un str.</span></li>
@@ -65,6 +70,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir qu'une valeur entre guillemets est une chaîne de caractères.</p><p>Quel est le type de la valeur <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">"42"</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>int<span class="fb">Retour : Les guillemets changent tout : &quot;42&quot; est un texte de deux caractères, 4 et 2. Sans guillemets, 42 serait un int.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>str<span class="fb">Retour : Oui : tout ce qui est entre guillemets est une chaîne de caractères (str, pour string, « chaîne »).</span></li>
@@ -75,6 +81,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir que int tronque un flottant (il ne l'arrondit pas).</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">int(7.9)</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>7<span class="fb">Retour : Oui : int garde la partie entière et coupe le reste. int(7.9) vaut 7.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>8<span class="fb">Retour : int n&#x27;arrondit pas : il coupe la partie après la virgule. Pour arrondir, on utilise round(7.9), qui donne 8.</span></li>
@@ -85,6 +92,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Utiliser int pour calculer avec un nombre écrit dans un texte.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">int("42") + 1</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>&quot;421&quot;<span class="fb">Retour : &quot;421&quot; serait une concaténation de textes. Ici, int(&quot;42&quot;) donne le nombre 42 : on fait une vraie addition.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>43<span class="fb">Retour : Oui : int(&quot;42&quot;) transforme le texte en nombre 42, puis 42 + 1 = 43. C&#x27;est ce qu&#x27;on fait avec le résultat de input().</span></li>
@@ -95,6 +103,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Calculer un quotient entier avec //.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">7 // 2</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>3.5<span class="fb">Retour : 3.5 est le résultat de la division 7 / 2, avec une seule barre. Avec deux barres, // garde le quotient entier.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>4<span class="fb">Retour : // n&#x27;arrondit pas à l&#x27;entier le plus proche : il garde le quotient de la division euclidienne, 3.</span></li>
@@ -105,6 +114,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir que / donne toujours un float.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">6 / 2</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : La division tombe juste, mais / donne toujours un float : 3.0. Pour un entier, on écrirait 6 // 2.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>&quot;3&quot;<span class="fb">Retour : Il n&#x27;y a pas de texte ici : c&#x27;est un calcul. Le résultat est le nombre 3.0.</span></li>
@@ -120,6 +130,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Appliquer la priorité de * sur +.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">2 + 3 * 4</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>14<span class="fb">Retour : Oui : comme en mathématiques, * passe avant + : 3 * 4 = 12, puis 2 + 12 = 14.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>20<span class="fb">Retour : Tu as calculé de gauche à droite : (2 + 3) × 4. Mais, comme en mathématiques, la multiplication passe avant l&#x27;addition.</span></li>
@@ -130,6 +141,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Calculer une puissance avec **.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">2 ** 3</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>8<span class="fb">Retour : Oui : 2 ** 3 = 2 × 2 × 2 = 8. Le nombre de droite dit combien de fois on multiplie.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : 6 serait 2 * 3. Avec deux étoiles, ** est la puissance : 2 × 2 × 2.</span></li>
@@ -140,11 +152,12 @@ p.reponse{margin:.4em 0}
 <p class="type">Appariement</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque opérateur arithmétique à son sens.</p><p>Associer chaque opérateur à ce qu'il calcule.</p></div></div>
 <table><tr><th>Élément</th><th>Association attendue</th></tr><tr><td>%</td><td>le reste de la division</td></tr><tr><td>**</td><td>la puissance</td></tr><tr><td>//</td><td>le quotient entier</td></tr><tr><td>/</td><td>la division (résultat flottant)</td></tr></table>
-<p class="fb">Retour : Avec 7 et 2 : 7 / 2 = 3.5 ; 7 // 2 = 3 ; 7 % 2 = 1 ; 7 ** 2 = 49. Le quotient et le reste vont ensemble : 7 = 2 × 3 + 1.</p>
+<p class="fb">Explication (pour l'enseignant·e, non envoyée) : Avec 7 et 2 : 7 / 2 = 3.5 ; 7 // 2 = 3 ; 7 % 2 = 1 ; 7 ** 2 = 49. Le quotient et le reste vont ensemble : 7 = 2 × 3 + 1.</p>
 </section><section class="q" id="q13"><h2>13. [Comparaisons] Le résultat d&#x27;une comparaison</h2>
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir la valeur d'une comparaison.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">5 &gt; 3</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>False<span class="fb">Retour : 5 est bien plus grand que 3 : la comparaison est vraie.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>True<span class="fb">Retour : Oui : 5 &gt; 3 est vrai. Une comparaison donne un booléen, True ou False.</span></li>
@@ -155,6 +168,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir que == compare aussi les types.</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">"42" == 42</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>True<span class="fb">Retour : Pour nous, c&#x27;est le même nombre ; pour Python, &quot;42&quot; est un texte et 42 un nombre : deux valeurs différentes.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>False<span class="fb">Retour : Oui : un str et un int ne sont jamais égaux pour ==. Il faut convertir d&#x27;abord : int(&quot;42&quot;) == 42 vaut True.</span></li>
@@ -165,6 +179,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir que + met deux chaînes bout à bout (concaténation).</p><p>Quelle est la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">"3" + "4"</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>&quot;34&quot;<span class="fb">Retour : Oui : entre deux textes, + les met bout à bout (on dit « concaténer »). &quot;3&quot; + &quot;4&quot; donne &quot;34&quot;.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : Les guillemets font de &quot;3&quot; et &quot;4&quot; des textes, pas des nombres : + ne fait pas d&#x27;addition ici.</span></li>
@@ -175,6 +190,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Prévoir le type de la répétition d'une chaîne.</p><p>Quel est le type de la valeur de l'expression <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">"3" * 2</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>str<span class="fb">Retour : Oui : &quot;3&quot; * 2 répète le texte deux fois et donne &quot;33&quot;, un str.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>int<span class="fb">Retour : &quot;3&quot; est un texte : * le répète, il ne calcule pas 3 × 2. Le résultat est &quot;33&quot;, un texte.</span></li>
@@ -185,6 +201,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Lire une TypeError de concaténation et convertir le nombre en texte.</p><p>Le programme suivant est exécuté. Python s'arrête sur l'erreur affichée dans la console.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">age&nbsp;=&nbsp;<span style="color: #0a4f24;">16</span></div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">print</span>(<span style="color: #8a1c00; font-style: italic;">"J'ai&nbsp;"</span>&nbsp;+&nbsp;age&nbsp;+&nbsp;<span style="color: #8a1c00; font-style: italic;">"&nbsp;ans"</span>)</div></div><p>Console :</p><div style="background-color: #1b1b1b; color: #f0f0f0; padding: 2px 8px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.35; border-radius: 3px;"><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #ffb4a8;"><strong>TypeError</strong>:&nbsp;can&nbsp;only&nbsp;concatenate&nbsp;str&nbsp;(not&nbsp;"int")&nbsp;to&nbsp;str</span></div></div><p>Quelle correction faut-il faire ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Écrire int(age) au lieu de age<span class="fb">Retour : age est déjà un int : int(age) ne change rien, et l&#x27;erreur reste. Il faut le transformer en texte.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Écrire age entre guillemets : &quot;age&quot;<span class="fb">Retour : Le programme afficherait le mot age, pas la valeur 16 : « J&#x27;ai age ans ».</span></li>
@@ -195,6 +212,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Comprendre qu'une affectation calcule à droite, puis range à gauche.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">x&nbsp;=&nbsp;<span style="color: #0a4f24;">3</span></div><div style="padding-left: 3ch; text-indent: -3ch;">x&nbsp;=&nbsp;x&nbsp;+&nbsp;<span style="color: #0a4f24;">2</span></div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">print</span>(x)</div></div><p>Qu'affiche ce programme ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : La ligne 2 change x : elle calcule x + 2 avec l&#x27;ancienne valeur (3 + 2), puis range 5 dans x.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>x + 2<span class="fb">Retour : Une affectation ne garde pas le calcul : elle le fait tout de suite et range le résultat, 5.</span></li>
@@ -205,6 +223,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Savoir qu'après b = a, changer a ne change pas b.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">a&nbsp;=&nbsp;<span style="color: #0a4f24;">5</span></div><div style="padding-left: 3ch; text-indent: -3ch;">b&nbsp;=&nbsp;a</div><div style="padding-left: 3ch; text-indent: -3ch;">a&nbsp;=&nbsp;<span style="color: #0a4f24;">7</span></div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">print</span>(b)</div></div><p>Qu'affiche ce programme ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : b = a copie la valeur de a à ce moment-là : 5. Ensuite, a change, mais b ne suit pas.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>5<span class="fb">Retour : Oui : b = a range dans b la valeur de a, 5. Changer a ensuite ne change pas b : les deux variables ne sont pas liées.</span></li>
@@ -215,6 +234,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Suivre deux affectations successives et repérer la valeur perdue.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">a&nbsp;=&nbsp;<span style="color: #0a4f24;">1</span></div><div style="padding-left: 3ch; text-indent: -3ch;">b&nbsp;=&nbsp;<span style="color: #0a4f24;">2</span></div><div style="padding-left: 3ch; text-indent: -3ch;">a&nbsp;=&nbsp;b</div><div style="padding-left: 3ch; text-indent: -3ch;">b&nbsp;=&nbsp;a</div><div style="padding-left: 3ch; text-indent: -3ch;"><span style="color: #5c3c00; text-decoration: underline;">print</span>(a,&nbsp;b)</div></div><p>Qu'affiche ce programme ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>2 1<span class="fb">Retour : C&#x27;est l&#x27;échange voulu, mais ces lignes ne le font pas : après a = b, a vaut 2, et l&#x27;ancienne valeur 1 est perdue.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>1 2<span class="fb">Retour : Les lignes 3 et 4 changent les variables : a reçoit 2, puis b reçoit la valeur de a.</span></li>
@@ -222,7 +242,7 @@ p.reponse{margin:.4em 0}
 <li><span class="etiquette-faux">Distracteur : </span>1 1<span class="fb">Retour : La ligne 3, a = b, range la valeur de b (2) dans a : c&#x27;est la droite qui va dans la gauche.</span></li>
 </ol>
 </section>
-<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
+<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-bases-2-et-16",
- "titre": "NSI 1re · Écrire un entier en base 2 et en base 16",
+ "titre": "QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16",
  "niveau": "nsi-premiere",
  "justification_niveau": "écriture d'un entier positif dans une base b ⩾ 2 (passer de la base 2 à la base 16, et à la base 10) : programme de première, Représentation des données : types et valeurs de base.",
  "programme": [
@@ -42,6 +42,36 @@
    "raison": "notion d'image numérique (SNT) plutôt que de bases : déplacée vers le futur quiz SNT « pixels et couleurs » (reste à faire)."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Binaire, hexadécimal : où en es-tu ?",
+  "revise": "Ce QCM t'entraîne à écrire un entier en binaire et en hexadécimal.",
+  "a_la_fin": "Tu vérifies que tu sais convertir un nombre ou une couleur d'une base à l'autre.",
+  "duree_minutes": 35,
+  "reponses": "tu cliques, coches, tapes ou relies"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Écriture binaire et hexadécimale",
+   "Codage des couleurs",
+   "Fonction"
+  ],
+  "objectif": "S'entraîner aux conversions entre les bases 2, 10 et 16, à la main et en Python.",
+  "moment": "après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 21 points ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

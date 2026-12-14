@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-types-expressions",
- "titre": "NSI 1re · Types, expressions et affectations",
+ "titre": "QCM Pronote : NSI 1re · Types, expressions et affectations",
  "niveau": "nsi-premiere",
  "justification_niveau": "types de base (int, float, bool, str) et constructions élémentaires (expressions, affectation) : début de première ; convient aussi en seconde (SNT, affectations et variables).",
  "programme": [
@@ -40,6 +40,39 @@
   "Noms ou objectifs reformulés sans le mot de la réponse (q01, q02, q13) : l'objectif dit la compétence, pas la réponse."
  ],
  "retirees": [],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Types et calculs : où en es-tu ?",
+  "revise": "Ce QCM t'entraîne à prévoir le type et la valeur d'une expression Python.",
+  "a_la_fin": "Tu vérifies que tu sais calculer avec les opérateurs et suivre des affectations.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques, tapes ou relies"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Types de données",
+   "Opérateurs arithmétiques",
+   "Opérateurs de comparaison",
+   "Chaînes de caractères",
+   "Affectation",
+   "Variable"
+  ],
+  "objectif": "S'entraîner sur les types, les opérateurs et l'affectation en Python.",
+  "moment": "en début d'année, après le cours sur les variables et les expressions (convient aussi en seconde) ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-types-expressions",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

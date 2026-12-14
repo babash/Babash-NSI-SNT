@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Corrigé enseignant·e : NSI 1re · Écrire un entier en base 2 et en base 16</title>
+<title>Corrigé enseignant·e : QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16</title>
 <style>
 :root{--fond:#ffffff;--texte:#1b1b1b;--doux:#4a4a4a;--carte:#f5f6f8;--bord:#d5d8de;--lien:#0a4f96;--bonne:#14532d;--bonne-fond:#eef7f0;--alerte:#7a2e00;--alerte-fond:#fff4e5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fond:#14161a;--texte:#e8e8e8;--doux:#b8bcc4;--carte:#1f2329;--bord:#3a3f48;--lien:#8ab8ff;--bonne:#a7e8b9;--bonne-fond:#17271c;--alerte:#ffd29a;--alerte-fond:#2e2210}}
@@ -23,23 +23,26 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
-</style>
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}}
+@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}</style>
 </head>
 <body>
 <main>
 <p class="meta">Corrigé d'un QCM Pronote · Première NSI</p>
-<h1>Corrigé enseignant·e : NSI 1re · Écrire un entier en base 2 et en base 16</h1>
+<h1>Corrigé enseignant·e : QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16</h1>
 <p class="meta">21 questions · fichier à importer dans Pronote : <a href="nsi1-bases-2-et-16.xml">nsi1-bases-2-et-16.xml</a></p>
 <p class="avertissement"><strong>Corrigé enseignant·e.</strong> Cette page donne les bonnes réponses et tous les retours. Elle sert à relire le quiz ; elle ne se donne pas aux élèves. L'aperçu sans réponses : <a href="nsi1-bases-2-et-16.html">nsi1-bases-2-et-16.html</a>.</p>
-<section class="q" id="q01"><h2>1. [Bases] La base de chaque numération</h2>
+<section class="q" id="enseignant"><h2>Pour l'enseignant·e</h2><p><strong>QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16</strong>. Première NSI.</p><p>Notions : Écriture binaire et hexadécimale ; Codage des couleurs ; Fonction. Programme (2019) : Écriture d&#x27;un entier positif dans une base b ⩾ 2.</p><p>Objectif : S&#x27;entraîner aux conversions entre les bases 2, 10 et 16, à la main et en Python. Moment conseillé : après le cours et le TD sur l&#x27;écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.</p><p>21 questions (9 choix uniques, 3 choix multiples, 3 textes à trous à listes, 2 associations, 2 réponses courtes, 2 nombres à saisir), 35 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 21 points ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote. Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d'ouverture, et la difficulté monte.</p><p>Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : <a href="https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16">https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16</a>. Version 1.1, 14/12/2026.</p></section><section class="q" id="consigne"><h2>Consigne du devoir, à coller dans Pronote</h2><div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.45;"><p><strong>Binaire, hexadécimal : où en es-tu ?</strong></p><p>Ce QCM t'entraîne à écrire un entier en binaire et en hexadécimal.</p><p>Tu vérifies que tu sais convertir un nombre ou une couleur d'une base à l'autre.</p><p>21 questions, 35 minutes environ : tu cliques, coches, tapes ou relies.</p><p>Garde un brouillon. Une erreur t'aide : lis le retour.</p></div></div><p class="meta">Si les questions sont mélangées dans Pronote, seule cette consigne reste en premier.</p></section><section class="q" id="q01"><h2>1. [Bases] La base de chaque numération</h2>
 <p class="type">Appariement</p>
-<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque numération à la valeur de sa base.</p><p>Associer chaque numération à sa base.</p></div></div>
+<div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p><strong>Binaire, hexadécimal : où en es-tu ?</strong></p><p>Ce QCM t'entraîne à écrire un entier en binaire et en hexadécimal.</p><p>21 questions, 35 minutes environ : tu cliques, coches, tapes ou relies.</p><p>Garde un brouillon. Une erreur t'aide : lis le retour.</p><hr><p style="color: #3b3b3b;"><strong>Objectif :</strong> Associer chaque numération à la valeur de sa base.</p><p>Associer chaque numération à sa base.</p></div></div>
 <table><tr><th>Élément</th><th>Association attendue</th></tr><tr><td>Numération binaire</td><td>2</td></tr><tr><td>Numération hexadécimale</td><td>16</td></tr><tr><td>Numération décimale</td><td>10</td></tr></table>
-<p class="fb">Retour : La base est le nombre de chiffres différents : 2 en binaire (0 et 1), 10 en décimal (0 à 9), 16 en hexadécimal (0 à 9, puis A à F).</p>
+<p class="fb">Explication (pour l'enseignant·e, non envoyée) : La base est le nombre de chiffres différents : 2 en binaire (0 et 1), 10 en décimal (0 à 9), 16 en hexadécimal (0 à 9, puis A à F).</p>
 </section><section class="q" id="q02"><h2>2. [Bases] Dans quelles bases lire 10111 ?</h2>
 <p class="type">Choix multiple</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître les bases dans lesquelles une écriture est possible.</p><p>Sans autre indication, le nombre 10111 peut être écrit dans quelles bases ? Cocher toutes les bonnes réponses.</p></div></div>
 <p class="reponse"><span class="etiquette">Bonnes réponses :</span> A, B, C</p>
+<p class="fb">A, B et C : la première, la deuxième et la troisième options dans l'ordre du fichier (numéros 1, 2 et 3 si Pronote numérote les options de 1 à 3).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>Base 2<span class="fb">Retour : Oui : 10111 n&#x27;utilise que les chiffres 0 et 1, permis en base 2. Il vaudrait alors 23.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>Base 10<span class="fb">Retour : Oui : 0 et 1 sont aussi des chiffres de la base 10. Lu en décimal, c&#x27;est dix mille cent onze.</span></li>
@@ -49,6 +52,7 @@ p.reponse{margin:.4em 0}
 <p class="type">Choix multiple</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Écarter une base quand un chiffre n'y existe pas.</p><p>Sans autre indication, le nombre 10113 peut être écrit dans quelles bases ? Cocher toutes les bonnes réponses.</p></div></div>
 <p class="reponse"><span class="etiquette">Bonnes réponses :</span> B, C</p>
+<p class="fb">B et C : la deuxième et la troisième options dans l'ordre du fichier (numéros 2 et 3 si Pronote numérote les options de 1 à 3).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Base 2<span class="fb">Retour : En base 2, les seuls chiffres sont 0 et 1 : le chiffre 3 y est impossible.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>Base 10<span class="fb">Retour : Oui : tous les chiffres (0, 1, 3) existent en base 10.</span></li>
@@ -58,6 +62,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître la base d'un nombre à partir des chiffres qu'il utilise.</p><p>Sans autre indication, le nombre 10A11 est écrit dans quelle base ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Base 2<span class="fb">Retour : La base 2 n&#x27;a que les chiffres 0 et 1 : A n&#x27;y existe pas.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>Base 16<span class="fb">Retour : Oui : en base 16, les chiffres vont de 0 à 9, puis de A (qui vaut 10) à F (qui vaut 15). C&#x27;est la seule base possible ici.</span></li>
@@ -68,6 +73,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Lire les préfixes 0b et 0x d'un nombre en Python.</p><div style="background-color: #f7f7f7; color: #1b1b1b; border: 1px solid #8a8a8a; padding: 6px 10px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; border-radius: 4px;"><div style="padding-left: 3ch; text-indent: -3ch;">a&nbsp;=&nbsp;0b1011</div><div style="padding-left: 3ch; text-indent: -3ch;">b&nbsp;=&nbsp;0x1011</div></div><p>Dans quelles bases sont écrits les nombres <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">a</code> et <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">b</code> ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>a en base 16, b en base 2<span class="fb">Retour : C&#x27;est l&#x27;inverse : le b de 0b vient de binary (binaire), le x de 0x vient de hexadecimal.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>a et b en base 2<span class="fb">Retour : Les chiffres sont les mêmes, mais les préfixes diffèrent : 0x annonce la base 16.</span></li>
@@ -78,6 +84,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Connaître la fonction native de Python qui donne l'écriture hexadécimale.</p><p>Quelle fonction native de Python (fournie sans importer de module) donne l'écriture hexadécimale d'un entier ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>int()<span class="fb">Retour : int() fait le chemin inverse : int(&#x27;ff&#x27;, 16) lit un texte hexadécimal et donne l&#x27;entier 255.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>bin()<span class="fb">Retour : bin() donne l&#x27;écriture binaire : bin(255) vaut &#x27;0b11111111&#x27;.</span></li>
@@ -88,6 +95,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Convertir un nombre hexadécimal en décimal.</p><p>Quelle est l'écriture décimale du nombre hexadécimal 0xBAC ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>2988<span class="fb">Retour : Oui : B × 16² + A × 16 + C = 11 × 256 + 10 × 16 + 12 = 2816 + 160 + 12 = 2988.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>8829<span class="fb">Retour : 8829 ne vient pas du calcul. B est le chiffre de gauche, de poids 256 : B × 256 + A × 16 + C = 2816 + 160 + 12.</span></li>
@@ -98,6 +106,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Convertir un nombre hexadécimal sans lettre en décimal.</p><p>Quelle est l'écriture décimale du nombre hexadécimal 0x1984 ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>6532<span class="fb">Retour : Oui : 1 × 16³ + 9 × 16² + 8 × 16 + 4 = 4096 + 2304 + 128 + 4 = 6532. Un nombre hexadécimal n&#x27;a pas toujours de lettre.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>3265<span class="fb">Retour : 3265 ne vient pas du calcul. En base 16, les poids sont 4096, 256, 16 et 1 : calcule 1 × 4096 + 9 × 256 + 8 × 16 + 4.</span></li>
@@ -118,6 +127,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Relier l'écriture 1 suivi de zéros aux puissances de la base.</p><p>Les entiers dont l'écriture en base 16 est un 1 suivi de zéros (1, 10, 100, 1000…) sont :</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
+<p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>les puissances de 2<span class="fb">Retour : C&#x27;est vrai en base 2 : 1, 10, 100 y valent 1, 2, 4. En base 16, chaque zéro ajouté multiplie par 16.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>les puissances de 8<span class="fb">Retour : Ce serait le cas en base 8. En base 16, 10 vaut 16, 100 vaut 16² = 256.</span></li>
@@ -128,6 +138,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Compter en base 16 avec une retenue.</p><p>Quel nombre hexadécimal suit 9F ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
+<p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>9F1<span class="fb">Retour : Ajouter 1, ce n&#x27;est pas écrire un 1 à la fin. F + 1 donne 0 avec une retenue sur le chiffre de gauche.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>9G<span class="fb">Retour : G n&#x27;est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue.</span></li>
@@ -138,6 +149,7 @@ p.reponse{margin:.4em 0}
 <p class="type">Choix multiple</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconnaître un même nombre écrit dans plusieurs bases.</p><p>Quelles écritures ont la même valeur que le nombre hexadécimal F16 ? Cocher toutes les bonnes réponses.</p></div></div>
 <p class="reponse"><span class="etiquette">Bonnes réponses :</span> B, E</p>
+<p class="fb">B et E : la deuxième et la cinquième options dans l'ordre du fichier (numéros 2 et 5 si Pronote numérote les options de 1 à 5).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>3937 (en décimal)<span class="fb">Retour : 3937 vaut F61 en hexadécimal : les deux derniers chiffres de F16 sont échangés. F16 vaut F × 256 + 1 × 16 + 6.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>111100010110 (en binaire)<span class="fb">Retour : Oui : F = 1111, 1 = 0001, 6 = 0110. Mis bout à bout : 1111 0001 0110.</span></li>
@@ -149,6 +161,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Compter les valeurs qu'on écrit avec 2 chiffres hexadécimaux.</p><p>Combien de nombres différents peut-on écrire avec 2 chiffres hexadécimaux ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
+<p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : 16, c&#x27;est avec un seul chiffre. Avec deux, chaque chiffre a 16 valeurs : 16 × 16.</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>256<span class="fb">Retour : Oui : 16 × 16 = 256 nombres, de 00 à FF (0 à 255). C&#x27;est exactement un octet.</span></li>
@@ -159,6 +172,7 @@ p.reponse{margin:.4em 0}
 <p class="type">QCU, une seule réponse</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Convertir chaque composante d'une couleur RVB en hexadécimal.</p><p>Une couleur se code par trois nombres de 0 à 255 (rouge, vert, bleu). Le « vert impérial » est codé (0, 86, 27) en décimal.</p><p>Quel est son codage hexadécimal ?</p></div></div>
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
+<p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>(0, 56, 1B)<span class="fb">Retour : Oui : 86 = 5 × 16 + 6, donc 56 ; 27 = 1 × 16 + 11, donc 1B. En HTML, on écrirait #00561B.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>(0, 134, 1B)<span class="fb">Retour : 134 est l&#x27;écriture décimale de 0x86 : tu as converti dans le mauvais sens. 86 en décimal vaut 5 × 16 + 6, soit 56.</span></li>
@@ -174,7 +188,7 @@ p.reponse{margin:.4em 0}
 <p class="type">Appariement</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Reconstituer l'ordre des lignes d'une fonction de conversion hexadécimal vers décimal.</p><p>Les lignes ci-dessous forment un programme qui convertit un nombre hexadécimal de deux chiffres en décimal. La fonction auxiliaire <code style="font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; color: #8b0f0f; padding: 1px 4px; border-radius: 3px;">indice_hex</code> donne la valeur d'un chiffre ; sa définition est la ligne 1.</p><p>Associer chaque ligne à son numéro (indentation non montrée).</p></div></div>
 <table><tr><th>Élément</th><th>Association attendue</th></tr><tr><td>return i</td><td>5</td></tr><tr><td>def indice_hex(car):</td><td>1</td></tr><tr><td>chiffre2 = indice_hex(mot_hexa[1])</td><td>8</td></tr><tr><td>return d</td><td>10</td></tr><tr><td>chiffre1 = indice_hex(mot_hexa[0])</td><td>7</td></tr><tr><td>d = chiffre1 * 16**1 + chiffre2 * 16**0</td><td>9</td></tr><tr><td>if HEX[i] == car:</td><td>4</td></tr><tr><td>def hex_vers_dec(mot_hexa):</td><td>6</td></tr><tr><td>assert hex_vers_dec(&#x27;FF&#x27;) == 255</td><td>11</td></tr><tr><td>for i in range(16):</td><td>3</td></tr><tr><td>HEX = &#x27;0123456789ABCDEF&#x27;</td><td>2</td></tr></table>
-<p class="fb">Retour : indice_hex parcourt les 16 chiffres et renvoie la position du caractère ; hex_vers_dec calcule chiffre1 × 16 + chiffre2. Le test final vérifie que FF vaut 255.</p>
+<p class="fb">Explication (pour l'enseignant·e, non envoyée) : indice_hex parcourt les 16 chiffres et renvoie la position du caractère ; hex_vers_dec calcule chiffre1 × 16 + chiffre2. Le test final vérifie que FF vaut 255.</p>
 </section><section class="q" id="q18"><h2>18. [Bases] Les composantes d&#x27;un code couleur hexadécimal</h2>
 <p class="type">Réponse courte</p>
 <div class="pronote"><div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Lire un code couleur hexadécimal comme trois octets.</p><p>La couleur grenadine a pour code hexadécimal 0xe9383f. On le lit comme un code couleur : trois composantes rouge, vert, bleu.</p><p>Quelles sont ses composantes RVB en décimal ? Écrire les trois nombres séparés par des virgules (par exemple : 255,0,12).</p></div></div>
@@ -196,7 +210,7 @@ p.reponse{margin:.4em 0}
 <p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>
 <p class="fb">Retour : F = 15 au rang 4, A = 10 au rang 3, C = 12 au rang 2, 0 au rang 1, 3 au rang 0 : 983 040 + 40 960 + 3072 + 0 + 3 = 1 027 075.</p>
 </section>
-<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
+<footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
 </main>
 </body>
 </html>

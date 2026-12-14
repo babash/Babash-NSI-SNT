@@ -1,7 +1,7 @@
 {
  "format": "qcm-pronote/1",
  "id": "nsi1-cout-1-compter",
- "titre": "NSI 1re · Coût d'un algorithme 1 : compter les opérations",
+ "titre": "QCM Pronote : NSI 1re · Coût d'un algorithme 1 : compter les opérations",
  "niveau": "nsi-premiere",
  "justification_niveau": "le coût d'un algorithme est au programme de première (parcours séquentiel : coût linéaire ; tris : coût quadratique ; dichotomie). Le quiz d'origine était rangé en terminale ; il sert aussi de rappel en terminale.",
  "programme": [
@@ -40,6 +40,36 @@
    "raison": "copies exactes des questions 1 à 13 et 15 à 24 du quiz de 40 : elles sont dans ce quiz et dans le suivant, sans fichier séparé."
   }
  ],
+ "reglages": {
+  "ouverture_forme": "question1",
+  "enseignant_forme": "commentaire",
+  "objectif_couleur": true,
+  "pied_ia": true,
+  "regles_t287": false
+ },
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "ouverture": {
+  "nom": "[Ouverture] Avant de commencer",
+  "accroche": "Où en es-tu sur le coût d'un algorithme ?",
+  "revise": "Ce QCM t'entraîne à compter les opérations d'un programme.",
+  "a_la_fin": "Tu vérifies que tu sais écrire un coût et prévoir comment il grandit avec n.",
+  "duree_minutes": 25,
+  "reponses": "tu cliques sur une seule réponse"
+ },
+ "enseignant": {
+  "notions_libelles": [
+   "Coût et complexité",
+   "Boucle bornée",
+   "Boucle non bornée"
+  ],
+  "objectif": "S'entraîner à compter les opérations d'un programme et à prévoir l'évolution de son coût.",
+  "moment": "après le cours sur le coût des algorithmes, avant « Coût d'un algorithme 2 » (sert aussi de rappel en terminale) ; à la maison ou en classe, sur téléphone ou ordinateur.",
+  "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, puis multipliée par 1,5, lecture des retours comprise",
+  "bareme": "1 point par question, 20 points.",
+  "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-cout-1-compter",
+  "version": "1.1",
+  "date": "14/12/2026"
+ },
  "questions": [
   {
    "id": "q01",

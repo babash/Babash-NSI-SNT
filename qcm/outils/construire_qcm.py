@@ -144,6 +144,7 @@ REGLAGES = {
     'questions_retirees': [],        # une version plus courte du quiz (voir appliquer_variante, qcm_commun.py)
     'pied_ia': False,                # « conçu avec l'aide de l'IA » au pied de l'aperçu et du corrigé
     'positions': '',                 # les lettres justes des choix uniques, imposées (T290) ; sinon tirées de l'identifiant
+    'regles_t287': True,             # les règles de la Critique T287 (verifier_qcm.py) ; false : QCM écrit avant le 8/12 (T313)
 }
 # objectif_couleur : la ligne « Objectif » en gris #3b3b3b (16 QCM publiés) ; sans couleur, elle suit le thème de Pronote
 # (lisible aussi en mode sombre).
@@ -326,6 +327,9 @@ def construire_xml(quiz, positions):
     return '\n'.join(x) + '\n'
 
 
+EN_LETTRES = {12: 'douze', 15: 'quinze', 16: 'seize', 20: 'vingt', 25: 'vingt-cinq', 30: 'trente', 35: 'trente-cinq'}
+
+
 def phrases_ouverture(quiz, court=False):
     """Le texte d'ouverture, adressé à l'élève (règle de l'enseignant du 8/12). Version longue (60 mots au plus) :
     la consigne du devoir. Version courte (40 mots au plus, sans « À la fin ») : en tête de la question 1."""
@@ -333,7 +337,10 @@ def phrases_ouverture(quiz, court=False):
     p = [o['accroche'], o['revise']]
     if not court and o.get('a_la_fin'):
         p.append(o['a_la_fin'])
-    p += [f'{len(quiz["questions"])} questions, {o["duree_minutes"]} minutes environ : {o["reponses"]}.',
+    n, d = len(quiz['questions']), o['duree_minutes']
+    if o.get('nombres_en_lettres'):   # T313 : quand la réponse de la question 1 est ce nombre (« 12 »), en lettres
+        n, d = EN_LETTRES[n].capitalize(), EN_LETTRES[d]
+    p += [f'{n} questions, {d} minutes environ : {o["reponses"]}.',
           o.get('fin', 'Garde un brouillon. Une erreur t\'aide : lis le retour.')]
     return p
 
@@ -403,6 +410,8 @@ table{border-collapse:collapse}td,th{border:1px solid var(--bord);padding:3px 8p
 .avertissement{background:var(--alerte-fond);color:var(--alerte);border:1px solid var(--bord);border-radius:6px;padding:8px 12px}
 li.bonne{background:var(--bonne-fond);border-left:4px solid var(--bonne)}.etiquette{font-weight:bold;color:var(--bonne)}.etiquette-faux{font-weight:bold;color:var(--doux)}
 p.reponse{margin:.4em 0}
+@media print{section.q h2,section.q p.type,.pronote>div>p:first-child{break-after:avoid;page-break-after:avoid}
+section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}}
 """
 
 # Sur un téléphone, l'aperçu a les marges d'un écran de Pronote (et non plus 100 px de cadres autour du texte) :
