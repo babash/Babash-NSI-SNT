@@ -398,6 +398,79 @@ FIGURES.update({
 })
 
 
+# T348 (C3 bis, décision de l'enseignant du 8/12 : « cinq petits dessins ») : l'exemple résolu de l'insertion
+# d'ABR 1 montre l'arbre après chaque clé ; la clé insérée est en cercle épais, ses comparaisons sous le dessin.
+# Clés 50, 30, 70, 60, 65 (C23) : un arbre asymétrique, et la dernière descente va à droite, à gauche, puis à droite.
+def etapes_insertion(cles, montrer=None, ecart=22, dx=32, dy=40):
+    import itertools
+    arbre, morceaux = None, []
+
+    def inserer(a, v):
+        if a is None:
+            return [v, None, None]
+        if v < a[0]:
+            a[1] = inserer(a[1], v)
+        else:
+            a[2] = inserer(a[2], v)
+        return a
+
+    def ecrire(a):
+        if a is None:
+            return '_'
+        if a[1] is None and a[2] is None:
+            return str(a[0])
+        return f'{a[0]}({ecrire(a[1])},{ecrire(a[2])})'
+
+    def chemin(a, v):
+        out = []
+        while a is not None and a[0] != v:
+            out.append(('<' if v < a[0] else '>', a[0]))
+            a = a[1] if v < a[0] else a[2]
+        return out
+
+    for v in cles:
+        arbre = inserer(arbre, v)
+        dessin = svg(ecrire(arbre), gras=[str(v)], dx=dx, dy=dy, titre='')
+        cmp = chemin(arbre, v)
+        if not cmp:
+            leg = [f'{v} : racine']
+        else:
+            leg = [f'{v} : ' + ', '.join(f'{s} {k}' for s, k in cmp)]
+        morceaux.append((dessin, leg))
+    if montrer:
+        morceaux = morceaux[montrer[0]:montrer[1]]
+    x, h, dedans, legendes = 0, 0, [], []
+    LIGNE = 17
+    for dessin, leg in morceaux:
+        w, hh, corps = re.search(r'viewBox="0 0 (\d+) (\d+)"[^>]*>(.*)</svg>', dessin, re.S).groups()
+        corps = re.sub(r'<title>.*?</title>', '', corps, flags=re.S)
+        lt = max(len(s) for s in leg) * FONTE * 0.52
+        slot = max(int(w), lt)
+        dedans.append(f'<g transform="translate({x + (slot - int(w)) / 2:.1f} 0)">{corps}</g>')
+        legendes.append((x + slot / 2, leg))
+        x += slot + ecart
+        h = max(h, int(hh))
+    x -= ecart
+    nl = max(len(l) for _, l in legendes)
+    textes = ''.join(f'<text x="{cx:.1f}" y="{h + 14 + i * LIGNE}">{html.escape(s)}</text>'
+                     for cx, l in legendes for i, s in enumerate(l))
+    H = h + 18 + (nl - 1) * LIGNE
+    titre = {(0, 3): "Insertion de 50, 30, 70 dans un ABR vide, l'arbre après chaque clé (la clé insérée en cercle épais) : "
+                     '50 devient la racine ; 30 < 50, à gauche de 50 ; 70 > 50, à droite de 50.',
+             (3, 5): "Suite : l'arbre après l'insertion de 60, puis de 65 (la clé insérée en cercle épais) : "
+                     '60 > 50 puis 60 < 70 : enfant gauche de 70 ; 65 > 50, 65 < 70, 65 > 60 : enfant droit de 60.'}[tuple(montrer)]
+    t = html.escape(titre)
+    return (f'<svg class="td-arbre" viewBox="0 0 {round(x)} {H}" width="{round(x)}" height="{H}" role="img" aria-label="{t}"><title>{t}</title>'
+            + ''.join(dedans)
+            + f'<g fill="currentColor" font-family="inherit" font-size="{FONTE}" font-weight="400" text-anchor="middle">{textes}</g></svg>')
+
+
+FIGURES.update({
+    'f4-etapes5a': lambda: etapes_insertion([50, 30, 70, 60, 65], montrer=(0, 3)),
+    'f4-etapes5b': lambda: etapes_insertion([50, 30, 70, 60, 65], montrer=(3, 5)),
+})
+
+
 def ranger(page):
     texte = open(page, encoding='utf-8').read()
     vus = []
