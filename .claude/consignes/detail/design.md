@@ -18,7 +18,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 
 ## Décisions, cas limites et exceptions
 - **C4** vise l'écran de question de QuizzNSI, et fonde la règle générale : le code est toujours coloré, l'indentation marquée, et la lisibilité passe avant l'habillage.
-- **Le coffre** (clic du 7/12) : un dessin au trait du moteur marque les questions bonus ; ★ ne marque plus que « À retenir » ; le moteur pose la légende. Ce moteur est sur la branche `design/t268-remplir-code`, pas encore publiée au 14/12.
+- **Le coffre** (clic du 7/12) : un dessin au trait du moteur marque les questions bonus ; ★ ne marque plus que « À retenir » ; le moteur pose la légende. Ce moteur est publié depuis le 14/12 (T340).
 - **Code large** : la ligne passe à la suite avec le repère « → », jamais avant le premier mot, jamais dans un nom ; les messages d'erreur et les blocs alignés défilent dans leur cadre (délégation, 1/12) ; « éviter au maximum » d'avoir à couper (enseignant, 7/12).
 - **Carte du Calendrier** (8/12) : « on doit voir l'avatar dans le calendrier, il doit avoir un rôle ; on peut faire une carte style Slay the Spire par exemple » : clin d'œil par l'idée, jamais par la forme ; pas de classement.
 - **Avatars** : le moteur 2.3 est publié (8/12) ; les objets « bouchon de Mamoudzou » et « perche à mangue extensible » sont retirés du catalogue (24/11) ; un objet au prénom d'un·e élève seulement avec son accord, rapporté par l'enseignant.

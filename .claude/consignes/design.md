@@ -29,7 +29,7 @@ Une identité graphique qui parle à des ados, sans jamais gêner la lecture : �
 15. **Un clin d'œil passe par le nom et l'idée, jamais par la forme** : montré sans son nom, un objet ne doit pas être pris pour celui d'une œuvre précise. Aucun nom d'œuvre ni de personnage. (20/11)
 16. **Maillots** : couleurs et emblèmes nationaux, un numéro seul ; ni écusson de fédération, ni marque, ni nom de joueur·se réel·le. (20/11)
 17. **L'univers « Mamoudzou 2046 »** ne sert que dans les jeux et les avatars. (20/11)
-18. Un dessin peut être agrandi, jamais déformé. Le coffre marque les bonus ; l'étoile ne marque que « À retenir » (moteur `design/t268`, pas encore publié). (N13, 7/12)
+18. Un dessin peut être agrandi, jamais déformé. Le coffre marque les bonus ; l'étoile ne marque que « À retenir » (moteur publié le 14/12). (N13, 7/12)
 
 ## Le moteur
 19. **Les fondations d'abord** : le moteur est publié avant la ressource qui en dépend. Un changement du moteur ne casse aucun TD publié : on dit combien de PDF changent, et on les régénère en une passe. (1/12)

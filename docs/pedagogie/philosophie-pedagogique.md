@@ -77,7 +77,7 @@ Les motivations varient d'un·e élève à l'autre, mais des succès rapides et 
 
 ### 2.6 Un tronc commun, des bonus
 
-- **La ressource.** Expédition Gombessa : 13 missions pour tout le monde (environ 1 h 15, à découper), puis cinq expéditions bonus pour les plus rapides. Dans le TD sur les conditions, les questions plus difficiles sont étoilées.
+- **La ressource.** Expédition Gombessa : 13 missions pour tout le monde (environ 1 h 15, à découper), puis cinq expéditions bonus pour les plus rapides. Dans le TD sur les conditions, les questions bonus, plus difficiles, portent un petit coffre.
 
 ### 2.7 Une trace écrite brève
 

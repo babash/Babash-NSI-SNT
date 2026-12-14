@@ -16,7 +16,7 @@ Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, «
 
 ## Le tronc et les bonus
 6. **Un tronc fini par tous**, puis « Pour aller plus loin » ; « Je sais… » ne porte que sur le tronc. **Temps calculé au barème × 1,5 ≤ durée annoncée.** Arbres : annoncé « 30 minutes », 20 au plus au barème ; autres TD : question posée à l'enseignant le 14/12. (C24, 8/12)
-7. **On remplit la page par des bonus, jamais en allongeant le tronc.** Un bonus peut rester à sa place, marqué par le moteur : le coffre, l'étoile ne gardant que « À retenir » (moteur `design/t268`, pas encore publié). (1/12, 2/12, 7/12)
+7. **On remplit la page par des bonus, jamais en allongeant le tronc.** Un bonus peut rester à sa place, marqué par le moteur : le coffre, l'étoile ne gardant que « À retenir » (moteur publié le 14/12). (1/12, 2/12, 7/12)
 8. **Fonction récursive** : à compléter dans le tronc ; « écris-la en entier » est un bonus. Les deux écritures (une ligne comme au bac ; trois lignes `g`, `d`, `return`) sont montrées dans « À retenir », acceptées partout, données au corrigé. (1/12, 3/12)
 
 ## Le papier

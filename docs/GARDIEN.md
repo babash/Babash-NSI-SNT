@@ -72,14 +72,23 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   d'automatismes qui porte sa figure, et il compte la place du code avec elle),
   de `data-erreur`, de `data-cote-reponse` ou de `data-proportions` dans un « Trouve l'erreur » ;
   un changement du moteur se contrôle en rejouant, sur les mêmes saisies, le moteur de `main` et celui de la branche
-  (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir) ;
-  depuis le 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la réponse, codes coupables,
-  robot à côté de sa grille), **aucun PDF de TD publié n'est encore fait avec le moteur publié** : la feuille régénérée par
-  `charte/imprimer-td.py` en diffère. D'ici la prochaine régénération, on compare un PDF publié au PDF régénéré avec le
-  moteur de `0b44455` (`assets/td-en-ligne.js` et `.css` de ce commit ; `charte/imprimer-td.py` de `main` imprime de même) : 77 PDF sur 85 lui
-  sont identiques en texte et en pages (dont les 8 des TD type bac publiés le 24/11) ; les 8 autres (`golden-sac`,
+  (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir ; T328, puis
+  T340 sur le moteur du 14 décembre 2026 : 131 pages, 1 970 questions, 60 146 saisies avec chaque moteur, et seuls
+  1 148 verdicts changent, de refusé à accepté, tous des élisions justes voulues par T326, comme « l'enfant
+  d'Ibrahim » ou « d'25 », sur la feuille 1 des ABR et la page d'essai du moteur) ;
+  depuis le 14 décembre 2026 (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), **82 PDF figés de TD
+  sont faits avec le moteur publié** (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
+  phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
+  `--corrige`), tous identiques en texte et en pixels, page par page, puis a rendu publics leurs liens locaux (voir
+  plus bas) ; `tp-pygame-attrape-objets.pdf` est resté tel qu'avant, sa question 29 se séparant de sa ligne de réponse
+  avec ce moteur (à corriger dans la page, puis à refaire). Les autres PDF de TD n'ont pas été refaits : pour eux, ce
+  qui suit reste vrai. Du 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la
+  réponse, codes coupables, robot à côté de sa grille) au 14 décembre, aucun PDF de TD publié n'était fait avec le
+  moteur publié : la feuille régénérée par `charte/imprimer-td.py` en différait. Pour un PDF pas encore refait, on compare un PDF publié au PDF régénéré avec le
+  moteur de `0b44455` (`assets/td-en-ligne.js` et `.css` de ce commit ; `charte/imprimer-td.py` de `main` imprime de même) : au 24 novembre, 77 PDF sur 85 lui
+  étaient identiques en texte et en pages (dont les 8 des TD type bac publiés le 24/11) ; les 8 autres (`golden-sac`,
   `dm-cryptographie`, `exercices-liste-ou-dictionnaire`, `dm-conversion-binaire-liste`, `dm-poo-fraction`, `dm-poo-itineraire`,
-  `dm-recherche-lineaire-dict`, `dm-trouver-max`) n'ont pas encore eu leur passe finale et se comparent au moteur d'avant le
+  `dm-recherche-lineaire-dict`, `dm-trouver-max`) n'avaient pas encore eu leur passe finale et se comparaient au moteur d'avant le
   21 novembre au soir ; ou on contrôle le fond seul (réponses, questions, pages). Sauf `golden-sac` et `dm-cryptographie`,
   refaits le 14 décembre 2026 (T310, publiée par T312) avec le moteur publié ce jour-là : ils se comparent à
   `charte/imprimer-td.py` de `main` (4 et 5 pages, comme avant ; leur ligne « Code source sur GitHub », en fin de feuille,
@@ -88,7 +97,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   imprimée avec le moteur de `main`, donne les mêmes mesures et le même lien unique : ces deux changements viennent du
   moteur. La remise en page papier de ces deux TD est une suite. Le moteur du 1er décembre 2026
   (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
-  lignes pour une réponse longue) : les PDF figés n'ont pas été régénérés (plus de 10 auraient changé ; la liste
+  lignes pour une réponse longue) : les PDF figés n'ont alors pas été régénérés (plus de 10 auraient changé ; la liste
   est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Quand seul l'en-tête d'une page change
   (un nombre de questions faux, T212), le PDF figé se refait avec le moteur qui l'a fait : une copie de `0b44455`, où
   l'on pose la page corrigée, puis `charte/imprimer-td.py` de cette copie ; le PDF ne diffère alors du précédent que
@@ -131,14 +140,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   prénom », son pied de page et sa ligne « Code source » ; on le compare page à page à cette mise bout à bout.
   `imprimer-td.py`, avec plusieurs adresses, fait au contraire un PDF d'un seul tenant, avec « Nom et prénom » une
   seule fois (T256, T258). Un corrigé réuni (`--corrige`) se compare à sa version publiée : il garde son nombre de
-  pages, ou la fiche change dans la même publication. La légende d'un symbole (feuille 1 des arbres : « Question
-  marquée ★ : en plus, pour aller plus loin. ») se compare à chaque ★ que pose le moteur, à l'écran et sur papier :
-  « ★ bonus » sur une question `data-bonus` du tronc, une ★ près du numéro d'une question en tableau sur papier (bonus
-  du tronc ou « Pour aller plus loin »), et les titres « ★ À retenir » et « ★ Pour aller plus loin » (T262 : « ★ : en
-  plus » était faux, le premier ★ qui suit étant le titre « ★ À RETENIR » ; T266). Le coffre, que
-  l'enseignant a choisi le 7/12 pour marquer les bonus à la place de ★ (★ ne marquant plus que « À retenir »),
-  est à venir avec le moteur de la branche `design/t268-remplir-code`, pas encore publiée : ce contrôle
-  changera avec lui, et rien ne le décrit comme publié d'ici là. Pour essayer une question « Écris
+  pages, ou la fiche change dans la même publication. Depuis le 14 décembre 2026 (moteur T268 et T331, publié par
+  T340), les bonus portent **le coffre**, choisi par l'enseignant le 7/12, et ★ ne marque plus que « À retenir » : le
+  moteur pose la légende (`<span class="td-legende-bonus"></span>` devient « Question marquée [coffre] : en plus, pour
+  aller plus loin. », et une légende déjà écrite avec ★ est convertie), le coffre à côté du numéro d'une question
+  `data-bonus` (la pastille « [coffre] bonus » à l'écran ; sur papier, « bonus » en toutes lettres à côté du coffre
+  quand la feuille n'a pas de légende), dans le corrigé compact et en tête de « Pour aller plus loin » ; il convertit
+  tout ★ écrit pour un bonus (« N bonus ★ » d'un en-tête, ★ d'une question `data-bonus` ou de « Pour aller plus
+  loin »). On compare la légende à chaque coffre, à l'écran et sur papier (avant le coffre, T262 et T266 : « ★ : en
+  plus » était faux, le premier ★ qui suit étant le titre « ★ À RETENIR »), puis on lance
+  `charte/tester-moteur.py --etoiles`, qui vérifie sur toutes les pages de TD, à l'écran et sur papier, qu'aucun ★
+  ne désigne un bonus, qu'aucun coffre n'est dans « À retenir » et que chaque « À retenir » garde son ★, et qui liste
+  les ★ restants à relire (14 décembre 2026 : 110 coffres sur 132 pages ; un ★ restant, « c) ★ » de la question m10
+  de `seance-revision-eleves-2.html`, marque de difficulté sans légende, à décider par l'Atelier). Pour essayer une question « Écris
   le programme » quand Python ne se charge pas depuis jsDelivr (injoignable depuis les sessions le 2 et le 3/12) : le paquet npm
   `pyodide@0.29.3` (registry.npmjs.org) contient `pyodide.js` et les fichiers qu'il charge ; servi en local par un
   petit serveur qui ajoute l'en-tête
@@ -178,9 +192,12 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   l'impression réelle : la feuille ABR 2 n'y dépasse plus, et un bloc vraiment trop large reste signalé (cas
   ajouté à `tests/test_outils.py`). Pour un TD, `imprimer-td.py` (rien hors de la page) fait toujours foi.
   `imprimer-td.py` sert la page en local : un lien relatif de la
-  feuille (un programme à télécharger) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés en ont une le
-  1er décembre 2026) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
-  inchangés. Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  feuille (un programme à télécharger, une autre feuille) devient dans le PDF une adresse `127.0.0.1` (6 PDF publiés
+  en avaient une le 1er décembre 2026), et un PDF refait la reprend même si le PDF publié avait été corrigé (T340 :
+  `td-tp-tri.pdf`) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
+  inchangés, page par page, et `pdfinfo -url` ne montre plus aucune adresse `127.0.0.1` (T340, 14 décembre 2026 :
+  8 liens dans 5 PDF). La source du défaut est un lien relatif de la page, que la règle des PDF interdit (tout lien
+  y est une adresse complète). Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
