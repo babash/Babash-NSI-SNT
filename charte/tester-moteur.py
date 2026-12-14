@@ -160,6 +160,9 @@ CAS = [
     ('essais', 'e2', ['droite', 'droit', 'Droite', 'droites'], ['gauche', 'drop', 'dr']),
     ('essais', 'e3', ['SELECT nom FROM eleve', 'select nom from eleve', 'Select Nom From Eleve'], ['SELECT nom FROM eleves', 'SELECT prenom FROM eleve']),
     ('essais', 'e4', ['ls -la', 'ls -al', 'ls -l -a', '$ ls -la', 'ls  -la'], ['LS -la', 'ls -l', 'ls -lah', 'ls la']),
+    # T326 : l'élision (« d'Ibrahim » pour « de Ibrahim ») ; jamais une autre valeur, ni un mot collé sans apostrophe
+    ('essais', 'e-elision', ["Ibrahim", "l'enfant droit d'Ibrahim", "c'est l'enfant droit d'Ibrahim", "l’enfant droit d’Ibrahim", "enfant droit de Ibrahim"],
+     ["l'enfant droit d'Anli", "d'Ibrahima", "l'enfant droit dIbrahim", "l'enfant gauche d'Ibrahim"]),
     ('essais', 'e5', ['-1 4 -3', '-1, 4, -3', '[-1, 4, -3]', '-1 ; 4 ; -3', '-1, 4 et -3'], ['1 4 3', '-1 4 3', '-1-4-3', '-1 -4 -3']),
     ('essais', 'e6', ['20 10 15 30 25', '20, 10, 15, 30 et 25'], ['2010153025', '20 10 15 25 30']),
     ('essais', 'e7', ['Python', 'python', 'Python.'], ['Pyhton', 'Python 3']),

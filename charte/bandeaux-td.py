@@ -22,7 +22,7 @@ Aucun nom de lieu n'est écrit : les élèves devinent.
 Les emplacements (repère du bandeau de 28 mm) :
 - titre, niveau et chapitre : x < 440, y < 80 (rien du paysage n'y monte) ;
 - le sujet du paysage : x 440 à 716 ;
-- le QR code du cours-quiz : x > 716, y < 84 (cadre blanc posé par la page).
+- le QR code du cours-quizz : x > 716, y < 84 (cadre blanc posé par la page).
 Dans la variante de 20 mm : titre x < 420 ; paysage réduit à droite ; QR x > 760.
 
 Matière : trait fin, trame 1 bit en vrais petits carrés vectoriels, néons décalés qui débordent, aucun aplat sombre.

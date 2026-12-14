@@ -2006,6 +2006,30 @@
         var st = getComputedStyle(l), droite = l.getBoundingClientRect().right - parseFloat(st.paddingRight) - parseFloat(st.borderRightWidth);
         if (c.getBoundingClientRect().right > droite + 1) c.classList.remove('td-colle-tient');
       });
+      // T326 : sur téléphone (moins de 769 px), une ligne figée (alignée sur une autre) qui porte une case passe à la
+      // suite (td-fige-suite : Golden Sac, questions 12 et 13, cases « poids » et « place » hors du cadre à 320 px),
+      // sauf si sa première rangée resterait vide (son début ne tient pas après le retrait d'alignement) : elle défile
+      // alors dans son cadre, comme avant. Un cadre qui défile encore porte une ombre à droite (td-defile) : l'indice
+      // qu'il y a plus loin.
+      r.querySelectorAll('pre.td-code .td-l.td-fige-suite').forEach(function (l) { l.classList.remove('td-fige-suite'); });
+      r.querySelectorAll('pre.td-defile').forEach(function (p) { p.classList.remove('td-defile'); });
+      if (window.innerWidth >= 769) return;
+      r.querySelectorAll('pre.td-code:not(.td-aligne) .td-l.td-l-fige').forEach(function (l) {
+        if (!l.querySelector('.td-trou') || !l.getClientRects().length) return;
+        l.classList.add('td-fige-suite');
+        var c = l.querySelector('.td-c'); if (!c) return;
+        var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: function (n) {
+          return n.nodeType === 1 ? (n.matches('input') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : (/\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT);
+        } }), n = w.nextNode(), premier;
+        if (!n) return;
+        if (n.nodeType === 1) premier = n.getBoundingClientRect();
+        else { var i = n.nodeValue.search(/\S/), rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); premier = rg.getBoundingClientRect(); }
+        var lh = parseFloat(getComputedStyle(l.closest('pre')).lineHeight) || 20;
+        if (premier.top - l.getBoundingClientRect().top > lh * 0.6) l.classList.remove('td-fige-suite');
+      });
+      r.querySelectorAll('pre.td-code, pre.td-erreur, pre.td-console').forEach(function (p) {
+        if (p.getClientRects().length && !p.closest('.td-correction') && p.scrollWidth > p.clientWidth + 1) p.classList.add('td-defile');
+      });
     }
     var f = this;
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ajuster);

@@ -16,7 +16,7 @@ Usage (à la racine du dépôt) :
                dépôt ; la répartition est équilibrée en moyenne. Une page qui existe déjà garde son bandeau.
                Pour rééquilibrer d'un coup tous les TD existants : charte/reattribuer-bandeaux.py.
                Aucune correspondance avec le chapitre.
-  --quiz       adresse du cours-quiz du chapitre (QR code fabriqué ici, hors ligne) ; sans --quiz, pas de QR code
+  --quiz       adresse du cours-quizz du chapitre (QR code fabriqué ici, hors ligne) ; sans --quiz, pas de QR code
   --accroche   une ligne sous le titre (facultatif)
   --controle   bandeau de 20 mm et puce « Contrôle » (le margouillat va alors sur le mémo ou le pied)
   --genre      la puce du bandeau : TD (par défaut), DM, TP, Activité, Séance
@@ -251,8 +251,8 @@ def main():
     qr = ""
     if o.quiz:
         u = html.escape(o.quiz)
-        qr = (f'<a class="td-qr" href="{u}" aria-label="Le cours-quiz du chapitre (QR code)">'
-              f'{qr_svg(o.quiz)}<span>Cours-quiz</span></a>')
+        qr = (f'<a class="td-qr" href="{u}" aria-label="Le cours-quizz du chapitre (QR code)">'
+              f'{qr_svg(o.quiz)}<span>Cours-quizz</span></a>')
     remplacements = {
         "ID": o.id,
         "TITRE_TEXTE": html.escape(titre_txt),
@@ -287,7 +287,7 @@ def main():
     open(cible, "w", encoding="utf-8").write(t)
     nom = eviter_collision(cible, o, nom)
     print(f"{os.path.relpath(cible, RACINE)} : bandeau {o.bandeau} ({NOMS[o.bandeau]}{', forcé' if force else ', tiré de l’identifiant'}), margouillat « {nom} », "
-          + ("QR code du cours-quiz" if o.quiz else "sans QR code (pas de cours-quiz)"))
+          + ("QR code du cours-quizz" if o.quiz else "sans QR code (pas de cours-quizz)"))
 
 
 if __name__ == "__main__":

@@ -967,9 +967,12 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td pre.td-code .td-l.td-l-fige > .td-c { white-space: pre; flex: none; }
   /* T326 : sur téléphone, une ligne figée qui porte une case de code à trous passe quand même à la suite (Golden Sac,
      questions 12 et 13, à 320 px : les cases « poids » et « place » sortaient du cadre, sans indice de défilement) ;
-     l'alignement des colonnes y compte moins qu'une case qu'on ne voit pas */
+     l'alignement des colonnes y compte moins qu'une case qu'on ne voit pas. Posé par le moteur (td-fige-suite), sauf
+     quand la première rangée de la ligne resterait vide */
   @media (max-width: 768px) {
-    .td pre.td-code:not(.td-aligne) .td-l.td-l-fige:has(.td-trou) > .td-c { white-space: pre-wrap; flex: 1 1 0; min-width: 0; }
+    .td pre.td-code:not(.td-aligne) .td-l.td-l-fige.td-fige-suite > .td-c { white-space: pre-wrap; flex: 1 1 0; min-width: 0; }
+    /* un cadre qui défile encore : une ombre à droite, l'indice qu'il y a plus loin (posée par le moteur, td-defile) */
+    .td pre.td-defile { box-shadow: inset -16px 0 12px -10px var(--td-encre); }
   }
   .td pre.td-mesure .td-l { display: block !important; }
   .td pre.td-mesure .td-c { white-space: pre !important; }

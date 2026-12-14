@@ -6,6 +6,33 @@ Un TD est **une seule page HTML** : à l'écran, elle se corrige toute seule ; i
 - Modèle : `charte/gabarit-td/modele.html` (commenté) ; exemple rendu : `charte/gabarit-td/index.html` ; TD complet : `charte/td-pilote/`.
 - Outils : `charte/nouveau-td.py` (le squelette), `charte/verifier-td.py` (le code exécuté pour de vrai), `charte/imprimer-td.py` (le PDF vierge et les contrôles de mise en page).
 
+## Résumé : ce qu'il faut savoir pour écrire une feuille
+
+Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ceci suffit.
+
+**La page.** Une page HTML par feuille : corrigée à l'écran, elle est aussi la feuille papier. Le squelette : `nouveau-td.py` (§ 1). Ni style ni script dans la page : ce qui manque se demande au Designer.
+
+**Le plan** (§ 3 ; `.claude/consignes/td.md`). « À retenir » (`div.td-encadre[data-genre="retenir"]`), « Automatismes » (4 à 6 questions), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » sur le tronc. Le tronc est fini par tous : temps au barème × 1,5 ≤ durée annoncée. Puis `section.td-aller-plus-loin`. Les numéros continuent d'une feuille à l'autre.
+
+**Les questions** (§ 3, tableau des types). La réponse modèle en premier dans `data-reponse` : elle seule donne la place pour écrire. `data-avant` et `data-unite` acceptent le mot de la consigne devant la valeur, l'unité après, et l'élision (« d'Ibrahim »). Les coups de pouce (`p.td-aide`) et les retours (`data-retour`, `p.td-retour`) ne donnent jamais la réponse (Nouveautés du 30/11, § 5 et 7).
+
+**Écran et papier** (Nouveautés du 21/11, décision 1). Une question ouverte sur papier et un choix à l'écran : deux jumelles `data-support="papier"` et `data-support="ecran"`, au même numéro. Une consigne différente sur papier : `data-consigne-papier`. Sur papier, on dit « Complète », jamais « Recopie et complète » (Nouveautés du 07/12, « Pour C22 »).
+
+**Les bonus.** Une question bonus du tronc : `data-bonus`. Le moteur pose le coffre et sa légende, `<span class="td-legende-bonus"></span>`. N'écris ni ★ ni coffre : ★ ne marque que « À retenir » (Nouveautés du 07/12).
+
+**La mise en page** (`MISE-EN-PAGE.md`, avec les exemples rendus de `charte/exemples-mise-en-page/`). Ce qui va ensemble est côte à côte : `div.td-cote-a-cote` avec `data-proportions`, `div.td-colonnes`, des `courte` qui se suivent (le moteur en fait un tableau). Une colonne à la largeur de son code ou de son dessin : `data-largeur-papier="contenu"`. Plusieurs petits dessins : `data-disposition="ligne"`. Le moteur garde une question avec sa réponse et un titre avec ce qui le suit.
+
+**Le papier** (§ 5 ; Nouveautés du 02/12). 2 ou 4 pages A4 pleines par feuille, jamais 3, denses partout : aucun trou signalé, 80 % au moins par page. On remplit par la composition et par des bonus, jamais en gonflant marges ou zones de réponse.
+
+**Le code.** 80 caractères au plus par ligne. « Trouve l'erreur » : le message de Python 3.13, en entier (`verifier-td.py --erreur`). À l'écran, une ligne trop large passe à la suite avec « → » : `tester-moteur.py --lignes-coupees` donne la liste des lignes à raccourcir.
+
+**Avant de rendre** (§ 4 et 5).
+1. `verifier-td.py` : « tout est juste ».
+2. `imprimer-td.py` : PDF vierge, pages, blancs ; `--image` pour voir les trous.
+3. Plusieurs feuilles : `numeroter-feuilles.py <dossier> --verifier`.
+4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
+5. `caracteres.py`.
+
 ## Nouveautés du 07/12 (T261, T265, T268) : ce qui empêchait de remplir les pages de code ; le coffre des bonus ; le code large à l'écran
 
 **Deux décisions de l'enseignant (7/12), appliquées en T268 :**
@@ -266,9 +293,11 @@ Rien n'est automatique : sans ces attributs, la mise en page ne change pas. `imp
 
 Un article devant la valeur est un mot entier suivi d'une espace (sauf « l' », qui peut être collé), essayé du plus long au plus court : « les Mammifères » est accepté (avant : « le » était retiré, il restait « s Mammifères », refusé) ; « une … » aussi (avant : « un » était retiré, il restait « e … ») ; « l'… » comme avant. Un article collé à la suite n'est plus retiré : « le3 », « lahauteur 3 » étaient acceptés, ils sont maintenant refusés. « lesMammifères », « les Oiseaux » restent refusés. Seules les réponses avec `data-avant` ou `data-unite` sont concernées.
 
+**L'élision (T326, 14/12)** : un début de `data-avant` qui finit par « de », « le », « la » ou « que » est aussi essayé élidé, collé à la valeur : avec `l'enfant droit de`, « l'enfant droit d'Ibrahim » est accepté (avant : refusé) ; « l'enfant droit d'Anli » reste refusé quand la réponse est Ibrahim, comme « dIbrahim ». La valeur est toujours comparée seule : aucune réponse fausse ne passe (essai : `charte/tester-moteur.py`, essai 12).
+
 ### Les cases d'un code à trous à l'écran
 
-Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler, hors d'une ligne alignée ou d'un code `data-retour-ligne="non"`, qui ne passent jamais à la ligne et défilent dans leur cadre comme avant (§ 6) (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
+Une case fait 5 caractères de large au moins quand sa rangée a cette place ; dans un code très indenté sur un écran de 320 px, la rangée peut être plus étroite : la case prend alors toute la place de la rangée (22 px au plus étroit dans les TD publiés au 1/12, contre 14 px avant). Elle n'est jamais coupée au bord du cadre et ne le fait jamais défiler, hors d'une ligne alignée ou d'un code `data-retour-ligne="non"`, qui ne passent jamais à la ligne et défilent dans leur cadre comme avant (§ 6) ; depuis T326, sur un écran de moins de 769 px, une ligne alignée qui porte une case passe quand même à la suite (Golden Sac, questions 12 et 13 : les cases sortaient du cadre à 320 px) (le contrôle : `tester-moteur.py --tout`, à 320 et 390 px). Elle reste avec ce qui la touche : le mot d'avant (« append( ») passe à la ligne avec elle quand ils tiennent ensemble sur une rangée, sinon il reste seul au bout de la rangée d'avant ; ce qui la suit (« ) », « ), », « ): ») reste toujours sur sa rangée. Le mot déplacé garde sa coloration. Sur papier, rien ne change.
 
 ### Une feuille sans papier : `data-papier="non"`
 
@@ -367,7 +396,7 @@ Rien ne change à l'écran ni sur la feuille vierge. Le `source/corrige-pdf.py` 
 
 ### « Pour aller plus loin » : la partie bonus d'une feuille (décision de l'enseignant, 01/12)
 
-Chaque feuille a un tronc (35 à 40 minutes, fini par tous), puis, au besoin, des exercices pour aller plus loin :
+Chaque feuille a un tronc fini par tous (sa durée : le temps calculé au barème × 1,5 ne dépasse pas la durée annoncée ; `.claude/consignes/td.md`, règle 6), puis, au besoin, des exercices pour aller plus loin :
 
 ```html
 <section class="td-aller-plus-loin">
@@ -403,7 +432,7 @@ Le message d'un essai faux dit toujours ce que proposent les boutons visibles (�
 
 Réglages, sur `<main>`, une partie ou une question : **`data-seuils="1 2"`** (défaut : essais faux avant le coup de pouce, avant la correction) ; **`data-retours="aussitot"`** : le retour ciblé tout de suite, sans clic (comportement d'avant). Le message d'erreur de Python d'une question « code » reste toujours affiché tout de suite. Les messages tirés au hasard ont disparu (R3) : plus de « Presque ? », de « Suis le programme ligne par ligne », de « Un coup de pouce peut t'aider ».
 
-**Au contenu (Ateliers)** : un retour ciblé ou un coup de pouce ne donne jamais la valeur attendue ni la fin du raisonnement (règle R27 proposée) ; le moteur ne peut pas le vérifier.
+**Au contenu (Ateliers)** : un retour ciblé ou un coup de pouce ne donne jamais la valeur attendue ni la fin du raisonnement (l'aide en trois temps, décision de l'enseignant du 25/11 : `.claude/consignes/exigence-de-qualite.md`, règle 14) ; le moteur ne peut pas le vérifier.
 
 ### 6. Le code sur téléphone (R23), sans fausser la structure (revu après le Gardien T181)
 
@@ -772,7 +801,7 @@ python3 -I charte/nouveau-td.py nsi1/fichiers/boucles-td1 \
 | `--titre` | le titre ; un mot entre accents graves devient du code (`` `while` ``). Court : il tient sur une ligne du bandeau (26 caractères environ, en capitales). |
 | `--niveau`, `--chapitre` | la ligne au-dessus du titre. Ensemble, **40 caractères au plus** (au-delà, elle passe à la ligne et le bandeau grandit, sur papier aussi). |
 | `--bandeau` | facultatif : force le paysage. Sans lui, le bandeau est **tiré de l'identifiant** (le même sur toutes les branches ; voir § 2). |
-| `--quiz` | l'adresse du cours-quiz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quiz. |
+| `--quiz` | l'adresse du cours-quizz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quizz. |
 | `--accroche` | une ligne sous le titre, facultative (25 caractères environ). |
 
 | `--controle` | variante de contrôle : bandeau de 20 mm, puce « Contrôle ». |
@@ -802,11 +831,11 @@ Chaque bandeau a sa variante de 20 mm pour les contrôles (`bandeau-N-controle.s
 
 ## 3. Écrire le TD, pas à pas
 
-Le plan d'une feuille est toujours le même (`CLAUDE.md`, § 5, 30/11 et 1/12) : « À retenir », « Automatismes » (4 à 6 questions rapides), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » ; c'est le **tronc** (35 à 40 minutes, fini par tous ; cible de 30 minutes pour un·e élève moyen·ne) ; puis, au besoin, « Pour aller plus loin » (`section.td-aller-plus-loin`), qui remplit la page sans allonger le tronc. Une feuille fait **2 ou 4 pages A4 pleines, jamais 3**, et chaque page est **dense partout** (C20, 02/12) : pas seulement jusqu'en bas, mais sans trou à côté d'un dessin, d'un tableau ou d'un code, sans colonne à moitié vide ni vide entre deux blocs (« Remplir la page », Nouveautés du 02/12 ; guide : `MISE-EN-PAGE.md`).
+Le plan d'une feuille est toujours le même (`.claude/consignes/td.md`, « Le plan d'une feuille ») : « À retenir », « Automatismes » (4 à 6 questions rapides), un exemple résolu avant chaque demande nouvelle, des exercices du guidé à l'autonome, « Je sais… » ; c'est le **tronc**, fini par tous : le temps calculé au barème, multiplié par 1,5, ne dépasse pas la durée annoncée (arbres : « 30 minutes » annoncées, 20 au plus au barème ; pour les autres TD, la durée est une question posée à l'enseignant le 14/12) ; puis, au besoin, « Pour aller plus loin » (`section.td-aller-plus-loin`), qui remplit la page sans allonger le tronc. Une feuille fait **2 ou 4 pages A4 pleines, jamais 3**, et chaque page est **dense partout** (C20, 02/12) : pas seulement jusqu'en bas, mais sans trou à côté d'un dessin, d'un tableau ou d'un code, sans colonne à moitié vide ni vide entre deux blocs (« Remplir la page », Nouveautés du 02/12 ; guide : `MISE-EN-PAGE.md`).
 
 1. **L'objectif** : une phrase, un verbe d'action (« lire et écrire une boucle… »).
 2. **Les critères de réussite** : 3 à 5 « Je sais… », vérifiables par l'élève, sur le tronc seulement.
-3. **La durée** et le nombre de questions (`35 minutes · 11 questions, et 3 pour aller plus loin`).
+3. **La durée** et le nombre de questions (`30 minutes · 11 questions, et 3 pour aller plus loin`).
 4. **Les parties** : `<h2 class="td-partie">1. …</h2>`, du plus simple au plus dur ; « À retenir » (`div.td-encadre[data-genre="retenir"]`, imprimé) en tête, les automatismes (`div.td-automatismes`, avec leur figure) ensuite. Le moteur numérote les questions ; les numéros continuent d'une feuille à l'autre d'un même TD (`numeroter-feuilles.py`).
 5. **Les questions** : remplacez les exemples du squelette. Chaque question est une `<section class="td-q" data-type="…" id="qN">`, avec :
    - `<p class="td-consigne">` : la consigne, courte (tutoiement, langage inclusif) ;
@@ -859,7 +888,7 @@ Sur papier, l'en-tête demande **« Nom et prénom » et « Classe »** (la feui
 - [ ] Pas de débordement : la page à **320 px** sans défilement horizontal, en clair et en obscur ; puis 768 et 1440 px.
 - [ ] Contraste : ne changez aucune couleur dans la page ; tout est dans `assets/td-en-ligne.css` (7:1 pour le texte et le code, vérifié).
 - [ ] Rien d'essentiel par la couleur seule (une consigne ne dit jamais « la ligne rouge »).
-- [ ] Le **margouillat** est présent (`data-cachette`) ; le **QR code** pointe vers le bon cours-quiz (ou il n'y en a pas).
+- [ ] Le **margouillat** est présent (`data-cachette`) ; le **QR code** pointe vers le bon cours-quizz (ou il n'y en a pas).
 - [ ] **Sur papier, tout ce que l'élève remplit se voit nettement**, même en noir et blanc sur une imprimante fatiguée : lignes de réponse, cases du code, cases à cocher et ronds, cadre de l'éditeur, « Nom et prénom » et « Classe » ont un trait **plein, noir, de 0,5 pt au moins** (contrôlé par `imprimer-td.py`). Le rose et le cyan ne servent qu'au décor, jamais à une case à remplir ni à une information.
 - [ ] Le **pied de page** : auteur, licence CC BY-SA 4.0, « conçu avec l'aide de l'IA », « Code source sur GitHub ».
 - [ ] La **feuille imprimée est vierge** : ouvrez le PDF et regardez-le.
