@@ -26,7 +26,7 @@ REQUETES = [
     ("« arbres »", "q=arbres"),
     ("Terminale + notion ABR", "niv=terminale&notion=donnees.arbre.abr"),
     ("« récursivité TD »", "q=r%C3%A9cursivit%C3%A9%20TD"),
-    ("Seconde + type exerciseur (les quiz)", "niv=seconde&type=exerciseur"),
+    ("Seconde + type Exerciseur (exercices autocorrigés ; les quizz ont leur type depuis T307)", "niv=seconde&type=exerciseur"),
     ("« sql bac »", "q=sql%20bac"),
     ("modalités en autonomie (147 fiches) ou débranché (10)", "usage=en-autonomie,debranche"),
 ]

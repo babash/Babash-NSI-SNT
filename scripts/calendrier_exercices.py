@@ -49,7 +49,7 @@ DOSSIER = os.path.join(RACINE, "calendrier", "exercices")
 SCHEMA = os.path.join(DOSSIER, "exercice.schema.json")
 CATALOGUE = os.path.join(DOSSIER, "catalogue.json")
 TYPES = ("associer", "erreur", "vraifaux", "sortie", "ordre", "completer", "trace", "combien", "paniers", "intrus", "memo", "bits")
-# caractères invisibles ou de contrôle, écrits par leur code (CLAUDE.md, § 4)
+# caractères invisibles ou de contrôle, écrits par leur code (CLAUDE.md, § 6, « Caractères spéciaux »)
 INVISIBLES = set([0xAD, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2028, 0x2029, 0x202A, 0x202B, 0x202C,
                   0x202D, 0x202E, 0x2060, 0x2066, 0x2067, 0x2068, 0x2069, 0xFEFF])
 
