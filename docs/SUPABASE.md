@@ -402,3 +402,20 @@ relue par un Gardien (T278), n'est **pas collée** :
   les référentiels et les réponses de SNT 1er jour. Elle est irréversible. Elle ne sera montrée
   à l'enseignant qu'au moment de la coller, après une nouvelle relecture : elle refuse de tourner
   si une migration a ajouté, déplacé ou retiré une table d'application.
+
+**« Quizz » avec deux z dans la base** (la migration `0015`, T333 ; décision de l'enseignant du
+7 décembre 2026 : « Quizz avec deux z partout ») : `supabase/0015-quizz-deux-z.sql` remplace
+« cours-quiz » par « cours-quizz » dans 32 textes du catalogue (3 descriptions d'objets d'avatar,
+3 de hauts faits de QuizzNSI, 1 ligne du barème et 25 noms d'activités), chacun par sa clé et
+seulement s'il est exactement le texte attendu ; sinon, le fichier s'arrête sans rien modifier.
+Aucune clé, table, fonction ni droit ne change, rien n'est effacé, et aucune donnée d'élève n'est
+lue ni écrite. Aujourd'hui, seules les 3 descriptions de hauts faits s'affichent, dans la planque
+de l'élève (onglet « Hauts faits ») ; les 25 noms d'activités s'afficheront dans le journal des
+crédits quand QuizzNSI donnera des crédits (`0011`, à réécrire).
+- Son SQL, relu par des Gardiens (T336 et T341, puis T359, le 14 décembre 2026), est montrable :
+  il est **à coller par l'enseignant**, et n'est **pas collé**. Sa vérification en lecture, lancée
+  sur la base réelle le 14 décembre 2026, donne « ÉCART » pour ses deux premiers contrôles (aucun
+  texte à deux z, 32 textes à un z) et « ok » pour les six autres, comme attendu avant le collage.
+- Elle est indépendante de `vacances_0003`, de `vacances_0004` et de la remise à zéro des comptes :
+  elle se colle avant ou après chacune. Son inverse est prêt. Le détail (où chaque texte
+  s'affiche, l'essai local, les empreintes) : `supabase/LISEZMOI.md`, partie « 0015 ».
