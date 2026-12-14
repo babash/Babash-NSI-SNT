@@ -171,7 +171,7 @@ def route():
 ''' + libre2('r1', "L'erreur que mon ou ma camarade m'a expliquée, et que je ne referai plus :", 2,
                 "Écris-la avec tes mots : l'erreur, puis la bonne façon de faire."))
     o.append('  <h2 class="td-partie">3. L\'atelier robot</h2>\n  <div class="td-table"><table>\n    <thead><tr><th>Défi</th><th>Tracé</th><th>Dit en français</th><th>Code écrit</th><th>Réussi sur les 3 grilles</th></tr></thead>\n    <tbody>')
-    for k in ('1', '2', '3', '4 ★'):
+    for k in ('1', '2', '3', '4 <span class="td-marque-bonus"></span> bonus'):  # le coffre des bonus (7/12)
         o.append(f'      <tr><th>{k}</th><td>{case}</td><td>{case}</td><td>{case}</td><td>{case}</td></tr>')
     o.append('    </tbody>\n  </table></div>\n  <p>L\'étape où je bloque le plus souvent : tracer · dire · repérer · écrire (j\'entoure).</p>')
     o.append('  <h2 class="td-partie">4. Mon plan de révision avant le contrôle</h2>\n  <div class="td-table"><table>\n    <thead><tr><th>Si mon point faible est…</th><th>…je refais</th></tr></thead>\n    <tbody>')
@@ -354,7 +354,7 @@ def atelier():
     </tbody>
   </table></div>''')
     for i, d in enumerate(R.DEFIS, 1):
-        et = ' ★' if d.get('etoile') else ''
+        et = ' <span class="td-marque-bonus"></span>' if d.get('etoile') else ''  # défi bonus : le coffre (7/12)
         gr = grilles(*[grille(d['depart'], obs, cible, f'Grille {k}') for k, (obs, cible) in enumerate(d['grilles'], 1)])
         o.append(f'''  <h2 class="td-partie">Défi {i}{et} · {E(d['titre'])}</h2>
   <p{'' if i == 1 else ' class="td-ecran-seul"'}>Un seul programme doit amener le robot à l'étoile sur les trois grilles. Le robot part de {d['depart']}.</p>
