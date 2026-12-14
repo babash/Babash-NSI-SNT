@@ -109,8 +109,8 @@ ressource évalue se lit à son type pédagogique (évaluation, QCM Pronote, qui
 ressources pédagogiques : `teaches` et `assesses` réunies, puis `competencyRequired` ; un export vers d'autres
 plateformes restera possible. Les `mots_cles` libres restent.
 
-**Les notions clés** (`notions-cles.json`, T171 puis T325 ; principe validé par l'enseignant le 1/12/2026, liste
-exacte à valider) mettent en avant, par niveau, une liste courte : en terminale, les notions des sujets du bac
+**Les notions clés** (`notions-cles.json`, T171 puis T325 et T404 ; principe validé par l'enseignant le 1/12/2026,
+liste validée mot pour mot le 14/12/2026) mettent en avant, par niveau, une liste courte : en terminale, les notions des sujets du bac
 (POO, Dictionnaires, Piles et files, Arbres, ABR, Graphes, SQL, Processus, Routage…) ; en première, les notions
 du programme ; en seconde, les thèmes de SNT. Chaque notion clé réunit des notions du thésaurus, avec toutes
 leurs notions plus étroites (« Arbres » réunit donc arbres et ABR) ; une ressource en relève si l'une de ses
@@ -118,7 +118,8 @@ notions **travaillées** y entre et si elle a le niveau de la liste (en seconde,
 écrit dans les fiches : tout se calcule. Les notions rares sont marquées `"repli": true` (repliées sous la
 rangée). `"annales"` nomme le ou les chapitres de `annales/notions-par-exercice.json` dont on compte les
 exercices du bac ; sinon `"annales_notions"`, les notions des en-têtes d'exercices (la page des annales les
-montre par `?notion=…`, avec la même règle). Le texte court d'une pastille est un libellé du thésaurus ou du
+montre par `?notion=…`, avec la même règle). Une notion clé sans ressource garde sa pastille, en pointillés,
+avec le chiffre 0 (choix de l'enseignant du 14/12/2026) ; sa page le dit. Le texte court d'une pastille est un libellé du thésaurus ou du
 programme (le validateur le vérifie, C2) ; aucun numéro de chapitre. Les ressources d'ailleurs mises en avant
 par niveau ne sont pas ici : une seule liste, `MISES_EN_AVANT` d'`assets/bibliotheque.js`. Adresse de la page
 d'une notion : `bibliotheque/?cle=terminale:arbres`.

@@ -1,6 +1,6 @@
 {
   "version": "2026-12-14",
-  "statut": "proposition de l'Architecte (T171, reprise en T325) : principe validé par l'enseignant le 1/12/2026 (les trois entrées ensemble, « Arbres » réunit arbres et ABR, notions rares repliées) ; la liste exacte, mot pour mot, est à valider par lui avant publication",
+  "statut": "validé par l'enseignant : le principe le 1/12/2026 (les trois entrées ensemble, « Arbres » réunit arbres et ABR, notions rares repliées), la liste mot pour mot le 14/12/2026 (« Publier telle quelle » ; les pastilles sans ressource gardées, en pointillés) ; proposition de l'Architecte (T171, reprise en T325 et T404)",
   "explication": "La liste courte des notions mises en avant par la recherche et les filtres, par niveau (critique C16 du 30/11/2026 : « ce qui devrait être mis en avant sont les notions de sujet de bac : arbres, graphes, protocoles de routage, POO… »). Chaque notion clé réunit des notions fines du thésaurus (notions.json), avec toutes leurs notions plus étroites, ou des thèmes du programme (programmes.json) : le thésaurus reste derrière, rien n'y est supprimé. Une ressource relève d'une notion clé si l'une de ses notions travaillées y entre (en seconde, aussi son programme) et si elle a le niveau de la liste. « court » est le texte de la pastille, « libelle » son titre complet : ce sont les libellés du site pour ces notions (C2) ; « court » est un libellé ou un libellé alternatif du thésaurus ou un intitulé du programme (le validateur le vérifie). « annales » : le ou les chapitres des annales du bac (donnees/annales/notions-par-exercice.json) dont les exercices sont comptés (l'union, sans doublon) ; « annales_notions » : sinon, les notions des en-têtes d'exercices à compter (avec leurs notions plus étroites). « repli » : la notion est dans « Autres notions du programme », repliée sous la rangée. « rubrique » : la page de niveau qui montre la liste. Les ressources d'ailleurs mises en avant par niveau (C13) ne sont pas ici : une seule liste, MISES_EN_AVANT dans assets/bibliotheque.js. Aucun numéro de chapitre.",
   "listes": [
     {
@@ -72,7 +72,7 @@
       "rubrique": "snt",
       "par_programme": true,
       "titre": "Les thèmes de SNT",
-      "aide": "Les sept thèmes du programme de SNT et la programmation, qui les traverse.",
+      "aide": "Les sept thèmes du programme de SNT, l'intelligence artificielle (hors programme) et la programmation, qui les traverse.",
       "notions_cles": [
         { "id": "snt-internet", "court": "Internet", "libelle": "Internet", "notions": ["reseau.internet", "reseau.tcp-ip", "reseau.dns", "reseau.pair-a-pair", "reseau.physique"], "programme": ["snt-2019.internet"] },
         { "id": "snt-web", "court": "Le Web", "libelle": "Le Web", "notions": ["web"], "programme": ["snt-2019.web"] },

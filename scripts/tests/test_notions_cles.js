@@ -123,5 +123,29 @@ cas('les notions rares sont repliées (mise au point, modularité, paradigmes, c
 cas('aucun numéro de chapitre dans un libellé', nc.listes.every(Lx => Lx.notions_cles.every(k => !/chapitre\s*\d/i.test(k.court + ' ' + k.libelle))));
 cas('aucune liste de mises en avant dans le référentiel (une seule liste : assets/bibliotheque.js)', nc.listes.every(Lx => !('mises_en_avant' in Lx)));
 
+/* T404 : la liste validée par l'enseignant le 14/12/2026 (« Publier telle quelle »), mot pour mot et dans l'ordre */
+console.log('La liste validée le 14/12');
+const VALIDEE = {
+  terminale: { titre: 'Notions du bac',
+    rangee: ['POO', 'Dictionnaires', 'Piles et files', 'Arbres', 'ABR', 'Graphes', 'SQL', 'Processus', 'Routage', 'Chiffrement',
+      'Récursivité', 'Diviser pour régner', 'Programmation dynamique', 'Recherche textuelle'],
+    repli: ['Mise au point', 'Modularité', 'Paradigmes', 'Calculabilité', 'Systèmes sur puce', 'Histoire'] },
+  premiere: { titre: 'Notions clés',
+    rangee: ['Binaire', 'Booléens', 'Tableaux', 'p-uplets', 'Dictionnaires', 'Données en table', 'Web', 'Architecture', 'Linux',
+      'Réseau', 'Conditions et boucles', 'Fonctions', 'Tris', 'Dichotomie', 'Gloutons', 'k plus proches voisins'],
+    repli: ['Flottants et texte', 'Variables', 'Chaînes de caractères', "Parcours d'un tableau", 'Complexité', 'Histoire'] },
+  seconde: { titre: 'Les thèmes de SNT',
+    rangee: ['Internet', 'Le Web', 'Réseaux sociaux', 'Données structurées', 'Localisation', 'Objets connectés',
+      'Photographie numérique', 'Intelligence artificielle', 'Programmation'],
+    repli: [] }
+};
+Object.keys(VALIDEE).forEach(id => {
+  const Lx = nc.listes.find(x => x.id === id), V = VALIDEE[id];
+  const r = Lx.notions_cles.filter(k => !k.repli).map(k => k.court), p = Lx.notions_cles.filter(k => k.repli).map(k => k.court);
+  cas(id + ' : titre « ' + V.titre + ' »', Lx.titre === V.titre, Lx.titre);
+  cas(id + ' : la rangée, mot pour mot et dans l\'ordre', JSON.stringify(r) === JSON.stringify(V.rangee), r.join(', '));
+  cas(id + ' : les notions repliées, mot pour mot et dans l\'ordre', JSON.stringify(p) === JSON.stringify(V.repli), p.join(', '));
+});
+
 console.log('\n' + n + ' cas, ' + echecs + ' échec(s)');
 process.exit(echecs ? 1 : 0);

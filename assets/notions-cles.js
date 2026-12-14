@@ -304,9 +304,10 @@
     '  font: 700 .95rem/1.2 var(--td-texte); cursor: pointer; }',
     '.nc-pastille:hover { box-shadow: 3px 3px 0 var(--td-neon-1); }',
     '.nc-pastille:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 2px; }',
+    /* une pastille sans ressource (T404) : en pointillés ; choisie, elle prend les couleurs de la pastille active (règle suivante) */
+    '.nc-pastille.nc-vide { border: 2px dashed var(--td-encre-douce); padding: calc(.35rem - 1px) calc(.65rem - 1px); font-weight: 400; color: var(--td-encre-douce); }',
     '.nc-pastille[aria-current="true"], .nc-pastille[aria-pressed="true"] { background: var(--td-principal-fond); color: var(--td-principal-encre); box-shadow: 3px 3px 0 var(--td-neon-2); }',
     '.nc-pastille .nc-nb { font: 400 .78rem/1 var(--td-mono); }',
-    '.nc-pastille.nc-vide { border-style: dashed; font-weight: 400; color: var(--td-encre-douce); }',
     '.nc-pastille[aria-current="true"] .nc-nb, .nc-pastille[aria-pressed="true"] .nc-nb { color: inherit; }',
     '.nc-autres { margin-top: .5rem; }',
     '.nc-autres > summary { cursor: pointer; font-size: .9rem; width: max-content; max-width: 100%; }',
@@ -354,10 +355,15 @@
     injecterStyle(global.document);
     var idTitre = 'nc-titre-' + L.id;
     var nav = el('nav', { class: 'nc-rangee', 'aria-labelledby': idTitre });
+    var ks = L.notions_cles || [];
+    /* T404 (choix de l'enseignant du 14/12) : une notion sans ressource garde sa pastille, en pointillés, avec 0 ;
+       la légende le dit en mots, pour qui ne voit pas la forme */
+    var aVide = ks.some(function (k) { return !self.nombre(k.cle); });
     var tete = el('div', { class: 'nc-tete' }, [
       el('h2', { class: 'nc-titre', id: idTitre }, L.titre + (o.avecNiveau ? ' · ' + o.nomNiveau : '')),
       /* T325 : le chiffre d'une pastille compte toute la bibliothèque, pas seulement la vitrine de la page de niveau */
-      el('p', { class: 'nc-aide' }, (L.aide ? L.aide + ' ' : '') + 'Le chiffre compte les ressources de la bibliothèque.')
+      el('p', { class: 'nc-aide' }, (L.aide ? L.aide + ' ' : '') + 'Le chiffre compte les ressources de la bibliothèque' +
+        (aVide ? ' ; en pointillés, une notion sans ressource pour l\'instant.' : '.'))
     ]);
     if (o.choixNiveaux) tete.appendChild(o.choixNiveaux);
     nav.appendChild(tete);
@@ -366,7 +372,7 @@
       ks.forEach(function (k) {
         var n = self.nombre(k.cle);
         var actif = o.active === k.cle;
-        var titre = k.libelle + ' : ' + n + ' ressource' + (n > 1 ? 's' : '') +
+        var titre = k.libelle + ' : ' + (n ? n + ' ressource' + (n > 1 ? 's' : '') : 'aucune ressource pour l\'instant') +
           (k.bac ? ', ' + k.bac + ' exercice' + (k.bac > 1 ? 's' : '') + ' du bac' : '');
         var a = el('a', {
           class: 'nc-pastille' + (n ? '' : ' nc-vide'), href: o.lien(k), title: titre,
@@ -381,7 +387,6 @@
       });
       return ul;
     }
-    var ks = L.notions_cles || [];
     nav.appendChild(pastilles(ks.filter(function (k) { return !k.repli; })));
     var replies = ks.filter(function (k) { return k.repli; });
     if (replies.length) {

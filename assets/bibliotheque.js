@@ -824,8 +824,9 @@
         choisirCle(k);
       });
       var lignes = [el('p', { class: 'nc-carte-titre' }, ['Notion clé : ', a])];
-      var detail = O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, '
-        + (k.liste.niveau === 'terminale' ? 'TD type bac, ' : '') + 'réviser, contrôle.';
+      var detail = n ? O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, '
+        + (k.liste.niveau === 'terminale' ? 'TD type bac, ' : '') + 'réviser, contrôle.'
+        : 'Aucune ressource de la bibliothèque sur cette notion pour l\'instant.';
       lignes.push(el('p', null, detail));
       if (k.bac && k.annales_requete) {
         lignes.push(el('p', null, [lienAnnales(k, O.pluriel(k.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'),
@@ -1029,6 +1030,16 @@
   function blocVide(sansFiltres) {
     var out = el('div', { class: 'vide-bloc' });
     var brut = resultat && resultat.brut;
+    /* T404 : une notion clé sans ressource (sa pastille est en pointillés) : on le dit, et on garde les sujets du bac */
+    var kv = cleUnique();
+    if (kv && !etat.q && !NC.nombre(kv.cle) && nbFiltresActifs() === 1) {
+      out.appendChild(el('p', { class: 'vide' }, 'Aucune ressource de la bibliothèque sur « ' + kv.libelle + ' » (' +
+        NC.nomNiveau(kv.liste.niveau) + ') pour l\'instant.'));
+      if (kv.bac && kv.annales_requete) {
+        out.appendChild(el('p', null, [lienAnnales(kv, O.pluriel(kv.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'), '.']));
+      }
+      return out;
+    }
     out.appendChild(el('p', { class: 'vide' }, etat.q ? 'Aucune ressource ne correspond à « ' + etat.q + ' »' +
       (nbFiltresActifs() ? ' avec ces filtres.' : '.') : 'Aucune ressource ne correspond à ces filtres.'));
     if (brut && brut.suggestion) {
