@@ -2,9 +2,9 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "qcm-nsi1-binaire-architecture",
   "titre": "QCM Pronote : NSI 1re · Binaire et architecture",
-  "accroche": "12 questions à importer dans Pronote : binaire et architecture.",
-  "resume": "QCM de 12 questions au format XML Moodle, à importer dans Pronote, sur : binaire et architecture. Retour explicatif pour chaque option, réponses vérifiées par le calcul, aperçu élève et corrigé enseignant·e.",
-  "presentation": "Un QCM de 12 questions, à importer dans Pronote (format XML Moodle). Il porte sur : binaire et architecture. Chaque question affiche son objectif, les QCU ont quatre options (trois distracteurs tirés d'erreurs typiques) ; chaque option a un retour bienveillant et explicatif ; les réponses sont vérifiées par le calcul ; la bonne réponse n'est jamais mise en avant.\nObjectifs : Passer de l'écriture binaire d'un entier à son écriture décimale, et inversement. Connaître la plus grande valeur codable sur n bits (2ⁿ - 1) et le nombre minimal de bits pour un entier. Coder un mot en ASCII, un octet par lettre. Connaître le rôle du transistor et distinguer mémoire de masse, mémoire vive et processeur.\n**Pour l'utiliser** : télécharger le fichier XML, l'importer dans l'espace des QCM de Pronote (import « Moodle XML »), le relire dans Pronote, puis le donner comme devoir ou évaluation formative, avec correction et retours affichés après la réponse. L'aperçu élève montre les questions sans la bonne réponse ; le corrigé enseignant·e donne chaque bonne réponse en toutes lettres. Il faut Pronote : l'import dans Pronote n'a pas encore été essayé.",
+  "accroche": "12 questions, 20 minutes environ, à importer dans Pronote : binaire et architecture.",
+  "resume": "QCM de 12 questions au format XML Moodle, à importer dans Pronote, sur : binaire et architecture. 20 minutes environ ; ouverture adressée à l'élève, consigne du devoir à coller. Retour pour chaque option des questions à choix ; réponses vérifiées par le calcul ; aperçu élève et corrigé enseignant·e.",
+  "presentation": "Un QCM de 12 questions, à importer dans Pronote (format XML Moodle), sur : binaire et architecture. Composition : 12 QCU. Chaque question affiche son objectif. La question 1 s'ouvre sur un texte adressé à l'élève : à quoi sert le QCM, le nombre de questions et la durée, un brouillon, « lis le retour » ; il ne donne aucune réponse. Les QCU ont quatre options (trois distracteurs écrits d'après des erreurs typiques). Chaque option a un retour bienveillant et explicatif. Les réponses sont vérifiées par le calcul. Tout se corrige seul, sans intervention. Les bonnes réponses des QCU se répartissent entre A, B, C et D.\nObjectifs : Passer de l'écriture binaire d'un entier à son écriture décimale, et inversement. Connaître la plus grande valeur codable sur n bits (2ⁿ - 1) et le nombre minimal de bits pour un entier. Coder un mot en ASCII, un octet par lettre. Connaître le rôle du transistor et distinguer mémoire de masse, mémoire vive et processeur.\n**Pour l'utiliser** : télécharger le fichier XML ; dans le client Pronote, clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML » ; ne pas mélanger les questions ; coller dans la consigne du devoir ce texte (il est aussi, plus court, en tête de la question 1) : « Où en es-tu sur le binaire et l'ordinateur ? Ce QCM t'entraîne sur le binaire, le codage du texte et l'architecture. Tu vérifies que tu sais passer du binaire au décimal et inversement, et coder un mot. Douze questions, vingt minutes environ : tu cliques sur une seule réponse. Garde un brouillon. Une erreur t'aide : lis le retour. » Si les questions sont mélangées, seule la consigne reste en premier. Le nom du QCM dans Pronote commence par « QCM Pronote : » ; un QCM déjà importé sous son ancien nom n'est pas remplacé (l'import en ajoute un second : supprimer l'ancien à la main). Moment conseillé : après le cours sur le binaire et l'architecture ; il se prête à une séance courte ; à la maison ou en classe, sur téléphone ou ordinateur. Durée : 20 minutes environ, lecture des retours comprise. Les retours expliquent chaque réponse : si l'on fait refaire le QCM à un·e élève, c'est un entraînement plus qu'une mesure.\n**Où en est l'import** : les fichiers publiés avant le 14/12, sans l'ouverture, s'importent dans Pronote (essais de l'auteur, 8/12). La version actuelle, avec l'ouverture, n'a pas encore été importée : à essayer dans Pronote avant de la donner (l'ouverture a la même forme que celle du QCM des arbres, qui s'importe). Régler le devoir pour afficher les retours après chaque réponse : ce réglage n'a pas encore été vu dans Pronote.",
   "objectif": "Passer de l'écriture binaire d'un entier à son écriture décimale, et inversement.",
   "enseignements": [
     "nsi"
@@ -53,12 +53,17 @@
   },
   "statut": "a-revoir",
   "dates": {
-    "ajout": "2026-11-20"
+    "ajout": "2026-11-20",
+    "modification": "2026-12-14"
   },
   "notes": [
     {
       "date": "2026-11-20",
       "texte": "En ligne depuis le 20/11/2026 (qcm/ sur main). Fiche écrite d'après qcm/sources/nsi-premiere/nsi1-binaire-architecture.json ; liens non vérifiés en ligne (babash.github.io inaccessible depuis les sessions). Statut « à revoir » : pas encore relu par l'enseignant, et l'import dans Pronote n'a pas encore été essayé. Sources des questions : Quiz SNT: Binaire, RVB et Architecture (export `5eef362f`, Q1 à Q6, Q8 à Q10, Q16, Q19 et Q20), retirées du quiz SNT par le lot 2. Auteur d'origine de chaque export Pronote à vérifier."
+    },
+    {
+      "date": "2026-12-14",
+      "texte": "Bibliothécaire (T320) : fiche mise d'accord avec le fichier XML de la branche qcm/t313-ouverture-16-qcm (ouverture en tête de la question 1, consigne du devoir, bloc pour l'enseignant·e, nom « QCM Pronote : … », durée de qcm/LISEZMOI.md), chaque phrase relue dans le fichier. Import dans Pronote : les 16 fichiers d'origine s'importent (essais de l'enseignant, 8/12) ; la version avec ouverture n'est pas encore réimportée (« à essayer dans Pronote »). « Chaque option a un retour » corrigé : les appariements, les textes à trous, et pour une réponse courte ou un nombre les valeurs fausses, n'ont aucun retour."
     }
   ],
   "documents": [
@@ -99,5 +104,6 @@
         "eleve": true
       }
     }
-  ]
+  ],
+  "duree": "20 minutes environ"
 }
