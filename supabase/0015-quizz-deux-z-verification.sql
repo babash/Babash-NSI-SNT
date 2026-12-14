@@ -51,7 +51,7 @@ r(controle, attendu, trouve) as (
               || count(*) filter (where texte = 'hauts_faits.description' and courant = apres) || '/'
               || count(*) filter (where texte = 'baremes.nom' and courant = apres) || '/'
               || count(*) filter (where texte = 'activites.nom' and courant = apres) from courants)
-  union all select 'textes affichés du catalogue encore à un z', '0',
+  union all select 'textes du catalogue encore à un z', '0',
          ((select count(*) from commun.elements where nom ~* 'quiz(?!z)' or description ~* 'quiz(?!z)')
           + (select count(*) from commun.hauts_faits where nom ~* 'quiz(?!z)' or description ~* 'quiz(?!z)' or coalesce(indice, '') ~* 'quiz(?!z)')
           + (select count(*) from commun.baremes where nom ~* 'quiz(?!z)')

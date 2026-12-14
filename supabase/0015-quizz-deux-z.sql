@@ -1,19 +1,19 @@
 begin;
 -- =============================================================================
---  Base unique : « quizz » avec deux z dans les textes que la base affiche
+--  Base unique : « quizz » avec deux z dans 32 textes du catalogue
 --  Projet Supabase cukahpyqkljiddmimpyi (« Babash - applications »)
 --  Nom de migration : base_unique_0015_quizz_deux_z
 --  Fichier proposé : supabase/0015-quizz-deux-z.sql du dépôt du site (T333)
 -- =============================================================================
---  PROPOSITION : rien n'est appliqué. À montrer à l'enseignant (règle M4),
---  après relecture par un Gardien.
+--  PROPOSITION : rien n'est appliqué. Relu par un Gardien (T336) le 14/12
+--  pour le code ; à montrer à l'enseignant (règle M4) ; pas collé.
 --  Suppose 0007, 0008, le catalogue 0010 et 0014 appliqués (en base depuis le
 --  8/12). Ne modifie pas 0010. Indépendant de 0011, 0012, 0013,
 --  vacances_0003 et vacances_0004 : se colle avant ou après eux.
 --
 --  En bref, pour l'enseignant (décision du 7/12 : « Quizz avec deux z
 --  partout » ; « QCM reste QCM ») :
---   1. 32 textes affichés passent de « cours-quiz » à « cours-quizz », dans
+--   1. 32 textes du catalogue passent de « cours-quiz » à « cours-quizz », dans
 --      4 tables du catalogue, et rien d'autre :
 --      - 3 descriptions d'objets d'avatar (le chapeau-pion, le dé de la
 --        Flottille, la flamme apprivoisée : « Se gagne avec un haut fait : … ») ;
@@ -21,16 +21,22 @@ begin;
 --        plateau, Rebond) ;
 --      - 1 ligne du barème (« Cours-quizz suivi jusqu'au bout ») ;
 --      - 25 noms d'activités reconnues (« Cours-quizz : Graphes »…).
---      Les élèves les voient dans leur planque (boutique, hauts faits, journal
---      de leurs crédits) et la classe sur la page de la classe.
+--      Où ils s'affichent aujourd'hui : seules les 3 descriptions de hauts
+--      faits, dans la planque de l'élève (onglet « Hauts faits », partie
+--      QuizzNSI, si une de ses classes utilise QuizzNSI). Les 25 noms
+--      d'activités s'afficheront dans le journal de ses crédits quand QuizzNSI
+--      donnera des crédits (séances, 0011). Aucune page n'affiche les 3
+--      descriptions d'objets ni la ligne du barème (le journal montre le nom
+--      de l'activité) ; l'espace enseignant·e montre la clé, pas ces textes.
 --   2. Aucune clé ne change : ni les identifiants (quiz:graphes,
 --      cours_quiz_suivi, jusqu-au-bout…), ni le code de l'application
 --      (quizz_nsi), ni aucune fonction, table, colonne ou droit. Les
 --      commentaires techniques des tables (invisibles des élèves) ne changent
 --      pas.
 --   3. Aucun effacement ; aucune donnée d'élève lue, écrite ni nouvelle : les
---      gains déjà inscrits pointent vers ces lignes par leur clé, et
---      afficheront le nouveau nom.
+--      gains pointent vers ces lignes par leur clé (aucun gain de QuizzNSI
+--      en base le 14/12 : il ne peut pas encore en donner) et afficheront le
+--      nouveau nom.
 --   4. Chaque texte est changé par sa clé, seulement s'il est exactement le
 --      texte attendu. Si une ligne manque ou si un texte n'est pas celui
 --      attendu, arrêt avant toute modification ; si la migration est déjà là,
