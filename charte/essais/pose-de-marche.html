@@ -6,40 +6,67 @@
 <title>Pose de marche : planche</title>
 <link rel="stylesheet" href="../../assets/signal-commun.css">
 <style>
-/* Planche d'essai de l'état « marche » (moteur 2.4.0, T300b) : chaque image de la suite, figée côte à côte. */
+/* Planche d'essai de l'état « marche » (moteur 2.4.0, T300b, T401) : chaque image de la suite, figée côte à côte.
+   Adresse : ?groupe=base|compagnons|dos|autour|pieds|tete|main  &taille=56|112  &cadre=entier|auto  &theme=light|dark */
 body { margin: 0; padding: 16px; background: var(--td-fond); color: var(--td-encre); font: 400 15px/1.4 var(--td-texte); }
 h1 { font: 400 1.4rem/1.2 var(--td-titres); margin: 0 0 4px; }
 p { margin: 0 0 12px; color: var(--td-encre-douce); }
+nav { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+nav a { color: var(--td-encre); }
+nav a[aria-current] { font-weight: 700; text-decoration: none; }
 table { border-collapse: collapse; }
 td, th { border: 1px solid var(--td-trait); padding: 4px 6px; vertical-align: bottom; text-align: center; }
-th { font-weight: 700; font-size: .85rem; text-align: left; }
+th { font-weight: 700; font-size: .85rem; text-align: left; max-width: 12em; }
 .f .eq-img { animation: none !important; opacity: 0 !important; }
 .f0 .eq-i0, .f1 .eq-i1, .f2 .eq-i2, .f3 .eq-i3 { opacity: 1 !important; }
-.fixe { outline: 2px dashed var(--td-encre); outline-offset: 2px; }
+.fixe { display: inline-block; outline: 2px dashed var(--td-encre); outline-offset: 2px; }
+.vivant { display: inline-block; }
 </style>
 </head>
 <body>
 <h1>La marche (moteur 2.4.0)</h1>
-<p>Chaque ligne : les 4 images de l'état « marche », puis l'image fixe (mouvement réduit), en pointillés. Tailles 24, 48, 56 et 112 px.</p>
+<p id="legende"></p>
+<nav id="nav" aria-label="Groupes"></nav>
 <div id="p"></div>
 <script src="../../assets/equipage.js"></script>
 <script>
-var E = Equipage, q = new URLSearchParams(location.search), T = +(q.get("taille") || 112);
+var E = Equipage, q = new URLSearchParams(location.search);
+var T = +(q.get("taille") || 112), CADRE = q.get("cadre") || "entier", G = q.get("groupe") || "base";
+if (q.get("theme")) document.documentElement.setAttribute("data-theme", q.get("theme"));
+var GROUPES = { base: "Lignées, corps et cas particuliers", compagnons: "Tous les compagnons", dos: "Tous les objets de dos",
+  autour: "Tous les effets", pieds: "Tous les objets aux pieds", tete: "Tous les objets de tête", main: "Tous les objets en main" };
+document.getElementById("nav").innerHTML = Object.keys(GROUPES).map(function (g) {
+  var u = new URLSearchParams(q); u.set("groupe", g);
+  return '<a href="?' + u + '"' + (g === G ? ' aria-current="page"' : "") + ">" + GROUPES[g] + "</a>";
+}).join("");
+document.getElementById("legende").textContent = GROUPES[G] + ". Chaque ligne : les 4 images de l'état « marche », l'image fixe (mouvement réduit, en pointillés), puis l'avatar animé. "
+  + T + " px, cadre " + CADRE + ".";
 var cas = [];
-E.catalogue.lignee.forEach(function (l) {
-  ["fine", "moyenne", "ronde"].forEach(function (c) { cas.push({ nom: l.nom + ", " + c, d: { lignee: l.id, corps: c, teint: 3 + cas.length % 5, haut: "sweat", bas: "pantalon" } }); });
-});
-cas.push({ nom: "kishali, tee-shirt à tête de mort, case-surprise", d: { teint: 6, coiffure: "tresses", haut: "tshirt_tete_de_mort", bas: "cargo", objets: { epaule: "kishali", main: "case_surprise" } } });
-cas.push({ nom: "kishali sur la tête, salouva, savates", d: { teint: 4, haut: "tunique", bas: "salouva", chaussures: "savates", objets: { tete: "kishali_tete" } } });
-cas.push({ nom: "jupe longue, bottes", d: { teint: 2, haut: "chemise", bas: "jupe_longue", chaussures: "bottes" } });
-cas.push({ nom: "short, pieds nus, palmes", d: { lignee: "lagon", teint: 6, haut: "debardeur", bas: "short", chaussures: "pieds_nus" } });
-cas.push({ nom: "ballon aux pieds, jogging", d: { teint: 7, haut: "maillot_comores", bas: "jogging", objets: { pieds: "ballon_foot" } } });
-cas.push({ nom: "fauteuil", d: { teint: 5, haut: "veste", bas: "pantalon", fauteuil: true } });
-cas.push({ nom: "Esprit en capuche (sans compte)", d: E.neutre() });
-var h = "<table><tr><th>Avatar</th><th>1</th><th>2</th><th>3</th><th>4</th><th>fixe</th></tr>";
+function objet(emp, id, plus) { var o = {}; o[emp] = id; var d = { teint: 3 + cas.length % 6, haut: "tshirt_tete_de_mort", bas: "cargo", objets: o }; for (var k in plus || {}) d[k] = plus[k]; return d; }
+if (G === "base") {
+  E.catalogue.lignee.forEach(function (l) {
+    ["fine", "moyenne", "ronde"].forEach(function (c) { cas.push({ nom: l.nom + ", " + c, d: { lignee: l.id, corps: c, teint: 3 + cas.length % 5, haut: "sweat", bas: "pantalon" } }); });
+  });
+  cas.push({ nom: "kishali, tee-shirt à tête de mort, case-surprise", d: { teint: 6, coiffure: "tresses", haut: "tshirt_tete_de_mort", bas: "cargo", objets: { epaule: "kishali", main: "case_surprise" } } });
+  cas.push({ nom: "kishali sur la tête, salouva, savates", d: { teint: 4, haut: "tunique", bas: "salouva", chaussures: "savates", objets: { tete: "kishali_tete" } } });
+  cas.push({ nom: "jupe longue, bottes", d: { teint: 2, haut: "chemise", bas: "jupe_longue", chaussures: "bottes" } });
+  cas.push({ nom: "short, pieds nus, palmes du lagon", d: { lignee: "lagon", teint: 6, haut: "debardeur", bas: "short", chaussures: "pieds_nus", objets: { pieds: "palmes_lagon" } } });
+  cas.push({ nom: "ballon aux pieds, jogging", d: { teint: 7, haut: "maillot_comores", bas: "jogging", objets: { pieds: "ballon_foot" } } });
+  cas.push({ nom: "fauteuil", d: { teint: 5, haut: "veste", bas: "pantalon", fauteuil: true } });
+  cas.push({ nom: "fauteuil, tee-shirt à tête de mort, cape", d: { teint: 3, haut: "tshirt_tete_de_mort", bas: "jogging", fauteuil: true, objets: { dos: "cape" } } });
+  cas.push({ nom: "Esprit en capuche (sans compte)", d: E.neutre() });
+} else if (G === "compagnons") {
+  E.catalogue.compagnon.forEach(function (k) { cas.push({ nom: k.nom || k.id, d: { teint: 2 + cas.length % 6, haut: "tshirt_tete_de_mort", compagnon: k.id } }); });
+  cas.push({ nom: "fauteuil, robot", d: { teint: 6, fauteuil: true, compagnon: "robot" } });
+} else {
+  E.catalogue.objets[G].forEach(function (o) { if (o.id !== "aucun") cas.push({ nom: o.nom, d: objet(G, o.id) }); });
+}
+var h = "<table><tr><th>Avatar</th><th>1</th><th>2</th><th>3</th><th>4</th><th>fixe</th><th>animé</th></tr>";
 cas.forEach(function (k) {
-  var d = E.normaliser(k.d), s = E.svg(d, { taille: T, etat: "marche", alt: "" }), f = E.svg(d, { taille: T, etat: "marche", anime: false, alt: "" });
-  h += "<tr><th>" + k.nom + "</th>" + [0, 1, 2, 3].map(function (i) { return '<td class="f f' + i + '">' + s + "</td>"; }).join("") + '<td><span class="fixe">' + f + "</span></td></tr>";
+  var d = E.normaliser(k.d), o = { taille: T, etat: "marche", cadre: CADRE, net: true, alt: "" };
+  var s = E.svg(d, o), f = E.svg(d, Object.assign({}, o, { anime: false }));
+  h += "<tr><th>" + k.nom + "</th>" + [0, 1, 2, 3].map(function (i) { return '<td class="f f' + i + '">' + s + "</td>"; }).join("")
+    + '<td><span class="fixe">' + f + '</span></td><td><span class="vivant">' + s + "</span></td></tr>";
 });
 document.getElementById("p").innerHTML = h + "</table>";
 window.PRET = true;

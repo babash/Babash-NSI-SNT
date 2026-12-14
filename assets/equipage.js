@@ -503,9 +503,9 @@
   }
 
   /* ---------- 2.4 (T300b) : la marche. Le pied (chaussure, cheville et ce qui est aux pieds) se lève de 2 pixels,
-     à gauche (pas 1) ou à droite (pas 2) ; seuls les pixels sous le bas du pantalon, de ce côté du corps, bougent (un ballon aux pieds suit le pied entier).
+     à gauche (pas 1) ou à droite (pas 2) ; seuls les pixels sous le bas du pantalon, de ce côté du corps, bougent (ce qui reste au sol, AU_SOL, est dessiné après le pied levé et ne bouge pas).
      Rien n'est appelé hors de l'état « marche » : les autres images ne changent pas. */
-  var AU_SOL = { ballon_foot: 1, skate: 1 };
+  var AU_SOL = { ballon_foot: 1, skate: 1, nuage_taxi: 1 }; /* T401 : le nuage-taxi reste entier sous les pieds */
   function leverPied(c, cote) {
     var L = c.L, x0 = cote === 1 ? 0 : CX, x1 = cote === 1 ? CX - 1 : W - 1, LEVE = 2, pris = [];
     L.p.forEach(function (v, k) {

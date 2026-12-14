@@ -57,7 +57,7 @@ Masquer les pseudos d'un clic : la classe `ap-sans-pseudos` sur `.ap-plateau` (l
 
 ## 3. L'interface du moteur (version 2.1.0)
 
-Déjà là (inchangé) : `Equipage.creer(element, description, options)`, `svg`, `texte`, `normaliser`, `aleatoire`, `margouillat`, `compagnonSVG`, `catalogue`, les sept états, les trois cadres. Contrat complet : [`assets/equipage/LISEZMOI.md`](../assets/equipage/LISEZMOI.md).
+Déjà là (inchangé) : `Equipage.creer(element, description, options)`, `svg`, `texte`, `normaliser`, `aleatoire`, `margouillat`, `compagnonSVG`, `catalogue`, les sept états (huit depuis la 2.4.0, avec la marche), les trois cadres. Contrat complet : [`assets/equipage/LISEZMOI.md`](../assets/equipage/LISEZMOI.md).
 
 | Ajout | Rôle |
 |---|---|

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Avatars de l'équipage</title>
-  <meta name="description" content="Démonstration du moteur d'avatars des runners : éditeur, sept états, sept lignées, compagnons, margouillat, salon d'attente et podium sans classement.">
+  <meta name="description" content="Démonstration du moteur d'avatars des runners : éditeur, huit états, sept lignées, compagnons, margouillat, salon d'attente et podium sans classement.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -154,7 +154,7 @@
   </section>
 
   <section aria-labelledby="t-etats">
-    <h2 id="t-etats">Les sept états</h2>
+    <h2 id="t-etats">Les huit états</h2>
     <p class="sous">Chaque état a une petite animation, coupée si l'appareil demande moins de mouvement.</p>
     <div class="grille" id="sept-etats"></div>
   </section>
@@ -230,7 +230,7 @@
     $('tailles').appendChild(f);
     return E.creer(s, desc, { taille: t, etat: 'repos' });
   });
-  /* les sept états ; le geste « tempête » (T133c) est montré sur applis.html */
+  /* les huit états (la marche depuis la 2.4.0) ; le geste « tempête » (T133c) est montré sur applis.html */
   var SEPT = E.ETATS.filter(function (e) { return e.id !== 'tempete'; });
   var sept = SEPT.map(function (e) {
     var c = el('div', { 'class': 'carte' }), s = el('span');
