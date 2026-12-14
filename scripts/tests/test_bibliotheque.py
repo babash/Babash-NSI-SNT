@@ -57,7 +57,7 @@ def mises_en_avant(racine):
 
 
 def comparer_vitrine(racine, fiches):
-    """Les exceptions par niveau de la bibliothèque comparées à la vitrine (CLAUDE.md, § 4) : rend la liste des écarts.
+    """Les exceptions par niveau de la bibliothèque comparées à la vitrine (.claude/consignes/site.md, règle 12) : rend la liste des écarts.
     Dans l'onglet d'un niveau, une ressource d'ailleurs est mise en avant quand elle est placée dans une section du
     programme (pas « Ailleurs sur le web », pas « Sites ressources » ni une autre section hors programme)."""
     mises, _ = mises_en_avant(racine)
@@ -134,7 +134,7 @@ def main():
         page.goto(base + suite, wait_until="networkidle")
         page.wait_for_selector(".compte, .fiche-titre, .alerte, .retour", timeout=15000)
 
-    print("Mise en avant (CLAUDE.md, § 4)")
+    print("Mise en avant (.claude/consignes/site.md, règle 12)")
     ecarts = comparer_vitrine(racine, fiches)
     cas("les exceptions par niveau de la bibliothèque (MISES_EN_AVANT) disent la même chose que la vitrine",
         not ecarts, "; ".join(ecarts))

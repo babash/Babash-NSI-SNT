@@ -342,9 +342,9 @@
   /* T218, décisions de l'enseignant du 1/12 : ses ressources et celles de ses collègues reçoivent un léger bonus
      de pertinence (BONUS, sur le poids seulement : le nombre de critères satisfaits reste premier, et une ressource
      d'ailleurs très ciblée peut encore passer devant), et passent d'abord à égalité.
-     Exceptions par niveau (CLAUDE.md, § 4, « Séquences et mise en avant », comme dans la vitrine) : ces ressources
+     Exceptions par niveau (.claude/consignes/site.md, règle 12, comme dans la vitrine) : ces ressources
      d'ailleurs sont traitées comme celles de l'enseignant, au niveau concerné seulement, c'est-à-dire quand ce niveau
-     est choisi dans le filtre « Niveau ». Liste tenue à la main, d'après CLAUDE.md, § 4 : à changer avec lui.
+     est choisi dans le filtre « Niveau ». Liste tenue à la main, d'après .claude/consignes/site.md, règle 12 : à changer avec elle.
      scripts/tests/test_bibliotheque.py (comparer_vitrine) la compare à donnees/vitrine.json : une ressource d'ailleurs
      placée dans une section du programme de l'onglet d'un niveau doit être ici, et une exception d'ici ne doit pas
      y être seulement au second plan (« Ailleurs sur le web », « Sites ressources ») ; ZType, sans programme, n'est
@@ -1066,8 +1066,12 @@
     }));
     ligne(dl, 'Licence', f.licence);
     var de = f.donnees_eleves || {};
-    ligne(dl, 'Données d\'élèves', de.collecte ? (de.facultative ? 'collecte facultative' : 'oui') + (de.detail ? ' : ' + de.detail : '') :
-      'aucune collecte' + (de.detail ? ' : ' + de.detail : ''));
+    /* T315 : un détail qui commence par la réponse (« Non : rien n'est envoyé… », « Oui : … ») ne la redit pas
+       après le début de la ligne (« aucune collecte : Non : … ») : on retire ce « Non » ou ce « Oui » de tête,
+       seulement s'il est d'accord avec « collecte » (sinon la fiche se contredit, et la ligne le montre telle quelle). */
+    var detail = String(de.detail || '').replace(de.collecte ? /^\s*oui\s*[:,;.]\s*/i : /^\s*non\s*[:,;.]\s*/i, '');
+    ligne(dl, 'Données d\'élèves', (de.collecte ? (de.facultative ? 'collecte facultative' : 'oui') : 'aucune collecte')
+      + (detail ? ' : ' + detail : ''));
     ligne(dl, 'Statut de la fiche', f.statut ? libelle('statuts', f.statut) : '');
     ligne(dl, 'Ajoutée le', (f.dates || {}).ajout ? new Date(f.dates.ajout + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
     ligne(dl, 'Sur le site', placements(f.id));
