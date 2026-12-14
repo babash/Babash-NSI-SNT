@@ -10,9 +10,10 @@ normalement puis avec --strict, et vérifie :
     les autres fiches de la bibliothèque n'interfèrent pas) ;
   - le code de sortie normal (1 si le cas crée une erreur, 0 sinon), et celui de --strict :
     1 dès qu'il y a une erreur ou un avertissement, 0 sinon.
-Les deux premiers cas décrivent l'état des fiches d'exemple : deux avertissements voulus (éditeur
-d'Alien Python, page du TD 1 de POO), que la revue des ressources (T18) lèvera. Quand ce sera
-fait, ces deux cas échoueront : les mettre à jour, comme tout cas dont la fiche d'exemple change.
+Le premier cas décrit l'état des fiches d'exemple : un avertissement voulu (éditeur d'Alien
+Python), que la revue des ressources (T18) lèvera. Quand ce sera fait, ce cas échouera : le mettre
+à jour, comme tout cas dont la fiche d'exemple change. Le second cas crée lui-même son avertissement
+(un critère de la page du TD 1 de POO à false) : la fiche, complétée par T231 (1/12), n'en porte plus.
 """
 import os
 import re
@@ -63,10 +64,12 @@ def cas(titre, modifier, niveau, motif, code_normal, absent=None):
     bilan.verifier(titre, problemes, sortie[-1500:] if problemes else "")
 
 
-# 0. Les données telles quelles : aucune erreur ; deux avertissements voulus
+# 0. Les données telles quelles : aucune erreur ; un avertissement voulu. Puis un critère de la page
+# d'un TD à false : un avertissement de règle 19 (T307 : la fiche du TD 1 de POO est complète depuis T231)
 cas("données d'exemple : avertissement voulu (Alien Python, règle 20)", lambda d: None,
     "ATTENTION", r"/alien-python\.json .*règle 20", 0)
-cas("données d'exemple : avertissement voulu (TD 1 de POO, règle 19)", lambda d: None,
+cas("TD : un critère de la page à false, avertissement de règle 19 (TD 1 de POO)",
+    fiche("td1-poo", lambda x: x["td_en_ligne"].__setitem__("auto_corrective", False)),
     "ATTENTION", r"/td1-poo\.json .*règle 19", 0)
 
 # Règle 20

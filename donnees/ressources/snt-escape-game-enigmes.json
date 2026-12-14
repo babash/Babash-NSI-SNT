@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/ressource.schema.json",
   "id": "snt-escape-game-enigmes",
-  "titre": "Escape game en SNT : six énigmes",
+  "titre": "Escape game : six énigmes en SNT",
   "accroche": "Six énigmes indépendantes sur la géolocalisation, le Web, les données structurées et la photographie numérique, qui donnent un code de sortie.",
   "resume": "Escape game SNT en notebook : chaque énigme (coordonnées GPS, code Python à corriger, ping, fichier CSV, trame NMEA, EXIF, image à message caché) donne un nombre ; l'ensemble ouvre la page de sortie.",
   "presentation": "Escape game de Laura Fléron (académie de Reims), d'après les travaux de Laurent Mathieu. Six énigmes indépendantes balayant plusieurs thèmes de SNT : localisation (coordonnées GPS, trame NMEA), Web (inspecter le code source d'une page, `ping`), données structurées (fichier CSV), photographie numérique (métadonnées EXIF, message caché dans les pixels d'une image avec Python). Chaque énigme donne un nombre ; les nombres mis bout à bout ouvrent la page de sortie.\nPour la lancer : importer le notebook dans Capytale. **Le module de vérification `__TestEscapeGame.py`, que le notebook importe (cellule 3) et utilise dans six cellules, n'est pas déposé** (il contient les solutions) : ces cellules échouent dans cette copie. Les élèves peuvent noter leurs nombres ; l'enseignant·e vérifie avec le document « Corrigé ». Le notebook renvoie à la page des énigmes et à des fichiers hébergés sur Capytale ; une copie de la page (`Enigmes.html`) et de sa feuille de style est déposée ici pour consultation, mais les liens du notebook ne pointent pas vers elle.\n**Limites de cette copie** : plusieurs images ne sont pas reprises (photos d'origine inconnue, logo, photo EXIF absente de l'export) ; deux énigmes ont des indices à reconstituer. **Fragilité** : l'énigme 2 dépend de l'adresse IP actuelle du site du Louvre (le journal du notebook indique que l'autrice l'a changée en mai 2024) et plusieurs énigmes s'appuient sur des fichiers hébergés sur Capytale : à re-vérifier avant usage. Les solutions sont dans le document « Corrigé » ; le notebook déposé ne les contient plus.",
@@ -10,7 +10,10 @@
   "enseignements": ["snt"],
   "niveaux": ["seconde"],
   "programme": ["snt-2019.localisation", "snt-2019.web", "snt-2019.donnees-structurees", "snt-2019.photographie"],
-  "types": ["jeu"],
+  "types": [
+    "escape-game",
+    "jeu"
+  ],
   "usages": ["compte-ent", "editeur-de-code", "en-groupe", "a-adapter"],
   "origine": "collegue",
   "auteurs": [

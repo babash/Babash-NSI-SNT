@@ -331,13 +331,16 @@
     return 'Tous';
   }
 
-  /* Une ressource est un cours-quiz (cadre et étiquette « Cours-quiz ») si sa fiche le dit : le type
-     « cours-quiz » (à créer dans le référentiel, après validation) ou, en attendant, le mot-clé « cours-quiz ».
-     Jamais d'après le titre. */
+  /* Une ressource est un cours-quizz (cadre et étiquette « Cours-quizz ») si sa fiche le dit : les types « Cours »
+     et « Quizz » ensemble (un cours-quizz d'introduction, demande de l'enseignant du 7/12, T307), ou le mot-clé
+     « cours-quiz » (à un z : c'est une clé, que portent les fiches d'avant T307). Un quizz de révision (« Quizz »
+     seul) n'a pas l'étiquette. Jamais d'après le titre. */
   var COURS_QUIZ = 'cours-quiz';
   function estCoursQuiz(f) {
     if (!f) return false;
-    if (liste(f.types).indexOf(COURS_QUIZ) >= 0 || liste(f.usages).indexOf(COURS_QUIZ) >= 0) return true;
+    var types = liste(f.types);
+    if (types.indexOf('cours') >= 0 && types.indexOf('quizz') >= 0) return true;
+    if (types.indexOf(COURS_QUIZ) >= 0 || liste(f.usages).indexOf(COURS_QUIZ) >= 0) return true;
     return liste(f.mots_cles).some(function (m) { return String(m).trim().toLowerCase() === COURS_QUIZ; });
   }
 
@@ -657,7 +660,7 @@
     var info = r.lien ? analyser(r.lien, r.rubrique.base) : null;
     var li = el('li', { class: 'res' + (r.coursQuiz ? ' res-cours-quiz' : '') });
 
-    /* Le cours-quiz, qui ouvre la séquence (décision du 20/11) : cadre et mot « Cours-quiz » avant le titre */
+    /* Le cours-quizz, qui ouvre la séquence (décision du 20/11) : cadre et mot « Cours-quizz » avant le titre */
     if (r.coursQuiz) li.appendChild(etiquetteCoursQuiz());
     li.appendChild(info ? lienVers(info, r.titre, 'titre') : el('span', { class: 'titre sans-lien' }, r.titre));
 
@@ -702,10 +705,10 @@
     return li;
   }
 
-  /* le mot, suivi d'une espace (lu « Cours-quiz QuizzNSI… », pas « Cours-quizQuizzNSI… ») */
+  /* le mot, suivi d'une espace (lu « Cours-quizz QuizzNSI… », pas « Cours-quizzQuizzNSI… ») ; deux z (7/12) */
   function etiquetteCoursQuiz() {
     var f = document.createDocumentFragment();
-    f.appendChild(el('span', { class: 'etiquette-signal' }, 'Cours-quiz'));
+    f.appendChild(el('span', { class: 'etiquette-signal' }, 'Cours-quizz'));
     f.appendChild(document.createTextNode(' '));
     return f;
   }

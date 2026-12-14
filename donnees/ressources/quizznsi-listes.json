@@ -22,7 +22,8 @@
     "nsi-1re-2019.types-construits.tableaux"
   ],
   "types": [
-    "exerciseur"
+    "cours",
+    "quizz"
   ],
   "usages": [
     "en-ligne",
@@ -64,7 +65,7 @@
   "donnees_eleves": {
     "collecte": true,
     "facultative": true,
-    "detail": "Sans compte, rien n'est enregistré en ligne. Avec son code du site, l'élève ouvre une session de son compte commun, comme dans « Ma planque » : la base garde un jeton et la date de sa visite ; un code faux compte un essai manqué pour le réseau (effacé après 24 h). QuizzNSI y lit le pseudo et l'avatar, sans rien changer. Ensuite, l'élève reste connecté·e : dans cet onglet, un jour au plus ; avec « C'est mon téléphone », dans ce navigateur, 30 jours après sa dernière visite ; « Me déconnecter » ferme la session. En séance, l'écran projeté montre les pseudos et avatars présents, les gestes et phrases du lobby, la répartition des réponses en nombres, les « beaux rebonds », les flammes (si le réglage le permet) et le podium ; les réponses et l'avatar partent chiffrés pour la page projetée, les points et la série restent sur le téléphone. Sur l'appareil : code de séance, pseudo, avatar, réponses et points, effacés en fin de séance, sinon après 12 h ; en mode autonome, la progression est gardée un jour au plus, sans rien envoyer. Risques acceptés : une fausse page projetée reçoit aussi les réponses ; de faux messages peuvent fausser l'écran d'un·e élève ; les bonnes réponses sont lisibles dans le fichier du cours. Détail : https://github.com/babash/quizz-nsi/blob/main/docs/DONNEES.md"
+    "detail": "Sans compte, rien n'est enregistré en ligne. Avec son code du site, l'élève ouvre une session de son compte commun (« Ma planque ») : la base garde un jeton et la date de sa visite ; un code faux compte un essai manqué pour le réseau (effacé après 24 h). QuizzNSI n'y lit que le pseudo et l'avatar. Ensuite, l'élève reste connecté·e : dans cet onglet, un jour au plus ; avec « C'est mon téléphone », dans ce navigateur, 30 jours après sa dernière visite ; « Me déconnecter » ferme la session. En séance, l'écran projeté montre les pseudos et avatars présents, les gestes et phrases toutes faites du lobby, qui a répondu pendant une question (jamais quoi), la répartition des réponses en nombres, les « beaux rebonds », les flammes (réglable) et le podium ; réponses et avatar partent chiffrés vers la page projetée, points et série restent sur le téléphone. Sur l'appareil : code de séance, pseudo, avatar, réponses et points, effacés en fin de séance, sinon après 12 h ; en autonomie, la progression est gardée un jour au plus, sans envoi. Risques acceptés : une fausse page projetée reçoit aussi les réponses ; de faux messages peuvent fausser l'écran d'un·e élève ; les bonnes réponses sont lisibles dans le fichier du cours. Détail : https://github.com/babash/quizz-nsi/blob/main/docs/DONNEES.md"
   },
   "statut": "a-revoir",
   "dates": {

@@ -103,7 +103,7 @@ ISO 25964) :
 
 Une fiche cite ses notions en deux listes (décision du 13/11/2026) : les notions **travaillées** (ce qu'elle
 fait apprendre, travailler ou évaluer) et les notions **prérequises** (ce qu'il faut savoir avant). Qu'une
-ressource évalue se lit à son type pédagogique (évaluation, exerciseur) et à ses usages (auto-correctif), pas
+ressource évalue se lit à son type pédagogique (évaluation, QCM Pronote, quizz, exerciseur) et à ses usages (auto-correctif), pas
 à ses notions. Les deux listes correspondent aux propriétés que schema.org a reprises de LRMI pour les
 ressources pédagogiques : `teaches` et `assesses` réunies, puis `competencyRequired` ; un export vers d'autres
 plateformes restera possible. Les `mots_cles` libres restent.
@@ -119,6 +119,13 @@ plateformes restera possible. Les `mots_cles` libres restent.
 - **Classements** : on écrit l'`id` d'une valeur des référentiels, jamais son libellé. Une valeur qui manque
   se demande dans le rapport ; les référentiels ne changent qu'après validation de l'enseignant.
 - **Types** : une liste (`types`), au moins un, le principal en premier.
+  Les types ne sont pas exclusifs (enseignant, 7/12/2026). Depuis T307 : `quizz` (« Quizz », deux z partout :
+  QuizzNSI et les autres quizz en ligne), `qcm-pronote` (« QCM Pronote », un fichier XML à importer dans Pronote)
+  et `escape-game` (« Escape game », 8/12/2026). Un **cours-quizz d'introduction** porte `cours` et `quizz` (c'est
+  ce qui lui donne, dans les rubriques et la bibliothèque, le cadre et l'étiquette « Cours-quizz », comme l'ancien
+  mot-clé `cours-quiz`, toujours lu) ; un **quizz de révision** porte `quizz` seul ; un **QCM Pronote** porte
+  `qcm-pronote` seul. La validation le rappelle par une information (`types`). « quiz », « QCM », « cours-quiz »
+  restent des synonymes pour la recherche.
 - **Usages** : « utilisable sur téléphone » est une modalité (`sur-telephone`) ; il n'y a pas de prérequis « téléphone ».
   « Rien à installer » (`sans-installation`, modalité, T85) : on programme ou on tape des commandes dans le
   navigateur, là où il faudrait d'habitude installer un logiciel ; c'est le contraire du prérequis `installation`,

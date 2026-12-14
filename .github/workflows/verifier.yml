@@ -17,7 +17,8 @@
 #        publication) : un fichier absent fait échouer le job. Une croix rouge sur une branche dit donc
 #        ce que la branche a cassé, pas la panne d'un site qu'elle n'a pas touché.
 #    Un lien en échec est revérifié par un second job, donc sur une autre machine, une à deux
-#    minutes plus tard. Seul un lien qui répond 404 ou 410 aux deux passes est déclaré mort et fait
+#    minutes plus tard ; sur main, après la mise en ligne de l'envoi par GitHub Pages (15 minutes au
+#    plus, T307), pour qu'une ressource ajoutée par ce même envoi ne soit pas vue morte. Seul un lien qui répond 404 ou 410 aux deux passes est déclaré mort et fait
 #    échouer le job ; un lien en panne aux deux passes pour une autre raison (erreur 5xx, délai
 #    dépassé, réseau, certificat) est un avertissement dans le résumé, sans échec.
 #  - après chaque mise en ligne de main : chaque page du site, affichée dans Chrome, une fois
@@ -271,6 +272,9 @@ jobs:
     needs: liens
     if: needs.liens.outputs.nombre != '0'
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      deployments: read
     steps:
       - uses: actions/checkout@v5
 
@@ -281,6 +285,18 @@ jobs:
           mkdir -p lychee
           printf '%s' "$RELEVE" > lychee/releve.json
           python3 scripts/liens_seconde_passe.py liste lychee/releve.json lychee/a-revoir.txt
+
+      # T307 (8/12) : sur main, un lien vers une ressource que ce même envoi ajoute au site n'est en ligne
+      # qu'après le déploiement de GitHub Pages ; sans attendre, il était vu mort à son premier envoi. On attend
+      # donc la mise en ligne de ce commit, 15 minutes au plus. Si l'attente échoue (délai, déploiement en
+      # échec), la seconde passe a lieu quand même et dit ce qu'elle voit.
+      - name: Attendre la mise en ligne de ce commit (envoi sur main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/attendre_deploiement.py --depot "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" --delai 900
 
       - name: Laisser passer une éventuelle panne passagère
         run: sleep 60

@@ -584,7 +584,7 @@
 
     panneau.appendChild(el('p', { class: 'cc-intro' }, [
       'Tu as ', el('strong', null, fiche.credits + ' crédits'), '. ',
-      CC.applicationsBranchees() ? 'Tu les gagnes en travaillant : une feuille de TD validée, un cours-quiz suivi jusqu\'au bout, une mission… '
+      CC.applicationsBranchees() ? 'Tu les gagnes en travaillant : une feuille de TD validée, un cours-quizz suivi jusqu\'au bout, une mission… '
         : phraseCredits() + ' ',
       'Un achat ne se rembourse pas, mais il ne se perd jamais.'
     ]));
@@ -823,7 +823,7 @@
     panneau.appendChild(journal.length ? el('ul', { class: 'cc-journal' }, journal.map(function (j) {
       return el('li', null, [el('span', { class: 'cc-journal-date' }, P.date(j.le)), el('span', { class: 'cc-journal-quoi' }, libelleJournal(j)),
         el('span', { class: 'cc-journal-nb' + (j.credits < 0 ? ' cc-moins' : '') }, (j.credits > 0 ? '+' : '−') + Math.abs(j.credits))]);
-    })) : el('p', { class: 'vide' }, CC.applicationsBranchees() ? 'Rien encore : valide une feuille de TD en ligne ou suis un cours-quiz jusqu\'au bout.'
+    })) : el('p', { class: 'vide' }, CC.applicationsBranchees() ? 'Rien encore : valide une feuille de TD en ligne ou suis un cours-quizz jusqu\'au bout.'
       : 'Rien encore. ' + phraseCredits()));
 
     /* Les codes */
