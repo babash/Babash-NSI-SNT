@@ -165,12 +165,13 @@ def main():
     verifier(ca and all(dans(p, fn["avecCodeVerifie"]) for p in ca), f"codeAffichable() n'est appelé que dans avecCodeVerifie() ({len(ca)} appel(s))")
     for nom in ("ecranCodeVu", "compteCode"):
         ap = appels(nom)
-        ok = ap and all(re.search(r"avecCodeVerifie\(function \(code\) \{ $", js[max(0, p - 60):p]) for p in ap)
-        verifier(ok, f"{nom}() n'est appelé que par la fonction passée à avecCodeVerifie(), avec le code qu'elle reçoit ({len(ap)} appel(s))")
+        # ou sans code du tout (null : la veille de T402 retire le code de « Mon compte »)
+        ok = ap and all(re.search(r"avecCodeVerifie\(function \(code\) \{ $", js[max(0, p - 60):p]) or js.startswith(nom + "(null,", p) for p in ap)
+        verifier(ok, f"{nom}() n'est appelé que par la fonction passée à avecCodeVerifie(), avec le code qu'elle reçoit, ou avec null ({len(ap)} appel(s))")
     lectures = [m.start() for m in re.finditer(r"\bsession\.code\b", nu)]
     ou = [englobantes(p, fn)[-1:] for p in lectures]
     verifier(all(e and e[0] in ("note", "relierOui") for e in ou), f"session.code ne sert qu'à comparer ce que l'élève tape (note, relierOui) : {ou}")
-    codes = [m.start() for m in re.finditer(r"grand-code", js)]
+    codes = [m.start() for m in re.finditer(r'class="grand-code"', js)]
     verifier(codes and all(dans(p, fn["ecranCodeVu"]) or dans(p, fn["compteCode"]) for p in codes), "le grand code n'est dessiné que par ecranCodeVu() et compteCode()")
 
     # le portier

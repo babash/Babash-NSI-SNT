@@ -18,6 +18,7 @@
 
   // ------------------------------------------------------------ appeler une fonction cv_…
   // Renvoie toujours un objet { ok, … } : une panne de réseau donne { ok: false, reseau: true, message }.
+  CV.PAS_DE_RESEAU = "Pas de réseau pour l'instant. Réessayer dans un moment.";
   CV.rpc = function (nom, args) {
     if (!enLigne) return Promise.resolve({ ok: false, horsService: true, message: "Le calendrier n'est pas encore en service." });
     return fetch(api + "/rest/v1/rpc/" + nom, {
@@ -30,7 +31,7 @@
         return j && typeof j === "object" ? j : { ok: false, message: "Réponse illisible." };
       }, function () { return { ok: false, message: "Réponse illisible (" + r.status + ")." }; });
     }, function () {
-      return { ok: false, reseau: true, message: "Pas de réseau pour l'instant. Réessayer dans un moment." };
+      return { ok: false, reseau: true, message: CV.PAS_DE_RESEAU };
     });
   };
 
