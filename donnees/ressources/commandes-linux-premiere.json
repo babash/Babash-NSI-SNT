@@ -2,24 +2,47 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "commandes-linux-premiere",
   "titre": "Les commandes Linux (NSI première)",
-  "accroche": "Une feuille A4 recto-verso : le cours sur les commandes de base d'un terminal, puis trois exercices.",
-  "resume": "Fiche élève A4 recto-verso : le cours (navigation, lecture, création de fichiers, `sudo`, chemins absolu et relatif) au recto, trois exercices au verso. Le corrigé est un fichier à part.",
-  "presentation": "Une feuille A4 recto-verso sur les commandes de base d'un terminal Linux. Le **recto** est le cours : se déplacer, lire et créer des fichiers, `sudo`, chemin absolu et chemin relatif. Le **verso** propose trois exercices. Les commandes sont celles du jeu Terminus et de l'exercice 1 du TD de terminale, sans droits ni processus (hors `sudo`).\nLe corrigé est un second fichier, avec les réponses en bleu et le filigrane « CORRIGÉ » : à garder pour l'enseignant·e.\nLa page s'imprime en A4 et se lit aussi sur téléphone ; pas de PDF ni de correction en ligne.",
+  "accroche": "Un TD en ligne auto-correctif d'une heure (23 questions) et son PDF de 3 pages : les commandes de base d'un terminal Linux, puis chemins absolus et relatifs.",
+  "resume": "TD de 23 questions (1 heure) : le rôle de chaque commande de base (navigation, lecture, création et déplacement de fichiers, recherche, `sudo` avec `chown`), chemins absolus et relatifs, ce qu'affiche `ls` après des déplacements. Page en ligne auto-corrective et PDF de 3 pages à imprimer ; un corrigé à part.",
+  "presentation": "Les élèves, seul·e·s ou en binôme, apprennent les commandes de base d'un terminal Linux sur une arborescence donnée : six parties (navigation dans l'arborescence, lecture de fichiers, création et manipulation de fichiers, navigation et chemins, réorganisation de l'arborescence, recherche), puis un mémo. Les commandes vont de `pwd` à `sudo chown`.\n**En ligne** : une page auto-corrective, corrigée dans le navigateur, sans compte : réponses courtes, choix et textes à compléter. Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. L'en-tête annonce 1 heure et 23 questions ; le bouton « Imprimer la feuille » imprime la feuille vierge.\n**Sur papier** : le PDF (3 pages A4) est la feuille vierge, sans réponse ; « Nom et prénom » et « Classe » sont à remplir à la main. **Deux numérotations** : en ligne, les questions vont de 1 à 23 (1 à 14 : les lignes des trois tableaux de commandes ; 15 à 23 : les exercices) ; sur la feuille imprimée, les tableaux sont les questions 1 à 3 et les exercices les questions 4 à 12 (la 4 et la 5 sont dans un tableau « N° », les suivantes en cadres). Le corrigé est un fichier à part, qui n'utilise ni l'une ni l'autre : les tableaux de commandes au recto, puis les exercices numérotés 1.1 à 3.2 (le 3.2 répond aux deux dernières questions de la feuille) ; il porte le badge « CORRIGÉ » : à garder pour l'enseignant·e. Il faut seulement un navigateur ; rien à installer.",
   "objectif": "Se déplacer dans l'arborescence et manipuler des fichiers avec les commandes de base d'un terminal Linux.",
-  "enseignements": ["nsi"],
-  "niveaux": ["premiere"],
-  "programme": ["nsi-1re-2019.architecture-os.systemes-exploitation"],
-  "types": ["fiche"],
-  "usages": ["a-imprimer", "debranche", "en-autonomie"],
+  "enseignements": [
+    "nsi"
+  ],
+  "niveaux": [
+    "premiere"
+  ],
+  "programme": [
+    "nsi-1re-2019.architecture-os.systemes-exploitation"
+  ],
+  "types": [
+    "fiche",
+    "td"
+  ],
+  "usages": [
+    "a-imprimer",
+    "en-ligne",
+    "sur-telephone",
+    "sans-installation",
+    "en-autonomie"
+  ],
   "origine": "ma-creation",
   "auteurs": [
-    { "nom": "Babash - NSI Tani Malandi", "role": "auteur" }
+    {
+      "nom": "Babash - NSI Tani Malandi",
+      "role": "auteur"
+    }
   ],
   "licence": "CC BY-SA 4.0",
-  "credits": "Produit dans une conversation avec Claude (assistant IA), à partir des demandes de Babash - NSI Tani Malandi. Le jeu Terminus est cité (auteur et lien à vérifier avant d'ajouter un crédit). Polices Roboto et Fira Code (Google Fonts).",
-  "langages": ["shell"],
+  "credits": "Produit dans une conversation avec Claude (assistant IA), à partir des demandes de Babash - NSI Tani Malandi.",
+  "langages": [
+    "shell"
+  ],
   "notions": {
-    "travaillees": ["archi.os.ligne-commande", "archi.os.fichiers"]
+    "travaillees": [
+      "archi.os.ligne-commande",
+      "archi.os.fichiers"
+    ]
   },
   "mots_cles": [
     "terminal",
@@ -31,19 +54,26 @@
     "ls",
     "cd",
     "mkdir",
-    "fiche recto-verso"
+    "corrigé"
   ],
   "liees": [
-    { "ressource": "operation-mirage", "relation": "voir-aussi" },
-    { "ressource": "terminus-jeu-commandes", "relation": "voir-aussi" }
+    {
+      "ressource": "operation-mirage",
+      "relation": "voir-aussi"
+    },
+    {
+      "ressource": "terminus-jeu-commandes",
+      "relation": "voir-aussi"
+    }
   ],
   "donnees_eleves": {
-    "collecte": false
+    "collecte": false,
+    "detail": "Non : rien n'est envoyé ; les réponses sont gardées un jour sur l'appareil, puis effacées."
   },
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-12",
-    "modification": "2026-11-19"
+    "modification": "2026-12-14"
   },
   "notes": [
     {
@@ -57,12 +87,24 @@
     {
       "date": "2026-11-12",
       "texte": "Rendu non validé par l'enseignant : statut « à revoir ». Pas de PDF ni de correction en ligne (règle 19 si les exercices deviennent un TD)."
+    },
+    {
+      "date": "2026-12-14",
+      "texte": "T345 : la fiche disait « une feuille A4 recto-verso », « pas de PDF ni de correction en ligne » ; la page est depuis T125 un TD en ligne auto-correctif (23 questions, 1 heure) avec un PDF de 3 pages (pdfinfo). Fiche refaite d'après la page ouverte à 320 px et le PDF."
+    },
+    {
+      "date": "2026-12-14",
+      "texte": "T354 : corrigé rapproché de la page : il répond à tous les tableaux et exercices, dans l'ordre, `sudo chown` compris."
+    },
+    {
+      "date": "2026-12-14",
+      "texte": "T360 : fiche reprise phrase par phrase contre la page, le PDF (3 pages) et le corrigé. Numérotations relevées : en ligne 1 à 23 ; feuille imprimée tableaux 1 à 3 et exercices 4 à 12 ; corrigé 1.1 à 3.2. Suite pour l'Atelier : la numérotation devrait être la même sur papier et à l'écran. Les mentions de Terminus et des polices, absentes de la page, sont retirées."
     }
   ],
   "documents": [
     {
       "role": "version-eleve",
-      "titre": "Fiche élève",
+      "titre": "TD : page en ligne, auto-corrective",
       "fichier": "nsi-premiere/fichiers/commandes-linux-premiere/commandes-premiere-eleve.html",
       "principal": true,
       "visible": {
@@ -71,8 +113,17 @@
       }
     },
     {
+      "role": "version-pdf",
+      "titre": "La feuille vierge à imprimer (3 pages)",
+      "fichier": "nsi-premiere/fichiers/commandes-linux-premiere/commandes-premiere-eleve.pdf",
+      "visible": {
+        "exterieur": true,
+        "eleve": true
+      }
+    },
+    {
       "role": "corrige",
-      "titre": "Corrigé",
+      "titre": "Corrigé : les tableaux de commandes (recto), puis les exercices 1.1 à 3.2",
       "fichier": "nsi-premiere/fichiers/commandes-linux-premiere/commandes-premiere-corrige.html",
       "visible": {
         "exterieur": true,
@@ -88,5 +139,11 @@
         "eleve": true
       }
     }
-  ]
+  ],
+  "td_en_ligne": {
+    "responsive": true,
+    "auto_corrective": true,
+    "remarque": "Une page en ligne, sans défilement horizontal à 320 px (relevé le 14/12). Formulaire, coups de pouce après un essai faux et correction après deux essais, dans le navigateur, sans compte ni envoi de données."
+  },
+  "duree": "1 heure"
 }
