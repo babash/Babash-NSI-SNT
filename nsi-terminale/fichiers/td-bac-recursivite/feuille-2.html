@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-trous-lignes="toutes" data-td="tle-td-bac-recursivite-2" data-premiere-question="7" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-trous-lignes="toutes" data-td="tle-td-bac-recursivite-2" data-premiere-question="7" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -156,7 +156,7 @@ RecursionError: maximum recursion depth exceeded</pre>
   <p>Dans la suite, on considère une deuxième version de la fonction <code>A</code>. À présent, la fonction prend en paramètre un entier <code>n</code> tel que, si la valeur de <code>n</code> est négative ou nulle, la fonction renvoie <code>"a"</code>. Si la valeur de <code>n</code> est strictement positive, elle renvoie une chaîne de caractères construite suivant la règle A avec un <code>n</code> décrémenté de 1, en choisissant aléatoirement entre les deux cas de figure de cette règle.</p>
 
   <section class="td-q" data-type="trous" id="q3">
-    <p class="td-consigne"><b>2. a.</b> Recopier sur la copie et compléter aux emplacements des points de suspension <code>...</code> le code de cette nouvelle fonction <code>A</code>.</p>
+    <p class="td-consigne"><b>2. a.</b> Compléter aux emplacements des points de suspension <code>...</code> le code de cette nouvelle fonction <code>A</code>.</p>
     <pre class="td-code">
 def A(n):
     if [[n &lt;= 0|n&lt;=0|n &lt; 1|n&lt;1|0 &gt;= n|0&gt;=n]] or choice([True, False]) :
@@ -265,7 +265,7 @@ def B(n):
 ""</pre>
 
   <section class="td-q" data-type="trous" id="q8">
-    <p class="td-consigne"><b>4. a.</b> Recopier sur la copie et compléter les points de suspension <code>...</code> du code de la fonction <code>regleA</code> ci-dessous pour qu'elle renvoie <code>True</code> si la chaîne passée en paramètre est construite suivant la règle A, et <code>False</code> sinon.</p>
+    <p class="td-consigne"><b>4. a.</b> Compléter les points de suspension <code>...</code> du code de la fonction <code>regleA</code> ci-dessous pour qu'elle renvoie <code>True</code> si la chaîne passée en paramètre est construite suivant la règle A, et <code>False</code> sinon.</p>
     <pre class="td-code">
 def regleA(chaine):
     n = len(chaine)
