@@ -69,7 +69,7 @@ Les règles propres à un type (TD, quizz, application de jeu…) sont dans [le 
 
 - **La règle.** Des phrases courtes. Le vocabulaire est expliqué. Les consignes sont très visibles.
 - **La raison.** Pour beaucoup d'élèves, le français est une langue seconde, et les consignes sont lues trop vite. Trop de texte est la première chose à éviter.
-- **Un exemple.** Le cours sur [les conditions en Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=python-conditions-cours-td) tient sur une page ; le TD qui suit en fait quatre.
+- **Un exemple.** Le cours sur [les conditions en Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=python-conditions-cours-td) tient sur une page ; le TD qui suit en fait sept, en trois feuilles.
 
 ### 2.2 Le ton : le tutoiement, sauf dans un contrôle ou un sujet de bac
 

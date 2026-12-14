@@ -58,7 +58,7 @@ Elles se combinent et se varient. Les projets restent rares : ils sont difficile
 | La démarche | Une ressource qui la suit |
 |---|---|
 | **L'activité avant le cours** : on découvre en manipulant | Le [voyageur de commerce à Mayotte](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=voyageur-de-commerce-mayotte) : on cherche à la main le circuit le plus court, avant de parler d'algorithme |
-| **Le cours court, puis beaucoup de pratique** | [Les conditions en Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=python-conditions-cours-td) : une page de cours, quatre pages de TD |
+| **Le cours court, puis beaucoup de pratique** | [Les conditions en Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=python-conditions-cours-td) : une page de cours, puis un TD en trois feuilles (sept pages A4), auto-correctif en ligne |
 | **La mission scénarisée** | [Expédition Gombessa](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=expedition-gombessa) : une plongée en Python à la recherche du cœlacanthe, racontée comme un manga |
 
 Les cours sont des récapitulatifs brefs. En SNT, ce sont des textes à trous. En terminale, la pratique prend la forme des sujets de bac : le [TD 2 de POO](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=td2-poo) s'appelle « vers le bac ».
