@@ -393,8 +393,25 @@ assert sorted([11, 5, 17, 2, 9, 16, 20, 4, 23]) == NEUF and hauteur(construire([
 assert suite(infixe(BAC)) == '4 5 6 7 15 23 50 71'                        # la consigne de la question 46
 assert parent_insertion(construire([30, 20, 40, 25, 35]), 22) == 25 and 22 > 20   # la correction de la question 30
 PAS_ABR = lire('6(4(2,5),9(10,12))')
-assert chemin(PAS_ABR, 10) == [6, 9, 12] and PAS_ABR.droit.gauche.valeur == 10    # la correction de la question 62
+assert chemin(PAS_ABR, 10) == [6, 9, 12] and PAS_ABR.droit.gauche.valeur == 10    # la correction de la question 64
 assert appels_recherche(construire([2, 5, 9, 12, 15, 18]), 20) == 7 and chemin(R3, 20) == [12, 18]  # question 69
+
+# T269 : les données ajoutées aux consignes et aux exemples résolus (feuille 3, question 90 ; ABR 1, partie 4)
+DEUX = Noeud(2, Noeud(1), Noeud(3))
+assert ordre_pile(DEUX) == [2, 3, 1]                           # « l'arbre de racine 2, d'enfants 1 et 3, se lit 2, 3, 1 »
+assert ordre_pile(R2) == [7, 9, 3, 5, 4, 1]                    # la correction de la question 90
+TRENTE_ET_UN = list(range(1, 32))
+assert hauteur_mini(31) == 4 and 1 + 2 + 4 + 8 + 16 == 31      # « complet (1 + 2 + 4 + 8 + 16 nœuds, hauteur 4) »
+assert hauteur(construire(TRENTE_ET_UN)) == 30                 # « une seule branche (hauteur 30) »
+assert len(chemin(construire(TRENTE_ET_UN), 31)) == 31         # « jusqu'à 31 comparaisons »
+def _complet(cles):                                            # l'ABR complet de ces clés : la médiane d'abord
+    if not cles:
+        return []
+    m = len(cles) // 2
+    return [cles[m]] + _complet(cles[:m]) + _complet(cles[m + 1:])
+assert hauteur(construire(_complet(TRENTE_ET_UN))) == 4 and max(len(chemin(construire(_complet(TRENTE_ET_UN)), v)) for v in TRENTE_ET_UN) == 5
+# l'exemple ne donne plus les réponses des questions 33, 34 et 37 (7 clés : hauteur 2, 3 comparaisons, hauteur 6)
+assert hauteur_mini(7) == 2 and hauteur(construire([10, 20, 30, 40, 50, 60, 70])) == 6
 
 
 def ordres_acceptes(page, qid):

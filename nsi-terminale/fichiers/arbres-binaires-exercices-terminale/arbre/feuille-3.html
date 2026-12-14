@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="2" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="3" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -361,7 +361,8 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
         </div>
       </div>
   <section class="td-q" data-type="courte" id="q12" data-lignes="2" data-comparer="code" data-reponse="return g + d + [a.valeur]|return (g + d + [a.valeur])|return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]|return (suffixe(a.gauche) + suffixe(a.droit) + [a.valeur])">
-    <p class="td-consigne"><code>suffixe(a)</code> s'écrit comme <code>prefixe</code>, avec <code>g</code> et <code>d</code>. Écris sa dernière ligne.</p>
+    <p class="td-consigne">Dans <code>suffixe(a)</code>, <code>g</code> et <code>d</code> sont les listes des parcours suffixes de ses sous-arbres gauche et droit&nbsp;: écris sa dernière ligne.</p>
+    <p class="td-retour" data-si="return g + d + a.valeur|return suffixe(a.gauche) + suffixe(a.droit) + a.valeur"><code>g</code> et <code>d</code> sont des listes&nbsp;: on ne peut leur coller qu'une liste. Comment faire une liste avec la seule valeur <code>a.valeur</code>&nbsp;?</p>
     <p class="td-retour" data-si="return d + g + [a.valeur]|return suffixe(a.droit) + suffixe(a.gauche) + [a.valeur]">Le sous-arbre gauche passe toujours avant le droit.</p>
     <p class="td-retour" data-si="return infixe(a.gauche) + infixe(a.droit) + [a.valeur]|return prefixe(a.gauche) + prefixe(a.droit) + [a.valeur]">L'ordre est juste, mais les appels récursifs doivent être des appels à <code>suffixe</code>.</p>
     <p class="td-retour" data-si="return [a.valeur] + g + d|return g + [a.valeur] + d">C'est le préfixe ou l'infixe. En suffixe, la racine vient en dernier.</p>
@@ -375,9 +376,9 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
       <li data-juste>Les nœuds sortent dans l'ordre où ils sont entrés&nbsp;: un niveau entier sort avant le suivant.</li>
       <li data-retour="Une file ne trie rien : elle garde l'ordre d'arrivée.">La file range les valeurs dans l'ordre croissant, de la plus petite à la plus grande.</li>
       <li data-retour="Ici, c'est une boucle while qui tourne ; la file garde les arbres qui restent à visiter.">La file permet d'écrire le parcours de façon récursive, comme le préfixe et l'infixe.</li>
-      <li data-retour="Avec une pile, le dernier entré sort le premier : on descendrait d'abord dans une branche.">Le dernier nœud ajouté est le premier visité&nbsp;: on descend d'abord dans une branche.</li>
+      <li data-retour="Chaque nœud n'entre qu'une fois dans la file, ajouté par son parent : la file ne sert pas à éviter les doublons.">On évite ainsi de visiter deux fois un même nœud quand on redescend dans l'arbre.</li>
     </ul>
-    <p class="td-aide">Dans l'exemple, dans quel ordre 1 et 3 sont-ils entrés, puis sortis&nbsp;?</p>
+    <p class="td-aide">Sur l'arbre de racine 2, d'enfants 1 et 3, 1 entre dans la file avant 3. Lequel en sort le premier&nbsp;?</p>
     <div class="td-correction"><p>Premier entré, premier sorti&nbsp;: les enfants d'un niveau entrent avant ceux du niveau suivant, donc sortent avant eux. On lit l'arbre niveau par niveau.</p></div>
   </section>
   <section class="td-q" data-type="libre" id="q13b-papier" data-support="papier" data-lignes="3">
@@ -406,10 +407,10 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
         </div>
       </div>
   <section class="td-q" data-type="courte" id="q13c" data-comparer="liste" data-reponse="7 9 3 5 4 1">
-    <p class="td-consigne">Dans <code>largeur</code>, on remplace <code>file.pop(0)</code> par <code>file.pop()</code>&nbsp;: on retire à la <b>fin</b> (c'est une <b>pile</b>). On ajoute toujours <code>n.gauche</code>, puis <code>n.droit</code>. Dans quel ordre les nœuds de l'arbre 7 sont-ils alors lus&nbsp;?</p>
-    <p class="td-retour" data-si="7 3 9 1 5 4">C'est l'ordre de la file. Avec une pile, le dernier ajouté sort le premier&nbsp;: après 7, on a ajouté 3 puis 9.</p>
-    <p class="td-aide">Refais l'exemple avec une pile&nbsp;: après avoir retiré 7, la pile contient [3, 9]. Lequel sort&nbsp;?</p>
-    <div class="td-correction"><p><b>7 9 3 5 4 1</b>&nbsp;: le dernier ajouté sort le premier&nbsp;; on descend dans une branche (la droite d'abord) avant l'autre. Ce n'est plus un parcours niveau par niveau&nbsp;: c'est pour cela qu'il faut une file.</p></div>
+    <p class="td-consigne">Avec une <b>pile</b> au lieu de la file (<code>pop()</code> au lieu de <code>pop(0)</code>&nbsp;: on retire à la <b>fin</b>), l'arbre de racine 2, d'enfants 1 et 3, se lit 2, 3, 1&nbsp;: après 2, la pile vaut [1, 3]. Dans quel ordre lit-on l'arbre 7&nbsp;?</p>
+    <p class="td-retour" data-si="7 3 9 1 5 4">Avec une pile, le dernier ajouté sort le premier&nbsp;: après 7, la pile reçoit 3, puis 9. Lequel sort alors&nbsp;?</p>
+    <p class="td-aide">Après avoir retiré 7, la pile contient [3, 9]. Lequel sort en premier&nbsp;? Que contient ensuite la pile&nbsp;?</p>
+    <div class="td-correction"><p><b>7 9 3 5 4 1</b>&nbsp;: après 7, la pile vaut [3, 9] et 9 sort&nbsp;; puis 3 sort, et la pile reçoit 1 et 5&nbsp;: 5 sort, puis son enfant 4, puis 1.</p></div>
   </section>
   <section class="td-q" data-type="libre" id="q13e" data-lignes="3">
     <p class="td-consigne">Explique en une phrase pourquoi, avec une pile, on ne lit plus l'arbre niveau par niveau.</p>
@@ -417,7 +418,7 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
   </section>
     </div>
   </div>
-  <p data-avec-suivant><b>Exemple résolu.</b> Préfixe A B C, infixe B A C&nbsp;: la racine est A (la première lettre du préfixe)&nbsp;; dans l'infixe, B est à sa gauche, C à sa droite.</p>
+  <p data-avec-suivant><b>Exemple résolu.</b> Préfixe A B C&nbsp;: A, en tête, est la racine. Infixe B A C&nbsp;: B est à gauche de A, C à sa droite.</p>
 <section class="td-q" data-type="libre" id="q9b-papier" data-support="papier" data-zone="cadre" data-lignes="0" data-hauteur="30">
   <p class="td-consigne">À ton tour&nbsp;: un arbre a pour préfixe T O L U R S et pour infixe L O T R U S. Dessine-le.</p>
   <div class="td-correction"><figure class="td-schema"><!--arbre:f3-tolurs--><svg class="td-arbre" viewBox="0 0 216 136" width="216" height="136" role="img" aria-label="Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S."><title>Arbre binaire de racine T : T a pour enfant gauche O et pour enfant droit U ; O a seulement un enfant gauche, L ; U a pour enfant gauche R et pour enfant droit S.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54.0 82.0L18.0 104.0"/><path d="M162.0 82.0L126.0 104.0"/><path d="M162.0 82.0L198.0 104.0"/><path d="M90.0 32.0L54.0 54.0"/><path d="M90.0 32.0L162.0 54.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18.0" cy="118.0" r="14"/><circle cx="54.0" cy="68.0" r="14"/><circle cx="126.0" cy="118.0" r="14"/><circle cx="198.0" cy="118.0" r="14"/><circle cx="162.0" cy="68.0" r="14"/><circle cx="90.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="18.0" y="123.0" font-size="14">L</text><text x="54.0" y="73.0" font-size="14">O</text><text x="126.0" y="123.0" font-size="14">R</text><text x="198.0" y="123.0" font-size="14">S</text><text x="162.0" y="73.0" font-size="14">U</text><text x="90.0" y="23.0" font-size="14">T</text></g></svg><!--/arbre--></figure><p>T est la racine&nbsp;; à sa gauche dans l'infixe, L O&nbsp;; à sa droite, R U S. Dans le préfixe, O vient avant L&nbsp;: O est la racine du sous-arbre gauche, L son enfant gauche. U, de même, a R à gauche et S à droite.</p></div>
@@ -434,34 +435,34 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
   <p class="td-retour" data-si="S R U L O T">C'est le préfixe à l'envers. Le suffixe commence par le sous-arbre gauche.</p>
   <div class="td-correction"><p><b>L O R S U T</b>&nbsp;: le sous-arbre gauche (L, O), le droit (R, S, U), puis T.</p></div>
 </section>
-  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="infixe.py" data-ligne="6" data-proportions="2/5" data-reponse="return g + [a.valeur] + d|return (g + [a.valeur] + d)|return infixe(a.gauche) + [a.valeur] + infixe(a.droit)|return (infixe(a.gauche) + [a.valeur] + infixe(a.droit))">
-    <p class="td-consigne">Ce programme doit afficher le parcours infixe de l'arbre. Trouve la ligne fausse et corrige-la.</p>
+  <section class="td-q" data-type="erreur" id="q12e" data-cote="oui" data-fichier="prefixe.py" data-ligne="6" data-proportions="2/5" data-reponse="return [a.valeur] + g + d|return ([a.valeur] + g + d)|return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)|return ([a.valeur] + prefixe(a.gauche) + prefixe(a.droit))">
+    <p class="td-consigne">Ce programme doit afficher le parcours préfixe de l'arbre. Trouve la ligne fausse et corrige-la.</p>
     <pre class="td-code">
-def infixe(a):
+def prefixe(a):
     if a is None:
         return []
-    g = infixe(a.gauche)
-    d = infixe(a.droit)
-    return g + a.valeur + d
+    g = prefixe(a.gauche)
+    d = prefixe(a.droit)
+    return a.valeur + g + d
 
 a = Noeud("B", Noeud("A"))
-print(infixe(a))</pre>
+print(prefixe(a))</pre>
     <pre class="td-erreur">
 Traceback (most recent call last):
-  File "infixe.py", line 9, in &lt;module&gt;
-    print(infixe(a))
-          ~~~~~~^^^
-  File "infixe.py", line 4, in infixe
-    g = infixe(a.gauche)
-  File "infixe.py", line 6, in infixe
-    return g + a.valeur + d
-           ~~^~~~~~~~~~
-TypeError: can only concatenate list (not "str") to list</pre>
-    <p class="td-retour" data-si="return g + a.valeur + d">C'est la ligne fausse, recopiée telle quelle. Que faut-il autour de <code>a.valeur</code>&nbsp;?</p>
-    <p class="td-aide">« can only concatenate list (not "str") to list »&nbsp;: on ne peut coller à une liste qu'une autre liste. Lequel des trois morceaux n'est pas une liste&nbsp;?</p>
+  File "prefixe.py", line 9, in &lt;module&gt;
+    print(prefixe(a))
+          ~~~~~~~^^^
+  File "prefixe.py", line 4, in prefixe
+    g = prefixe(a.gauche)
+  File "prefixe.py", line 6, in prefixe
+    return a.valeur + g + d
+           ~~~~~~~~~^~~
+TypeError: can only concatenate str (not "list") to str</pre>
+    <p class="td-retour" data-si="return a.valeur + g + d">C'est la ligne fausse, recopiée telle quelle. Que faut-il autour de <code>a.valeur</code>&nbsp;?</p>
+    <p class="td-aide">« can only concatenate str (not "list") to str »&nbsp;: on ne peut coller à un texte qu'un autre texte. Ici, <code>g</code> et <code>d</code> sont des listes&nbsp;: lequel des trois morceaux n'en est pas une&nbsp;?</p>
     <div class="td-correction">
-      <p>Ligne 6&nbsp;: <code>return g + [a.valeur] + d</code>.</p>
-      <p><code>g</code> et <code>d</code> sont des listes, mais <code>a.valeur</code> est une valeur seule, ici le texte <code>"A"</code> (<code>TypeError</code>&nbsp;: « on ne peut coller à une liste qu'une autre liste, pas un texte »). Entre crochets, <code>[a.valeur]</code> est une liste d'un élément.</p>
+      <p>Ligne 6&nbsp;: <code>return [a.valeur] + g + d</code>.</p>
+      <p><code>a.valeur</code> est une valeur seule, ici le texte <code>"A"</code> (<code>TypeError</code>&nbsp;: « on ne peut coller à un texte qu'un autre texte, pas une liste »). Entre crochets, <code>[a.valeur]</code> est une liste d'un élément, qu'on peut coller aux listes <code>g</code> et <code>d</code>.</p>
     </div>
   </section>
   <div class="td-cote-a-cote" data-proportions="2/5">

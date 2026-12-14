@@ -89,13 +89,13 @@ def structure(a):
   <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
     <p class="td-consigne">Sa taille&nbsp;?</p>
     <p class="td-retour" data-si="5">As-tu compté la racine&nbsp;? Elle compte aussi.</p>
-    <p class="td-retour" data-si="3">3, c'est la hauteur. La taille compte tous les nœuds.</p>
+    <p class="td-retour" data-si="3">La taille compte tous les nœuds, feuilles et racine comprises&nbsp;: les as-tu tous comptés&nbsp;?</p>
     <div class="td-correction"><p><b>6</b> nœuds&nbsp;: 7, 3, 9, 1, 5, 4.</p></div>
   </section>
   <section class="td-q" data-type="courte" id="q3" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
     <p class="td-consigne">Sa hauteur&nbsp;?</p>
     <p class="td-retour" data-si="4">Tu as compté des nœuds. La hauteur compte les arêtes du plus long chemin.</p>
-    <p class="td-retour" data-si="6">6, c'est la taille. La hauteur ne regarde que le plus long chemin.</p>
+    <p class="td-retour" data-si="6">La hauteur ne regarde que le plus long chemin depuis la racine&nbsp;: combien d'arêtes a-t-il&nbsp;?</p>
     <p class="td-aide">Quel est le nœud le plus bas&nbsp;? À quelle profondeur est-il&nbsp;?</p>
     <div class="td-correction"><p>Le plus long chemin va de 7 à 4&nbsp;: 7 → 3 → 5 → 4, <b>3</b> arêtes.</p></div>
   </section>
@@ -112,7 +112,7 @@ def structure(a):
   </section>
   <section class="td-q" data-type="courte" id="q5b" data-reponse="4|quatre" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
     <p class="td-consigne">La taille du sous-arbre gauche de <code>a</code>&nbsp;?</p>
-    <p class="td-retour" data-si="6">6, c'est la taille de tout l'arbre. Le sous-arbre gauche commence sous la racine, à gauche.</p>
+    <p class="td-retour" data-si="6">Le sous-arbre gauche commence sous la racine, à gauche&nbsp;: compte seulement ses nœuds.</p>
     <p class="td-retour" data-si="1">Le sous-arbre gauche n'est pas seulement l'enfant gauche&nbsp;: il compte aussi tous ses descendants.</p>
     <p class="td-aide">Quel est l'enfant gauche de 7&nbsp;? Quels nœuds sont sous lui&nbsp;?</p>
     <div class="td-correction"><p>Le sous-arbre gauche de 7 a pour racine 3&nbsp;: 3, 1, 5 et 4, soit <b>4</b> nœuds.</p></div>
@@ -150,7 +150,7 @@ def structure(a):
         <p class="td-retour" data-si="8">8, ce sont les équipes du départ, les feuilles. Chaque match élimine une équipe&nbsp;: combien faut-il en éliminer&nbsp;?</p>
         <p class="td-retour" data-si="4">4 matchs, c'est seulement le premier tour. Ajoute les tours suivants.</p>
         <p class="td-retour" data-si="15">15, ce sont toutes les cases, équipes du départ comprises. Un match a deux cases sous lui.</p>
-        <p class="td-retour" data-si="6">Pas de proportion ici&nbsp;: avec 8 équipes, il y a 4 matchs au premier tour, puis 2, puis la finale.</p>
+        <p class="td-retour" data-si="6">Pas de proportion ici&nbsp;: combien de matchs au premier tour, avec 8 équipes&nbsp;? Et ensuite&nbsp;?</p>
         <p class="td-aide">Combien de matchs au premier tour&nbsp;? au deuxième&nbsp;? en finale&nbsp;?</p>
         <div class="td-correction"><p>4&nbsp;+&nbsp;2&nbsp;+&nbsp;1 = <b>7</b> matchs&nbsp;: chaque match élimine une équipe, et il faut en éliminer 7 pour garder la championne.</p></div>
       </section>
@@ -335,7 +335,7 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
       <div class="td-automatismes">
   <section class="td-q" data-type="courte" id="q13" data-reponse="6" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
     <p class="td-consigne">À ton tour&nbsp;: un arbre de 7 nœuds, sa plus grande hauteur possible&nbsp;?</p>
-    <p class="td-retour" data-si="3">3, c'est la hauteur de l'arbre 7 dessiné. Ici, on cherche parmi tous les arbres de 7 nœuds.</p>
+    <p class="td-retour" data-si="3">On cherche parmi tous les arbres de 7 nœuds, pas seulement l'arbre 7&nbsp;: lequel est le plus haut&nbsp;?</p>
     <p class="td-retour" data-si="7">Tu as compté des nœuds. Combien d'arêtes relient 7 nœuds en une seule branche&nbsp;?</p>
     <p class="td-aide">À quoi ressemble l'arbre le plus haut&nbsp;? Combien a-t-il d'arêtes&nbsp;?</p>
     <div class="td-correction"><p>Filiforme&nbsp;: 7 nœuds l'un sous l'autre, <b>6</b> arêtes. En général, n − 1.</p></div>
@@ -356,12 +356,12 @@ arbre = Noeud(7, Noeud(3, Noeud(1), Noeud(5, Noeud(4))), Noeud(9))</pre>
       <div class="td-automatismes">
       <section class="td-q" data-type="courte" id="q18" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
         <p class="td-consigne">Avec cette convention, la hauteur de l'arbre 7 <span style="white-space: nowrap">ci-contre</span>&nbsp;?</p>
-        <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+        <p class="td-retour" data-si="3">Avec cette convention, on compte les nœuds du plus long chemin, pas ses arêtes.</p>
         <div class="td-correction"><p>7, 3, 5, 4&nbsp;: <b>4</b> nœuds sur le plus long chemin (3 arêtes, plus 1).</p></div>
       </section>
       <section class="td-q" data-type="courte" id="q18b" data-bonus data-reponse="2" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
           <p class="td-consigne">Avec cette convention, une racine et ses deux enfants&nbsp;: la hauteur&nbsp;?</p>
-          <p class="td-retour" data-si="1">1, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+          <p class="td-retour" data-si="1">Avec cette convention, on compte les nœuds du plus long chemin, pas ses arêtes.</p>
           <div class="td-correction"><p>Le plus long chemin, de la racine à un enfant, a <b>2</b> nœuds.</p></div>
           </section>
       </div>
@@ -450,7 +450,7 @@ I = Noeud("I", D, E)</pre>
     </section>
     <section class="td-q" data-type="courte" id="q11c" data-reponse="2" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
       <p class="td-consigne">La hauteur du sous-arbre droit (SAD) de <code>I</code>&nbsp;?</p>
-      <p class="td-retour" data-si="3">3, c'est la hauteur de I tout entier. Le sous-arbre a pour racine E.</p>
+      <p class="td-retour" data-si="3">Le sous-arbre droit a pour racine E&nbsp;: sa hauteur se compte depuis E, pas depuis I.</p>
       <div class="td-correction"><p>E → K → C&nbsp;: <b>2</b> arêtes, une de moins que <code>I</code>.</p></div>
     </section>
     <section class="td-q" data-type="courte" id="q11e" data-reponse="K|&quot;K&quot;" data-avant="nœud|noeud|racine">
@@ -461,7 +461,7 @@ I = Noeud("I", D, E)</pre>
     </section>
     <section class="td-q" data-type="courte" id="q19" data-reponse="4" data-unite="nœuds|noeuds|nœud|noeud" data-avant="hauteur|h">
       <p class="td-consigne">Hauteur de <code>I</code> si un nœud seul a la hauteur 1&nbsp;?</p>
-      <p class="td-retour" data-si="3">3, c'est avec la convention du cours (les arêtes). Ce sujet compte les nœuds.</p>
+      <p class="td-retour" data-si="3">Avec cette convention, on compte les nœuds du plus long chemin, pas ses arêtes.</p>
       <div class="td-correction"><p>Le plus long chemin, I → E → K → C, a 4 nœuds&nbsp;: hauteur <b>4</b> avec cette convention (3 avec celle du cours).</p></div>
     </section>
       </div>
