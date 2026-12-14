@@ -18,6 +18,7 @@ Ce fichier est le document d'état des bases (depuis la refonte des consignes du
   - **ancien projet** (`gkyvaugipddjqjvvpopw`) : `public` ne garde que la table `guilde_progression` (la Guilde) ; plus de séquence ni de table de l'ancien Lagon Arena.
 - **Montrés à l'enseignant, pas collés** : `vacances_0004` (fichier C3 envoyé le 8/12, sa vérification C4 après le collage) et `vacances_0003` (fichier C1 envoyé le 9/12, sa vérification C2 ensuite) ; tous deux relus par un Gardien (T296, T299). Les deux ordres de collage donnent la même base. Le jour de chaque collage, une petite branche de réglage est à publier : `archi/t298e-duree-35-repli` après `vacances_0004`, `archi/t294b-code-dans-calendrier` après `vacances_0003` (d'après le relais du chef d'orchestre, état au 9/12).
 - **À réécrire, puis à faire relire** (fichiers perdus, voir plus bas) : `0011` (les séances de QuizzNSI), `0012` (le niveau), Alien Python `0002`, `0003` et `0004`. `0013` (les avis des élèves) est sur sa branche, jamais relu.
+- **Écrit le 14/12 (T333), à faire relire, puis à montrer** : `0015` (« quizz » avec deux z dans 32 textes affichés du catalogue ; détail plus bas, « 0015 »). Pas collé.
 - **La remise à zéro des comptes** (`remise-a-zero-des-comptes.sql`) : prête et relue, pas collée ; irréversible ; montrée seulement au moment de la coller, après une nouvelle relecture (détail plus bas).
 
 ### Le 8 décembre 2026 (pour mémoire)
@@ -116,11 +117,12 @@ On ne fait jamais d'essai sur une table de données d'élèves de la base en lig
 | `0008-enseignants-communs.sql` (et son inverse) | cible | `base_unique_0008_enseignants_communs` | L'espace commun des enseignant·e·s (code de 3 mots et 4 chiffres, gardé en empreinte), les classes communes (code de 4 lettres, lien, QR code) : 5 tables, 8 fonctions internes, 21 fonctions `commun_`. **En base depuis le 24/11.** Inverse : avant celui de `0007`. |
 | `0010-catalogue.sql` (son inverse et sa vérification) | cible | `base_unique_0010_catalogue` | **En base depuis le 8/12** (collé à la main ; fichier versé tel quel par T276). Le catalogue de l'avatar, les hauts faits et leurs récompenses, les activités reconnues, « Offrir un trophée », l'archivage des classes. L'inverse (T276) est refusé dès qu'un élément a été débloqué ou un haut fait gagné, si une classe est archivée, si `0014` est là ou si une autre migration a ajouté au catalogue. La vérification compare à l'état « après 0010 » ou « après 0014 », selon ce que porte la base. |
 | `0014-haut-a-gagner.sql` (son inverse et sa vérification) | cible | `base_unique_0014_haut_a_gagner` | **En base depuis le 8/12** (collé à la main, après `0010`). Le tee-shirt noir à tête de mort, haut à gagner : un emplacement « Le haut » (genre `tenue`), l'élément `haut:tshirt_tete_de_mort` (trophée de la classe), et la vérification de l'avatar qui refuse un haut du catalogue à qui ne l'a pas. Suppose `0010`. Détail plus bas. |
+| `0015-quizz-deux-z.sql` (son inverse et sa vérification) | cible | `base_unique_0015_quizz_deux_z` | **Écrit le 14/12 (T333), pas relu, pas collé.** « Quizz » avec deux z (décision du 7/12) dans 32 textes affichés : 3 descriptions d'objets, 3 de hauts faits, 1 ligne du barème, 25 noms d'activités. Aucune clé, aucune structure. Suppose `0010` et `0014`. Détail plus bas. |
 | `remise-a-zero-des-comptes.sql` (et sa vérification) | cible | (aucun : pas une migration) | **Préparé le 8/12 (T276), pas collé.** Vide tous les comptes d'élèves et d'enseignant·e·s de toutes les applications, sauf Hello GO. Irréversible. Détail plus bas. |
 | `ancien-projet/retrait-lagon-arena.sql` (et sa vérification) | **ancien projet de Lagon Arena** | (aucun) | **Préparé le 8/12 (T276) ; collé par l'enseignant le 8/12 vers 11:10 (heure de Mayotte), bilan conforme ; vérification (A2) collée vers 11:24, conforme : le retrait est terminé.** Retire l'ancien Lagon Arena ; la Guilde reste intacte. Irréversible. Détail plus bas. |
 | `2026-11-24-retour-avant-socle.sql` | cible | (aucun : pièce du 24/11) | Retrait de la version 1 du compte commun avant `0007` v2.3 (voir plus haut). Ne se relance pas : il s'arrête sans rien modifier sur la base d'aujourd'hui. |
 | `NNNN-…-inverse.sql` | le même | `…_inverse` | Le SQL inverse de chaque migration. |
-| `schema.sql` | un projet neuf | — | Le script complet du socle (0001, 0003, 0005, 0009, puis le compte commun 0007 et 0008, le catalogue 0010 et le haut à gagner 0014), pour la copie d'un·e collègue. Fabriqué par `scripts/supabase_schema.py`. |
+| `schema.sql` | un projet neuf | — | Le script complet du socle (0001, 0003, 0005, 0009, puis le compte commun 0007 et 0008, le catalogue 0010, le haut à gagner 0014 et « quizz » à deux z 0015), pour la copie d'un·e collègue. Fabriqué par `scripts/supabase_schema.py`. |
 
 Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne. Il se colle d'un bloc dans l'éditeur SQL. Par `apply_migration`, on retire seulement ces deux lignes : le reste est appliqué tel quel.
 
@@ -135,7 +137,7 @@ Chaque fichier commence par `begin;` et finit par `commit;`, chacun sur sa ligne
 
 **Aucune page n'est touchée, et il n'y a aucune interruption.** Aucune ligne n'est modifiée : l'export des tables (règle M8) n'est pas nécessaire.
 
-**Les migrations qui attendent** (14/12) : `vacances_0003` (réécrit le 8/12) et `vacances_0004` sont relus et montrés à l'enseignant, pas collés ; `0011`, `0012` et Alien Python `0002` à `0004` sont à réécrire (fichiers perdus, voir plus haut) ; `0013` est à relire. L'ordre retenu le 1/12 reste le point de départ : Alien Python `0002`, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. Chacun suppose désormais `0010` et `0014`, qui sont en base. En arrière, l'inverse de `0014` passe avant celui de `0010`.
+**Les migrations qui attendent** (14/12) : `vacances_0003` (réécrit le 8/12) et `vacances_0004` sont relus et montrés à l'enseignant, pas collés ; `0011`, `0012` et Alien Python `0002` à `0004` sont à réécrire (fichiers perdus, voir plus haut) ; `0013` est à relire. L'ordre retenu le 1/12 reste le point de départ : Alien Python `0002`, `0012` (le niveau), `0011` (les séances de QuizzNSI), `vacances_0003`, Alien Python `0003` et `0004`. Chacun suppose désormais `0010` et `0014`, qui sont en base. En arrière, l'inverse de `0014` passe avant celui de `0010`. **`0015`** (« quizz » avec deux z, T333, à relire) est indépendant de tous ceux-là : il se colle avant ou après eux ; en arrière, son inverse passe avant ceux de `0014` et de `0010`.
 
 Autour de `0010` et `0014` (fait le 8/12, gardé pour mémoire) : `0010` collé à 09:19, puis `0014` à 09:21 (heure de Mayotte) ; la vérification de `0010` donne, lancée juste après lui, 147 éléments et 9 trophées de la classe, et après `0014` 148 et 10 (elle reconnaît d'elle-même l'état de la base). Le même jour, T273 a publié **ensemble** le moteur d'avatars 2.3 (T214) et les pages du haut à gagner (T217b) (`main` `92ddbef`) : la marche du 1/12 est faite, et le tee-shirt peut désormais être offert.
 
@@ -206,6 +208,36 @@ Entre le collage de `0014` et cette publication, la page enseignant·e de `main`
 - **Un contrôle à la fin** arrête tout si la vue s'ouvre à `anon` ou à `authenticated`, si elle perd `security_invoker`, ou si une table de `court_circuit` n'y est pas rangée.
 - **L'inverse** rend la vue et les deux commentaires exactement comme `0003` les a créés. Il n'efface rien : les tables de Court-circuit restent, simplement absentes du registre.
 - **Pour la prochaine application :** la même petite migration, avec son schéma et son préfixe (voir « Pour une application » plus bas).
+
+### 0015 : « quizz » avec deux z (écrit le 14/12, T333 ; pas relu, pas collé)
+
+**Ce que ça change à l'écran**, pour l'enseignant (décision du 7/12 : « Quizz avec deux z partout » ; « QCM reste QCM ») : le site écrit déjà « quizz » et « cours-quizz » ; seuls les textes que la base sert aux élèves écrivaient encore « cours-quiz ». `0015` en change **32**, dans **4 tables** du catalogue, et rien d'autre :
+- **3 descriptions d'objets d'avatar** (`commun.elements`) : le chapeau-pion, le dé de la Flottille, la flamme apprivoisée (« Se gagne avec un haut fait : Suis ton premier cours-quizz jusqu’au bout, en classe. »…) : la boutique de la planque ;
+- **3 descriptions de hauts faits de QuizzNSI** (`commun.hauts_faits`) : Jusqu’au bout, Tour du plateau, Rebond : les hauts faits de la planque et de la page de la classe ;
+- **1 ligne du barème** (`commun.baremes`, `quizz_nsi` / `cours_quiz_suivi`) : « Cours-quizz suivi jusqu'au bout » ;
+- **25 noms d'activités reconnues** (`commun.activites`, `quizz_nsi`) : « Cours-quizz : Graphes »… : le journal des crédits de l'élève (sa planque) et le journal de la classe.
+
+**Ce qui ne change pas :** aucune clé (`quiz:graphes`, `cours_quiz_suivi`, `jusqu-au-bout`, `quizz_nsi`…), aucune table, colonne, fonction ni droit ; les commentaires techniques des tables (que les élèves ne voient pas) gardent « cours-quiz ». **Aucun effacement, aucune donnée d'élève** lue, écrite ou nouvelle : un gain déjà inscrit pointe vers l'activité par sa clé, et affiche le nouveau nom. Risque accepté, inchangé : l'espace enseignant·e reste ouvert tel quel (24/11).
+
+**Comment :** chaque texte est changé **par sa clé, et seulement s'il est exactement le texte attendu** (une table de travail de 32 lignes « avant → après », effacée à la fin de la transaction ; aucun remplacement sur toute une table). Avant toute modification, le fichier s'arrête si une ligne manque ou si un texte n'est pas celui attendu (il nomme la ligne), si la migration est déjà là (« déjà là »), ou si le rôle n'est pas `postgres`. Le contrôle final annule tout si les 32 textes ne sont pas à deux z, ou si un texte affiché du catalogue garde « quiz » à un z.
+
+**L'inventaire** (14/12, T333) : les fichiers SQL du dépôt (`0007`, `0010`, `0014`) et la base réelle (lecture du catalogue seulement : éléments, hauts faits, barèmes, activités, emplacements, applications, et le corps des fonctions) donnent les mêmes 32 textes. Aucune fonction ne contient « quiz » à un z ; aucun autre texte affiché n'en contient.
+
+**`0010` et `schema.sql` :** `0010-catalogue.sql` **n'est pas réécrit** : c'est le fichier collé le 8/12, octet pour octet (empreinte plus haut). `schema.sql`, le script complet, change dans le même commit : `scripts/supabase_schema.py` y ajoute la partie I (le texte de `0015`, tel quel, après `0010` et `0014`).
+
+**Retour en arrière :** `0015-quizz-deux-z-inverse.sql` remet les 32 textes à un z, par leur clé, seulement s'ils sont exactement ceux que `0015` a mis ; il s'arrête sans rien modifier si `0015` n'est pas là. À passer avant les inverses de `0014` et de `0010`.
+
+**Vérification (en lecture) :** `0015-quizz-deux-z-verification.sql`, 8 contrôles : les textes à deux z (3/3/1/25), 0 texte affiché à un z, les clés gardées (25 activités `quiz:…`, le barème à 15, les 3 hauts faits, les 3 objets), le catalogue sans perte (148 éléments, 33 hauts faits, 9 barèmes, 134 activités : les comptes du 14/12, qu'une migration qui ajoute au catalogue changera), RLS partout. Lancée sur la base réelle le 14/12 (avant le collage, en lecture) : « ÉCART » pour les deux premiers (0/0/0/0 et 32), « ok » pour les six autres, comme attendu.
+
+**Après le collage, ce qui devient vrai :** les conditions des trois objets de QuizzNSI dans `assets/equipage.js` (« cours-quizz ») et la note « conditions alignées sur 0010 » de `assets/equipage.js` et de `charte/applis.md` redeviennent exactes (elles le sont pour le texte dès le collage ; la mention « 0010 » est à compléter par « et 0015 », par le Designer). Avant le collage, la planque montre « cours-quiz » dans la boutique et les hauts faits, et le moteur « cours-quizz » : c'est l'écart que `0015` comble.
+
+**Essai local** (14/12, PostgreSQL 16, `scripts/tests/test_supabase_0015.py`, données inventées) : base construite comme la réelle (socle, Calendrier, `0007`, `0008`, `0010`, `0014`) ; son empreinte du schéma `commun` (`scripts/supabase_empreinte_commun.sql`, plus le détail des activités) est **identique à celle de la base réelle**, genre par genre, sauf les droits des fonctions (`service_role`, attendu). Puis : refus sans rien modifier par un autre rôle, si un texte a changé, si une ligne manque ; `0015` passe : seules les données de 4 tables changent, 8 « ok » sur 8 ; un compte inventé voit « Cours-quizz : Graphes » dans le journal de ses crédits ; **une seconde application s'arrête (« déjà là ») sans rien modifier** ; l'inverse rend exactement l'empreinte de départ, et relancé s'arrête ; `0015` se recolle ; `schema.sql` dans une base neuve donne la même empreinte qu'après `0015`.
+
+| Fichier (14/12, à relire) | sha256 |
+|---|---|
+| `0015-quizz-deux-z.sql` | `ff2e44caa9f546061aded0ce23cb5974abaf484d609a3b3f7179436be1db71a2` |
+| `0015-quizz-deux-z-verification.sql` | `818cc59ade5636591c90ded94d2d95520a41adc01989a088c08bd75d9e2a09f9` |
+| `0015-quizz-deux-z-inverse.sql` | `def0f47063150df9ee59321a10caf20f5b3274a4342aa093f729b438080f3334` |
 
 ### 0014 : le haut à gagner (proposé le 1/12, T217 ; collé le 8/12)
 
@@ -369,6 +401,7 @@ from unnest(array['snt_nuage', 'alien_join_class', 'gb_connexion' /* … la list
   - `python3 scripts/supabase_schema.py --verifier` dit s'il est à jour ;
   - il change dans le même commit que les migrations.
 - **`0010` et `0014` y sont depuis T276** (parties G et H), texte recopié tel quel à partir de leur garde-fou (ni l'un ni l'autre n'a de contrôle du projet de l'enseignant). Essai : `schema.sql` dans une base neuve donne la même empreinte du schéma `commun` que les migrations, et que la base réelle (hors `service_role`) ; relancé, il s'arrête au garde-fou de E sans rien modifier.
+- **`0015` y est depuis T333** (partie I), texte recopié tel quel à partir de son garde-fou ; `0010` reste le fichier collé. Essai : `schema.sql` dans une base neuve donne la même empreinte que les migrations jusqu'à `0015`.
 
 ## Pour une application : se servir du compteur
 

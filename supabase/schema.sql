@@ -16,7 +16,9 @@ begin;
 --      (migration 0008) ;
 --   G. le catalogue : objets d'avatar, hauts faits, récompenses, activités
 --      reconnues, « Offrir un trophée », classes archivées (migration 0010) ;
---   H. le haut à gagner : le tee-shirt noir à tête de mort (migration 0014).
+--   H. le haut à gagner : le tee-shirt noir à tête de mort (migration 0014) ;
+--   I. « quizz » avec deux z dans les textes affichés du catalogue
+--      (migration 0015).
 --  La migration 0002 n'y est pas : elle corrige les droits d'objets qui
 --  existaient déjà dans le projet de l'enseignant.
 --
@@ -26,7 +28,7 @@ begin;
 --  dans une seule transaction, et le sel n'est jamais tiré deux fois.
 --
 --  NE PAS MODIFIER À LA MAIN : ce fichier est fabriqué à partir de 0001,
---  0003, 0005, 0009, 0007, 0008, 0010 et 0014 par scripts/supabase_schema.py (même texte, sans le
+--  0003, 0005, 0009, 0007, 0008, 0010, 0014 et 0015 par scripts/supabase_schema.py (même texte, sans le
 --  contrôle du projet de l'enseignant). Il change dans le même commit qu'eux
 --  (règle M2).
 --  Détails : LISEZMOI.md.
@@ -3128,6 +3130,194 @@ begin
   if exists (select 1 from commun.comptes c where c.avatar ->> 'haut' = 'tshirt_tete_de_mort'
                and not exists (select 1 from commun.elements_debloques d where d.compte_id = c.id and d.element_id = 'haut:tshirt_tete_de_mort')) then
     raise exception 'Contrôle final : un compte porte encore le haut sans l''avoir. Tout est annulé.';
+  end if;
+end $$;
+
+-- =============================================================================
+-- I. « Quizz » avec deux z dans les textes affichés (migration 0015)
+-- =============================================================================
+do $$
+begin
+  if current_user <> 'postgres' then
+    raise exception 'À lancer en postgres, pas en % : arrêt, rien n''a été modifié.', current_user;
+  end if;
+  if to_regclass('commun.activites') is null or not exists (select 1 from commun.elements where id = 'tete:bandana') then
+    raise exception 'Le catalogue (0010) manque : arrêt, rien n''a été modifié.';
+  end if;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- I1. Les 32 textes : la table, la clé, le texte avant, le texte après
+-- -----------------------------------------------------------------------------
+-- Une table de travail, effacée à la fin de la transaction.
+create temporary table textes_0015 (
+  texte  text not null check (texte in ('elements.description', 'hauts_faits.description', 'baremes.nom', 'activites.nom')),
+  cle1   text not null,
+  cle2   text not null,
+  avant  text not null,
+  apres  text not null,
+  primary key (texte, cle1, cle2)
+) on commit drop;
+
+insert into textes_0015 (texte, cle1, cle2, avant, apres) values
+  ('elements.description', 'autour:flamme_apprivoisee', '',
+   'Se gagne avec un haut fait : Trouve la bonne réponse juste après une erreur, pendant un cours-quiz en classe.',
+   'Se gagne avec un haut fait : Trouve la bonne réponse juste après une erreur, pendant un cours-quizz en classe.'),
+  ('elements.description', 'main:de_flottille', '',
+   'Se gagne avec un haut fait : Suis ton premier cours-quiz jusqu’au bout, en classe.',
+   'Se gagne avec un haut fait : Suis ton premier cours-quizz jusqu’au bout, en classe.'),
+  ('elements.description', 'tete:chapeau_pion', '',
+   'Se gagne avec un haut fait : Suis en classe des cours-quiz de trois thèmes différents du programme.',
+   'Se gagne avec un haut fait : Suis en classe des cours-quizz de trois thèmes différents du programme.'),
+  ('hauts_faits.description', 'quizz_nsi', 'jusqu-au-bout',
+   'Suis ton premier cours-quiz jusqu’au bout, en classe.',
+   'Suis ton premier cours-quizz jusqu’au bout, en classe.'),
+  ('hauts_faits.description', 'quizz_nsi', 'rebond',
+   'Trouve la bonne réponse juste après une erreur, pendant un cours-quiz en classe.',
+   'Trouve la bonne réponse juste après une erreur, pendant un cours-quizz en classe.'),
+  ('hauts_faits.description', 'quizz_nsi', 'tour-du-plateau',
+   'Suis en classe des cours-quiz de trois thèmes différents du programme.',
+   'Suis en classe des cours-quizz de trois thèmes différents du programme.'),
+  ('baremes.nom', 'quizz_nsi', 'cours_quiz_suivi',
+   'Cours-quiz suivi jusqu''au bout',
+   'Cours-quizz suivi jusqu''au bout'),
+  ('activites.nom', 'quizz_nsi', 'quiz:abr',
+   'Cours-quiz : Arbres binaires de recherche',
+   'Cours-quizz : Arbres binaires de recherche'),
+  ('activites.nom', 'quizz_nsi', 'quiz:arbres-binaires',
+   'Cours-quiz : Arbres binaires',
+   'Cours-quizz : Arbres binaires'),
+  ('activites.nom', 'quizz_nsi', 'quiz:binaire',
+   'Cours-quiz : Binaire et hexadécimal',
+   'Cours-quizz : Binaire et hexadécimal'),
+  ('activites.nom', 'quizz_nsi', 'quiz:chaines',
+   'Cours-quiz : Chaînes de caractères',
+   'Cours-quizz : Chaînes de caractères'),
+  ('activites.nom', 'quizz_nsi', 'quiz:conditions-boucles',
+   'Cours-quiz : Conditions et boucles',
+   'Cours-quizz : Conditions et boucles'),
+  ('activites.nom', 'quizz_nsi', 'quiz:dichotomie',
+   'Cours-quiz : Recherche dichotomique',
+   'Cours-quizz : Recherche dichotomique'),
+  ('activites.nom', 'quizz_nsi', 'quiz:dictionnaires',
+   'Cours-quiz : Dictionnaires',
+   'Cours-quizz : Dictionnaires'),
+  ('activites.nom', 'quizz_nsi', 'quiz:fonctions',
+   'Cours-quiz : Fonctions',
+   'Cours-quizz : Fonctions'),
+  ('activites.nom', 'quizz_nsi', 'quiz:gloutons',
+   'Cours-quiz : Algorithmes gloutons',
+   'Cours-quizz : Algorithmes gloutons'),
+  ('activites.nom', 'quizz_nsi', 'quiz:graphes',
+   'Cours-quiz : Graphes',
+   'Cours-quizz : Graphes'),
+  ('activites.nom', 'quizz_nsi', 'quiz:listes',
+   'Cours-quiz : Tableaux (listes)',
+   'Cours-quizz : Tableaux (listes)'),
+  ('activites.nom', 'quizz_nsi', 'quiz:parcours-tableau',
+   'Cours-quiz : Parcours d’un tableau',
+   'Cours-quizz : Parcours d’un tableau'),
+  ('activites.nom', 'quizz_nsi', 'quiz:piles-files',
+   'Cours-quiz : Piles et files',
+   'Cours-quizz : Piles et files'),
+  ('activites.nom', 'quizz_nsi', 'quiz:poo',
+   'Cours-quiz : Programmation objet',
+   'Cours-quizz : Programmation objet'),
+  ('activites.nom', 'quizz_nsi', 'quiz:processus',
+   'Cours-quiz : Processus et ordonnancement',
+   'Cours-quizz : Processus et ordonnancement'),
+  ('activites.nom', 'quizz_nsi', 'quiz:recursivite',
+   'Cours-quiz : Récursivité',
+   'Cours-quizz : Récursivité'),
+  ('activites.nom', 'quizz_nsi', 'quiz:revision-conditions-boucles',
+   'Cours-quiz : Séance de révision : conditions, boucles, fonctions',
+   'Cours-quizz : Séance de révision : conditions, boucles, fonctions'),
+  ('activites.nom', 'quizz_nsi', 'quiz:revision-piles-files',
+   'Cours-quiz : Piles et files',
+   'Cours-quizz : Piles et files'),
+  ('activites.nom', 'quizz_nsi', 'quiz:revision-poo-piles-files',
+   'Cours-quiz : POO, piles, files et rappels',
+   'Cours-quizz : POO, piles, files et rappels'),
+  ('activites.nom', 'quizz_nsi', 'quiz:routage',
+   'Cours-quiz : Routage : RIP et OSPF',
+   'Cours-quizz : Routage : RIP et OSPF'),
+  ('activites.nom', 'quizz_nsi', 'quiz:sql',
+   'Cours-quiz : Bases de données et SQL',
+   'Cours-quizz : Bases de données et SQL'),
+  ('activites.nom', 'quizz_nsi', 'quiz:tri-fusion',
+   'Cours-quiz : Tri fusion',
+   'Cours-quizz : Tri fusion'),
+  ('activites.nom', 'quizz_nsi', 'quiz:tris',
+   'Cours-quiz : Tris par sélection et insertion',
+   'Cours-quizz : Tris par sélection et insertion'),
+  ('activites.nom', 'quizz_nsi', 'quiz:tuples',
+   'Cours-quiz : P-uplets (tuples)',
+   'Cours-quizz : P-uplets (tuples)'),
+  ('activites.nom', 'quizz_nsi', 'quiz:variables',
+   'Cours-quiz : Variables et opérateurs',
+   'Cours-quizz : Variables et opérateurs');
+
+-- -----------------------------------------------------------------------------
+-- I2. Garde-fou : chaque ligne est là, avec exactement le texte attendu
+-- -----------------------------------------------------------------------------
+do $$
+declare n_attendu integer; n_autre integer; ecart text;
+begin
+  if (select count(*) from textes_0015) <> 32 then
+    raise exception 'La liste des textes n''a pas 32 lignes : arrêt, rien n''a été modifié.';
+  end if;
+  select count(*) filter (where x.courant = x.avant), count(*) filter (where x.courant = x.apres),
+         min(case when x.courant is distinct from x.avant then x.texte || ' ' || x.cle1 || ' ' || x.cle2 end)
+    into n_attendu, n_autre, ecart
+    from (select t.*, case t.texte
+             when 'elements.description' then (select e.description from commun.elements e where e.id = t.cle1)
+             when 'hauts_faits.description' then (select h.description from commun.hauts_faits h where h.application = t.cle1 and h.id = t.cle2)
+             when 'baremes.nom' then (select b.nom from commun.baremes b where b.application = t.cle1 and b.evenement = t.cle2)
+             when 'activites.nom' then (select a.nom from commun.activites a where a.application = t.cle1 and a.cle = t.cle2)
+           end as courant
+            from textes_0015 t) x;
+  if n_autre = 32 then
+    raise exception 'La migration 0015 (quizz avec deux z) est déjà là : arrêt, rien n''a été modifié.';
+  end if;
+  if n_attendu <> 32 then
+    raise exception 'Une ligne manque ou un texte n''est pas celui attendu (%) : arrêt, rien n''a été modifié.', ecart;
+  end if;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- I3. Les textes, un par un, par leur clé (seulement s'ils sont exactement ceux attendus)
+-- -----------------------------------------------------------------------------
+update commun.elements e set description = t.apres from textes_0015 t
+ where t.texte = 'elements.description' and e.id = t.cle1 and e.description = t.avant;
+update commun.hauts_faits h set description = t.apres from textes_0015 t
+ where t.texte = 'hauts_faits.description' and h.application = t.cle1 and h.id = t.cle2 and h.description = t.avant;
+update commun.baremes b set nom = t.apres from textes_0015 t
+ where t.texte = 'baremes.nom' and b.application = t.cle1 and b.evenement = t.cle2 and b.nom = t.avant;
+update commun.activites a set nom = t.apres from textes_0015 t
+ where t.texte = 'activites.nom' and a.application = t.cle1 and a.cle = t.cle2 and a.nom = t.avant;
+
+-- -----------------------------------------------------------------------------
+-- I4. Contrôle final : au moindre écart, arrêt (rien n'est appliqué)
+-- -----------------------------------------------------------------------------
+do $$
+declare n_fait integer; n_reste integer;
+begin
+  select count(*) filter (where x.courant = x.apres) into n_fait
+    from (select t.*, case t.texte
+             when 'elements.description' then (select e.description from commun.elements e where e.id = t.cle1)
+             when 'hauts_faits.description' then (select h.description from commun.hauts_faits h where h.application = t.cle1 and h.id = t.cle2)
+             when 'baremes.nom' then (select b.nom from commun.baremes b where b.application = t.cle1 and b.evenement = t.cle2)
+             when 'activites.nom' then (select a.nom from commun.activites a where a.application = t.cle1 and a.cle = t.cle2)
+           end as courant
+            from textes_0015 t) x;
+  n_reste := (select count(*) from commun.elements where nom ~* 'quiz(?!z)' or description ~* 'quiz(?!z)')
+          + (select count(*) from commun.hauts_faits where nom ~* 'quiz(?!z)' or description ~* 'quiz(?!z)' or coalesce(indice, '') ~* 'quiz(?!z)')
+          + (select count(*) from commun.baremes where nom ~* 'quiz(?!z)')
+          + (select count(*) from commun.activites where nom ~* 'quiz(?!z)')
+          + (select count(*) from commun.emplacements where nom ~* 'quiz(?!z)')
+          + (select count(*) from commun.applications where nom ~* 'quiz(?!z)');
+  if n_fait <> 32 or n_reste <> 0 then
+    raise exception 'Contrôle final : % texte(s) sur 32 à deux z, % texte(s) encore à un z. Tout est annulé.', n_fait, n_reste;
   end if;
 end $$;
 
