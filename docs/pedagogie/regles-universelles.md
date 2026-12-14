@@ -4,7 +4,7 @@
 
 Ces règles viennent des décisions de l'auteur, Babash - NSI Tani Malandi, et de ses conditions de classe à Mayotte ([la philosophie pédagogique](philosophie-pedagogique.md) les explique). Elles s'appliquent à ses créations. Une ressource externe ne se modifie pas : sa fiche, dans la bibliothèque, signale seulement ce qui lui manque.
 
-Les règles propres à un type (TD, quiz, application de jeu…) sont dans [le document de ce type](types-de-ressources.md).
+Les règles propres à un type (TD, quizz, application de jeu…) sont dans [le document de ce type](types-de-ressources.md).
 
 ## En bref
 
@@ -23,13 +23,13 @@ Les règles propres à un type (TD, quiz, application de jeu…) sont dans [le d
 
 - **La règle.** Toute activité de type exercice existe en ligne, utilisable sur téléphone, et sur papier A4.
 - **La raison.** La plupart des élèves n'ont pas d'ordinateur chez eux, mais ont un téléphone. En classe, il y a parfois un ordinateur pour deux. Le papier marche toujours.
-- **Un exemple.** Le cours-quiz [« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files) se joue sur les téléphones en classe, se révise seul·e en ligne, et ses questions s'impriment, avec leur corrigé.
+- **Un exemple.** Le cours-quizz [« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files) se joue sur les téléphones en classe, se révise seul·e en ligne, et ses questions s'impriment, avec leur corrigé.
 
 ### 1.2 Lisible : des contrastes forts
 
 - **La règle.** Des documents clairs, avec des contrastes forts : 7:1 au moins pour le texte courant et pour chaque couleur de code, sur tous les fonds (décision de l'enseignant du 20 novembre 2026), 4,5:1 pour le petit texte, 3:1 pour les traits utiles.
 - **La raison.** Le même document est lu sur une photocopie, projeté au tableau ou affiché sur un écran peu contrasté. Il doit rester lisible dans les trois cas.
-- **Un exemple.** Dans un quiz, le code est coloré, mais chaque couleur doit rester lisible sur un écran peu contrasté : c'est une des vérifications avant la livraison ([le quiz Pronote](types/quiz.md)).
+- **Un exemple.** Dans un quizz, le code est coloré, mais chaque couleur doit rester lisible sur un écran peu contrasté : c'est une des vérifications avant la livraison ([le quizz Pronote](types/quiz.md)).
 
 ### 1.3 Jamais la couleur seule
 
@@ -93,7 +93,7 @@ Les règles propres à un type (TD, quiz, application de jeu…) sont dans [le d
 
 - **La règle.** Une notion s'ancre dans le quotidien réel des élèves, quand c'est naturel, avec des exemples qui varient, et aussi des exemples d'ailleurs. Aucun regard exotique sur l'île. Aucun mot n'est interdit : ce qu'on évite, c'est que les exemples d'une ressource ou d'une série ramènent toujours Mayotte aux mêmes images (ylang-ylang, banane, coco, lagon de carte postale). Une banane ou une noix de coco dans un exercice parmi d'autres ne pose aucun problème (précision de l'auteur du 21 novembre 2026).
 - **La raison.** On comprend mieux ce qu'on a déjà vu. Et les élèves n'ont pas à se reconnaître dans une carte postale.
-- **Un exemple.** Dans le cours-quiz « Piles et files », la pile est la boîte de chips en tube, et la file est la queue au doukabé ou le bouchon jusqu'à Mamoudzou. Le [voyageur de commerce à Mayotte](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=voyageur-de-commerce-mayotte) fait chercher un circuit entre les villages de l'île.
+- **Un exemple.** Dans le cours-quizz « Piles et files », la pile est la boîte de chips en tube, et la file est la queue au doukabé ou le bouchon jusqu'à Mamoudzou. Le [voyageur de commerce à Mayotte](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=voyageur-de-commerce-mayotte) fait chercher un circuit entre les villages de l'île.
 
 ### 2.6 La culture informatique, par petites touches
 

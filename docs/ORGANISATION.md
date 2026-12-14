@@ -10,9 +10,10 @@ CONTRIBUTING.md             les règles du travail sur GitHub
 docs/                       la documentation : ce fichier et les autres (sommaire : docs/README.md)
   pedagogie/                la pédagogie : philosophie, règles universelles, types de ressources
 LICENSE                     la licence MIT du code
-CLAUDE.md                   les règles communes de l'équipe d'agents
+CLAUDE.md                   le socle commun de l'équipe d'agents
 .claude/agents/             la fiche de chaque rôle (dont celle du ou de la Critique, depuis le 25/11/2026)
-.claude/consignes/          l'exigence de qualité de l'enseignant (25/11/2026), à lire avant toute production
+.claude/consignes/          les règles par domaine : un résumé d'une page chacun (depuis le 14/12/2026)
+  detail/                   le détail de chaque domaine, à lire seulement si c'est nécessaire
 index.html                  l'accueil (ne pas toucher)
 reglages.js                 titre du site, liste des rubriques, textes du pied de page
 snt/

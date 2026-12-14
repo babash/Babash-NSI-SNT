@@ -188,7 +188,7 @@ participé est créditée à son site d'origine, sans « reprise » : CyberCase 
 Les fiches de révision de l'enseignant ont un seul libellé de crédit, « Fiches de révision NSI
 (dépôt fiches-nsi) » (décision de l'enseignant du 1er décembre 2026) : les 22 fiches de la
 collection le portent et, depuis le 7 décembre 2026, les 25 fiches qui s'appuient sur l'une d'elles
-(cours-quiz et quiz de révision de QuizzNSI, contrôles de notions, annales par notion) la citent
+(cours-quizz et quizz de révision de QuizzNSI, contrôles de notions, annales par notion) la citent
 sous ce nom. « FichesNSI », l'ancien nom de la collection, reste un mot-clé de la fiche « Les
 variables et les opérateurs en Python » : la recherche de ce mot la trouve encore.
 
@@ -198,7 +198,7 @@ leur rôle : travaillées (`travaillees`) ou prérequises (`prerequises`). Les n
 réunissent ce que la ressource fait apprendre et ce qu'elle évalue (les propriétés `teaches` et
 `assesses` que schema.org a reprises de LRMI pour les ressources pédagogiques) ; les prérequises
 correspondent à `competencyRequired`. Qu'une ressource évalue se lit à son type pédagogique
-(évaluation, quiz) et à ses usages (auto-correctif) : séparer les notions enseignées et les
+(évaluation, quizz) et à ses usages (auto-correctif) : séparer les notions enseignées et les
 notions évaluées était, pour l'enseignant, une mauvaise nomenclature (décision du 13 novembre
 2026). Le thésaurus suit le modèle de SKOS (W3C) et de la norme ISO 25964 : 177 notions en
 12 domaines, de la plus large à la plus précise (programmation › structures de contrôle ›

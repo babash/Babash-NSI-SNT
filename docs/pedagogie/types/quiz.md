@@ -1,8 +1,8 @@
-# Le quiz Pronote
+# Le quizz Pronote
 
 *Des questions à choix unique, avec une explication pour chaque réponse. Retour aux [types de ressources](../types-de-ressources.md).*
 
-**En bref.** Un quiz est un QCM court, importé dans Pronote, pour installer des automatismes ou faire un diagnostic. Sa force est dans ses mauvaises réponses : chacune vient d'une erreur typique des élèves, et chacune a son explication. Ces règles viennent du « Générateur de Quizz Pronote » de l'auteur (sa règle 22).
+**En bref.** Un quizz est un QCM court, importé dans Pronote, pour installer des automatismes ou faire un diagnostic. Sa force est dans ses mauvaises réponses : chacune vient d'une erreur typique des élèves, et chacune a son explication. Ces règles viennent du « Générateur de Quizz Pronote » de l'auteur (sa règle 22).
 
 ## À quoi ça sert
 
@@ -12,8 +12,8 @@
 
 ## Comment s'en servir en classe
 
-1. **Importe le fichier dans Pronote** : le quiz est au format XML Moodle, celui que Pronote lit. Dans le client Pronote : clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML ». Le mode d'emploi complet est dans [qcm/LISEZMOI.md](../../../qcm/LISEZMOI.md).
-2. **En rituel de début de séance.** En SNT, l'auteur commence par un quiz noté d'une vingtaine de minutes ; en NSI, le quiz ouvre le temps de lancement.
+1. **Importe le fichier dans Pronote** : le quizz est au format XML Moodle, celui que Pronote lit. Dans le client Pronote : clic droit dans la liste des QCM, « Importer des QCM », « Depuis des fichiers XML ». Le mode d'emploi complet est dans [qcm/LISEZMOI.md](../../../qcm/LISEZMOI.md).
+2. **En rituel de début de séance.** En SNT, l'auteur commence par un quizz noté d'une vingtaine de minutes ; en NSI, le quizz ouvre le temps de lancement.
 3. **À la maison**, en entraînement : c'est un des engagements que l'élève peut choisir en fin de séance.
 4. **Reviens sur les erreurs les plus choisies** : elles disent ce qu'il faut reprendre.
 
@@ -21,7 +21,7 @@
 
 ### Avant d'écrire : la note de cadrage
 
-Une note de cadrage décrit le quiz : ses objectifs d'apprentissage, son découpage (nombre, type et nom des questions), son périmètre technique, ses contextes locaux. **L'enseignant la valide avant toute génération.** Elle reste la référence du quiz ; un changement notable se valide de nouveau.
+Une note de cadrage décrit le quizz : ses objectifs d'apprentissage, son découpage (nombre, type et nom des questions), son périmètre technique, ses contextes locaux. **L'enseignant la valide avant toute génération.** Elle reste la référence du quizz ; un changement notable se valide de nouveau.
 
 ### Les questions
 
@@ -52,17 +52,17 @@ Une note de cadrage décrit le quiz : ses objectifs d'apprentissage, son découp
 
 - Le **format XML Moodle** de Pronote, avec **toutes les balises obligatoires** de chaque type de question. Leur oubli est la première cause d'échec à l'import.
 - Les **caractères spéciaux** sont gérés.
-- Le **code est coloré**, de la même façon dans tout le quiz, et reste lisible sur un écran peu contrasté.
+- Le **code est coloré**, de la même façon dans tout le quizz, et reste lisible sur un écran peu contrasté.
 - **Seulement des formes que Pronote accepte** : celles de ses propres exports, et celles que les essais de l'auteur ont vues passer le 8 décembre 2026 (des arbres en SVG dans l'énoncé ou à la place des options, des retours par valeur fausse et par choix de liste ; le QCM des arbres entier s'importe). Un dessin dans un retour fait échouer l'import, et une seule forme refusée peut faire disparaître tout le QCM, sans message. Le tableau à jour est dans [qcm/LISEZMOI.md](../../../qcm/LISEZMOI.md), à « Ce qui passe dans Pronote ».
 
 ### Avant de livrer, et après
 
 - **Tout est vérifié** : chaque question, chaque option, chaque extrait de code est exécuté.
-- **Réviser un quiz existant ne touche que la forme** (la clarté, la typographie, les feedbacks, la conformité du fichier), **jamais le fond** : ce qui est demandé, la bonne réponse, les mauvaises réponses, le barème.
+- **Réviser un quizz existant ne touche que la forme** (la clarté, la typographie, les feedbacks, la conformité du fichier), **jamais le fond** : ce qui est demandé, la bonne réponse, les mauvaises réponses, le barème.
 
 ## Un exemple du site
 
-Dix-sept QCM Pronote sont publiés (dossier `qcm/`) ; chacun a sa fiche dans la bibliothèque, avec l'aperçu élève, le corrigé enseignant·e et le fichier à importer. Le plus complet est le **[QCM de révision des arbres](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision)** (terminale, 8 décembre 2026) : des arbres dessinés, six façons de répondre, un retour par option et par valeur fausse typique (sauf l'association, dont les retours ne sont pas essayés à ce jour), un texte d'ouverture, et un corrigé qui donne l'erreur visée par chaque distracteur des choix uniques et par chaque dessin. Les cours-quiz de QuizzNSI, comme **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)**, montrent les mêmes règles en classe : chaque question a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option.
+Dix-sept QCM Pronote sont publiés (dossier `qcm/`) ; chacun a sa fiche dans la bibliothèque, avec l'aperçu élève, le corrigé enseignant·e et le fichier à importer. Le plus complet est le **[QCM de révision des arbres](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsit-arbres-revision)** (terminale, 8 décembre 2026) : des arbres dessinés, six façons de répondre, un retour par option et par valeur fausse typique (sauf l'association, dont les retours ne sont pas essayés à ce jour), un texte d'ouverture, et un corrigé qui donne l'erreur visée par chaque distracteur des choix uniques et par chaque dessin. Les cours-quizz de QuizzNSI, comme **[« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)**, montrent les mêmes règles en classe : chaque question a son objectif, quatre options tirées d'erreurs fréquentes, et un feedback par option.
 
 ## Où on en est
 
