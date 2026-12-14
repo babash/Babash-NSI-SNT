@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte du Calendrier : maquette</title>
-<meta name="description" content="Maquette T300 (v2) : la carte du Calendrier des vacances, où l'avatar rallume les balises de la Flottille ; les embranchements des calendriers à plusieurs thèmes. Données inventées ; rien n'est branché.">
+<meta name="description" content="Maquette T300 (v2, T401) : la carte du Calendrier des vacances, où l'avatar rallume les balises de la Flottille ; les embranchements des calendriers à plusieurs thèmes. Données inventées ; rien n'est branché.">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/signal-commun.css">
+<link rel="stylesheet" href="../../../assets/carte-calendrier.css">
 <style>
 /* ─────────────────────────────────────────────
    Maquette T300, v2 (Designer) : la carte du Calendrier des vacances.
@@ -32,7 +33,7 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
 .nu .maquette { display: none; }
 
 /* ── la page ── */
-.page { max-width: 76rem; margin: 0 auto; padding: 10px 16px 96px; }
+.page { max-width: 76rem; margin: 0 auto; padding: 10px 16px 0; }
 .haut { display: flex; align-items: center; gap: 8px; padding: 6px 0 10px; border-bottom: var(--td-trait-ep) solid var(--td-encre); box-shadow: 0 3px 0 var(--td-neon-2); margin-bottom: 10px; }
 .haut .titre { flex: 1; min-width: 0; }
 .haut h1 { font-size: 1.4rem; text-transform: uppercase; }
@@ -41,105 +42,7 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
 .icone svg { width: 20px; height: 20px; }
 @media (max-width: 420px) { .haut h1 { font-size: 1.2rem; } }
 
-.mise { display: grid; gap: 14px; }
-@media (min-width: 900px) { .mise { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; } .cote { position: sticky; top: 12px; } }
-
-/* la ligne de l'élève : qui, où, ce qu'on a fait (aucun total d'XP, aucun rang) */
-.moi { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; font-size: .95rem; margin-bottom: 8px; }
-.moi .doux { color: var(--td-encre-douce); }
-.recit { font-size: .95rem; border-left: 3px solid var(--td-encre); padding: 2px 0 2px 10px; margin: 0 0 10px; }
-
-/* ── la carte : dans sa boîte, qui défile seule (l'en-tête de la page reste à l'écran) ── */
-.carte-boite { position: relative; border: var(--td-trait-ep) solid var(--td-encre); border-radius: 2px; background: var(--td-panneau);
-  box-shadow: var(--td-ombre) var(--td-ombre) 0 var(--td-neon-1); }
-.carte-tete { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding: 4px 12px; border-bottom: 1px solid var(--td-trait); }
-.carte-tete h2 { font-size: 1.15rem; flex: 1; }
-.lien-bt { border: 0; background: none; color: var(--td-accent); text-decoration: underline; padding: 0; min-height: 44px; cursor: pointer; font-size: .95rem; }
-.carte-defile { position: relative; overflow: auto; max-height: min(60vh, 34rem); overscroll-behavior: contain; scroll-behavior: auto; }
-@media (min-width: 900px) { .carte-defile { max-height: calc(100vh - 150px); } }
-.carte-defile::before { /* la trame : des points fins, du décor */
-  content: ""; position: absolute; inset: 0; min-height: 100%; pointer-events: none; opacity: .5;
-  background: radial-gradient(circle, var(--td-trait) .7px, transparent .9px) 0 0 / 12px 12px; }
-.carte { position: relative; margin: 0; padding: 0; list-style: none; }
-.carte .route { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-.route .fait { fill: none; stroke: var(--td-encre); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.route .fait-neon { fill: none; stroke: var(--td-neon-2); stroke-width: 3.2; stroke-linecap: round; transform: translate(2.5px, 2.5px); }
-.route .reste { fill: none; stroke: var(--td-trait); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; }
-/* les branches des embranchements */
-.route .pris { fill: none; stroke: var(--td-encre); stroke-width: 3.6; stroke-linecap: round; }
-.route .pris-neon { fill: none; stroke: var(--td-neon-2); stroke-width: 3.6; stroke-linecap: round; transform: translate(2.5px, 2.5px); }
-.route .pris-attente { fill: none; stroke: var(--td-encre); stroke-width: 3.6; stroke-dasharray: 7 6; stroke-linecap: round; }
-.route .detour { fill: none; stroke: var(--td-encre); stroke-width: 1.4; }
-.route .laisse { fill: none; stroke: var(--td-trait); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
-
-/* une étape : un vrai bouton, dans l'ordre des jours (clavier et lecteur d'écran) */
-.etape { position: absolute; width: 0; height: 0; }
-.balise { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
-  background: var(--td-panneau); border: 2px solid var(--td-encre); color: var(--td-encre); font: 700 1.05rem/1 var(--td-texte); }
-.balise .n { position: relative; z-index: 1; }
-.balise svg.forme { position: absolute; inset: -10px; width: 68px; height: 68px; overflow: visible; pointer-events: none; }
-.etiq { position: absolute; left: 0; top: 36px; transform: translateX(-50%); width: max-content; max-width: 7.5rem; text-align: center; font-size: .84rem; line-height: 1.25; color: var(--td-encre-douce); pointer-events: none; }
-.etiq span, .etiq b { background: var(--td-panneau); padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.etiq b { display: inline-block; color: var(--td-encre); }
-/* rallumée : disque plein, rayons ; le néon n'est qu'une ombre */
-.allumee .balise, .balise.allumee { background: var(--td-encre); color: var(--td-fond); box-shadow: 3px 3px 0 var(--td-neon-1); }
-/* à faire : double trait ; aujourd'hui : en plus, l'anneau qui pulse */
-.ouverte .balise, .attente .balise, .balise.ouverte, .balise.attente { border: 5px double var(--td-encre); }
-.aujourdhui .balise { box-shadow: 0 0 0 3px var(--td-panneau), 0 0 0 5px var(--td-encre), 4px 4px 0 5px var(--td-neon-2); }
-.aujourdhui .balise::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--td-neon-2); animation: pulse 1.8s ease-out infinite; }
-@keyframes pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
-/* à rallumer : tirets et la flèche qui revient ; après : le sablier (au-delà des 3 cases ouvertes) */
-.rallumer .balise, .balise.rallumer { border: 2.5px dashed var(--td-encre); }
-.badge { position: absolute; right: -8px; top: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--td-panneau); border: 1.5px solid var(--td-encre); display: grid; place-items: center; color: var(--td-encre); }
-.badge svg { width: 14px; height: 14px; }
-/* à venir : pointillés, rien d'autre que le jour */
-.avenir .balise, .balise.avenir { border: 2px dotted var(--td-trait); color: var(--td-encre-douce); font-weight: 400; }
-.libre .balise, .balise.libre { border: 2px solid var(--td-encre); }
-/* départ et arrivée : des repères, pas des cases */
-.repere .balise { cursor: default; border-radius: 4px; transform: rotate(45deg); width: 34px; height: 34px; left: -17px; top: -17px; background: var(--td-panneau); }
-.repere .balise > * { transform: rotate(-45deg); }
-.repere.atteint .balise { background: var(--td-encre); color: var(--td-fond); }
-
-/* les tronçons : un paysage de Mayotte 2046, au trait */
-.troncon { position: absolute; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 12px; pointer-events: none; }
-.troncon.droite { flex-direction: row-reverse; text-align: right; }
-.troncon .paysage { flex: none; width: 112px; height: 56px; color: var(--td-encre); }
-.troncon h3 { font: 400 1rem/1.15 var(--td-titres); text-transform: uppercase; letter-spacing: .02em; }
-.troncon h3 span, .troncon h3 small { background: var(--td-panneau); padding: 0 3px; }
-.troncon h3 small { display: block; width: fit-content; font: 400 .84rem/1.3 var(--td-texte); text-transform: none; color: var(--td-encre-douce); letter-spacing: 0; margin-top: 2px; }
-.troncon.droite h3 small { margin-left: auto; }
-
-/* les embranchements : un carrefour par jour, une branche par thème, qui se rejoignent */
-.carrefour { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
-.carrefour .noeud { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--td-encre); transform: rotate(45deg); }
-.carrefour.vide .noeud { background: var(--td-panneau); border: 2px dotted var(--td-trait); }
-.carrefour .date { position: absolute; left: 4px; top: -11px; font-size: .84rem; line-height: 1.3; color: var(--td-encre-douce); }
-.carrefour .date span, .carrefour .date b { background: var(--td-panneau); padding: 0 3px; }
-.carrefour .date b { display: block; width: fit-content; color: var(--td-encre); }
-.branche { position: absolute; width: 0; height: 0; }
-.branche .balise { width: 44px; height: 44px; left: -22px; top: -22px; border-radius: 8px; font: 700 .95rem/1 var(--td-mono); }
-.branche .balise.allumee { box-shadow: 2px 2px 0 var(--td-neon-1); }
-.branche.du-jour .balise.ouverte { box-shadow: 3px 3px 0 var(--td-neon-2); }
-@media (min-width: 600px) { .branche .balise { width: 104px; left: -52px; font: 700 .9rem/1 var(--td-texte); } }
-
-/* l'avatar sur la carte (le vrai moteur, cadre entier : 56 px sur le téléphone, 112 px sur ordinateur) */
-.moi-carte { position: absolute; z-index: 4; pointer-events: none; }
-.moi-carte > span { display: block; }
-.gain { position: absolute; z-index: 5; font: 700 .95rem/1 var(--td-mono); padding: 3px 6px; background: var(--td-panneau); border: 1.5px solid var(--td-encre); box-shadow: 2px 2px 0 var(--td-neon-3); pointer-events: none;
-  animation: monte 2.4s ease-out forwards; }
-@keyframes monte { 0% { transform: translateY(6px); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateY(-26px); opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
-.eclat { position: absolute; z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 3px solid var(--td-neon-1); animation: eclat 1s ease-out forwards; pointer-events: none; }
-@keyframes eclat { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
-
-/* la vue en liste : le même contenu, en texte */
-.liste-vue { margin: 0; padding: 8px 12px 12px; list-style: none; }
-.liste-vue h3 { font: 400 1rem/1.2 var(--td-titres); text-transform: uppercase; margin: 12px 0 4px; }
-.liste-vue li.l { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
-.liste-vue .balise { position: relative; left: 0; top: 0; flex: none; }
-.liste-vue .jour-l { margin: 10px 0 4px; font-weight: 700; }
-.liste-vue ul { list-style: none; margin: 0; padding: 0 0 0 6px; }
-
-/* ── le côté : aujourd'hui, les gains, la classe ── */
+/* l'habillage de la page (dans le Calendrier réel : calendrier/calendrier.css, qui a déjà .btn, .jauge, .voile, .feuille…) */
 .bloc { position: relative; background: var(--td-panneau); border: var(--td-trait-ep) solid var(--td-encre); border-radius: 2px; padding: 12px; margin-bottom: 12px; box-shadow: var(--td-ombre) var(--td-ombre) 0 var(--td-neon-1); }
 .bloc h2 { font-size: 1.1rem; margin-bottom: 6px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 2px; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); color: var(--td-encre); font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -150,21 +53,6 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
 .jauge i { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--td-encre) 0 4px, var(--td-accent) 4px 8px); }
 .petit { font-size: .84rem; color: var(--td-encre-douce); }
 .message { padding: 8px 10px; border: 1px solid var(--td-trait); border-left: 5px solid var(--td-juste); background: var(--td-juste-fond); font-size: .95rem; margin-top: 8px; }
-.gains-ligne { display: flex; gap: 10px; align-items: center; }
-.gains-ligne .apercu { flex: none; width: 48px; height: 48px; border: 1px solid var(--td-trait); background: var(--td-panneau); display: grid; place-items: center; }
-.legende { margin: 0; padding: 0; list-style: none; font-size: .84rem; color: var(--td-encre-douce); display: grid; gap: 4px; }
-.legende li { display: flex; align-items: center; gap: 8px; }
-.legende svg { flex: none; width: 40px; height: 12px; }
-
-/* sur le téléphone : la case du jour reste sous le pouce */
-.barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--td-panneau); border-top: var(--td-trait-ep) solid var(--td-encre); box-shadow: 0 -3px 0 var(--td-neon-1);
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; }
-.barre-bas .quoi { flex: 1; min-width: 0; font-size: .9rem; line-height: 1.25; }
-.barre-bas .quoi b { display: block; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.barre-bas .btn { flex: none; }
-@media (min-width: 900px) { .barre-bas { display: none; } .page { padding-bottom: 24px; } }
-@media (max-width: 899px) { .cote .aujourd { display: none; } }
-
 /* la fenêtre d'une case (comme aujourd'hui dans le Calendrier) */
 .voile { position: fixed; inset: 0; z-index: 30; background: rgba(18, 16, 22, .45); display: grid; place-items: end center; }
 .feuille { width: 100%; max-width: 34rem; max-height: 92vh; overflow: auto; background: var(--td-panneau); border: var(--td-trait-ep) solid var(--td-encre); border-bottom: 0; padding: 16px; box-shadow: 0 -3px 0 var(--td-neon-2); }
@@ -172,16 +60,12 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
 .feuille h2 { font-size: 1.25rem; margin-bottom: 4px; }
 .niveau { display: flex; justify-content: space-between; width: 100%; text-align: left; min-height: 52px; padding: 8px 12px; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); border-radius: 2px; cursor: pointer; }
 .niveau small { display: block; color: var(--td-encre-douce); font-size: .84rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  .aujourdhui .balise::after, .gain, .eclat { animation: none !important; }
-  .gain, .eclat { display: none; }
-}
+/* la carte elle-même : assets/carte-calendrier.css (classes route-…) */
 </style>
 </head>
 <body>
 <div class="maquette" id="maquette">
-  <b>Maquette T300 v2 · données inventées</b>
+  <b>Maquette T300 v2 (T401) · données inventées</b>
   <label>Scène <select id="m-scene">
     <optgroup label="Noël : une case par jour (11 déc. au 11 janv.)">
       <option value="jour1">jour 1, l'arrivée</option>
@@ -200,8 +84,8 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   <label>Chemin gardé en base <select id="m-repli"><option value="">oui</option><option value="1">non (repli)</option></select></label>
   <label>Affichage <select id="m-theme"><option value="">Auto</option><option value="light">Clair</option><option value="dark">Obscur</option></select></label>
 </div>
-<main class="page" id="app"></main>
-<div class="barre-bas" id="barre-bas" hidden></div>
+<main class="page route-avec-barre" id="app"></main>
+<div class="route-barre" id="barre-bas" hidden></div>
 
 <!-- la trame des paysages (points fins), une fois pour toute la page -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -250,7 +134,7 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   var FOURCHES = ["choix", "chemin", "rattrape", "sans5"].indexOf(SCENE) >= 0;
   function scene() {
     // Noël à Mayotte : du vendredi 11 décembre au lundi 11 janvier, 32 jours (une case par jour)
-    var debut = FOURCHES ? "2027-02-20" : "2026-12-11", N = FOURCHES ? 16 : 32;
+    var debut = FOURCHES ? "2027-02-20" : "2026-12-11", N = FOURCHES ? 16 : Math.max(4, Math.min(35, +q.get("jours") || 32)); // ?jours= : de 4 à 35 cases (T401)
     var auj = { jour1: 1, mi: 15, valide: 15, fin: 35, sans: 15 }[SCENE] || (FOURCHES ? 7 : 15);
     var allumees = {};
     function de(a, b) { for (var i = a; i <= b; i++) allumees[i] = 3 - (i % 3); }
@@ -320,11 +204,11 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
     var html = '<header class="haut"><div class="titre"><h1>Calendrier des vacances</h1><small>' + esc((S.sansCompte ? "sans compte" : PSEUDO) + " · " + S.nom) + "</small></div>" +
       (S.sansCompte ? "" : '<button class="icone" aria-label="Mon code et mon compte"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>') +
       '<button class="icone" aria-label="Changer l\'affichage clair ou obscur"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></header>';
-    html += '<div class="mise"><div>' + ligneMoi() +
-      '<section class="carte-boite" aria-labelledby="t-carte"><div class="carte-tete"><h2 id="t-carte">Ta route</h2>' +
-      '<button class="lien-bt" id="retrouver">Me retrouver</button><button class="lien-bt" id="vue-bt" aria-pressed="' + enListe + '">' + (enListe ? "Voir la carte" : "Voir en liste") + "</button></div>" +
-      '<div class="carte-defile" id="defile">' + (enListe ? listeHTML() : '<ol class="carte" id="carte" data-eq-bord></ol>') + "</div></section></div>" +
-      '<aside class="cote">' + cote() + "</aside></div>";
+    html += '<div class="route-mise"><div>' + ligneMoi() +
+      '<section class="route-boite" aria-labelledby="t-carte"><div class="route-tete"><h2 id="t-carte">Ta route</h2>' +
+      '<button class="route-lien" id="retrouver">Me retrouver</button><button class="route-lien" id="vue-bt" aria-pressed="' + enListe + '">' + (enListe ? "Voir la carte" : "Voir en liste") + "</button></div>" +
+      '<div class="route-defile" id="defile">' + (enListe ? listeHTML() : '<ol class="route-carte" id="carte" data-eq-bord></ol>') + "</div></section></div>" +
+      '<aside class="route-cote">' + cote() + "</aside></div>";
     app.innerHTML = html;
     barreBas();
     if (!enListe) { if (S.mode === "alternance") carteA(); else carteFourches(); }
@@ -333,17 +217,18 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   }
 
   function ligneMoi() {
-    if (S.sansCompte) return '<p class="recit">Tu joues sans compte : l\'Esprit en capuche fait la route avec toi, mais rien n\'est gardé, ni ici ni en ligne. <a href="#">Entrer avec le code de ma planque</a></p>';
+    if (S.sansCompte) return '<p class="route-recit">Tu joues sans compte : l\'Esprit en capuche fait la route avec toi, mais rien n\'est gardé, ni ici ni en ligne. <a href="#">Entrer avec le code de ma planque</a></p>';
     var n = allumees.length, t = n === 0 ? "Aucune balise rallumée pour l'instant." : n + " balise" + (n > 1 ? "s rallumées" : " rallumée") + " · " + joursDiff + " jour" + (joursDiff > 1 ? "s différents" : " joué");
-    var recit = SCENE === "jour1" ? '<p class="recit">Les balises de la Flottille se sont éteintes pour les vacances. Chaque case réussie en rallume une sur ta route.</p>' : "";
-    return '<div class="moi"><b>' + esc(PSEUDO) + '</b><span class="doux">' + esc(t) + '</span><a class="petit" href="#">Mon avatar et ma planque</a></div>' + recit;
+    var recit = SCENE === "jour1" ? '<p class="route-recit">Les balises de la Flottille se sont éteintes pour les vacances. Chaque case réussie en rallume une sur ta route.</p>' : "";
+    return '<div class="route-eleve"><b>' + esc(PSEUDO) + '</b><span class="route-doux">' + esc(t) + '</span><a href="#">Mon avatar et ma planque</a></div>' + recit;
   }
 
   function cote() {
-    var h = '<section class="bloc aujourd" aria-labelledby="t-auj"><h2 id="t-auj">' + (fini ? "Les vacances sont finies" : "Aujourd'hui") + "</h2>" + texteAujourdhui() + "</section>";
+    var h = '<section class="bloc route-aujourd" aria-labelledby="t-auj"><h2 id="t-auj">' + (fini ? "Les vacances sont finies" : "Aujourd'hui") + "</h2>" + texteAujourdhui() + "</section>";
     if (SCENE === "valide" || SCENE === "rattrape") h += '<section class="bloc" id="gains-bloc" aria-live="polite" hidden></section>';
-    if (SCENE === "fin") h += '<section class="bloc"><h2>La route est faite</h2><p>Tu as rallumé 30 balises sur 32, en ' + joursDiff + ' jours différents.</p><p class="petit">Les 2 autres se rallument quand tu veux : les cases se rejouent, avec leur corrigé.</p></section>';
-    if (FOURCHES) h += '<section class="bloc" aria-labelledby="t-leg"><h2 id="t-leg">Les chemins</h2><ul class="legende">' +
+    if (SCENE === "fin") h += '<section class="bloc"><h2>La route est faite</h2><p>Tu as rallumé ' + allumees.length + ' balises sur ' + S.cases.length + ', en ' + joursDiff + ' jours différents.</p>' +
+      (S.cases.length > allumees.length ? '<p class="petit">' + (S.cases.length - allumees.length === 1 ? "L'autre se rallume" : "Les " + (S.cases.length - allumees.length) + " autres se rallument") + ' quand tu veux : les cases se rejouent, avec leur corrigé.</p>' : "") + '</section>';
+    if (FOURCHES) h += '<section class="bloc" aria-labelledby="t-leg"><h2 id="t-leg">Les chemins</h2><ul class="route-legende">' +
       '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-pris"/></svg>ton chemin, rallumé</li>' +
       '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-pris-att"/></svg>ton chemin, à rallumer</li>' +
       '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-detour"/></svg>un détour rallumé</li>' +
@@ -368,11 +253,12 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   }
   function barreBas() {
     var b = document.getElementById("barre-bas"), c = duJour[0];
-    if (fini) { b.hidden = false; b.innerHTML = '<div class="quoi"><b>La route est faite</b>30 balises sur 32</div><button class="btn" data-case="11">Rallumer</button>'; return; }
+    if (fini) { b.hidden = false; var r0 = S.cases.filter(function (x) { return !x.allumee; })[0];
+      b.innerHTML = '<div class="route-quoi"><b>La route est faite</b>' + allumees.length + " balises sur " + S.cases.length + "</div>" + (r0 ? '<button class="btn" data-case="' + r0.numero + '">Rallumer</button>' : ""); return; }
     if (!c) { b.hidden = true; return; }
     var d = date(S.debut, S.aujourdhui), ch = FOURCHES ? chemin(S.aujourdhui) : null, n = S.mode === "alternance" ? aRallumer.length : joursRates.length;
     b.hidden = false;
-    b.innerHTML = '<div class="quoi"><b>Aujourd\'hui · ' + esc(long(d)) + "</b>" + esc(S.mode === "alternance" ? THEMES[c.theme].titre : ch === null ? "Choisis ton chemin" : "Chemin : " + THEMES[ORDRE[ch]].court) +
+    b.innerHTML = '<div class="route-quoi"><b>Aujourd\'hui</b>' + esc(jourCourt(d) + " " + court(d) + " · ") + esc(S.mode === "alternance" ? THEMES[c.theme].titre : ch === null ? "Choisis ton chemin" : "Chemin : " + THEMES[ORDRE[ch]].court) +
       (n && !FOURCHES ? " · " + n + " à rallumer" : "") + '</div><button class="btn plein" data-case="' + (S.mode === "alternance" ? c.numero : caseDe(S.aujourdhui, ch === null ? 2 : ch).numero) + '">' + (FOURCHES && ch === null ? "Choisir" : "Jouer") + "</button>";
   }
   function caseDe(j, k) { return S.cases.filter(function (c) { return c.jour === j && c.k === k; })[0]; }
@@ -411,23 +297,29 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
           '<path d="M6 50V24M114 50V24"/><path d="M6 26Q28 38 53 30M67 30Q90 38 114 26" stroke-width=".9"/>' + NEON("M6 26Q28 38 53 30M67 30Q90 38 114 26", 2) +
           '<path d="M16 31h4v5h-4zM28 34h4v5h-4zM40 33h4v5h-4zM78 33h4v5h-4zM90 34h4v5h-4zM102 31h4v5h-4z" fill="var(--td-panneau)"/>'; } }
   ];
-  function paysageSVG(i) { return '<svg class="paysage" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + PAYSAGES[i].svg() + "</svg>"; }
+  function paysageSVG(i) { return '<svg class="route-paysage" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + PAYSAGES[i].svg() + "</svg>"; }
 
   // ───────────── parti A : la route des balises (une case par jour)
   var geo = null;
   function tailleAvatar(W) { return W >= 700 ? 112 : 56; }
   function carteA() {
     var ol = document.getElementById("carte"), W = ol.clientWidth, AV = tailleAvatar(W);
-    var maxC = Math.max(3, Math.min(9, Math.floor(W / 84))), Lt = Math.ceil((S.cases.length + 2) / 4);
-    // un tronçon tient en un rang, ou en deux rangs égaux ; sinon (téléphone) 3 colonnes
-    var C = maxC >= Lt ? Lt : maxC >= Math.ceil(Lt / 2) ? Math.ceil(Lt / 2) : maxC, pas = W / C, ROW = 132 + (AV - 56), STRIP = 72;
-    var n = S.cases.length, coupes = [0, Lt - 1, 2 * Lt - 1, 3 * Lt - 1, n];
-    var noeuds = [], y = 0, ligne = 0;
-    for (var t = 0; t < 4; t++) {
+    // T401 : des rangs pleins, sauf le dernier de la route. La route serpente : elle passe d'un rang à l'autre par le bord,
+    // jamais par le milieu, et le titre du paysage se pose du côté opposé. Les rangs se répartissent entre les quatre
+    // paysages ; une route trop courte pour quatre en montre moins (toujours la baie du départ, puis le baobab de l'arrivée).
+    var n = S.cases.length, T = n + 2, maxC = Math.max(3, Math.min(9, Math.floor(W / 84)));
+    var C = Math.min(maxC, Math.max(3, Math.ceil(T / 4))), R = Math.ceil(T / C), pas = W / C, ROW = 132 + (AV - 56), STRIP = 72;
+    var rangs = [0, 0, 0, 0], base = Math.floor(R / 4), ordre = base ? [0, 1, 2, 3] : [0, 3, 1, 2];
+    for (var u = 0; u < 4; u++) rangs[u] = base;
+    for (var v = 0; v < R % 4; v++) rangs[ordre[v]]++;
+    var items = [{ repere: "depart" }].concat(S.cases.map(function (c) { return { c: c }; }), [{ repere: "arrivee" }]);
+    var noeuds = [], y = 0, ligne = 0, pris = 0, dernier = -1;
+    for (var t = 0; t < 4; t++) if (rangs[t]) dernier = t;
+    for (t = 0; t < 4; t++) {
+      if (!rangs[t]) continue;
       var tr = { troncon: t, y: y + 4 }; noeuds.push(tr); y += STRIP;
-      var liste = S.cases.slice(coupes[t], coupes[t + 1]).map(function (c) { return { c: c }; });
-      if (t === 0) liste.unshift({ repere: "depart" });
-      if (t === 3) liste.push({ repere: "arrivee" });
+      var liste = t === dernier ? items.slice(pris) : items.slice(pris, pris + rangs[t] * C);
+      pris += liste.length;
       for (var i = 0; i < liste.length; i += C) {
         var rang = liste.slice(i, i + C), sens = ligne % 2 === 0;
         if (SCENE === "jour1" && t === 0 && i === 0) y += 48; // la place de la bulle, au départ
@@ -435,12 +327,13 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
         y += ROW; ligne++;
       }
     }
-    var H = y + 10; ol.style.height = H + "px";
+    var H = y + 10; ol.style.height = H + "px"; geoA = { W: W, pas: pas };
     var etapes = noeuds.filter(function (o) { return !("troncon" in o); });
     function seg(a, b) {
       if (a.y === b.y) return "L" + b.x + " " + b.y;
-      if (Math.abs(a.x - b.x) < 1 && (a.x < pas || a.x > W - pas)) { var s = a.x > W / 2 ? 1 : -1, bo = Math.min(pas * 0.62, 60); return "C" + (a.x + s * bo) + " " + a.y + " " + (b.x + s * bo) + " " + b.y + " " + b.x + " " + b.y; }
-      var m = (a.y + b.y) / 2; return "C" + a.x + " " + m + " " + b.x + " " + m + " " + b.x + " " + b.y;
+      if (Math.abs(a.x - b.x) < 1) { /* d'un rang à l'autre : une boucle sur le côté, qui ne passe pas sur la date */ var s = a.x > W / 2 ? 1 : -1, bo = Math.min(pas * 0.62, 60); return "C" + (a.x + s * bo) + " " + a.y + " " + (b.x + s * bo) + " " + b.y + " " + b.x + " " + b.y; }
+      // (ne sert plus avec des rangs pleins) : la route part de côté, vers b, puis descend sur b ; elle ne traverse pas la date sous a
+      var dir = b.x < a.x ? -1 : 1; return "C" + (a.x + dir * Math.min(Math.abs(b.x - a.x), 60)) + " " + a.y + " " + b.x + " " + (b.y - (b.y - a.y) * 0.55) + " " + b.x + " " + b.y;
     }
     // où est l'avatar : sur la balise rallumée la plus loin (rien d'autre à garder) ; à l'arrivée si la dernière l'est
     var ici = 0;
@@ -450,11 +343,11 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
     if (S.sansCompte) ici = Math.max(0, etapes.findIndex(function (o) { return o.c && o.c.jour === S.aujourdhui; }) - 1);
     var dFait = "M" + etapes[0].x + " " + etapes[0].y, dReste = "";
     for (var k = 1; k < etapes.length; k++) { var s = seg(etapes[k - 1], etapes[k]); if (k <= ici && !S.sansCompte) dFait += s; else dReste += "M" + etapes[k - 1].x + " " + etapes[k - 1].y + s; }
-    var lis = ['<svg class="route" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="reste" d="' + dReste + '"/><path class="fait-neon" d="' + dFait + '"/><path class="fait" id="fait" d="' + dFait + '"/></svg>'];
+    var lis = ['<svg class="route-trace" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="reste" d="' + dReste + '"/><path class="fait-neon" d="' + dFait + '"/><path class="fait" id="fait" d="' + dFait + '"/></svg>'];
     noeuds.forEach(function (o, idx) {
       if ("troncon" in o) {
         var droite = o.troncon > 0 && noeuds[idx - 1].x < W / 2, p = PAYSAGES[o.troncon];
-        lis.push('<li class="troncon' + (droite ? " droite" : "") + '" style="top:' + o.y + 'px">' + paysageSVG(o.troncon) + "<h3><span>" + esc(p.nom) + "</span><small>" + esc(p.sous) + "</small></h3></li>");
+        lis.push('<li class="route-troncon' + (droite ? " droite" : "") + '" style="top:' + o.y + 'px">' + paysageSVG(o.troncon) + "<h3><span>" + esc(p.nom) + "</span><small>" + esc(p.sous) + "</small></h3></li>");
       } else lis.push(etapeHTML(o, etapes.indexOf(o) === ici));
     });
     ol.innerHTML = lis.join("");
@@ -465,38 +358,42 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
     centrer(etapes[ici]);
   }
   function badgeSVG(type) {
-    if (type === "rallumer") return '<span class="badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7a4 4 0 1 0 1.3-3M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    if (type === "rallumer") return '<span class="route-badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7a4 4 0 1 0 1.3-3M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     // le sablier : « après », une case qui attend son tour derrière les 3 plus anciennes
-    if (type === "attente") return '<span class="badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2h6M4 12h6M4.5 2c0 3 5 3.5 5 5s-5 2-5 5M9.5 2c0 3-5 3.5-5 5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>';
+    if (type === "attente") return '<span class="route-badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2h6M4 12h6M4.5 2c0 3 5 3.5 5 5s-5 2-5 5M9.5 2c0 3-5 3.5-5 5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>';
     return "";
   }
   var MOTS = { libre: "", allumee: "", ouverte: "À faire", attente: "Après", rallumer: "À rallumer", avenir: "" };
   var DIT = { libre: "case ouverte", allumee: "balise rallumée", ouverte: "à faire", attente: "à faire après les 3 plus anciennes", rallumer: "à rallumer, le corrigé est ouvert" };
+  // T401 : sur la première et la dernière colonne, l'étiquette s'aligne vers l'intérieur : elle ne sort pas de la carte,
+  // et la boucle de la route, qui passe à l'extérieur, ne la croise pas
+  function bord(o) { var g = geoA; if (!g) return ""; return o.x < g.pas * 0.75 ? " bord-g" : o.x > g.W - g.pas * 0.75 ? " bord-d" : ""; }
+  var geoA = null;
   function etapeHTML(o, ici) {
     if (o.repere) {
       var dep = o.repere === "depart", atteint = dep || ici;
-      return '<li class="etape repere ' + (atteint ? "atteint" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px"><span class="balise" aria-hidden="true"><span>' + (dep ? "&#9873;" : "&#9733;") + "</span></span>" +
-        '<span class="etiq" aria-hidden="true"><b>' + (dep ? "Départ" : "Arrivée") + "</b><br><span>" + (dep ? "la baie du cône" : "le baobab") + "</span></span>" +
+      return '<li class="route-etape repere ' + (atteint ? "atteint" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px"><span class="route-balise" aria-hidden="true"><span>' + (dep ? "&#9873;" : "&#9733;") + "</span></span>" +
+        '<span class="route-etiq' + bord(o) + '" aria-hidden="true"><b>' + (dep ? "Départ" : "Arrivée") + "</b><br><span>" + (dep ? "la baie du cône" : "le baobab") + "</span></span>" +
         '<span class="sr">' + (dep ? "Départ de la route" : "Arrivée de la route") + (ici ? " : ton avatar est ici." : ".") + "</span></li>";
     }
     var c = o.c, e = etatVu(c), d = date(S.debut, c.jour), auj = c.jour === S.aujourdhui, reste = c.jour - S.aujourdhui;
     var mot = auj && e === "ouverte" ? "Aujourd'hui" : MOTS[e];
     var lab = long(d) + ", " + (e === "avenir" ? "à venir : s'ouvre dans " + reste + " jour" + (reste > 1 ? "s" : "") : THEMES[c.theme].titre + " : " + (auj && e === "ouverte" ? "la case du jour, à faire" : DIT[e])) + (ici ? ". Ton avatar est ici." : ".");
-    return '<li class="etape ' + e + (auj ? " aujourdhui" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px" data-n="' + c.numero + '">' +
-      '<button class="balise" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' + (e === "allumee" ? rayons() : "") + '<span class="n">' + d.getUTCDate() + "</span>" + badgeSVG(e) + "</button>" +
-      '<span class="etiq" aria-hidden="true">' + (mot ? "<b>" + mot + "</b><br>" : "") + "<span>" + esc(e === "avenir" ? jourCourt(d) + " " + court(d) : court(d)) + "</span></span></li>";
+    return '<li class="route-etape ' + e + (auj ? " aujourdhui" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px" data-n="' + c.numero + '">' +
+      '<button class="route-balise" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' + (e === "allumee" ? rayons() : "") + '<span class="route-num">' + d.getUTCDate() + "</span>" + badgeSVG(e) + "</button>" +
+      '<span class="route-etiq' + bord(o) + '" aria-hidden="true">' + (mot ? "<b>" + mot + "</b><br>" : "") + "<span>" + esc(e === "avenir" ? jourCourt(d) + " " + court(d) : court(d)) + "</span></span></li>";
   }
   function rayons() {
     var r = "";
     for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); r += "M" + (34 + 27 * c).toFixed(1) + " " + (34 + 27 * s).toFixed(1) + "L" + (34 + 32 * c).toFixed(1) + " " + (34 + 32 * s).toFixed(1); }
-    return '<svg class="forme" viewBox="0 0 68 68" aria-hidden="true"><path d="' + r + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--td-encre)"/></svg>';
+    return '<svg class="route-rayons" viewBox="0 0 68 68" aria-hidden="true"><path d="' + r + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--td-encre)"/></svg>';
   }
 
   // ───────────── l'avatar : le vrai moteur, cadre entier, le margouillat à ses pieds
   var monAv = null, monEl = null;
   function poserAvatar(o, etat, AV) {
     var ol = document.getElementById("carte");
-    monEl = document.createElement("li"); monEl.className = "moi-carte"; monEl.setAttribute("aria-hidden", "true");
+    monEl = document.createElement("li"); monEl.className = "route-avatar"; monEl.setAttribute("aria-hidden", "true");
     var z = document.createElement("span"); monEl.appendChild(z); ol.appendChild(monEl);
     monAv = E.creer(z, AVATAR, { taille: AV, cadre: "entier", etat: etat, alt: "", net: true });
     monEl.dataset.av = AV; placer(o.x, o.y, o.surBalise === false ? 0 : 24);
@@ -510,7 +407,7 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   }
   function marcher(d, fin) {
     var ol = document.getElementById("carte"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", d); ol.querySelector("svg.route").appendChild(p);
+    p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "none"); ol.querySelector("svg.route-trace").appendChild(p); // un tracé invisible : seulement pour la mesure
     var L = p.getTotalLength(), t0 = null, DUREE = Math.max(800, L * 8);
     if (CALME) { p.remove(); return fin(); }
     monAv.etat(MARCHE);
@@ -525,32 +422,37 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
     var cible = etapes.filter(function (o) { return o.c && o.c.jour === 15; })[0], a = etapes[ici], ib = etapes.indexOf(cible);
     setTimeout(function () {
       var c = cible.c; c.allumee = true; c.etat = "faite";
-      document.querySelector('.etape[data-n="' + c.numero + '"]').outerHTML = etapeHTML(cible, false);
+      document.querySelector('.route-etape[data-n="' + c.numero + '"]').outerHTML = etapeHTML(cible, false);
       var ol = document.getElementById("carte");
-      if (!CALME) { var ec = document.createElement("span"); ec.className = "eclat"; ec.style.left = cible.x + "px"; ec.style.top = cible.y + "px"; ol.appendChild(ec); }
+      if (!CALME) { var ec = document.createElement("span"); ec.className = "route-eclat"; ec.style.left = cible.x + "px"; ec.style.top = cible.y + "px"; ol.appendChild(ec); }
       var s = ""; for (var k = ici + 1; k <= ib; k++) s += geo.seg(etapes[k - 1], etapes[k]);
       var f = document.getElementById("fait"), dd = f.getAttribute("d") + s; f.setAttribute("d", dd); ol.querySelector(".fait-neon").setAttribute("d", dd);
       var r = ""; for (var k2 = ib + 1; k2 < etapes.length; k2++) r += "M" + etapes[k2 - 1].x + " " + etapes[k2 - 1].y + geo.seg(etapes[k2 - 1], etapes[k2]); ol.querySelector(".reste").setAttribute("d", r);
       marcher("M" + a.x + " " + a.y + s, function () {
         placer(cible.x, cible.y); monAv.etat("repos"); monAv.geste("saute", { duree: 1800 });
+        // T401 : la ligne de l'élève et « Aujourd'hui » disent la vérité après la case (la case du jour est faite)
+        allumees = S.cases.filter(function (x) { return x.allumee; }); duJour = []; joursDiff += 1;
+        var le = document.querySelector(".route-eleve"); if (le) le.outerHTML = ligneMoi();
+        var au = document.querySelector(".route-aujourd"); if (au) au.innerHTML = '<h2 id="t-auj">Aujourd\'hui</h2>' + texteAujourdhui();
         gains(cible, "Le binaire, niveau Costaud. Tu as corrigé 1 erreur en route : c'est en se trompant qu'on apprend.", "Haut fait : Costaud (+20 crédits).", "bob_fanion", "Le bob à fanion : à toi, à porter dans ta planque.");
       });
     }, q.get("vite") ? 50 : 900);
   }
   function gains(o, texte, hautFait, objet, phraseObjet) {
     var ol = document.getElementById("carte");
-    if (!CALME) { var g = document.createElement("span"); g.className = "gain"; g.textContent = "+5"; g.style.left = (o.x > geo.W - 90 ? o.x - 80 : o.x + 30) + "px"; g.style.top = (o.y - 70) + "px"; ol.appendChild(g); }
+    if (!CALME) { var g = document.createElement("span"); g.className = "route-gain"; g.textContent = "+5"; g.style.left = (o.x > geo.W - 90 ? o.x - 80 : o.x + 30) + "px"; g.style.top = (o.y - 70) + "px"; ol.appendChild(g); }
     var b = document.getElementById("gains-bloc"); b.hidden = false;
     b.innerHTML = "<h2>Balise rallumée</h2><p>" + esc(texte) + '</p><div class="message" role="status">+5 crédits pour ta case.' + (hautFait ? "<br>" + esc(hautFait) : "") + "</div>" +
-      (objet ? '<div class="gains-ligne" style="margin-top:8px"><span class="apercu" id="apercu-objet"></span><p class="petit" style="margin:0">' + esc(phraseObjet) + "</p></div>" : "") +
+      (objet ? '<div class="route-gains-ligne" style="margin-top:8px"><span class="route-apercu" id="apercu-objet"></span><p class="petit" style="margin:0">' + esc(phraseObjet) + "</p></div>" : "") +
       '<div class="pile"><a class="btn large" href="#">Mon avatar et ma planque</a></div>';
     if (objet) { var av = JSON.parse(JSON.stringify(MOI)); av.objets.tete = objet; E.creer(document.getElementById("apercu-objet"), av, { taille: 48, cadre: "buste", etat: "tres_content", alt: "" }); }
     var bb = document.getElementById("barre-bas"); bb.hidden = false;
-    bb.innerHTML = '<div class="quoi"><b>Balise rallumée · +5 crédits</b>' + esc(hautFait ? hautFait.replace(/ \(.*\)\.$/, "") : "Rattrapage : la case compte comme faite.") + '</div><button class="btn" id="voir-gains">Voir</button>';
+    bb.innerHTML = '<div class="route-quoi"><b>Balise rallumée · +5 crédits</b>' + esc(hautFait ? hautFait.replace(/ \(.*\)\.$/, "") : "Rattrapage : la case compte comme faite.") + '</div><button class="btn" id="voir-gains">Voir</button>';
     document.getElementById("voir-gains").addEventListener("click", function () { b.scrollIntoView(); });
   }
 
   // ───────────── embranchements (plusieurs thèmes par jour) : un carrefour par jour, une branche par thème, qui se rejoignent
+  var choixOuvert = false, rattrapeVu = false;
   function carteFourches() {
     var ol = document.getElementById("carte"), W = ol.clientWidth, AV = tailleAvatar(W), large = W >= 600;
     var DAY = 150 + (AV - 56), BAL = 84 + (AV - 56), cx = W / 2, pas = W / 5, y0 = 36;
@@ -561,8 +463,8 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
       var y = y0 + (j - 1) * DAY, yb = y + BAL, yn = y + DAY, d = date(S.debut, j), auj = j === S.aujourdhui, av = j > S.aujourdhui;
       var ch = S.sansCompte ? sansCompteChemin(j) : chemin(j), l = S.cases.filter(function (c) { return c.jour === j; });
       var rate = !S.sansCompte && !av && ch === null && S.aujourdhui >= j + 3;
-      lis.push('<li class="carrefour' + (av ? " vide" : "") + '" style="top:' + y + 'px"><span class="noeud" style="left:' + cx + 'px"></span>' +
-        '<span class="date" aria-hidden="true">' + (auj ? "<b>Aujourd'hui</b>" : rate ? "<b>À rallumer</b>" : "") + "<span>" + esc(jourCourt(d) + " " + court(d)) + "</span></span>" +
+      lis.push('<li class="route-carrefour' + (av ? " vide" : "") + '" style="top:' + y + 'px"><span class="route-noeud" style="left:' + cx + 'px"></span>' +
+        '<span class="route-date" aria-hidden="true">' + (auj ? "<b>Aujourd'hui</b>" : rate ? "<b>À rallumer</b>" : "") + "<span>" + esc(jourCourt(d) + " " + court(d)) + "</span></span>" +
         '<span class="sr">' + esc(long(d)) + (av ? " : à venir." : ch !== null ? " : ton chemin passe par " + THEMES[ORDRE[ch]].titre + "." : auj ? " : choisis ton chemin." : rate ? " : aucun chemin pris ce jour-là ; une branche se rattrape." : ".") + "</span></li>");
       l.forEach(function (c) {
         // une branche laissée d'un jour qui a son chemin : ni « à faire » ni « à rallumer », seulement ouverte (un détour possible)
@@ -575,13 +477,13 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
         else if (c.allumee) route.detour += haut + bas;
         else route.laisse += haut + bas;
         var lab = THEMES[c.theme].titre + ", " + long(d) + " : " + (e === "avenir" ? "à venir" : (pris ? "ton chemin" + (c.allumee ? ", balise rallumée" : ", à rallumer") : c.allumee ? "détour, balise rallumée" : (e === "libre" && ch !== null ? "branche laissée, toujours ouverte" : DIT[e]))) + ".";
-        lis.push('<li class="branche' + (auj ? " du-jour" : "") + '" style="left:' + x + "px;top:" + yb + 'px"><button class="balise ' + e + '" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' +
+        lis.push('<li class="route-branche' + (auj ? " du-jour" : "") + '" style="left:' + x + "px;top:" + yb + 'px"><button class="route-balise ' + e + '" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' +
           (e === "avenir" ? "·" : esc(large ? THEMES[c.theme].court : THEMES[c.theme].cle)) + badgeSVG(e) + "</button></li>");
         if (pris) dernier = { x: x, y: c.allumee ? yb : (y + yb) / 2, enRoute: !c.allumee, j: j, k: c.k };
       });
     }
     var H = y0 + S.N * DAY - 40; ol.style.height = H + "px";
-    svgL.push('<svg class="route" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="laisse" d="' + route.laisse + '"/><path class="detour" d="' + route.detour + '"/>' +
+    svgL.push('<svg class="route-trace" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="laisse" d="' + route.laisse + '"/><path class="detour" d="' + route.detour + '"/>' +
       '<path class="pris-attente" d="' + route.attente + '"/><path class="pris-neon" d="' + route.pris + '"/><path class="pris" d="' + route.pris + '"/></svg>');
     ol.innerHTML = svgL.join("") + lis.join("");
     // l'avatar : sur la balise de son chemin la plus loin ; en route vers elle si elle n'est pas encore rallumée ; sans chemin, au carrefour du jour
@@ -590,14 +492,16 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
     poserAvatar({ x: pos.x, y: pos.y, surBalise: !pos.enRoute }, "repos", AV);
     if (pos.enRoute) placer(pos.x, pos.y, 0);
     centrer(pos);
-    if (SCENE === "choix" && !q.get("ferme")) setTimeout(function () { ouvrirCase(caseDe(S.aujourdhui, 2)); }, 200);
-    if (SCENE === "rattrape") setTimeout(function () {
+    if (SCENE === "choix" && !q.get("ferme") && !choixOuvert) { choixOuvert = true; setTimeout(function () { ouvrirCase(caseDe(S.aujourdhui, 2)); }, 200); } // une fois, à l'arrivée
+    if (SCENE === "rattrape" && !rattrapeVu) { rattrapeVu = true; setTimeout(function () { // une fois : le dessin qui suit ne la rejoue pas
       var c = caseDe(4, 1); c.allumee = true; c.etat = "corrigee"; joursRates = joursRates.filter(function (x) { return x !== 4; });
+      allumees = S.cases.filter(function (x) { return x.allumee; }); joursDiff += 1; // T401 : la ligne de l'élève suit
+      var le = document.querySelector(".route-eleve"); if (le) le.outerHTML = ligneMoi();
       var garde = geo; carteFourchesRedessiner(); var yb = garde.y0 + 3 * garde.DAY + garde.BAL, x = garde.xs[1];
       centrer({ y: yb }); // la branche rattrapée, à l'écran ; « Me retrouver » ramène à l'avatar
-      if (!CALME) { var ec = document.createElement("span"); ec.className = "eclat"; ec.style.left = x + "px"; ec.style.top = yb + "px"; document.getElementById("carte").appendChild(ec); }
+      if (!CALME) { var ec = document.createElement("span"); ec.className = "route-eclat"; ec.style.left = x + "px"; ec.style.top = yb + "px"; document.getElementById("carte").appendChild(ec); }
       gains({ x: x, y: yb }, "Les conditions, en rattrapage : la case compte comme faite, et le chemin du mardi 23 février passe désormais par elle.", "Haut fait : Jamais trop tard (+20 crédits).", null, "");
-    }, q.get("vite") ? 50 : 900);
+    }, q.get("vite") ? 50 : 900); }
   }
   function carteFourchesRedessiner() { var box = document.getElementById("defile"), top = box.scrollTop; document.getElementById("carte").innerHTML = ""; carteFourches(); box.scrollTop = top; }
   // sans compte : rien n'est gardé ; le chemin se déduit des cases réussies dans la session (aucune dans cette scène)
@@ -605,21 +509,21 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
 
   // ───────────── la vue en liste : le même contenu, en texte
   function listeHTML() {
-    var h = '<div class="liste-vue">';
+    var h = '<div class="route-liste">';
     if (S.mode === "alternance") {
-      h += "<ol style='list-style:none;margin:0;padding:0'>" + S.cases.map(function (c) {
+      h += "<ol>" + S.cases.map(function (c) {
         var e = etatVu(c), d = date(S.debut, c.jour);
-        return '<li class="l"><button class="balise ' + e + '" data-case="' + c.numero + '" aria-hidden="true" tabindex="-1">' + d.getUTCDate() + badgeSVG(e) + "</button><span>" + esc(long(d)) + " · " +
-          esc(e === "avenir" ? "à venir" : THEMES[c.theme].titre + " : " + (c.jour === S.aujourdhui && e === "ouverte" ? "la case du jour" : DIT[e])) + ' <button class="lien-bt" data-case="' + c.numero + '">Ouvrir</button></span></li>';
+        return '<li class="route-liste-l"><button class="route-balise ' + e + '" data-case="' + c.numero + '" aria-hidden="true" tabindex="-1">' + d.getUTCDate() + badgeSVG(e) + "</button><span>" + esc(long(d)) + " · " +
+          esc(e === "avenir" ? "à venir" : THEMES[c.theme].titre + " : " + (c.jour === S.aujourdhui && e === "ouverte" ? "la case du jour" : DIT[e])) + ' <button class="route-lien" data-case="' + c.numero + '">Ouvrir</button></span></li>';
       }).join("") + "</ol>";
     } else {
       for (var j = 1; j <= S.N; j++) {
         var d = date(S.debut, j), ch = chemin(j), av = j > S.aujourdhui;
-        h += '<p class="jour-l">' + esc(long(d)) + (av ? " : à venir" : ch !== null ? " : chemin par " + THEMES[ORDRE[ch]].titre.toLowerCase() : j === S.aujourdhui ? " : choisis ton chemin" : " : aucun chemin") + "</p><ul>" +
+        h += '<p class="route-liste-jour">' + esc(long(d)) + (av ? " : à venir" : ch !== null ? " : chemin par " + THEMES[ORDRE[ch]].titre.toLowerCase() : j === S.aujourdhui ? " : choisis ton chemin" : " : aucun chemin") + "</p><ul>" +
           S.cases.filter(function (c) { return c.jour === j; }).map(function (c) {
             var e = etatVu(c);
-            return '<li class="l"><span>' + esc(THEMES[c.theme].titre) + " : " + esc(e === "avenir" ? "à venir" : ch === c.k ? "ton chemin" + (c.allumee ? ", rallumée" : ", à rallumer") : c.allumee ? "détour rallumé" : ch !== null ? "branche laissée, toujours ouverte" : DIT[e]) +
-              (e === "avenir" ? "" : ' <button class="lien-bt" data-case="' + c.numero + '">Ouvrir</button>') + "</span></li>";
+            return '<li class="route-liste-l"><span>' + esc(THEMES[c.theme].titre) + " : " + esc(e === "avenir" ? "à venir" : ch === c.k ? "ton chemin" + (c.allumee ? ", rallumée" : ", à rallumer") : c.allumee ? "détour rallumé" : ch !== null ? "branche laissée, toujours ouverte" : DIT[e]) +
+              (e === "avenir" ? "" : ' <button class="route-lien" data-case="' + c.numero + '">Ouvrir</button>') + "</span></li>";
           }).join("") + "</ul>";
       }
     }
@@ -675,7 +579,7 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   function fondDe(el) { while (el) { var c = getComputedStyle(el).backgroundColor; if (c && !/rgba\(.*,\s*0\)$/.test(c) && c !== "transparent") return c; el = el.parentElement; } return getComputedStyle(document.body).backgroundColor; }
   window.auditer = function () {
     var res = [], vus = {};
-    document.querySelectorAll(".page *, .barre-bas *").forEach(function (el) {
+    document.querySelectorAll(".page *, .route-barre *").forEach(function (el) {
       var t = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
       if (!t || el.closest(".sr") || !el.getClientRects().length) return;
       var s = getComputedStyle(el), px = parseFloat(s.fontSize), r = ratio(s.color, fondDe(el)), seuil = px < 15 ? 4.5 : 7, cle = el.className + "|" + px + "|" + s.color;
@@ -683,8 +587,8 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
       res.push({ quoi: (el.tagName + "." + el.className).slice(0, 40), texte: el.textContent.trim().slice(0, 24), px: px, ratio: +r.toFixed(2), seuil: seuil, ok: r >= seuil });
     });
     // les traits utiles : la route à venir, les branches laissées, les balises à venir (≥ 3:1 sur le panneau)
-    var pan = fondDe(document.querySelector(".carte-defile"));
-    [".route .reste", ".route .laisse", ".route .detour", ".route .pris", ".avenir .balise, .balise.avenir", ".balise.ouverte, .ouverte .balise"].forEach(function (sel) {
+    var pan = fondDe(document.querySelector(".route-defile"));
+    [".route-trace .reste", ".route-trace .laisse", ".route-trace .detour", ".route-trace .pris", ".avenir .route-balise, .route-balise.avenir", ".route-balise.ouverte, .ouverte .route-balise"].forEach(function (sel) {
       var el = document.querySelector(sel); if (!el) return;
       var s = getComputedStyle(el), c = el.tagName === "path" ? s.stroke : s.borderTopColor, r = ratio(c, pan);
       res.push({ quoi: "trait " + sel, texte: "", px: 0, ratio: +r.toFixed(2), seuil: 3, ok: r >= 3 });
@@ -698,11 +602,5 @@ a { color: var(--td-accent); text-underline-offset: 2px; }
   window.CARTE_PRETE = true;
 })();
 </script>
-<style>
-.legende .l-pris { stroke: var(--td-encre); stroke-width: 3.6; }
-.legende .l-pris-att { stroke: var(--td-encre); stroke-width: 3.6; stroke-dasharray: 7 6; }
-.legende .l-detour { stroke: var(--td-encre); stroke-width: 1.4; }
-.legende .l-laisse { stroke: var(--td-trait); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
-</style>
 </body>
 </html>

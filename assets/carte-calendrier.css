@@ -1,0 +1,171 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   La carte du Calendrier des vacances : « le relais des balises » (Designer, T300, T401).
+   Feuille du Designer. Elle n'est chargée par aucune page du site pour l'instant :
+   seule la maquette charte/essais/carte-calendrier/ s'en sert. Mode d'emploi pour
+   l'intégration : charte/essais/carte-calendrier/pour-l-architecte.md.
+
+   - Toutes les classes commencent par « route- » : aucune ne croise celles de
+     calendrier/calendrier.css (carte, legende, jauge, feuille, btn…), qui restent
+     celles de la page (fenêtre d'une case, boutons, jauge de la classe).
+   - Aucune couleur nouvelle : tout vient de assets/signal-commun.css (--td-*), qui
+     donne aussi le clair et l'obscur. Les néons ne sont que des ombres décalées.
+   - L'état d'une balise se lit à sa forme, à son trait et à un mot (étiquette et nom
+     lu par le lecteur d'écran), jamais à la couleur seule.
+   - À charger après signal-commun.css et calendrier.css.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── la mise en page : la carte, et à côté (≥ 900 px) ou dessous, « Aujourd'hui », « Les chemins », la classe ── */
+.route-mise { display: grid; gap: 14px; }
+@media (min-width: 900px) {
+  .route-mise { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  .route-cote { position: sticky; top: 12px; }
+}
+@media (max-width: 899px) { .route-cote .route-aujourd { display: none; } } /* sur le téléphone, la barre du bas le dit */
+
+/* la ligne de l'élève (remplace la carte de la planque) : qui, combien de balises, combien de jours différents ; aucun total, aucun rang */
+.route-eleve { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; font-size: .95rem; margin-bottom: 8px; }
+.route-eleve .route-doux { color: var(--td-encre-douce); }
+.route-eleve a { font-size: .84rem; color: var(--td-encre-douce); }
+/* la phrase d'histoire, le premier jour seulement */
+.route-recit { font-size: .95rem; border-left: 3px solid var(--td-encre); padding: 2px 0 2px 10px; margin: 0 0 10px; }
+
+/* ── la boîte de la carte : elle défile seule (l'en-tête de la page reste à l'écran) ── */
+.route-boite { position: relative; border: var(--td-trait-ep) solid var(--td-encre); border-radius: 2px; background: var(--td-panneau);
+  box-shadow: var(--td-ombre) var(--td-ombre) 0 var(--td-neon-1); }
+.route-tete { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding: 4px 12px; border-bottom: 1px solid var(--td-trait); }
+.route-tete h2 { font-size: 1.15rem; flex: 1; margin: 0; }
+.route-lien { border: 0; background: none; color: var(--td-accent); text-decoration: underline; padding: 0; min-height: 44px; cursor: pointer; font: inherit; font-size: .95rem; }
+.route-defile { position: relative; overflow: auto; max-height: min(60vh, 34rem); overscroll-behavior: contain; scroll-behavior: auto; }
+@media (min-width: 900px) { .route-defile { max-height: calc(100vh - 150px); } }
+.route-defile::before { /* la trame : des points fins, du décor */
+  content: ""; position: absolute; inset: 0; min-height: 100%; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, var(--td-trait) .7px, transparent .9px) 0 0 / 12px 12px; }
+
+/* ── la carte : une liste ordonnée (l'ordre des jours), posée en absolu sur un tracé SVG ── */
+.route-carte { position: relative; margin: 0; padding: 0; list-style: none; }
+.route-trace { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.route-trace .fait { fill: none; stroke: var(--td-encre); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.route-trace .fait-neon { fill: none; stroke: var(--td-neon-2); stroke-width: 3.2; stroke-linecap: round; transform: translate(2.5px, 2.5px); }
+.route-trace .reste { fill: none; stroke: var(--td-trait); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; }
+/* les branches des embranchements (plusieurs thèmes par jour) */
+.route-trace .pris { fill: none; stroke: var(--td-encre); stroke-width: 3.6; stroke-linecap: round; }
+.route-trace .pris-neon { fill: none; stroke: var(--td-neon-2); stroke-width: 3.6; stroke-linecap: round; transform: translate(2.5px, 2.5px); }
+.route-trace .pris-attente { fill: none; stroke: var(--td-encre); stroke-width: 3.6; stroke-dasharray: 7 6; stroke-linecap: round; }
+.route-trace .detour { fill: none; stroke: var(--td-encre); stroke-width: 1.4; }
+.route-trace .laisse { fill: none; stroke: var(--td-trait); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+
+/* ── une étape : un point de la carte (largeur nulle), qui porte la balise et son étiquette ── */
+.route-etape { position: absolute; width: 0; height: 0; }
+/* la balise : un vrai bouton, dans l'ordre des jours (clavier et lecteur d'écran), 48 px */
+.route-balise { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: var(--td-panneau); border: 2px solid var(--td-encre); color: var(--td-encre); font: 700 1.05rem/1 var(--td-texte); }
+.route-balise:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 2px; }
+.route-num { position: relative; z-index: 1; }
+.route-rayons { position: absolute; inset: -10px; width: 68px; height: 68px; overflow: visible; pointer-events: none; }
+/* l'étiquette : le mot de l'état, puis la date, sur un fond plein (jamais sur la trame) */
+.route-etiq { position: absolute; left: 0; top: 36px; transform: translateX(-50%); width: max-content; max-width: 7.5rem; text-align: center; font-size: .84rem; line-height: 1.25; color: var(--td-encre-douce); pointer-events: none; }
+.route-etiq span, .route-etiq b { background: var(--td-panneau); padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.route-etiq b { display: inline-block; color: var(--td-encre); }
+/* sur la première et la dernière colonne : l'étiquette s'aligne vers l'intérieur de la carte */
+.route-etiq.bord-g { left: -24px; transform: none; text-align: left; }
+.route-etiq.bord-d { left: auto; right: -24px; transform: none; text-align: right; }
+
+/* ── les états : la forme dit l'état ; le mot de l'étiquette le redit ── */
+/* rallumée : disque plein et huit rayons ; le néon n'est qu'une ombre */
+.allumee .route-balise, .route-balise.allumee { background: var(--td-encre); color: var(--td-fond); box-shadow: 3px 3px 0 var(--td-neon-1); }
+/* à faire (« À faire ») et après (« Après ») : double trait */
+.ouverte .route-balise, .attente .route-balise, .route-balise.ouverte, .route-balise.attente { border: 5px double var(--td-encre); }
+/* aujourd'hui (« Aujourd'hui ») : en plus, un anneau, et un second qui pulse */
+.aujourdhui .route-balise { box-shadow: 0 0 0 3px var(--td-panneau), 0 0 0 5px var(--td-encre), 4px 4px 0 5px var(--td-neon-2); }
+.aujourdhui .route-balise::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--td-neon-2); animation: route-pulse 1.8s ease-out infinite; }
+@keyframes route-pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+/* à rallumer (« À rallumer ») : tirets et la flèche qui revient ; après : le sablier */
+.rallumer .route-balise, .route-balise.rallumer { border: 2.5px dashed var(--td-encre); }
+.route-badge { position: absolute; right: -8px; top: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--td-panneau); border: 1.5px solid var(--td-encre); display: grid; place-items: center; color: var(--td-encre); }
+.route-badge svg { width: 14px; height: 14px; }
+/* à venir : pointillés, la date seule */
+.avenir .route-balise, .route-balise.avenir { border: 2px dotted var(--td-trait); color: var(--td-encre-douce); font-weight: 400; }
+/* sans compte, ou branche laissée : trait simple, sans mot */
+.libre .route-balise, .route-balise.libre { border: 2px solid var(--td-encre); }
+/* départ et arrivée : des repères (losanges), pas des cases */
+.repere .route-balise { cursor: default; border-radius: 4px; transform: rotate(45deg); width: 34px; height: 34px; left: -17px; top: -17px; background: var(--td-panneau); }
+.repere .route-balise > * { transform: rotate(-45deg); }
+.repere.atteint .route-balise { background: var(--td-encre); color: var(--td-fond); }
+
+/* ── les tronçons : un paysage de Mayotte 2046, au trait, avec son nom ── */
+.route-troncon { position: absolute; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 12px; pointer-events: none; }
+.route-troncon.droite { flex-direction: row-reverse; text-align: right; }
+.route-paysage { flex: none; width: 112px; height: 56px; color: var(--td-encre); }
+.route-troncon h3 { margin: 0; font: 400 1rem/1.15 var(--td-titres); text-transform: uppercase; letter-spacing: .02em; }
+.route-troncon h3 span, .route-troncon h3 small { background: var(--td-panneau); padding: 0 3px; }
+.route-troncon h3 small { display: block; width: fit-content; font: 400 .84rem/1.3 var(--td-texte); text-transform: none; color: var(--td-encre-douce); letter-spacing: 0; margin-top: 2px; }
+.route-troncon.droite h3 small { margin-left: auto; }
+
+/* ── les embranchements : un carrefour par jour, une branche par thème, qui se rejoignent ── */
+.route-carrefour { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
+.route-noeud { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--td-encre); transform: rotate(45deg); }
+.route-carrefour.vide .route-noeud { background: var(--td-panneau); border: 2px dotted var(--td-trait); }
+.route-date { position: absolute; left: 4px; top: -11px; font-size: .84rem; line-height: 1.3; color: var(--td-encre-douce); }
+.route-date span, .route-date b { background: var(--td-panneau); padding: 0 3px; }
+.route-date b { display: block; width: fit-content; color: var(--td-encre); }
+.route-branche { position: absolute; width: 0; height: 0; }
+.route-branche .route-balise { width: 44px; height: 44px; left: -22px; top: -22px; border-radius: 8px; font: 700 .95rem/1 var(--td-mono); }
+.route-branche .route-balise.allumee { box-shadow: 2px 2px 0 var(--td-neon-1); }
+.route-branche.du-jour .route-balise.ouverte { box-shadow: 3px 3px 0 var(--td-neon-2); }
+@media (min-width: 600px) { .route-branche .route-balise { width: 104px; left: -52px; font: 700 .9rem/1 var(--td-texte); } }
+
+/* ── l'avatar sur la carte (moteur d'avatars, cadre entier : 56 px sous 700 px de carte, 112 px au-delà) ── */
+.route-avatar { position: absolute; z-index: 4; pointer-events: none; }
+.route-avatar > span { display: block; }
+/* les gains : « +5 » qui monte, l'éclat de la balise qui s'allume (décor ; le texte des gains est dans la page) */
+.route-gain { position: absolute; z-index: 5; font: 700 .95rem/1 var(--td-mono); padding: 3px 6px; background: var(--td-panneau); color: var(--td-encre); border: 1.5px solid var(--td-encre); box-shadow: 2px 2px 0 var(--td-neon-3); pointer-events: none;
+  animation: route-monte 2.4s ease-out forwards; }
+@keyframes route-monte { 0% { transform: translateY(6px); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateY(-26px); opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.route-eclat { position: absolute; z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 3px solid var(--td-neon-1); animation: route-eclat 1s ease-out forwards; pointer-events: none; }
+@keyframes route-eclat { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+
+/* ── la vue en liste : le même contenu, en texte ── */
+.route-liste { margin: 0; padding: 8px 12px 12px; }
+.route-liste ol, .route-liste ul { list-style: none; margin: 0; padding: 0; }
+.route-liste ul { padding-left: 6px; }
+.route-liste-l { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.route-liste .route-balise { position: relative; left: 0; top: 0; flex: none; }
+.route-liste-jour { margin: 10px 0 4px; font-weight: 700; }
+
+/* ── le côté : « Les chemins », la légende des traits (plusieurs thèmes par jour seulement) ── */
+.route-legende { margin: 0; padding: 0; list-style: none; font-size: .84rem; color: var(--td-encre-douce); display: grid; gap: 4px; }
+.route-legende li { display: flex; align-items: center; gap: 8px; }
+.route-legende svg { flex: none; width: 40px; height: 12px; }
+.route-legende .l-pris { stroke: var(--td-encre); stroke-width: 3.6; }
+.route-legende .l-pris-att { stroke: var(--td-encre); stroke-width: 3.6; stroke-dasharray: 7 6; }
+.route-legende .l-detour { stroke: var(--td-encre); stroke-width: 1.4; }
+.route-legende .l-laisse { stroke: var(--td-trait); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+/* l'aperçu de l'objet gagné, à côté de sa phrase */
+.route-gains-ligne { display: flex; gap: 10px; align-items: center; }
+.route-apercu { flex: none; width: 48px; height: 48px; border: 1px solid var(--td-trait); background: var(--td-panneau); display: grid; place-items: center; }
+
+/* ── sur le téléphone (< 900 px) : la case du jour reste sous le pouce ── */
+.route-barre { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--td-panneau); color: var(--td-encre); border-top: var(--td-trait-ep) solid var(--td-encre); box-shadow: 0 -3px 0 var(--td-neon-1);
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; }
+.route-barre[hidden] { display: none; }
+.route-quoi { flex: 1; min-width: 0; font-size: .9rem; line-height: 1.25; }
+.route-quoi b { display: block; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.route-barre .btn { flex: none; }
+main.route-avec-barre { padding-bottom: 96px; } /* la page laisse la place de la barre (main : plus fort que le .page de la page) */
+@media (min-width: 900px) { .route-barre { display: none; } main.route-avec-barre { padding-bottom: 24px; } }
+
+/* ── mouvement réduit : ni pulsation, ni « +5 », ni éclat (l'avatar ne marche pas : voir la note) ── */
+@media (prefers-reduced-motion: reduce) {
+  .aujourdhui .route-balise::after, .route-gain, .route-eclat { animation: none !important; }
+  .route-gain, .route-eclat { display: none; }
+}
+/* ── à l'impression : la carte n'est pas faite pour le papier ; la vue en liste l'est ── */
+@media print {
+  .route-barre, .route-avatar, .route-gain, .route-eclat { display: none !important; }
+  .route-defile { max-height: none; overflow: visible; }
+  .route-boite { box-shadow: none; }
+  /* sur papier, ni néon ni trame : fond blanc, encre foncée */
+  .route-trace .fait-neon, .route-trace .pris-neon, .route-defile::before, .aujourdhui .route-balise::after { display: none; }
+  .route-balise, .route-branche .route-balise.allumee, .route-branche.du-jour .route-balise.ouverte, .allumee .route-balise { box-shadow: none; }
+  .aujourdhui .route-balise { box-shadow: 0 0 0 3px var(--td-panneau), 0 0 0 5px var(--td-encre); }
+}
