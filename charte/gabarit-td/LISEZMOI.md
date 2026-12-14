@@ -33,6 +33,14 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
+## Nouveautés du 14/12 (T326) : petites suites du moteur
+
+Rien à écrire dans les pages ; essais : `charte/tester-moteur.py` (question `e-elision` de `charte/essais/moteur.html`) et `--tout`.
+- **Espaces insécables partout** : avant « ? », « ! », « : », « ; », « » » et après « « », aussi dans ce que le moteur écrit après coup (le retour `data-retour` d'une option, les messages de la zone de retour), à l'écran comme sur papier.
+- **`data-avant` et l'élision** : « l'enfant droit d'Ibrahim » est accepté avec `l'enfant droit de` (voir « `data-avant` et les articles »).
+- **Téléphone (moins de 769 px)** : une ligne alignée sur une autre (ligne « figée ») qui porte une case passe à la suite, avec « → », pour que la case reste dans le cadre (Golden Sac, questions 12 et 13), sauf si sa première rangée resterait vide ; un cadre qui défile encore porte une ombre à droite, l'indice qu'il y a plus loin.
+- **Papier** : la suite d'une ligne de message d'erreur passée à la ligne est décalée de deux caractères (« … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message).
+
 ## Nouveautés du 07/12 (T261, T265, T268) : ce qui empêchait de remplir les pages de code ; le coffre des bonus ; le code large à l'écran
 
 **Deux décisions de l'enseignant (7/12), appliquées en T268 :**
@@ -170,23 +178,35 @@ Le cadre d'un code **sans** numéros de ligne fait 7 mm, et non 4,1 : `verifier-
 
 ### Ce qui change pour les TD existants
 
-Mesuré le 7/12 (T268) sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (58a9550) contre moteur de la branche, page par page (PDF A4 de la feuille vierge, imprimé comme `imprimer-td.py`, comparé à 50 ppp ; écran en pleine page à 320, 768 et 1440 px). Pour le rejouer : `python3 -I charte/essais/comparer-moteurs.py --ecran --sortie /tmp/cmp.jsonl` (2 h 30 environ ; reprend là où il s'est arrêté), puis `--resume --sortie /tmp/cmp.jsonl` pour le résumé seul.
+Mesuré de nouveau le 14/12 (T326) sur les 131 pages de TD du dépôt (hors `modele.html`), moteur de `main` (a65e73b) contre moteur de la branche, page par page (PDF A4 de la feuille vierge, imprimé comme `imprimer-td.py`, comparé à 50 ppp ; écran en pleine page à 320, 768 et 1440 px). Pour le rejouer : `python3 -I charte/essais/comparer-moteurs.py --ecran --sortie /tmp/cmp.jsonl` (15 à 30 minutes ; reprend là où il s'est arrêté ; `--garder dossier` garde les deux PDF de chaque page), puis `--resume --sortie /tmp/cmp.jsonl` pour le résumé seul. La liste feuille par feuille (pages, densités, ce qu'il faut poser) est un livrable de T326, hors du dépôt.
 
-- **Papier** : 97 feuilles impriment autrement, dont 91 publiées (186 de leurs pages changent), dans 72 PDF publiés (le TP « Arbre phylogénétique », sans papier, mis à part). Causes possibles, sur les 91 feuilles publiées (ce qui est présent sur la page ; plusieurs par feuille) : espaces insécables 90, code à trous (lignes sans case plus basses) 64, réponse modèle 56, coffre des bonus 18, légende du coffre 5, côte à côte imbriqué 4, ligne pleine 4, colonne des numéros à 14 mm 3.
+Le résumé, tel que l'écrit le script :
+
+```
+Moteur de origin/main → moteur de la copie, 131 pages de TD.
+Papier : 102 feuilles changent (96 publiées, 192 pages de feuilles publiées).
+Feuilles qui changent de nombre de pages : 8
+Écran à 320 px : 119 pages changent
+Écran à 768 px : 68 pages changent
+Écran à 1440 px : 88 pages changent
+PDF publiés touchés : 75
+```
+
+- **Papier** : les causes possibles, par feuille, sont dans la sortie du script (ce qui est présent sur la page : espaces insécables, code à trous, réponse modèle, coffre, légende, côte à côte imbriqué, ligne pleine, colonne des numéros à 14 mm ; depuis T326, la suite décalée d'une ligne de message d'erreur). Le TP « Arbre phylogénétique », sans papier, est compté mais n'a rien à régénérer.
 - **Huit feuilles changent de nombre de pages** ; la correction de chacune, essayée (même mesure : la feuille garde ses pages) :
 
 | Feuille | Pages | Cause | Correction dans la page |
 |---|---|---|---|
 | `nsi-terminale/…/arbres-binaires-exercices-terminale/arbre/index.html` | 4 → 5 | côte à côte imbriqué en 1/2 | ligne 328 : `data-proportions="1/2"` → `data-proportions="2/5"` (4 pages) |
 | `nsi-premiere/…/algorithmes-gloutons-premiere/casse-du-siecle/index.html` | 4 → 3 | code à trous | `data-trous-lignes="toutes"` sur `<main>` (4 pages) ; mieux, à terme : recomposer en 2 ou 4 pages pleines |
-| `nsi-premiere/…/dm-flash-premiere/dm-noel/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
-| `nsi-terminale/…/dm-flash-terminale/dm-poo-itineraire/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
-| `nsi-terminale/…/td-bac-recursivite/feuille-2.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel) |
+| `nsi-premiere/…/dm-flash-premiere/dm-noel/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
+| `nsi-terminale/…/dm-flash-terminale/dm-poo-itineraire/index.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
+| `nsi-terminale/…/td-bac-recursivite/feuille-2.html` | 4 → 3 | code à trous | idem (4 pages, le PDF de `main` au pixel ; sa page 4 était déjà presque vide sur `main` : à recomposer) |
 | `nsi-premiere/…/algorithmes-gloutons-premiere/odyssee-du-livreur/index.html` | 3 → 2 | code à trous | aucune : une feuille de 3 pages (interdit) passe à 2 (densité 87 et 74 %, bas de la page 2 : 16 mm) |
 | `nsi-premiere/…/bases-python/td-recapitulatif-3.html` | 3 → 2 | code à trous | aucune : 3 → 2 (densité 74 et 81 %, bas : 13 et 4 mm) |
 | `nsi-terminale/…/td-bac-processus/feuille-3.html` | 5 → 4 | code à trous | aucune (`data-pages-max="5"`) ; la page 4 a 77 mm de blanc en bas : à remplir à la recomposition (C22, Atelier T270) |
 
-- **Écran** (pleine page, comparée au pixel) : 117 pages changent à 320 px, 66 à 768 px, 88 à 1440 px. Causes : à 320 px, les bandes d'indentation arrêtées à la première rangée et les espaces insécables ; à 768 et 1440 px, le code qui prend toute la largeur de son cadre puis est réduit (jusqu'à 10 pt) au lieu de passer à la suite, et la pastille « [coffre] bonus ».
+- **Écran** : causes, à 320 px, les bandes d'indentation arrêtées à la première rangée, les espaces insécables et (T326) les lignes figées à cases passées à la suite ; à 768 et 1440 px, le code qui prend toute la largeur de son cadre puis est réduit (jusqu'à 10 pt) au lieu de passer à la suite, et la pastille « [coffre] bonus ».
 - **Corrigés** : non mesurés par `comparer-moteurs.py` ; un corrigé compact change dès qu'une de ses feuilles a une question bonus (le coffre remplace « ★ ») ou un code à trous ; à régénérer avec les feuilles.
 - **Outils** : `verifier-td.py` : les 131 pages passent (12 reçoivent une note : une question bonus du tronc imprimée sans légende ; le moteur écrit alors « bonus » en toutes lettres à côté du coffre).
 
