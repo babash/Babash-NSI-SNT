@@ -75,7 +75,7 @@ Les règles propres à un type (TD, quizz, application de jeu…) sont dans [le 
 
 - **La règle.** Les consignes d'un TD et d'un QCM Pronote tutoient l'élève (« Écris le programme », « Complète », « Écris un nombre. ») : pour les QCM Pronote, c'est la décision de l'auteur du 8 décembre 2026, « Tutoiement, comme les TD ». Une consigne de contrôle reste impersonnelle, comme au bac (« Écrire une fonction… »), et un énoncé de bac repris garde ses mots. Un personnage, un retour ou une page en ligne tutoient l'élève. Les pages pour les collègues tutoient aussi.
 - **La raison.** Le tutoiement va avec la bienveillance d'une séance de travail et de ses retours. Le bac se passe avec des consignes impersonnelles : les contrôles et les sujets de bac y habituent.
-- **Un exemple.** Dans le QCM Pronote des arbres, les consignes disent « Écris un nombre. » ou « Coche toutes les bonnes réponses, et seulement elles. », et les retours, quand ils s'adressent à l'élève, le tutoient. Les 16 premiers QCM, publiés avant cette décision, ont encore des consignes à l'infinitif (« Cocher toutes les bonnes réponses. »).
+- **Un exemple.** Dans le QCM Pronote des arbres, les consignes disent « Écris un nombre. » ou « Coche toutes les bonnes réponses, et seulement elles. », et les retours, quand ils s'adressent à l'élève, le tutoient. Les 16 premiers QCM, publiés avant cette décision, avaient encore 19 consignes à l'infinitif (« Cocher toutes les bonnes réponses. ») : elles tutoient depuis le 14 décembre 2026 (T342) ; seules les lignes « Objectif : » restent à l'infinitif.
 
 ### 2.3 L'anglais technique expliqué, les langues locales avec prudence
 
