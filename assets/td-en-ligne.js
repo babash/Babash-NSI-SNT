@@ -39,11 +39,14 @@
       '<path d="M4.4 3.4V14M11.6 3.4V14"/><path d="M7 6.8h2v2.8H7z" fill="currentColor"/>'
   };
   var SVG_NS = 'http://www.w3.org/2000/svg';
-  function symboleBonus(cls) {
+  // dit : le symbole tient lieu d'un mot dans une phrase (légende, « 1 bonus [coffre] ») : un lecteur d'écran lit
+  // « coffre » (T331) ; sinon, à côté du mot « bonus » ou d'un numéro déjà annoncé, il est caché aux lecteurs d'écran
+  function symboleBonus(cls, dit) {
     var s = document.createElementNS(SVG_NS, 'svg');
     s.setAttribute('class', 'td-symbole-bonus' + (cls ? ' ' + cls : ''));
     s.setAttribute('viewBox', '0 0 16 16');
-    s.setAttribute('aria-hidden', 'true');
+    if (dit) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', SYMBOLE_BONUS); }
+    else s.setAttribute('aria-hidden', 'true');
     s.setAttribute('focusable', 'false');
     s.setAttribute('data-symbole', SYMBOLE_BONUS);
     s.innerHTML = SYMBOLES_BONUS[SYMBOLE_BONUS] || SYMBOLES_BONUS.coffre;
@@ -2426,7 +2429,7 @@
     this.r.querySelectorAll('.td-legende-bonus').forEach(function (s) {
       if (s.querySelector('.td-symbole-bonus')) return;
       s.textContent = '';
-      s.appendChild(document.createTextNode(LEGENDE_BONUS[0])); s.appendChild(symboleBonus()); s.appendChild(document.createTextNode(LEGENDE_BONUS[1]));
+      s.appendChild(document.createTextNode(LEGENDE_BONUS[0])); s.appendChild(symboleBonus('', true)); s.appendChild(document.createTextNode(LEGENDE_BONUS[1]));
     });
     var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
       return n.parentElement.closest('pre, code, svg, textarea, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
@@ -2438,9 +2441,52 @@
         var apres = n.splitText(m.index + m[1].length);      // apres commence par « ★ »
         apres.nodeValue = apres.nodeValue.slice(1);
         n.nodeValue = n.nodeValue.replace(/[ \u00a0]*$/, String.fromCharCode(0xA0));
-        n.parentNode.insertBefore(symboleBonus(), apres);
+        n.parentNode.insertBefore(symboleBonus('', true), apres);
         n = apres;
       }
+    });
+    this.etoilesBonus();
+  };
+  /* T331 : un « ★ » écrit dans une page pour un bonus devient le symbole des bonus (décision du 7/12 : ★ ne marque plus
+     que « À retenir »), à l'écran comme sur papier. Le moteur ne convertit que ce qu'il reconnaît sûrement :
+       1. « N bonus ★ » (l'en-tête « 9 questions et 1 bonus ★ ») et « ★ bonus » ;
+       2. un ★ dans une question bonus (data-bonus) ou dans la partie « Pour aller plus loin » (.td-aller-plus-loin).
+     Jamais dans un encadré « À retenir » (son ★ est posé par la feuille de style), ni dans le code ou un dessin. Un ★
+     ailleurs reste tel quel : charte/tester-moteur.py --etoiles le relève, page par page, pour l'Atelier.
+     Et un titre « Pour aller plus loin » écrit hors d'une section .td-aller-plus-loin porte aussi le symbole. Une page
+     neuve écrit <span class="td-marque-bonus"></span> là où le symbole doit être (l'en-tête « 1 bonus »). */
+  Feuille.prototype.etoilesBonus = function () {
+    var ETOILE = String.fromCharCode(0x2605);
+    var w = document.createTreeWalker(this.r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.parentElement.closest('pre, code, kbd, samp, svg, textarea, script, style, .td-code, .td-encadre[data-genre="retenir"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } }), noeuds = [];
+    while (w.nextNode()) if (w.currentNode.nodeValue.indexOf(ETOILE) >= 0) noeuds.push(w.currentNode);
+    noeuds.forEach(function (n) {
+      var contexte = !!n.parentElement.closest('.td-q[data-bonus], .td-aller-plus-loin');
+      var v = n.nodeValue, i, morceaux = [], debut = 0;
+      for (i = 0; i < v.length; i++) {
+        if (v.charAt(i) !== ETOILE) continue;
+        var avant = v.slice(0, i), apres = v.slice(i + 1);
+        if (contexte || /bonus[ \u00a0]*$/.test(avant) || /^[ \u00a0]*bonus/.test(apres)) { morceaux.push([debut, i]); debut = i + 1; }
+      }
+      if (!morceaux.length) return;
+      var parent = n.parentNode, frag = document.createDocumentFragment();
+      morceaux.forEach(function (m) {
+        frag.appendChild(document.createTextNode(v.slice(m[0], m[1]).replace(/ $/, String.fromCharCode(0xA0))));
+        frag.appendChild(symboleBonus('', true));
+      });
+      frag.appendChild(document.createTextNode(v.slice(debut)));
+      parent.replaceChild(frag, n);
+    });
+    // une page neuve n'écrit pas le symbole : <span class="td-marque-bonus"></span> (« 9 questions et 1 bonus [coffre] »)
+    this.r.querySelectorAll('span.td-marque-bonus').forEach(function (m) {
+      if (!m.querySelector('.td-symbole-bonus')) { m.textContent = ''; m.appendChild(symboleBonus('', true)); }
+    });
+    this.r.querySelectorAll('h2.td-partie').forEach(function (h) {
+      if (h.closest('.td-aller-plus-loin') || h.querySelector('.td-symbole-bonus')) return;
+      if (h.textContent.replace(/\s+/g, ' ').trim() !== 'Pour aller plus loin') return;
+      h.classList.add('td-titre-loin');
+      h.insertBefore(document.createTextNode(' '), h.firstChild); h.insertBefore(symboleBonus(), h.firstChild);
     });
   };
   Feuille.prototype.automatismesFigure = function () {
@@ -2555,6 +2601,7 @@
     this.barre = barre;
     this.garderFocusVisible();
     var fin = el('div', { class: 'td-fin' }, [this.validee, el('p', { class: 'td-vie-privee', text: 'Rien n\'est envoyé : tout se corrige sur cet appareil. Tes réponses servent 24 heures, sur cet appareil seulement. Ensuite, elles sont effacées : à cette heure-là si la page est encore ouverte, sinon à la prochaine ouverture d\'un TD en ligne sur cet appareil.' }), this.expire]);
+    espacesSignes(fin);   // T331 : « envoyé : », « effacées : » (le texte est posé après espacesInsecables)
     var pied = this.r.querySelector('.td-pied');
     this.r.insertBefore(fin, pied || null);
   };
@@ -2569,11 +2616,11 @@
     var txt = faites + ' question' + (faites > 1 ? 's' : '') + ' réussie' + (faites > 1 ? 's' : '') + ' sur ' + req.length;
     // « 18 sur 18, et 3 sur 9 pour aller plus loin » quand la feuille a une partie « Pour aller plus loin » (T177)
     var loin = bonus.some(function (q) { return q.loin; });
-    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus : ' + bf + ' sur ' + bonus.length;
-    this.texteJauge.textContent = 'Avancement : ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
+    if (bonus.length) txt += loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus' + INSECABLE + ': ' + bf + ' sur ' + bonus.length;
+    this.texteJauge.textContent = 'Avancement' + INSECABLE + ': ' + faites + ' sur ' + req.length + (bonus.length ? (loin ? ', et ' + bf + ' sur ' + bonus.length + ' pour aller plus loin' : ' · bonus ' + bf + ' sur ' + bonus.length) : '');
     // une feuille sans question corrigée en ligne (réponses rédigées, papier) n'est jamais « validée » d'office (T123c)
     if (!req.length) {
-      txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus : ' + bf + ' sur ' + bonus.length : '');
+      txt = 'Aucune question corrigée en ligne sur cette feuille' + (bonus.length ? ' · bonus' + INSECABLE + ': ' + bf + ' sur ' + bonus.length : '');
       this.texteJauge.textContent = txt;
       this.jauge.firstChild.style.width = '0%';
     }

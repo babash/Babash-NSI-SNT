@@ -1064,7 +1064,10 @@ textarea.td-libre { width: 100%; resize: vertical; }
   /* sauts de page voulus, blocs gardés ensemble */
   .td [data-saut="avant"] { break-before: page; }
   .td [data-saut="apres"] { break-after: page; }
-  .td [data-ensemble] { break-inside: avoid; }
+  /* T331 : !important, car data-ensemble est une demande explicite de la page ; sans lui, les règles « break-inside: auto »
+     d'une question qui a un code, un tableau ou une figure (.td-q:has(…), plus spécifiques) l'emportaient : l'attribut
+     posé sur une question restait sans effet (td-bac-processus feuille 3, q17 ; dm-poo-liste, q8) */
+  .td [data-ensemble] { break-inside: avoid !important; }
   .td [data-avec-suivant] { break-after: avoid; }
   /* code compact : interligne serré (10 pt toujours) */
   /* T261 : la variable aussi (les lignes et les bandes d'indentation en dépendent : sans elle, le gain était nul) */

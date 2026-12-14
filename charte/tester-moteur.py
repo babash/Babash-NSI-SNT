@@ -43,6 +43,10 @@ T268 : plus de débord hors du cadre ; un code trop large prend toute la largeur
    numéro, sans rangée plus haute, dans « Pour aller plus loin », la pastille d'écran et la légende posée par le moteur.
 Code de sortie : 0 si tout est conforme.
 
+Les étoiles (T331) : python3 -I charte/tester-moteur.py --etoiles [page.html …] (sans page : toutes les pages de TD
+  du dépôt), à l'écran et sur papier : aucun ★ ne désigne un bonus (le coffre), « À retenir » garde son ★ et n'a aucun
+  coffre ; les ★ que le moteur laisse (une phrase) sont listés, avec leurs lignes dans la source.
+
 Relevé des lignes de code qui passent encore à la suite (T268, la liste de ce que les Ateliers raccourcissent) :
   python3 -I charte/tester-moteur.py --lignes-coupees [page.html …] [--json fichier.json]
   (sans page : toutes les pages de TD du dépôt) ; à 1440 et 1000 px, page par page : la question, le numéro de la
@@ -266,6 +270,12 @@ def essais_t261(p, base, pages):
         etoile: e.textContent.includes(String.fromCharCode(0x2605)), texte: e.textContent.replace(/\\s+/g, ' ').trim() }; })""")
     ok(all(x['s'] == 1 and not x['etoile'] and 'Question marquée' in x['texte'] and 'en plus, pour aller plus loin.' in x['texte'] for x in r),
        f'la légende : posée par le moteur (span.td-legende-bonus), et « Question marquée ★ » déjà écrit, chacune avec le coffre, sans étoile ({r})')
+    # T331 : « 1 bonus ★ » déjà écrit et span.td-marque-bonus : le coffre, sans étoile ; le coffre d'une phrase est lu
+    # « coffre » par un lecteur d'écran (role="img", aria-label) ; « À retenir » garde son étoile (feuille de style)
+    r = p.evaluate("""() => { const e = document.getElementById('leg3'), l = document.querySelector('#leg1 svg');
+        return { s: e.querySelectorAll('svg.td-symbole-bonus[role="img"][aria-label="coffre"]').length, etoile: e.textContent.includes(String.fromCharCode(0x2605)),
+          legende: l && l.getAttribute('role') === 'img' && l.getAttribute('aria-label') === 'coffre' && !l.hasAttribute('aria-hidden') }; }""")
+    ok(r['s'] == 2 and not r['etoile'] and r['legende'], f'« 1 bonus ★ » et la marque td-marque-bonus : le coffre, lu « coffre » par un lecteur d\'écran, comme celui de la légende ({r})')
     # 11f bis. (T268, C22) imprimé : dans un code à trous, 6,2 mm seulement pour une ligne qui a une case ; chaque case de
     # t1 à la place de sa réponse modèle (« 0 » : 12 mm ; « taille(a.droit) », 15 caractères : 40 mm) ; la consigne papier ;
     # le côte à côte « papier seulement », côte à côte sur papier
@@ -466,9 +476,73 @@ def lignes_coupees():
     return 0
 
 
+RELEVE_ETOILES = r"""() => {
+  const ET = String.fromCharCode(0x2605), res = { restes: [], bonus: [], coffreRetenir: 0, retenir: 0, retenirEtoile: 0, coffres: 0 };
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    n.parentElement.closest('pre, code, kbd, samp, svg, textarea, script, style, noscript, .td-code') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n;
+  while ((n = w.nextNode())) {
+    const v = n.nodeValue; if (v.indexOf(ET) < 0) continue;
+    const el = n.parentElement, bloc = el.closest('p, li, th, td, h1, h2, h3, h4, label, figcaption, div') || el;
+    const x = { texte: bloc.textContent.replace(/\s+/g, ' ').trim().slice(0, 90), q: (el.closest('.td-q') || {}).id || '' };
+    const k = v.indexOf(ET), av = v.slice(0, k), ap = v.slice(k + 1);
+    // un ★ qui désigne un bonus : « bonus ★ », « ★ bonus », dans une question bonus ou dans « Pour aller plus loin »
+    if (/bonus[ \u00a0]*$/.test(av) || /^[ \u00a0]*bonus/.test(ap) || el.closest('.td-q[data-bonus], .td-aller-plus-loin')) res.bonus.push(x);
+    else res.restes.push(x);
+  }
+  document.querySelectorAll('.td-encadre[data-genre="retenir"]').forEach(e => {
+    res.retenir++; res.coffreRetenir += e.querySelectorAll('.td-symbole-bonus').length;
+    const t = e.querySelector('.td-encadre-titre'); if (t && getComputedStyle(t, '::before').content.includes(ET)) res.retenirEtoile++;
+  });
+  // et tout titre « À retenir » écrit autrement (h2, h3, titre d'encadré, gras) : aucun coffre
+  document.querySelectorAll('h2, h3, h4, .td-encadre-titre, b, strong').forEach(t => {
+    if (/^\s*(\u2605\s*)?À retenir/.test(t.textContent)) { res.titresRetenir = (res.titresRetenir || 0) + 1; res.coffreRetenir += t.querySelectorAll('.td-symbole-bonus').length; } });
+  res.coffres = document.querySelectorAll('svg.td-symbole-bonus').length;
+  return res;
+}"""
+
+
+def etoiles():
+    """T331 : sur toutes les pages de TD (ou celles données), à l'écran et sur papier : aucun ★ ne désigne plus un bonus,
+    aucun coffre dans « À retenir », dont le titre garde son ★ ; les ★ restants (que le moteur ne peut pas reconnaître
+    sûrement) sont listés : fichier, ligne de la source, texte. Échoue sur un ★ de bonus ou un coffre dans « À retenir »."""
+    args = [a for a in sys.argv[1:] if a not in ('--etoiles', '--tout')]
+    liste = args or [l.strip()[2:] for l in os.popen(f"cd {RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . | sort") if l.strip()]
+    liste = [os.path.relpath(os.path.abspath(u), RACINE) if os.path.exists(u) else u for u in liste]
+    s = serveur(); base = f'http://127.0.0.1:{s.server_address[1]}'
+    restes, mauvais, nretenir, ncoffres, ntitres = [], [], 0, 0, 0
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); p = b.new_page(viewport={'width': 1280, 'height': 900})
+        for u in liste:
+            for media in ('screen', 'print'):
+                p.emulate_media(media=media)
+                p.goto(base + '/' + u); p.evaluate('document.fonts.ready'); p.wait_for_timeout(150)
+                r = p.evaluate(RELEVE_ETOILES)
+                if r['bonus'] or r['coffreRetenir'] or r['retenirEtoile'] != r['retenir']:
+                    mauvais.append((u, media, r['bonus'], r['coffreRetenir'], r['retenir'] - r['retenirEtoile']))
+                if media == 'screen':
+                    nretenir += r['retenir']; ncoffres += r['coffres']; ntitres += r.get('titresRetenir', 0)
+                    src = open(os.path.join(RACINE, u), encoding='utf-8').read().split('\n')
+                    for x in r['restes']:
+                        lignes = [i + 1 for i, l in enumerate(src) if '\u2605' in l or '&#x2605;' in l]
+                        restes.append((u, lignes, x))
+        b.close()
+    s.shutdown()
+    print(f"{len(liste)} pages, à l'écran et sur papier : {ncoffres} coffres posés, {nretenir} encadrés « À retenir » (data-genre), {ntitres} titres « À retenir ».")
+    for u, media, bon, cr, sans in mauvais:
+        ok(False, f'{u} ({media}) : ★ de bonus {bon}, coffres dans « À retenir » {cr}, « À retenir » sans ★ {sans}')
+    ok(not mauvais, 'aucun ★ ne désigne un bonus, aucun coffre dans « À retenir », chaque « À retenir » garde son ★')
+    print(f"★ restants, que le moteur ne reconnaît pas sûrement comme un bonus (à voir par l'Atelier) : {len(restes)}")
+    for u, lignes, x in restes:
+        print(f"  {u} (lignes de la source avec ★ : {lignes}) · question {x['q'] or '-'} · « {x['texte']} »")
+    return 1 if echecs else 0
+
+
 def main():
     if '--lignes-coupees' in sys.argv:
         return lignes_coupees()
+    if '--etoiles' in sys.argv:
+        return etoiles()
     s = serveur()
     base = f'http://127.0.0.1:{s.server_address[1]}'
     pages = {'demo': base + '/charte/gabarit-td/demonstration.html', 'essais': base + '/charte/essais/moteur.html'}
