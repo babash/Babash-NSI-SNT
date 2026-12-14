@@ -1,31 +1,38 @@
-# L'exigence de qualité (enseignant, 25/11/2026)
+# Qualité et pédagogie : le résumé commun à toute ressource
 
-Écrit par le chef d'orchestre le 25/11/2026, pour tout agent qui produit ou reprend une ressource. À lire après `CLAUDE.md`, dont le § 5 en donne l'essentiel.
+Pour tout agent qui produit, reprend, relit ou publie une ressource pédagogique. Détail : `detail/exigence-de-qualite.md`.
 
-## Ce que l'enseignant a dit, mot pour mot
-- « Les nouveaux TD ont une très mauvaise mise en page : leur mise en page doit être réfléchie au cas par cas, notamment en insérant des colonnes lorsque c'est pertinent. »
-- « Certaines choses sont mal homogénéisées ou non fonctionnelles, par exemple le TP Linux des premières et des terminales. »
-- « Pour les contrôles tu as tendance à poser 5 questions en une : cela complexifie la correction et pénalise les élèves. Ils sont aussi trop longs, généralement beaucoup de fonctions à écrire. »
-- « De manière générale tout ce que tu rends doit être d'une extrême qualité. Passe-y tout le temps nécessaire. »
-- « Mes vieilles ressources sont moins pertinentes que les nouvelles : tout ce que tu dois faire doit être mieux que ce que j'ai fait. »
+## Ce que l'enseignant cherche
+Ses élèves lisent lentement, souvent en français langue seconde, et doutent d'eux. Il veut des ressources qui mettent en confiance, qu'il distribue sans retouche, et meilleures que ses anciens documents. Le temps n'est pas une contrainte ; la qualité en est une. Un défaut qu'on laisse passer, c'est lui qui le trouve.
 
-## Ce que cela change pour tout agent
-1. **Le temps n'est pas une contrainte, la qualité si.** On ne rend pas « conforme aux outils » : on rend ce qu'un·e enseignant·e exigeant·e distribuerait sans retouche. Un outil vert ne prouve pas qu'une page est bonne : **regarde le résultat** (chaque page rendue en image, à l'écran et sur papier), comme un·e élève puis comme un·e correcteur·rice, et corrige ce qui gêne avant de rendre.
-2. **Mieux que l'original.** Une ressource reprise d'un ancien document de l'enseignant n'est plus une copie fidèle : on garde ses objectifs, ses exercices et ses bonnes réponses, mais on améliore ce qui peut l'être (consignes plus claires, progression, exemples, mise en page, erreurs corrigées). Toute amélioration de fond (question retirée, ajoutée, reformulée au point de changer ce qui est attendu) est listée dans le rapport, avant / après. Les énoncés officiels du bac restent tels quels.
-3. **Mise en page des TD, au cas par cas.** Pas de gabarit appliqué à l'aveugle. Pour chaque feuille :
-   - ce qui va ensemble est côte à côte : code à gauche et questions à droite, tableau à compléter à côté de son énoncé, petites questions indépendantes en deux colonnes, figure à côté du texte qui en parle ;
-   - une question et sa zone de réponse ne sont jamais séparées par un saut de page ; chaque page est pleine jusqu'en bas (30/11 : `CLAUDE.md`, § 5, « Pleines feuilles A4 » ; une feuille de TD fait 2 ou 4 pages, jamais 3), pas de titre orphelin en bas de page ;
-   - la place pour répondre est celle de la réponse attendue écrite à la main ;
-   - le code est lisible (guides d'indentation, pas de ligne coupée) ; la hiérarchie se voit (parties, exercices, questions) ;
-   - l'écran est aussi soigné que le papier (320, 768 et 1440 px, en clair et en obscur).
-   Chaque choix de mise en page se justifie en une ligne dans le rapport.
-4. **Homogène et fonctionnel.** Deux ressources jumelles (le même TP en première et en terminale, deux feuilles d'un même TD) ont la même structure, les mêmes mots, les mêmes commandes et le même comportement, sauf différence voulue et dite. Tout ce qui est annoncé marche : chaque commande est exécutée réellement, chaque lien ouvert, chaque bouton essayé, chaque correction automatique éprouvée avec de bonnes et de mauvaises réponses.
-5. **Contrôles.**
-   - **Une question = une seule chose demandée = une seule réponse attendue**, notée d'un bloc. Jamais « écris, explique, donne la complexité et teste » dans la même question : on découpe (a, b, c…), chacune avec ses points.
-   - **Plus courts.** Un contrôle se fait dans le temps annoncé par un·e élève moyen·ne, relecture comprise (compte 2 à 3 fois le temps de l'enseignant·e). Peu de fonctions entières à écrire : au plus 2 ou 3 dans un contrôle de 2 h, courtes (8 lignes environ) ; le reste : compléter, corriger une erreur, prévoir une sortie, dérouler une trace, choisir et justifier en une phrase.
-   - Progressif (les premiers points sont accessibles à tout le monde), barème affiché par question, questions indépendantes autant que possible (une erreur en 2 ne fait pas perdre la 3), place pour répondre sur le sujet, corrigé avec barème détaillé et erreurs fréquentes.
-   - Pas de piège propre au langage ni hors programme (règle du 24/11) : on vérifie ce qui a été travaillé.
-6. **Les règles déjà en vigueur** (`CLAUDE.md`, § 4 et § 5) restent : la bonne option ne se repère jamais à sa forme ; pas de piège, mise en confiance ; les mêmes libellés partout ; aucun numéro de chapitre ; tutoiement, langage inclusif ; auteur « Babash - NSI Tani Malandi ».
+## Regarder et essayer
+1. **On regarde le résultat rendu**, pas le code : chaque page en image, à l'écran et sur papier, comme un·e élève puis comme un·e correcteur·rice. Un outil vert ne prouve rien. (C9)
+2. **Tout ce qui est annoncé est essayé réellement** : commande, lien, bouton, correction automatique, avec de bonnes réponses, des réponses justes écrites autrement et des réponses fausses proches. (C6)
+3. **Toute réponse qui se calcule vient d'une exécution réelle**, par un script gardé dans `source/` ; un retour qui affirme un chemin, un côté ou un compte est produit ou contrôlé par ce script. (règle 19 ; R21 ; QCM-3)
+4. **Aucun fait faux** : un message, une notice ou une fiche ne dit que ce qui est vrai aujourd'hui ; un chiffre ou une règle de droit a sa source et sa date. (R3, R7, R26)
+5. **Les défauts déjà rencontrés sont des contrôles**, passés par l'atelier avant de rendre : blancs mesurés, renvois, réponse donnée ailleurs, place pour écrire, temps du tronc calculé. Un contrôle s'essaie aussi à l'envers : il doit refuser un cas faux. (1/12, QCM-8)
 
-## Le rapport
-En plus du format de `CLAUDE.md` (§ 9) : pour chaque ressource, « avant / après » en images (chemins complets), les choix de mise en page ou de fond et leur raison, ce que tu as essayé réellement, et ce qui te laisse encore insatisfait·e : un doute déclaré vaut mieux qu'un défaut découvert par l'enseignant.
+## Les questions
+6. **Pas de piège** : rien ne repose sur une subtilité du langage ni sur du hors programme ; les premières questions sont réussies par tout le monde ; on vérifie ce qui a été travaillé. (C1)
+7. **Une question demande une seule chose**, avec une seule réponse attendue. (C7)
+8. **Une question porte ce dont elle a besoin** (sa figure, son code, ses données) : aucun renvoi à une autre question, une autre partie, une autre feuille, un autre écran. (C21)
+9. **La réponse n'est donnée nulle part ailleurs** : ni par une consigne, un titre, un objectif, une légende, un exemple, une option, un retour, un coup de pouce, ni par « Je sais… » ou une autre question. (R15, N6, N7, N15, R25)
+10. **L'exemple est le plus pertinent possible** : il montre ce que la question veut faire voir (un arbre asymétrique quand la gauche et la droite comptent) ; l'atelier dit pourquoi celui-là. (C23)
+11. **La bonne option ne se repère jamais à sa forme** : ni la plus longue, ni la seule en code, ni l'option à part, ni l'extrême, ni toujours à la même place. On précise les distracteurs, sans dégrader la bonne option. (règle 22 ; QCM-1, QCM-2 ; contrôle : `.github/gardien/qcu_forme.py`)
+12. **« Trouve l'erreur »** : le message d'erreur réel, obtenu par exécution (Python 3.13, SQLite), coloré, cité en entier. (R20, R21, N8)
+
+## La durée
+13. **Les élèves sont 1,5 fois plus lents que le calcul** : le temps calculé est multiplié par 1,5 avant d'être comparé à la durée annoncée. On fait plus court ; au-delà, on coupe. (C24, R16)
+
+## L'aide et les retours
+14. **L'aide en trois temps** : essayer, puis un coup de pouce (une question d'enseignant·e), puis la correction. Un retour ou un coup de pouce ne donne ni la réponse ni la fin du raisonnement. (25/11)
+15. **Une réponse juste écrite autrement est acceptée**, ou reçoit un retour qui le dit ; la correction accepte tout ce que la page déclare juste. (R2, R12, R27)
+16. **Un retour ne dit « c'est juste » ou « il te manque… » que si c'est vrai pour toutes les causes possibles** de la réponse donnée. (R28, QCM-7)
+
+## Reprendre et harmoniser
+17. **Mieux que l'original** : une reprise garde les objectifs, les exercices et les bonnes réponses, et améliore le reste ; tout changement de fond est listé avant / après dans le rapport. Les énoncés officiels du bac restent mot pour mot, avec leur référence. (C10)
+18. **Une ressource dont on retire une partie reste faisable de bout en bout.** (R6)
+19. **Homogène** : deux ressources jumelles ont la même structure, les mêmes mots et le même comportement, sauf différence voulue et dite. (C6)
+
+## Quand lire le détail
+Pour un cas non tranché, une règle à interpréter, une exception à proposer, ou pour relire comme Critique ou Gardien : `detail/exigence-de-qualite.md`. Le goût de l'enseignant par niveau : `coordination/gout-de-l-enseignant.md` du projet.
