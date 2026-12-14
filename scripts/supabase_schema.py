@@ -6,7 +6,8 @@ supabase/schema.sql réunit, dans une seule transaction, le texte des migrations
 commun) et 0005-registre-court-circuit.sql (Court-circuit dans le registre), sans le contrôle
 du projet de l'enseignant : un·e collègue le lance dans son propre projet Supabase. Il y ajoute
 0009 (le Calendrier dans le registre), 0007 et 0008 (le compte commun), puis 0010 (le catalogue) et
-0014 (le haut à gagner), que l'enseignant a collés le 8/12/2026. Le texte
+0014 (le haut à gagner), que l'enseignant a collés le 8/12/2026, et 0015 (« quizz » avec deux z dans les
+textes affichés, T333 ; 0010 n'est pas réécrit : il reste le fichier collé). Le texte
 des migrations est recopié tel quel ; seul ce contrôle est retiré (pour 0005, tout son
 garde-fou : celui de 0003, en tête, vérifie déjà le rôle et l'origine du registre).
 
@@ -42,7 +43,9 @@ ENTETE = """begin;
 --      (migration 0008) ;
 --   G. le catalogue : objets d'avatar, hauts faits, récompenses, activités
 --      reconnues, « Offrir un trophée », classes archivées (migration 0010) ;
---   H. le haut à gagner : le tee-shirt noir à tête de mort (migration 0014).
+--   H. le haut à gagner : le tee-shirt noir à tête de mort (migration 0014) ;
+--   I. « quizz » avec deux z dans les textes affichés du catalogue
+--      (migration 0015).
 --  La migration 0002 n'y est pas : elle corrige les droits d'objets qui
 --  existaient déjà dans le projet de l'enseignant.
 --
@@ -52,7 +55,7 @@ ENTETE = """begin;
 --  dans une seule transaction, et le sel n'est jamais tiré deux fois.
 --
 --  NE PAS MODIFIER À LA MAIN : ce fichier est fabriqué à partir de 0001,
---  0003, 0005, 0009, 0007, 0008, 0010 et 0014 par scripts/supabase_schema.py (même texte, sans le
+--  0003, 0005, 0009, 0007, 0008, 0010, 0014 et 0015 par scripts/supabase_schema.py (même texte, sans le
 --  contrôle du projet de l'enseignant). Il change dans le même commit qu'eux
 --  (règle M2).
 --  Détails : LISEZMOI.md.
@@ -105,12 +108,14 @@ def fabriquer():
         eleves = re.sub(rf"^-- {n}\. ", f"-- E{n}. ", eleves, count=1, flags=re.M)
     for n in range(1, 6):
         profs = re.sub(rf"^-- {n}\. ", f"-- F{n}. ", profs, count=1, flags=re.M)
-    p10, p14 = lire("0010-catalogue.sql"), lire("0014-haut-a-gagner.sql")
+    p10, p14, p15 = lire("0010-catalogue.sql"), lire("0014-haut-a-gagner.sql"), lire("0015-quizz-deux-z.sql")
     catalogue = entre(p10, "\ndo $$", "\ncommit;", "0010").lstrip("\n")
     haut = entre(p14, "\ndo $$", "\ncommit;", "0014").lstrip("\n")
+    quizz = entre(p15, "\ndo $$", "\ncommit;", "0015").lstrip("\n")
     for n in range(1, 7):
         catalogue = re.sub(rf"^-- {n}\. ", f"-- G{n}. ", catalogue, count=1, flags=re.M)
         haut = re.sub(rf"^-- {n}\. ", f"-- H{n}. ", haut, count=1, flags=re.M)
+        quizz = re.sub(rf"^-- {n}\. ", f"-- I{n}. ", quizz, count=1, flags=re.M)
     droits = droits.replace("-- 1. Schéma public", "-- A1. Schéma public").replace("-- 2. Tous les schémas", "-- A2. Tous les schémas")
     barre = "-- =============================================================================\n"
     return (ENTETE + garde.rstrip() + "\n\n"
@@ -121,7 +126,8 @@ def fabriquer():
             + barre + "-- E. Le compte commun des élèves (migration 0007, version 2.3)\n" + barre + eleves.rstrip() + "\n\n"
             + barre + "-- F. L'espace commun des enseignant·e·s et les classes communes (migration 0008)\n" + barre + profs.rstrip() + "\n\n"
             + barre + "-- G. Le catalogue (migration 0010)\n" + barre + catalogue.rstrip() + "\n\n"
-            + barre + "-- H. Le haut à gagner (migration 0014)\n" + barre + haut.rstrip()
+            + barre + "-- H. Le haut à gagner (migration 0014)\n" + barre + haut.rstrip() + "\n\n"
+            + barre + "-- I. « Quizz » avec deux z dans les textes affichés (migration 0015)\n" + barre + quizz.rstrip()
             + "\n\ncommit;\n")
 
 
@@ -133,7 +139,7 @@ def main():
             print("supabase/schema.sql n'est pas à jour : lancer python3 scripts/supabase_schema.py et le commiter "
                   "avec les migrations (règle M2).")
             return 1
-        print("supabase/schema.sql est à jour (0001 + 0003 + 0005 + 0009 + 0007 + 0008 + 0010 + 0014).")
+        print("supabase/schema.sql est à jour (0001 + 0003 + 0005 + 0009 + 0007 + 0008 + 0010 + 0014 + 0015).")
         return 0
     with open(CIBLE, "w", encoding="utf-8") as f:
         f.write(texte)
