@@ -16,7 +16,7 @@ Ses élèves lisent lentement, souvent en français langue seconde, et doutent d
 6. **Pas de piège** : rien ne repose sur une subtilité du langage ni sur du hors programme ; les premières questions sont réussies par tout le monde ; on vérifie ce qui a été travaillé. (C1)
 7. **Une question demande une seule chose**, avec une seule réponse attendue. (C7)
 8. **Une question porte ce dont elle a besoin** (sa figure, son code, ses données) : aucun renvoi à une autre question, une autre partie, une autre feuille, un autre écran. (C21)
-9. **La réponse n'est donnée nulle part ailleurs** : ni par une consigne, un titre, un objectif, une légende, un exemple, une option, un retour, un coup de pouce, ni par « Je sais… » ou une autre question. (R15, N6, N7, N15, R25)
+9. **La réponse n'est donnée nulle part ailleurs sur la feuille ou dans le quizz** : ni par une consigne, un titre, un objectif, une légende, un exemple, une option, un retour, un coup de pouce, ni par « Je sais… » ou une autre question (sur une autre feuille : admis). (R15, N6, N7, N11, N15, R25)
 10. **L'exemple est le plus pertinent possible** : il montre ce que la question veut faire voir (un arbre asymétrique quand la gauche et la droite comptent) ; l'atelier dit pourquoi celui-là. (C23)
 11. **La bonne option ne se repère jamais à sa forme** : ni la plus longue, ni la seule en code, ni l'option à part, ni l'extrême, ni toujours à la même place. On précise les distracteurs, sans dégrader la bonne option. (règle 22 ; QCM-1, QCM-2 ; contrôle : `.github/gardien/qcu_forme.py`)
 12. **« Trouve l'erreur »** : le message d'erreur réel, obtenu par exécution (Python 3.13, SQLite), coloré, cité en entier. (R20, R21, N8)

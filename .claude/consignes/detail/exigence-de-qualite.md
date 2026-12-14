@@ -15,7 +15,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 | C24 | 08/12 | « Compte que mes élèves sont 1,5 fois plus lents que ce que tu penses : c'était le cas sur les TD des arbres, bonus exclus. On peut et on doit donc faire plus court. » | Le temps calculé d'un tronc (barème commun) est **multiplié par 1,5** avant d'être comparé à la durée annoncée : un tronc annoncé « 30 minutes » ne dépasse pas 20 minutes au barème. Les troncs existants sont raccourcis en conséquence (des questions du tronc passent en bonus) ; on ne remplit toujours la page que par des bonus. Constat de terrain : les feuilles des arbres, calculées à 27 à 30 minutes, ont pris environ 1,5 fois plus, bonus exclus. | TD, TP, contrôles, cours-quizz : tout ce qui annonce une durée |
 
 Précisions et remplacements :
-- **C24** : Précisée au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai ». Remplace le tronc de 35 à 40 minutes (1/12).
+- **C24** : Précisée sur les TD des arbres au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (annoncé 30 minutes, 20 au plus au barème). Le × 1,5 vaut partout ; pour les autres TD, la durée annoncée (le tronc de 35 à 40 minutes du 1/12 ou 30 minutes) est une question posée à l'enseignant.
 
 ## Les règles proposées par les Critiques
 
@@ -30,7 +30,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 
 ## Décisions, cas limites et exceptions
 - **C23, exemples pertinents** : un arbre qui a vraiment des arbres vides là où on les compte ; un arbre asymétrique quand une fonction traite la gauche et la droite (sinon une erreur de côté ne se voit pas) ; un cas où la réponse fausse la plus courante donne un résultat différent de la bonne. Mais un exemple riche en causes rend les retours délicats : voir QCM-7 (`detail/quizz.md`).
-- **C24, la durée** : constat de terrain sur les feuilles des arbres, calculées à 27 à 30 minutes, qui ont pris environ 1,5 fois plus, bonus exclus. Décision au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (`detail/td.md`). La règle vaut pour tout ce qui annonce une durée : TD, TP, contrôles, cours-quizz, QCM (le QCM des arbres : 18 questions, 35 minutes, calculées × 1,5).
+- **C24, la durée** : constat de terrain sur les feuilles des arbres, calculées à 27 à 30 minutes, qui ont pris environ 1,5 fois plus, bonus exclus. Décision au clic du 8/12, 10:20, sur les TD des arbres : « Finir en 30 min pour de vrai » (`detail/td.md`). La règle vaut pour tout ce qui annonce une durée : TD, TP, contrôles, cours-quizz, QCM (le QCM des arbres : 18 questions, 35 minutes, calculées × 1,5).
 - **Avant le 8/12**, les fiches de rôle disaient « compte 2 à 3 fois ton propre temps » (ou « le temps de l'enseignant·e ») : c'est une autre mesure, le temps de l'agent ou de l'enseignant·e, et non le barème par question. Elle reste un repère pour un contrôle ; C24 fixe le calcul.
 - **La réponse donnée ailleurs** (2/12 au 7/12, TD des arbres) : cas rencontrés : la consigne d'une question bonus qui donne la réponse d'une question du tronc ; un retour qui donne la réponse d'une autre question ; une option fausse et son retour qui donnent la réponse d'une question suivante ; l'exemple résolu qui donne les réponses des deux questions qui suivent ; « Je sais… » qui la contient. Admis : un arbre-réponse dessiné sur une autre feuille.
 - **Retours** : par défaut, « Pas encore. Réessaie. » (R3). Un retour d'une réponse presque juste dit d'abord ce qui est juste (8/12), seulement si c'est vrai pour toutes les causes de la valeur fausse.

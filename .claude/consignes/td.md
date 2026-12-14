@@ -3,7 +3,7 @@
 Pour une feuille de TD, un TP ou un TD type bac. À lire avec `exigence-de-qualite.md` et `ecriture.md`. Détail : `detail/td.md`. Mode d'emploi du moteur : `charte/gabarit-td/LISEZMOI.md`.
 
 ## Ce que l'enseignant cherche
-Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, « tassée » sur papier et autocorrective en ligne. Chaque feuille a sa mise en page, pensée pour elle.
+Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, « tassée » sur papier et autocorrective en ligne.
 
 ## Les deux supports
 1. **Toujours un PDF imprimable et une page en ligne** autocorrective, sans compte ni envoi de données. « Imprimer la feuille » imprime la feuille vierge ; le PDF publié est celui-là ; aucune réponse ne reste dans un PDF. (règle 19, R14 ; contrôles : `charte/verifier-td.py`, `.github/gardien/td_papier.py`)
@@ -15,8 +15,8 @@ Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, «
 5. Les numéros de questions continuent d'une feuille à l'autre ; une seule numérotation, sur papier et à l'écran. En SNT, la feuille nomme la capacité du programme. (1/12, R17, R9)
 
 ## Le tronc et les bonus
-6. **Un tronc fini par tous, annoncé « 30 minutes » : 20 minutes au plus au barème commun** (× 1,5). Puis « Pour aller plus loin ». « Je sais… » ne porte que sur le tronc. (C24, 8/12)
-7. **On remplit la page par des bonus, jamais en allongeant le tronc.** Un bonus peut rester à sa place, marqué du coffre (l'étoile ne marque que « À retenir »). (1/12, 2/12, 7/12)
+6. **Un tronc fini par tous**, puis « Pour aller plus loin » ; « Je sais… » ne porte que sur le tronc. **Temps calculé au barème × 1,5 ≤ durée annoncée.** Arbres : annoncé « 30 minutes », 20 au plus au barème ; autres TD : question posée à l'enseignant. (C24, 8/12)
+7. **On remplit la page par des bonus, jamais en allongeant le tronc.** Un bonus peut rester à sa place, marqué par le moteur : le coffre, l'étoile ne gardant que « À retenir » (moteur `design/t268`, pas encore publié). (1/12, 2/12, 7/12)
 8. **Fonction récursive** : à compléter dans le tronc ; « écris-la en entier » est un bonus. Les deux écritures (une ligne comme au bac ; trois lignes `g`, `d`, `return`) sont montrées dans « À retenir », acceptées partout, données au corrigé. (1/12, 3/12)
 
 ## Le papier

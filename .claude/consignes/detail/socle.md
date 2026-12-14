@@ -24,7 +24,7 @@ Aucune pour ce domaine.
 - **R1 à R24** : règles proposées par les Critiques le 25/11 (T148 à T158), appliquées par délégation.
 - **R25 à R29** : les règles du socle des escape games (Critique de l'escape game, 1/12 et 2/12 ; `commun/LISEZMOI.md` du dépôt `escape-nsi`). Le journal du 30/11 avait aussi appelé « R25 à R29 » cinq règles du Critique du cours-quizz des arbres (T172), et « R25 à R32 » huit règles du Critique des TD des arbres (T175, « à renuméroter ») : ces numéros n'ont jamais été inscrits. Les cinq règles de T172 portent ici les numéros N6 à N10. Le texte des huit règles de T175 est perdu (dossier de travail effacé) ; `charte/gabarit-td/LISEZMOI.md` cite encore l'une d'elles sous le nom « R27 proposée » (un retour ne donne jamais la valeur attendue) : c'est aujourd'hui la règle 14 du résumé `exigence-de-qualite.md`.
 - **N1 à N5** : règles du Critique des fiches (T173, 30/11), telles que le journal les donne.
-- **N6 à N14** : numéros **attribués par la refonte (T305)** à des règles qui n'en avaient pas ou plus : N6 à N10, les cinq règles du Critique du cours-quizz des arbres (T172, 30/11) ; N11 à N14, quatre décisions par délégation du 2/12 sur le papier des TD des arbres.
+- **N6 à N14** : numéros **attribués par la refonte (T305, le 14/12)** à des règles qui n'en avaient pas ou plus : N6 à N10, les cinq règles du Critique du cours-quizz des arbres (T172, 30/11) ; N11 à N14, quatre décisions par délégation du 2/12 sur le papier des TD des arbres.
 - **N15 à N17** : règles de la Critique des feuilles ABR (T260, 3/12). Son rapport est perdu ; leur contenu est **reconstitué** d'après les décisions par délégation que le journal en a gardées. À confirmer par le chef d'orchestre.
 - **QCM-1 à QCM-9** : règles des Critiques du QCM Pronote des arbres (T287 : 1 à 6 ; T291 : 7 à 9, que son rapport appelle R1 à R3). Rapports : `critique/t287-qcm-arbres-revision.md` et `critique/t291-qcm-arbres-second-passage.md` du projet.
 - Dans le portrait du goût : P (partout), 2de, 1re, Tle, et G (réponses au clic du 25/11).
@@ -34,7 +34,7 @@ Aucune pour ce domaine.
 |---|---|
 | Tâche « Homogénéisation » du dimanche à 01:44 (1/12) | La tâche « couche-tard » du lundi à 3 h 52, qui la contient (7/12) |
 | « Les huit dépôts des ressources » (21/11) | Neuf dépôts : `escape-nsi` s'ajoute (1/12) |
-| `CLAUDE.md` en neuf sections, qui portait toutes les règles | Le socle court, les résumés et le détail (refonte du 8/12, T305) |
+| `CLAUDE.md` en neuf sections, qui portait toutes les règles | Le socle court, les résumés et le détail (refonte demandée le 8/12, faite le 14/12, T305) |
 
 ## Le texte d'avant la refonte
 

@@ -32,7 +32,7 @@ Un français simple pour des élèves qui le lisent souvent en langue seconde ; 
 ## Les liens et les adresses
 17. **Le lien principal d'une ressource pointe vers elle**, jamais vers une page GitHub. Chaque page publiée porte un lien secondaire « Code source sur GitHub ». (10/11)
 18. **Dans un document qui devient un PDF, tout lien est une adresse complète.** (N1)
-19. **Neuf dépôts de ressources, en minuscules et tirets, sans redirection** : `snt-premier-jour`, `quizz-nsi`, `fiches-nsi`, `timeline-nsi`, `mirage`, `gombessa`, `os-humain`, `nsi-terminale`, `escape-nsi`, sous `https://babash.github.io/<dépôt>/`. On n'écrit plus aucune ancienne adresse. (21/11, 1/12)
+19. **Neuf dépôts de ressources, en minuscules et tirets, sans redirection** : `snt-premier-jour`, `quizz-nsi`, `fiches-nsi`, `timeline-nsi`, `mirage`, `gombessa`, `os-humain`, `nsi-terminale`, `escape-nsi`, sous `https://babash.github.io/<dépôt>/` quand le dépôt a son site (`os-humain` et `nsi-terminale` n'en ont pas : leurs documents sont servis par le site). On n'écrit plus aucune ancienne adresse. (21/11, 1/12)
 
 ## Quand lire le détail
 Pour un cas de cliché, de religion, de marque ou de crédit, un type sans préfixe évident, un libellé absent du référentiel, ou pour relire comme Critique ou Gardien : `detail/ecriture.md`.

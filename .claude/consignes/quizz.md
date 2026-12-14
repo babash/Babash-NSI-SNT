@@ -7,7 +7,7 @@ Apprendre par la question, avec peu de texte, et corriger l'erreur avec bienveil
 
 ## Pour tous les quizz
 1. **Une note de cadrage validée avant toute génération** ; pour les QCM Pronote, le chef d'orchestre la valide par délégation. (règle 22, 20/11)
-2. **Des questions à choix unique à 4 options par défaut**, un retour par option. D'autres types varient, avec mesure. (règle 22)
+2. **Des questions à choix unique à 4 options par défaut**, un retour par option. D'autres types (association, nombre simple, réponse courte de 1 à 3 mots) varient, avec mesure : la variété se décide dans la note de cadrage. (règle 22, 8/12)
 3. **Le nom et l'objectif affichés d'une question ne contiennent jamais sa réponse ; le retour d'une option fausse ne donne pas la bonne.** (N6, N7)
 4. **La bonne option ne se repère pas à sa forme** ; une option fausse n'est jamais une phrase vraie « mais pas la bonne raison ». (règle 22, QCM-1, QCM-2, QCM-6 ; contrôle : `.github/gardien/qcu_forme.py`)
 5. **La révision d'un quizz existant ne touche que la forme**, jamais le fond ; une erreur de fond se corrige avec l'accord du chef d'orchestre. (règle 22, 20/11)

@@ -25,7 +25,7 @@ Garder la main sur tout ce qui touche aux données de ses élèves : il voit le 
 13. **Qui voit quoi est tenu par la base**, pas par la page.
 
 ## Les clés et les données
-14. **Une page utilise la clé « publishable »**, envoyée dans l'en-tête `apikey`. Une clé « service_role » ou « secret » n'est jamais écrite, nulle part.
+14. **Une page utilise la clé « publishable »**, envoyée dans l'en-tête `apikey`, jamais en `Authorization: Bearer` quand on écrit l'appel soi-même. Une clé « service_role » ou « secret » n'est jamais écrite, nulle part.
 15. **Toute donnée nouvelle sur les élèves est dite à l'enseignant** dans le résumé du SQL, et dans le champ `donnees_eleves` de la fiche.
 16. Jamais de code de classe réel, de code ou de pseudo d'élève dans un fichier, un exemple ou un essai : des valeurs inventées.
 

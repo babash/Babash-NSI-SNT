@@ -8,13 +8,13 @@ Pour qui écrit, branche, relit ou publie une application de classe (QuizzNSI, C
 ## Ni classement ni comparaison
 1. **Ni classement, ni rang, ni score visible, ni « série de jours »** (on dit « jours différents »), ni total d'XP montré : l'XP reste cachée et se dépense en apparences d'avatar. (règle 21, 20/11)
 2. **Exceptions assumées, et seulement elles** : dans QuizzNSI, le podium, les points et les flammes ; dans le jeu Timeline, le score, la série et le record ; dans Lagon Arena, le Panthéon. (24/11, 8/12)
-3. Avatars et hauts faits ne sont visibles que des camarades de la classe ; l'enseignant·e voit tout pour ses classes. (20/11)
+3. Avatars et hauts faits ne sont visibles que des camarades de la classe ; l'enseignant·e voit tout pour ses classes et peut attribuer de l'XP. Les hauts faits de fidélité sont visibles de toute la classe, en sachant qu'un redoublement peut se deviner. (20/11, 24/11)
 
 ## Le modèle commun
 4. **Chaque application est centralisée sur le compte commun et utilisable sans compte**, par une entrée discrète. La même entrée, les mêmes codes, les mêmes classes, un lien de classe et son QR code. (24/11)
 5. **Le code d'un·e élève se crée à un seul endroit, la planque**, et sert dans toutes les applications. (8/12)
 6. **Un téléphone ne se donne rien** : hauts faits et crédits sont accordés par le serveur ou par la séance que tient l'enseignant·e. (24/11)
-7. **L'espace enseignant·e tutoie et reste « ouvert tel quel »** : ce risque est accepté, et les résumés le disent. Le niveau d'un·e élève n'est changé que par l'enseignant·e. (24/11)
+7. **L'espace enseignant·e tutoie et reste « ouvert tel quel »** : n'importe qui peut en créer un et s'y donner crédits, trophées et niveau ; ce risque est accepté, et les résumés le disent. Le niveau d'un·e élève n'est changé que par l'enseignant·e. Le ménage efface un compte 12 mois après sa dernière visite. (24/11)
 8. Une page ne dit sur les données que ce qui est vrai aujourd'hui ; une application pas encore branchée garde son entrée actuelle. (voir `bases.md`)
 
 ## La capacité
