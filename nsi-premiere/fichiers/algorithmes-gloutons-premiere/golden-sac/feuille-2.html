@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="nsi1-golden-sac-2" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-feuille="2" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="nsi1-golden-sac-2" data-premiere-question="15" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-feuille="2" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -187,7 +187,7 @@ print(f"Extraction terminée ! Objets : {objets_voles} | Poids : {total_kg} kg")
     <pre class="td-attendu">
 Extraction terminée ! Objets : ['Tableau de maître', 'Vase Ming', 'Diadème'] | Poids : 8 kg</pre>
     <p class="td-aide">La place libre, c'est la limite du sac moins le poids déjà utilisé.</p>
-    <p class="td-aide">Quand <code>choisir_meilleur</code> ne trouve rien, elle renvoie <code>None</code> (question 4).</p>
+    <p class="td-aide">Quand <code>choisir_meilleur</code> ne trouve rien, elle renvoie <code>None</code>.</p>
     <p class="td-aide"><code>dico_musee[cible]</code> donne la liste <code>[poids, prix]</code> : le poids est à l'indice 0.</p>
     <div class="td-correction"><pre class="td-code">
 place_libre = limite_sac - poids_actuel

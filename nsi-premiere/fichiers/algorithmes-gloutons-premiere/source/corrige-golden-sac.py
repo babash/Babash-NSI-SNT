@@ -54,6 +54,6 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
     return elu
 
 
-print("f2 q1 : avec 0 au départ, un objet gratuit serait-il choisi ?", choisir_meilleur({"Caillou": [1, 0]}, [], 10),
+print("f2 q15 : avec 0 au départ, un objet gratuit serait-il choisi ?", choisir_meilleur({"Caillou": [1, 0]}, [], 10),
       "; avec -1 au départ : oui (voir ci-dessus avec max_prix = -1)")
-print("f2 q4 : rien ne rentre ->", choisir_meilleur(musee, [], 0))
+print("f2 q18 : rien ne rentre ->", choisir_meilleur(musee, [], 0))
