@@ -318,7 +318,8 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   construite par lui a le même schéma `commun` que la base réelle, objet par objet, droits
   compris (comparé par un Gardien, T278).
 
-Les règles communes des bases sont dans `CLAUDE.md`, § 6, « Les bases Supabase » : une seule
+Les règles communes des bases sont dans `.claude/consignes/bases.md` (leur détail :
+`.claude/consignes/detail/bases.md`) : une seule
 base pour toutes les applications, un schéma par application, l'accès par des fonctions, des
 migrations avec leur fichier inverse. Aucune base n'est modifiée sans que l'enseignant ait vu le
 SQL exact, sauf quand il en donne lui-même la permission pour une migration précise (comme pour

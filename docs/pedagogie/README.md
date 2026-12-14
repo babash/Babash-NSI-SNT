@@ -13,11 +13,11 @@ Ils décrivent les choix de l'auteur des ressources, **Babash - NSI Tani Malandi
 3. **[Les types de ressources](types-de-ressources.md)** (5 minutes). Le rôle de chaque type dans une séquence : lequel choisir, à quel moment.
 4. **Le document du type qui t'intéresse** (5 minutes chacun) :
    [fiche de révision](types/fiche-de-revision.md),
-   [cours-quiz](types/cours-quiz.md),
+   [cours-quizz](types/cours-quiz.md),
    [TD](types/td.md),
    [notebook](types/notebook.md),
    [application de jeu](types/application-de-jeu.md),
-   [quiz Pronote](types/quiz.md),
+   [quizz Pronote](types/quiz.md),
    [contrôle](types/controle.md),
    [exercices de bac](types/exercices-de-bac.md),
    [frise](types/frise.md).

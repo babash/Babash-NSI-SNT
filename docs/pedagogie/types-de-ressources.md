@@ -8,10 +8,10 @@ Une séquence, pour l'auteur, c'est : un cours bref, beaucoup de pratique, une t
 
 | Moment de la séquence | Ce qu'on cherche | Le type | Son document |
 |---|---|---|---|
-| **Découvrir** | Comprendre pourquoi la notion existe, la rencontrer | Cours-quiz ; activité débranchée ; application de jeu | [cours-quiz](types/cours-quiz.md), [application de jeu](types/application-de-jeu.md) |
+| **Découvrir** | Comprendre pourquoi la notion existe, la rencontrer | Cours-quizz ; activité débranchée ; application de jeu | [cours-quizz](types/cours-quiz.md), [application de jeu](types/application-de-jeu.md) |
 | **Pratiquer** | Lire, compléter, corriger, écrire | TD ; notebook (TP) ; application de jeu | [TD](types/td.md), [notebook](types/notebook.md) |
 | **Garder** | Une trace brève, à retrouver | Fiche de révision | [fiche de révision](types/fiche-de-revision.md) |
-| **Entretenir** | Des automatismes, un peu chaque jour | Quiz Pronote ; DM flash ; application de jeu en autonomie | [quiz](types/quiz.md) |
+| **Entretenir** | Des automatismes, un peu chaque jour | Quizz Pronote ; DM flash ; application de jeu en autonomie | [quizz](types/quiz.md) |
 | **Vérifier les bases** (mi-séquence) | Savoir qui a les briques de base | Contrôle de notions | [contrôle](types/controle.md) |
 | **Évaluer** (fin de séquence) | Mesurer, au format de l'examen en terminale | Contrôle | [contrôle](types/controle.md) |
 | **Préparer le bac** | S'entraîner sur de vrais sujets | Exercices de bac | [exercices de bac](types/exercices-de-bac.md) |
@@ -24,7 +24,7 @@ Une séquence, pour l'auteur, c'est : un cours bref, beaucoup de pratique, une t
 - **Quand.** Après le cours, pendant les TD et les TP (gardée sous les yeux), avant un contrôle.
 - **Exemple.** [Les piles et les files](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=fiche-piles-files-python). → [Le document](types/fiche-de-revision.md)
 
-### Le cours-quiz
+### Le cours-quizz
 - **Son rôle.** Le cours, en diapositives courtes, avec des questions au milieu : on explique, puis on vérifie tout de suite.
 - **Quand.** En tête de séquence, pour introduire une notion (20 minutes environ, 12 questions), ou pour une séance de révision. En classe sur les téléphones, ou seul·e.
 - **Exemple.** [QuizzNSI : « Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files). → [Le document](types/cours-quiz.md)
@@ -44,10 +44,10 @@ Une séquence, pour l'auteur, c'est : un cours bref, beaucoup de pratique, une t
 - **Quand.** Pour lancer un chapitre, pour le réviser, ou en autonomie hors de la classe.
 - **Exemples.** [Lagon Arena](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=lagon-arena), [Expédition Gombessa](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=expedition-gombessa), [Alien Python](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=alien-python), [Court-circuit](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=court-circuit). → [Le document](types/application-de-jeu.md)
 
-### Le quiz Pronote
+### Le quizz Pronote
 - **Son rôle.** L'automatisme et le diagnostic : quelques questions à choix unique, avec une explication pour chaque réponse.
 - **Quand.** En rituel de début de séance, ou à la maison, sur téléphone : un travail court et régulier.
-- **Exemple.** Aucun quiz Pronote n'est encore publié sur le site ; les questions du cours-quiz suivent les mêmes règles. → [Le document](types/quiz.md)
+- **Exemple.** Aucun quizz Pronote n'est encore publié sur le site ; les questions du cours-quizz suivent les mêmes règles. → [Le document](types/quiz.md)
 
 ### Le contrôle et le contrôle de notions
 - **Son rôle.** Le contrôle de notions vérifie les briques de base à mi-chapitre. Le contrôle de fin de séquence évalue, au format du bac en terminale.
@@ -81,13 +81,13 @@ La séance type de l'auteur, et le type de ressource qui va dans chaque temps :
 
 | Temps | Phase | Ce qui s'y utilise |
 |---|---|---|
-| 10 min | Lancement : rituel, critères de réussite | Un quiz ou un rituel |
+| 10 min | Lancement : rituel, critères de réussite | Un quizz ou un rituel |
 | 40 min | Action 1, en binôme | Un TD, un notebook ou une application de jeu |
 | 10 min | Régulation : les blocages de la classe | Un exercice bilan ou de révision |
 | 40 min | Action 2 : poursuivre, approfondir, aider | La suite de l'activité, les bonus |
 | 10 min | Clôture | Le ticket de sortie |
 
-En SNT, la séance dure 1 h : un quiz en début de séance, un cours en texte à trous, et le plus de temps possible sur ordinateur.
+En SNT, la séance dure 1 h : un quizz en début de séance, un cours en texte à trous, et le plus de temps possible sur ordinateur.
 
 ## Et dans la bibliothèque du site ?
 
@@ -96,11 +96,11 @@ La [bibliothèque](https://babash.github.io/Babash-NSI-SNT/bibliotheque/) classe
 | Ici | Dans la bibliothèque |
 |---|---|
 | Fiche de révision | Fiche de synthèse ou de révision |
-| Cours-quiz | Cours + Exerciseur |
+| Cours-quizz | Cours + Exerciseur |
 | TD | TD |
 | Notebook | TP (parfois Exerciseur) |
 | Application de jeu | Jeu, Exerciseur |
-| Quiz Pronote, contrôle, contrôle de notions | Évaluation |
+| Quizz Pronote, contrôle, contrôle de notions | Évaluation |
 | Exercices de bac | TD ou Évaluation |
 | Frise | Outil pour la classe, Jeu |
 

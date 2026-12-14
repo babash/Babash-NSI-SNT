@@ -3,9 +3,10 @@
 *Qui entretient le site, qui possède quels fichiers, et les règles de conception que suit chaque ressource. Retour au [README](../README.md).*
 
 Le site est entretenu par une équipe d'agents Claude (Gardien, Critique, Architecte, Bibliothécaire,
-Designer, Atelier, Atelier des quiz et Vigie), coordonnés par un chef d'orchestre. Leurs règles communes sont
-dans `CLAUDE.md`, à la racine du dépôt, la fiche de chaque rôle dans `.claude/agents/`, et
-l'exigence de qualité de l'enseignant dans `.claude/consignes/exigence-de-qualite.md`.
+Designer, Atelier, Atelier des quizz et Vigie), coordonnés par un chef d'orchestre. Leur socle commun
+est dans `CLAUDE.md`, à la racine du dépôt ; les règles de chaque domaine, en deux niveaux (un
+résumé d'une page, puis le détail, qui garde les mots de l'enseignant et qu'un agent ne lit que si
+c'est nécessaire), dans `.claude/consignes/` ; la fiche de chaque rôle dans `.claude/agents/`.
 Chaque tâche se fait sur sa propre branche ; seul le Gardien publie sur `main`, après ses contrôles,
 et dès que c'est sûr : un point d'écriture mineur ne bloque pas, il part dans une branche de suite ;
 un fait faux à l'écran (une phrase qui annonce ce que la page ou la base ne fait pas encore, un
@@ -26,7 +27,7 @@ question ne demande qu'une chose, le sujet se fait dans le temps annoncé, et il
 fonctions entières à écrire.
 
 **Le ou la Critique** (rôle créé le 25 novembre 2026, à la demande de l'enseignant) relit chaque
-ressource pédagogique avant le Gardien : TD, TP, cours, contrôle, quiz, fiche de révision,
+ressource pédagogique avant le Gardien : TD, TP, cours, contrôle, quizz, fiche de révision,
 exercices d'une application (sauf accord du chef d'orchestre, inscrit au journal). Il ou elle fait la ressource en entier, comme un·e élève puis comme
 un·e correcteur·rice, et la juge du point de vue des attendus du bac, de la pédagogie, de la
 notation et de la compétence travaillée, au crible du registre des critiques de l'enseignant,
@@ -43,13 +44,13 @@ moteur, le gabarit et les outils des TD (`assets/td-en-ligne.js` et `.css`, `cha
 d'avatars (`assets/equipage.js`) et l'habillage des applications (`assets/applis.css`) au
 Designer ; le README, la documentation (`CONTRIBUTING.md` et `docs/`), le
 fichier de licence du dépôt (`LICENSE`) et les outils de `.github/gardien/` au Gardien ;
-`CLAUDE.md`, les fiches des rôles et l'exigence de qualité (`.claude/`) au chef d'orchestre. Le dossier `donnees/` de
+`CLAUDE.md`, les fiches des rôles et les consignes par domaine (`.claude/`) au chef d'orchestre. Le dossier `donnees/` de
 la bibliothèque est à l'Architecte (notamment le format des données et les
 référentiels), sauf les fiches des ressources (`donnees/ressources/`) et la vitrine
 (`donnees/vitrine.json`), qui sont au Bibliothécaire ; l'Architecte peut y créer des fiches
-d'exemple pour illustrer le format, et un Atelier ou l'Atelier des quiz y écrit la fiche en
-brouillon de la ressource qu'il crée. Le dossier `qcm/` (les sources XML des quiz Pronote,
-leurs aperçus et leurs outils) est à l'Atelier des quiz. Le compte commun (`eleve/`,
+d'exemple pour illustrer le format, et un Atelier ou l'Atelier des quizz y écrit la fiche en
+brouillon de la ressource qu'il crée. Le dossier `qcm/` (les sources XML des quizz Pronote,
+leurs aperçus et leurs outils) est à l'Atelier des quizz. Le compte commun (`eleve/`,
 `enseignant/`, `assets/compte-commun.js`), le Calendrier des vacances (`calendrier/`) et le socle
 de la base (`supabase/`) sont à l'Architecte, sauf les banques d'exercices du Calendrier
 (`calendrier/exercices/<thème>.json`), écrites par les Ateliers. Un Atelier ne modifie ni le
@@ -91,20 +92,23 @@ l'enseignant :
   ne laisse pas un téléphone se donner un gain : hauts faits et crédits viennent du serveur ou
   de la séance que tient l'enseignant·e. Une application pas encore branchée garde son entrée et
   ses codes. Les pages en ligne des TD, elles, restent sans compte ni envoi de données ;
-- un **quiz** (un QCM pour Pronote) part d'une note de cadrage validée avant toute génération :
+- un **quizz** (un QCM pour Pronote) part d'une note de cadrage validée avant toute génération :
   depuis le 20 novembre 2026, l'enseignant a délégué au chef d'orchestre la validation et la
-  correction des QCM Pronote. Ses questions sont des QCU à 4 options : une juste et trois distracteurs
+  correction des QCM Pronote. Ses questions sont, par défaut, des QCU à 4 options : une juste et trois distracteurs
   tirés des erreurs typiques des élèves, avec pour chaque option un feedback bienveillant qui
   explique, et l'objectif affiché au début de chaque question ; on y analyse du code et on y
   cherche des erreurs. Le fichier suit le format XML Moodle que lit Pronote, avec toutes ses
   balises obligatoires et le code coloré ; la bonne réponse n'est jamais mise en avant ni placée
-  selon un motif. La révision d'un quiz existant ne touche que la forme, jamais le fond.
+  selon un motif. La révision d'un quizz existant ne touche que la forme, jamais le fond. Depuis le
+  8 décembre 2026, tous les QCM Pronote se corrigent seuls (aucune question à corriger à la main) et
+  tutoient l'élève ; d'autres types de questions que le QCU, avec mesure, se décident dans la note de cadrage.
 
 Une ressource externe ne se modifie pas : sa fiche peut signaler ce qui lui manque. Le ou la
 Critique, puis le Gardien, vérifient ces règles avant la publication d'une ressource. Depuis le
 25 novembre 2026, des Critiques relisent aussi les TD déjà en ligne.
 
-Les décisions de l'enseignant du 20 novembre 2026 s'y ajoutent (`CLAUDE.md`, § 4 à § 6) :
+Les décisions de l'enseignant du 20 novembre 2026 s'y ajoutent (`.claude/consignes/` : `ecriture.md`,
+`design.md`, `applications.md`, `quizz.md`) :
 - « On ne se compare pas, mais on peut être fier·e de ce qu'on a appris » : aucun classement,
   aucun rang, aucun score visible, aucune « série de jours » (on dit « jours différents ») ;
   l'XP reste cachée et se dépense en apparences d'avatar ;
@@ -123,7 +127,7 @@ Les décisions de l'enseignant du 20 novembre 2026 s'y ajoutent (`CLAUDE.md`, §
   validée par l'enseignant), puis, depuis le 24 novembre, aux applications (le socle du site et
   une touche de l'univers propre à chacune) ; pas encore aux fiches de révision, et les contrôles
   gardent le style LaTeX des contrôles de l'enseignant ;
-- le cours-quiz (dépôt QuizzNSI) vient en tête de séquence, avant le cours ou le TD ;
+- le cours-quizz (dépôt QuizzNSI) vient en tête de séquence, avant le cours ou le TD ;
 - le soir : « on ne promeut aucune religion, mais on ne fait pas comme si c'était problématique
   qu'elles existent ou d'en avoir une » (un emblème national, comme le croissant et les étoiles du
   drapeau des Comores sur un maillot, est admis) ; un clin d'œil à une œuvre connue passe par le
@@ -138,19 +142,20 @@ commun reste « ouvert tel quel » : n'importe qui peut s'en créer un, et les r
 risque accepté.
 
 Et celles du 25 novembre 2026 : l'exigence de qualité et le ou la Critique (plus haut) ; les
-ressources seront groupées en séquences (en terminale, typiquement : cours-quiz, fiches, TD, TP et
+ressources seront groupées en séquences (en terminale, typiquement : cours-quizz, fiches, TD, TP et
 activités, TD type bac, contrôle) ; une ressource externe ne sera plus mise en avant sur le site,
-sauf quelques exceptions, chacune à son niveau (`CLAUDE.md`, § 4). Ces deux changements du site
+sauf quelques exceptions, chacune à son niveau (`.claude/consignes/site.md`). Ces deux changements du site
 sont en cours.
 
-Puis celles du 30 novembre et du 1er décembre 2026 (`CLAUDE.md`, § 2 et § 5) : chaque page
+Puis celles du 30 novembre et du 1er décembre 2026 (`.claude/consignes/` : `publication.md`, `td.md`,
+`fiches.md`) : chaque page
 imprimée est pleine jusqu'en bas, et une feuille de TD fait 2 ou 4 pages, jamais 3 ; une feuille
 de TD est un cours-TD (« À retenir » en tête, des automatismes, un exemple résolu avant chaque
 exercice, « Je sais… » ; sauf les TD type bac), avec un tronc fini par tous, puis « Pour aller plus
 loin » ; une fiche de révision se lit sur papier : ni lien dans le corps, ni déroulant, sa réponse
 écrite à l'envers en bas de la fiche, et pas de section « Erreurs fréquentes », sauf pour une
 erreur de Python vraiment très fréquente pour la notion ; dans une page en ligne, un déroulant
-reste admis pour ce qui n'est pas nécessaire pour répondre ; les cours-quiz d'introduction
+reste admis pour ce qui n'est pas nécessaire pour répondre ; les cours-quizz d'introduction
 affichent « 20 minutes environ ». Le travail s'organise aussi autrement : une note de cadrage et
 une feuille pilote avant le reste ; un contrôle proportionné, en trois circuits (léger pour les
 notices, les crédits et la documentation : le Gardien relit le diff, sans navigateur ; normal pour
@@ -158,6 +163,19 @@ une ressource : le ou la Critique, puis le Gardien ; lourd pour le moteur, les d
 bases) ; les défauts déjà rencontrés deviennent des contrôles que l'atelier passe lui-même ; un
 point à l'enseignant par jalon ; et les fondations d'abord : le moteur est publié avant la
 ressource qui en dépend.
+
+Puis celles du 2 au 8 décembre 2026 : une page imprimée est dense partout, pas seulement en bas ;
+une question porte ce dont elle a besoin (son arbre, son code, ses données), sans renvoi à une autre
+question ou à une autre feuille ; sur papier, « Compléter », jamais « recopier et compléter », sauf
+dans les contrôles de terminale ; l'exemple d'un exercice est le plus pertinent possible ; les élèves
+sont 1,5 fois plus lents que le calcul : le temps d'un tronc, calculé au barème, est multiplié par
+1,5 avant d'être comparé à la durée annoncée ; « quizz » s'écrit avec deux z dans les textes ; le
+titre d'une ressource commence par son type (« TD : … ») ; une application de classe est conçue pour
+40 élèves en même temps, et 100 si possible. Le 14 décembre 2026, à la demande de l'enseignant
+(8 décembre : « faire comme le GIEC : des versions pour les dirigeants et des versions
+détaillées »), les consignes ont été refondues : `CLAUDE.md` est un socle court ; chaque domaine a
+un résumé d'une page (`.claude/consignes/`) et un détail (`.claude/consignes/detail/`) ; la table
+`.claude/consignes/correspondance.md` dit où est passée chaque ancienne règle.
 
 Règle d'écriture : les pages du site et les documents pour les élèves s'écrivent en langage
 inclusif chaque fois que c'est pertinent (formulations épicènes, double flexion, féminisation

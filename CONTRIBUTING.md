@@ -1,6 +1,6 @@
 # Contribuer : les règles du travail sur GitHub
 
-*Ces règles valent pour tout ce qui arrive dans ce dépôt : le travail de l'enseignant, propriétaire du site, et celui de l'équipe d'agents Claude qui l'entretient avec lui ([docs/AGENTS.md](docs/AGENTS.md)). Elles reprennent, pour qui les lit sans être un agent, les règles communes de l'équipe, écrites dans `CLAUDE.md`. Retour au [README](README.md).*
+*Ces règles valent pour tout ce qui arrive dans ce dépôt : le travail de l'enseignant, propriétaire du site, et celui de l'équipe d'agents Claude qui l'entretient avec lui ([docs/AGENTS.md](docs/AGENTS.md)). Elles reprennent, pour qui les lit sans être un agent, les règles communes de l'équipe, écrites dans `CLAUDE.md` (le socle) et `.claude/consignes/` (les règles de chaque domaine). Retour au [README](README.md).*
 
 Une question, une idée, un lien cassé : ouvre une [issue](https://github.com/babash/Babash-NSI-SNT/issues). Pour proposer une modification, dis-le d'abord dans une issue.
 

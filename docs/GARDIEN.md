@@ -122,7 +122,10 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   marquée ★ : en plus, pour aller plus loin. ») se compare à chaque ★ que pose le moteur, à l'écran et sur papier :
   « ★ bonus » sur une question `data-bonus` du tronc, une ★ près du numéro d'une question en tableau sur papier (bonus
   du tronc ou « Pour aller plus loin »), et les titres « ★ À retenir » et « ★ Pour aller plus loin » (T262 : « ★ : en
-  plus » était faux, le premier ★ qui suit étant le titre « ★ À RETENIR » ; T266). Pour essayer une question « Écris
+  plus » était faux, le premier ★ qui suit étant le titre « ★ À RETENIR » ; T266). Le coffre, que
+  l'enseignant a choisi le 7/12 pour marquer les bonus à la place de ★ (★ ne marquant plus que « À retenir »),
+  est à venir avec le moteur de la branche `design/t268-remplir-code`, pas encore publiée : ce contrôle
+  changera avec lui, et rien ne le décrit comme publié d'ici là. Pour essayer une question « Écris
   le programme » quand Python ne se charge pas depuis jsDelivr (injoignable depuis les sessions le 2 et le 3/12) : le paquet npm
   `pyodide@0.29.3` (registry.npmjs.org) contient `pyodide.js` et les fichiers qu'il charge ; servi en local par un
   petit serveur qui ajoute l'en-tête
@@ -181,6 +184,20 @@ nom et le nom de leur dépôt) :
 quels que soient les écarts : c'est un inventaire, pas un contrôle. Les fichiers construits de la
 bibliothèque (`donnees/bibliotheque*.json`), qui recopient les fiches, ne sont pas comptés. Les
 chiffres de chaque passage sont suivis dans `coordination/homogeneisation.md` du projet.
+
+Depuis le 14 décembre 2026 (T305, T308), les consignes des agents ont deux niveaux : `CLAUDE.md`, le
+socle ; un résumé d'une page par domaine (`.claude/consignes/<domaine>.md`) ; le détail
+(`.claude/consignes/detail/`), qui garde les mots de l'enseignant ; et la table
+`.claude/consignes/correspondance.md`, qui dit où est passée chaque ancienne règle. Pour toute
+branche qui touche `CLAUDE.md` ou `.claude/` (une branche `orga/`), le Gardien lance
+`python3 -I .claude/consignes/outils/verifier-consignes.py --mesure` : chaque numéro de règle (C, R,
+N, QCM) est défini une fois dans le détail et cité par un résumé ; chaque ligne de la table pointe
+vers un fichier et un titre qui existent ; chaque résumé a sa note d'intention et sa ligne « Quand
+lire le détail », et 800 mots au plus (le socle : 1 800) ; les fiches ne citent que des consignes qui
+existent. `--mesure` compte les mots lus avant de commencer par un Atelier de TD, un Atelier des
+quizz et un Gardien. L'outil vérifie la forme, pas le sens : le Gardien compare lui-même, par
+échantillon large, chaque règle reformulée à son détail, et par script les mots de l'enseignant
+(C1 à C24) et les règles R1 à R24 au registre d'origine.
 
 Les dépôts de l'enseignant sont renommés sans redirection depuis le 21 novembre 2026 (T100) : le
 validateur refuse, dans les fiches et la vitrine, l'ancienne adresse d'un dépôt inscrit dans

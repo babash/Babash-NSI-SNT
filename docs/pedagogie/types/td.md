@@ -37,7 +37,7 @@ La correction se fait **dans le navigateur**. Rien n'est envoyé ailleurs : pas 
 | **Des exercices variés et gradués** : traduire du code en français, trouver l'erreur, compléter, suivre un programme pas à pas, écrire | Lire avant d'écrire ; une première réussite rapide |
 | **Un cours-TD** (l'auteur, 1er décembre 2026 : « Les feuilles de TD doivent contenir des rappels de cours : ce sont des cours-TD (sauf celles type bac) ») : « À retenir » en tête, puis un exemple résolu avant chaque exercice | Le dosage des TD des arbres binaires, validé par l'auteur le 1er décembre 2026, est le modèle |
 | **Des consignes au tutoiement** (« Écris », « Complète », « Dessine »), sur papier comme dans la page en ligne ; un énoncé de bac repris garde ses mots | [Le ton](../regles-universelles.md#22-le-ton--le-tutoiement-sauf-dans-un-contrôle-ou-un-sujet-de-bac) |
-| **Un tronc commun, fini par tous, puis « Pour aller plus loin »** (l'auteur, 1er décembre 2026 : un tronc de 35 à 40 minutes ; cible donnée par délégation : 30 minutes pour un·e élève moyen·ne, 45 au plus pour un·e élève fragile) | La classe est hétérogène |
+| **Un tronc commun, fini par tous, puis « Pour aller plus loin »** (l'auteur, 1er décembre 2026). Le 8 décembre : « Compte que mes élèves sont 1,5 fois plus lents que ce que tu penses » : le temps du tronc, calculé au barème, est multiplié par 1,5 avant d'être comparé à la durée annoncée. Pour les TD des arbres, l'auteur a choisi d'annoncer 30 minutes, avec un tronc de 20 minutes au plus au barème (les feuilles publiées sont encore à raccourcir) ; pour les autres TD, la durée annoncée reste à décider | La classe est hétérogène, et plus lente que le calcul |
 | **Des coups de pouce gradués**, offerts après un premier essai, puis la correction après deux essais faux, ou une fois les coups de pouce lus (l'échelle d'aide, depuis le 1er décembre 2026) | On aide sans donner la solution ; on essaie d'abord |
 | **En terminale, le format du bac** | [Les exercices de bac](exercices-de-bac.md) |
 | **Si l'élève écrit du code en ligne, l'éditeur suit la règle des éditeurs** | Voir [l'application de jeu](application-de-jeu.md#léditeur-de-code-règle-20-de-lauteur) |
@@ -50,7 +50,7 @@ Le style graphique des feuilles de TD est **arrêté** : c'est « Signal pirate 
 - **pas de fond noir** ni de grand aplat sombre à l'impression, et tout reste lisible en noir et blanc : rien d'essentiel ne passe par la couleur ;
 - des **contrastes forts** : 7:1 au moins pour le texte et le code ;
 - les **feuilles sont pleines** (l'auteur, 30 novembre 2026 : « Toutes les feuilles produites doivent être des pleines feuilles A4, pas d'espaces vacants laissés ») : chaque page est remplie jusqu'en bas, ce qui se mesure avec `charte/mesurer-blancs.py` ; une feuille de TD fait 2 ou 4 pages, jamais 3, et seule la dernière page d'un corrigé peut rester en partie vide (1er décembre) ; aucun texte sous 10 pt ;
-- en tête, un bandeau dessiné (quatre paysages qui tournent, sans lien avec le chapitre) et le QR code du cours-quiz du chapitre ; sur papier, « Nom et prénom » et « Classe ».
+- en tête, un bandeau dessiné (quatre paysages qui tournent, sans lien avec le chapitre) et le QR code du cours-quizz ; sur papier, « Nom et prénom » et « Classe ».
 
 Les décisions de l'auteur du 21 novembre 2026 complètent la feuille :
 
@@ -64,6 +64,15 @@ Les décisions de l'auteur du 21 novembre 2026 complètent la feuille :
 - **les numéros des questions continuent d'une feuille à l'autre** d'un même TD (feuille 2 : la question qui suit la dernière de la feuille 1) ;
 - sur papier, la feuille se termine par une ligne **« Code source sur GitHub »** avec l'adresse lisible ; les noms, la licence et la mention de l'IA sont au pied de chaque page ;
 - le **code de départ** d'un programme à compléter est imprimé en haut de son cadre quand la question papier en a besoin : il ne l'est pas si la feuille d'origine n'en donnait pas, ni si ses données sont déjà imprimées sur la feuille ; au-delà de 20 lignes, une ligne dit qu'il est dans la page en ligne.
+
+Les décisions de l'auteur du 2 au 8 décembre 2026 la complètent encore :
+
+- **la page est dense partout**, pas seulement en bas (2 décembre : « On avait dit que tout devait être tassé ») : aucun blanc à côté d'un dessin, d'un tableau ou d'un code, aucune colonne à moitié vide ;
+- **une question porte ce dont elle a besoin** (2 décembre) : son arbre, son code, ses données sont sous les yeux, sans renvoi à une autre question, à une autre partie ou à une autre feuille ;
+- **« Compléter », jamais « recopier et compléter »** (7 décembre) : le code est imprimé avec ses cases, à la taille de l'écriture à la main ; seuls les contrôles de terminale gardent « Recopier et compléter », comme au bac ;
+- **une fonction récursive s'écrit de deux façons** (3 décembre : « Le mieux serait qu'il y ait les deux ») : en une ligne, comme au bac, ou en trois lignes ; « À retenir » montre les deux, toutes deux sont acceptées et le corrigé les donne ;
+- **l'exemple est le plus pertinent possible** (8 décembre) : par exemple un arbre asymétrique quand une fonction traite la gauche et la droite ;
+- **les questions bonus** peuvent rester à leur place, à côté de leur dessin ; elles portent aujourd'hui « ★ ». L'auteur a choisi le 7 décembre de les marquer d'un petit coffre dessiné, l'étoile ne marquant plus que « À retenir » : ce marquage viendra avec la prochaine version du moteur des TD.
 
 Le modèle est le gabarit du site, `charte/gabarit-td/`, avec son mode d'emploi, et son TD pilote sur les boucles, `charte/td-pilote/`. L'objectif reste **le même style** pour toutes les feuilles (contrôles, fiches de séance) : pour elles, il n'est pas encore appliqué.
 

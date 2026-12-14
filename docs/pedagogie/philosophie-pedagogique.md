@@ -41,7 +41,7 @@ Les élèves apprécient le temps sur ordinateur, les documents synthétiques, l
 
 L'apprentissage doit être « visible » (John Hattie) : l'enseignant·e sait ce que l'élève apprend, et l'élève connaît l'objectif et les critères de réussite. Le retour dit **comment faire**, pas seulement « juste » ou « faux ».
 
-- **La ressource.** Dans le cours-quiz [« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files), chaque question affiche son objectif, et chacune des quatre options a son explication : pourquoi elle est fausse, ou pourquoi elle est juste.
+- **La ressource.** Dans le cours-quizz [« Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files), chaque question affiche son objectif, et chacune des quatre options a son explication : pourquoi elle est fausse, ou pourquoi elle est juste.
 - **Dans la séance.** Les critères de réussite s'annoncent au lancement, par niveaux (« Je peux expliquer avec mes mots ce qu'est une condition », puis « Je sais identifier l'erreur… », puis « Je peux créer un programme… »). Un ticket de sortie la termine (« Quelle notion est encore floue pour toi ? »). Ils figurent dans une ressource quand c'est pertinent, pas partout.
 
 ### 2.2 On apprend avec les autres
@@ -102,13 +102,13 @@ Les formes soutenues : l'évaluation formative sans note, l'évaluation par comp
 
 On ne se compare pas, mais on peut être fier ou fière de ce qu'on a appris : on favorise l'entraide, pas le classement. Dans les applications de jeu, l'élève peut gagner de l'XP. Elle reste cachée et se dépense en apparences d'avatar : seuls les avatars et les hauts faits sont visibles, des camarades de la classe seulement ; jamais un score ni un classement ; l'enseignant·e voit tout pour ses classes et peut attribuer de l'XP (décision de l'auteur du 20 novembre 2026). Et quand un·e élève réussit, la classe le sait.
 
-- **Les ressources.** Dans Expédition Gombessa, les élèves d'une classe voient l'avancement de leurs camarades. Dans le cours-quiz, le podium n'arrive qu'à la fin, et la place d'un·e élève hors du podium n'est pas montrée.
+- **Les ressources.** Dans Expédition Gombessa, les élèves d'une classe voient l'avancement de leurs camarades. Dans le cours-quizz, le podium n'arrive qu'à la fin, et la place d'un·e élève hors du podium n'est pas montrée.
 
 ### 2.11 Le quotidien de Mayotte, sans cliché
 
 Mayotte apparaît à travers le quotidien réel des élèves, de façon concrète, quand c'est naturel. Aucun cliché, aucun regard colonial.
 
-- **Les ressources.** Le cours-quiz « Piles et files » part de la boîte de chips en tube, de la file au doukabé et du bouchon jusqu'à Mamoudzou. Le voyageur de commerce fait sa tournée entre les villages de l'île.
+- **Les ressources.** Le cours-quizz « Piles et files » part de la boîte de chips en tube, de la file au doukabé et du bouchon jusqu'à Mamoudzou. Le voyageur de commerce fait sa tournée entre les villages de l'île.
 
 ### 2.12 La culture informatique, par petites touches
 
