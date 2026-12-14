@@ -136,6 +136,7 @@ jobs:
           node scripts/tests/test_notions_cles.js
           node scripts/tests/test_admin_donnees.js
           node scripts/tests/test_calendrier_portier.js
+          python3 -I -B scripts/tests/test_calendrier_structure.py
           python3 -I -B scripts/tests/test_depots_renommes.py
           python3 -I -B scripts/tests/test_liens_seconde_passe.py
 
