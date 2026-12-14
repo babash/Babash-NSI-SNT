@@ -13,8 +13,8 @@
    avatar, la base annonce les gains (crédits, hauts faits) ; un ancien code du Calendrier marche
    encore et se relie (cv_relier_planque) ; « Jouer sans compte » (cv_calendrier_sans_compte) ne
    garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot.
-   LES INVARIANTS DE L'APPAREIL (T298, après le quatrième tour du Gardien T299), avec le réglage « vacances » ;
-   sans lui, la page est celle d'avant, mot pour mot. Ils sont tenus par construction :
+   LES INVARIANTS DE L'APPAREIL (T298, après le quatrième tour du Gardien T299), avec le réglage « vacances ». Ils sont
+   tenus par construction :
    - I1. Une session du Calendrier reliée à une planque (entrée par la planque, ou code relié, quel que soit le chemin
      du lien) ne vit sur l'appareil que tant que CETTE planque y est ouverte (même marque : CompteCommun.qui().marque,
      une empreinte du jeton). Planque fermée, expirée, absente de cet onglet, ou différente : la session est abandonnée
@@ -30,26 +30,50 @@
    - I4. Rien d'une session non accordée n'est dessiné, lu ni atteignable : la question « Relier … ? » s'ouvre sur un
      fond neutre, page inerte ; aucune session ne se relie sans que la personne présente retape le code.
    - I5. Sans « C'est mon téléphone », toute session (planque ou code) vit dans l'onglet seulement, un jour au plus.
-   Où ils sont tenus : sessionAccordee() est le SEUL endroit qui décide (I1, I4) ; afficher(), ouvrirFeuille(),
-   jouer(), calendrier(), compte() et reverifier() le consultent avant tout rendu, et abandonnent la session sinon ;
-   codeAffichable() est le SEUL endroit qui donne un code à afficher (I2), et seulement sur une réponse fraîche de la
-   base (avecCodeVerifie : cv_reprise juste avant ; relié ou injoignable : pas de code) ; l'attente n'a aucun bouton ; demarrer() consomme l'intention (I3) ;
-   garderSession() choisit l'onglet ou le navigateur (I5). Table des états : calendrier/supabase/LISEZMOI.md.
-   Essai : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons). */
+   Où ils sont tenus (T402) :
+   - les décisions sont dans le portier (calendrier/eleve-portier.js), en fonctions pures : accordee (I1, I4),
+     codeAffichable (I2), intention et intentionValide (I3), nouvelleSession (I5). Ici, sessionAccordee() et
+     codeAffichable() ne font que lui demander ;
+   - le rendu n'a que deux portes, toutes deux gardées : afficher() pour la page (le jeu compris), ouvrirFeuille() pour
+     la fenêtre ; elles consultent sessionAccordee() avant de dessiner, et renoncer() sinon (abandonner la session,
+     repartir du début). calendrier(), compte(), jouer() et reverifier() la consultent aussi avant d'appeler la base ;
+   - un code ne s'affiche que par avecCodeVerifie() (cv_reprise juste avant, puis codeAffichable ; relié ou injoignable :
+     pas de code), seule à appeler les deux écrans qui le montrent ; l'attente n'a aucun bouton ; demarrer() consomme
+     l'intention (I3) ; garderSession() demande au portier où vit la session (I5).
+   Table des états : calendrier/supabase/LISEZMOI.md. Un écran de plus (la carte) : une fonction qui dessine par
+   afficher(), se déclare dans actif s'il tourne, et ajoute ses boutons dans ACTIONS.
+   Essais : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons), test_calendrier_portier.js (les
+   décisions, sans navigateur), test_calendrier_structure.py (les deux portes, le code). */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, P = CV.portier, racine = document.getElementById("app");
   var UN_JOUR = 86400000, TRENTE_JOURS = 30 * UN_JOUR;
+  // l'intention de relier vaut 15 minutes (I3)
+  var DELAI_RELIER = 15 * 60000;
+  // une empreinte du code (cyrb53) : elle rattache les données à l'élève sans écrire son code (le portier)
+  var empreinte = P.empreinte;
   var params = new URLSearchParams(location.search);
   var codeLien = (params.get("c") || params.get("classe") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+  // T402 : L'ÉTAT DE LA PAGE, tout entier ici (rien n'est déclaré ailleurs) :
+  // - session : la session du Calendrier (null : personne ; voir garderSession) ; codeLien : le calendrier du lien ;
+  // - etatCal, calId : le calendrier montré (gardé en mémoire seulement) ; banques, tables : les exercices chargés ;
+  // - vue : l'écran montré ; actif : l'écran qui tourne ({ vue, arreter } : le jeu) ; minuterie : la jauge en direct ;
+  // - questionRelier : vrai tant que la question « Relier … ? » est ouverte pour une session pas accordée à la personne
+  //   présente ; seules les actions de la question marchent alors, toute autre abandonne la session (T299) ;
+  // - sansCompte : le calendrier du lien, joué sans compte ; calsDuLien : les calendriers de l'élève, quand le lien en
+  //   propose un autre ;
+  // - avatarFiche, derniersGains, creditsHF, attenteHF, annonceRelier, planqueFermee : ce que la planque a dit
+  //   (l'avatar, les gains pas encore montrés, les crédits des hauts faits, le message du lien, la planque fermée).
   menage();
-  var session = lireSession(), etatCal = null, calId = null, banques = {}, minuterie = null;
+  var session = lireSession(), etatCal = null, calId = null, banques = {}, tables = {}, minuterie = null;
+  var vue = "", actif = null, questionRelier = false, sansCompte = null, calsDuLien = null;
+  var avatarFiche = null, derniersGains = null, creditsHF = null, attenteHF = Promise.resolve(), annonceRelier = null, planqueFermee = false;
   if (session) calId = repris(cleEleve("calendrier"), null);
 
   // ------------------------------------------------------------ T294 : le compte commun (la planque)
   // Branché seulement si le site le dit (COMPTE_COMMUN_CODE_DANS contient « vacances », jour du collage
   // de vacances_0003) et que le module du compte commun est là, en service. Sinon : la page d'avant.
-  var CC = window.CompteCommun || null, BRANCHE = brancher(), sansCompte = null, avatarFiche = null, derniersGains = null;
+  var CC = window.CompteCommun || null, BRANCHE = brancher();
   function brancher() {
     try {
       var r = window.CV_SITE || {}, dans = r.COMPTE_COMMUN_CODE_DANS;
@@ -68,7 +92,6 @@
   // les gains annoncés par la base : sobres, sans total ni comparaison. T298 : les crédits des cases et ceux de chaque
   // haut fait à part (« +5 crédits pour ta case. », « Haut fait : Première case (+20 crédits). »), d'après le
   // catalogue public (CompteCommun.calendrier.creditsDesHautsFaits) ; sans lui, une seule ligne, haut fait compris.
-  var creditsHF = null, attenteHF = Promise.resolve();
   function lignesGains(g) {
     if (!g) return "";
     var l = [], hf = g.hauts_faits || [], parHF = 0, connus = !!creditsHF;
@@ -86,8 +109,6 @@
   }
 
   // ------------------------------------------------------------ ce que garde l'appareil
-  // une empreinte du code (cyrb53) : elle rattache les données à l'élève sans écrire son code (le portier)
-  var empreinte = P.empreinte;
   function duree() { return session && session.garder ? TRENTE_JOURS : UN_JOUR; }
   function cleEleve(nom) { return nom + ":" + (session ? session.proprio : "?"); }
   // une valeur gardée avec son échéance ; lue seulement avant l'échéance
@@ -145,7 +166,6 @@
     }
     fermerSession();
   }
-  var planqueFermee = false;
   function fermerSession() { CV.ecrire("session", null); ecrireOnglet(null); session = null; calId = null; }
   // T298 : la session du Calendrier ne passe jamais avant la planque ouverte sur l'appareil.
   // - entrée par la planque : valable tant que la même planque est ouverte (même marque) ;
@@ -177,7 +197,6 @@
   // elle vaut pour cette session du Calendrier seulement (son propriétaire et l'empreinte de son jeton), dans cet
   // onglet, 15 minutes. Elle ne relie rien : au retour, la question nomme les deux comptes, et il faut retaper son
   // code du Calendrier pour relier.
-  var DELAI_RELIER = 15 * 60000;
   function relierAttendu() {
     try {
       return P.intentionValide(JSON.parse(sessionStorage.getItem("cv:relier") || "null"), session, Date.now());
@@ -275,7 +294,6 @@
   // (scripts/tests/test_calendrier_structure.py le vérifie).
   // Un écran qui tourne (le jeu ; demain, la carte) se déclare dans actif ({ vue, arreter }) : afficher() l'arrête dès
   // qu'un autre écran prend la page. o.telQuel : ni focus ni défilement (le jeu les règle lui-même).
-  var vue = "", actif = null;
   function afficher(v, html, o) {
     if (BRANCHE && session && v !== "question" && v !== "attente" && !sessionAccordee()) return renoncer();
     vue = v; if (actif && v !== actif.vue) { actif.arreter(); actif = null; }
@@ -393,7 +411,7 @@
         afficher("rejoindre", bandeau(session.pseudo) + '<section class="carte"><h2>Rejoindre « ' + esc(k.nom) + " » ?</h2><p>Avec " + esc(k.enseignant) +
           ", du " + esc(CV.dateLongue(k.debut)) + " au " + esc(CV.dateLongue(k.fin)) + '. Tu gardes ton code et tes autres calendriers.</p><div class="pile">' +
           '<button class="btn plein large" data-act="rejoindre">Rejoindre</button><button class="btn large" data-act="pas-rejoindre">Non, rester où je suis</button></div></section>');
-        apresEntree.cals = cals;
+        calsDuLien = cals;
       });
     }
     return choisirCalendrier(cals);
@@ -411,9 +429,7 @@
   }
 
   // ------------------------------------------------------------ accueil par le lien, nouveau code, connexion
-  var calLien = null;
   function accueil(k) {
-    calLien = k;
     afficher("accueil", bandeau(k.nom + " · " + k.enseignant) + '<section class="carte"><h2>' + esc(k.nom) + '</h2><p class="doux">Avec ' + esc(k.enseignant) + ", du " +
       esc(CV.dateLongue(k.debut)) + " au " + esc(CV.dateLongue(k.fin)) + ".</p>" +
       '<ul class="liste"><li>Chaque jour, une case s\'ouvre : un mini-jeu de 10 minutes au plus.</li><li>Trois cases à faire au plus à la fois. Une case oubliée se rattrape : rien ne se perd.</li>' +
@@ -483,7 +499,6 @@
   }
 
   // ------------------------------------------------------------ le calendrier
-  var tables = {};
   function chargerBanques(themes) {
     return Promise.all(themes.map(function (t) {
       return CV.banque(t).then(function (b) {
@@ -545,7 +560,6 @@
     lancerDirect();
   }
   // T294 : en haut du calendrier, l'avatar de la planque et les gains, ou « Relier à ma planque »
-  var annonceRelier = null;
   function cartePlanqueCalendrier() {
     var g = prendreGains(), annonce = annonceRelier ? '<div class="message ok" role="status">' + esc(annonceRelier) + "</div>" : "";
     annonceRelier = null;
@@ -680,9 +694,6 @@
     fermer();
     if (question && session && (questionRelier || !sessionAccordee())) renoncer();
   }
-  // T299 (quatrième tour) : vrai tant que la question « Relier … ? » est ouverte pour une session pas accordée à la
-  // personne présente ; seules les actions de la question marchent alors, toute autre abandonne la session
-  var questionRelier = false;
   function clePartie(numero, niv) { return "partie:" + (session ? session.proprio : "?") + ":" + calId + ":" + numero + ":" + niv; }
 
   // ------------------------------------------------------------ jouer, terminer, envoyer
@@ -770,8 +781,6 @@
       '<button class="btn large" data-act="effacer">Effacer mes données</button></div>', "Mon compte");
   }
 
-  var effacerApres = {};
-
   // ------------------------------------------------------------ T294 : jouer sans compte
   // Les cases ouvertes du calendrier du lien ; rien n'est envoyé ni gardé (pas même la partie en cours).
   function ouvrirSansCompte() {
@@ -798,42 +807,40 @@
   }
 
   // ------------------------------------------------------------ événements
-  document.addEventListener("click", function (ev) {
-    var el = ev.target.closest("[data-act]"); if (!el) return;
-    var a = el.getAttribute("data-act");
-    if (questionRelier && ["fermer", "relier-oui", "pas-moi-code", "theme"].indexOf(a) < 0) return renoncer();
-    if (a === "fermer") { if (el.classList.contains("voile") && ev.target !== el) return; return fermerFenetre(); }
-    if (a === "theme") return CV.basculerTheme();
-    if (a === "demarrer") return demarrer();
-    if (a === "nouveau") return ecranNouveau();
-    if (a === "creer") return creer();
-    if (a === "note") return note();
-    if (a === "connexion") return ecranConnexion();
-    if (a === "entrer") return entrer();
-    if (a === "calendrier") { fermer(); return sansCompte ? dessinerSansCompte() : calendrier(); }
-    if (a === "continuer") return entrerPlanque();
-    if (a === "pas-moi-planque") return quitterPlanque();
-    if (a === "sans-compte") return ouvrirSansCompte();
-    if (a === "relier") return relier();
-    if (a === "relier-oui") return relierOui();
-    if (a === "aller-relier") { noterRelier(true); return; } // la navigation suit le lien
-    if (a === "pas-moi-code") return renoncer();
-    if (a === "mes-calendriers") return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) apresEntreeSansLien(r); });
-    if (a === "case") return fenetreCase(+el.getAttribute("data-n"));
-    if (a === "jouer") return jouer(+el.getAttribute("data-n"), +el.getAttribute("data-niv"));
-    if (a === "corrige") return corrige(+el.getAttribute("data-n"));
-    if (a === "renvoyer") return envoyer().then(calendrier);
-    if (a === "compte") return compte();
-    if (a === "choisir") { choisir(el.getAttribute("data-id")); return calendrier(); }
-    if (a === "changer") { fermer(); return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) { calId = null; choisirCalendrier(r.calendriers || []); } }); }
-    if (a === "rejoindre") {
+  // T402 : ce que fait chaque bouton (data-act), une entrée par action ; un écran de plus y ajoute les siennes
+  var ACTIONS = {
+    fermer: function (el, ev) { if (el.classList.contains("voile") && ev.target !== el) return; return fermerFenetre(); },
+    theme: function () { return CV.basculerTheme(); },
+    demarrer: function () { return demarrer(); },
+    nouveau: function () { return ecranNouveau(); },
+    creer: function () { return creer(); },
+    note: function () { return note(); },
+    connexion: function () { return ecranConnexion(); },
+    entrer: function () { return entrer(); },
+    calendrier: function () { fermer(); return sansCompte ? dessinerSansCompte() : calendrier(); },
+    continuer: function () { return entrerPlanque(); },
+    "pas-moi-planque": function () { return quitterPlanque(); },
+    "sans-compte": function () { return ouvrirSansCompte(); },
+    relier: function () { return relier(); },
+    "relier-oui": function () { return relierOui(); },
+    "aller-relier": function () { noterRelier(true); }, // la navigation suit le lien
+    "pas-moi-code": function () { return renoncer(); },
+    "mes-calendriers": function () { return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) apresEntreeSansLien(r); }); },
+    "case": function (el) { return fenetreCase(+el.getAttribute("data-n")); },
+    jouer: function (el) { return jouer(+el.getAttribute("data-n"), +el.getAttribute("data-niv")); },
+    corrige: function (el) { return corrige(+el.getAttribute("data-n")); },
+    renvoyer: function () { return envoyer().then(calendrier); },
+    compte: function () { return compte(); },
+    choisir: function (el) { choisir(el.getAttribute("data-id")); return calendrier(); },
+    changer: function () { fermer(); return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) { calId = null; choisirCalendrier(r.calendriers || []); } }); },
+    rejoindre: function () {
       return CV.rpc("cv_rejoindre", { p_jeton: session.jeton, p_code_calendrier: codeLien }).then(function (r) {
         if (!r.ok) return erreur(r.message);
         choisir(r.calendrier); calendrier();
       });
-    }
-    if (a === "pas-rejoindre") { codeLien = ""; return choisirCalendrier(apresEntree.cals || []); }
-    if (a === "pas-moi") {
+    },
+    "pas-rejoindre": function () { codeLien = ""; return choisirCalendrier(calsDuLien || []); },
+    "pas-moi": function () {
       // les résultats en attente restent sur l'appareil, rattachés à cet·te élève seulement, jusqu'à leur échéance
       var mes = attente();
       if (mes.length && !window.confirm("Des résultats attendent encore sur ce téléphone. Quitter quand même ? Ils y restent jusqu'au " + jusquA(mes) +
@@ -843,18 +850,26 @@
       fermer(); CV.rpc("cv_deconnexion", { p_jeton: session.jeton }); effacerAppareil(true); noterRelier(false);
       if (parPlanque || planqueOuverte) { avatarFiche = null; return CC.quitter().then(function () { if (parPlanque) return demarrer(); ecranConnexion("Session fermée sur cet appareil (ta planque aussi). Pour revenir, tape ton code.", "info"); }); }
       return ecranConnexion("Session fermée sur cet appareil. Pour revenir, tape ton code.", "info");
-    }
-    if (a === "effacer") {
+    },
+    effacer: function () {
       if (!window.confirm(BRANCHE && (session.planque || session.relie) ? "Effacer ton compte du Calendrier, tes calendriers et tous tes résultats ici ? C'est définitif. Ta planque reste." : "Effacer ton compte, tes calendriers et tous tes résultats ? C'est définitif.")) return;
-      effacerApres.relie = !!(session.planque || session.relie);
+      // entré·e par la planque ou relié : le message le dit (quand la réponse arrive, la session est déjà fermée)
+      var relie = !!(session.planque || session.relie);
       return CV.rpc("cv_effacer_moi", { p_jeton: session.jeton }).then(function (r) {
         if (!r.ok) return erreur(r.message || "L'effacement n'a pas marché : réessaie.", "calendrier");
         fermer(); effacerAppareil();
-        afficher("efface", bandeau() + '<div class="message ok" role="status">' + (BRANCHE && (session === null) && effacerApres.relie
+        afficher("efface", bandeau() + '<div class="message ok" role="status">' + (BRANCHE && relie
           ? "Ton compte du Calendrier et tes résultats sont effacés, dans la base et sur cet appareil. Ta planque (avatar, crédits, hauts faits) reste : elle s'efface dans ta planque."
           : "Ton compte et tes résultats sont effacés, dans la base et sur cet appareil.") + "</div>");
       });
     }
+  };
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]"); if (!el) return;
+    var a = el.getAttribute("data-act");
+    // T299 (quatrième tour) : la question « Relier … ? » ouverte pour une session pas accordée : seules ses actions
+    if (questionRelier && ["fermer", "relier-oui", "pas-moi-code", "theme"].indexOf(a) < 0) return renoncer();
+    if (Object.prototype.hasOwnProperty.call(ACTIONS, a)) return ACTIONS[a](el, ev);
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") fermerFenetre();
