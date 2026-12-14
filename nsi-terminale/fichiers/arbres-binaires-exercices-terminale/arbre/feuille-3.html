@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="5" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-parcours" data-premiere-question="66" data-td-version="6" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="3">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,7 +40,7 @@
     <div class="td-objectifs">
       <p class="td-objectif"><b>Objectif&nbsp;:</b> donner à la main les quatre parcours d'un arbre binaire, puis les programmer.</p>
       <p><b>Dans la séance&nbsp;:</b> après la feuille 2&nbsp;; les parties 1 et 2 sur papier, la partie 3 sur écran&nbsp;; ensuite, le TD type bac «&nbsp;Arbres binaires&nbsp;», feuille 1. <span class="td-legende-bonus"></span></p>
-      <p class="td-duree">30 minutes environ · 9 questions, puis 26 en plus <span class="td-marque-bonus"></span> (25 corrigées en ligne)</p>
+      <p class="td-duree">30 minutes environ · 10 questions, puis 25 en plus <span class="td-marque-bonus"></span> (25 corrigées en ligne)</p>
     </div>
     <noscript><p><b>JavaScript est désactivé&nbsp;:</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
@@ -148,7 +148,7 @@ résultat :   M, L,          R N P S</pre>
             <p class="td-aide">En suffixe, la racine I est écrite en dernier. Et dans le sous-arbre de E&nbsp;?</p>
             <div class="td-correction"><p><b>B D C K Z E I</b>&nbsp;: le sous-arbre gauche (B, D), puis le droit (C, K, Z, E), puis I.</p></div>
           </section>
-          <section class="td-q" data-type="courte" id="q9" data-comparer="liste" data-reponse="I D E B K Z C" data-bonus>
+          <section class="td-q" data-type="courte" id="q9" data-comparer="liste" data-reponse="I D E B K Z C">
             <p class="td-consigne">Son parcours en largeur&nbsp;?</p>
             <p class="td-retour" data-si="I D B E K C Z">C'est le préfixe. En largeur, on finit chaque niveau avant de descendre.</p>
             <div class="td-correction"><p><b>I D E B K Z C</b>&nbsp;: niveau 0 (I), niveau 1 (D, E), niveau 2 (B, K, Z), niveau 3 (C).</p></div>
@@ -329,7 +329,7 @@ print(largeur(Noeud(2, Noeud(1), Noeud(3))))</pre>
 
   <h2 class="td-partie">Je sais…</h2>
   <ul class="td-criteres" data-ensemble>
-    <li>donner les parcours préfixe, infixe, suffixe, à la main&nbsp;;</li>
+    <li>donner les parcours préfixe, infixe, suffixe et en largeur, à la main&nbsp;;</li>
     <li>dérouler un parcours récursif&nbsp;;</li>
     <li>compléter un parcours récursif.</li>
   </ul>

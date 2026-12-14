@@ -19,6 +19,8 @@ Minutes d'un·e élève moyen·ne, lecture de la consigne comprise :
   erreur          3      3             2,5            « Trouve l'erreur »
   instruction     3      3             -              écrire un nœud ou un arbre en une instruction Python
   dessin          4      3             4              dessiner un arbre de 7 à 9 nœuds
+  inserer-dessin  5,5    -             -              insérer plus de 7 clés puis dessiner l'ABR (dessin + raisonner ; T355,
+                                                      règle de la Critique T352)
   retenir         1,5    -             1,5            lire « À retenir »
   exemple         1      1             0,5 à 1        lire un exemple résolu court (moins de 200 caractères, sans trace)
   exemple-long    1,5    1,5           1              lire un exemple résolu long, une trace ou plusieurs dessins
@@ -35,7 +37,7 @@ import os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 BAREME = {'auto': .5, 'auto-liste': 1, 'nombre': .75, 'liste': 1, 'choix': 1, 'raisonner': 1.5, 'cocher': 2,
-          'phrase': 2, 'trace': 3, 'fonction': 3, 'erreur': 3, 'instruction': 3, 'dessin': 4,
+          'phrase': 2, 'trace': 3, 'fonction': 3, 'erreur': 3, 'instruction': 3, 'dessin': 4, 'inserer-dessin': 5.5,
           'retenir': 1.5, 'exemple': 1, 'exemple-long': 1.5}
 
 # Pour chaque feuille : le type de chaque question imprimée (id de sa forme papier) et les lectures, avec les
@@ -72,7 +74,7 @@ FEUILLES = [
     ('ABR 1', 'abr/index.html', {
         'q0': 'auto-liste', 'q1': 'auto', 'q2': 'auto', 'q4': 'auto-liste', 'q4b': 'auto-liste',
         'q5b': 'auto-liste', 'q6': 'cocher', 'q7': 'liste', 'q8': 'liste', 'q8b-papier': 'phrase',
-        'q9c': 'liste', 'q9d': 'liste', 'q9-papier': 'dessin', 'q10': 'liste', 'q11': 'nombre', 'q12': 'liste',
+        'q9c': 'liste', 'q9d': 'liste', 'q9-papier': 'inserer-dessin', 'q10': 'liste', 'q11': 'nombre', 'q12': 'liste',
         'q13': 'liste', 'q14': 'choix', 'q15': 'raisonner', 'q17': 'nombre', 'q17b': 'nombre', 'q17c': 'liste'},
      [('À retenir', 'retenir', None),
       ('exemple : est-ce un ABR', 'exemple-long', ['q6', 'q7', 'q8', 'q8b-papier']),

@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="42" data-td-version="4" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
+<main class="td" data-pages-cible="4" data-td="tle-arbres-recursif" data-premiere-question="42" data-td-version="5" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -79,8 +79,8 @@ def hauteur(a):
   </div>
 
   <h2 class="td-partie">1. Automatismes</h2>
-  <div class="td-automatismes" data-proportions="1/3">
-  <figure class="td-schema"><!--arbre:f2-auto--><svg class="td-arbre" viewBox="0 0 216 156" width="216" height="156" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 5 a seulement un enfant gauche, 2 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 5 a seulement un enfant gauche, 2 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M90.0 112.0L54.0 124.0"/><path d="M18.0 72.0L90.0 84.0"/><path d="M198.0 72.0L162.0 84.0"/><path d="M126.0 32.0L18.0 44.0"/><path d="M126.0 32.0L198.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="138.0" r="14"/><circle cx="90.0" cy="98.0" r="14"/><circle cx="18.0" cy="58.0" r="14"/><circle cx="162.0" cy="98.0" r="14"/><circle cx="198.0" cy="58.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="143.0" font-size="14">2</text><text x="90.0" y="103.0" font-size="14">5</text><text x="18.0" y="63.0" font-size="14">4</text><text x="162.0" y="103.0" font-size="14">8</text><text x="198.0" y="63.0" font-size="14">9</text><text x="126.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>L'arbre <code>a</code>&nbsp;: 5 minutes environ.</figcaption></figure>
+  <div class="td-automatismes" data-proportions="2/5">
+  <figure class="td-schema"><!--arbre:f2-auto--><svg class="td-arbre" viewBox="0 0 216 156" width="216" height="156" role="img" aria-label="Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 5 a seulement un enfant gauche, 2 ; 9 a seulement un enfant gauche, 8."><title>Arbre binaire de racine 6 : 6 a pour enfant gauche 4 et pour enfant droit 9 ; 4 a seulement un enfant droit, 5 ; 5 a seulement un enfant gauche, 2 ; 9 a seulement un enfant gauche, 8.</title><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M90.0 112.0L54.0 124.0"/><path d="M18.0 72.0L90.0 84.0"/><path d="M198.0 72.0L162.0 84.0"/><path d="M126.0 32.0L18.0 44.0"/><path d="M126.0 32.0L198.0 44.0"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="54.0" cy="138.0" r="14"/><circle cx="90.0" cy="98.0" r="14"/><circle cx="18.0" cy="58.0" r="14"/><circle cx="162.0" cy="98.0" r="14"/><circle cx="198.0" cy="58.0" r="14"/><circle cx="126.0" cy="18.0" r="14"/></g><g fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle"><text x="54.0" y="143.0" font-size="14">2</text><text x="90.0" y="103.0" font-size="14">5</text><text x="18.0" y="63.0" font-size="14">4</text><text x="162.0" y="103.0" font-size="14">8</text><text x="198.0" y="63.0" font-size="14">9</text><text x="126.0" y="23.0" font-size="14">6</text></g></svg><!--/arbre--><figcaption>Sur cet arbre, dont la racine s'appelle <code>a</code>, réponds vite&nbsp;: environ 5 minutes.</figcaption></figure>
 
   <section class="td-q" data-type="courte" id="q1" data-comparer="liste" data-reponse="2 8">
     <p class="td-consigne">Ses feuilles, de gauche à droite&nbsp;?</p>
@@ -88,15 +88,15 @@ def hauteur(a):
     <p class="td-retour" data-si="5 8">5 a un enfant&nbsp;: ce n'est pas une feuille.</p>
     <div class="td-correction"><p><b>2 8</b>&nbsp;: les deux nœuds sans enfant.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t">
+  <section class="td-q" data-type="courte" id="q2" data-reponse="6" data-unite="nœuds|noeuds|nœud|noeud" data-avant="taille|t|sa taille">
     <p class="td-consigne">Sa taille&nbsp;?</p>
     <p class="td-retour" data-si="2">La taille compte tous les nœuds, feuilles et racine comprises&nbsp;: les as-tu tous comptés&nbsp;?</p>
     <div class="td-correction"><p><b>6</b> nœuds.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q3" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h">
+  <section class="td-q" data-type="courte" id="q3" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="hauteur|h|sa hauteur">
     <p class="td-consigne">Sa hauteur&nbsp;?</p>
     <p class="td-retour" data-si="4">Tu as compté des nœuds. La hauteur compte les arêtes du plus long chemin.</p>
-    <p class="td-retour" data-si="2">C'est le chemin de droite. Est-ce le plus long&nbsp;?</p>
+    <p class="td-retour" data-si="2">Tu as trouvé un chemin de 2 arêtes. En existe-t-il un plus long&nbsp;?</p>
     <div class="td-correction"><p>6 → 4 → 5 → 2&nbsp;: <b>3</b> arêtes.</p></div>
   </section>
   <section class="td-q" data-type="courte" id="q4" data-reponse="8" data-avant="nœud|noeud">
@@ -187,11 +187,11 @@ def mystere(self):
   </div>
 
   <div class="td-automatismes">
-  <section class="td-q" data-type="courte" id="q10" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="mystere|a.mystere()">
+  <section class="td-q" data-type="courte" id="q10" data-reponse="3" data-unite="arêtes|aretes|arête|arete" data-avant="mystere|a.mystere()|renvoie|elle renvoie|a.mystere() renvoie">
     <p class="td-consigne">Pour l'arbre ci-contre, que renvoie <code>a.mystere()</code>&nbsp;?</p>
-    <p class="td-retour" data-si="5">Tu as compté tous les nœuds. Que fait <code>max</code> des deux côtés&nbsp;?</p>
-    <p class="td-retour" data-si="4">Une feuille renvoie 0, pas 1&nbsp;: on compte les arêtes.</p>
-    <p class="td-retour" data-si="1">Tu n'as suivi que le côté gauche. Que renvoie <code>self.droit.mystere()</code> pour la racine&nbsp;?</p>
+    <p class="td-retour" data-si="5">Que fait <code>max</code> des deux côtés&nbsp;: les additionner, ou garder le plus grand&nbsp;?</p>
+    <p class="td-retour" data-si="4">Que renvoie une feuille avec ce code&nbsp;: 0 ou 1&nbsp;?</p>
+    <p class="td-retour" data-si="1">Que renvoie <code>self.droit.mystere()</code> pour la racine&nbsp;?</p>
     <p class="td-aide">Que renvoie une feuille&nbsp;? Et un nœud qui n'a qu'un enfant, qui est une feuille&nbsp;?</p>
     <div class="td-correction"><p>Les feuilles 4 et 7 renvoient 0&nbsp;; 8 (seulement un enfant droit) renvoie 1&nbsp;+&nbsp;0&nbsp;=&nbsp;1&nbsp;; 9 (seulement un enfant gauche) renvoie 1&nbsp;+&nbsp;1&nbsp;=&nbsp;2&nbsp;; la racine 6 renvoie 1 + max(2, 0) = <b>3</b>.</p></div>
   </section>
@@ -357,7 +357,7 @@ def nb_feuilles(a):
     </div>
     <div class="td-col">
       <div class="td-automatismes">
-        <section class="td-q" data-type="courte" id="q8a" data-lignes="1" data-reponse="7" data-unite="arbres vides|arbre vide|None">
+        <section class="td-q" data-type="courte" id="q8a" data-lignes="1" data-reponse="7" data-unite="arbres vides|arbre vide|None" data-avant="il y en a|il y a">
           <p class="td-consigne">Combien d'arbres vides (<code>None</code>, les petits carrés) y a-t-il sous l'arbre 7&nbsp;?</p>
           <p class="td-retour" data-si="6">Chaque feuille a deux arbres vides sous elle, et un nœud qui n'a qu'un enfant en a un.</p>
           <p class="td-aide">Compte les carrés sous chaque feuille, puis sous le nœud qui n'a qu'un enfant.</p>
@@ -365,15 +365,15 @@ def nb_feuilles(a):
         </section>
         <section class="td-q" data-type="courte" id="q8" data-lignes="1" data-reponse="13" data-unite="appels|appel">
           <p class="td-consigne">Combien d'appels fait <code>taille</code> sur l'arbre 7&nbsp;?</p>
-          <p class="td-retour" data-si="6">Il y a aussi les appels sur les arbres vides.</p>
-          <p class="td-retour" data-si="7">Tu as compté les appels sur les arbres vides. Et ceux sur les nœuds&nbsp;?</p>
+          <p class="td-retour" data-si="6">As-tu compté les appels sur les arbres vides&nbsp;?</p>
+          <p class="td-retour" data-si="7">As-tu compté les appels sur les nœuds&nbsp;?</p>
           <p class="td-aide">Un appel par nœud, et un par arbre vide&nbsp;: combien de chaque ici&nbsp;?</p>
           <div class="td-correction"><p>6 appels sur les nœuds, 7 sur les arbres vides&nbsp;: <b>13</b>.</p></div>
         </section>
 <section class="td-q" data-type="courte" id="q8c" data-lignes="1" data-reponse="7" data-unite="appels|appel">
       <p class="td-consigne">Combien d'appels fait <code>nb_feuilles</code> sur l'arbre 7&nbsp;?</p>
       <p class="td-retour" data-si="13"><code>nb_feuilles</code> s'arrête sur une feuille, sans appeler ses deux arbres vides&nbsp;: compte de nouveau.</p>
-      <p class="td-retour" data-si="6">Il y a aussi un appel sur l'arbre vide sous 5&nbsp;: 5 n'est pas une feuille, il appelle ses deux sous-arbres.</p>
+      <p class="td-retour" data-si="6">Un nœud qui n'a qu'un enfant n'est pas une feuille&nbsp;: qu'appelle-t-il&nbsp;?</p>
       <p class="td-aide">Une feuille renvoie 1 sans rien appeler. Un autre nœud appelle ses deux sous-arbres, même vides.</p>
       <div class="td-correction"><p>Un appel par nœud (6), plus l'arbre vide sous 5&nbsp;: <b>7</b>. Les feuilles 1, 4 et 9 n'appellent rien.</p></div>
     </section>
