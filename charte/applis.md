@@ -89,11 +89,11 @@ Retours de l'enseignant (24/11) : « Plus rapide que le bouchon de Mamoudzou ! �
 | Question | l'écran de QuizzNSI repris tel quel (retour de l'enseignant du 24/11) : `options`, `option o0`…`o3`, `pastille`, `forme f0`…`f3` (une couleur ET une forme : A ▲, B ◆, C ●, D ■), `pre.code` avec `ligne`, `num`, `guide` et `c-mot`, `c-ch`, `c-nb`, `c-com`, `c-fn`, `c-nat`, `c-def`, `c-self`, `c-err` (le balisage de `QuizzNSI.blocCode`) ; plus `ap-question`, `ap-question-tete`, `ap-enonce`, le chrono `ap-minuteur`, `ap-temps`, les bustes `ap-reponses`, `ap-legende` ; `ap-tel` pour le téléphone |
 | Podium | `ap-podium`, `ap-place ap-place-1` (2, 3), `ap-marche`, `ap-rang`, `ap-classe`, `ap-confettis` |
 | Annonces | `ap-annonce`, `ap-annonce-titre`, `ap-gros-chiffre`, `ap-credits`, `ap-piece` |
-| Bibliothèque des quiz | `ap-biblio`, `ap-filtres`, `ap-theme-titre`, `ap-grille-quiz`, `ap-carte-quiz` (`ap-revision` : cadre pointillé), `ap-actions` |
+| Bibliothèque des quizz | `ap-biblio`, `ap-filtres`, `ap-theme-titre`, `ap-grille-quiz`, `ap-carte-quiz` (`ap-revision` : cadre pointillé), `ap-actions` |
 | Divers | `ap-carte`, `ap-puce`, `ap-message`, `ap-titre`, `ap-sous`, `ap-petit`, `ap-signal`, `ap-vh` |
 | Écran projeté | `ap-projete` : texte de 22 px, code de 24 px, aucune ombre de néon |
 
-Règles : le texte est toujours en `--td-encre` (7:1) ou `--td-encre-douce` (4,5:1) ; les néons ne portent aucun sens ; « Cours-quiz » et « Révision » se distinguent par le mot **et** par le cadre ; tout se lit dès 320 px ; avec le réglage « mouvement réduit » ou `Equipage.calme(true)`, plus aucune animation (confettis compris).
+Règles : le texte est toujours en `--td-encre` (7:1) ou `--td-encre-douce` (4,5:1) ; les néons ne portent aucun sens ; « Cours-quizz » et « Révision » se distinguent par le mot **et** par le cadre ; tout se lit dès 320 px ; avec le réglage « mouvement réduit » ou `Equipage.calme(true)`, plus aucune animation (confettis compris).
 
 ## 5. Les 18 objets des applications (famille `applis`)
 
