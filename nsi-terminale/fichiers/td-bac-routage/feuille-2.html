@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="tle-td-bac-routage-2" data-premiere-question="10" data-td-version="3" data-code="obligatoire" data-ordre="melange">
+<main class="td" data-td="tle-td-bac-routage-2" data-premiere-question="10" data-td-version="4" data-code="obligatoire" data-ordre="melange">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (tiré de l\'identifiant, voir charte/gabarit-td/LISEZMOI.md). Titre, niveau, chapitre à gauche ;
@@ -53,6 +53,9 @@
   <p>Sujet du bac 2024, Centres étrangers, groupe 1, jour 1 (<b>24-NSIJ1G11</b>), exercice 2, 6 points. <a href="https://aeif.fr/wp-content/uploads/2026/04/Centres_Etrangers_juin_2024_sujet_1_v2.pdf">Le sujet d'origine (PDF)</a>.</p>
   <p><i>Cet exercice porte sur les réseaux et les protocoles de routage.</i></p>
   <p><b>Rappels :</b> une adresse IPv4 est composée de 4 octets, soit 32 bits. Elle est notée a.b.c.d, où a, b, c et d sont les valeurs décimales des 4 octets et nommée « notation décimale pointée ». La notation a.b.c.d/n, appelée notation CIDR (Classless Inter Domain Routing), signifie que les n premiers bits à gauche de l'adresse IP représentent la partie « réseau », les bits à droite qui suivent représentent la partie « machine ». L'adresse IPv4 dont tous les bits de la partie « machine » sont à 0 est appelée « adresse du réseau ». L'adresse IPv4 dont tous les bits de la partie « machine » sont à 1 est appelée « adresse de diffusion ».</p>
+  <!-- le schéma du réseau et la liste des adresses côte à côte -->
+  <div class="td-cote-a-cote" data-proportions="3/5">
+  <div class="td-col">
   <p>On considère le réseau représenté ci-dessous. Le schéma montre les routeurs A à H et leurs liaisons ; les adresses IP de chaque interface sont dans la liste qui suit.</p>
   <svg viewBox="0 0 660 500" width="100%" height="290" role="img" aria-labelledby="fig2-titre fig2-desc">
     <title id="fig2-titre">Réseau de huit routeurs A à H entre le réseau local L1 et le réseau local L2</title>
@@ -98,6 +101,8 @@
       <text x="140" y="459">E</text>
     </g>
   </svg>
+  </div>
+  <div class="td-col">
   <ul>
     <li>Réseau local <b>L1</b> (switch S1) : deux machines 192.168.14.21/24 et 192.168.14.5/24.</li>
     <li>Réseau local <b>L2</b> (switch S2) : deux machines 172.16.8.8/16 et 172.16.10.10/16.</li>
@@ -110,6 +115,8 @@
     <li>Routeur <b>G</b> : 42.4.10.2 (vers A), 53.10.10.14 (vers H), 42.4.10.5 (vers F).</li>
     <li>Routeur <b>H</b> : 53.10.10.2 (vers A), 53.10.10.13 (vers G), 53.10.10.9 (vers C), 53.10.10.17 (vers F), 53.10.10.5 (vers D).</li>
   </ul>
+  </div>
+  </div>
 
   <h3>Partie A : Adresses IP</h3>
 
@@ -205,7 +212,7 @@
   </section>
 
   <section class="td-q" data-type="trous" id="q16" data-support="ecran">
-    <p class="td-consigne">7. Choisir un des chemins de la question précédente. Donner les routeurs dont la règle de routage à destination de L2 est obligatoirement modifiée. Après avoir examiné tous les routeurs, écrire sur votre copie les règles de routage modifiées en conséquence.</p>
+    <p class="td-consigne">7. Choisir un des chemins de la question précédente. Donner les routeurs dont la règle de routage à destination de L2 est obligatoirement modifiée. Après avoir examiné tous les routeurs, écrire les règles de routage modifiées en conséquence.</p>
     <p>Pour vérifier ici, on choisit le chemin <b>A – H – C – D</b>. Complète la règle modifiée : (routeur, réseau destinataire, passerelle, interface). L'autre chemin est traité dans la correction.</p>
     <pre class="td-code">
 regle_modifiee = ("[[H|h]]", "L2", "[[53.10.10.10]]", "[[53.10.10.9]]")</pre>
@@ -218,7 +225,7 @@ regle_modifiee = ("[[H|h]]", "L2", "[[53.10.10.10]]", "[[53.10.10.9]]")</pre>
   </section>
 
   <section class="td-q" data-type="libre" id="q16-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne">7. Choisir un des chemins de la question précédente. Donner les routeurs dont la règle de routage à destination de L2 est obligatoirement modifiée. Après avoir examiné tous les routeurs, écrire sur votre copie les règles de routage modifiées en conséquence.</p>
+    <p class="td-consigne">7. Choisir un des chemins de la question précédente. Donner les routeurs dont la règle de routage à destination de L2 est obligatoirement modifiée. Après avoir examiné tous les routeurs, écrire les règles de routage modifiées en conséquence.</p>
   </section>
 
   <p>La liaison entre les routeurs H et D est rétablie. Pour tenir compte du débit des liaisons, on décide d'utiliser le protocole OSPF (distance liée au coût des liaisons) pour effectuer le routage. Le coût d'une liaison est donné ici par la formule : <b>coût = 10<sup>9</sup> / BP</b>, où BP est la bande passante de la connexion en bit par seconde. Les valeurs des bandes passantes de chaque liaison entre les routeurs sont données ci-dessous :</p>
