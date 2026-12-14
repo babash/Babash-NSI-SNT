@@ -1,0 +1,2507 @@
+{
+ "$schema": "./exercice.schema.json",
+ "theme": {
+  "id": "nsi2-arbres",
+  "titre": "Arbres",
+  "nature": "chapitre",
+  "niveaux": [
+   "nsi-tle"
+  ],
+  "langage": "python",
+  "programme": [
+   "nsi-tle-2019.structures-de-donnees.arbres",
+   "nsi-tle-2019.algorithmique.arbres-binaires"
+  ],
+  "notions": [
+   "donnees.arbre",
+   "donnees.arbre.abr",
+   "algo.arbre"
+  ]
+ },
+ "exercices": [
+  {
+   "id": "nsi2-arbres-001",
+   "type": "vraifaux",
+   "titre": "Premier regard",
+   "objectif": "Reconnaître la racine, les feuilles, les enfants et les sous-arbres d'un arbre binaire dessiné.",
+   "notions": [
+    "donnees.arbre"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "texte": "K est la racine de cet arbre.",
+       "reponse": true,
+       "explication": "La racine est le nœud du haut : tout l'arbre part de K.",
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "B",
+         "d": {
+          "v": "E"
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "V"
+         }
+        }
+       }
+      },
+      {
+       "texte": "E est une feuille.",
+       "reponse": true,
+       "explication": "E n'a aucun enfant : c'est une feuille.",
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "B",
+         "d": {
+          "v": "E"
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "V"
+         }
+        }
+       }
+      },
+      {
+       "texte": "B est une feuille.",
+       "reponse": false,
+       "explication": "B a un enfant, E : ce n'est pas une feuille, même s'il n'a qu'un enfant.",
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "B",
+         "d": {
+          "v": "E"
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "V"
+         }
+        }
+       }
+      },
+      {
+       "texte": "P est l'enfant gauche de R.",
+       "reponse": true,
+       "explication": "P part de R vers la gauche : c'est son enfant gauche. V est son enfant droit.",
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "B",
+         "d": {
+          "v": "E"
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "V"
+         }
+        }
+       }
+      },
+      {
+       "texte": "E est l'enfant gauche de B.",
+       "reponse": false,
+       "explication": "E part de B vers la droite : c'est son enfant droit. Le côté compte, même pour un enfant seul.",
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "B",
+         "d": {
+          "v": "E"
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "V"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "texte": "Le sous-arbre gauche de 15 a 4 nœuds.",
+       "reponse": true,
+       "explication": "Il commence à 4 et contient tous ses descendants : 4, 8, 6 et 11.",
+       "arbre": {
+        "v": 15,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 6
+          },
+          "d": {
+           "v": 11
+          }
+         }
+        },
+        "d": {
+         "v": 20,
+         "g": {
+          "v": 17
+         }
+        }
+       }
+      },
+      {
+       "texte": "11 est un enfant de 4.",
+       "reponse": false,
+       "explication": "11 est un enfant de 8. Il est sous 4, deux étages plus bas : c'est un descendant de 4, pas un enfant.",
+       "arbre": {
+        "v": 15,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 6
+          },
+          "d": {
+           "v": 11
+          }
+         }
+        },
+        "d": {
+         "v": 20,
+         "g": {
+          "v": 17
+         }
+        }
+       }
+      },
+      {
+       "texte": "17 est dans le sous-arbre droit de 15.",
+       "reponse": true,
+       "explication": "Le sous-arbre droit de 15 commence à 20, et 17 est sous 20.",
+       "arbre": {
+        "v": 15,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 6
+          },
+          "d": {
+           "v": 11
+          }
+         }
+        },
+        "d": {
+         "v": 20,
+         "g": {
+          "v": 17
+         }
+        }
+       }
+      },
+      {
+       "texte": "Cet arbre a 4 feuilles.",
+       "reponse": false,
+       "explication": "Les feuilles sont 6, 11 et 17. 4 et 20 ont chacun un enfant : ce ne sont pas des feuilles.",
+       "arbre": {
+        "v": 15,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 6
+          },
+          "d": {
+           "v": 11
+          }
+         }
+        },
+        "d": {
+         "v": 20,
+         "g": {
+          "v": 17
+         }
+        }
+       }
+      },
+      {
+       "texte": "Le sous-arbre gauche de 4 est vide.",
+       "reponse": true,
+       "explication": "4 n'a pas d'enfant gauche : son sous-arbre gauche est vide. En Python, c'est None.",
+       "arbre": {
+        "v": 15,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 6
+          },
+          "d": {
+           "v": 11
+          }
+         }
+        },
+        "d": {
+         "v": 20,
+         "g": {
+          "v": 17
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "texte": "La hauteur de cet arbre est 3 (on compte les arêtes).",
+       "reponse": true,
+       "explication": "Les plus longs chemins, M D H F et M S W T, ont 3 arêtes chacun.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "F et T sont à la même profondeur.",
+       "reponse": true,
+       "explication": "Tous les deux sont à 3 arêtes de la racine.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "A est à la profondeur 1.",
+       "reponse": false,
+       "explication": "De M à A, il y a 2 arêtes : M D, puis D A. La profondeur compte les arêtes depuis la racine.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Le sous-arbre droit de M a une taille de 3.",
+       "reponse": true,
+       "explication": "Il commence à S : S, W et T, soit 3 nœuds.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "S est une feuille.",
+       "reponse": false,
+       "explication": "S a un enfant droit, W : ce n'est pas une feuille.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Toutes les feuilles sont à la même profondeur.",
+       "reponse": false,
+       "explication": "A est à la profondeur 2, F et T à la profondeur 3. Les feuilles d'un arbre peuvent être à des étages différents.",
+       "arbre": {
+        "v": "M",
+        "g": {
+         "v": "D",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "F"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-002",
+   "type": "combien",
+   "titre": "Compter sur le dessin",
+   "objectif": "Mesurer un arbre dessiné : sa taille, ses feuilles, sa hauteur et la profondeur d'un nœud.",
+   "notions": [
+    "donnees.arbre"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "texte": "Quelle est la taille de cet arbre, c'est-à-dire son nombre de nœuds ?",
+       "reponse": 7,
+       "min": 0,
+       "max": 12,
+       "depart": 0,
+       "aides": [
+        "Pointe chaque nœud du doigt en comptant, la racine aussi."
+       ],
+       "explication": "7 nœuds : 9, 5, 2, 12, 10, 14 et 16.",
+       "arbre": {
+        "v": 9,
+        "g": {
+         "v": 5,
+         "g": {
+          "v": 2
+         }
+        },
+        "d": {
+         "v": 12,
+         "g": {
+          "v": 10
+         },
+         "d": {
+          "v": 14,
+          "d": {
+           "v": 16
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Combien cet arbre a-t-il de feuilles ?",
+       "reponse": 2,
+       "min": 0,
+       "max": 8,
+       "depart": 0,
+       "aides": [
+        "Une feuille n'a aucun enfant, ni à gauche ni à droite."
+       ],
+       "explication": "2 feuilles : E et N. C et F ont chacun un enfant : ce ne sont pas des feuilles.",
+       "arbre": {
+        "v": "G",
+        "g": {
+         "v": "C",
+         "d": {
+          "v": "F",
+          "g": {
+           "v": "E"
+          }
+         }
+        },
+        "d": {
+         "v": "N"
+        }
+       }
+      },
+      {
+       "texte": "À quelle profondeur est le nœud 21 ? La racine est à la profondeur 0.",
+       "reponse": 3,
+       "min": 0,
+       "max": 6,
+       "depart": 0,
+       "aides": [
+        "Compte les arêtes, pas les nœuds, en descendant depuis la racine."
+       ],
+       "explication": "30, puis 18, puis 25, puis 21 : 3 arêtes.",
+       "arbre": {
+        "v": 30,
+        "g": {
+         "v": 18,
+         "d": {
+          "v": 25,
+          "g": {
+           "v": 21
+          },
+          "d": {
+           "v": 27
+          }
+         }
+        },
+        "d": {
+         "v": 40
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "texte": "Quelle est la hauteur de cet arbre ? On compte les arêtes du plus long chemin depuis la racine.",
+       "reponse": 4,
+       "min": 0,
+       "max": 8,
+       "depart": 0,
+       "aides": [
+        "Cherche le nœud le plus bas, puis compte les arêtes jusqu'à la racine."
+       ],
+       "explication": "Le plus long chemin, Q X R U S, a 4 arêtes (et 5 nœuds : la hauteur compte les arêtes).",
+       "arbre": {
+        "v": "Q",
+        "g": {
+         "v": "J"
+        },
+        "d": {
+         "v": "X",
+         "g": {
+          "v": "R",
+          "d": {
+           "v": "U",
+           "g": {
+            "v": "S"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Quelle est la taille du sous-arbre gauche de la racine ?",
+       "reponse": 5,
+       "min": 0,
+       "max": 10,
+       "depart": 0,
+       "aides": [
+        "Le sous-arbre gauche commence à l'enfant gauche de la racine et garde tous ses descendants."
+       ],
+       "explication": "Il commence à 20 : 20, 10, 15, 30 et 25, soit 5 nœuds.",
+       "arbre": {
+        "v": 50,
+        "g": {
+         "v": 20,
+         "g": {
+          "v": 10,
+          "d": {
+           "v": 15
+          }
+         },
+         "d": {
+          "v": 30,
+          "g": {
+           "v": 25
+          }
+         }
+        },
+        "d": {
+         "v": 70,
+         "g": {
+          "v": 60
+         },
+         "d": {
+          "v": 80
+         }
+        }
+       }
+      },
+      {
+       "texte": "Quelle est la hauteur de cet arbre ? On compte les arêtes.",
+       "reponse": 3,
+       "min": 0,
+       "max": 8,
+       "depart": 0,
+       "aides": [
+        "Le côté qui paraît le plus large n'est pas forcément celui du plus long chemin."
+       ],
+       "explication": "Le plus long chemin descend à gauche : H C E D, 3 arêtes. À droite, P a deux enfants, mais le chemin s'arrête après 2 arêtes.",
+       "arbre": {
+        "v": "H",
+        "g": {
+         "v": "C",
+         "d": {
+          "v": "E",
+          "g": {
+           "v": "D"
+          }
+         }
+        },
+        "d": {
+         "v": "P",
+         "g": {
+          "v": "K"
+         },
+         "d": {
+          "v": "T"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "texte": "Combien cet arbre a-t-il de sous-arbres vides (les None sous les nœuds) ?",
+       "reponse": 6,
+       "min": 0,
+       "max": 12,
+       "depart": 0,
+       "aides": [
+        "Une feuille a deux sous-arbres vides ; un nœud qui n'a qu'un enfant en a un."
+       ],
+       "explication": "4 et 11 sont des feuilles (2 vides chacune), 2 et 9 n'ont qu'un enfant (1 vide chacun) : 6. C'est toujours la taille plus 1.",
+       "arbre": {
+        "v": 6,
+        "g": {
+         "v": 2,
+         "d": {
+          "v": 4
+         }
+        },
+        "d": {
+         "v": 9,
+         "d": {
+          "v": 11
+         }
+        }
+       }
+      },
+      {
+       "texte": "Combien de nœuds de cet arbre ont exactement un enfant ?",
+       "reponse": 4,
+       "min": 0,
+       "max": 10,
+       "depart": 0,
+       "aides": [
+        "Pour chaque nœud, compte ses enfants : 0, 1 ou 2."
+       ],
+       "explication": "22, 31, 55 et 63 ont un seul enfant. 40 en a deux ; 27 et 70 sont des feuilles.",
+       "arbre": {
+        "v": 40,
+        "g": {
+         "v": 22,
+         "d": {
+          "v": 31,
+          "g": {
+           "v": 27
+          }
+         }
+        },
+        "d": {
+         "v": 55,
+         "d": {
+          "v": 63,
+          "d": {
+           "v": 70
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Quelle est la hauteur du sous-arbre droit de la racine ? On compte les arêtes.",
+       "reponse": 2,
+       "min": 0,
+       "max": 6,
+       "depart": 0,
+       "aides": [
+        "Le sous-arbre droit a pour racine l'enfant droit de F : compte depuis lui."
+       ],
+       "explication": "Le sous-arbre droit part de K : K M L (ou K M N), 2 arêtes. L'arbre entier a une hauteur 3, mais la question porte sur le sous-arbre.",
+       "arbre": {
+        "v": "F",
+        "g": {
+         "v": "B",
+         "g": {
+          "v": "A"
+         },
+         "d": {
+          "v": "D",
+          "d": {
+           "v": "E"
+          }
+         }
+        },
+        "d": {
+         "v": "K",
+         "d": {
+          "v": "M",
+          "g": {
+           "v": "L"
+          },
+          "d": {
+           "v": "N"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-003",
+   "type": "paniers",
+   "titre": "Ce que l'on compte",
+   "objectif": "Savoir ce que compte chaque mesure d'un arbre binaire, et ce qui est vrai pour tous les arbres.",
+   "notions": [
+    "donnees.arbre"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 2,
+     "items": [
+      {
+       "consigne": "Que compte chaque mesure, avec la convention du cours ?",
+       "paniers": [
+        "Des nœuds",
+        "Des arêtes"
+       ],
+       "cartes": [
+        {
+         "texte": "La taille d'un arbre",
+         "panier": 0,
+         "retour": "Un arbre réduit à un seul nœud a une taille 1 : qu'a-t-on compté ?"
+        },
+        {
+         "texte": "La hauteur d'un arbre",
+         "panier": 1,
+         "retour": "Dans le cours, un nœud seul a une hauteur 0 : qu'a-t-on compté ?"
+        },
+        {
+         "texte": "La profondeur d'un nœud",
+         "panier": 1,
+         "retour": "La racine est à la profondeur 0 : que compte-t-on entre la racine et un nœud ?"
+        },
+        {
+         "texte": "Le nombre de feuilles",
+         "panier": 0,
+         "retour": "Une feuille est un nœud sans enfant."
+        },
+        {
+         "texte": "La taille du sous-arbre gauche",
+         "panier": 0,
+         "retour": "Un sous-arbre est un arbre : sa taille se mesure comme celle de tout arbre."
+        }
+       ],
+       "aides": [
+        "Pense à un arbre réduit à un seul nœud : que vaut chaque mesure ?"
+       ],
+       "explication": "La taille et les feuilles comptent des nœuds ; la hauteur et la profondeur comptent des arêtes (un nœud seul : hauteur 0)."
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Pour un arbre binaire non vide, ces phrases sont-elles toujours vraies ?",
+       "paniers": [
+        "Toujours vrai",
+        "Pas toujours vrai"
+       ],
+       "cartes": [
+        {
+         "texte": "Une feuille n'a aucun enfant.",
+         "panier": 0,
+         "retour": "C'est la définition d'une feuille."
+        },
+        {
+         "texte": "Un nœud a au plus deux enfants.",
+         "panier": 0,
+         "retour": "Binaire veut dire deux : un enfant gauche, un enfant droit, ou moins."
+        },
+        {
+         "texte": "Toutes les feuilles sont à la même profondeur.",
+         "panier": 1,
+         "retour": "Imagine une racine avec, à gauche, une feuille, et à droite, un nœud qui a lui-même un enfant."
+        },
+        {
+         "texte": "Un arbre de taille 3 a une hauteur 1.",
+         "panier": 1,
+         "retour": "Dessine 3 nœuds les uns sous les autres : quelle hauteur ?"
+        },
+        {
+         "texte": "La hauteur est la profondeur du nœud le plus profond.",
+         "panier": 0,
+         "retour": "Le plus long chemin depuis la racine finit sur le nœud le plus bas."
+        },
+        {
+         "texte": "La racine a deux enfants.",
+         "panier": 1,
+         "retour": "Un arbre peut-il n'avoir rien à droite de la racine ?"
+        }
+       ],
+       "aides": [
+        "Pour « pas toujours vrai », un seul arbre où la phrase est fausse suffit : essaie d'en dessiner un."
+       ],
+       "explication": "Toujours : une feuille n'a pas d'enfant, un nœud en a au plus deux, la hauteur est la plus grande profondeur. Le reste dépend de la forme de l'arbre."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "consigne": "Peut-on dessiner un arbre binaire qui a cette taille et cette hauteur (en arêtes) ?",
+       "paniers": [
+        "Possible",
+        "Impossible"
+       ],
+       "cartes": [
+        {
+         "texte": "Taille 4, hauteur 3",
+         "panier": 0,
+         "retour": "Place 4 nœuds les uns sous les autres : combien d'arêtes ?"
+        },
+        {
+         "texte": "Taille 3, hauteur 3",
+         "panier": 1,
+         "retour": "Un chemin de 3 arêtes passe par combien de nœuds ?"
+        },
+        {
+         "texte": "Taille 7, hauteur 2",
+         "panier": 0,
+         "retour": "Remplis complètement les étages 0, 1 et 2 : combien de nœuds ?"
+        },
+        {
+         "texte": "Taille 8, hauteur 2",
+         "panier": 1,
+         "retour": "Combien de nœuds tiennent au plus sur les étages 0, 1 et 2 ?"
+        },
+        {
+         "texte": "Taille 5, hauteur 1",
+         "panier": 1,
+         "retour": "Avec une hauteur 1, il y a la racine et au plus combien d'enfants ?"
+        },
+        {
+         "texte": "Taille 1, hauteur 0",
+         "panier": 0,
+         "retour": "Un nœud seul : quelle hauteur, avec la convention du cours ?"
+        }
+       ],
+       "aides": [
+        "Avec une hauteur donnée, le plus petit arbre est un chemin ; le plus grand a tous ses étages pleins."
+       ],
+       "explication": "Une hauteur h demande au moins h + 1 nœuds (un chemin). Les étages pleins en contiennent au plus 1 + 2 + 4… : 3 pour h = 1, 7 pour h = 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-004",
+   "type": "intrus",
+   "titre": "L'intrus de l'arbre",
+   "objectif": "Repérer les feuilles, la profondeur des nœuds et la taille ou la hauteur des sous-arbres.",
+   "notions": [
+    "donnees.arbre"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Trois de ces nœuds sont des feuilles. Lequel est l'intrus ?",
+       "elements": [
+        "1",
+        "9",
+        "10",
+        "15"
+       ],
+       "intrus": 1,
+       "pourquoi": {
+        "options": [
+         "Il a un enfant : ce n'est pas une feuille.",
+         "Il est à une autre profondeur que les autres.",
+         "Il est dans le sous-arbre gauche de la racine."
+        ],
+        "bonne": 0,
+        "retours": [
+         "Juste : 9 a un enfant droit, 10.",
+         "9 est à la profondeur 2, comme 1 et 15.",
+         "9 est sous 12, à droite de la racine 7."
+        ]
+       },
+       "explication": "9 a un enfant droit, 10. Les feuilles 1, 10 et 15 n'ont aucun enfant.",
+       "retours": [
+        "1 n'a aucun enfant : c'est bien une feuille.",
+        "",
+        "10 n'a aucun enfant : c'est bien une feuille.",
+        "15 n'a aucun enfant : c'est bien une feuille."
+       ],
+       "arbre": {
+        "v": 7,
+        "g": {
+         "v": 3,
+         "g": {
+          "v": 1
+         }
+        },
+        "d": {
+         "v": 12,
+         "g": {
+          "v": 9,
+          "d": {
+           "v": 10
+          }
+         },
+         "d": {
+          "v": 15
+         }
+        }
+       }
+      },
+      {
+       "consigne": "Trois de ces nœuds sont dans le sous-arbre gauche de la racine. Lequel est l'intrus ?",
+       "elements": [
+        "B",
+        "G",
+        "H",
+        "P"
+       ],
+       "intrus": 3,
+       "pourquoi": {
+        "options": [
+         "C'est une feuille, sans aucun enfant sous lui.",
+         "Il est plus profond que les trois autres nœuds.",
+         "Il est dans le sous-arbre droit de la racine."
+        ],
+        "bonne": 2,
+        "retours": [
+         "B et G sont aussi des feuilles : ce n'est pas ce qui le distingue.",
+         "P est à la profondeur 2, comme B et H.",
+         "Juste : P est sous T, l'enfant droit de N."
+        ]
+       },
+       "explication": "Le sous-arbre gauche de N part de E : E, B, H et G. P est sous T, à droite de N.",
+       "retours": [
+        "B est sous E, l'enfant gauche de N.",
+        "G est sous H, lui-même sous E.",
+        "H est un enfant de E, l'enfant gauche de N.",
+        ""
+       ],
+       "arbre": {
+        "v": "N",
+        "g": {
+         "v": "E",
+         "g": {
+          "v": "B"
+         },
+         "d": {
+          "v": "H",
+          "g": {
+           "v": "G"
+          }
+         }
+        },
+        "d": {
+         "v": "T",
+         "g": {
+          "v": "P"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Trois de ces nœuds sont à la même profondeur. Lequel est l'intrus ?",
+       "elements": [
+        "12",
+        "5",
+        "40",
+        "15"
+       ],
+       "intrus": 0,
+       "pourquoi": {
+        "options": [
+         "Il est à la profondeur 2, les autres à la profondeur 3.",
+         "Il est à la profondeur 3, les autres à la profondeur 2.",
+         "Il est à la profondeur 4, les autres à la profondeur 3.",
+         "Il est à la profondeur 3, les autres à la profondeur 1."
+        ],
+        "bonne": 1,
+        "retours": [
+         "Compte les arêtes depuis la racine 20 : 20 est à la profondeur 0.",
+         "Juste : 20, 10, 15, 12 font 3 arêtes.",
+         "Compte les arêtes, pas les nœuds : la racine est à la profondeur 0.",
+         "Les enfants de la racine, 10 et 30, sont à la profondeur 1 : les autres sont plus bas."
+        ]
+       },
+       "explication": "5, 15 et 40 sont à 2 arêtes de la racine ; 12 est à 3 arêtes : 20, 10, 15, 12.",
+       "retours": [
+        "",
+        "20, 10, 5 : 2 arêtes.",
+        "20, 30, 40 : 2 arêtes.",
+        "20, 10, 15 : 2 arêtes."
+       ],
+       "arbre": {
+        "v": 20,
+        "g": {
+         "v": 10,
+         "g": {
+          "v": 5
+         },
+         "d": {
+          "v": 15,
+          "g": {
+           "v": 12
+          }
+         }
+        },
+        "d": {
+         "v": 30,
+         "d": {
+          "v": 40,
+          "g": {
+           "v": 35
+          },
+          "d": {
+           "v": 45
+          }
+         }
+        }
+       }
+      },
+      {
+       "consigne": "Trois de ces nœuds ont un seul enfant. Lequel est l'intrus ?",
+       "elements": [
+        "D",
+        "F",
+        "S",
+        "V"
+       ],
+       "intrus": 2,
+       "pourquoi": {
+        "options": [
+         "Il a deux enfants.",
+         "Il n'a aucun enfant.",
+         "C'est la racine."
+        ],
+        "bonne": 0,
+        "retours": [
+         "Juste : S a Q à gauche et V à droite.",
+         "S a des nœuds sous lui : ce n'est pas une feuille.",
+         "La racine est K, en haut."
+        ]
+       },
+       "explication": "D (à droite F), F (à gauche E) et V (à droite Y) ont un seul enfant ; S en a deux, Q et V.",
+       "retours": [
+        "D a un seul enfant, F, à droite.",
+        "F a un seul enfant, E, à gauche.",
+        "",
+        "V a un seul enfant, Y, à droite."
+       ],
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "D",
+         "d": {
+          "v": "F",
+          "g": {
+           "v": "E"
+          }
+         }
+        },
+        "d": {
+         "v": "S",
+         "g": {
+          "v": "Q"
+         },
+         "d": {
+          "v": "V",
+          "d": {
+           "v": "Y"
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "consigne": "Pour trois de ces nœuds, le sous-arbre qui part d'eux a 2 nœuds. Lequel est l'intrus ?",
+       "elements": [
+        "10",
+        "60",
+        "95",
+        "90"
+       ],
+       "intrus": 3,
+       "pourquoi": {
+        "options": [
+         "Le sous-arbre qui part de lui a 4 nœuds.",
+         "Le sous-arbre qui part de lui a 3 nœuds.",
+         "Il est le seul à n'avoir qu'un enfant."
+        ],
+        "bonne": 1,
+        "retours": [
+         "Compte 90 lui-même, puis tous ses descendants, sans en oublier ni en ajouter.",
+         "Juste : 90, puis 95, puis 93 sous 95.",
+         "10, 60 et 95 n'ont aussi qu'un enfant : ce n'est pas la différence."
+        ]
+       },
+       "explication": "Les sous-arbres de 10 (10, 5), de 60 (60, 65) et de 95 (95, 93) ont 2 nœuds ; celui de 90 en a 3 : son enfant 95 a lui-même un enfant.",
+       "retours": [
+        "10 et 5 : 2 nœuds.",
+        "60 et 65 : 2 nœuds.",
+        "95 et 93 : 2 nœuds.",
+        ""
+       ],
+       "arbre": {
+        "v": 50,
+        "g": {
+         "v": 10,
+         "g": {
+          "v": 5
+         }
+        },
+        "d": {
+         "v": 75,
+         "g": {
+          "v": 60,
+          "d": {
+           "v": 65
+          }
+         },
+         "d": {
+          "v": 90,
+          "d": {
+           "v": 95,
+           "g": {
+            "v": 93
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "consigne": "Trois de ces arbres ont une hauteur 2. Lequel est l'intrus ?",
+       "elements": [
+        "Noeud(8, Noeud(4, Noeud(1)))",
+        "Noeud(8, Noeud(4), Noeud(9))",
+        "Noeud(8, None, Noeud(4, Noeud(6)))",
+        "Noeud(8, Noeud(4), Noeud(9, None, Noeud(12)))"
+       ],
+       "intrus": 1,
+       "pourquoi": {
+        "options": [
+         "Sa hauteur est 1 : ses trois nœuds tiennent sur deux étages.",
+         "Sa hauteur est 3 : il a un étage de plus que les autres.",
+         "Il a trois nœuds, quand les autres en ont quatre."
+        ],
+        "bonne": 0,
+        "retours": [
+         "Juste : 4 et 9 sont sur le même étage, sous 8.",
+         "Dessine-le, puis compte les étages sous 8.",
+         "Deux des autres arbres ont aussi trois nœuds : la taille ne fait pas la hauteur."
+        ]
+       },
+       "explication": "Deux arbres sont des chemins de 3 nœuds (2 arêtes) ; un autre descend de 8 à 9, puis à 12. L'intrus a 4 et 9 sur le même étage : hauteur 1.",
+       "retours": [
+        "8, puis 4, puis 1 : 2 arêtes.",
+        "",
+        "8, puis 4 à droite, puis 6 à gauche de 4 : 2 arêtes.",
+        "8, puis 9, puis 12 : 2 arêtes."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-005",
+   "type": "sortie",
+   "titre": "Suivre les flèches",
+   "objectif": "Lire un arbre écrit avec la classe Noeud : avancer avec .gauche et .droit, lire .valeur.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo.attribut"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\na = Noeud(7, Noeud(2), Noeud(9, Noeud(8)))\nprint(a.droit.gauche.valeur)",
+       "options": [
+        "2",
+        "9",
+        "7",
+        "8"
+       ],
+       "bonne": 3,
+       "retours": [
+        "2 est l'enfant gauche de la racine. On part d'abord à droite.",
+        "9 est a.droit : as-tu lu .gauche, après .droit ?",
+        "7 est la racine a ; on descend deux fois.",
+        "Juste : a.droit est 9, et l'enfant gauche de 9 est 8."
+       ],
+       "aides": [
+        "Lis de gauche à droite : d'abord a, puis .droit, puis .gauche."
+       ],
+       "arbre": {
+        "v": 7,
+        "g": {
+         "v": 2
+        },
+        "d": {
+         "v": 9,
+         "g": {
+          "v": 8
+         }
+        }
+       }
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\nb = Noeud(6, None, Noeud(4, None, Noeud(3)))\nprint(b.gauche, b.droit.valeur)",
+       "options": [
+        "4 3",
+        "4 None",
+        "None 4",
+        "0 4"
+       ],
+       "bonne": 2,
+       "retours": [
+        "Dans Noeud(6, None, …), quel argument est l'enfant gauche ?",
+        "print affiche dans l'ordre : d'abord b.gauche, puis b.droit.valeur.",
+        "Juste : 6 n'a pas d'enfant gauche (None) ; son enfant droit est 4.",
+        "L'arbre vide s'écrit None, et print l'affiche tel quel : ce n'est pas 0."
+       ],
+       "aides": [
+        "Dans Noeud(6, None, …), que vaut le deuxième argument ?"
+       ],
+       "arbre": {
+        "v": 6,
+        "d": {
+         "v": 4,
+         "d": {
+          "v": 3
+         }
+        }
+       }
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\nc = Noeud(10, Noeud(4, None, Noeud(6)), Noeud(15))\nprint(c.gauche.droit.valeur + c.valeur)",
+       "options": [
+        "14",
+        "25",
+        "16",
+        "21"
+       ],
+       "bonne": 2,
+       "retours": [
+        "4 est c.gauche.valeur : l'expression descend plus loin.",
+        "15 est c.droit.valeur ; on commence par c.gauche.",
+        "Juste : 6 + 10.",
+        "c.valeur est la valeur de la racine c, pas celle de son enfant droit."
+       ],
+       "aides": [
+        "Calcule d'abord c.gauche.droit.valeur, puis c.valeur."
+       ],
+       "arbre": {
+        "v": 10,
+        "g": {
+         "v": 4,
+         "d": {
+          "v": 6
+         }
+        },
+        "d": {
+         "v": 15
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ng = Noeud(\"B\", None, Noeud(\"E\", Noeud(\"H\")))\na = Noeud(\"A\", g, Noeud(\"C\"))\nprint(a.gauche.droit.gauche.valeur)",
+       "options": [
+        "E",
+        "H",
+        "C",
+        "B"
+       ],
+       "bonne": 1,
+       "retours": [
+        "E est a.gauche.droit : as-tu lu toute l'expression ?",
+        "Juste : a.gauche est B, son enfant droit est E, et l'enfant gauche de E est H.",
+        "C est l'enfant droit de A ; on part d'abord à gauche, vers g.",
+        "B est a.gauche ; il reste deux étages à descendre."
+       ],
+       "aides": [
+        "Dessine l'arbre : g est l'enfant gauche de A."
+       ]
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\nd = Noeud(12, Noeud(11))\na = Noeud(8, Noeud(3), d)\nprint(a.droit.valeur, a.droit.gauche.valeur)",
+       "options": [
+        "12 11",
+        "11 12",
+        "3 12",
+        "12 None"
+       ],
+       "bonne": 0,
+       "retours": [
+        "Juste : a.droit est d, de valeur 12, et son enfant gauche est 11.",
+        "print affiche dans l'ordre des arguments : d'abord a.droit.valeur.",
+        "3 est l'enfant gauche de 8 ; on commence par a.droit.",
+        "Dans Noeud(12, Noeud(11)), quelle place a Noeud(11) : gauche ou droite ?"
+       ],
+       "aides": [
+        "Que vaut a.droit ? Regarde la ligne qui crée a."
+       ]
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\na = Noeud(4, Noeud(9, Noeud(1)), Noeud(7))\nx = a.gauche\nprint(x.gauche.valeur, x.valeur)",
+       "options": [
+        "9 4",
+        "1 4",
+        "7 9",
+        "1 9"
+       ],
+       "bonne": 3,
+       "retours": [
+        "x n'est pas a : x = a.gauche. Quel nœud est-ce ?",
+        "x.valeur est la valeur de x, c'est-à-dire de a.gauche.",
+        "7 est a.droit ; x part de a.gauche.",
+        "Juste : x est le nœud 9 ; x.gauche est 1."
+       ],
+       "aides": [
+        "Après x = a.gauche, x désigne le nœud 9."
+       ]
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "code": "class ArbreBinaire:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\na = ArbreBinaire(\"M\", ArbreBinaire(\"D\"))\na.droit = ArbreBinaire(\"S\", ArbreBinaire(\"P\"))\nprint(a.droit.gauche.valeur)",
+       "reponse": "P",
+       "explication": "La ligne 7 donne à M un enfant droit, S, qui a lui-même un enfant gauche, P.",
+       "aides": [
+        "Avant la ligne 7, M n'a pas d'enfant droit. Que lui donne cette ligne ?"
+       ],
+       "consigne": "Qu'affiche ce programme ? ArbreBinaire est l'autre nom de la classe Noeud."
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\na = Noeud(5, Noeud(2), Noeud(8, Noeud(6)))\na.gauche.droit = Noeud(3)\nprint([a.gauche.droit.valeur, a.droit.gauche.valeur])",
+       "reponse": "[3, 6]",
+       "explication": "La ligne 7 donne à 2 un enfant droit, 3. L'enfant gauche de 8 est 6. La liste affichée est donc [3, 6].",
+       "aides": [
+        "La ligne 7 change l'arbre : dessine-le après elle."
+       ]
+      },
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\na = Noeud(1, Noeud(2, None, Noeud(3)))\nprint(a.gauche.droit.droit)",
+       "reponse": "None",
+       "explication": "a.gauche est 2, a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, None.",
+       "aides": [
+        "3 est une feuille. Que vaut son enfant droit ?"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-006",
+   "type": "memo",
+   "titre": "Du Python au dessin",
+   "objectif": "Relier une écriture Python d'un arbre à ce qu'elle désigne : arbre vide, feuille, sous-arbre, test, mesures.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo.attribut"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Retrouve les paires : une écriture Python et ce qu'elle désigne (a est un arbre non vide).",
+       "paires": [
+        [
+         "None",
+         "l'arbre vide"
+        ],
+        [
+         "Noeud(4)",
+         "une feuille"
+        ],
+        [
+         "a.valeur",
+         "la valeur de la racine"
+        ],
+        [
+         "a.gauche",
+         "le sous-arbre gauche"
+        ]
+       ],
+       "explication": "None est l'arbre vide ; Noeud(4) est un nœud sans enfant, une feuille ; a.valeur est la valeur de la racine de a ; a.gauche, son sous-arbre gauche."
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Retrouve les paires : une expression sur un arbre a, et ce qu'elle donne.",
+       "paires": [
+        [
+         "a.gauche is None",
+         "vrai s'il n'y a pas d'enfant gauche"
+        ],
+        [
+         "a.droit is None",
+         "vrai s'il n'y a pas d'enfant droit"
+        ],
+        [
+         "a.gauche.valeur",
+         "la valeur de l'enfant gauche"
+        ],
+        [
+         "a.droit.valeur",
+         "la valeur de l'enfant droit"
+        ],
+        [
+         "a is None",
+         "vrai si l'arbre est vide"
+        ]
+       ],
+       "explication": "On compare à None avec is. On ne lit a.gauche.valeur que si a.gauche n'est pas None : sinon, Python s'arrête sur une erreur."
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "consigne": "Retrouve les paires : un arbre écrit en Python, et sa taille et sa hauteur (en arêtes).",
+       "paires": [
+        [
+         "Noeud(1)",
+         "taille 1, hauteur 0"
+        ],
+        [
+         "None",
+         "taille 0, hauteur −1"
+        ],
+        [
+         "Noeud(1, Noeud(2), Noeud(3))",
+         "taille 3, hauteur 1"
+        ],
+        [
+         "Noeud(1, Noeud(2, Noeud(3)))",
+         "taille 3, hauteur 2"
+        ],
+        [
+         "Noeud(1, None, Noeud(2))",
+         "taille 2, hauteur 1"
+        ]
+       ],
+       "explication": "Un nœud seul : taille 1, hauteur 0 ; l'arbre vide : taille 0, hauteur −1. Trois nœuds en chemin font 2 arêtes, mais côte à côte sous la racine, 1 seule."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-007",
+   "type": "completer",
+   "titre": "Le code du dessin",
+   "objectif": "Écrire en Python, avec Noeud et None, l'arbre binaire d'un dessin.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "but": "Construire l'arbre dessiné.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(6, {0}, Noeud(9, {1}, Noeud(11)))",
+        "print(a.droit.gauche.valeur, a.gauche)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "None",
+          "0",
+          "Noeud(4)"
+         ],
+         "bonne": 0
+        },
+        {
+         "options": [
+          "None",
+          "4",
+          "Noeud(4)"
+         ],
+         "bonne": 2
+        }
+       ],
+       "affiche": "4 None",
+       "explication": "6 n'a pas d'enfant gauche : None. 4 est l'enfant gauche de 9 : Noeud(4), un nœud, pas le nombre 4.",
+       "aides": [
+        "L'arbre vide ne s'écrit pas 0 : comment s'écrit-il en Python ?"
+       ],
+       "arbre": {
+        "v": 6,
+        "d": {
+         "v": 9,
+         "g": {
+          "v": 4
+         },
+         "d": {
+          "v": 11
+         }
+        }
+       }
+      },
+      {
+       "but": "Construire l'arbre dessiné.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(\"D\", {0}, Noeud(\"E\"))",
+        "print(a.gauche.gauche.valeur)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "Noeud(\"B\", None, Noeud(\"A\"))",
+          "Noeud(\"B\", Noeud(\"A\"))",
+          "Noeud(\"A\", Noeud(\"B\"))"
+         ],
+         "bonne": 1
+        }
+       ],
+       "affiche": "A",
+       "explication": "Le sous-arbre gauche de D part de B, qui a un seul enfant, à gauche : A. On l'écrit Noeud(\"B\", Noeud(\"A\")).",
+       "aides": [
+        "Dans Noeud(valeur, gauche, droit), le deuxième argument est l'enfant gauche."
+       ],
+       "arbre": {
+        "v": "D",
+        "g": {
+         "v": "B",
+         "g": {
+          "v": "A"
+         }
+        },
+        "d": {
+         "v": "E"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "but": "Construire l'arbre dessiné.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "g = Noeud(12, {0}, Noeud(15, {1}))",
+        "a = Noeud(20, g, {2})",
+        "print(a.gauche.droit.gauche.valeur)",
+        "print(a.droit.droit.valeur, a.gauche.gauche)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "Noeud(14)",
+          "Noeud(15)",
+          "None"
+         ],
+         "bonne": 2
+        },
+        {
+         "options": [
+          "None",
+          "Noeud(14)",
+          "14"
+         ],
+         "bonne": 1
+        },
+        {
+         "options": [
+          "Noeud(25, None, Noeud(30))",
+          "Noeud(25, Noeud(30))",
+          "Noeud(30, Noeud(25))"
+         ],
+         "bonne": 0
+        }
+       ],
+       "affiche": "14\n30 None",
+       "explication": "12 n'a rien à gauche (None) ; 14 est l'enfant gauche de 15 ; 25 n'a qu'un enfant, 30, à droite. Un enfant est toujours un nœud : Noeud(14), pas 14.",
+       "aides": [
+        "Construis de bas en haut : g est le sous-arbre gauche de 20."
+       ],
+       "arbre": {
+        "v": 20,
+        "g": {
+         "v": 12,
+         "d": {
+          "v": 15,
+          "g": {
+           "v": 14
+          }
+         }
+        },
+        "d": {
+         "v": 25,
+         "d": {
+          "v": 30
+         }
+        }
+       }
+      },
+      {
+       "but": "Construire l'arbre dessiné.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(\"K\", {0}, {1})",
+        "print(a.gauche.gauche.valeur, a.gauche.droit.valeur)",
+        "print(a.droit)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "Noeud(\"F\", Noeud(\"H\"), Noeud(\"C\"))",
+          "Noeud(\"F\", Noeud(\"C\", Noeud(\"H\")))",
+          "Noeud(\"F\", Noeud(\"C\"), Noeud(\"H\"))"
+         ],
+         "bonne": 2
+        },
+        {
+         "options": [
+          "Noeud(\"F\")",
+          "None"
+         ],
+         "bonne": 1
+        }
+       ],
+       "affiche": "C H\nNone",
+       "explication": "K n'a qu'un enfant, à gauche : F, qui a C à gauche et H à droite. Rien à droite de K : None.",
+       "aides": [
+        "Le côté droit de K est vide : que met-on en troisième argument ?"
+       ],
+       "arbre": {
+        "v": "K",
+        "g": {
+         "v": "F",
+         "g": {
+          "v": "C"
+         },
+         "d": {
+          "v": "H"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "but": "Construire l'arbre dessiné avec ArbreBinaire, l'autre nom de la classe Noeud.",
+       "lignes": [
+        "class ArbreBinaire:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "x = ArbreBinaire(20, {0}, ArbreBinaire(25))",
+        "y = ArbreBinaire(50, ArbreBinaire(45))",
+        "a = ArbreBinaire(30, ArbreBinaire(10, {1}, x), {2})",
+        "print(a.gauche.gauche.valeur, x.gauche.valeur)",
+        "print(a.droit.droit.valeur)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "None",
+          "15",
+          "ArbreBinaire(15)"
+         ],
+         "bonne": 2
+        },
+        {
+         "options": [
+          "None",
+          "ArbreBinaire(5)",
+          "ArbreBinaire(10)"
+         ],
+         "bonne": 1
+        },
+        {
+         "options": [
+          "ArbreBinaire(40, None, y)",
+          "y",
+          "ArbreBinaire(40, y)"
+         ],
+         "bonne": 0
+        }
+       ],
+       "affiche": "5 15\n50",
+       "explication": "x est le sous-arbre de 20 (15 et 25), y celui de 50. 40 n'a rien à gauche et y à droite : ArbreBinaire(40, None, y).",
+       "aides": [
+        "Repère sur le dessin quels nœuds sont x et y.",
+        "40 a un seul enfant : de quel côté ?"
+       ],
+       "arbre": {
+        "v": 30,
+        "g": {
+         "v": 10,
+         "g": {
+          "v": 5
+         },
+         "d": {
+          "v": 20,
+          "g": {
+           "v": 15
+          },
+          "d": {
+           "v": 25
+          }
+         }
+        },
+        "d": {
+         "v": 40,
+         "d": {
+          "v": 50,
+          "g": {
+           "v": 45
+          }
+         }
+        }
+       }
+      },
+      {
+       "but": "Construire l'arbre dessiné.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(\"V\", {0}, {1})",
+        "print(a.gauche.droit.valeur, a.droit.gauche.valeur)"
+       ],
+       "trous": [
+        {
+         "options": [
+          "Noeud(\"O\", Noeud(\"S\"))",
+          "Noeud(\"S\", Noeud(\"O\"))",
+          "Noeud(\"O\", None, Noeud(\"S\"))"
+         ],
+         "bonne": 2
+        },
+        {
+         "options": [
+          "Noeud(\"Y\", Noeud(\"W\"))",
+          "Noeud(\"Y\", None, Noeud(\"W\"))",
+          "Noeud(\"W\", None, Noeud(\"Y\"))"
+         ],
+         "bonne": 0
+        }
+       ],
+       "affiche": "S W",
+       "explication": "O a un seul enfant, à droite : il faut None avant. Y a un seul enfant, à gauche : il suffit de le donner.",
+       "aides": [
+        "Un enfant seul à droite demande None à sa gauche."
+       ],
+       "arbre": {
+        "v": "V",
+        "g": {
+         "v": "O",
+         "d": {
+          "v": "S"
+         }
+        },
+        "d": {
+         "v": "Y",
+         "g": {
+          "v": "W"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-008",
+   "type": "associer",
+   "titre": "Phrase et code",
+   "objectif": "Passer d'un arbre écrit avec Noeud à sa description : côtés, chemins, feuilles.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre écrit en Python à sa description.",
+       "code_gauche": true,
+       "paires": [
+        [
+         "Noeud(8)",
+         "une feuille, de valeur 8"
+        ],
+        [
+         "Noeud(8, Noeud(3))",
+         "8 et, à gauche, 3"
+        ],
+        [
+         "Noeud(8, None, Noeud(3))",
+         "8 et, à droite, 3"
+        ],
+        [
+         "Noeud(3, Noeud(8))",
+         "3 et, à gauche, 8"
+        ]
+       ],
+       "aides": [
+        "Noeud(valeur, gauche, droit) : la valeur, puis l'enfant gauche, puis l'enfant droit."
+       ],
+       "explication": "Le deuxième argument est l'enfant gauche, le troisième l'enfant droit. Pour un enfant seul à droite, on écrit None à gauche."
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre au chemin qui mène de la racine au nœud 3.",
+       "code_gauche": true,
+       "paires": [
+        [
+         "Noeud(1, Noeud(2), Noeud(3))",
+         "vers 3 : droite"
+        ],
+        [
+         "Noeud(1, Noeud(2, Noeud(3)))",
+         "vers 3 : gauche, gauche"
+        ],
+        [
+         "Noeud(1, None, Noeud(2, Noeud(3)))",
+         "vers 3 : droite, gauche"
+        ],
+        [
+         "Noeud(1, Noeud(2, None, Noeud(3)))",
+         "vers 3 : gauche, droite"
+        ]
+       ],
+       "aides": [
+        "Écris chaque arbre en dessin : où se trouve 3 ?"
+       ],
+       "explication": "On lit chaque Noeud de l'extérieur vers l'intérieur : la place d'un argument dit le côté, gauche ou droite."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre à ses feuilles, de gauche à droite.",
+       "code_gauche": true,
+       "paires": [
+        [
+         "Noeud(5, Noeud(2), Noeud(9, Noeud(4)))",
+         "feuilles : 2 et 4"
+        ],
+        [
+         "Noeud(5, Noeud(2, Noeud(4)), Noeud(9))",
+         "feuilles : 4 et 9"
+        ],
+        [
+         "Noeud(9, Noeud(4, Noeud(2), Noeud(5)))",
+         "feuilles : 2 et 5"
+        ],
+        [
+         "Noeud(4, None, Noeud(2, Noeud(5, None, Noeud(9))))",
+         "une seule feuille : 9"
+        ]
+       ],
+       "aides": [
+        "Une feuille s'écrit avec sa valeur seule, comme Noeud(2) : cherche-les dans chaque écriture."
+       ],
+       "explication": "Une feuille s'écrit avec sa valeur seule, comme Noeud(2). Un nœud qui a un enfant, même un seul, n'est pas une feuille."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-009",
+   "type": "erreur",
+   "titre": "Le nœud qui manque",
+   "objectif": "Lire le message d'erreur d'un programme sur un arbre, trouver la ligne fausse et la corriger.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo",
+    "prog.debogage"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "but": "Afficher la valeur de l'enfant droit de la racine : 6.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "d = Noeud(6, Noeud(5), Noeud(8, Noeud(7)))",
+        "a = Noeud(4, None, d)",
+        "print(a.gauche.valeur)"
+       ],
+       "ligne": 7,
+       "corrections": [
+        "print(a.droit)",
+        "print(a.valeur.droit)",
+        "print(a.droit.valeur)"
+       ],
+       "bonne": 2,
+       "affiche": "6",
+       "explication": "4 n'a pas d'enfant gauche : a.gauche vaut None, et None n'a pas de valeur. L'enfant droit se lit avec a.droit.valeur.",
+       "aides": [
+        "NoneType est le type de None : quel sous-arbre est vide ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
+       "arbre": {
+        "v": 4,
+        "d": {
+         "v": 6,
+         "g": {
+          "v": 5
+         },
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 7
+          }
+         }
+        }
+       }
+      },
+      {
+       "but": "Créer 3 avec deux enfants, 1 à gauche et 4 à droite, puis afficher l'enfant droit : 4.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(3, Noeud(1), Noeud(4), None)",
+        "print(a.droit.valeur)"
+       ],
+       "ligne": 5,
+       "corrections": [
+        "a = Noeud(3, Noeud(1, Noeud(4)))",
+        "a = Noeud(3, Noeud(1), Noeud(4))",
+        "a = Noeud(3, Noeud(4), Noeud(1))"
+       ],
+       "bonne": 1,
+       "affiche": "4",
+       "explication": "Noeud prend au plus trois arguments : la valeur, l'enfant gauche, l'enfant droit. Il n'y a rien à ajouter pour dire « fini ».",
+       "aides": [
+        "Le message compte self en plus. À la ligne 6, combien d'arguments reçoit Noeud(…) ?"
+       ],
+       "message": "TypeError: Noeud.__init__() takes from 2 to 4 positional arguments but 5 were given",
+       "arbre": {
+        "v": 3,
+        "g": {
+         "v": 1
+        },
+        "d": {
+         "v": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "but": "Construire l'arbre dessiné, puis afficher 12.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(10, Noeud(14, Noeud(12)))",
+        "print(a.droit.gauche.valeur)"
+       ],
+       "ligne": 5,
+       "corrections": [
+        "a = Noeud(10, None, Noeud(14, Noeud(12)))",
+        "a = Noeud(10, Noeud(12), Noeud(14))",
+        "a = Noeud(10, None, Noeud(14, None, Noeud(12)))"
+       ],
+       "bonne": 0,
+       "affiche": "12",
+       "explication": "Sans None, 14 devient l'enfant gauche de 10. Pour un enfant seul à droite, on écrit None à sa gauche.",
+       "aides": [
+        "Sur le dessin, de quel côté de 10 est 14 ? Et dans le code ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'gauche'",
+       "arbre": {
+        "v": 10,
+        "d": {
+         "v": 14,
+         "g": {
+          "v": 12
+         }
+        }
+       }
+      },
+      {
+       "but": "Ajouter 1 comme enfant gauche de 3, puis afficher 3 et 1.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = Noeud(5, Noeud(3), Noeud(8))",
+        "a.gauche = Noeud(1)",
+        "print(a.gauche.valeur, a.gauche.gauche.valeur)"
+       ],
+       "ligne": 6,
+       "corrections": [
+        "a.gauche.droit = Noeud(1)",
+        "a.gauche.gauche = Noeud(1)",
+        "a.gauche = Noeud(1, Noeud(3))"
+       ],
+       "bonne": 1,
+       "affiche": "3 1",
+       "explication": "a.gauche est le nœud 3 : son enfant gauche s'écrit a.gauche.gauche. Écrire a.gauche = … remplace 3 par 1.",
+       "aides": [
+        "Après la ligne 7, que vaut a.gauche ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'"
+      },
+      {
+       "but": "Afficher les valeurs des deux enfants de la racine : 2 9.",
+       "lignes": [
+        "class Noeud:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "g = Noeud(2, Noeud(1), Noeud(4, Noeud(3)))",
+        "a = Noeud(6, g, Noeud(9))",
+        "print(a.gauche.valeur, a.gauche.droit.valeur)"
+       ],
+       "ligne": 7,
+       "corrections": [
+        "print(a.gauche.valeur, a.droit.valeur)",
+        "print(a.gauche.valeur, a.droit.droit.valeur)",
+        "print(a.valeur, a.droit.valeur)"
+       ],
+       "bonne": 0,
+       "affiche": "2 9",
+       "explication": "a.gauche.droit est un petit-enfant, 4 ; l'enfant droit de la racine est a.droit.",
+       "aides": [
+        "Le programme affiche 2 4 : quel chemin mène à 4 ?"
+       ],
+       "affiche_fautif": "2 4",
+       "arbre": {
+        "v": 6,
+        "g": {
+         "v": 2,
+         "g": {
+          "v": 1
+         },
+         "d": {
+          "v": 4,
+          "g": {
+           "v": 3
+          }
+         }
+        },
+        "d": {
+         "v": 9
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "but": "Donner à R un enfant droit S, qui a un enfant gauche X, puis afficher X. (ArbreBinaire : l'autre nom de Noeud.)",
+       "lignes": [
+        "class ArbreBinaire:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = ArbreBinaire(\"R\", ArbreBinaire(\"L\"))",
+        "a.droit.gauche = ArbreBinaire(\"X\")",
+        "print(a.droit.gauche.valeur)"
+       ],
+       "ligne": 6,
+       "corrections": [
+        "a.droit = ArbreBinaire(\"S\", ArbreBinaire(\"X\"))",
+        "a.droit = ArbreBinaire(\"X\", ArbreBinaire(\"S\"))",
+        "a.gauche.gauche = ArbreBinaire(\"X\")"
+       ],
+       "bonne": 0,
+       "affiche": "X",
+       "explication": "R n'a pas encore d'enfant droit : a.droit vaut None. Il faut d'abord créer S, avec X à sa gauche.",
+       "aides": [
+        "Avant la ligne 7, que vaut a.droit ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'gauche' and no __dict__ for setting new attributes"
+      },
+      {
+       "but": "Afficher vide si la racine n'a pas d'enfant droit, sinon la valeur de cet enfant.",
+       "lignes": [
+        "class ArbreBinaire:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = ArbreBinaire(3, ArbreBinaire(1))",
+        "if a.droit.valeur is None:",
+        "    print(\"vide\")",
+        "else:",
+        "    print(a.droit.valeur)"
+       ],
+       "ligne": 6,
+       "corrections": [
+        "if a.droit.valeur == 0:",
+        "if a.gauche is None:",
+        "if a.droit is None:"
+       ],
+       "bonne": 2,
+       "affiche": "vide",
+       "explication": "On teste le sous-arbre lui-même : a.droit is None. Lire a.droit.valeur sur un arbre vide arrête le programme.",
+       "aides": [
+        "Peut-on lire la valeur d'un arbre vide ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'"
+      },
+      {
+       "but": "Remplacer l'enfant droit de 7 par une feuille 6, puis afficher 7 et 6.",
+       "lignes": [
+        "class ArbreBinaire:",
+        "    def __init__(self, valeur, g=None, d=None):",
+        "        self.valeur = valeur",
+        "        self.gauche = g",
+        "        self.droit = d",
+        "a = ArbreBinaire(7, ArbreBinaire(5), ArbreBinaire(9))",
+        "a = ArbreBinaire(6)",
+        "print(a.valeur, a.droit.valeur)"
+       ],
+       "ligne": 6,
+       "corrections": [
+        "a.valeur = 6",
+        "a.droit.valeur = ArbreBinaire(6)",
+        "a.droit = ArbreBinaire(6)"
+       ],
+       "bonne": 2,
+       "affiche": "7 6",
+       "explication": "a = ArbreBinaire(6) remplace tout l'arbre par une feuille. On change seulement le sous-arbre droit : a.droit = ….",
+       "aides": [
+        "Après la ligne 7, que reste-t-il de l'arbre de racine 7 ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nsi2-arbres-010",
+   "type": "trace",
+   "titre": "Toujours plus bas",
+   "objectif": "Suivre une boucle qui descend dans un arbre, nœud après nœud, jusqu'en bas.",
+   "notions": [
+    "donnees.arbre",
+    "algo.arbre",
+    "prog.boucle.non-bornee"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ng = Noeud(5, Noeud(3, None, Noeud(4)), Noeud(7))\na = Noeud(9, g, Noeud(12))\nv = a.valeur\nwhile a.gauche is not None:\n    a = a.gauche\n    v = a.valeur",
+       "colonnes": [
+        "v"
+       ],
+       "depart": true,
+       "tours": [
+        [
+         "9"
+        ],
+        [
+         "5"
+        ],
+        [
+         "3"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ]
+       ],
+       "explication": "La boucle descend toujours à gauche : 9, 5, puis 3. 3 n'a pas d'enfant gauche, la boucle s'arrête, même si 4 est sous 3.",
+       "aides": [
+        "À chaque tour, a devient son enfant gauche : quel est l'enfant gauche de 9 ?"
+       ],
+       "arbre": {
+        "v": 9,
+        "g": {
+         "v": 5,
+         "g": {
+          "v": 3,
+          "d": {
+           "v": 4
+          }
+         },
+         "d": {
+          "v": 7
+         }
+        },
+        "d": {
+         "v": 12
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ne = Noeud(8, Noeud(7), Noeud(11, Noeud(10)))\na = Noeud(2, Noeud(1), Noeud(6, Noeud(4), e))\nv, p = a.valeur, 0\nwhile a.droit is not None:\n    a = a.droit\n    v = a.valeur\n    p = p + 1",
+       "colonnes": [
+        "v",
+        "p"
+       ],
+       "depart": true,
+       "tours": [
+        [
+         "2",
+         "0"
+        ],
+        [
+         "6",
+         "1"
+        ],
+        [
+         "8",
+         "2"
+        ],
+        [
+         "11",
+         "3"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "explication": "La boucle descend à droite tant qu'il y a un enfant droit : 6, 8, 11. 11 n'a pas d'enfant droit : p vaut 3, la profondeur de 11.",
+       "aides": [
+        "p augmente de 1 à chaque étage descendu."
+       ],
+       "arbre": {
+        "v": 2,
+        "g": {
+         "v": 1
+        },
+        "d": {
+         "v": 6,
+         "g": {
+          "v": 4
+         },
+         "d": {
+          "v": 8,
+          "g": {
+           "v": 7
+          },
+          "d": {
+           "v": 11,
+           "g": {
+            "v": 10
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ng = Noeud(6, Noeud(2, Noeud(1), Noeud(3)), Noeud(7))\na = Noeud(10, g, Noeud(15))\ns, n = 0, 0\nwhile a is not None:\n    s = s + a.valeur\n    n = n + 1\n    a = a.gauche",
+       "colonnes": [
+        "s",
+        "n"
+       ],
+       "depart": true,
+       "tours": [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "10",
+         "1"
+        ],
+        [
+         "16",
+         "2"
+        ],
+        [
+         "18",
+         "3"
+        ],
+        [
+         "19",
+         "4"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "explication": "La boucle s'arrête quand a vaut None, un étage sous la dernière feuille : 4 nœuds additionnés (10, 6, 2, 1), alors que 1 est à la profondeur 3.",
+       "aides": [
+        "La condition est a is not None : la boucle traite aussi le dernier nœud, 1."
+       ],
+       "consigne": "Remplis le tableau : la valeur de s et de n avant la boucle, puis à la fin de chaque tour.",
+       "arbre": {
+        "v": 10,
+        "g": {
+         "v": 6,
+         "g": {
+          "v": 2,
+          "g": {
+           "v": 1
+          },
+          "d": {
+           "v": 3
+          }
+         },
+         "d": {
+          "v": 7
+         }
+        },
+        "d": {
+         "v": 15
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
