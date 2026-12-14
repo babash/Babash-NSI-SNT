@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="nsi1-dm-cryptographie-2" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="nsi1-dm-cryptographie-2" data-premiere-question="12" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 1 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -91,12 +91,12 @@ qcqc</pre>
   </section>
 
   <section class="td-q" data-type="qcu" id="q3">
-    <p class="td-consigne">Analyse de la sécurité : dans « papa » codé à la question 1, les deux « a » du message d'origine sont-ils remplacés par la même lettre ?</p>
+    <p class="td-consigne">Analyse de la sécurité : dans « papa » codé avec les décalages <code>[1, 2]</code>, les deux « a » du message d'origine sont-ils remplacés par la même lettre ?</p>
     <ul class="td-options">
       <li data-juste>Oui : les deux deviennent « c »</li>
-      <li data-retour="Regarde ta réponse à la question 1 : la 2e et la 4e lettre.">Non : l'un devient « c », l'autre « b »</li>
-      <li data-retour="Regarde ta réponse à la question 1 : la 2e et la 4e lettre.">Non : ils deviennent « b » et « d »</li>
-      <li data-retour="Le résultat de la question 1 permet de répondre.">On ne peut pas le savoir</li>
+      <li data-retour="Reprends « papa » codé avec [1, 2] : regarde la 2e et la 4e lettre.">Non : l'un devient « c », l'autre « b »</li>
+      <li data-retour="Reprends « papa » codé avec [1, 2] : regarde la 2e et la 4e lettre.">Non : ils deviennent « b » et « d »</li>
+      <li data-retour="Coder « papa » avec [1, 2] permet de répondre.">On ne peut pas le savoir</li>
     </ul>
     <p class="td-aide">Quel décalage reçoit la 2e lettre ? Et la 4e ?</p>
     <div class="td-correction"><p><b>Oui</b>, ici les deux « a » deviennent « c » : avec une clé de 2 décalages, la 2e et la 4e lettre reçoivent le même décalage (2). Avec une clé plus longue, comme <code>[1, 2, 3]</code>, « papa » devient « qcsb » : les deux « a » deviennent « c » et « b ». Plus la clé est longue, mieux le message est protégé.</p></div>

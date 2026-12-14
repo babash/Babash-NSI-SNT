@@ -194,14 +194,14 @@ musee["Vase Ming"][1] = 60</pre><p>La liste du Vase devient <code>[2, 60]</code>
   <p data-support="ecran">Complète les deux tableaux, écrits ici comme des listes Python : chaque ligne est une étape <code>(objet examiné, prix, poids utilisé, place restante)</code>. Un objet trop lourd a le prix <code>None</code> : on ne le prend pas.</p>
   <p><b>Rappel :</b> un algorithme glouton ne revient jamais en arrière. Si un objet est trop lourd, on passe définitivement au suivant dans la liste des priorités.</p>
 
-  <section class="td-q" data-type="trous" id="q12" data-support="ecran">
+  <section class="td-q" data-type="trous" id="q12" data-support="ecran" data-tolerer="casse">
     <p class="td-consigne"><b>Stratégie A : « priorité à la valeur »</b> (le plus cher d'abord).</p>
     <pre class="td-code">
 strategie_A = [
     ("Statue d'or", None, 0, 10),
     ("Tableau de maître", 150, 5, 5),
     ("[[Armure de samouraï|Armure de samourai|armure de samouraï|armure de samourai|Armure|armure]]",
-     [[None|NON|non|none]], [[5]], [[5]]),
+     [[None|Non|Non.]], [[5]], [[5]]),
     ("[[Vase Ming|vase ming|Vase|vase]]",
      [[50]], [[7]], [[3]]),
     ("[[Diadème|Diademe|diadème|diademe]]",
@@ -221,7 +221,7 @@ strategie_A = [
     <p class="td-consigne">Butin total :</p>
   </section>
 
-  <section class="td-q" data-type="trous" id="q13" data-support="ecran">
+  <section class="td-q" data-type="trous" id="q13" data-support="ecran" data-tolerer="casse">
     <p class="td-consigne"><b>Stratégie B : « priorité à la légèreté »</b> (le plus léger d'abord).</p>
     <pre class="td-code">
 strategie_B = [
@@ -231,9 +231,9 @@ strategie_B = [
     ("[[Tableau de maître|Tableau de maitre|tableau de maître|tableau de maitre|Tableau|tableau]]",
      [[150]], [[8]], [[2]]),
     ("[[Statue d'or|statue d'or|Statue|statue]]",
-     [[None|NON|non|none]], [[8]], [[2]]),
+     [[None|Non|Non.]], [[8]], [[2]]),
     ("[[Armure de samouraï|Armure de samourai|armure de samouraï|armure de samourai|Armure|armure]]",
-     [[None|NON|non|none]], [[8]], [[2]]),
+     [[None|Non|Non.]], [[8]], [[2]]),
 ]</pre>
     <p class="td-aide">Classe les objets du plus léger au plus lourd : Diadème (1 kg), Vase (2), Tableau (5), Statue (15), Armure (25).</p>
     <p class="td-aide">Le poids utilisé s'additionne : 1, puis 1 + 2 = 3…</p>
