@@ -31,6 +31,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 |---|---|
 | Section « Erreurs fréquentes » dans chaque fiche | C19 (1/12) |
 | Titres « Fiche : … » dans la bibliothèque (18/11) | Préfixe retiré (19/11) ; à revoir avec la règle des titres du 8/12 : question au rapport de la refonte |
+| Le préfixe « Fiche : » retiré (19/11) ; « Fiche de révision : … » (clic du 15/12, 10 h) | « Fiche : … » : le préfixe court revient (enseignant, tranché le 15/12 à 11 h 20 ; `coordination/decisions-2026-12-15.md` du projet) |
 
 ## Le texte d'avant la refonte
 

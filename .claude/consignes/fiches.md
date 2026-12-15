@@ -23,7 +23,7 @@ Pour qui écrit, reprend, relit ou publie une fiche de révision (dépôt `babas
 
 ## La forme
 13. Le style « Signal pirate » ne s'applique pas encore aux fiches. (24/11)
-14. **Un seul libellé de crédit** : « Fiches de révision NSI (dépôt fiches-nsi) ». (1/12)
+14. **Un seul libellé de crédit** : « Fiches de révision NSI (dépôt fiches-nsi) ». Titre : « Fiche : … ». (1/12, 15/12 ; voir `ecriture.md`)
 15. Le pied porte la mention sur l'IA et le lien « Code source sur GitHub ».
 16. À 320 px, aucune colonne ne sort de l'écran. (N4)
 

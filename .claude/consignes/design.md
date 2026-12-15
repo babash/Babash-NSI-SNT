@@ -29,11 +29,12 @@ Une identité graphique qui parle à des ados, sans jamais gêner la lecture : �
 15. **Un clin d'œil passe par le nom et l'idée, jamais par la forme** : montré sans son nom, un objet ne doit pas être pris pour celui d'une œuvre précise. Aucun nom d'œuvre ni de personnage. (20/11)
 16. **Maillots** : couleurs et emblèmes nationaux, un numéro seul ; ni écusson de fédération, ni marque, ni nom de joueur·se réel·le. (20/11)
 17. **L'univers « Mamoudzou 2046 »** ne sert que dans les jeux et les avatars. (20/11)
-18. Un dessin peut être agrandi, jamais déformé. Le coffre marque les bonus ; l'étoile ne marque que « À retenir » (moteur publié le 14/12). (N13, 7/12)
+18. Un dessin peut être agrandi, jamais déformé. Le coffre marque les bonus ; l'étoile ne marque que « À retenir ». (N13, 7/12)
 
 ## Le moteur
 19. **Les fondations d'abord** : le moteur est publié avant la ressource qui en dépend. Un changement du moteur ne casse aucun TD publié : on dit combien de PDF changent, et on les régénère en une passe. (1/12)
 20. Les Ateliers n'écrivent aucun style : ce qui leur manque passe par le Designer.
+21. **Dans le PDF d'un TD, la licence et « Code source sur GitHub » sont des liens cliquables**, à l'adresse complète, toujours publique. (15/12, N1 ; outil en cours de publication le 15/12)
 
 ## Quand lire le détail
 Pour un cas de clin d'œil, de religion ou de maillot, une mesure de contraste contestée, le catalogue des avatars, ou pour relire comme Gardien : `detail/design.md`, puis `design/charte.md` du projet.

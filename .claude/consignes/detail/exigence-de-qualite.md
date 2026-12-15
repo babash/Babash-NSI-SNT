@@ -15,7 +15,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 | C24 | 08/12 | « Compte que mes élèves sont 1,5 fois plus lents que ce que tu penses : c'était le cas sur les TD des arbres, bonus exclus. On peut et on doit donc faire plus court. » | Le temps calculé d'un tronc (barème commun) est **multiplié par 1,5** avant d'être comparé à la durée annoncée : un tronc annoncé « 30 minutes » ne dépasse pas 20 minutes au barème. Les troncs existants sont raccourcis en conséquence (des questions du tronc passent en bonus) ; on ne remplit toujours la page que par des bonus. Constat de terrain : les feuilles des arbres, calculées à 27 à 30 minutes, ont pris environ 1,5 fois plus, bonus exclus. | TD, TP, contrôles, cours-quizz : tout ce qui annonce une durée |
 
 Précisions et remplacements :
-- **C24** : Précisée sur les TD des arbres au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (annoncé 30 minutes, 20 au plus au barème). Le × 1,5 vaut partout ; pour les autres TD, la durée annoncée (le tronc de 35 à 40 minutes du 1/12 ou 30 minutes) est une question posée à l'enseignant le 14/12.
+- **C24** : Précisée sur les TD des arbres au clic du 8/12, 10:20 : « Finir en 30 min pour de vrai » (annoncé 30 minutes, 20 au plus au barème). Le × 1,5 vaut partout. Pour les autres TD, la question posée à l'enseignant le 14/12 (le tronc de 35 à 40 minutes du 1/12, ou 30 minutes) est répondue : « 30 min, 20 au barème », pour tous les TD (14/12, confirmée le 15/12 ; exception : Golden Sac, feuille 1 ; `detail/td.md`).
 
 ## Les règles proposées par les Critiques
 

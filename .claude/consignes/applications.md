@@ -15,7 +15,7 @@ Pour qui écrit, branche, relit ou publie une application de classe (QuizzNSI, C
 5. **Le code d'un·e élève se crée à un seul endroit, la planque**, et sert dans toutes les applications. (8/12)
 6. **Un téléphone ne se donne rien** : hauts faits et crédits sont accordés par le serveur ou par la séance que tient l'enseignant·e. (24/11)
 7. **L'espace enseignant·e tutoie et reste « ouvert tel quel »** : n'importe qui peut en créer un et s'y donner crédits, trophées et niveau ; ce risque est accepté, et les résumés le disent. Le niveau d'un·e élève n'est changé que par l'enseignant·e. Le ménage efface un compte 12 mois après sa dernière visite. (24/11)
-8. Une page ne dit sur les données que ce qui est vrai aujourd'hui ; une application pas encore branchée garde son entrée actuelle. (voir `bases.md`)
+8. Une page ne dit sur les données que ce qui est vrai aujourd'hui ; une application pas encore branchée garde son entrée actuelle. Le Calendrier des vacances tutoie l'élève. (voir `bases.md` ; 15/12)
 
 ## La capacité
 9. **Tout tient avec 40 élèves en même temps, et 100 si possible** : toute application de classe est essayée à 40 participants avant publication (écran projeté lisible, messages et connexions sous les limites du service) et chiffrée à 100. Aucun plafond du nombre d'élèves. (8/12, règle 21)

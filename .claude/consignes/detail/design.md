@@ -19,6 +19,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 ## Décisions, cas limites et exceptions
 - **C4** vise l'écran de question de QuizzNSI, et fonde la règle générale : le code est toujours coloré, l'indentation marquée, et la lisibilité passe avant l'habillage.
 - **Le coffre** (clic du 7/12) : un dessin au trait du moteur marque les questions bonus ; ★ ne marque plus que « À retenir » ; le moteur pose la légende. Ce moteur est publié depuis le 14/12 (T340).
+- **Liens des PDF des TD** (14/12, confirmée le 15/12 ; source : `coordination/decisions-2026-12-15.md` du projet) : rétablir les liens (cliquables, adresse complète). Dans le PDF d'un TD, la licence et « Code source sur GitHub » sont des liens cliquables, écrits avec leur adresse complète, toujours publique (celle de la licence, celle du dépôt sur GitHub) : jamais une adresse relative ni `localhost` (N1). Remplace : ces deux mentions imprimées sans lien. Outil en cours de publication le 15/12 (Designer T368, branche `design/t368-liens-et-recueil`), puis régénération des PDF et Gardien : tant que ce n'est pas publié, on ne dit pas que les PDF en ligne portent ces liens.
 - **Code large** : la ligne passe à la suite avec le repère « → », jamais avant le premier mot, jamais dans un nom ; les messages d'erreur et les blocs alignés défilent dans leur cadre (délégation, 1/12) ; « éviter au maximum » d'avoir à couper (enseignant, 7/12).
 - **Carte du Calendrier** (8/12) : « on doit voir l'avatar dans le calendrier, il doit avoir un rôle ; on peut faire une carte style Slay the Spire par exemple » : clin d'œil par l'idée, jamais par la forme ; pas de classement.
 - **Avatars** : le moteur 2.3 est publié (8/12) ; les objets « bouchon de Mamoudzou » et « perche à mangue extensible » sont retirés du catalogue (24/11) ; un objet au prénom d'un·e élève seulement avec son accord, rapporté par l'enseignant.
@@ -33,6 +34,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 | Les personnages peuvent rester sur une feuille comme repères graphiques (20/11, 14:15) | Les feuilles de TD n'ont pas de personnage (20/11, vers 14:55) |
 | Un chat mutant caché sur la feuille (20/11) | Le margouillat (20/11) |
 | L'étoile marque aussi les bonus (2/12) | Le coffre (7/12) |
+| Dans les PDF des TD, la licence et « Code source » sans lien cliquable | Liens rétablis, cliquables, à l'adresse complète (enseignant, 14/12, confirmé le 15/12) |
 
 ## Le texte d'avant la refonte
 
