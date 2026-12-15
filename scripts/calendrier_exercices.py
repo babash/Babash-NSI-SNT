@@ -20,6 +20,9 @@ Pour chaque thème du catalogue (calendrier/exercices/catalogue.json) :
      - intrus   : avec "executer", tous les programmes affichent la même chose, sauf l'intrus ;
      - memo     : avec "executer", chaque programme affiche sa carte ;
      - bits     : les bits valent la cible (base 10, 16 ou couleur RVB).
+     T408 : une question peut avoir un préambule replié (la classe Noeud…), écrit dans l'exercice ou dans la
+     question ; le programme exécuté est alors toujours préambule + code (et préambule + chaque carte), et le
+     préambule seul doit s'exécuter sans rien afficher. Un arbre dessiné a 9 nœuds au plus (lisible à 320 px).
      Python : python3 -I dans un processus à part, 3 s au plus (une boucle infinie
      voulue dans un programme fautif compte comme « différent »). SQL : SQLite en
      mémoire, sur la base_sql du chapitre ; une ligne par enregistrement, les
@@ -37,6 +40,7 @@ Usage :
 Code de sortie : 1 s'il y a une erreur. Python 3 standard.
 """
 import argparse
+import functools
 import json
 import os
 import re
@@ -128,10 +132,11 @@ def executer_sql(base, code, verifier=None):
 
 
 MAX_PERMUTATIONS = 8
+JOURS_MAX = 35  # la durée la plus longue d'un calendrier (vacances_0004 ; 30 avant son collage)
 HARNAIS = r"""
 import contextlib, io, itertools, json, signal, sys
 d = json.load(sys.stdin)
-lignes, cible = d["lignes"], d["cible"]
+lignes, cible, prefixe = d["lignes"], d["cible"], d.get("prefixe", "")
 def fin(*a):
     raise TimeoutError
 signal.signal(signal.SIGALRM, fin)
@@ -140,7 +145,7 @@ for p in itertools.permutations(range(len(lignes))):
     if list(p) == list(range(len(lignes))):
         continue
     try:
-        code = compile("\n".join(lignes[i] for i in p), "<p>", "exec")
+        code = compile(prefixe + "\n".join(lignes[i] for i in p), "<p>", "exec")
     except (SyntaxError, ValueError):
         continue
     f = io.StringIO()
@@ -160,8 +165,9 @@ print(json.dumps(trouves))
 """
 
 
-def autres_dispositions(chap, lignes, cible):
-    """Les autres ordres des lignes qui affichent aussi la cible (la page n'accepte que le bon)."""
+def autres_dispositions(chap, lignes, cible, pre=None):
+    """Les autres ordres des lignes qui affichent aussi la cible (la page n'accepte que le bon) ; le préambule
+    éventuel reste en tête, à sa place (la page ne le mélange pas)."""
     if chap["langage"] == "sql":
         import itertools
         trouves = []
@@ -174,7 +180,7 @@ def autres_dispositions(chap, lignes, cible):
                 break
         return trouves
     try:
-        r = subprocess.run([sys.executable, "-I", "-c", HARNAIS], input=json.dumps({"lignes": lignes, "cible": cible}),
+        r = subprocess.run([sys.executable, "-I", "-c", HARNAIS], input=json.dumps({"lignes": lignes, "cible": cible, "prefixe": pre + "\n" if pre else ""}),
                            capture_output=True, text=True, timeout=120)
         return json.loads(r.stdout or "[]")
     except (subprocess.TimeoutExpired, ValueError):
@@ -221,9 +227,10 @@ print(json.dumps(vus))
 """
 
 
-def tracer(it):
+def tracer(it, pre=None):
     """Les valeurs des colonnes à chaque passage sur la ligne de la boucle : le premier passage
-    est « Avant la boucle », les suivants « Après le tour k » (le retour sur la ligne de la boucle)."""
+    est « Avant la boucle », les suivants « Après le tour k » (le retour sur la ligne de la boucle).
+    Avec un préambule : préambule + code, la ligne suivie décalée d'autant."""
     lignes = it["code"].split("\n")
     b = it.get("boucle")
     if b is None:
@@ -231,7 +238,7 @@ def tracer(it):
     if b is None or not 0 <= b < len(lignes):
         return None, "aucune ligne de boucle (for ou while) : préciser « boucle »"
     try:
-        r = subprocess.run([sys.executable, "-I", "-c", TRACEUR], input=json.dumps({"code": it["code"], "colonnes": it["colonnes"], "ligne": b}),
+        r = subprocess.run([sys.executable, "-I", "-c", TRACEUR], input=json.dumps({"code": programme(pre, it["code"]), "colonnes": it["colonnes"], "ligne": b + lignes_pre(pre)}),
                            capture_output=True, text=True, timeout=3)
     except subprocess.TimeoutExpired:
         return None, SANS_FIN
@@ -239,6 +246,79 @@ def tracer(it):
         return None, (r.stderr.strip().splitlines() or ["erreur"])[-1]
     vus = json.loads(r.stdout.strip().splitlines()[-1])
     return (vus if it.get("depart") else vus[1:]), None
+
+
+# ------------------------------------------------------------------ le préambule (T408)
+
+def preambule(ex, it):
+    """Le préambule d'une question : le sien s'il est écrit (null : aucun), sinon celui de l'exercice ; son code ou None."""
+    p = it["preambule"] if "preambule" in it else ex.get("preambule")
+    return p["code"] if isinstance(p, dict) and p.get("code") else None
+
+
+def lignes_pre(pre):
+    return len(pre.split("\n")) if pre else 0
+
+
+def programme(pre, code):
+    """Le programme réellement exécuté : préambule + code (la page numérote de même)."""
+    return pre + "\n" + code if pre else code
+
+
+# les types et les questions qui montrent un programme (le préambule n'a de sens qu'au-dessus d'un programme)
+def montre_programme(t, it):
+    if t in ("sortie", "erreur", "ordre", "completer", "trace"):
+        return True
+    if t in ("vraifaux", "combien"):
+        return bool(it.get("code"))
+    if t in ("associer", "memo"):
+        return bool(it.get("executer") or it.get("code_gauche"))
+    if t == "intrus":
+        return bool(it.get("executer"))
+    return False
+
+
+NOEUDS_MAX, NOEUDS_SIGNALES, ETIQUETTE_MAX = 9, 9, 4
+
+
+def noeuds(a):
+    return 0 if not a else 1 + noeuds(a.get("g")) + noeuds(a.get("d"))
+
+
+def etiquettes(a):
+    if a:
+        yield str(a.get("v"))
+        yield from etiquettes(a.get("g"))
+        yield from etiquettes(a.get("d"))
+
+
+def norm_reponse(v):
+    """La même normalisation que la page (CV.normReponse, jeux.js) : espaces autour des séparateurs, guillemets,
+    virgule finale d'une liste ou d'un dictionnaire ; jamais la casse ni le texte d'une chaîne."""
+    t, out, prof, i = re.sub(r"\s+", " ", str(v).strip()), "", 0, 0
+    def colle(c):
+        return c != "" and (c in ",[](){}" or (c == ":" and prof > 0))
+    while i < len(t):
+        c = t[i]
+        if c in "\"'" and t.find(c, i + 1) > i:
+            j = t.find(c, i + 1)
+            out += "'" + t[i + 1:j] + "'"
+            i = j + 1
+            continue
+        if c == " ":
+            if not colle(out[-1:]) and not colle(t[i + 1:i + 2]):
+                out += " "
+            i += 1
+            continue
+        if c in "]}":
+            out = re.sub(r",$", "", out)
+        if c in "[({":
+            prof += 1
+        if c in "])}":
+            prof = max(0, prof - 1)
+        out += c
+        i += 1
+    return out
 
 
 def opt_sortie(o):
@@ -364,6 +444,45 @@ def forme(chap, ex, ou, rp):
                     rp.erreur(o2, f"« cible » illisible en base {it.get('base', '10')}")
                 if b and b == "0" * len(b):
                     rp.erreur(o2, "tous les bits éteints : la page commence ainsi, la réponse serait déjà là")
+            pre = preambule(ex, it)
+            if pre is not None:
+                if chap["langage"] != "python":
+                    rp.erreur(o2, "un préambule ne sert qu'en Python")
+                if not montre_programme(t, it):
+                    rp.erreur(o2, "un préambule au-dessus d'une question qui ne montre aucun programme (sans code, sans executer ni code_gauche)")
+                if lignes_pre(pre) > 15:
+                    rp.erreur(o2, f"préambule de {lignes_pre(pre)} lignes : 15 au plus")
+                if INTERDITS_PY.search(pre):
+                    rp.erreur(o2, "préambule : input, open, eval, exec ou un module : le résultat doit être le même à chaque exécution")
+            if "arbre" in it:
+                nb = noeuds(it["arbre"])
+                if nb > NOEUDS_MAX:
+                    rp.erreur(o2, f"arbre de {nb} nœuds : {NOEUDS_MAX} au plus (à 320 px, 8,6 px d'étiquette à 10 nœuds, illisible)")
+                elif nb >= NOEUDS_SIGNALES:
+                    rp.avert(o2, f"arbre de {nb} nœuds : étiquettes de 9,6 px à 320 px, lisibles avec une lettre, tout juste avec deux chiffres ; 8 nœuds au plus de préférence")
+                longues = sorted(set(e for e in etiquettes(it["arbre"]) if len(e) > ETIQUETTE_MAX))
+                if longues:
+                    rp.avert(o2, f"étiquettes de plus de {ETIQUETTE_MAX} caractères ({', '.join(longues[:3])}) : elles débordent du cercle")
+            if t in ("combien", "sortie"):
+                rpr = it.get("retours_par_reponse") or {}
+                if t == "sortie" and "options" in it and ("retour" in it or rpr):
+                    rp.erreur(o2, "« retour » et « retours_par_reponse » ne servent qu'à une sortie à taper (avec options : « retours »)")
+                if t == "combien":
+                    for k in rpr:
+                        if not re.fullmatch(r"-?[0-9]+", k) or not it.get("min", 0) <= int(k) <= it.get("max", 0):
+                            rp.erreur(o2, f"retours_par_reponse : « {k} » n'est pas une valeur du compteur (de {it.get('min')} à {it.get('max')})")
+                        elif int(k) == it.get("reponse"):
+                            rp.erreur(o2, f"retours_par_reponse : « {k} » est la bonne réponse")
+                elif "reponse" in it:
+                    for k in rpr:
+                        if norm_reponse(k) == norm_reponse(it["reponse"]):
+                            rp.erreur(o2, f"retours_par_reponse : « {k} » s'écrit comme la bonne réponse : la page l'accepte, ce retour ne serait jamais montré")
+                juste_txt = str(it.get("reponse", ""))
+                for txt in [it.get("retour", "")] + list(rpr.values()):
+                    if txt and juste_txt and (re.search(r"(?<![\w.])" + re.escape(juste_txt) + r"(?![\w])", txt) if t == "combien" else (len(juste_txt) >= 2 and juste_txt in txt)):
+                        rp.avert(o2, f"un retour contient la bonne réponse « {juste_txt} » : « {txt[:60]} »")
+            if t == "associer" and it.get("entetes") and len(set(it["entetes"])) != 2:
+                rp.erreur(o2, "« entetes » : deux titres différents")
             if chap["langage"] == "python":
                 for champ in ("code", "lignes"):
                     v = it.get(champ)
@@ -384,8 +503,10 @@ def fond(chap, ex, ou, rp):
             o2 = f"{ou} niveau {n} question {q}"
             if sans_prog:
                 continue
+            pre = preambule(ex, it)
+            P = functools.partial(programme, pre)
             if t == "sortie":
-                s, err = executer(chap, it["code"])
+                s, err = executer(chap, P(it["code"]))
                 if err:
                     rp.erreur(o2, f"le programme ne marche pas : {err}")
                     continue
@@ -397,7 +518,7 @@ def fond(chap, ex, ou, rp):
                     rp.erreur(o2, f"le programme affiche {s!r}, la réponse annoncée est {it['reponse']!r}")
             elif t == "erreur":
                 lignes = list(it["lignes"])
-                s, err = executer(chap, "\n".join(lignes))
+                s, err = executer(chap, P("\n".join(lignes)))
                 if not err and s == it["affiche"]:
                     rp.erreur(o2, "le programme fautif affiche déjà le bon résultat : l'erreur ne se voit pas")
                 # ce que montre le programme fautif : le message d'erreur, sa sortie, ou une boucle sans fin
@@ -419,20 +540,20 @@ def fond(chap, ex, ou, rp):
                 for k, c in enumerate(it["corrections"]):
                     l2 = list(lignes)
                     l2[it["ligne"]] = c
-                    s, err = executer(chap, "\n".join(l2))
+                    s, err = executer(chap, P("\n".join(l2)))
                     if k == it["bonne"]:
                         if err or s != it["affiche"]:
                             rp.erreur(o2, f"la bonne correction n'affiche pas « affiche » : {err or repr(s)}")
                     elif not err and s == it["affiche"]:
                         rp.erreur(o2, f"la mauvaise correction n° {k} donne aussi le bon résultat : deux réponses justes")
             elif t == "ordre":
-                s, err = executer(chap, "\n".join(it["lignes"]))
+                s, err = executer(chap, P("\n".join(it["lignes"])))
                 if err or s != it["affiche"]:
                     rp.erreur(o2, f"les lignes dans l'ordre n'affichent pas « affiche » : {err or repr(s)}")
                 elif len(it["lignes"]) > MAX_PERMUTATIONS:
                     rp.avert(o2, f"{len(it['lignes'])} lignes : les autres dispositions ne sont pas toutes essayées (au plus {MAX_PERMUTATIONS} lignes)")
                 else:
-                    autres = autres_dispositions(chap, it["lignes"], it["affiche"])
+                    autres = autres_dispositions(chap, it["lignes"], it["affiche"], pre)
                     if autres:
                         rp.erreur(o2, f"une autre disposition donne aussi le bon résultat (ordre {autres[0]}) : réunir les lignes indépendantes (a, b = 1, 2)")
             elif t == "completer":
@@ -440,7 +561,7 @@ def fond(chap, ex, ou, rp):
                     texte = "\n".join(it["lignes"])
                     for k, tr in enumerate(it["trous"]):
                         texte = texte.replace("{%d}" % k, tr["options"][choix[k]])
-                    return texte
+                    return P(texte)
                 bons = [tr["bonne"] for tr in it["trous"]]
                 s, err = executer(chap, rempli(bons))
                 if err or s != it["affiche"]:
@@ -456,11 +577,11 @@ def fond(chap, ex, ou, rp):
                             rp.erreur(o2, f"trou {k} : la pièce « {tr['options'][j]} » donne aussi le bon résultat")
             elif t == "associer" and it.get("executer"):
                 for g, d in it["paires"]:
-                    s, err = executer(chap, g)
+                    s, err = executer(chap, P(g))
                     if err or s.replace("\n", ", ") != d:
                         rp.erreur(o2, f"« {g[:30]}… » affiche {err or repr(s)}, pas « {d} »")
             elif t == "trace":
-                tours, err = tracer(it)
+                tours, err = tracer(it, pre)
                 if err:
                     rp.erreur(o2, f"le code ne marche pas : {err}")
                 elif tours != it["tours"]:
@@ -469,7 +590,7 @@ def fond(chap, ex, ou, rp):
                 if chap["langage"] == "sql":
                     s, err = executer_sql(chap.get("_base", ""), it["code"], it["verifier"])
                 else:
-                    s, err = executer_python("import contextlib as _c, io as _i\n_f = _i.StringIO()\nwith _c.redirect_stdout(_f):\n    exec(" + repr(it["code"]) + ")\nsortie = _f.getvalue()",
+                    s, err = executer_python("import contextlib as _c, io as _i\n_f = _i.StringIO()\nwith _c.redirect_stdout(_f):\n    exec(" + repr(P(it["code"])) + ")\nsortie = _f.getvalue()",
                                              "\nprint(" + it["verifier"] + ")")
                 if err:
                     rp.erreur(o2, f"code ou « verifier » en erreur : {err}")
@@ -478,7 +599,7 @@ def fond(chap, ex, ou, rp):
             elif t == "intrus" and it.get("executer"):
                 sorties = []
                 for e in it["elements"]:
-                    s, err = executer(chap, e)
+                    s, err = executer(chap, P(e))
                     sorties.append(err or s)
                 autres = set(x for k, x in enumerate(sorties) if k != it["intrus"])
                 if len(autres) != 1:
@@ -487,7 +608,7 @@ def fond(chap, ex, ou, rp):
                     rp.erreur(o2, "l'intrus affiche la même chose que les autres")
             elif t == "memo" and it.get("executer"):
                 for g, d in it["paires"]:
-                    s, err = executer(chap, g)
+                    s, err = executer(chap, P(g))
                     if err or s.replace("\n", ", ") != d:
                         rp.erreur(o2, f"« {g[:30]}… » affiche {err or repr(s)}, pas « {d} »")
             elif t == "vraifaux" and "code" in it:
@@ -498,16 +619,40 @@ def fond(chap, ex, ou, rp):
                     elif (s not in ("0", "", "NULL")) != it["reponse"]:
                         rp.erreur(o2, f"« {it['verifier']} » donne {s!r}, la réponse annoncée est {it['reponse']}")
                 elif "verifier" in it:
-                    s, err = executer_python(it["code"], "\nprint(bool(" + it["verifier"] + "))")
+                    s, err = executer_python(P(it["code"]), "\nprint(bool(" + it["verifier"] + "))")
                     if err:
                         rp.erreur(o2, f"code ou « verifier » en erreur : {err}")
                     elif s.splitlines()[-1] != str(it["reponse"]):
                         rp.erreur(o2, f"« {it['verifier']} » vaut {s.splitlines()[-1]}, la réponse annoncée est {it['reponse']}")
                 else:
-                    s, err = executer(chap, it["code"])
+                    s, err = executer(chap, P(it["code"]))
                     if err:
                         rp.erreur(o2, f"le code de l'affirmation ne marche pas : {err}")
                     rp.avert(o2, "affirmation sur un code sans « verifier » : à relire à la main")
+
+
+# ------------------------------------------------------------------ les préambules d'une banque (T408)
+
+def preambules(exercices, nom, rp, avec_execution):
+    """Deux préambules de même titre ont le même code (un seul texte de la classe dans la banque) ; chacun
+    s'exécute seul, sans erreur et sans rien afficher (ce qu'affiche une question vient de son code)."""
+    vus = {}
+    for ex in exercices:
+        for p in [ex.get("preambule")] + [it.get("preambule") for niv in ex.get("niveaux", []) for it in niv.get("items", [])]:
+            if not isinstance(p, dict) or not p.get("code"):
+                continue
+            titre = p.get("titre", "")
+            if titre in vus and vus[titre] != p["code"]:
+                rp.erreur(f"{nom} {ex.get('id', '?')}", f"deux préambules « {titre} » différents : un seul texte par titre dans la banque")
+            vus.setdefault(titre, p["code"])
+    if not avec_execution:
+        return
+    for titre, code in vus.items():
+        s, err = executer_python(code)
+        if err:
+            rp.erreur(nom, f"le préambule « {titre} » ne s'exécute pas seul : {err}")
+        elif s:
+            rp.erreur(nom, f"le préambule « {titre} » affiche {s[:40]!r} : il ne doit rien afficher")
 
 
 # ------------------------------------------------------------------ places des bonnes réponses
@@ -599,6 +744,7 @@ def controler(chemin, rp, attendu=None, avec_execution=True, schema=None):
             rp.erreur(nom, "langage sql sans « base_sql »")
         chap["_base"] = donnees.get("base_sql", "")
     exercices = donnees.get("exercices", [])
+    preambules(exercices, nom, rp, avec_execution and chap["langage"] == "python")
     for r, ex in enumerate(exercices, 1):
         ou = f"{nom} {ex.get('id', '?')}"
         if ex.get("id") != f"{cid}-{r:03d}":
@@ -610,6 +756,8 @@ def controler(chemin, rp, attendu=None, avec_execution=True, schema=None):
         if avec_execution and not any(e.startswith(f"ERREUR  {ou}") for e in rp.erreurs):
             fond(chap, ex, ou, rp)
     places(cid, exercices, rp)
+    if len(exercices) > JOURS_MAX:
+        rp.avert(nom, f"{len(exercices)} exercices : un calendrier dure {JOURS_MAX} jours au plus, les exercices après le {JOURS_MAX}e ne servent jamais")
     relus = sum(1 for e in exercices if e.get("relu"))
     return {"id": cid, "exercices": len(exercices), "relus": relus,
             "questions": sum(len(n["items"]) for e in exercices for n in e.get("niveaux", [])),
@@ -673,7 +821,8 @@ def main():
         print("catalogue.json : nombres d'exercices mis à jour")
     for i in filter(None, infos):
         print(f"{i['id']} : {i['exercices']} exercices ({i['relus']} relus), {i['questions']} questions, types {', '.join(i['types'])} ; "
-              f"assez pour {i['exercices']} cases ; un calendrier de 30 jours en alternance demande {-(-30 // 1)} exercices pour 1 thème, 15 pour 2, 10 pour 3, 8 pour 4")
+              f"assez pour {i['exercices']} cases ; en alternance, un calendrier de 30 jours (35 après vacances_0004) fait servir les exercices "
+              f"1 à 30 (35) d'un thème coché seul, 1 à 15 (18) avec 2 thèmes, 1 à 10 (12) avec 3, 1 à 8 (9) avec 4")
         if i["relus"] < i["exercices"]:
             rp.avert(i["id"], f"{i['exercices'] - i['relus']} exercices à relire (« relu »: false)")
         if a.bundle and not rp.erreurs:

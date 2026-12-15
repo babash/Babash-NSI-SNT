@@ -366,6 +366,86 @@ def echelle(page, exercices, mode):
     verifier(len(vus) == 8, f"échelle d'aide : types essayés {sorted(vus)}")
 
 
+def preambule(page):
+    """T408 : le préambule replié (la classe Noeud), la numérotation qui continue, les retours propres, les en-têtes
+    d'« associer », le code d'un « mémo » sans executer. Questions de scripts/tests/test_calendrier_exercices.py."""
+    from test_calendrier_exercices import banque_preambule
+    b = banque_preambule()
+    par_type = {ex["type"]: ex for ex in b["exercices"]}
+    for t, ex in par_type.items():
+        page.evaluate("([ex, n]) => lancer(ex, n)", [ex, 1])
+        nom = f"préambule ({t})"
+        verifier(page.locator("details.preambule:not([open])").count() == 1, f"{nom} : un préambule, replié")
+        titre = page.inner_text("details.preambule summary").strip()
+        attendu = {"associer": "Au début de chaque programme", "memo": "Au début de chaque programme", "intrus": "Au début de chaque programme",
+                   "ordre": "Lignes 1 à 5, déjà en place : la classe Noeud"}.get(t, "Lignes 1 à 5 : la classe Noeud")
+        verifier(titre.startswith(attendu), f"{nom} : titre {titre!r}")
+        if t in ("sortie", "erreur", "completer", "trace", "combien", "vraifaux"):
+            premier = page.evaluate("[...document.querySelectorAll('#zone .code')].filter(c => !c.closest('details'))[0].querySelector('.num').textContent")
+            verifier(premier == "6", f"{nom} : le code commence à la ligne {premier}, et non 6")
+        # au clavier : Tab jusqu'au résumé, puis Entrée ; il reste ouvert après un geste dans le jeu
+        page.focus("details.preambule summary")
+        page.keyboard.press("Enter")
+        verifier(page.locator("details.preambule[open]").count() == 1, f"{nom} : Entrée n'ouvre pas le préambule")
+        verifier(page.locator("details.preambule[open] .code .num").first.inner_text() == "1", f"{nom} : le préambule ouvert commence à 1")
+        page.wait_for_timeout(50)
+    # erreur : les numéros dits par la page sont ceux de l'écran
+    page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["erreur"], 1])
+    page.click("[data-j=ligne][data-i='0']")
+    verifier("La ligne 6 est correcte" in annonce(page), f"préambule (erreur) : {annonce(page)!r}")
+    page.click("details.preambule summary")
+    page.wait_for_timeout(50)
+    page.click("[data-j=ligne][data-i='1']")
+    verifier("ligne 7" in annonce(page) and page.locator("details.preambule[open]").count() == 1, "préambule (erreur) : ligne 7, préambule resté ouvert après le geste")
+    verifier("Choisis la bonne correction de la ligne 7" in page.inner_text("#zone"), "préambule (erreur) : la consigne de correction cite la ligne 7")
+    # combien : retour par réponse, puis retour de la question
+    page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["combien"], 1])
+    for _ in range(3):
+        page.click("[data-j=plus][data-v='1']")
+    page.click("[data-j=verifier]")
+    verifier(annonce(page).startswith("Ce n'est pas 3. As-tu compté la racine ?"), f"combien, retour par réponse : {annonce(page)!r}")
+    page.click("[data-j=plus][data-v='1']")
+    page.click("[data-j=plus][data-v='1']")
+    page.click("[data-j=verifier]")
+    verifier(annonce(page).startswith("Ce n'est pas 5. Compte chaque Noeud( du code."), f"combien, retour de la question : {annonce(page)!r}")
+    # combien sans code, avec un arbre : plus jamais « à chaque tour »
+    sans = json.loads(json.dumps(par_type["combien"]))
+    sans.pop("preambule")
+    for nv in sans["niveaux"]:
+        q = nv["items"][0]
+        for k in ("code", "verifier", "retour", "retours_par_reponse"):
+            q.pop(k)
+        q["arbre"] = {"v": "A", "g": {"v": "B"}, "d": {"v": "C", "g": {"v": "D"}}}
+    page.evaluate("([ex, n]) => lancer(ex, n)", [sans, 1])
+    page.click("[data-j=verifier]")
+    verifier(annonce(page).startswith("Ce n'est pas 0. Recompte sur le dessin, pas à pas."), f"combien sur un dessin : {annonce(page)!r}")
+    # sortie à taper : retour par réponse (écrit autrement), puis retour de la question
+    page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["sortie"], 1])
+    page.fill("#rep", " 5   1 ")
+    page.press("#rep", "Enter")
+    verifier("Lequel des deux s'affiche en premier ?" in annonce(page), f"sortie, retour par réponse : {annonce(page)!r}")
+    page.fill("#rep", "1, 5")
+    page.press("#rep", "Enter")
+    verifier("Ce n'est pas 1, 5. Suis chaque flèche depuis la racine." in annonce(page), f"sortie, retour de la question : {annonce(page)!r}")
+    # associer : les en-têtes de la question, dans la consigne et au-dessus des listes
+    page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["associer"], 1])
+    verifier(page.locator(".colonnes h3").all_text_contents() == ["Les programmes", "Ce qu'ils affichent"] and "Touche un élément de « Les programmes »" in page.inner_text("#zone"),
+             "associer : en-têtes propres à la question")
+    # mémo : code_gauche montre du code sans l'exécuter
+    memo = json.loads(json.dumps(par_type["memo"]))
+    for nv in memo["niveaux"]:
+        nv["items"][0].pop("executer")
+        nv["items"][0]["code_gauche"] = True
+    page.evaluate("([ex, n]) => lancer(ex, n)", [memo, 1])
+    s = etat(page)["s"]
+    k = [j for j, c in enumerate(s["cartes"]) if c[1] == 0][0]
+    page.click("[data-j=memo][data-k='%d']" % k)
+    verifier(page.locator(".memo-carte.ouverte code.mono .lc").count() >= 1, "mémo : code_gauche montre la carte en code")
+    # le corrigé : le préambule replié, une fois par question, et le code qui continue à 6
+    page.evaluate("ex => { document.getElementById('jeu').innerHTML = CV.corrige(ex, 'python'); }", par_type["erreur"])
+    verifier(page.locator(".corrige-item details.preambule").count() == 3, "corrigé : un préambule replié par question (« Avec l'erreur » et « Corrigé » le partagent)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--captures")
@@ -405,6 +485,7 @@ def main():
                 if a.captures:
                     page.screenshot(path=os.path.join(a.captures, f"corrige-{ex['type']}-{mode}.png"), full_page=True)
             echelle(page, exercices, mode)
+            preambule(page)
             # la reprise d'une partie gardée (un « memo » à moitié joué)
             memo = [ex for ex in exercices if ex["type"] == "memo"][0]
             page.evaluate("([ex, n]) => lancer(ex, n)", [memo, 1])

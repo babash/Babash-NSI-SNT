@@ -115,13 +115,35 @@
   };
   // un petit programme de plusieurs lignes (dans une carte ou une option), avec ses guides
   CV.blocLignes = function (texte) { return String(texte).split("\n").map(function (l) { return CV.ligneCode(l); }).join(""); };
+  // o.decalage (T408) : le nombre de lignes du préambule replié au-dessus ; la numérotation continue après lui,
+  // comme dans le programme réellement exécuté (préambule + code), donc comme dans les messages de Python.
   CV.blocCode = function (lignes, o) {
     o = o || {};
+    var dec = o.decalage || 0;
     return '<div class="code' + (o.touchable ? " touchable" : "") + '">' + lignes.map(function (l, i) {
       var cls = o.classes && o.classes[i] ? " " + o.classes[i] : "";
-      var debut = o.touchable ? '<button type="button" data-j="ligne" data-i="' + i + '" class="ligne' + cls + '" aria-label="Ligne ' + (i + 1) + '">' : '<div class="ligne' + cls + '">';
-      return debut + '<span class="num">' + (i + 1) + "</span>" + CV.ligneCode(l) + (o.touchable ? "</button>" : "</div>");
+      var debut = o.touchable ? '<button type="button" data-j="ligne" data-i="' + i + '" class="ligne' + cls + '" aria-label="Ligne ' + (dec + i + 1) + '">' : '<div class="ligne' + cls + '">';
+      return debut + '<span class="num">' + (dec + i + 1) + "</span>" + CV.ligneCode(l) + (o.touchable ? "</button>" : "</div>");
     }).join("") + "</div>";
+  };
+  // T408 : le préambule d'une question (un début de programme commun, la classe Noeud par exemple) : celui de
+  // la question s'il est écrit (null : aucun), sinon celui de l'exercice. { titre, code } ou null.
+  CV.preambule = function (ex, q) {
+    var p = q && Object.prototype.hasOwnProperty.call(q, "preambule") ? q.preambule : ex && ex.preambule;
+    return p && p.code ? p : null;
+  };
+  CV.lignesPreambule = function (p) { return p ? String(p.code).split("\n").length : 0; };
+  // replié au-dessus du code (décision de l'enseignant du 14/12 : « un clic pour la voir ») ; un vrai
+  // <details>, donc au doigt, au clavier (Entrée, Espace) et au lecteur d'écran (« réduit », « développé »).
+  // maniere : « suite » (un programme numéroté qui continue après lui), « ordre » (déjà en place, avant les
+  // lignes à remettre dans l'ordre), « cartes » (au début de chacun des petits programmes des cartes).
+  CV.blocPreambule = function (p, maniere, ouvert) {
+    if (!p) return "";
+    var n = CV.lignesPreambule(p), lignes = n > 1 ? "Lignes 1 à " + n : "Ligne 1";
+    var titre = maniere === "cartes" ? "Au début de chaque programme : " + p.titre + " (" + n + " ligne" + (n > 1 ? "s" : "") + ")" :
+      maniere === "ordre" ? lignes + ", déjà en place : " + p.titre : lignes + " : " + p.titre;
+    return '<details class="preambule"' + (ouvert ? " open" : "") + '><summary><span class="preambule-titre">' + CV.esc(titre) +
+      '</span><span class="preambule-voir" aria-hidden="true"></span></summary>' + CV.blocCode(String(p.code).split("\n")) + "</details>";
   };
   CV.melange = function (t) { var a = t.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
 

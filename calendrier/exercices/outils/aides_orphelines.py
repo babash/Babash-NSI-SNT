@@ -13,7 +13,7 @@ le code n'a plus de f). Ce script le signale, question par question :
   est signalé aussi : c'est voulu, c'est le défaut le plus courant ; on relit et, si le mot est
   pris dans son sens courant, on l'ajoute à la liste `PROSE` de la banque (ci-dessous).
 Textes relus : aides, explication, retours, but, consigne, texte (vrai ou faux).
-Code de la question : code, lignes (trous compris), corrections, pièces, paires, verifier,
+Code de la question : son préambule (T408), code, lignes (trous compris), corrections, pièces, paires, verifier,
 et le texte d'un vrai ou faux sans code (il porte alors le code).
 Les textes déjà relus un à un et jugés justes (« le produit », « 3 x 4 », « bus ») sont dans
 `aides_orphelines.relus.json`, avec leur texte exact : un texte relu qui change redevient signalé.
@@ -51,7 +51,7 @@ PROSE = {'fonction', 'tour', 'tours', 'renvoie', 'fois', 'code', 'ligne', 'ligne
 def bouts_de_code(q, strict=False):
     """Le code de la question ; strict : seulement ce qui est sûrement du Python (pour le vocabulaire)."""
     out = []
-    for k in ('code', 'verifier'):
+    for k in ('_preambule', 'code', 'verifier'):
         if isinstance(q.get(k), str):
             out.append(q[k])
     for k in ('lignes', 'corrections'):
@@ -117,12 +117,19 @@ def noms_du_code(s):
     return out
 
 
+def avec_preambule(e, q):
+    """La question, avec le code de son préambule (le sien, ou celui de l'exercice ; T408) sous la clé _preambule."""
+    p = q['preambule'] if 'preambule' in q else e.get('preambule')
+    return dict(q, _preambule=p['code']) if isinstance(p, dict) and isinstance(p.get('code'), str) else q
+
+
 def relire(chemin, prose=PROSE, autres=()):
     banque = json.load(open(chemin, encoding='utf-8'))
     vocabulaire = set()
     for e in [e for c in (chemin, *autres) for e in json.load(open(c, encoding='utf-8'))['exercices']]:
         for niv in e['niveaux']:
             for q in niv['items']:
+                q = avec_preambule(e, q)
                 for b in bouts_de_code(q, strict=True):
                     vocabulaire |= noms_du_code(b)
                 if q.get('executer') or e.get('executer'):
@@ -133,6 +140,7 @@ def relire(chemin, prose=PROSE, autres=()):
     for e in banque['exercices']:
         for ni, niv in enumerate(e['niveaux']):
             for qi, q in enumerate(niv['items']):
+                q = avec_preambule(e, q)
                 code = '\n'.join(bouts_de_code(q))
                 presents = set().union(*[noms_du_code(b) for b in bouts_de_code(q)]) | noms(code)
                 for champ, t in textes(q):

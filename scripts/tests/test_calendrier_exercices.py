@@ -182,5 +182,133 @@ class NouveauxTypes(unittest.TestCase):
         self.assertTrue(erreurs(d))
 
 
+PRE = {"titre": "la classe Noeud", "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n"
+       "        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"}
+POURQUOI = {"options": ["Il affiche 2.", "Il a un enfant.", "Il affiche None."], "bonne": 0, "retours": ["Juste.", "Non.", "Non."]}
+# une question juste par type qui montre un programme ; chacune a besoin de la classe Noeud du préambule
+QUESTIONS = {
+    "sortie": {"code": "a = Noeud(3, Noeud(1), Noeud(5))\nprint(a.gauche.valeur, a.droit.valeur)", "reponse": "1 5", "explication": "Gauche, puis droit.",
+               "retour": "Suis chaque flèche depuis la racine.", "retours_par_reponse": {"5 1": "Lequel des deux s'affiche en premier ?"}},
+    "erreur": {"but": "Afficher la valeur de l'enfant de 2.", "lignes": ["a = Noeud(2, None, Noeud(9))", "print(a.gauche.valeur)"], "ligne": 1,
+               "corrections": ["print(a.droit.valeur)", "print(a.valeur)", "print(a.gauche)"], "bonne": 0, "affiche": "9",
+               "message": "AttributeError: 'NoneType' object has no attribute 'valeur'", "explication": "L'enfant est à droite."},
+    "completer": {"but": "Afficher 1.", "lignes": ["a = Noeud(4, {0}, Noeud(8))", "print(a.{1}.valeur)"], "affiche": "1", "explication": "1 est à gauche.",
+                  "trous": [{"options": ["Noeud(1)", "None"], "bonne": 0}, {"options": ["gauche", "droit"], "bonne": 0}]},
+    "ordre": {"but": "Afficher 3.", "lignes": ["a = Noeud(7)", "a.gauche = Noeud(3)", "print(a.gauche.valeur)"], "affiche": "3"},
+    "trace": {"code": "a = Noeud(5, Noeud(3, Noeud(1)))\nn = a\nv = n.valeur\nwhile n.gauche is not None:\n    n = n.gauche\n    v = n.valeur",
+              "colonnes": ["v"], "depart": True, "tours": [["5"], ["3"], ["1"]], "visibles": [[0, 0]], "explication": "On descend à gauche."},
+    "combien": {"texte": "Combien de nœuds a cet arbre ?", "code": "a = Noeud(1, Noeud(2), Noeud(3, Noeud(4)))", "reponse": 4, "min": 0, "max": 10,
+                "verifier": "(lambda f: f(f, a))(lambda f, n: 0 if n is None else 1 + f(f, n.gauche) + f(f, n.droit))",
+                "retour": "Compte chaque Noeud( du code.", "retours_par_reponse": {"3": "As-tu compté la racine ?"}, "explication": "Quatre Noeud(."},
+    "vraifaux": {"texte": "6 n'a pas d'enfant gauche.", "code": "a = Noeud(6, None, Noeud(2))", "verifier": "a.gauche is None", "reponse": True, "explication": "None à gauche."},
+    "associer": {"consigne": "Associe.", "executer": True, "entetes": ["Les programmes", "Ce qu'ils affichent"], "explication": "Suivre les flèches.",
+                 "paires": [["print(Noeud(4).valeur)", "4"], ["print(Noeud(4).gauche)", "None"], ["print(Noeud(4, Noeud(2)).gauche.valeur)", "2"]]},
+    "memo": {"consigne": "Retrouve les paires.", "executer": True, "explication": "Suivre les flèches.",
+             "paires": [["print(Noeud(4).valeur)", "4"], ["print(Noeud(4).gauche)", "None"], ["print(Noeud(4, Noeud(2)).gauche.valeur)", "2"]]},
+    "intrus": {"consigne": "Lequel n'affiche pas 1 ?", "executer": True, "intrus": 2, "pourquoi": POURQUOI, "explication": "Les autres affichent 1.",
+               "elements": ["print(Noeud(1).valeur)", "print(Noeud(1, None).valeur)", "print(Noeud(2).valeur)"]},
+}
+
+
+def banque_preambule(types=None, preambule=PRE):
+    types = types or list(QUESTIONS)
+    exs = []
+    for r, t in enumerate(types, 1):
+        ex = {"id": "essai-arbres-%03d" % r, "type": t, "titre": "Essai " + t, "objectif": "Lire un arbre en Python.", "relu": False,
+              "niveaux": [{"duree": 3, "items": [copy.deepcopy(QUESTIONS[t])]} for _ in range(3)]}
+        if preambule:
+            ex["preambule"] = copy.deepcopy(preambule)
+        exs.append(ex)
+    return {"theme": {"id": "essai-arbres", "titre": "Arbres", "nature": "chapitre", "niveaux": ["nsi-tle"], "langage": "python"}, "exercices": exs}
+
+
+def avertissements(donnees):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(donnees, f, ensure_ascii=False)
+    rp = ce.Rapport()
+    ce.controler(f.name, rp, None, True, SCHEMA)
+    os.unlink(f.name)
+    return rp.avertissements
+
+
+class Preambule(unittest.TestCase):
+    """T408 : le préambule replié (la classe Noeud), les retours propres, les arbres trop grands."""
+
+    def test_banque_juste(self):
+        self.assertEqual(erreurs(banque_preambule()), [])
+
+    def test_le_preambule_est_execute(self):
+        # sans préambule, aucun de ces programmes ne marche : la preuve que le contrôle exécute préambule + code
+        e = erreurs(banque_preambule(preambule=None))
+        for t in QUESTIONS:
+            with self.subTest(t=t):
+                self.assertTrue(any(f"essai-arbres-{list(QUESTIONS).index(t) + 1:03d}" in x for x in e), t)
+
+    def test_trace_decalee(self):
+        self.assertEqual(ce.tracer(QUESTIONS["trace"], PRE["code"]), ([["5"], ["3"], ["1"]], None))
+
+    def test_preambule_de_question_null(self):
+        d = banque_preambule(["sortie"])
+        d["exercices"][0]["niveaux"][1]["items"][0]["preambule"] = None
+        self.assertTrue(any("niveau 2" in x and "ne marche pas" in x for x in erreurs(d)))
+
+    def test_preambule_qui_affiche(self):
+        d = banque_preambule(["sortie"], {"titre": "la classe Noeud", "code": PRE["code"] + "\nprint('bonjour')"})
+        self.assertTrue(any("ne doit rien afficher" in x for x in erreurs(d)))
+
+    def test_deux_textes_pour_un_titre(self):
+        d = banque_preambule(["sortie", "erreur"])
+        d["exercices"][1]["preambule"]["code"] += "\n        self.x = 0"
+        self.assertTrue(any("deux préambules" in x for x in erreurs(d)))
+
+    def test_preambule_sans_programme(self):
+        d = banque_preambule(["vraifaux"])
+        for niv in d["exercices"][0]["niveaux"]:
+            for k in ("code", "verifier"):
+                niv["items"][0].pop(k)
+        self.assertTrue(any("aucun programme" in x for x in erreurs(d)))
+
+    def test_retours_par_reponse(self):
+        d = banque_preambule(["combien", "sortie"])
+        d["exercices"][0]["niveaux"][0]["items"][0]["retours_par_reponse"] = {"4": "x x x", "11": "x x x"}
+        d["exercices"][1]["niveaux"][0]["items"][0]["retours_par_reponse"] = {" 1   5 ": "x x x"}
+        e = erreurs(d)
+        self.assertTrue(any("est la bonne réponse" in x for x in e))
+        self.assertTrue(any("n'est pas une valeur du compteur" in x for x in e))
+        self.assertTrue(any("s'écrit comme la bonne réponse" in x for x in e))
+
+    def test_retour_qui_donne_la_reponse(self):
+        d = banque_preambule(["combien"])
+        d["exercices"][0]["niveaux"][0]["items"][0]["retour"] = "Il y en a 4."
+        self.assertTrue(any("contient la bonne réponse" in x for x in avertissements(d)))
+
+    def test_norm_reponse_comme_la_page(self):
+        for a, b in (("[3,6]", "[3, 6]"), ("[ 3 , 6 , ]", "[3, 6]"), ('"P"', "'P'"), ("3  6", "3 6")):
+            self.assertEqual(ce.norm_reponse(a), ce.norm_reponse(b))
+        self.assertNotEqual(ce.norm_reponse("3, 6"), ce.norm_reponse("3 6"))
+        self.assertNotEqual(ce.norm_reponse("p"), ce.norm_reponse("P"))
+
+    def test_retour_avec_options(self):
+        d = un_exercice(4)
+        d["exercices"][0]["niveaux"][0]["items"][0]["retour"] = "Relis la boucle."
+        self.assertTrue(any("ne servent qu'à une sortie à taper" in e for e in erreurs(d)))
+
+    def test_arbre_trop_grand(self):
+        def peigne(n):
+            return None if n == 0 else {"v": "N%d" % n, "g": peigne(n - 1)}
+        d = banque_preambule(["sortie"])
+        d["exercices"][0]["niveaux"][0]["items"][0]["arbre"] = peigne(10)
+        self.assertTrue(any("10 nœuds" in x for x in erreurs(d)))
+        d["exercices"][0]["niveaux"][0]["items"][0]["arbre"] = peigne(9)
+        self.assertEqual(erreurs(d), [])
+        self.assertTrue(any("9 nœuds" in x for x in avertissements(d)))
+
+    def test_sql_sans_preambule(self):
+        d = banque_preambule(["sortie"])
+        d["theme"]["langage"] = "sql"
+        d["base_sql"] = "CREATE TABLE t (n INT);"
+        self.assertTrue(any("qu'en Python" in x for x in erreurs(d)))
+
+
 if __name__ == "__main__":
     unittest.main()
