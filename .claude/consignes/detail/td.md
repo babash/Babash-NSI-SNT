@@ -16,7 +16,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 Précisions et remplacements :
 - **C14** : Précisée le 1/12 : seule la dernière page d'un corrigé peut rester en partie vide. Complétée par C20 (dense partout, pas seulement en bas).
 - **C17** : Précise C15. Le dosage des TD des arbres, validé au clic le 1/12, est le modèle.
-- **C22** : La dernière phrase de la règle (« l'écran n'est pas concerné ») est remplacée par la décision du 7/12 au soir : à l'écran aussi, « Compléter » partout ; « sur la copie » est retiré des TD type bac (confirmé le 15/12 : « Oui, retirer partout »). Depuis le 15/12, le verbe est à l'infinitif sur papier (« Compléter ») et au « tu » en ligne (« Complète »). Cela ne vaut pas pour les TD type bac : leurs 15 feuilles disent « Compléter » à l'écran comme sur papier (7/12 : « Oui, "Compléter" partout »), et le restent.
+- **C22** : La dernière phrase de la règle (« l'écran n'est pas concerné ») est remplacée par la décision du 7/12 au soir : à l'écran aussi, « Compléter » partout ; « sur la copie » est retiré des TD type bac (confirmé le 15/12 : « Oui, retirer partout »). Depuis le 15/12, le verbe est à l'infinitif sur papier (« Compléter ») et au « tu » en ligne (« Complète »). Cela ne vaut pas pour les TD type bac : la consigne reprise du sujet y dit « Compléter » à l'écran comme sur papier (14 feuilles sur 24 depuis le 14/12 ; 7/12 : « Oui, "Compléter" partout »), et le reste.
 
 ## Les règles proposées par les Critiques
 

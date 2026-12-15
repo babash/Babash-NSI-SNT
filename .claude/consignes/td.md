@@ -23,10 +23,10 @@ Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, «
 9. **Pleines pages A4, denses partout** : remplies jusqu'en bas, sans trou à côté d'un dessin ou d'un code. 2 ou 4 pages par feuille, jamais 3 ; seule la dernière page d'un corrigé peut rester en partie vide. (C14, C20 ; contrôle : `charte/mesurer-blancs.py`, alerte sous 80 %)
 10. On remplit par la composition et du contenu utile, jamais en gonflant marges ou zones de réponse, ni en retirant un verbe ou une ligne vide du code. On raccourcit l'explication, jamais la question. (N3, N12)
 11. **Mise en page au cas par cas** : ce qui va ensemble est côte à côte ; aucune question séparée de sa zone de réponse ou de ce qu'elle utilise ; aucun titre orphelin. (C5, R10, R8)
-12. **La règle papier** : ce qui s'écrit dans l'original garde sa question ouverte et sa ligne ; « Écris le programme » reste. Aucune phrase d'écran n'est imprimée. **Sur papier, des consignes impersonnelles, à l'infinitif ; en ligne, « tu »** (`data-consigne-papier`) : feuilles nouvelles ou recomposées d'abord. (21/11, R15, 15/12)
+12. **La règle papier** : ce qui s'écrit dans l'original garde sa question ouverte et sa ligne ; « Écris le programme » reste. Aucune phrase d'écran n'est imprimée. **Sur papier, consignes impersonnelles, à l'infinitif ; en ligne, « tu »** (`data-consigne-papier`) : feuilles nouvelles ou recomposées d'abord. (21/11, R15, 15/12)
 13. **« Compléter », jamais « recopier et compléter »** : le code est imprimé avec ses cases ; à l'écran, « Complète ». TD type bac : « Compléter » partout, sans « sur la copie ». Exception : les contrôles de terminale. (C22, 15/12)
 14. **La place est celle de l'écriture à la main** : une case se mesure sur le corrigé ; « en une phrase » = deux lignes ; un dessin demandé a un cadre blanc. (N17, R18)
-15. Un dessin s'agrandit pour remplir sa colonne, jamais déformé ; un dessin-réponse n'est pas dessiné ailleurs. On garde la forme du sujet (chronogramme, tables, schéma), jamais sa traduction en Python. (N13, N11, R11)
+15. Un dessin s'agrandit pour remplir sa colonne, jamais déformé ; un dessin-réponse n'est pas dessiné ailleurs sur la feuille. On garde la forme du sujet (chronogramme, tables, schéma), jamais sa traduction en Python. (N13, N11, R11)
 
 ## La page en ligne
 16. Le SQL est corrigé par son résultat, les commandes Linux comme Linux les lit ; des cases liées se corrigent ensemble ; « Écris le programme » n'est jamais validé par une seule sortie fixe. (R12, R13, R20)
@@ -34,4 +34,4 @@ Un **cours-TD** : une feuille qui porte son cours, que toute la classe finit, «
 18. Toute question qui change fait monter `data-td-version`. (N14)
 
 ## Quand lire le détail
-Pour une exception (TD type bac, recueil, corrigé), une mesure contestée, le barème du temps, ou une relecture de Critique ou de Gardien : `detail/td.md`.
+Pour une exception (TD type bac, recueil, corrigé), une mesure contestée, le barème du temps, ou pour relire comme Critique ou Gardien : `detail/td.md`.

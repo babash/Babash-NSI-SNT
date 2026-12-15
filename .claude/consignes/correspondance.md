@@ -324,7 +324,7 @@ Source : `coordination/decisions-2026-12-15.md` du projet (17 réponses de l'ens
 | 15/12 : QCM « Bases 2 et 16 », « Le condenser » ; ouverture du QCM des listes, « tableaux (les listes de Python) » | `.claude/consignes/quizz.md` « Pour tous les quizz » | `.claude/consignes/detail/quizz.md` « Les décisions des 14 et 15/12 » |
 | 14 et 15/12 : recherche par notions, « Publier telle quelle » ; pastilles sans ressource en pointillés ; étiquette « Quizz » dans les rubriques | `.claude/consignes/site.md` « La recherche » ; `.claude/consignes/site.md` « Le classement » | `.claude/consignes/detail/site.md` « Décisions, cas limites et exceptions » |
 | 14 et 15/12 : liens de la licence et de « Code source » rétablis dans les PDF des TD | `.claude/consignes/design.md` « Le moteur » ; `.claude/consignes/ecriture.md` « Les liens et les adresses » | `.claude/consignes/detail/design.md` « Décisions, cas limites et exceptions » |
-| 15/12 : « sur la copie », « Oui, retirer partout » ; TD des arbres, question 55 et « hauteur 1 » (confirmations) ; graphes, feuille 2, question 15, « Indiquer, parmi… » (à appliquer) | `.claude/consignes/td.md` « Le papier » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
+| 15/12 : « sur la copie », « Oui, retirer partout » ; TD des arbres, question 55 et « hauteur 1 » (confirmations) ; graphes, feuille 2, question 15, « Indiquer, parmi… » (appliquée le 15/12) | `.claude/consignes/td.md` « Le papier » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
 
 ## Ce qui ne bouge pas
 
