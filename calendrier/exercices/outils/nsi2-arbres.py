@@ -34,7 +34,15 @@ Contrôles propres à cette banque, en plus du contrôle commun :
   - R-C2 (Critique T405) : la durée affichée de chaque niveau est calculée par le barème ci-dessous,
     multipliée par 1,5 (C24) : elle ne dépasse pas le haut de la fourchette du niveau (LISEZMOI des banques)
     de plus d'une demi-minute, et c'est elle qui est affichée, même sous la fourchette (D13) ;
-  - un retour par réponse (« retours_par_reponse ») n'est jamais la bonne réponse et toujours une question.
+  - un retour par réponse (« retours_par_reponse ») n'est jamais la bonne réponse ;
+  - T423 (Critique T422) : R-C8, aucune règle fausse du type « tout en bas à gauche » (regles_vraies) ; R-C9, un nom
+    n'est pas à la fois une variable de la fonction et du programme (noms_ok, par ast) ; R-C10, aucun numéro de
+    ligne cité (et, en « erreur », aucun numéro du programme) n'est une valeur de nœud ou la réponse ; R-C11, chaque
+    place fausse du « pourquoi » d'un intrus laisse l'élément intrus (intrus_abr) ; R-C12, la durée compte 3 s par
+    appel récursif à suivre, sans plafond ; R-C13, un Costaud n'est pas plus court que son Moyen ; R-C15, les
+    lignes de « compléter » mesurées pièce posée (28 caractères ; 12 lignes au plus, 10 en « compléter ») ; D16,
+    des secrets tirés de la réponse (secrets_calcules) ; D13, aucune reprise d'un programme ou d'une erreur de la
+    banque publiée « Structures de données » (reprises).
 
 Convention (CLAUDE.md, « Arbres ») : classe Noeud(valeur, gauche, droit), arbre vide None, hauteur en
 arêtes (arbre vide : -1, un nœud seul : 0) ; ArbreBinaire, l'autre nom de la classe, alterne avec Noeud.
@@ -146,6 +154,14 @@ def largeur(t):
         out.append(n.v)
         f.extend(x for x in (n.g, n.d) if x)
     return out
+
+
+def chemin_long(t):
+    """Un plus long chemin depuis la racine (le premier trouvé à gauche), en étiquettes."""
+    if t is None:
+        return []
+    g, d = chemin_long(t.g), chemin_long(t.d)
+    return [str(t.v)] + (g if len(g) >= len(d) else d)
 
 
 def suite(lst):
@@ -283,24 +299,80 @@ def forme_ok(options, bonne, ou):
 
 # ------------------------------------------------------------------ la longueur des lignes de code
 
-def lignes_ok(code, ou):
-    for l in code.split("\n"):
-        n = len(l)
-        if n > 28 and l.startswith(" "):
-            exiger(False, f"{ou} : ligne indentée de {n} caractères (28 au plus : sa coupure gênerait le bloc) : {l}")
-        elif n > 32:
-            exiger(False, f"{ou} : ligne de {n} caractères (32 au plus) : {l}")
-        elif n > 28:
-            AVIS.append(f"{ou} : ligne de {n} caractères (passe sur 2 lignes à 320 px) : {l}")
+def lignes_ok(code, ou, maxi=12):
+    """28 caractères au plus par ligne (une ligne plus longue passe sur 2 lignes à 320 px : T423, R-C15, refusée),
+    et 12 lignes au plus (10 en « compléter »), sans compter le préambule (LISEZMOI des banques, règle 9)."""
+    lignes = code.split("\n")
+    exiger(len(lignes) <= maxi, f"{ou} : {len(lignes)} lignes de code ({maxi} au plus)")
+    for l in lignes:
+        if len(l) > 28:
+            exiger(False, f"{ou} : ligne de {len(l)} caractères (28 au plus, elle passerait sur 2 lignes à 320 px) : {l}")
+
+
+# ------------------------------------------------------------------ R-C9 : un nom, un seul sens (Critique T422, I2)
+
+def noms_ok(code, ou):
+    """Dans un programme, une variable du programme principal ne porte pas le nom d'une variable locale d'une
+    fonction (g et d de hauteur, qui sont des nombres, ne désignent pas aussi des nœuds). Le paramètre a, un arbre
+    dans la fonction comme dehors, garde un seul sens : il n'est pas compté."""
+    import ast
+    try:
+        arbre_ast = ast.parse(code)
+    except SyntaxError:
+        return
+    dehors, dedans = set(), set()
+    for n in arbre_ast.body:
+        if isinstance(n, ast.FunctionDef):
+            params = {x.arg for x in n.args.args}
+            for m in ast.walk(n):
+                if isinstance(m, ast.Name) and isinstance(m.ctx, ast.Store) and m.id not in params:
+                    dedans.add(m.id)
+        else:
+            for m in ast.walk(n):
+                if isinstance(m, ast.Name) and isinstance(m.ctx, ast.Store):
+                    dehors.add(m.id)
+    commun = dehors & dedans
+    exiger(not commun, f"{ou} : {', '.join(sorted(commun))} désigne à la fois une variable de la fonction et une variable du programme (R-C9)")
 
 
 # ------------------------------------------------------------------ fabriques de questions
 
-def item(q, pre, secrets=()):
-    """Marque une question : son préambule effectif (pour l'exercice) et ses « secrets » (R-C1)."""
+def item(q, pre, secrets=(), appels=()):
+    """Marque une question : son préambule effectif (pour l'exercice), ses « secrets » (R-C1 : écrits à la main, en
+    plus de ceux que le script tire de la réponse, voir secrets_calcules) et les appels récursifs qu'il faut suivre
+    pour y répondre (R-C12, pour la durée)."""
     q["_pre"] = pre
     q["_secrets"] = list(secrets)
+    q["_appels"] = list(appels)
+    code = q.get("code") or ("\n".join(q["lignes"]) if "lignes" in q else None)
+    if code:
+        noms_ok(code, str(q.get("texte") or q.get("but") or code[:30]))
     return q
+
+
+APPELS = """
+import sys as _sys, json as _j
+def _s(n):
+    return None if n is None else [n.valeur, _s(n.gauche), _s(n.droit)]
+_vus = []
+def _t(f, e, x):
+    if e == "call" and f.f_code.co_name in {noms!r}:
+        _vus.append([f.f_code.co_name, _s(f.f_locals.get("a"))])
+_sys.settrace(_t)
+_r = {expr}
+_sys.settrace(None)
+print(_j.dumps(_vus))"""
+
+
+def appels_suivis(code, pre, expr):
+    """Les appels des fonctions du programme que fait l'expression : [nom, sous-arbre en liste] dans l'ordre."""
+    import ast
+    noms = {n.name for n in ast.parse(code).body if isinstance(n, ast.FunctionDef)}
+    if not noms:
+        return []
+    out, err = CE.executer_python(CE.programme(code_de(pre), code), APPELS.format(noms=noms, expr=expr))
+    exiger(err is None, f"appels de {expr} : {err}")
+    return [json.dumps(x) for x in json.loads(out.splitlines()[-1])] if err is None else []
 
 
 def vf(t, texte, test, attendu, explication, secrets=()):
@@ -337,7 +409,7 @@ def combien(t, texte, valeur, attendu, mini, maxi, aides, explication, retour, p
         q["retours_par_reponse"] = par_reponse
     if t is not None:
         q["arbre"] = t.dessin()
-    return item(q, pre, secrets)
+    return item(q, pre, secrets, appels_suivis(code, pre, verifier) if code is not None else ())
 
 
 def sortie(code, juste, fausses, aides, t=None, var="a", pre=PRE_NOEUD, consigne=None, ou=""):
@@ -379,7 +451,8 @@ def erreur(but, lignes, ligne, juste, fausses, explication, aides, t=None, var="
     """lignes : le programme fautif ; juste : la bonne correction de la ligne d'indice « ligne ».
     autres_lignes : [(indice, correction)] des corrections d'une AUTRE ligne qu'un·e élève pourrait tenter :
     le script vérifie qu'aucune ne donne le résultat attendu (une seule ligne à corriger, R-C5)."""
-    lignes_ok("\n".join(lignes + [juste] + list(fausses)), ou)
+    lignes_ok("\n".join(lignes), ou)
+    lignes_ok("\n".join([juste] + list(fausses)), ou + " (corrections)")
     corrige = list(lignes)
     corrige[ligne] = juste
     affiche, err = executer("\n".join(corrige), pre)
@@ -419,7 +492,15 @@ def completer(but, lignes, trous, explication, aides, t=None, var="a", pre=PRE_N
         forme_ok(opts, k, f"{ou} trou {i + 1}")
         tr.append({"options": opts, "bonne": k})
     code = "\n".join(lignes).format(*[x["options"][x["bonne"]] for x in tr])
-    lignes_ok("\n".join(lignes), ou)
+    lignes_ok("\n".join(lignes), ou, maxi=10)
+    # R-C15 : chaque ligne se mesure pièce posée, pour chaque pièce proposée (28 caractères dans le jeu)
+    for i, x in enumerate(tr):
+        for o in x["options"]:
+            pieces = [y["options"][y["bonne"]] for y in tr]
+            pieces[i] = o
+            for l, l0 in zip("\n".join(lignes).format(*pieces).split("\n"), lignes):
+                if "{%d}" % i in l0:
+                    exiger(len(l) <= 28, f"{ou} : pièce « {o} » posée, ligne de {len(l)} caractères (28 au plus) : {l}")
     affiche, err = executer(code, pre)
     exiger(err is None, f"{ou} : le programme complété plante : {err}")
     for i, x in enumerate(tr):
@@ -498,13 +579,19 @@ def paniers(consigne, noms, cartes, aides, explication):
 #  - lecture : 2,5 mots par seconde ; l'explication, montrée après chaque réponse, est lue aussi ;
 #  - code : 4 s par ligne (le préambule replié ne compte pas : la classe est connue) ; 1 s par ligne quand la
 #    question reprend exactement le code de la précédente (il est relu, pas lu) ;
+#  - suivre une fonction récursive (R-C12, Critique T422) : 3 s par appel à suivre pour trouver ce que renvoie
+#    l'expression demandée, un appel étant une fonction et le sous-arbre qu'elle reçoit (l'arbre vide compris) ;
+#    un appel déjà suivi dans le niveau (le même sous-arbre, même dans une autre question) n'est pas recompté.
+#    Compté pour « combien » quand la réponse est ce que renvoie une fonction du programme ; pas pour « erreur »,
+#    où l'on cherche la ligne fausse sans dérouler tous les appels ;
 #  - un arbre dessiné : 2 s par nœud la première fois, 0,5 s quand le même arbre revient ;
 #  - le geste et la réflexion, par type : vrai ou faux 6 s ; combien 1,5 s par nœud compté (6 sans arbre)
 #    + 0,6 s par appui ; panier 5 s par carte ; intrus 12 s + pourquoi 10 s ; sortie à choix 12 s
 #    (+ 6 s par .gauche ou .droit de la dernière ligne) ; sortie à taper 25 s ; compléter 12 s par trou ;
 #    erreur 15 s (la ligne) + 12 s (la correction) ; trace 8 s par case à remplir ;
 #  - une erreur sur trois questions, comptée 15 s ; 8 s pour l'objectif et l'écran.
-# Puis × 1,5 (C24 : les élèves sont 1,5 fois plus lent·e·s que le calcul), arrondi à la minute la plus proche.
+# Puis × 1,5 (C24 : les élèves sont 1,5 fois plus lent·e·s que le calcul), arrondi à la minute la plus proche :
+# c'est la durée affichée, même sous la fourchette du niveau (1 minute au moins, le schéma l'exige).
 FOURCHETTE = {0: (2, 3), 1: (3, 5), 2: (4, 8)}
 
 
@@ -512,9 +599,12 @@ def mots(t):
     return len(re.findall(r"[A-Za-zÀ-ÿœ0-9_]+", t or ""))
 
 
-def secondes(typ, items):
-    t, vu, deja = 0.0, None, None
-    for q in items:
+def secondes(typ, items, appels=None):
+    t, vu, deja, suivis = 0.0, None, None, set()
+    for i, q in enumerate(items):
+        nouveaux = [x for x in (appels[i] if appels else []) if x not in suivis]
+        suivis.update(nouveaux)
+        t += 3 * len(set(nouveaux))
         t += mots(" ".join(str(q.get(k, "")) for k in ("texte", "consigne", "but"))) / 2.5
         t += mots(q.get("explication", "")) / 2.5
         if "arbre" in q:
@@ -548,15 +638,17 @@ def secondes(typ, items):
 
 
 DUREES = []
+MINUTES = {}
 
 
-def duree(typ, items, niveau, ou):
+def duree(typ, items, niveau, ou, appels=None):
     """La durée affichée : le barème × 1,5, arrondi à la minute la plus proche ; refusée si elle dépasse le haut de
-    la fourchette du niveau de plus d'une demi-minute (la tolérance de la Critique T405)."""
-    m = 1.5 * secondes(typ, items) / 60
+    la fourchette du niveau de plus d'une demi-minute (la tolérance de la Critique T405). Pas de plafond (D16)."""
+    m = 1.5 * secondes(typ, items, appels) / 60
     lo, hi = FOURCHETTE[niveau]
     exiger(m <= hi + 0.5, f"{ou} : {m:.1f} min au barème × 1,5, plus que {hi} (couper une question)")
-    affiche = max(2, min(hi, math.floor(m + 0.5)))
+    affiche = max(1, math.floor(m + 0.5))
+    MINUTES[ou] = m
     if m < lo - 0.5:
         AVIS.append(f"{ou} : {m:.1f} min au barème × 1,5, sous la fourchette du niveau ({lo} à {hi}) : affiché {affiche}")
     DUREES.append(f"{ou} : {m:.1f} min au barème × 1,5 ; affiché {affiche}")
@@ -565,15 +657,104 @@ def duree(typ, items, niveau, ou):
 
 # ------------------------------------------------------------------ R-C1 : rien n'annonce la réponse d'une question suivante
 
-def fuites(items, ou):
+def dits_par(q):
+    """Tout ce qu'une question écrit à l'élève, en dehors de son énoncé : explication, aides, retours."""
+    d = [q.get("explication", ""), q.get("retour", "")] + list(q.get("aides", [])) + list(q.get("retours", []))
+    d += list((q.get("retours_par_reponse") or {}).values())
+    if "pourquoi" in q:
+        d += list(q["pourquoi"]["retours"])
+    if "cartes" in q:
+        d += [c["retour"] for c in q["cartes"]]
+    return [x for x in d if x]
+
+
+def textes_de(q):
+    """Tous les textes d'une question : son énoncé et ce qu'elle dit."""
+    t = [q.get(k, "") for k in ("texte", "consigne", "but")] + dits_par(q)
+    if "pourquoi" in q:
+        t += list(q["pourquoi"]["options"])
+    return [x for x in t if x]
+
+
+def secrets_calcules(typ, q):
+    """D16 (Critique T422) : les « secrets » tirés du calcul, en plus de ceux écrits à la main : la réponse, avec ce qui
+    l'annonce dans une phrase (« renvoie 3 », « 6 vides », « affiche None »…). Ce sont des expressions régulières."""
+    out = []
+    def nombre(r, unite):
+        r = re.escape(str(r))
+        return [rf"renvoie {r}\b", rf"= {r}(?![\d,])", rf"\bvaut {r}\b", rf"(?<![\d.,−-]){r} {unite}"]
+    if typ == "combien":
+        t = q["texte"].lower()
+        unite = ("arêtes?" if "hauteur" in t or "profondeur" in t else "feuilles?" if "feuilles" in t
+                 else "(sous-arbres |arbres )?vides?" if "vides" in t else "nœuds?" if "taille" in t or "nœuds" in t
+                 else r"(nœuds?|feuilles?|arêtes?|vides?|arbres? vides?)\b")
+        out += nombre(q["reponse"], unite)
+    elif typ == "sortie":
+        r = q["options"][q["bonne"]] if "options" in q else q["reponse"]
+        out += [rf"\baffiche {re.escape(r)}(?![\w])", rf"\bvaut {re.escape(r)}(?![\w])"]
+        if " " in r.strip() or len(r) >= 4:
+            out.append(re.escape(r))
+    elif typ == "erreur":
+        out.append(re.escape(q["corrections"][q["bonne"]].strip()))
+    elif typ == "completer":
+        out += [re.escape(t["options"][t["bonne"]]) for t in q["trous"] if len(t["options"][t["bonne"]]) >= 6]
+    elif typ == "intrus":
+        out.append(rf"(?<![\d.,]){re.escape(q['elements'][q['intrus']])}(?![\d,])(?! est)")
+        out.append(re.escape(q["pourquoi"]["options"][q["pourquoi"]["bonne"]].rstrip(".")))
+    return out
+
+
+def fuites(items, typ, ou, entete=()):
+    """R-C1 : aucun secret d'une question (sa réponse) dans ce qui est dit avant elle (explications, aides, retours
+    des questions précédentes du niveau, titre et objectif de l'exercice), ni dans ses propres aides et retours."""
     for i, q in enumerate(items):
-        for s in q.get("_secrets", []):
-            for p in items[:i]:
-                dits = [p.get("explication", "")] + list(p.get("aides", [])) + list(p.get("retours", []))
-                dits += [p.get("retour", "")] + list((p.get("retours_par_reponse") or {}).values())
-                for d in dits:
-                    if s.lower() in d.lower():
-                        exiger(False, f"{ou} : « {s} », la réponse de la question {i + 1}, est déjà dit avant : {d}")
+        motifs = [re.escape(x) for x in q.get("_secrets", [])] + secrets_calcules(typ, q)
+        avant = [(f"question {k + 1}", d) for k, p in enumerate(items[:i]) for d in dits_par(p)]
+        avant += [("l'exercice", d) for d in entete]
+        propres = [d for d in dits_par(q) if d != q.get("explication")]
+        if typ == "intrus":  # le retour de l'élément intrus et du bon « pourquoi » sont dits après la réponse
+            propres = [d for k, d in enumerate(q.get("retours", [])) if k != q["intrus"] and d]
+        if typ == "sortie" and "options" in q:  # le retour de la bonne option est dit après la réponse
+            propres = [d for k, d in enumerate(q["retours"]) if k != q["bonne"]] + list(q.get("aides", []))
+        avant += [("elle-même", d) for d in propres]
+        for m in motifs:
+            for qui, d in avant:
+                if re.search(m, d, re.I):
+                    exiger(False, f"{ou} : la réponse de la question {i + 1} ({m}) est déjà dite ({qui}) : {d}")
+
+
+def entiers(*textes):
+    return {int(x) for t in textes for x in re.findall(r"(?<![\w.])-?\d+(?![\w.])", str(t))}
+
+
+def lignes_citees(q, pre):
+    """R-C10 : les numéros de ligne que la question cite (ses textes), et, en « erreur », tous ceux de son programme :
+    la page dit « La ligne N est correcte » et « Choisis la bonne correction de la ligne N »."""
+    n = {int(x) for t in textes_de(q) for x in re.findall(r"\blignes? (\d+)", t)}
+    if "corrections" in q:
+        n |= {num(pre, i) for i in range(len(q["lignes"]))}
+    return n
+
+
+def valeurs_et_reponses(q):
+    """Les valeurs des nœuds (dessin et code) et la réponse de la question."""
+    v = set()
+    def dessin(a):
+        if a:
+            v.update(entiers(a["v"]))
+            dessin(a.get("g"))
+            dessin(a.get("d"))
+    dessin(q.get("arbre"))
+    code = q.get("code") or "\n".join(q.get("lignes", []))
+    v |= {int(x) for x in re.findall(r"(?:Noeud|ArbreBinaire)\((-?\d+)", code)}
+    for k in ("reponse", "affiche"):
+        if k in q and not isinstance(q[k], bool):
+            v |= entiers(q[k])
+    if "options" in q and "bonne" in q:
+        v |= entiers(q["options"][q["bonne"]])
+    for tour in q.get("tours", []):
+        v |= entiers(*tour)
+    return v
 
 
 def exercice(rang, typ, titre, objectif, notions, niveaux, pre=None):
@@ -584,16 +765,21 @@ def exercice(rang, typ, titre, objectif, notions, niveaux, pre=None):
     ex["niveaux"] = []
     for n, items in enumerate(niveaux):
         ou = f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]}"
-        fuites(items, ou)
-        propres = []
-        for q in items:
+        fuites(items, typ, ou, (titre, objectif))
+        propres, appels = [], []
+        for k, q in enumerate(items):
             p = q.pop("_pre")
             q.pop("_secrets")
+            appels.append(q.pop("_appels"))
+            commun = lignes_citees(q, p) & valeurs_et_reponses(q)
+            exiger(not commun, f"{ou} Q{k + 1} : la ligne {', '.join(map(str, sorted(commun)))} est aussi une valeur de nœud ou la réponse (R-C10)")
             if p != pre:
                 exiger(p is None or p["titre"] != (pre or {}).get("titre"), f"{ou} : préambule")
                 q = {"preambule": p, **q}
             propres.append(q)
-        ex["niveaux"].append({"duree": duree(typ, propres, n, ou), "items": propres})
+        ex["niveaux"].append({"duree": duree(typ, propres, n, ou, appels), "items": propres})
+    mo, co = MINUTES[f"{ex['id']} Moyen"], MINUTES[f"{ex['id']} Costaud"]
+    exiger(co >= mo - 0.05, f"{ex['id']} : le Costaud ({co:.1f} min) est plus court que le Moyen ({mo:.1f} min) (R-C13)")
     return ex
 
 
@@ -674,8 +860,8 @@ def ex02():
         combien(a1, "Quelle est la taille de cet arbre, c'est-à-dire son nombre de nœuds ?", taille(a1), 7, 0, 12,
                 ["Pointe chaque nœud du doigt en comptant, la racine aussi."],
                 f"{taille(a1)} nœuds : {', '.join(map(str, prefixe(a1)[:-1]))} et {prefixe(a1)[-1]}.",
-                "Recompte sur le dessin, nœud par nœud : la racine compte aussi.",
-                {"6": "As-tu compté la racine, le nœud du haut ?"}),
+                "Recompte sur le dessin, nœud par nœud, sans en oublier ni en compter deux fois.",
+                {"6": "As-tu compté chaque nœud, la racine du haut comprise ?"}),
         combien(a2, "Combien cet arbre a-t-il de feuilles ?", len(feuilles(a2)), 2, 0, 8,
                 ["Une feuille n'a aucun enfant, ni à gauche ni à droite."],
                 "2 feuilles : E et N. C et F ont chacun un enfant : ce ne sont pas des feuilles.",
@@ -690,15 +876,15 @@ def ex02():
     M = [
         combien(b1, "Quelle est la hauteur de cet arbre ? On compte les arêtes du plus long chemin depuis la racine.", hauteur(b1), 4, 0, 8,
                 ["Cherche le nœud le plus bas, puis compte les arêtes jusqu'à la racine."],
-                "Le plus long chemin, Q X R U S, a 4 arêtes (et 5 nœuds : la hauteur compte les arêtes).",
+                f"Le plus long chemin, {' '.join(chemin_long(b1))}, a {hauteur(b1)} arêtes : la hauteur compte les arêtes, pas les nœuds.",
                 "Cherche le nœud le plus bas, puis compte les traits jusqu'à la racine.",
                 {"5": noeuds_ou_aretes}),
         combien(b2, "Quelle est la taille du sous-arbre gauche de la racine ?", taille(b2.g), 5, 0, 10,
                 ["Le sous-arbre gauche commence à l'enfant gauche de la racine et garde tous ses descendants."],
                 "Il commence à 20 : 20, 10, 15, 30 et 25, soit 5 nœuds.",
                 "Entoure le sous-arbre gauche sur le dessin, puis compte ses nœuds.",
-                {"6": "As-tu compté la racine 50 ? Est-elle dans son propre sous-arbre gauche ?",
-                 "4": "As-tu compté 20, le premier nœud du sous-arbre ?"}),
+                {"6": "As-tu compté un nœud qui n'est pas sous 20, comme la racine 50 ?",
+                 "4": "As-tu compté chaque nœud sous 20, et 20 lui-même ?"}),
         combien(b3, "Quelle est la hauteur de cet arbre ? On compte les arêtes.", hauteur(b3), 3, 0, 8,
                 ["Le côté qui paraît le plus large n'est pas forcément celui du plus long chemin."],
                 "Le plus long chemin descend à gauche : H C E D, 3 arêtes. À droite, P a deux enfants, mais le chemin s'arrête après 2 arêtes.",
@@ -731,49 +917,57 @@ def ex03():
     F = [paniers("Ces informations se rangent-elles en arbre (une hiérarchie : des éléments sous d'autres) ou en liste (les uns après les autres) ?",
                  ["En arbre", "En liste"],
                  [carte("Les dossiers et les fichiers d'un téléphone", 0, "Un dossier peut-il contenir d'autres dossiers, qui en contiennent d'autres ?"),
-                  carte("La file d'attente à la station de taxis", 1, "Chaque personne a-t-elle des personnes « sous » elle, ou seulement une personne après elle ?"),
+                  carte("Les chansons d'une playlist", 1, "Une chanson contient-elle d'autres chansons, ou vient-elle seulement après une autre ?"),
                   carte("Le menu d'une appli : rubriques et sous-rubriques", 0, "Une rubrique peut-elle s'ouvrir sur d'autres rubriques ?"),
-                  carte("La liste des courses pour le marché", 1, "Un article contient-il d'autres articles ?"),
-                  carte("Le sommaire d'un manuel : parties, sections, sous-sections", 0, "Une partie contient-elle des sections, qui contiennent des sous-sections ?"),
-                  carte("Les arrêts d'une ligne de bus, dans l'ordre", 1, "Après un arrêt, combien d'arrêts suivants y a-t-il ?")],
+                  carte("Ce qu'on achète au marché, noté sur un papier", 1, "Un article contient-il d'autres articles ?"),
+                  carte("Le sommaire d'un manuel : parties, chapitres, paragraphes", 0, "Une partie contient-elle des chapitres, qui contiennent des paragraphes ?"),
+                  carte("Les arrêts d'une ligne de bus", 1, "Après un arrêt, combien d'arrêts suivants y a-t-il ?")],
                  ["Demande-toi : un élément peut-il en contenir plusieurs autres, qui en contiennent d'autres à leur tour ?"],
                  "Une hiérarchie, où un élément en contient d'autres qui en contiennent d'autres, se range en arbre. Des éléments rangés les uns après les autres se rangent en liste.")]
     M = [paniers("Dans chacun de ces arbres, un nœud a-t-il toujours au plus deux enfants ?",
                  ["Binaire", "Pas binaire"],
                  [carte("L'arbre du calcul (2 + 3) × 4", 0, "Combien de nombres (ou de calculs) chaque signe + ou × relie-t-il ?"),
-                  carte("Les dossiers d'un téléphone", 1, "Un dossier peut-il contenir dix sous-dossiers ?"),
+                  carte("Les messages d'un groupe de discussion et leurs réponses", 1, "Un message peut-il recevoir plus de deux réponses ?"),
                   carte("Un jeu de questions à répondre par oui ou non, pour deviner un animal", 0, "Après une question, combien de suites possibles y a-t-il ?"),
                   carte("Le menu d'une appli, avec ses rubriques", 1, "Un menu peut-il avoir plus de deux rubriques ?"),
-                  carte("Les salles du lycée, rangées par bâtiment puis par étage", 1, "Un bâtiment a-t-il au plus deux étages ?"),
+                  carte("Les salles du lycée, rangées par bâtiment puis par étage", 1, "Le lycée a-t-il plus de deux bâtiments ? Un étage, plus de deux salles ?"),
                   carte("Le jeu « plus grand ou plus petit » pour deviner un nombre", 0, "Après chaque réponse, de combien de côtés peut-on continuer ?"),
                   carte("L'arbre du calcul 7 − 2 × 5", 0, "Chaque signe relie-t-il plus de deux nombres ou calculs ?"),
                   carte("Les rayons d'une boutique en ligne et leurs sous-rayons", 1, "Un rayon peut-il avoir plus de deux sous-rayons ?")],
                  ["Pour chaque situation, demande-toi : combien de suites un élément peut-il avoir au plus ?"],
-                 "Un arbre binaire a au plus deux enfants par nœud : deux nombres sous un signe, deux suites après une question. Un dossier, un menu ou un bâtiment peut en avoir beaucoup plus.")]
-    C = [paniers("Dans l'arbre de chaque situation, cet élément est-il la racine ou une feuille ?",
-                 ["La racine", "Une feuille"],
-                 [carte("Les dossiers d'un téléphone : le dossier qui contient tout", 0, "Est-il au départ de tout, ou au bout d'un chemin ?"),
-                  carte("Les dossiers d'un téléphone : une photo", 1, "Une photo peut-elle contenir un dossier ?"),
-                  carte("Le calcul (2 + 3) × 4 : le signe ×", 0, "Quel calcul fait-on en dernier ? Où est-il dans l'arbre ?"),
-                  carte("Le calcul (2 + 3) × 4 : le nombre 3", 1, "Y a-t-il quelque chose sous un nombre ?"),
+                 "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu ou un bâtiment peut en avoir beaucoup plus.")]
+    # Costaud (I3, Critique T422) : des nœuds du milieu, et des signes des deux côtés : la priorité des opérations
+    # (7 − 2 × 5, 2 × 3 + 4 × 5) et les parenthèses ((2 + 3) × 4) décident de la racine ; aucune règle de surface.
+    C = [paniers("Dans l'arbre de chaque situation, cet élément est-il la racine ?",
+                 ["La racine", "Pas la racine"],
+                 [carte("Le calcul 7 − 2 × 5 : le signe −", 0, "Quel calcul fait-on en dernier : la soustraction ou la multiplication ?"),
+                  carte("Le calcul 7 − 2 × 5 : le signe ×", 1, "Dans 7 − 2 × 5, la multiplication se fait-elle en premier ou en dernier ?"),
+                  carte("Le calcul (2 + 3) × 4 : le signe +", 1, "Les parenthèses font-elles faire l'addition en premier ou en dernier ?"),
+                  carte("Le calcul (2 + 3) × 4 : le signe ×", 0, "Quel calcul fait-on en dernier, une fois la parenthèse calculée ?"),
+                  carte("Le calcul 2 × 3 + 4 × 5 : le signe +", 0, "Peut-on faire l'addition avant d'avoir calculé les deux multiplications ?"),
                   carte("Le jeu des questions par oui ou non : la première question", 0, "D'où partent toutes les autres questions ?"),
-                  carte("Le jeu des questions par oui ou non : « C'est un maki ! »", 1, "Pose-t-on encore une question après cette réponse ?"),
-                  carte("Le calcul 7 − 2 × 5 : le signe −", 0, "Quel calcul fait-on en dernier : la soustraction ou la multiplication ?"),
-                  carte("Le calcul 7 − 2 × 5 : le nombre 7", 1, "Un nombre peut-il avoir un calcul sous lui ?")],
-                 ["La racine est le point de départ ; une feuille n'a plus rien sous elle."],
-                 "La racine est le départ de tout le reste : le dossier qui contient tout, le calcul fait en dernier, la première question. Une feuille n'a rien sous elle : un fichier, un nombre, une réponse finale.")]
-    return exercice(3, "paniers", "Arbre ou pas ?",
-                    "Reconnaître une situation qui se range en arbre, un arbre binaire, sa racine et ses feuilles.",
+                  carte("Le jeu des questions par oui ou non : « Il vit dans l'eau ? », posée après un premier « oui »", 1, "Une question posée après une autre peut-elle être au départ de tout ?"),
+                  carte("Les dossiers d'un téléphone : le dossier Photos, rangé dans le dossier principal", 1, "Un dossier rangé dans un autre peut-il contenir tout le reste ?")],
+                 ["La racine est le point de départ de tout le reste. Dans un calcul, quelle opération fait-on en dernier ?"],
+                 "La racine est le départ de tout : la première question, le dossier principal, l'opération faite en dernier. "
+                 "Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : "
+                 "la racine est ×.")]
+    return exercice(3, "paniers", "Arbre, binaire, racine",
+                    "Reconnaître une situation qui se range en arbre, un arbre binaire, et sa racine.",
                     ["donnees.arbre"], [F, M, C])
 
 
+BONNES_VALEURS = "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais"
+BON_VIDE = "C'est bien l'arbre vide."
+
+
 def ex04():
-    s1 = arbre("s1", T(7, T(2), T(9, T(8))))
+    s1 = arbre("s1", T(7, T(2), T(9, T(5))))
     s2 = arbre("s2", T(6, None, T(4, None, T(3))))
-    c1 = "d = Noeud(9, Noeud(8))\na = Noeud(7, Noeud(2), d)\nn = a.droit.gauche\nprint(n.valeur)"
+    c1 = "d = Noeud(9, Noeud(5))\na = Noeud(7, Noeud(2), d)\nn = a.droit.gauche\nprint(n.valeur)"
     c2 = "d = Noeud(4, None, Noeud(3))\na = Noeud(6, None, d)\nprint(a.gauche)\nprint(a.droit.valeur)"
     F = [
-        sortie(c1, ("8", "a.droit est 9, et l'enfant gauche de 9 est 8."),
+        sortie(c1, ("5", "a.droit est 9, et l'enfant gauche de 9 est 5."),
                [("2", f"2 est l'enfant gauche de la racine. Par quel côté la ligne {num(PRE_NOEUD, 2)} commence-t-elle ?"),
                 ("9", "9 est a.droit : as-tu lu .gauche, après .droit ?"),
                 ("7", f"7 est la racine a. Combien de fois la ligne {num(PRE_NOEUD, 2)} descend-elle ?")],
@@ -806,7 +1000,7 @@ def ex04():
     ]
     k1 = ("a = ArbreBinaire(5)\na.droit = ArbreBinaire(8)\ng = ArbreBinaire(2)\ng.droit = ArbreBinaire(3)\n"
           "a.gauche = g\nx = a.gauche.droit\nprint(x.valeur)")
-    k2 = ("a = Noeud(5, Noeud(2))\na.droit = Noeud(8, Noeud(6))\na.gauche.droit = Noeud(3)\nx = a.gauche.droit.valeur\n"
+    k2 = ("a = Noeud(5, Noeud(2))\na.droit = Noeud(9, Noeud(6))\na.gauche.droit = Noeud(3)\nx = a.gauche.droit.valeur\n"
           "y = a.droit.gauche.valeur\nprint(x, y)")
     k3 = "g = Noeud(2, None, Noeud(3))\na = Noeud(1, g)\nx = a.gauche.droit\nprint(x.droit)"
     C = [
@@ -816,17 +1010,26 @@ def ex04():
                      {"2": f"a.gauche est le nœud 2 : que vaut son enfant droit, après la ligne {num(PRE_AB, 3)} ?",
                       "8": f"8 est a.droit. Par quel côté la ligne {num(PRE_AB, 5)} commence-t-elle ?"},
                      pre=PRE_AB, consigne="Qu'affiche ce programme ? " + AUTRE_NOM, ou="ex04 C1"),
-        sortie_tapee(k2, "3 6", f"La ligne {num(PRE_NOEUD, 2)} donne à 2 un enfant droit, 3 : x vaut 3. L'enfant gauche de 8 est 6 : y vaut 6.",
+        sortie_tapee(k2, "3 6", f"La ligne {num(PRE_NOEUD, 2)} donne à 2 un enfant droit, 3 : x vaut 3. L'enfant gauche de 9 est 6 : y vaut 6.",
                      [f"La ligne {num(PRE_NOEUD, 2)} change l'arbre : dessine-le après elle."],
-                     "Dessine l'arbre après chaque ligne, puis calcule x et y.",
-                     {"3, 6": "print sépare-t-il ses valeurs par une virgule, ou par une espace ?",
-                      "[3, 6]": "print(x, y) écrit-il des crochets ?",
+                     "Dessine l'arbre après chaque ligne, puis calcule x et y. Écris-les comme print(x, y) : séparés par une espace.",
+                     # I4 (Critique T422) : une réponse juste écrite autrement reçoit un retour qui dit que les valeurs
+                     # sont justes et quelle écriture est attendue ; « 6 3 » seul est une vraie erreur
+                     {"3 et 6": f"{BONNES_VALEURS} print écrit-il le mot « et » entre elles ?",
+                      "3, 6": f"{BONNES_VALEURS} print(x, y) les sépare-t-il par une virgule, ou par une espace ?",
+                      "x = 3, y = 6": f"{BONNES_VALEURS} print(x, y) écrit-il aussi les noms des variables ?",
+                      "(3, 6)": f"{BONNES_VALEURS} print(x, y) écrit-il des parenthèses ?",
+                      "[3, 6]": f"{BONNES_VALEURS} print(x, y) écrit-il des crochets ?",
                       "6 3": "Dans quel ordre print écrit-il x et y ?"}, ou="ex04 C2"),
         sortie_tapee(k3, "None", "a.gauche est 2, et x = a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, que print écrit None.",
-                     ["x est une feuille. Que vaut son enfant droit ?"],
-                     "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ?",
+                     ["Quel nœud est x ? A-t-il un enfant droit ?"],
+                     "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ? Écris ce que print affiche, tel quel.",
                      {"3": "x est le nœud 3 : la dernière ligne lit-elle x, ou x.droit ?",
-                      "rien": "Comment print écrit-il l'arbre vide ?", "0": "Comment print écrit-il l'arbre vide ?"}, ou="ex04 C3"),
+                      "vide": f"{BON_VIDE} Comment print écrit-il l'arbre vide ?",
+                      "arbre vide": f"{BON_VIDE} Comment print écrit-il l'arbre vide ?",
+                      "rien": "print écrit-il vraiment rien ? Comment écrit-il l'arbre vide ?",
+                      "0": "L'arbre vide s'écrit-il 0 en Python ? Comment print l'écrit-il ?",
+                      "erreur": "x est un nœud : x.droit existe-t-il, même quand il est vide ?"}, ou="ex04 C3"),
     ]
     return exercice(4, "sortie", "Descendre avec .gauche et .droit",
                     "Lire un arbre écrit avec la classe Noeud : avancer avec .gauche et .droit, lire .valeur.",
@@ -835,45 +1038,50 @@ def ex04():
 
 def ex05():
     p1 = arbre("p1", T(6, None, T(9, T(4), T(11))))
+    p2 = arbre("p2", T("D", T("B", T("C")), T("E")))
     p3 = arbre("p3", T(20, T(12, None, T(15, T(14))), T(25, None, T(30))))
     p4 = arbre("p4", T("K", T("F", T("C"), T("H"))))
     p5 = arbre("p5", T(30, T(10, T(5), T(20, T(15), T(25))), T(40, None, T(50, T(45)))))
     p6 = arbre("p6", T("V", T("O", None, T("S")), T("Y", T("W"))))
     but = "Construire l'arbre dessiné."
+    # D9 (Critique T422) : une pièce longue est rangée dans une variable (b = {0}), pour qu'aucune ligne ne dépasse
+    # 28 caractères une fois la pièce posée (le script le mesure pour chaque pièce proposée, R-C15).
     F = [
         completer(but, ["e = Noeud(11)", "d = Noeud(9, {0}, e)", "a = Noeud(6, {1}, d)", "print(d.gauche.valeur)", "print(a.gauche)"],
                   [("Noeud(4)", ["4", "None", "Noeud(9)"]), ("None", ["0", "Noeud(4)"])],
                   "4 est l'enfant gauche de 9 : Noeud(4), un nœud, pas le nombre 4. 6 n'a pas d'enfant gauche : None, l'arbre vide.",
                   ["L'arbre vide ne s'écrit pas 0 : comment s'écrit-il en Python ?"], t=p1, ou="ex05 F1"),
-        completer(but, ['e = Noeud("E")', 'a = Noeud("D", {0}, e)', "b = a.gauche", "print(b.gauche.valeur)"],
-                  [('Noeud("B", Noeud("A"))', ['Noeud("B", None, Noeud("A"))', 'Noeud("A", Noeud("B"))'])],
-                  "Le sous-arbre gauche de D part de B, qui a un seul enfant, à gauche : A.",
-                  ["Dans Noeud(valeur, gauche, droit), quel argument est l'enfant gauche ?"], t=p2(), ou="ex05 F2"),
+        completer(but, ['c = Noeud("C")', "b = {0}", 'e = Noeud("E")', 'a = Noeud("D", b, e)', "print(b.gauche.valeur)"],
+                  [('Noeud("B", c, None)', ['Noeud("B", None, c)', 'Noeud("C", Noeud("B"))'])],
+                  "B a un seul enfant, C, à gauche : son côté droit est vide, None.",
+                  ["Dans Noeud(valeur, gauche, droit), quel argument est l'enfant gauche ?"], t=p2, ou="ex05 F2"),
     ]
     M = [
-        completer(but, ["q = Noeud(15, {0})", "g = Noeud(12, {1}, q)", "a = Noeud(20, g, {2})", "print(a.gauche.gauche)",
-                        "x = a.gauche.droit.gauche", "print(x.valeur)", "w = a.droit.droit", "print(w.valeur)"],
+        completer(but, ["q = Noeud(15, {0})", "g = Noeud(12, {1}, q)", "t = Noeud(30)", "d = {2}", "a = Noeud(20, g, d)",
+                        "print(a.gauche.gauche)", "x = a.gauche.droit.gauche", "print(x.valeur)", "print(d.droit.valeur)"],
                   [("Noeud(14)", ["None", "14", "Noeud(15)"]), ("None", ["Noeud(14)", "14"]),
-                   ("Noeud(25, None, Noeud(30))", ["Noeud(25, Noeud(30), None)", "Noeud(30, None, Noeud(25))"])],
-                  "14 est l'enfant gauche de 15 : Noeud(14), un nœud. 12 n'a rien à gauche : None. 25 n'a qu'un enfant, 30, à droite : None vient d'abord, à gauche.",
-                  ["Construis de bas en haut : q, puis g, puis a. Où sont 14 et 30 sur le dessin ?"], t=p3, ou="ex05 M1"),
-        completer(but, ['a = Noeud("K", {0}, {1})', "f = a.gauche", "print(f.gauche.valeur)", "print(f.droit.valeur)", "print(a.droit)"],
-                  [('Noeud("F", Noeud("C"), Noeud("H"))', ['Noeud("F", Noeud("H"), Noeud("C"))', 'Noeud("F", Noeud("C", Noeud("H")))']),
-                   ("None", ['Noeud("H")', '"H"'])],
+                   ("Noeud(25, None, t)", ["Noeud(25, t, None)", "Noeud(25, None, 30)"])],
+                  "14 est l'enfant gauche de 15 : Noeud(14), un nœud. 12 n'a rien à gauche : None. 25 n'a qu'un enfant, 30, à droite : "
+                  "None vient d'abord, à gauche, puis le nœud t, pas le nombre 30.",
+                  ["Construis de bas en haut : q, puis g, puis d. Où sont 14 et 30 sur le dessin ?"], t=p3, ou="ex05 M1"),
+        completer(but, ['c = Noeud("C")', 'h = Noeud("H")', "f = {0}", 'a = Noeud("K", f, {1})', "print(f.gauche.valeur)",
+                        "print(f.droit.valeur)", "print(a.droit)"],
+                  [('Noeud("F", c, h)', ['Noeud("F", h, c)', 'Noeud("F", c)']), ("None", ["h", "Noeud()"])],
                   "K n'a qu'un enfant, à gauche : F, qui a C à gauche et H à droite. Le côté droit de K est vide : None.",
                   ["Que met-on en troisième argument quand le côté droit est vide ?"], t=p4, ou="ex05 M2"),
     ]
     C = [
         completer(but, ["z = Noeud(25)", "x = Noeud(20, {0}, z)", "y = Noeud(50, Noeud(45))", "g = Noeud(10, {1}, x)",
-                        "a = Noeud(30, g, {2})", "print(x.gauche.valeur)", "print(g.gauche.valeur)", "w = a.droit.droit", "print(w.valeur)"],
+                        "d = {2}", "a = Noeud(30, g, d)", "print(x.gauche.valeur)", "print(g.gauche.valeur)", "print(d.droit.valeur)"],
                   [("Noeud(15)", ["Noeud(25)", "None"]), ("Noeud(5)", ["Noeud(15)", "None"]),
                    ("Noeud(40, None, y)", ["Noeud(40, y, None)", "Noeud(40, None, 50)"])],
                   "x est le sous-arbre de 20 (15 à gauche, 25 à droite), y celui de 50. 40 n'a rien à gauche et y à droite. Un enfant est un nœud : y, pas le nombre 50.",
                   ["Repère sur le dessin les nœuds de x, de y et de g.", "40 a un seul enfant : de quel côté ?"], t=p5, ou="ex05 C1"),
-        completer(but, ["o = {0}", "y = {1}", 'a = Noeud("V", o, y)', "print(o.droit.valeur)", "print(y.gauche.valeur)"],
-                  [('Noeud("O", None, Noeud("S"))', ['Noeud("O", Noeud("S"), None)', 'Noeud("S", None, Noeud("O"))']),
-                   ('Noeud("Y", Noeud("W"), None)', ['Noeud("Y", None, Noeud("W"))', 'Noeud("W", Noeud("Y"), None)'])],
-                  "O a un seul enfant, S, à droite : None à gauche, puis Noeud(\"S\"). Y a un seul enfant, W, à gauche : Noeud(\"W\"), puis None à droite.",
+        completer(but, ['s = Noeud("S")', 'w = Noeud("W")', "o = {0}", "y = {1}", 'a = Noeud("V", o, y)', "print(o.droit.valeur)",
+                        "print(y.gauche.valeur)"],
+                  [('Noeud("O", None, s)', ['Noeud("O", s, None)', 'Noeud("O", None, "S")']),
+                   ('Noeud("Y", w, None)', ['Noeud("Y", None, w)', 'Noeud("W", Noeud("Y"))'])],
+                  "O a un seul enfant, S, à droite : None à gauche, puis le nœud s. Y a un seul enfant, W, à gauche : le nœud w, puis None à droite.",
                   ["Sur le dessin, de quel côté de O est S ? Et de quel côté de Y est W ?"], t=p6, ou="ex05 C2"),
     ]
     return exercice(5, "completer", "Écrire l'arbre en Python",
@@ -881,65 +1089,74 @@ def ex05():
                     ["donnees.arbre", "prog.poo"], [F, M, C], pre=PRE_NOEUD)
 
 
-def p2():
-    return arbre("p2", T("D", T("B", T("A")), T("E")))
+# Le mot du parcours en largeur, à un seul endroit (T423) : « niveau par niveau », comme le TD (feuille 3 des arbres),
+# choix provisoire du chef d'orchestre ; la question est posée à l'enseignant (Q1 de la Critique T422). Pour passer
+# à « étage par étage », changer ces trois mots, puis relancer le script. Aucune phrase qui les emploie ne parle
+# des niveaux Facile, Moyen et Costaud.
+NIVEAU, NIVEAUX = "niveau", "niveaux"
+PAR_NIVEAU = f"{NIVEAU} par {NIVEAU}"
 
 
 def ex06():
     f = arbre("f6", T("J", T("G", None, T("K", T("D"))), T("P", T("L"))))
     m = arbre("m6", T("S", T("C", T("A"), T("F", None, T("H"))), T("V", None, T("T"))))
     c = arbre("c6", T("N", T("E", T("B"), T("H", None, T("K"))), T("R", T("P"), T("W", T("T")))))
-    pre_f, inf_m, pre_m, suf_c = prefixe(f), infixe(m), prefixe(m), suffixe(c)
-    # l'erreur typique : l'enfant seul à droite de G lu comme un enfant gauche
-    faux_inf_f = infixe(T("J", T("G", T("K", T("D"))), T("P", T("L"))))
-    faux_inf_m = inf_m[:-2] + inf_m[-1:] + inf_m[-2:-1]
+    # D7 (Critique T422) : le parcours complet qui est vrai change d'un niveau à l'autre : l'infixe au Facile (le
+    # préfixe y est faux), le préfixe au Moyen, le suffixe au Costaud (le préfixe et l'infixe y sont faux).
+    # Les erreurs des suites fausses sont typiques : la largeur prise pour le préfixe ; l'enfant seul lu du mauvais côté.
+    pre_m, suf_c = prefixe(m), suffixe(c)
+    faux_inf_m = inf_m = infixe(m)
+    faux_inf_m = inf_m[:-2] + inf_m[-1:] + inf_m[-2:-1]  # T, enfant seul à droite de V, lu à sa gauche
+    exiger(faux_inf_m == infixe(T("S", T("C", T("A"), T("F", None, T("H"))), T("V", T("T")))), "ex06 M : infixe faux")
+    faux_inf_c = infixe(T("N", T("E", T("B"), T("H", T("K"))), T("R", T("P"), T("W", T("T")))))  # K lu à gauche de H
+    exiger(largeur(f) != prefixe(f) and largeur(c) != prefixe(c), "ex06 : largeur et préfixe confondus")
     F = [
         vf(f, "Le parcours préfixe de cet arbre commence par J.", lambda t: prefixe(t)[0] == "J", True,
            "En préfixe, la racine s'écrit d'abord, puis le sous-arbre gauche, puis le droit."),
-        vf(f, f"Le parcours préfixe de cet arbre est {suite(pre_f)}.", lambda t: prefixe(t) == pre_f, True,
-           f"J, puis le sous-arbre gauche ({suite(prefixe(f.g))}), puis le droit ({suite(prefixe(f.d))})."),
-        vf(f, f"Le parcours infixe de cet arbre est {suite(faux_inf_f)}.", lambda t: infixe(t) == faux_inf_f, False,
-           "K est l'enfant droit de G : en infixe, G s'écrit avant D et K."),
+        vf(f, f"Le parcours préfixe de cet arbre est {suite(largeur(f))}.", lambda t: prefixe(t) == largeur(f), False,
+           f"C'est la largeur, {PAR_NIVEAU}. En préfixe, tout le sous-arbre gauche de J passe avant le droit."),
+        vf(f, f"Le parcours infixe de cet arbre est {suite(infixe(f))}.", lambda t: infixe(t) == infixe(f), True,
+           f"G n'a pas d'enfant gauche : il vient en premier, puis {suite(infixe(f.g.d))}, J, {suite(infixe(f.d))}."),
         vf(f, "Le parcours suffixe de cet arbre se termine par J.", lambda t: suffixe(t)[-1] == "J", True,
-           "En suffixe, un nœud s'écrit après ses sous-arbres : la racine vient en dernier."),
+           "En suffixe, la racine s'écrit après ses sous-arbres : en dernier."),
         vf(f, "Le parcours suffixe de cet arbre commence par G.", lambda t: suffixe(t)[0] == "G", False,
            "En suffixe, les nœuds sous G s'écrivent avant lui.",
            secrets=["suffixe commence", "viennent avant G"]),
     ]
     M = [
         vf(m, "Le parcours infixe de cet arbre commence par A.", lambda t: infixe(t)[0] == "A", True,
-           "En infixe, on écrit le sous-arbre gauche avant la racine : on commence tout en bas à gauche."),
+           "En infixe, on écrit le sous-arbre gauche avant la racine : on descend à gauche depuis la racine tant qu'on peut. "
+           "A n'a pas d'enfant gauche : on commence par lui."),
         vf(m, f"Le parcours préfixe de cet arbre est {suite(pre_m)}.", lambda t: prefixe(t) == pre_m, True,
            f"S, puis tout le sous-arbre gauche en préfixe ({suite(prefixe(m.g))}), puis tout le droit ({suite(prefixe(m.d))})."),
         vf(m, f"Le parcours en largeur de cet arbre est {suite(pre_m)}.", lambda t: largeur(t) == pre_m, False,
-           "Ce serait le préfixe. En largeur, on lit étage par étage, de gauche à droite : après C vient V, qui est au même étage.",
-           secrets=["largeur"]),
+           f"Ce serait le préfixe. En largeur, on lit {PAR_NIVEAU}, de gauche à droite : après C vient V, qui est au même {NIVEAU}.",
+           secrets=["V vient après C", "après C vient V"]),
         vf(m, "Dans le parcours suffixe, H vient avant F.", lambda t: suffixe(t).index("H") < suffixe(t).index("F"), True,
            "H est dans le sous-arbre droit de F : en suffixe, F s'écrit après ses deux sous-arbres."),
         vf(m, f"Le parcours infixe de cet arbre est {suite(faux_inf_m)}.", lambda t: infixe(t) == faux_inf_m, False,
            "T est l'enfant droit de V : en infixe, V s'écrit avant T."),
         vf(m, f"Le parcours en largeur de cet arbre se termine par {largeur(m)[-1]}.", lambda t: largeur(t)[-1] == "H", True,
-           f"En largeur, le dernier étage vient en dernier : {largeur(m)[-1]} est seul tout en bas.",
+           f"En largeur, le dernier {NIVEAU} vient en dernier, et {largeur(m)[-1]} y est seul : c'est le nœud le plus profond.",
            secrets=["se termine par H", "H est seul"]),
     ]
-    faux_inf_c = infixe(c)
-    i, j = faux_inf_c.index("H"), faux_inf_c.index("K")
-    faux_inf_c[i], faux_inf_c[j] = faux_inf_c[j], faux_inf_c[i]
     exiger(largeur(c)[:3] == ["N", "E", "R"], "ex06 C : largeur")
     C = [
-        vf(c, f"Le parcours préfixe de cet arbre est {suite(prefixe(c))}.", lambda t: prefixe(t) == prefixe(c), True,
-           f"N, puis le sous-arbre gauche en préfixe ({suite(prefixe(c.g))}), puis le droit ({suite(prefixe(c.d))})."),
+        vf(c, "Le parcours en largeur de cet arbre commence par N E R.", lambda t: largeur(t)[:3] == ["N", "E", "R"], True,
+           f"En largeur, on lit {PAR_NIVEAU} : la racine, puis les deux nœuds du {NIVEAU} suivant, de gauche à droite."),
+        vf(c, "Dans le parcours en largeur, K vient avant P.", lambda t: largeur(t).index("K") < largeur(t).index("P"), False,
+           f"P est à la profondeur {profondeur(c, 'P')}, K à la profondeur {profondeur(c, 'K')} : en largeur, le {NIVEAU} de P passe avant.",
+           secrets=["K vient après P", "P passe avant"]),
+        vf(c, f"Le parcours préfixe de cet arbre est {suite(largeur(c))}.", lambda t: prefixe(t) == largeur(c), False,
+           f"Cette suite lit l'arbre {PAR_NIVEAU} : c'est le parcours en largeur. En préfixe, on finit tout le sous-arbre "
+           f"gauche de N ({suite(prefixe(c.g))}) avant de passer à R."),
+        vf(c, "Le parcours suffixe de cet arbre commence par B.", lambda t: suf_c[0] == "B", True,
+           "En suffixe, on commence par le sous-arbre gauche de chaque nœud : B, la feuille la plus à gauche du dessin, s'écrit la première.",
+           secrets=[suite(suf_c[:3])]),
+        vf(c, f"Le parcours suffixe de cet arbre est {suite(suf_c)}.", lambda t: suffixe(t) == suf_c, True,
+           f"Le sous-arbre gauche de N ({suite(suffixe(c.g))}), puis le droit ({suite(suffixe(c.d))}), et N en dernier."),
         vf(c, f"Le parcours infixe de cet arbre est {suite(faux_inf_c)}.", lambda t: infixe(t) == faux_inf_c, False,
            "K est l'enfant droit de H : en infixe, H s'écrit avant K."),
-        vf(c, "Le parcours suffixe de cet arbre commence par B.", lambda t: suf_c[0] == "B", True,
-           "B est une feuille, tout en bas à gauche : en suffixe, rien ne s'écrit avant elle."),
-        vf(c, "Le parcours suffixe de cet arbre se termine par R.", lambda t: suf_c[-1] == "R", False,
-           "En suffixe, la racine s'écrit en dernier, après ses deux sous-arbres : R n'est pas la racine."),
-        vf(c, "Le parcours en largeur de cet arbre commence par N E R.", lambda t: largeur(t)[:3] == ["N", "E", "R"], True,
-           "En largeur, on lit étage par étage : la racine, puis les deux nœuds de l'étage 1, de gauche à droite."),
-        vf(c, "Dans le parcours en largeur, K vient avant P.", lambda t: largeur(t).index("K") < largeur(t).index("P"), False,
-           f"P est à la profondeur {profondeur(c, 'P')}, K à la profondeur {profondeur(c, 'K')} : en largeur, l'étage de P passe avant.",
-           secrets=["K vient après P", "P passe avant"]),
     ]
     return exercice(6, "vraifaux", "Les parcours d'un arbre",
                     "Parcourir un arbre dessiné à la main : préfixe, infixe, suffixe et en largeur.",
@@ -947,24 +1164,26 @@ def ex06():
 
 
 def ex07():
+    # D10 (Critique T422) : la boucle déplace n, qui part de la racine a ; a reste la racine, comme dans le TD (feuille 2
+    # des ABR). « n, k = a, a.valeur » tient en une ligne : le programme garde 12 lignes au plus (LISEZMOI, règle 9).
     contexte = "Les dossards du cross du lycée sont rangés dans cet arbre binaire de recherche (ABR), de racine a."
     f = arbre("f7", T(20, T(12, T(5, None, T(8))), T(30)))
     exiger(est_abr(f), "ex07 F : pas un ABR")
     cf = "c = Noeud(5, None, Noeud(8))\ng = Noeud(12, c)\na = Noeud(20, g, Noeud(30))"
-    codef = cf + "\nk = a.valeur\nwhile a.gauche is not None:\n    a = a.gauche\n    k = a.valeur"
+    codef = cf + "\nn, k = a, a.valeur\nwhile n.gauche is not None:\n    n = n.gauche\n    k = n.valeur"
     m = arbre("m7", T(20, T(12), T(30, T(24, None, T(27)), T(41))))
     exiger(est_abr(m), "ex07 M : pas un ABR")
     cm = "f = Noeud(24)\nf.droit = Noeud(27)\nd = Noeud(30, f, Noeud(41))\na = Noeud(20, Noeud(12), d)"
-    codem = cm + "\nv = 27\nk = a.valeur\nwhile k != v:\n    if v < k:\n        a = a.gauche\n    else:\n        a = a.droit\n    k = a.valeur"
+    codem = cm + "\nv = 27\nn, k = a, a.valeur\nwhile k != v:\n    if v < k:\n        n = n.gauche\n    else:\n        n = n.droit\n    k = n.valeur"
     c = arbre("c7", T(20, T(10, T(4), T(17, T(16))), T(31)))
     exiger(est_abr(c), "ex07 C : pas un ABR")
     cc = "h = Noeud(17, Noeud(16))\ng = Noeud(10, Noeud(4), h)\na = Noeud(20, g, Noeud(31))"
-    codec = cc + "\nv, c = 16, 1\nk = a.valeur\nwhile k != v:\n    if v < k:\n        a = a.gauche\n    else:\n        a = a.droit\n    k = a.valeur\n    c = c + 1"
+    codec = cc + "\nv, c = 16, 1\nn, k = a, a.valeur\nwhile k != v:\n    if v < k:\n        n = n.gauche\n    else:\n        n = n.droit\n    k = n.valeur\n    c = c + 1"
     chem_m, chem_c = chemin_abr(m, 27), chemin_abr(c, 16)
     F = [trace(codef, ["k"], [[0, 0]],
                f"La boucle descend à gauche tant qu'il y a un enfant gauche : {suite(infixe(f)[:1])} n'en a pas, la boucle s'arrête, même si 8 est sous lui. "
-               "Dans un ABR, la plus petite clé est tout en bas à gauche.",
-               ["À chaque tour, a devient son enfant gauche : quel est l'enfant gauche de 20 ?"], f, cf,
+               "Dans un ABR, la plus petite clé est au bout de la branche de gauche : on descend à gauche tant qu'on peut.",
+               ["À chaque tour, n devient son enfant gauche : quel est l'enfant gauche de 20 ?"], f, cf,
                consigne=contexte + " Remplis le tableau : la valeur de k à la fin de chaque tour.", ou="ex07 F")]
     M = [trace(codem, ["k"], [[0, 0]],
                f"On compare v à la clé du nœud, puis on descend d'un seul côté : {', '.join(map(str, chem_m))}. "
@@ -981,98 +1200,126 @@ def ex07():
                     ["donnees.arbre.abr", "algo.arbre", "prog.boucle.non-bornee"], [F, M, C], pre=PRE_NOEUD)
 
 
+def intrus_abr(t, consigne, elements, critere, fausses, retour_bon, explication, retours, ou):
+    """L'intrus d'une insertion dans l'ABR t, et son « pourquoi » : la place exacte où il va.
+    critere(chemin, cote) : la propriété d'une place, à partir des clés comparées jusqu'au parent (chemin, racine
+    comprise) et du côté ; trois éléments la partagent, l'intrus non (calculé).
+    fausses : [((parent, côté), retour)] : des places fausses, chacune une erreur de comparaison plausible.
+    R-C11 (Critique T422, I1) : chaque place fausse, supposée vraie, laisse l'élément intrus ; aucune n'est sa vraie place."""
+    def prop(e):
+        p, cote, _ = place_abr(t, e)
+        return critere(chemin_abr(t, p), cote)
+    vals = [prop(int(e)) for e in elements]
+    k = [i for i, v in enumerate(vals) if vals.count(v) == 1]
+    exiger(len(k) == 1 and len(set(vals)) == 2, f"{ou} : l'intrus n'est pas le seul à part ({vals})")
+    k = k[0]
+    v = int(elements[k])
+    p, cote, _ = place_abr(t, v)
+    for (pf, cf), _r in fausses:
+        exiger((pf, cf) != (p, cote), f"{ou} : la place fausse {cf} de {pf} est la vraie")
+        exiger(critere(chemin_abr(t, pf), cf) == vals[k],
+               f"{ou} : la place fausse « enfant {cf} de {pf} », supposée vraie, ne laisse pas {v} intrus (R-C11)")
+    lieu = lambda pp, cc: f"Il devient l'enfant {cc} de {pp}."
+    return intrus(consigne, elements, k, lambda e: prop(int(e)),
+                  ((lieu(p, cote), retour_bon), [(lieu(pf, cf), r) for (pf, cf), r in fausses]),
+                  explication, retours=retours, t=t, ou=ou)
+
+
 def ex08():
     ctx = "Le club de foot range les numéros de maillot de ses joueur·se·s dans cet ABR. "
     f = arbre("f8", T(30, T(18, T(9), T(25)), T(42, None, T(51))))
     m = arbre("m8", T(40, T(18, T(9), T(25)), T(52, T(46))))
-    c = arbre("c8", T(35, T(16, T(8), T(24, None, T(29))), T(60, T(47))))
+    c = arbre("c8", T(35, T(16, T(8), T(24, T(20), T(29))), T(60, T(47))))
     for x in (f, m, c):
         exiger(est_abr(x), "ex08 : pas un ABR")
-
-    def lieu(t, v):
-        p, cote, _ = place_abr(t, v)
-        return f"Il devient l'enfant {cote} de {p}."
-
-    def faux_lieu(t, v, p, cote):
-        exiger(lieu(t, v) != f"Il devient l'enfant {cote} de {p}.", f"ex08 : option fausse juste ({v} {cote} {p})")
-        return f"Il devient l'enfant {cote} de {p}."
-    F = [intrus(ctx + "Trois de ces numéros, insérés (un seul à la fois), iraient dans le sous-arbre gauche de la racine. Lequel est l'intrus ?",
-                ["12", "21", "37", "27"], 2, lambda e: int(e) < f.v,
-                ((lieu(f, 37), "37 > 30, à droite ; 37 < 42, à gauche, et la place est libre."),
-                 [(faux_lieu(f, 37, 30, "droit"), "La place à droite de 30 est-elle libre ?"),
-                  (faux_lieu(f, 37, 42, "droit"), "Compare 37 et 42 : de quel côté de 42 va-t-on ?"),
-                  (faux_lieu(f, 37, 51, "gauche"), "Après 42, va-t-on vers 51, ou de l'autre côté ?")]),
-                "On compare d'abord à la racine 30 : 12, 21 et 27 sont plus petits, ils vont à gauche. 37 va à droite, puis à gauche de 42.",
-                retours=["12 < 30 : il part à gauche de la racine.", "21 < 30 : il part à gauche de la racine.", "",
-                         "27 < 30 : il part à gauche de la racine."], t=f, ou="ex08 F")]
-    M = [intrus(ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient un enfant de 25. Lequel est l'intrus ?",
-                ["21", "15", "27", "33"], 1, lambda e: place_abr(m, int(e))[0] == 25,
-                ((lieu(m, 15), "15 < 40, 15 < 18, puis 15 > 9 : à droite de 9."),
-                 [(faux_lieu(m, 15, 18, "gauche"), "La place à gauche de 18 est-elle libre ?"),
-                  (faux_lieu(m, 15, 25, "gauche"), "Compare 15 et 18 : de quel côté de 18 va-t-on ?"),
-                  (faux_lieu(m, 15, 9, "gauche"), "Compare 15 et 9 : de quel côté de 9 va-t-on ?")]),
-                "21, 27 et 33 sont entre 18 et 40 : ils descendent jusqu'à 25. 15 est plus petit que 18 : il part vers 9, et va à sa droite.",
-                retours=[f"21 : {', '.join(map(str, chemin_abr(m, 21)))}, puis une place libre sous 25.", "",
-                         f"27 : {', '.join(map(str, chemin_abr(m, 27)))}, puis une place libre sous 25.",
-                         f"33 : {', '.join(map(str, chemin_abr(m, 33)))}, puis une place libre sous 25."], t=m, ou="ex08 M1"),
-         intrus(ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient un enfant de 52. Lequel est l'intrus ?",
-                ["55", "70", "48", "60"], 2, lambda e: place_abr(m, int(e))[0] == 52,
-                ((lieu(m, 48), "48 > 40, 48 < 52, puis 48 > 46 : à droite de 46."),
-                 [(faux_lieu(m, 48, 52, "gauche"), "La place à gauche de 52 est-elle libre ?"),
-                  (faux_lieu(m, 48, 46, "gauche"), "Compare 48 et 46 : de quel côté de 46 va-t-on ?"),
-                  (faux_lieu(m, 48, 52, "droit"), "Compare 48 et 52 : de quel côté de 52 va-t-on ?")]),
-                "55, 70 et 60 sont plus grands que 52 : ils prennent la place libre à droite de 52. 48 est plus petit que 52 : il descend vers 46.",
-                retours=["55 > 40, puis 55 > 52 : la place à droite de 52 est libre.", "70 > 40, puis 70 > 52 : la place à droite de 52 est libre.", "",
-                         "60 > 40, puis 60 > 52 : la place à droite de 52 est libre."], t=m, ou="ex08 M2")]
-    C = [intrus(ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient une feuille à la profondeur 3. Lequel est l'intrus ?",
-                ["10", "26", "50", "21"], 1, lambda e: place_abr(c, int(e))[2] == 3,
-                ((lieu(c, 26), "26 < 35, 26 > 16, 26 > 24, puis 26 < 29 : à gauche de 29, à la profondeur 4."),
-                 [(faux_lieu(c, 26, 24, "droit"), "La place à droite de 24 est-elle libre ?"),
-                  (faux_lieu(c, 26, 24, "gauche"), "Compare 26 et 24 : de quel côté de 24 va-t-on ?"),
-                  (faux_lieu(c, 26, 29, "droit"), "Compare 26 et 29 : de quel côté de 29 va-t-on ?")]),
-                f"10, 21 et 50 deviennent des feuilles à 3 arêtes de la racine. 26 descend plus bas : {', '.join(map(str, chemin_abr(c, 26)))}, "
-                f"puis à gauche de 29, à la profondeur {place_abr(c, 26)[2]}.",
-                retours=[f"10 : {', '.join(map(str, chemin_abr(c, 10)))}, puis une place libre, à 3 arêtes de la racine.", "",
-                         f"50 : {', '.join(map(str, chemin_abr(c, 50)))}, puis une place libre, à 3 arêtes de la racine.",
-                         f"21 : {', '.join(map(str, chemin_abr(c, 21)))}, puis une place libre, à 3 arêtes de la racine."], t=c, ou="ex08 C1"),
-         intrus(ctx + "Trois de ces numéros, insérés (un seul à la fois), passeraient par le nœud 24. Lequel est l'intrus ?",
-                ["20", "30", "14", "27"], 2, lambda e: 24 in chemin_abr(c, int(e)),
-                ((lieu(c, 14), "14 < 35, 14 < 16, puis 14 > 8 : à droite de 8."),
-                 [(faux_lieu(c, 14, 16, "gauche"), "La place à gauche de 16 est-elle libre ?"),
-                  (faux_lieu(c, 14, 8, "gauche"), "Compare 14 et 8 : de quel côté de 8 va-t-on ?"),
-                  (faux_lieu(c, 14, 24, "gauche"), "Compare 14 et 16 : de quel côté de 16 va-t-on ?")]),
-                "20, 30 et 27 sont entre 16 et 35 : ils passent par 24. 14 est plus petit que 16 : il part vers 8, et va à sa droite.",
-                retours=[f"20 : {', '.join(map(str, chemin_abr(c, 20)))}, puis la place libre à gauche de 24.",
-                         f"30 : {', '.join(map(str, chemin_abr(c, 30)))}, puis la place libre à droite de 29.", "",
-                         f"27 : {', '.join(map(str, chemin_abr(c, 27)))}, puis la place libre à gauche de 29."], t=c, ou="ex08 C2")]
+    ch = lambda t, v: ", ".join(map(str, chemin_abr(t, v)))
+    # D15 (Critique T422) : le retour du bon « pourquoi » donne les comparaisons de l'intrus ; l'explication (le corrigé)
+    # dit ce que font les trois autres, sans répéter ces comparaisons. Le moteur colle l'un après l'autre.
+    F = [intrus_abr(f, ctx + "Trois de ces numéros, insérés (un seul à la fois), iraient dans le sous-arbre gauche de la racine. Lequel est l'intrus ?",
+                    ["12", "21", "37", "27"],
+                    lambda chemin, cote: (chemin[1] == f.g.v) if len(chemin) > 1 else cote == "gauche",
+                    [((30, "droit"), "La place à droite de 30 est-elle libre ?"),
+                     ((42, "droit"), "Compare 37 et 42 : de quel côté de 42 va-t-on ?"),
+                     ((51, "gauche"), "Après 42, va-t-on vers 51, ou de l'autre côté ?")],
+                    "37 > 30, puis 37 < 42 : la place à gauche de 42 est libre.",
+                    "12, 21 et 27 sont plus petits que la racine 30 : ils vont dans son sous-arbre gauche. 37 est le seul plus grand que 30.",
+                    ["12 < 30 : il part à gauche de la racine.", "21 < 30 : il part à gauche de la racine.", "",
+                     "27 < 30 : il part à gauche de la racine."], "ex08 F")]
+    M = [intrus_abr(m, ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient un enfant de 25. Lequel est l'intrus ?",
+                    ["21", "15", "27", "33"],
+                    lambda chemin, cote: chemin[-1] == 25,
+                    [((18, "gauche"), "La place à gauche de 18 est-elle libre ?"),
+                     ((9, "gauche"), "Compare 15 et 9 : de quel côté de 9 va-t-on ?"),
+                     ((46, "gauche"), "Compare 15 et 40 : de quel côté de la racine va-t-on ?")],
+                    "15 < 40, 15 < 18, puis 15 > 9 : la place à droite de 9 est libre.",
+                    "21, 27 et 33 sont entre 18 et 40 : ils descendent jusqu'à 25. 15 est le seul plus petit que 18.",
+                    [f"21 : {ch(m, 21)}, puis une place libre sous 25.", "",
+                     f"27 : {ch(m, 27)}, puis une place libre sous 25.",
+                     f"33 : {ch(m, 33)}, puis une place libre sous 25."], "ex08 M1"),
+         intrus_abr(m, ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient un enfant de 52. Lequel est l'intrus ?",
+                    ["55", "70", "48", "60"],
+                    lambda chemin, cote: chemin[-1] == 52,
+                    [((40, "droit"), "La place à droite de 40 est-elle libre ?"),
+                     ((46, "gauche"), "Compare 48 et 46 : de quel côté de 46 va-t-on ?"),
+                     ((25, "droit"), "Compare 48 et 40 : de quel côté de la racine va-t-on ?")],
+                    "48 > 40, 48 < 52, puis 48 > 46 : la place à droite de 46 est libre.",
+                    "55, 70 et 60 sont plus grands que 52 : ils prennent la place libre à droite de 52. 48 est le seul plus petit que 52.",
+                    ["55 > 40, puis 55 > 52 : la place à droite de 52 est libre.", "70 > 40, puis 70 > 52 : la place à droite de 52 est libre.", "",
+                     "60 > 40, puis 60 > 52 : la place à droite de 52 est libre."], "ex08 M2")]
+    C = [intrus_abr(c, ctx + "Trois de ces numéros, insérés (un seul à la fois), deviendraient une feuille à la profondeur 3. Lequel est l'intrus ?",
+                    ["5", "26", "50", "43"],
+                    lambda chemin, cote: len(chemin) == 3,
+                    [((29, "droit"), "Compare 26 et 29 : de quel côté de 29 va-t-on ?"),
+                     ((20, "droit"), "Compare 26 et 24 : de quel côté de 24 va-t-on ?"),
+                     ((16, "droit"), "La place à droite de 16 est-elle libre ?")],
+                    f"26 > 24, puis 26 < 29 : il va à gauche de 29, à la profondeur {place_abr(c, 26)[2]}.",
+                    "5, 43 et 50 deviennent des feuilles à 3 arêtes de la racine. 26 est le seul à passer par 24 et 29 : il descend plus profond.",
+                    [f"5 : {ch(c, 5)}, puis une place libre, à 3 arêtes de la racine.", "",
+                     f"50 : {ch(c, 50)}, puis une place libre, à 3 arêtes de la racine.",
+                     f"43 : {ch(c, 43)}, puis une place libre, à 3 arêtes de la racine."], "ex08 C1"),
+         intrus_abr(c, ctx + "Trois de ces numéros, insérés (un seul à la fois), passeraient par le nœud 24. Lequel est l'intrus ?",
+                    ["22", "30", "14", "27"],
+                    lambda chemin, cote: 24 in chemin,
+                    [((16, "gauche"), "La place à gauche de 16 est-elle libre ?"),
+                     ((8, "gauche"), "Compare 14 et 8 : de quel côté de 8 va-t-on ?"),
+                     ((47, "gauche"), "Compare 14 et 35 : de quel côté de la racine va-t-on ?")],
+                    "14 < 35, 14 < 16, puis 14 > 8 : la place à droite de 8 est libre.",
+                    "22, 30 et 27 sont entre 16 et 35 : ils passent par 24. 14 est le seul plus petit que 16.",
+                    [f"22 : {ch(c, 22)}, puis la place libre à droite de 20.",
+                     f"30 : {ch(c, 30)}, puis la place libre à droite de 29.", "",
+                     f"27 : {ch(c, 27)}, puis la place libre à gauche de 29."], "ex08 C2")]
     return exercice(8, "intrus", "Insérer dans un ABR",
                     "Trouver la place d'une nouvelle clé dans un arbre binaire de recherche, en la comparant de la racine jusqu'à une place libre.",
                     ["donnees.arbre.abr", "algo.arbre"], [F, M, C])
 
 
 def ex09():
+    # I2 (Critique T422) : g et d sont les variables locales de hauteur (des nombres, comme dans le TD) ; les nœuds du
+    # programme s'appellent n2, n8… (R-C9, contrôlé). D1 : aucune ligne citée n'est la valeur d'un nœud (R-C10).
     fonc_f = "def f(a):\n    if a is None:\n        return 0\n    return 1 + f(a.gauche)"
-    tf = arbre("f9", T(6, T(3), T(9, T(7, T(8)))))
-    code_f = fonc_f + "\ne = Noeud(7, Noeud(8))\nd = Noeud(9, e)\na = Noeud(6, Noeud(3), d)"
-    lr = num(PRE_NOEUD, 3)
+    tf = arbre("f9", T(4, T(1), T(15, T(13, T(14)))))
+    code_f = fonc_f + "\nn13 = Noeud(13, Noeud(14))\nn15 = Noeud(15, n13)\na = Noeud(4, Noeud(1), n15)"
+    lr, l0 = num(PRE_NOEUD, 3), num(PRE_NOEUD, 2)
+    ch_g = [tf.v, tf.g.v]
     F = [
         combien(tf, "Que renvoie f(a), pour l'arbre a dessiné ?", None, 2, 0, 8,
                 [f"La ligne {lr} n'appelle f que sur un seul côté : lequel ?"],
-                "f(a) = 1 + f(a.gauche) : on compte 6, puis 3, puis l'arbre vide sous 3 renvoie 0. 1 + 1 + 0 = 2.",
-                "Écris les appels l'un sous l'autre : f(nœud 6), puis f sur son enfant gauche…",
-                {"5": "f s'appelle-t-elle aussi sur a.droit ?", "3": f"À la ligne {lr}, f descend-elle à gauche ou à droite ?"},
+                f"f(a) = 1 + f(a.gauche) : on compte {ch_g[0]}, puis {ch_g[1]}, puis l'arbre vide sous {ch_g[1]} renvoie 0. 1 + 1 + 0 = 2.",
+                f"Écris les appels l'un sous l'autre : f(nœud {tf.v}), puis f sur son enfant gauche…",
+                {str(taille(tf)): "f s'appelle-t-elle aussi sur a.droit ?",
+                 "3": f"Que renvoie f sur l'arbre vide, à la ligne {l0} ?"},
                 code=code_f, verifier="f(a)", pre=PRE_NOEUD, secrets=["renvoie 3"]),
         combien(tf, "Que renvoie f(a.droit), pour l'arbre a dessiné ?", None, 3, 0, 8,
-                ["a.droit est le nœud 9 : que vaut son enfant gauche ?"],
-                "f compte les nœuds en descendant toujours à gauche : 9, 7, puis 8. Le sous-arbre droit donne plus que l'arbre entier.",
-                "Écris les appels l'un sous l'autre, en partant du nœud 9.",
-                {"1": "Le nœud 9 a-t-il un enfant gauche ?", "2": "Le nœud 7 a-t-il un enfant gauche ?"},
+                [f"a.droit est le nœud {tf.d.v} : que vaut son enfant gauche ?"],
+                f"f compte les nœuds en descendant toujours à gauche : {et(chemin_gauche(tf.d))}. Le sous-arbre droit donne plus que l'arbre entier.",
+                f"Écris les appels l'un sous l'autre, en partant du nœud {tf.d.v}.",
+                {"1": f"Le nœud {tf.d.v} a-t-il un enfant gauche ?", "2": f"Le nœud {tf.d.g.v} a-t-il un enfant gauche ?"},
                 code=code_f, verifier="f(a.droit)", pre=PRE_NOEUD),
     ]
     fonc_h = ("def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n"
               "    d = hauteur(a.droit)\n    return 1 + max(g, d)")
     tm = arbre("m9", T(5, T(2, T(1), T(4)), T(8, None, T(9, T(7)))))
-    code_m = fonc_h + "\nu, w = Noeud(1), Noeud(4)\ng = Noeud(2, u, w)\ne = Noeud(9, Noeud(7))\nd = Noeud(8, None, e)\na = Noeud(5, g, d)"
+    code_m = fonc_h + "\nu, w = Noeud(1), Noeud(4)\nn2 = Noeud(2, u, w)\nn9 = Noeud(9, Noeud(7))\nn8 = Noeud(8, None, n9)\na = Noeud(5, n2, n8)"
     plus_un = "Que renvoie hauteur(None) ? Et donc une feuille ?"
     M = [
         combien(tm, "Que renvoie hauteur(a.gauche), pour l'arbre a dessiné ?", None, 1, 0, 8,
@@ -1087,31 +1334,31 @@ def ex09():
                 {"3": plus_un}, code=code_m, verifier="hauteur(a.droit)", pre=PRE_NOEUD),
         combien(tm, "Que renvoie hauteur(a), pour l'arbre a dessiné ?", None, 3, 0, 8,
                 ["max garde le plus grand des deux côtés : lequel est le plus haut ?"],
-                "La racine renvoie 1 + max(hauteur à gauche, hauteur à droite). Le côté qui a le plus de nœuds en largeur n'est pas forcément le plus haut.",
+                "La racine renvoie 1 + max(hauteur à gauche, hauteur à droite). Le côté le plus large n'est pas forcément le plus haut.",
                 "Calcule ce que renvoient les deux sous-arbres de la racine, puis la dernière ligne.",
                 {"4": plus_un, "2": "max garde-t-il le côté gauche, ou le plus grand des deux ?"},
                 code=code_m, verifier="hauteur(a)", pre=PRE_NOEUD),
     ]
     fonc_c = "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d"
-    tc = arbre("c9", T(4, T(2, None, T(3)), T(8, T(6, T(5)), T(9))))
-    code_c = fonc_c + "\ng = Noeud(2, None, Noeud(3))\ne = Noeud(6, Noeud(5))\nd = Noeud(8, e, Noeud(9))\na = Noeud(4, g, d)"
-    lb = num(PRE_NOEUD, 2)
+    tc = arbre("c9", T(4, T(2, None, T(3)), T(7, T(6, T(5)), T(9))))
+    code_c = fonc_c + "\nn3 = Noeud(3)\nn2 = Noeud(2, None, n3)\nn6 = Noeud(6, Noeud(5))\nn7 = Noeud(7, n6, Noeud(9))\na = Noeud(4, n2, n7)"
     n = taille(tc)
     C = [
-        combien(None, "Que renvoie f(Noeud(5)), une feuille ?", None, 2, 0, 6,
-                [f"Une feuille a deux sous-arbres vides : que renvoie la ligne {lb} pour chacun ?"],
+        # D12 (Critique T422) : la feuille est dans l'arbre dessiné, et la phrase dit d'abord que c'est une feuille
+        combien(tc, f"a.gauche.droit est la feuille {tc.g.d.v}. Que renvoie f(a.gauche.droit) ?", None, 2, 0, 6,
+                ["Une feuille a deux sous-arbres vides : que renvoie f pour chacun ?"],
                 "f(None) renvoie 1 : sur une feuille, g et d valent 1, et f renvoie 1 + 1 = 2.",
                 "Écris les deux appels sur les sous-arbres vides, puis la dernière ligne.",
-                {"1": "Une feuille a-t-elle un seul sous-arbre vide, ou deux ?", "0": f"Que renvoie la ligne {lb} ?"},
-                code=code_c, verifier="f(Noeud(5))", pre=PRE_NOEUD),
+                {"1": "Une feuille a-t-elle un seul sous-arbre vide, ou deux ?", "0": "Que renvoie f(None) ?"},
+                code=code_c, verifier="f(a.gauche.droit)", pre=PRE_NOEUD),
         combien(tc, "Que renvoie f(a.gauche), pour l'arbre a dessiné ?", None, 3, 0, 10,
-                ["a.gauche est le nœud 2 : combien d'arbres vides y a-t-il sous lui, en tout ?"],
-                "2 a un côté vide (1) et une feuille 3 (2) : 1 + 2 = 3.",
+                [f"a.gauche est le nœud {tc.g.v} : combien d'arbres vides y a-t-il sous lui, en tout ?"],
+                f"{tc.g.v} a un côté vide (1) et une feuille {tc.g.d.v} (2) : 1 + 2 = 3.",
                 "Remonte depuis les arbres vides : chacun renvoie 1.",
-                {"2": "Le côté gauche de 2 est vide : que renvoie f sur lui ?"},
+                {"2": f"Le côté gauche de {tc.g.v} est vide : que renvoie f sur lui ?"},
                 code=code_c, verifier="f(a.gauche)", pre=PRE_NOEUD),
         combien(tc, "Que renvoie f(a), pour l'arbre a dessiné ?", None, n + 1, 0, 14,
-                ["f n'ajoute rien pour un nœud : seuls les arbres vides comptent. Combien y en a-t-il sous les feuilles et les nœuds à un enfant ?"],
+                ["Pour un nœud, f ajoute-t-elle quelque chose à ce que renvoient ses sous-arbres ?"],
                 f"f compte les arbres vides : {n + 1} pour un arbre de {n} nœuds. Un arbre binaire a toujours un vide de plus que de nœuds.",
                 "Compte les arbres vides sur le dessin : deux sous une feuille, un sous un nœud qui n'a qu'un enfant.",
                 {str(n): "f compte-t-elle les nœuds, ou ajoute-t-elle seulement ce que renvoient les arbres vides ?"},
@@ -1122,18 +1369,32 @@ def ex09():
                     ["donnees.arbre", "algo.arbre", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
 
 
+def chemin_gauche(t):
+    """Les étiquettes en descendant toujours à gauche depuis t."""
+    out = []
+    while t is not None:
+        out.append(t.v)
+        t = t.g
+    return out
+
+
 def ex10():
+    # I2 (Critique T422) : g et d restent les variables locales des fonctions, comme dans le TD ; les nœuds du programme
+    # s'appellent b, c, e… (R-C9, contrôlé). R-C10 : la page cite tous les numéros de ligne d'une « erreur » (« La ligne
+    # N est correcte ») ; les valeurs des nœuds et la réponse sont donc hors des numéros du programme (6 à 17).
     taille_ok = ["def taille(a):", "    if a is None:", "        return 0", "    g = taille(a.gauche)",
                  "    d = taille(a.droit)", "    return 1 + g + d"]
     haut_ok = ["def hauteur(a):", "    if a is None:", "        return -1", "    g = hauteur(a.gauche)",
                "    d = hauteur(a.droit)", "    return 1 + max(g, d)"]
+    somme_ok = ["def somme(a):", "    if a is None:", "        return 0", "    g = somme(a.gauche)",
+                "    d = somme(a.droit)", "    return a.valeur + g + d"]
 
     def avec(l, i, x):
         l = list(l)
         l[i] = x
         return l
-    tf = arbre("f10", T(8, T(3, T(1), T(5)), T(9)))
-    bf = ["u, w = Noeud(1), Noeud(5)", "g = Noeud(3, u, w)", "a = Noeud(8, g, Noeud(9))", "print(taille(a))"]
+    tf = arbre("f10", T(4, T(2, T(1), T(3)), T(5)))
+    bf = ["u, w = Noeud(1), Noeud(3)", "b = Noeud(2, u, w)", "a = Noeud(4, b, Noeud(5))", "print(taille(a))"]
     F = [
         erreur(f"La fonction taille doit renvoyer le nombre de nœuds. Afficher la taille de l'arbre dessiné : {taille(tf)}.",
                avec(taille_ok, 2, "        return 1") + bf, 2, "        return 0", ["        return -1", "        return None"],
@@ -1141,10 +1402,10 @@ def ex10():
                ["Combien de nœuds a l'arbre vide ? Que doit donc renvoyer taille(None) ?"], t=tf, ou="ex10 F1",
                autres_lignes=[(5, "    return g + d")]),
     ]
-    tm1 = arbre("m10", T(6, T(4, None, T(5, None, T(2))), T(1)))
-    tm2 = arbre("n10", T(7, T(2, T(1)), T(9, None, T(8))))
-    bm1 = ["e = Noeud(5, None, Noeud(2))", "g = Noeud(4, None, e)", "a = Noeud(6, g, Noeud(1))", "print(hauteur(a))"]
-    bm2 = ["g = Noeud(2, Noeud(1))", "d = Noeud(9, None, Noeud(8))", "a = Noeud(7, g, d)", "print(taille(a))"]
+    tm1 = arbre("m10", T(4, T(1, None, T(5, None, T(2))), T(16)))
+    tm2 = arbre("n10", T(4, T(2, T(1)), T(5, None, T(3))))
+    bm1 = ["e = Noeud(5, None, Noeud(2))", "b = Noeud(1, None, e)", "a = Noeud(4, b, Noeud(16))", "print(hauteur(a))"]
+    bm2 = ["b = Noeud(2, Noeud(1))", "c = Noeud(5, None, Noeud(3))", "a = Noeud(4, b, c)", "print(taille(a))"]
     M = [
         erreur(f"La fonction hauteur doit compter les arêtes, comme dans le cours : une feuille a une hauteur 0. "
                f"Afficher la hauteur de l'arbre dessiné : {hauteur(tm1)}.",
@@ -1158,13 +1419,14 @@ def ex10():
                ["Le message parle d'un None dans une addition : d'où vient ce None ? Que renvoie une fonction sans return ?"], t=tm2, ou="ex10 M2",
                autres_lignes=[(3, "    g = taille(a.gauche) or 0")]),
     ]
-    tc1 = arbre("p10", T(4, T(2), T(7, T(6, None, T(5)))))
-    tc2 = arbre("q10", T(6, T(5), T(9, None, T(8, None, T(7)))))
-    tc3 = arbre("r10", T(2, T(1), T(5, T(4, T(3)), T(6))))
-    bc1 = ["e = Noeud(6, None, Noeud(5))", "d = Noeud(7, e)", "a = Noeud(4, Noeud(2), d)", "print(taille(a))"]
-    bc2 = ["c = ArbreBinaire(8)", "c.droit = ArbreBinaire(7)", "d = ArbreBinaire(9, None, c)",
-           "a = ArbreBinaire(6, None, d)", "a.gauche = ArbreBinaire(5)", "print(hauteur(a))"]
-    bc3 = ["e = Noeud(4, Noeud(3))", "d = Noeud(5, e, Noeud(6))", "a = Noeud(2, Noeud(1), d)", "print(taille(a))"]
+    tc1 = arbre("p10", T(4, T(2), T(5, T(1, None, T(3)))))
+    tc2 = arbre("q10", T(1, T(2), T(5, None, T(4, None, T(3)))))
+    tc3 = arbre("r10", T(3, T(1), T(5, T(4, T(2)), T(16))))
+    bc1 = ["e = Noeud(1, None, Noeud(3))", "c = Noeud(5, e)", "a = Noeud(4, Noeud(2), c)", "print(taille(a))"]
+    bc2 = ["c = ArbreBinaire(4)", "c.droit = ArbreBinaire(3)", "b = ArbreBinaire(5, None, c)",
+           "a = ArbreBinaire(1, None, b)", "a.gauche = ArbreBinaire(2)", "print(hauteur(a))"]
+    bc3 = ["e = Noeud(4, Noeud(2))", "c = Noeud(5, e, Noeud(16))", "a = Noeud(3, Noeud(1), c)", "print(somme(a))"]
+    som = sum(n.v for n in tc3.noeuds())
     C = [
         erreur(f"Afficher la taille de l'arbre dessiné : {taille(tc1)}.",
                avec(taille_ok, 3, "    g = taille(a)") + bc1, 3, "    g = taille(a.gauche)", ["    g = taille(a.droit)", "    g = a.gauche"],
@@ -1176,11 +1438,14 @@ def ex10():
                "La hauteur suit le plus long chemin : elle garde le plus haut des deux côtés, max(g, d). Additionner g et d mélange les deux côtés, comme pour la taille.",
                ["La hauteur additionne-t-elle les deux côtés, ou garde-t-elle le plus long chemin ?"], t=tc2, pre=PRE_AB, ou="ex10 C2",
                autres_lignes=[(3, "    g = hauteur(a.droit)"), (4, "    d = hauteur(a.gauche)")]),
-        erreur(f"Afficher la taille de l'arbre dessiné : {taille(tc3)}.",
-               avec(taille_ok, 1, "    if a.gauche is None:") + bc3, 1, "    if a is None:", ["    if a == 0:", "    if a.valeur is None:"],
-               "Le cas de base est l'arbre vide : a is None. En testant a.gauche, la fonction finit par être appelée sur None, qui n'a pas d'attribut gauche.",
-               ["Quel est le cas de base d'une fonction récursive sur un arbre ?"], t=tc3, ou="ex10 C3",
-               autres_lignes=[(2, "        return 1")]),
+        # D13 (Critique T422) : une erreur de cas de base nouvelle (celle de nsi2-structures-donnees-016 est retirée) :
+        # le cas de base teste bien l'arbre vide, mais renvoie sa valeur, comme si l'on s'arrêtait sur une feuille.
+        erreur(f"La fonction somme doit renvoyer la somme des valeurs des nœuds. Afficher la somme de l'arbre dessiné : {som}.",
+               avec(somme_ok, 2, "        return a.valeur") + bc3, 2, "        return 0", ["        return None", "        return 1"],
+               "Au cas de base, a est l'arbre vide, None : il n'a pas de valeur. La somme d'un arbre vide vaut 0 ; "
+               "la dernière ligne ajoute les valeurs des nœuds.",
+               ["Au cas de base, que vaut a ? A-t-il une valeur ?"], t=tc3, ou="ex10 C3",
+               autres_lignes=[(1, "    if a.gauche is None:"), (5, "    return g + d")]),
     ]
     return exercice(10, "erreur", "La fonction récursive qui se trompe",
                     "Trouver et corriger l'erreur d'une fonction récursive sur un arbre : cas de base, appels, valeur renvoyée.",
@@ -1226,6 +1491,75 @@ def insecables(o, cle=None):
     return o
 
 
+VOISINE = os.path.join(RACINE, "calendrier", "exercices", "nsi2-structures-donnees.json")
+
+
+def normal(ligne):
+    """Une ligne de code sans ses espaces : « if a is None: » et « if a is None : » se valent."""
+    return re.sub(r"\s+", "", ligne)
+
+
+def corps(lignes):
+    """Les lignes d'un programme, normalisées, sans la classe Noeud (écrite dans le programme dans la banque voisine)."""
+    out, dans_classe = [], False
+    for l in lignes:
+        if re.match(r"class (Noeud|ArbreBinaire)\b", l):
+            dans_classe = True
+            continue
+        if dans_classe and (l.startswith(" ") or not l.strip()):
+            continue
+        dans_classe = False
+        if l.strip():
+            out.append(normal(l))
+    return tuple(out)
+
+
+def reprises(b):
+    """Reprise d'un exercice de la banque voisine « Structures de données » (publiée), refusée (Critique T422, D13) :
+    - un programme identique, une fois normalisé (espaces, classe Noeud retirés) ;
+    - en « erreur », la même correction juste, avec une ligne fautive qui était la ligne fautive ou une correction
+      proposée là-bas (l'erreur « retournée » : la ligne fautive et un distracteur échangés)."""
+    voisine = json.load(open(VOISINE, encoding="utf-8"))
+    progs, erreurs = set(), []
+    for ex in voisine["exercices"]:
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                if q.get("code"):
+                    progs.add(corps(q["code"].split("\n")))
+                if q.get("lignes"):
+                    progs.add(corps(q["lignes"]))
+                if "corrections" in q:
+                    erreurs.append((normal(q["corrections"][q["bonne"]]),
+                                    {normal(q["lignes"][q["ligne"]])} | {normal(c) for c in q["corrections"]}, ex["id"]))
+    for ex in b["exercices"]:
+        for n, nv in enumerate(ex["niveaux"]):
+            for k, q in enumerate(nv["items"]):
+                ou = f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]} Q{k + 1}"
+                for l in ([q["code"].split("\n")] if q.get("code") else []) + ([q["lignes"]] if q.get("lignes") else []):
+                    exiger(corps(l) not in progs, f"{ou} : programme identique à un programme de la banque voisine")
+                if "corrections" in q:
+                    bonne, fautive = normal(q["corrections"][q["bonne"]]), normal(q["lignes"][q["ligne"]])
+                    for bv, lignes_v, idv in erreurs:
+                        exiger(not (bonne == bv and fautive in lignes_v),
+                               f"{ou} : même erreur que {idv} (correction « {q['corrections'][q['bonne']].strip()} »)")
+
+
+FAUX_MINIMUM = re.compile(r"tout en bas|en bas à gauche|plus bas à gauche|le plus loin de la racine", re.I)
+
+
+def regles_vraies(o, ou="banque"):
+    """R-C8 (Critique T422, B1) : aucune phrase ne place le minimum d'un ABR, ni le début d'un parcours, « tout en bas » :
+    c'est le nœud le plus à gauche (on descend à gauche tant qu'on peut), pas le plus bas."""
+    if isinstance(o, str):
+        exiger(not FAUX_MINIMUM.search(o), f"{ou} : règle fausse (« tout en bas ») : {o}")
+    elif isinstance(o, list):
+        for x in o:
+            regles_vraies(x, ou)
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            regles_vraies(v, o.get("id", ou))
+
+
 def banque():
     return {
         "$schema": "./exercice.schema.json",
@@ -1238,6 +1572,8 @@ def banque():
 
 def main():
     b = banque()
+    regles_vraies(b)
+    reprises(b)
     for a in AVIS:
         print("avis :", a)
     if "--durees" in sys.argv:
