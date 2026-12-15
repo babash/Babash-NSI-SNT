@@ -326,10 +326,29 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 .table-sql caption { text-align: left; font-family: var(--td-mono); font-weight: 700; padding: 4px 0; }
 .table-sql th, .table-sql td { border: 1px solid var(--td-encre); padding: 2px 6px; }
 .table-sql th { background: var(--panel-2); font-family: var(--td-mono); }
+/* T408 : le préambule commun (la classe Noeud…), replié au-dessus du code qu'il précède ; ouvert, ses lignes
+   sont numérotées 1, 2…, et le code en dessous continue la numérotation. Le repère « voir » / « cacher » double
+   l'état que le lecteur d'écran annonce déjà (réduit, développé). */
+.preambule { margin: 6px 0 0; border: var(--trait); border-bottom-style: dashed; background: var(--panel); }
+.preambule summary { cursor: pointer; padding: 6px 10px; min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: .9rem; list-style: none; }
+.preambule summary::-webkit-details-marker { display: none; }
+.preambule summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent var(--td-encre); }
+.preambule[open] summary::before { border-width: 9px 6px 0 6px; border-color: var(--td-encre) transparent transparent transparent; }
+.preambule-titre { flex: 1 1 auto; min-width: 0; }
+.preambule-voir { flex: none; font: 700 .78rem var(--td-mono); text-transform: uppercase; border: var(--trait); padding: 1px 6px; }
+.preambule-voir::after { content: "voir"; }
+.preambule[open] .preambule-voir::after { content: "cacher"; }
+.preambule summary:hover .preambule-voir { box-shadow: 2px 2px 0 var(--td-neon-1); }
+.preambule .code { margin: 0; border-width: 1px 0 0; }
+.preambule + .code { margin-top: 0; border-top-style: dashed; }
 .arbre { display: block; width: 100%; height: auto; margin: 4px auto 10px; }
 .arbre line { stroke: var(--td-encre); stroke-width: 1.5; }
 .arbre circle { fill: var(--panel); stroke: var(--td-encre); stroke-width: 1.6; }
 .arbre text { fill: var(--td-encre); font: 700 12px var(--td-mono); text-anchor: middle; }
+/* T414 : dans le corrigé, l'arbre s'étend sur la marge intérieure de la carte (14 px, voir .carte), en gardant
+   4 px avant le bord pour que les cercles ne le touchent pas : 278 px utiles à 320 px au lieu de 258 (288 dans le
+   jeu) ; son dessin et sa taille maximale ne changent pas. */
+.arbre-corrige { margin: 0 -10px; }
 
 /* ── Fin d'une partie et corrigé ── */
 .bravo { text-align: center; padding: 14px; }

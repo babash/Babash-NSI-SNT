@@ -148,6 +148,10 @@
               }
             }
           }
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule",
+          "description": "Le préambule de toutes les questions de l'exercice (sauf celles qui en écrivent un autre, ou null) : voir $defs/preambule."
         }
       },
       "allOf": [
@@ -482,6 +486,20 @@
         "code_gauche": {
           "type": "boolean",
           "description": "Vrai : les éléments de gauche sont du code, montrés avec coloration et guides d'indentation (c'est déjà le cas avec executer)."
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
+        },
+        "entetes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+          },
+          "description": "T408, facultatif : les titres des deux listes (« Les arbres », « Les chemins ») ; la consigne dit alors « Touche un élément de « Les arbres »… ». Sans eux : « À gauche » et « À droite » (« Le programme » et « Ce qu'il affiche » avec executer), faux à 320 px, où les listes sont l'une sous l'autre."
         }
       }
     },
@@ -565,6 +583,9 @@
           "minLength": 3,
           "maxLength": 40,
           "description": "Facultative : le titre de la console sous le code fautif (par défaut « Python affiche », « SQLite répond », ou, sans programme, « Message » et « Ce qui se passe »)."
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -598,6 +619,9 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -658,6 +682,30 @@
           "minLength": 5,
           "maxLength": 120,
           "description": "Facultative : la question posée au-dessus du code. Par défaut « Qu'affiche ce programme ? », ou « Que montre le navigateur ? » pour un thème sans programme (langage aucun)."
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
+        },
+        "retour": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "T408, facultatif : le retour d'une réponse fausse, propre à la question, sans donner la réponse, après « Ce n'est pas … ». La page ne le montre que si la réponse n'a pas son retour propre (« retours_par_reponse ») et n'appelle pas un « Presque : … », écrit seul (elle ne diffère de la bonne que par les majuscules et les minuscules, ou par des guillemets autour). Sans lui : « Refais la trace, ligne par ligne : note la valeur de chaque variable. »"
+        },
+        "retours_par_reponse": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 6,
+          "propertyNames": {
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "description": "T408, facultatif : un retour pour une réponse fausse précise (la réponse tapée, comparée comme la réponse juste : espaces, guillemets, virgule finale), montré avant « retour ». Seulement si l'erreur que le retour nomme est la seule cause possible de cette réponse (R28). Jamais la réponse juste."
         }
       },
       "oneOf": [
@@ -718,6 +766,9 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -789,6 +840,9 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -872,7 +926,7 @@
       "required": [
         "v"
       ],
-      "description": "Un arbre binaire, dessiné par la page sous la question : v est l'étiquette du nœud, g et d ses sous-arbres gauche et droit (absents ou null pour un arbre vide). 31 nœuds au plus, pour rester lisible à 320 px.",
+      "description": "Un arbre binaire, dessiné par la page au-dessus de la question : v est l'étiquette du nœud, g et d ses sous-arbres gauche et droit (absents ou null pour un arbre vide). Une colonne par nœud, toujours vu en entier, réduit à la largeur de l'écran ; à partir de 8 nœuds, des colonnes plus serrées si aucune étiquette n'a plus de 2 caractères. À 320 px (mesuré le 15/12, T408) : étiquettes de 12 px jusqu'à 9 nœuds d'étiquettes courtes (7 nœuds sinon), 10,8 px à 10 nœuds courts (8 sinon), 9,8 px à 11 nœuds courts, 9,6 px à 9 nœuds longs. Le contrôle signale une étiquette sous 12 px, refuse sous 9,6 px, et signale une étiquette de plus de 4 caractères (elle déborde du cercle).",
       "properties": {
         "v": {
           "type": [
@@ -980,6 +1034,9 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -1035,6 +1092,29 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
+        },
+        "retour": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "T408, facultatif : le retour d'une réponse fausse, propre à la question, sans donner la réponse, après « Ce n'est pas … ». La page ne le montre que si la réponse n'a pas son retour propre (« retours_par_reponse »). Sans lui : « Recompte pas à pas : écris ce qui se passe à chaque tour. » si le code a une boucle, « … suis le programme ligne par ligne. » s'il n'en a pas, « Recompte sur le dessin, pas à pas. » avec un arbre sans code, « Relis la question, puis recompte pas à pas. » sinon."
+        },
+        "retours_par_reponse": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 6,
+          "propertyNames": {
+            "pattern": "^-?[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "description": "T408, facultatif : un retour pour une réponse fausse précise (la valeur du compteur), montré avant « retour ». Seulement si l'erreur que le retour nomme est la seule cause possible de cette réponse (R28). Jamais la réponse juste."
         }
       }
     },
@@ -1195,6 +1275,9 @@
         },
         "arbre": {
           "$ref": "#/$defs/arbre"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
         }
       }
     },
@@ -1236,6 +1319,13 @@
         },
         "aides": {
           "$ref": "#/$defs/aides"
+        },
+        "preambule": {
+          "$ref": "#/$defs/preambule_question"
+        },
+        "code_gauche": {
+          "type": "boolean",
+          "description": "T408 : vrai : le premier texte de chaque paire est du code, montré avec coloration et guides d'indentation (c'est déjà le cas avec executer)."
         }
       }
     },
@@ -1290,6 +1380,38 @@
           "$ref": "#/$defs/aides"
         }
       }
+    },
+    "preambule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "titre",
+        "code"
+      ],
+      "description": "T408 : un début de programme commun (la classe Noeud, par exemple), replié au-dessus du code (« un clic pour le voir » : décision de l'enseignant du 14/12). Le programme exécuté par le contrôle est préambule + code ; la page numérote le préambule 1, 2… et le code continue la numérotation, comme Python dans ses messages. Python seulement. Il n'affiche rien et ne plante pas seul. Deux préambules de même titre dans une banque ont le même code.",
+      "properties": {
+        "titre": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "Ce qu'il contient, en minuscule après « Lignes 1 à 5 : » (« la classe Noeud », « la classe ArbreBinaire »)."
+        },
+        "code": {
+          "$ref": "#/$defs/code",
+          "description": "15 lignes au plus ; le programme de la question vient après lui."
+        }
+      }
+    },
+    "preambule_question": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/preambule"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Le préambule de cette question seulement : il remplace celui de l'exercice ; null : aucun."
     }
   },
   "oneOf": [

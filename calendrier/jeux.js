@@ -72,7 +72,12 @@
     if (q.affiche_fautif != null) return '<div class="console" role="note"><span class="console-titre">' + esc(q.etiquette || (sql ? "La requête affiche" : aucun ? "Ce qui se passe" : "Le programme affiche")) + ' :</span><pre>' + (q.affiche_fautif === "" ? (sql ? "(aucune ligne)" : "(rien)") : CV.esc(q.affiche_fautif)) + "</pre></div>";
     return "";
   };
-  // un arbre binaire { v, g, d }, dessiné en SVG (lisible à 320 px : 31 nœuds au plus)
+  // un arbre binaire { v, g, d }, dessiné en SVG : une colonne par nœud (l'ordre de gauche à droite est l'ordre infixe),
+  // réduite à la largeur de l'écran. T408 : à partir de 8 nœuds, si aucune étiquette n'a plus de 2 caractères, la
+  // colonne passe de 40 à 32 unités (deux nœuds voisins de colonne ne sont jamais à la même profondeur : les cercles
+  // ne se touchent pas). Mesuré dans Chromium à 320 px (288 px utiles) : étiquettes de 12 px jusqu'à 9 nœuds courts
+  // (7 sinon), puis 10,8 px à 10 nœuds courts, 9,8 px à 11 ; l'arbre est toujours vu en entier. Le contrôle des banques
+  // (scripts/calendrier_exercices.py) fait le même calcul : il signale sous 12 px et refuse sous 9,6 px.
   CV.arbre = function (a) {
     if (!a) return "";
     var noeuds = [], aretes = [], rang = 0, prof = 0;
@@ -83,7 +88,8 @@
       if (g) aretes.push([moi, g]); if (d) aretes.push([moi, d]);
       return moi;
     })(a, 0);
-    var L = 40, H = 52, r = 15, W = rang * L, Ht = (prof + 1) * H;
+    var court = noeuds.every(function (n) { return String(n.v).length <= 2; });
+    var L = rang >= 8 && court ? 32 : 40, H = 52, r = 15, W = rang * L, Ht = (prof + 1) * H;
     var X = function (n) { return n.x * L + L / 2; }, Y = function (n) { return n.y * H + r + 4; };
     return '<svg class="arbre" viewBox="0 0 ' + W + " " + Ht + '" role="img" aria-label="Arbre binaire de ' + noeuds.length + ' nœuds" style="max-width:' + Math.max(W, 120) + 'px">' +
       aretes.map(function (e) { return '<line x1="' + X(e[0]) + '" y1="' + Y(e[0]) + '" x2="' + X(e[1]) + '" y2="' + Y(e[1]) + '"/>'; }).join("") +
@@ -178,14 +184,18 @@
       return "";
     }
     function affichage(t) { return '<div class="affiche">' + esc(t) + "</div>"; }
+    // T408 : le préambule replié de la question (CV.preambule) et le nombre de ses lignes, que la numérotation du code continue
+    function preDe(q) { return CV.preambule(ex, q); }
+    function decDe(q) { return CV.lignesPreambule(preDe(q)); }
+    function blocPre(q, maniere) { return CV.blocPreambule(preDe(q), maniere || "suite", G.preOuvert); }
     function zone(q) {
-      var s = G.s, f = G.fini;
+      var s = G.s, f = G.fini, dec = decDe(q), P = function (m) { return blocPre(q, m); };
       if (type === "vraifaux") {
-        return '<p class="consigne">Vrai ou faux ?</p>' + (q.code ? CV.blocCode(q.code.split("\n")) : "") + '<p class="affirmation">' + esc(q.texte) + "</p>" +
+        return '<p class="consigne">Vrai ou faux ?</p>' + (q.code ? P() + CV.blocCode(q.code.split("\n"), { decalage: dec }) : "") + '<p class="affirmation">' + esc(q.texte) + "</p>" +
           '<div class="choix deux"><button class="option vf" data-j="vf" data-v="1"' + (f ? " disabled" : "") + '>Vrai</button><button class="option vf" data-j="vf" data-v="0"' + (f ? " disabled" : "") + ">Faux</button></div>";
       }
       if (type === "sortie") {
-        var h = '<p class="consigne">' + esc(q.consigne || CV.libelle("question")) + "</p>" + CV.blocCode(q.code.split("\n"));
+        var h = '<p class="consigne">' + esc(q.consigne || CV.libelle("question")) + "</p>" + P() + CV.blocCode(q.code.split("\n"), { decalage: dec });
         if (!q.options) return h + '<label for="rep">Ta réponse</label><input type="text" id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(s.rep || "") + '"' + (f ? " disabled" : "") + ">";
         return h + '<div class="choix">' + s.opts.map(function (k) {
           var cls = f && k === q.bonne ? " ok" : s.desactives[k] ? " ko" : "";
@@ -201,16 +211,18 @@
           var ok = s.trouves[i];
           return '<button class="option' + (ok ? " ok" : "") + '" data-j="ad" data-i="' + i + '"' + (ok ? " disabled" : "") + "><pre>" + esc(q.paires[i][1]) + "</pre></button>";
         }).join("");
-        return '<p class="consigne">' + esc(q.consigne) + ' Touche un élément à gauche, puis celui qui va avec.</p><div class="colonnes"><div><h3>' +
-          (q.executer ? CV.libelle("gauche") : "À gauche") + '</h3><div class="choix">' + gauche + "</div></div><div><h3>" + (q.executer ? CV.libelle("droite") : "À droite") +
+        // T408 : des en-têtes propres à la question (« entetes »), sinon ceux d'avant ; à 320 px les deux listes sont l'une sous l'autre
+        var en = q.entetes || [q.executer ? CV.libelle("gauche") : "À gauche", q.executer ? CV.libelle("droite") : "À droite"];
+        return '<p class="consigne">' + esc(q.consigne) + (q.entetes ? " Touche un élément de « " + esc(q.entetes[0]) + " », puis celui qui va avec." : " Touche un élément à gauche, puis celui qui va avec.") + "</p>" +
+          P("cartes") + '<div class="colonnes"><div><h3>' + esc(en[0]) + '</h3><div class="choix">' + gauche + "</div></div><div><h3>" + esc(en[1]) +
           '</h3><div class="choix">' + droite + "</div></div></div>";
       }
       if (type === "erreur") {
         var classes = {}; if (s.phase === 2 || f) classes[q.ligne] = f ? "ok" : "choisie";
         if (s.fausse != null) classes[s.fausse] = "ko";
         var lignes = q.lignes.slice(); if (f) lignes[q.ligne] = q.corrections[q.bonne];
-        var hh = '<p class="consigne">But : ' + esc(q.but) + "</p><p>" + (s.phase === 1 ? "Touche la ligne qui contient l'erreur." : f ? CV.libelle("corrige") : "Choisis la bonne correction de la ligne " + (q.ligne + 1) + ".") + "</p>" +
-          CV.blocCode(lignes, { touchable: s.phase === 1 && !f, classes: classes }) + (f ? "" : CV.console(q, CV.langage));
+        var hh = '<p class="consigne">But : ' + esc(q.but) + "</p><p>" + (s.phase === 1 ? "Touche la ligne qui contient l'erreur." : f ? CV.libelle("corrige") : "Choisis la bonne correction de la ligne " + (dec + q.ligne + 1) + ".") + "</p>" +
+          P() + CV.blocCode(lignes, { touchable: s.phase === 1 && !f, classes: classes, decalage: dec }) + (f ? "" : CV.console(q, CV.langage));
         if (s.phase === 2 && !f) hh += '<div class="choix">' + s.corr.map(function (k) {
           return '<button class="option' + (s.desactives[k] ? " ko" : "") + '" data-j="corr" data-k="' + k + '"' + (s.desactives[k] ? " disabled" : "") + "><pre>" + CV.ligneCode(q.corrections[k]) + "</pre></button>";
         }).join("") + "</div>";
@@ -220,7 +232,7 @@
       if (type === "ordre") {
         var place = s.ordre.map(function (k, i) { return '<button class="piece" data-j="retirer" data-i="' + i + '"' + (f ? " disabled" : "") + ">" + CV.ligneCode(q.lignes[k]) + "</button>"; }).join("");
         var res = s.reserve.map(function (k, i) { return '<button class="piece" data-j="placer" data-i="' + i + '">' + CV.ligneCode(q.lignes[k]) + "</button>"; }).join("");
-        return '<p class="consigne">But : ' + esc(q.but) + '</p><p class="doux">Touche les lignes dans l\'ordre. Touche une ligne placée pour la retirer.</p>' +
+        return '<p class="consigne">But : ' + esc(q.but) + '</p><p class="doux">Touche les lignes dans l\'ordre. Touche une ligne placée pour la retirer.</p>' + P("ordre") +
           '<h3 class="sous">' + CV.libelle("mien") + '</h3><div class="zone-ordre">' + (place || '<span class="doux">Vide pour l\'instant.</span>') + "</div>" +
           (res ? '<h3 class="sous">Les lignes</h3><div class="choix">' + res + "</div>" : "") +
           (f ? '<p class="doux">' + CV.libelle("resultat") + '</p>' + affichage(q.affiche) : "");
@@ -234,10 +246,10 @@
             return '<button class="trou' + cls + '" data-j="trou" data-d="' + d + '" aria-label="Trou ' + (d + 1) + '"' + (f ? " disabled" : "") + ">" + (v == null ? "&nbsp;?&nbsp;" : esc(q.trous[d].options[v])) + "</button>";
           }).join("");
           var trou = /\{\d+\}/.test(l) ? "a-trou" : "";
-          return '<div class="ligne ' + trou + '"><span class="num">' + (i + 1) + "</span>" + CV.ligneCode(l, html, trou) + "</div>";
+          return '<div class="ligne ' + trou + '"><span class="num">' + (dec + i + 1) + "</span>" + CV.ligneCode(l, html, trou) + "</div>";
         }).join("");
         var tr = q.trous[s.sel];
-        return '<p class="consigne">But : ' + esc(q.but) + '</p><div class="code">' + lc + "</div>" +
+        return '<p class="consigne">But : ' + esc(q.but) + "</p>" + P() + '<div class="code">' + lc + "</div>" +
           (f ? '<p class="doux">' + CV.libelle("resultat") + '</p>' + affichage(q.affiche) :
             '<p class="doux">Pièces pour le trou ' + (s.sel + 1) + ' :</p><div class="jetons">' + (s.jet ? s.jet[s.sel] : tr.options.map(function (_, j) { return j; })).map(function (j) {
               return '<button class="jeton" data-j="jeton" data-k="' + j + '">' + esc(tr.options[j]) + "</button>";
@@ -262,7 +274,7 @@
       // le clavier numérique de certains téléphones n'a pas de signe moins : un bouton ± pour ces colonnes
       var negatif = q.colonnes.map(function (_, c) { return numerique[c] && q.tours.some(function (l) { return /^-/.test(l[c]); }); });
       return '<p class="consigne">' + esc(q.consigne || "Remplis le tableau : la valeur de chaque variable à la fin de chaque tour.") + "</p>" +
-        (q.code ? CV.blocCode(q.code.split("\n")) : "") +
+        (q.code ? blocPre(q) + CV.blocCode(q.code.split("\n"), { decalage: decDe(q) }) : "") +
         '<div class="defile"><table class="trace"><caption class="sr">Tableau de trace</caption><thead><tr><th scope="col">Moment</th>' +
         q.colonnes.map(function (c) { return '<th scope="col"><code class="mono">' + esc(c) + "</code></th>"; }).join("") + "</tr></thead><tbody>" +
         q.tours.map(function (ligne, r) {
@@ -279,7 +291,7 @@
     // 8. combien ? : un compteur + et −, sans clavier
     function zoneCombien(q, s, f) {
       var grand = (q.max - q.min) >= 20, d = f ? " disabled" : "";
-      return '<p class="consigne">' + esc(q.texte) + "</p>" + (q.code ? CV.blocCode(q.code.split("\n")) : "") +
+      return '<p class="consigne">' + esc(q.texte) + "</p>" + (q.code ? blocPre(q) + CV.blocCode(q.code.split("\n"), { decalage: decDe(q) }) : "") +
         '<div class="compteur" role="group" aria-label="Ta réponse">' +
         (grand ? '<button class="btn" data-j="plus" data-v="-10" aria-label="Moins 10"' + d + ">−10</button>" : "") +
         '<button class="btn" data-j="plus" data-v="-1" aria-label="Moins 1"' + d + ">−</button>" +
@@ -306,7 +318,7 @@
     }
     // 10. l'intrus : toucher celui qui ne va pas avec les autres, puis dire pourquoi
     function zoneIntrus(q, s, f) {
-      var h = '<p class="consigne">' + esc(q.consigne) + "</p>";
+      var h = '<p class="consigne">' + esc(q.consigne) + "</p>" + blocPre(q, "cartes");
       if (s.phase === 1 && !f) {
         return h + '<p class="doux">Touche l\'intrus.</p><div class="choix">' + s.elems.map(function (k) {
           return '<button class="option' + (s.desactives[k] ? " ko" : "") + '" data-j="intrus" data-k="' + k + '"' + (s.desactives[k] ? " disabled" : "") + "><pre>" +
@@ -322,10 +334,10 @@
       }).join("") + "</div>";
     }
     // 11. mémo des paires : retourner deux cartes, garder les paires
-    function faceMemo(q, c) { var t = q.paires[c[0]][c[1]]; return q.executer && c[1] === 0 ? '<code class="mono">' + CV.blocLignes(t) + "</code>" : esc(t); }
+    function faceMemo(q, c) { var t = q.paires[c[0]][c[1]]; return (q.executer || q.code_gauche) && c[1] === 0 ? '<code class="mono">' + CV.blocLignes(t) + "</code>" : esc(t); }
     function zoneMemo(q, s, f) {
       var trouvees = Object.keys(s.trouves).length;
-      return '<p class="consigne">' + esc(q.consigne) + " Touche deux cartes pour les retourner.</p>" +
+      return '<p class="consigne">' + esc(q.consigne) + " Touche deux cartes pour les retourner.</p>" + blocPre(q, "cartes") +
         '<p class="doux">' + trouvees + " paire" + (trouvees > 1 ? "s" : "") + " sur " + q.paires.length + " · " + s.coups + " coup" + (s.coups > 1 ? "s" : "") + "</p>" +
         '<div class="memo">' + s.cartes.map(function (c, k) {
           var vue = s.trouves[c[0]] || s.ouvertes.indexOf(k) >= 0;
@@ -369,6 +381,22 @@
       var z = racine.querySelector("#zone"); if (z) z.classList.add("secoue");
     }
     function info(msg) { G.msg = msg; G.cls = "info"; dessiner(); }
+    // T408 : le retour d'une réponse fausse à « combien » ou à la sortie à taper. D'abord celui que la question
+    // prévoit pour cette réponse précise (« retours_par_reponse », clés comparées comme la réponse) ; pour la sortie,
+    // sinon, un « Presque : … » écrit seul (CV.presque) ; puis celui de la question (« retour ») ; sinon une phrase
+    // vraie quelle que soit la question.
+    function retourPropre(q, donne) {
+      var t = q.retours_par_reponse; if (!t) return "";
+      var cle = Object.keys(t).filter(function (k) { return type === "combien" ? String(+k) === donne : CV.normReponse(k) === CV.normReponse(donne); })[0];
+      return cle == null ? "" : t[cle];
+    }
+    function retourCombien(q) {
+      if (q.retour) return q.retour;
+      if (q.code) return /\b(for|while)\b/.test(q.code) ? "Recompte pas à pas : écris ce qui se passe à chaque tour." : "Recompte pas à pas : suis le programme ligne par ligne.";
+      return q.arbre ? "Recompte sur le dessin, pas à pas." : "Relis la question, puis recompte pas à pas.";
+    }
+    // le préambule reste ouvert (ou fermé) d'une question à l'autre de la partie : la page se redessine à chaque geste
+    function bascule(ev) { var d = ev.target; if (d && d.classList && d.classList.contains("preambule")) G.preOuvert = d.open; }
 
     function action(a, el) {
       var q = it(), s = G.s;
@@ -396,7 +424,7 @@
       if (a === "ag") { s.g = +el.getAttribute("data-i"); G.msg = ""; return dessiner(); }
       if (a === "ad") {
         var d = +el.getAttribute("data-i");
-        if (s.g == null) return info("Touche d'abord un élément de la colonne de gauche.");
+        if (s.g == null) return info(q.entetes ? "Touche d'abord un élément de « " + esc(q.entetes[0]) + " »." : "Touche d'abord un élément de la colonne de gauche.");
         if (d === s.g) {
           s.trouves[d] = true; s.g = null;
           if (Object.keys(s.trouves).length === q.paires.length) return juste(q.explication);
@@ -406,8 +434,8 @@
       }
       if (a === "ligne") {
         var l = +el.getAttribute("data-i");
-        if (l === q.ligne) { s.phase = 2; s.fausse = null; G.essais++; G.msg = "Oui, l'erreur est à la ligne " + (l + 1) + ". Comment la corriger ?"; G.cls = "ok"; dessiner(); return sauver(); }
-        s.fausse = l; return rate("La ligne " + (l + 1) + " est correcte. Relis le but : " + esc(q.but));
+        if (l === q.ligne) { s.phase = 2; s.fausse = null; G.essais++; G.msg = "Oui, l'erreur est à la ligne " + (decDe(q) + l + 1) + ". Comment la corriger ?"; G.cls = "ok"; dessiner(); return sauver(); }
+        s.fausse = l; return rate("La ligne " + (decDe(q) + l + 1) + " est correcte. Relis le but : " + esc(q.but));
       }
       if (a === "corr") {
         var c = +el.getAttribute("data-k");
@@ -486,7 +514,7 @@
         }
         if (type === "combien") {
           if (s.n === q.reponse) return juste(q.explication);
-          return rate("Ce n'est pas " + s.n + ". Recompte pas à pas : écris ce qui se passe à chaque tour.");
+          return rate("Ce n'est pas " + s.n + ". " + esc(retourPropre(q, String(s.n)) || retourCombien(q)));
         }
         if (type === "bits") {
           if (s.bits === q.reponse) return juste(q.explication);
@@ -509,8 +537,8 @@
           s.rep = rep;
           if (!rep) return info("Écris ta réponse avant de vérifier.");
           if (CV.normReponse(rep) === CV.normReponse(q.reponse)) return juste(q.explication);
-          var presque = CV.presque(rep, q.reponse);
-          return rate(presque ? esc(presque) : "Ce n'est pas " + esc(rep) + ". Refais la trace, ligne par ligne : note la valeur de chaque variable.");
+          var propre = retourPropre(q, rep), presque = propre ? "" : CV.presque(rep, q.reponse);
+          return rate(presque ? esc(presque) : "Ce n'est pas " + esc(rep) + ". " + esc(propre || q.retour || "Refais la trace, ligne par ligne : note la valeur de chaque variable."));
         }
       }
     }
@@ -519,7 +547,7 @@
       var r = { niveau: o.niveau, reussi: true, etoiles: o.niveau, essais: Math.min(G.essais, 500), coups: Math.min(G.coups, 100),
                 duree: Math.min(Math.round(G.ecoule / 1000), 86400), ratees: G.ratees };
       G.termine = true;
-      racine.removeEventListener("click", clic); racine.removeEventListener("keydown", touche); racine.removeEventListener("input", saisie);
+      racine.removeEventListener("click", clic); racine.removeEventListener("keydown", touche); racine.removeEventListener("input", saisie); racine.removeEventListener("toggle", bascule, true);
       o.surFin(r);
     }
     function focusPremier(sel) { var x = racine.querySelector(sel); if (x) x.focus({ preventScroll: true }); }
@@ -556,10 +584,11 @@
     racine.addEventListener("click", clic);
     racine.addEventListener("keydown", touche);
     racine.addEventListener("input", saisie);
+    racine.addEventListener("toggle", bascule, true);  // « toggle » ne remonte pas : on l'écoute à la capture
     // pour les essais automatiques (Playwright) : l'état de la question en cours, en lecture
     racine.cvEtat = function () { return { type: type, item: it(), s: G.s, fini: G.fini }; };
     var h = racine.querySelector("h1"); if (h) h.focus({ preventScroll: true });
-    return { arreter: function () { sauver(); racine.removeEventListener("click", clic); racine.removeEventListener("keydown", touche); racine.removeEventListener("input", saisie); } };
+    return { arreter: function () { sauver(); racine.removeEventListener("click", clic); racine.removeEventListener("keydown", touche); racine.removeEventListener("input", saisie); racine.removeEventListener("toggle", bascule, true); } };
   };
 
   // le corrigé d'un exercice (tous niveaux), montré à J + 3
@@ -567,40 +596,43 @@
     CV.langage = langage || "python";
     return CV.tablesSql(tables) + ex.niveaux.map(function (nv, i) {
       return '<section class="carte"><h2>' + CV.etoiles(i + 1, 3) + " " + NOMS_NIVEAUX[i] + "</h2>" + nv.items.map(function (q) {
-        return '<div class="corrige-item">' + (q.arbre ? CV.arbre(q.arbre) : "") + corrigeItem(ex.type, q) + "</div>";
+        // T414 : dans le corrigé, l'arbre s'étend de 10 px, de chaque côté, dans la marge intérieure
+        // de la carte (14 px), et garde 4 px avant le bord (.arbre-corrige, calendrier.css) : 278 px de large au plus à 320 px, 288 dans le jeu
+        return '<div class="corrige-item">' + (q.arbre ? '<div class="arbre-corrige">' + CV.arbre(q.arbre) + "</div>" : "") + corrigeItem(ex.type, q, ex) + "</div>";
       }).join("") + "</section>";
     }).join("");
   };
-  function corrigeItem(t, q) {
-    var esc2 = CV.esc;
-    if (t === "vraifaux") return (q.code ? CV.blocCode(q.code.split("\n")) : "") + "<p>" + esc2(q.texte) + ' <span class="' + (q.reponse ? 'vrai">Vrai' : 'faux">Faux') + '</span></p><p class="doux">' + esc2(q.explication) + "</p>";
-    if (t === "sortie") return CV.blocCode(q.code.split("\n")) + '<p class="doux">' + CV.libelle("affiche") + '</p><div class="affiche">' + esc2(q.options ? q.options[q.bonne].split(" / ").join("\n") : q.reponse) + '</div><p class="doux">' + esc2(q.options ? q.retours[q.bonne] : q.explication) + "</p>";
-    if (t === "associer") return "<p>" + esc2(q.consigne) + '</p><table class="paires">' + q.paires.map(function (p) { return "<tr><td><code class=\"mono\">" + (q.executer || q.code_gauche ? CV.blocLignes(p[0]) : esc2(p[0])) + "</code></td><td>" + esc2(p[1]) + "</td></tr>"; }).join("") + '</table><p class="doux">' + esc2(q.explication) + "</p>";
+  function corrigeItem(t, q, ex) {
+    var esc2 = CV.esc, pre = CV.preambule(ex, q), dec = CV.lignesPreambule(pre);
+    var P = function (m) { return CV.blocPreambule(pre, m || "suite"); }, code = function (c) { return P() + CV.blocCode(c.split("\n"), { decalage: dec }); };
+    if (t === "vraifaux") return (q.code ? code(q.code) : "") + "<p>" + esc2(q.texte) + ' <span class="' + (q.reponse ? 'vrai">Vrai' : 'faux">Faux') + '</span></p><p class="doux">' + esc2(q.explication) + "</p>";
+    if (t === "sortie") return code(q.code) + '<p class="doux">' + CV.libelle("affiche") + '</p><div class="affiche">' + esc2(q.options ? q.options[q.bonne].split(" / ").join("\n") : q.reponse) + '</div><p class="doux">' + esc2(q.options ? q.retours[q.bonne] : q.explication) + "</p>";
+    if (t === "associer") return "<p>" + esc2(q.consigne) + "</p>" + P("cartes") + '<table class="paires">' + q.paires.map(function (p) { return "<tr><td><code class=\"mono\">" + (q.executer || q.code_gauche ? CV.blocLignes(p[0]) : esc2(p[0])) + "</code></td><td>" + esc2(p[1]) + "</td></tr>"; }).join("") + '</table><p class="doux">' + esc2(q.explication) + "</p>";
     if (t === "erreur") {
       var l2 = q.lignes.slice(); l2[q.ligne] = q.corrections[q.bonne]; var c1 = {}, c2 = {}; c1[q.ligne] = "ko"; c2[q.ligne] = "ok";
-      return "<p><b>But :</b> " + esc2(q.but) + '</p><p class="doux">Avec l\'erreur :</p>' + CV.blocCode(q.lignes, { classes: c1 }) + CV.console(q, CV.langage) + '<p class="doux">Corrigé :</p>' + CV.blocCode(l2, { classes: c2 }) + '<p class="doux">' + esc2(q.explication) + "</p>";
+      return "<p><b>But :</b> " + esc2(q.but) + '</p><p class="doux">Avec l\'erreur :</p>' + P() + CV.blocCode(q.lignes, { classes: c1, decalage: dec }) + CV.console(q, CV.langage) + '<p class="doux">Corrigé :</p>' + CV.blocCode(l2, { classes: c2, decalage: dec }) + '<p class="doux">' + esc2(q.explication) + "</p>";
     }
-    if (t === "ordre") return "<p><b>But :</b> " + esc2(q.but) + "</p>" + CV.blocCode(q.lignes) + '<p class="doux">' + CV.libelle("affiche") + '</p><div class="affiche">' + esc2(q.affiche) + "</div>";
+    if (t === "ordre") return "<p><b>But :</b> " + esc2(q.but) + "</p>" + P() + CV.blocCode(q.lignes, { decalage: dec }) + '<p class="doux">' + CV.libelle("affiche") + '</p><div class="affiche">' + esc2(q.affiche) + "</div>";
     if (t === "trace") {
       var noms = (q.depart ? ["Avant la boucle"] : []).concat(q.tours.slice(q.depart ? 1 : 0).map(function (_, k) { return "Après le tour " + (k + 1); }));
-      return (q.code ? CV.blocCode(q.code.split("\n")) : "") + '<div class="defile"><table class="trace"><thead><tr><th scope="col">Moment</th>' +
+      return (q.code ? code(q.code) : "") + '<div class="defile"><table class="trace"><thead><tr><th scope="col">Moment</th>' +
         q.colonnes.map(function (c) { return '<th scope="col"><code class="mono">' + esc2(c) + "</code></th>"; }).join("") + "</tr></thead><tbody>" +
         q.tours.map(function (l, r) { return '<tr><th scope="row">' + esc2(noms[r]) + "</th>" + l.map(function (v) { return "<td>" + esc2(v) + "</td>"; }).join("") + "</tr>"; }).join("") +
         '</tbody></table></div><p class="doux">' + esc2(q.explication) + "</p>";
     }
-    if (t === "combien") return "<p>" + esc2(q.texte) + "</p>" + (q.code ? CV.blocCode(q.code.split("\n")) : "") + '<p>Réponse : <b>' + q.reponse + '</b></p><p class="doux">' + esc2(q.explication) + "</p>";
+    if (t === "combien") return "<p>" + esc2(q.texte) + "</p>" + (q.code ? code(q.code) : "") + '<p>Réponse : <b>' + q.reponse + '</b></p><p class="doux">' + esc2(q.explication) + "</p>";
     if (t === "paniers") return "<p>" + esc2(q.consigne) + '</p><div class="paniers">' + [0, 1].map(function (p) {
       return '<div class="panier"><h3>' + esc2(q.paniers[p]) + '</h3><ul class="dans-panier">' + q.cartes.filter(function (c) { return c.panier === p; }).map(function (c) {
         return "<li>" + (q.code_cartes ? '<code class="mono">' + CV.colorer(c.texte) + "</code>" : esc2(c.texte)) + "</li>"; }).join("") + "</ul></div>";
     }).join("") + '</div><p class="doux">' + esc2(q.explication) + "</p>";
-    if (t === "intrus") return "<p>" + esc2(q.consigne) + '</p><div class="choix">' + q.elements.map(function (e, k) {
+    if (t === "intrus") return "<p>" + esc2(q.consigne) + "</p>" + P("cartes") + '<div class="choix">' + q.elements.map(function (e, k) {
       return '<div class="option' + (k === q.intrus ? " ok" : " eteint") + '"><pre>' + (q.executer ? CV.blocLignes(e) : esc2(e)) + "</pre>" + (k === q.intrus ? '<span class="marque">l\'intrus</span>' : "") + "</div>";
     }).join("") + "</div><p><b>Pourquoi :</b> " + esc2(q.pourquoi.options[q.pourquoi.bonne]) + '</p><p class="doux">' + esc2(q.explication || q.pourquoi.retours[q.pourquoi.bonne]) + "</p>";
-    if (t === "memo") return "<p>" + esc2(q.consigne) + '</p><table class="paires">' + q.paires.map(function (p) { return "<tr><td><code class=\"mono\">" + (q.executer ? CV.blocLignes(p[0]) : esc2(p[0])) + "</code></td><td>" + esc2(p[1]) + "</td></tr>"; }).join("") + '</table><p class="doux">' + esc2(q.explication) + "</p>";
+    if (t === "memo") return "<p>" + esc2(q.consigne) + "</p>" + P("cartes") + '<table class="paires">' + q.paires.map(function (p) { return "<tr><td><code class=\"mono\">" + (q.executer || q.code_gauche ? CV.blocLignes(p[0]) : esc2(p[0])) + "</code></td><td>" + esc2(p[1]) + "</td></tr>"; }).join("") + '</table><p class="doux">' + esc2(q.explication) + "</p>";
     if (t === "bits") return "<p>" + esc2(q.texte) + '</p><p>Réponse : <code class="mono bits-reponse">' + esc2(q.reponse.replace(/(.{4})(?=.)/g, "$1 ")) + '</code></p><p class="doux">' + esc2(q.explication) + "</p>";
     if (t === "completer") {
       var lc = q.lignes.map(function (x) { return x.replace(/\{(\d+)\}/g, function (_, d) { return q.trous[+d].options[q.trous[+d].bonne]; }); });
-      return "<p><b>But :</b> " + esc2(q.but) + "</p>" + CV.blocCode(lc) + '<p class="doux">' + esc2(q.explication) + "</p>";
+      return "<p><b>But :</b> " + esc2(q.but) + "</p>" + P() + CV.blocCode(lc, { decalage: dec }) + '<p class="doux">' + esc2(q.explication) + "</p>";
     }
     return "";
   }
