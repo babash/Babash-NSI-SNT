@@ -15,6 +15,13 @@ fenêtre ne dit jamais « ne s'affiche pas » sous un code affiché ; V12, « Mo
 base injoignable ; V13, de mauvais chiffres, base injoignable : le message « Pas de réseau », jamais « Voici ton code »
 sans code, et aucune demande ensuite (la veille ne tourne pas sans code) ; V14, le compte relié à la planque depuis
 « Voici ton code » : le calendrier, jamais « Voici ton code » sans code.
+T419 (renvoi du Gardien T415, cas E) : V15 à V17, la base refuse par une erreur du service (503) quand un code s'ouvre
+(« Mon compte » sur « Voici ton code », « Voici ton code », « Mon compte » depuis le calendrier) : aucun code, le message
+avec « Réessayer », la session gardée sur l'appareil et en base (le rechargement pendant la panne aussi) ; V18, la base
+répond que la session n'existe plus : fermée ici aussi, la page du lien (comme main) ; V19, la base muette quand un code
+s'ouvre : le message en 10 secondes, au lieu d'attendre sans fin ; V20, le retour au premier plan, le compte relié
+pendant que l'onglet était caché : la base répond, le code part tout de suite ; la base est muette, au tour suivant de
+la veille (10 secondes au moins, une trentaine au plus).
 
 Usage (depuis la racine du dépôt) :
   python3 -I -B scripts/tests/test_calendrier_veille.py --psql "psql -h /chemin/socket -p 54394 -U postgres" [--captures DOSSIER]
@@ -316,6 +323,139 @@ def main():
         verifier("Voici ton code" not in corps and e.pg.locator("#app .grille").count() > 0 and not e.code_visible() and e.session()["relie"] is True,
                  "V14 : relié à sa planque depuis « Voici ton code » : le calendrier, sans code (I2), jamais « Voici ton code » vide")
         e.fermer()
+
+        # T419 (Gardien T415, cas E) : la base REFUSE par une erreur du service (503) au moment où un code s'ouvre. Comme la
+        # veille : aucun code à l'écran, le message avec « Réessayer », la session gardée (sur l'appareil et en base)
+        def refus503(texte_seul=True):
+            return lambda r: r.fulfill(status=503, body="Service Unavailable" if texte_seul else '{"message":"indisponible"}',
+                                       headers={"Content-Type": "text/plain" if texte_seul else "application/json", "Access-Control-Allow-Origin": "*"})
+
+        def apres_refus(e, nom, jeton, message):
+            o = e.ou_est_le_code()
+            corps = W.texte(e.pg)
+            verifier(not o["app"] and not o["fenetre"] and not e.pg.locator(".voile").count() and not e.pg.locator(".grand-code").count(),
+                     f"{nom} : aucun code à l'écran, aucune fenêtre ({o})")
+            verifier(message in corps and e.pg.get_by_role("button", name="Réessayer").count() == 1 and "Voici ton code" not in corps,
+                     f"{nom} : la page dit « {message} », avec « Réessayer » (jamais « Voici ton code » sans code)")
+            verifier(e.session() is not None and e.session()["jeton"] == jeton and T.anon("cv_reprise", p_jeton=jeton)["ok"],
+                     f"{nom} : la session reste, sur l'appareil et en base")
+
+        # V15 : « Voici ton code », la base refuse (503, réponse illisible), puis « Mon compte » (le cas E du Gardien)
+        e = Eleve(m, code_cal, "Veill")
+        e.voici_ton_code()
+        jeton = e.session()["jeton"]
+        e.pg.route(COUPE, refus503())
+        e.pg.get_by_role("button", name="Mon code et mon compte").click()
+        attendre(e.pg.get_by_text("Réponse illisible (503)."))
+        e.pg.wait_for_timeout(500)
+        capture(e, "v15-refus-mon-compte-sur-voici")
+        apres_refus(e, "V15 (E) « Mon compte » sur « Voici ton code », la base refuse", jeton, "Réponse illisible (503).")
+        # le rechargement pendant la panne ne ferme pas la session non plus (sinon « Réessayer » perdrait le code)
+        e.pg.reload()
+        attendre(e.pg.get_by_text("Réponse illisible (503)."))
+        e.pg.wait_for_timeout(500)
+        apres_refus(e, "V15 rechargement pendant la panne", jeton, "Réponse illisible (503).")
+        e.pg.unroute(COUPE)
+        e.pg.get_by_role("button", name="Réessayer").click()
+        attendre(e.pg.get_by_text("Voici ton code"))
+        verifier(e.code_visible(), "V15 : la base revenue, « Réessayer » : « Voici ton code » revient, avec le code (rien n'est perdu)")
+        e.fermer()
+
+        # V16 : « Voici ton code » qui s'ouvre de nouveau (de mauvais chiffres), la base refuse (503, réponse JSON)
+        e = Eleve(m, code_cal, "Veilm")
+        e.voici_ton_code()
+        jeton = e.session()["jeton"]
+        e.pg.route(COUPE, refus503(False))
+        e.pg.locator("#chiffres").fill("111" if not e.code.endswith("111") else "222")
+        e.pg.get_by_role("button", name="Je l'ai noté").click()
+        attendre(e.pg.get_by_text("La base a refusé la demande (503)."))
+        e.pg.wait_for_timeout(500)
+        capture(e, "v16-refus-voici-ton-code")
+        apres_refus(e, "V16 (E) « Voici ton code » s'ouvre, la base refuse", jeton, "La base a refusé la demande (503). Réessayer dans un moment.")
+        e.pg.unroute(COUPE)
+        e.fermer()
+
+        # V17 : « Mon compte » ouvert depuis le calendrier (aucun code à l'écran), la base refuse : pas de fenêtre qui dirait
+        # « pas de réseau » (ce serait faux) ; le message de la base, avec « Réessayer » ; la session reste
+        e = Eleve(m, code_cal, "Veiln")
+        jeton = e.session()["jeton"]
+        e.pg.route(COUPE, refus503())
+        e.pg.get_by_role("button", name="Mon code et mon compte").click()
+        attendre(e.pg.get_by_text("Réponse illisible (503)."))
+        e.pg.wait_for_timeout(500)
+        capture(e, "v17-refus-mon-compte")
+        apres_refus(e, "V17 « Mon compte » depuis le calendrier, la base refuse", jeton, "Réponse illisible (503).")
+        e.pg.unroute(COUPE)
+        e.fermer()
+
+        # V18 : la base RÉPOND que la session n'existe plus (fermée ailleurs) à l'ouverture de « Mon compte » sur « Voici ton
+        # code » : comme main, la session est fermée ici aussi, la page repart du début (la page du lien), sans code
+        e = Eleve(m, code_cal, "Veilo")
+        e.voici_ton_code()
+        T.anon("cv_deconnexion", p_jeton=e.session()["jeton"])
+        e.pg.get_by_role("button", name="Mon code et mon compte").click()
+        attendre(e.pg.get_by_role("button", name="Entrer avec mon code du Calendrier"))
+        e.pg.wait_for_timeout(500)
+        verifier(not e.code_visible() and e.session() is None and W.stockage(e.pg) == [None, None]
+                 and e.pg.get_by_role("button", name="Entrer avec mon code du Calendrier").count() == 1,
+                 "V18 : la base dit que la session n'existe plus : fermée ici aussi, la page du lien, sans code (comme main)")
+        e.fermer()
+
+        # V19 : la base MUETTE à l'ouverture d'un code : on n'attend plus sans fin. « Mon compte » depuis le calendrier :
+        # en 10 secondes, la fenêtre sans code (« pas de réseau ») ; « Voici ton code » (mauvais chiffres) : en 10 secondes,
+        # « Pas de réseau pour l'instant », avec « Réessayer » ; la session reste
+        e = Eleve(m, code_cal, "Veilp")
+        e.pg.route(COUPE, lambda r: None)
+        e.pg.get_by_role("button", name="Mon code et mon compte").click()
+        vu = attendre(e.pg.get_by_text("Ton code ne s'affiche pas pour l'instant (pas de réseau)"), 13000)
+        verifier(vu and not e.code_visible() and e.session() is not None,
+                 "V19 « Mon compte », base muette : en 13 s au plus, « Ton code ne s'affiche pas pour l'instant (pas de réseau) », la session reste")
+        e.pg.unroute(COUPE)
+        e.fermer()
+        e = Eleve(m, code_cal, "Veilq")
+        e.voici_ton_code()
+        e.pg.route(COUPE, lambda r: None)
+        e.pg.locator("#chiffres").fill("111" if not e.code.endswith("111") else "222")
+        e.pg.get_by_role("button", name="Je l'ai noté").click()
+        vu = attendre(e.pg.get_by_text("Pas de réseau pour l'instant"), 13000)
+        verifier(vu and not e.code_visible() and e.pg.get_by_role("button", name="Réessayer").count() == 1 and e.session() is not None,
+                 "V19 « Voici ton code », base muette : en 13 s au plus, « Pas de réseau pour l'instant », avec « Réessayer », la session reste")
+        e.pg.unroute(COUPE)
+        e.fermer()
+
+        # V20 : le retour au premier plan. « Mon compte » ouvert, onglet caché 30 s (aucune demande), le compte relié
+        # ailleurs pendant ce temps ; au retour : (a) la base répond : le code part tout de suite (I1) ; (b) la base est
+        # muette : la page ne le voit qu'au tour suivant de la veille, le code part en une trentaine de secondes au plus
+        cacher = ("Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });"
+                  "document.dispatchEvent(new Event('visibilitychange'));")
+        montrer = ("Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'visible'; } });"
+                   "document.dispatchEvent(new Event('visibilitychange'));")
+        for mode in ("a", "b"):
+            e = Eleve(m, code_cal, "Veilr" + mode)
+            e.mon_compte()
+            e.pg.evaluate(cacher)
+            T.anon("commun_entrer", p_code=e.code, p_garde_jours=1)
+            n = e.compter(PERIODE + 10)
+            verifier(n == 0 and e.code_visible(), f"V20 {mode} : onglet caché {PERIODE + 10} s : aucune demande ({n}), le code reste dans la page cachée")
+            if mode == "b":
+                e.pg.route(COUPE, lambda r: None)
+            e.pg.evaluate(montrer)
+            fin, t = None, 0.0
+            while t <= 45:
+                o = e.ou_est_le_code()
+                if not o["app"] and not o["fenetre"]:
+                    fin = t
+                    break
+                e.pg.wait_for_timeout(500)
+                t += 0.5
+            if mode == "a":
+                verifier(fin is not None and fin <= 3 and e.session() is None,
+                         f"V20 a : au retour, la base dit « relié » : le code part tout de suite ({fin} s), la session est abandonnée (I1)")
+            else:
+                verifier(fin is not None and fin >= 9 and fin <= PERIODE + 10 + 3 and e.session() is not None,
+                         f"V20 b : au retour, la base muette : le code ne part pas tout de suite, mais au tour suivant de la veille, en {fin} s (10 au moins, une trentaine au plus), la session reste")
+                e.pg.unroute(COUPE)
+            e.fermer()
 
         # V10 : sans le réglage, la page de main : aucune demande, le code reste
         e = Eleve(msans, code_cal, "Veilh", branche=False)

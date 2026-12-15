@@ -22,11 +22,15 @@
      par sa planque. Pas de planque ouverte, pas de calendrier relié.
    - I2. Le Calendrier n'affiche jamais le code d'un compte que la base dit relié (ce code ouvre la planque) : il la
      consulte juste avant de montrer un code (« Mon compte », « Voici ton code »), même dans une page restée ouverte,
-     puis, tant qu'un code est à l'écran, toutes les 20 secondes environ (onglet au premier plan) et au retour au
-     premier plan. Relié : la session est abandonnée (I1). La base ne le confirme plus (refus, pas de réseau, pas de
-     réponse en 10 secondes) : tous les codes à l'écran (dans la page et dans la fenêtre) sont retirés ensemble, sans
-     fermer la session. Relié ailleurs, un code déjà affiché peut donc rester à l'écran une trentaine de secondes au
-     plus, onglet au premier plan : c'est l'onglet laissé ouvert, dit dans le risque (calendrier/supabase/LISEZMOI.md).
+     puis, tant qu'un code est à l'écran, toutes les 20 secondes environ, onglet au premier plan (onglet caché : aucune
+     demande). Relié : la session est abandonnée (I1). La base ne le confirme plus : tous les codes à l'écran (dans la
+     page et dans la fenêtre) sont retirés ensemble, et la session reste sur l'appareil quand la base ne répond pas
+     (pas de réseau, rien en 10 secondes, erreur du service comme un 503) ; quand la base répond que la session
+     n'existe plus, elle est fermée ici aussi : tout de suite à l'ouverture d'un code, à la demande suivante pendant
+     la veille (« Réessayer »). Au retour au premier plan, la page redemande tout de suite à la base, mais ne réagit
+     qu'à « relié » ; une base qui ne répond plus n'est vue qu'au tour suivant de la veille. Relié ailleurs, un code
+     déjà affiché peut donc rester à l'écran une trentaine de secondes au plus, onglet au premier plan (onglet caché :
+     à compter de son retour) : c'est l'onglet laissé ouvert, dit dans le risque (calendrier/supabase/LISEZMOI.md).
      Sans code à l'écran, la veille s'arrête : aucune demande de plus. Le code d'un ancien compte non relié n'est
      montré qu'à la session qui lui est accordée.
    - I3. L'intention de relier (« Aller à ma planque » depuis « Relier à ma planque ») est consommée au premier retour
@@ -196,29 +200,49 @@
   // pas de code. suite(code, r) reçoit le code à montrer, ou null, et la réponse de la base (rien sans le réglage).
   // T410 : une base injoignable ne confirme pas non plus un code déjà affiché dans la page (« Mon compte » ouvert sur
   // « Voici ton code ») : il est retiré avant que la fenêtre dise « Ton code ne s'affiche pas pour l'instant ».
+  // T419 (Gardien T415, cas E) : trois sortes de réponse, comme la veille.
+  // - la base répond « pas relié » ou « relié » (r.ok) : le code, ou I1 ;
+  // - la base répond que la session n'existe plus (r.ok faux, sans reseau ni panne : « Ta session a expiré… ») : la
+  //   session est fermée ici aussi, et la page repart du début (comme avant) ;
+  // - la base ne répond pas : aucun code, la session reste. Pas de réseau (r.reseau) ou rien en 10 secondes : comme
+  //   T410 (un code de la page laisse la place à « Pas de réseau », avec « Réessayer » ; « Mon compte » dit « pas de
+  //   réseau »). Une erreur du service (r.panne : 503, réponse illisible) : la fenêtre ne s'ouvre pas, un code de la
+  //   page part, et la page montre le message de l'erreur, avec « Réessayer ». Une réponse arrivée après les 10
+  //   secondes ne compte que si elle dit « relié » (I1).
   function avecCodeVerifie(suite) {
     if (!BRANCHE) return suite(codeAffichable(null));
-    var s0 = session;
+    var s0 = session, repondu = false;
+    var minuteur = setTimeout(function () { if (!repondu) { repondu = true; conclure({ ok: false, reseau: true, message: CV.PAS_DE_RESEAU }); } }, ATTENTE_BASE);
     CV.rpc("cv_reprise", { p_jeton: s0.jeton }).then(function (r) {
+      var tard = repondu; repondu = true; clearTimeout(minuteur);
       if (session !== s0) return;
-      if (!r.ok && !r.reseau) { fermer(); fermerSession(); return demarrer(); }
+      if (tard) { if (r.ok) { session.relie = !!r.relie; ecrireSession(); if (!sessionAccordee()) renoncer(); } return; }
+      conclure(r);
+    });
+    function conclure(r) {
+      if (session !== s0) return;
+      if (!r.ok && !r.reseau && !r.panne) { fermer(); fermerSession(); return demarrer(); }
       if (r.ok) { session.relie = !!r.relie; ecrireSession(); }
       if (!sessionAccordee()) return renoncer();
+      if (r.panne) { fermer(); return erreur(r.message); }
       var code = codeAffichable(r);
       if (!r.ok) retirerCode(s0, r);
       suite(code, r);
       veillerCode(s0);
-    });
+    }
   }
   // T402 (la suite laissée le 9/12) : TANT QU'UN CODE EST À L'ÉCRAN, la page redemande à la base, toutes les 20 secondes
-  // environ (onglet au premier plan), si ce compte a été relié ailleurs (I2) :
+  // environ (onglet au premier plan ; onglet caché, le tour passe sans demande), si ce compte a été relié ailleurs (I2) :
   // - relié : la session suit I1 (abandonnée), le code part avec elle ;
   // - pas relié : le code reste ;
-  // - toute autre réponse (refus, réseau, ou rien en 10 secondes) : la base ne confirme plus, TOUS les codes à l'écran
-  //   sont retirés ensemble (T410), sans fermer la session : un code dans la page (« Voici ton code ») laisse la place
-  //   au message, avec « Réessayer », et la fenêtre ouverte par-dessus se ferme ; un code dans la fenêtre seulement
-  //   (« Mon compte ») : elle se redessine sans code (« pas de réseau ») ou se ferme (refus de la base). Le geste
-  //   suivant redemande à la base.
+  // - toute autre réponse (la session n'existe plus, erreur du service, pas de réseau, ou rien en 10 secondes) : la
+  //   base ne confirme plus, TOUS les codes à l'écran sont retirés ensemble (T410), sans fermer la session : un code
+  //   dans la page (« Voici ton code ») laisse la place au message, avec « Réessayer », et la fenêtre ouverte
+  //   par-dessus se ferme ; un code dans la fenêtre seulement (« Mon compte ») : elle se redessine sans code (pas de
+  //   réseau, rien en 10 secondes : « pas de réseau ») ou se ferme (toute réponse de refus). Le geste suivant
+  //   redemande à la base.
+  // T419 : au retour au premier plan, reverifier() demande tout de suite à la base, mais ne réagit qu'à « relié » ; une
+  // base qui ne répond plus n'est vue qu'au tour suivant de la veille (dans 20 secondes au plus, puis 10 d'attente).
   // T410 : la veille ne tourne que si un code est vraiment à l'écran (une case .grand-code non vide, dans la page sur
   // l'écran « Voici ton code », ou dans la fenêtre) : afficher() et fermer() l'arrêtent dès qu'il n'y en a plus, et
   // avecCodeVerifie() la relance après avoir montré un code. Sans le réglage, aucune.
@@ -353,7 +377,8 @@
   // Après le dessin, seules quatre mises à jour partielles écrivent encore dans la page : la jauge (lancerDirect),
   // l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? » (relierOui) et le jeu (CV.jouer, dans
   // #jeu) ; une réponse de la base n'y est dessinée que pour la session qui l'a demandée (session === s0).
-  // scripts/tests/test_calendrier_structure.py vérifie que rien d'autre n'écrit dans la page, et ces gardes.
+  // scripts/tests/test_calendrier_structure.py vérifie, en lisant le texte, que rien d'autre n'écrit dans la page (le
+  // contenu, la valeur d'un champ, un attribut, une classe ou un style, écrits par leur nom), et ces gardes.
   // Un écran qui tourne (le jeu ; demain, la marche de la carte) se déclare dans actif ({ vue, arreter }) après s'être
   // dessiné : afficher() l'arrête dès que la page est redessinée, même pour le même écran (la carte redessinée ne doit
   // pas laisser tourner l'ancienne). o.telQuel : ni focus ni défilement (le jeu les règle lui-même).
@@ -395,7 +420,9 @@
       attendre("Je retrouve ton calendrier…");
       return envoyer().then(function () { return CV.rpc("cv_reprise", { p_jeton: session.jeton }); }).then(function (r) {
         if (!r.ok) {
-          if (r.reseau) return erreur(r.message);
+          // T419 : avec le réglage, une erreur du service (503…) ne ferme pas non plus la session ici : « Réessayer »
+          // après « Voici ton code » ne doit pas perdre un code pas encore noté ; seule la base dit qu'elle n'existe plus
+          if (r.reseau || (BRANCHE && r.panne)) return erreur(r.message);
           fermerSession(); return demarrer();
         }
         if (BRANCHE) { session.relie = !!r.relie; if (!session.garder) session.onglet = true; ecrireSession(); }
