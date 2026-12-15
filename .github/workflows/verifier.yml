@@ -160,6 +160,15 @@ jobs:
         timeout-minutes: 5
         run: python3 -I -B scripts/tests/test_calendrier_exercices.py
 
+      # T402 (accord du Gardien T407, 15/12/2026) : la page élève, sans base ni navigateur : les décisions
+      # du portier (calendrier/eleve-portier.js) sur toutes les combinaisons, et la structure de
+      # calendrier/eleve.js (les deux portes, les mises à jour partielles gardées, les chemins d'un code).
+      - name: Tests du portier et de la structure de la page élève
+        timeout-minutes: 2
+        run: |
+          node scripts/tests/test_calendrier_portier.js
+          python3 -I -B scripts/tests/test_calendrier_structure.py
+
       # Le moteur des 12 mini-jeux, joué dans Chromium avec les deux gabarits d'exemple : une erreur,
       # puis la bonne réponse, au doigt et au clavier, à 320 px en clair et en obscur, sans aucune
       # requête hors de la machine. Playwright à version fixée, dans un environnement à part.

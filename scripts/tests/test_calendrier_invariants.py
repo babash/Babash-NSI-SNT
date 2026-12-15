@@ -21,7 +21,9 @@ comparé à ce qu'elle montre :
   avant de montrer un code (un code déjà affiché reste jusqu'au retour au premier plan ou au geste suivant) ;
 - I3 : l'intention est consommée au premier retour ;
 - I4 : rien d'une session non accordée n'est dessiné (ni calendrier, ni pseudo, ni code), la question a un fond neutre ;
-- I5 : sans « C'est mon téléphone », une session ne passe pas dans un autre onglet.
+- I5 : sans « C'est mon téléphone », une session ne passe pas dans un autre onglet ; et, nommé à part (T410), une
+  session ouverte par la page (code tapé, entrée par la planque) vit dans l'onglet sans « C'est mon téléphone », dans le
+  navigateur avec.
 Code de retour : 0 si tout passe, 1 sinon.
 """
 import argparse
@@ -102,6 +104,57 @@ def entrer_code(pg, code_cal, code):
     pg.locator(".grille").first.wait_for(timeout=15000)
 
 
+def lire_session(pg):
+    """La session du Calendrier telle que la page l'a écrite : (dans l'onglet, dans le navigateur), textes JSON ou None."""
+    return pg.evaluate("[sessionStorage.getItem('cv:session'), localStorage.getItem('cv:session')]")
+
+
+def i5_entree(m, code_cal):
+    """I5 à l'entrée (T410, suite du Gardien T407) : une session que la page ouvre elle-même (un code tapé, l'entrée par
+    la planque) vit dans l'onglet seulement sans « C'est mon téléphone », un jour au plus ; avec, dans le navigateur,
+    30 jours au plus ; un autre onglet du même navigateur ne la voit que dans ce second cas."""
+    UN_JOUR = 86400000
+    for chemin in ("code", "planque"):
+        for garder in (False, True):
+            T.sql("delete from commun.essais;")
+            ctx = m.contexte(390)
+            if chemin == "code":
+                r = T.anon("cv_inscription", p_code_calendrier=code_cal, p_pseudo="Sami" + ("nav" if garder else "ong"))
+                pg = m.page(ctx, "calendrier/?c=" + code_cal)
+                pg.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
+                pg.locator("#code").fill(r["code_affiche"])
+                if garder:
+                    pg.locator("#garder2").check()
+                pg.get_by_role("button", name="Entrer").click()
+                pseudo = "Sami" + ("nav" if garder else "ong")
+            else:
+                A = T.anon("commun_creer", p_pseudo="Maoulida" + ("nav" if garder else "ong"), p_garde_jours=30 if garder else 1)
+                pg = m.page(ctx, "eleve/")
+                pg.evaluate("([j, g]) => (g ? localStorage : sessionStorage).setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'x', appareil: g }))",
+                            [A["jeton"], garder])
+                pg.goto(W.SITE + "calendrier/?c=" + code_cal)
+                pg.get_by_role("button", name="Oui, c'est moi").click()
+                pseudo = A["fiche"]["pseudo"]
+            pg.locator(".grille").first.wait_for(timeout=15000)
+            onglet, navigateur = lire_session(pg)
+            s = json.loads(onglet or navigateur or "null") or {}
+            reste = (s.get("expire") or 0) - pg.evaluate("Date.now()")
+            if garder:
+                ok = onglet is None and navigateur is not None and s.get("garder") is True and 29 * UN_JOUR < reste <= 30 * UN_JOUR
+            else:
+                ok = onglet is not None and navigateur is None and s.get("onglet") is True and 0 < reste <= UN_JOUR
+            quoi = "un code tapé" if chemin == "code" else "l'entrée par la planque"
+            ou = "dans le navigateur, 30 jours au plus" if garder else "dans l'onglet seulement, un jour au plus"
+            verifier(ok, f"I5 à l'entrée : {quoi} {'avec' if garder else 'sans'} « C'est mon téléphone » : la session vit {ou} "
+                         f"(onglet : {onglet is not None}, navigateur : {navigateur is not None}, reste : {round(reste / UN_JOUR, 2)} j)")
+            pg2 = m.page(ctx, "calendrier/?c=" + code_cal)
+            pg2.wait_for_timeout(1800)
+            vu = pg2.locator("#app .grille").count() > 0 and pseudo in pg2.locator("#app").inner_text()
+            verifier(vu == garder, f"I5 à l'entrée : {quoi} : un autre onglet {'retrouve' if garder else 'ne voit pas'} la session "
+                                   f"({'avec' if garder else 'sans'} « C'est mon téléphone »)")
+            ctx.close()
+
+
 def dynamiques(m, code_cal, cap):
     """Les états qui changent pendant que la page est ouverte (cinquième tour du Gardien : chemins A et A')."""
     jour = T.sql("select vacances.jour();")
@@ -114,7 +167,8 @@ def dynamiques(m, code_cal, cap):
         ctx = m.contexte(390)
         pt = m.page(ctx, "calendrier/")
         entrer_code(pt, code_cal, r["code_affiche"])
-        jeton_page = json.loads(pt.evaluate("sessionStorage.getItem('cv:session')"))["jeton"]
+        # (lue dans l'onglet ou dans le navigateur : une I5 cassée est dite par i5_entree(), sans arrêter l'essai ici)
+        jeton_page = json.loads([x for x in lire_session(pt) if x][0])["jeton"]
         pu = m.page(ctx, "eleve/")
         e = T.anon("commun_entrer", p_code=r["code_affiche"], p_garde_jours=1)
         verifier(e.get("ok"), f"A ({declencheur}) : préparation : le code tapé à l'entrée de la planque la crée, reliée")
@@ -340,6 +394,7 @@ def main():
             verifier(W.stockage(pg) == [None, None] and not pg.locator("#app .grille").count(),
                      f"I1 : un code relié tapé dans le Calendrier ({'avec' if garder else 'sans'} « C'est mon téléphone ») n'ouvre pas de session : « entre par ta planque, avec le code de ta planque ou avec ce code »")
             ctx.close()
+        i5_entree(m, code_cal)
         dynamiques(m, code_cal, a.captures)
         nav.close()
         verifier(not m.erreurs, f"aucune erreur JavaScript ({m.erreurs[:3]})")
