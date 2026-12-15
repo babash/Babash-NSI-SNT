@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="nsi1-golden-sac" data-td-version="2" data-pages-cible="2" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="nsi1-golden-sac" data-td-version="3" data-pages-cible="2" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -53,7 +53,7 @@
   <p><b>Objectif de la mission :</b> <i>infiltration réussie. Tu es dans la salle des coffres. Ton sac à dos de transport est limité à <b>10 kg</b>. Tu dois choisir les objets les plus chers pour maximiser ton butin avant que la police n'encercle le bâtiment. Bonne chance, agent·e.</i></p>
 
   <div class="td-encadre" data-genre="retenir">
-    <p><b>Dictionnaire de listes</b> : <code>dico[cle]</code> renvoie la liste entière. Pour un élément précis de cette liste, on ajoute un deuxième crochet : <code>dico[cle][0]</code> pour le poids, <code>dico[cle][1]</code> pour le prix. Une clé mal écrite (casse comprise) donne <code>KeyError</code>.</p>
+    <p><b>Dictionnaire de listes</b> : <code>dico[cle]</code> renvoie la liste entière. Pour un élément précis de cette liste, on ajoute un deuxième crochet : <code>dico[cle][0]</code> pour le poids, <code>dico[cle][1]</code> pour le prix. Lire une clé absente donne <code>KeyError</code> ; affecter <code>dico[cle] = valeur</code> avec une clé absente ajoute la paire.</p>
     <p><b>Glouton</b> : à chaque étape, on prend le meilleur objet qui rentre encore (le plus cher, ou le plus léger…), sans jamais revenir en arrière : si un objet est trop lourd, on passe définitivement au suivant dans la liste des priorités.</p>
   </div>
 
@@ -96,9 +96,19 @@ musee = {
   </section>
 
   <div class="td-encadre" data-genre="exemple" data-avec-suivant>
-    <p>Au marché, un panier : <code>panier = {"Mangues": [3, 6]}</code> (poids en kg, prix en euros).</p>
-    <p><code>panier["Ananas"] = [2, 5]</code> ajoute une paire : <code>panier</code> vaut <code>{'Mangues': [3, 6], 'Ananas': [2, 5]}</code>.</p>
-    <p><code>panier["Mangues"][1] = 7</code> ne change que le prix : <code>panier["Mangues"]</code> vaut <code>[3, 7]</code>.</p>
+    <div class="td-cote-a-cote" data-proportions="1/2">
+      <div class="td-col" data-largeur-papier="contenu">
+    <pre class="td-code">
+panier = {"Mangues": [3, 6]}
+panier["Ananas"] = [2, 5]
+panier["Mangues"][1] = 7
+print(panier)</pre>
+    <pre class="td-console"><span class="td-l">{'Mangues': [3, 7], 'Ananas': [2, 5]}</span></pre>
+      </div>
+      <div class="td-col">
+    <p>Au marché : <code>[poids en kg, prix en €]</code>.<br>Ligne 2 : clé absente, la paire est ajoutée.<br>Ligne 3 : seul le prix change (indice 1).</p>
+      </div>
+    </div>
   </div>
 
   <section class="td-q" data-type="courte" id="q3" data-comparer="code" data-reponse="musee[&quot;Pièce rare&quot;] = [1, 10]|musee[&quot;Piece rare&quot;] = [1, 10]|musee[&quot;pièce rare&quot;] = [1, 10]|musee[&quot;piece rare&quot;] = [1, 10]">
@@ -140,16 +150,16 @@ KeyError: 'vase ming'</pre>
     <p class="td-consigne">Écris l'instruction qui passe le prix du <code>"Vase Ming"</code> à <code>60</code> k€.</p>
     <p class="td-retour" data-si="musee[&quot;Vase Ming&quot;] = 60">Cette instruction remplace toute la liste <code>[2, 50]</code> par 60 : le poids est perdu. On ne change que l'élément d'indice 1.</p>
     <p class="td-retour" data-si="musee[&quot;Vase Ming&quot;][0] = 60">L'indice 0 est le poids. Le prix est à l'indice 1.</p>
-    <p class="td-aide">Dans la liste <code>[2, 50]</code> du Vase, à quel indice est le prix ? Désigne-le avec un deuxième crochet, puis affecte-lui la nouvelle valeur.</p>
+    <p class="td-aide">Dans la liste <code>[2, 50]</code> du Vase, à quel indice est le prix ? Comment désigner cet élément seul ?</p>
     <div class="td-correction"><pre class="td-code">
 musee["Vase Ming"][1] = 60</pre><p>La liste du Vase devient <code>[2, 60]</code>.</p></div>
   </section>
 
-  <h2 class="td-partie">2. Analyse des contraintes</h2>
-  <p>Ton sac est limité à <b>10 kg</b>. On repart du dictionnaire <code>musee</code> de départ (sans les changements de la partie 1).</p>
+  <h2 class="td-partie">2. Analyse des contraintes : un sac de 10 kg</h2>
+  <div class="td-table"><table data-pleine-largeur><tr><th scope="row">Objet (au départ)</th><th>Statue d'or</th><th>Tableau de maître</th><th>Vase Ming</th><th>Armure de samouraï</th><th>Diadème</th></tr><tr><th scope="row">Poids (kg)</th><td>15</td><td>5</td><td>2</td><td>25</td><td>1</td></tr><tr><th scope="row">Prix (k€)</th><td>200</td><td>150</td><td>50</td><td>100</td><td>40</td></tr></table></div>
 
   <div class="td-colonnes" data-colonnes="2" data-sens="lignes">
-  <section class="td-q" data-type="courte" id="q6" data-reponse="48|48 kg" data-etiquette="Poids total (kg) :">
+  <section class="td-q" data-type="courte" id="q6" data-reponse="48|48 kg" data-unite="kg" data-etiquette="Poids total (kg) :">
     <p class="td-consigne">Quel est le poids total de tous les objets du musée ?</p>
     <p class="td-aide">Additionne le premier nombre de chaque liste.</p>
     <div class="td-correction"><p>15 + 5 + 2 + 25 + 1 = <b>48</b> kg.</p></div>
@@ -164,14 +174,14 @@ musee["Vase Ming"][1] = 60</pre><p>La liste du Vase devient <code>[2, 60]</code>
     <div class="td-correction"><p><b>Non</b> : 48 kg, c'est presque 5 fois la limite de 10 kg. Il faut choisir.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q8" data-reponse="7|7 kg" data-etiquette="Poids utilisé (kg) :">
-    <p class="td-consigne">Si tu prends le Tableau et le Vase, quel poids utilises-tu ?</p>
+  <section class="td-q" data-type="courte" id="q8" data-reponse="7|7 kg" data-unite="kg" data-etiquette="Poids utilisé (kg) :">
+    <p class="td-consigne" data-consigne-papier="Quel poids prennent le Tableau et le Vase ensemble ?">Si tu prends le Tableau et le Vase, quel poids utilises-tu ?</p>
     <p class="td-aide">Le Tableau pèse 5 kg, le Vase 2 kg.</p>
     <div class="td-correction"><p>5 + 2 = <b>7</b> kg.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q9" data-reponse="240|240 k€|240 000 €" data-etiquette="Valeur (k€) :">
-    <p class="td-consigne">Quelle est la valeur (en k€) de la combinaison Tableau + Vase + Diadème ?</p>
+  <section class="td-q" data-type="courte" id="q9" data-reponse="240|240 k€|240 000 €|240000 €" data-unite="k€" data-etiquette="Valeur (k€) :">
+    <p class="td-consigne" data-consigne-papier="Quelle est la valeur (en k€) de Tableau + Vase + Diadème ?">Quelle est la valeur (en k€) de la combinaison Tableau + Vase + Diadème ?</p>
     <p class="td-retour" data-si="8|8 kg">8 kg, c'est le poids. On demande la valeur : additionne les prix.</p>
     <p class="td-aide">Le prix est le deuxième nombre de chaque liste.</p>
     <div class="td-correction"><p>150 + 50 + 40 = <b>240</b> k€ (pour 8 kg).</p></div>
@@ -193,7 +203,7 @@ musee["Vase Ming"][1] = 60</pre><p>La liste du Vase devient <code>[2, 60]</code>
   </section>
 
   <section class="td-q" data-type="qcu" id="q11">
-    <p class="td-consigne">Si tu devais choisir <b>un seul</b> objet pour avoir le plus d'argent, lequel serait-ce ?</p>
+    <p class="td-consigne" data-consigne-papier="Avec un seul objet dans le sac, lequel rapporte le plus ?">Si tu ne mets qu'un seul objet dans le sac, lequel rapporte le plus ?</p>
     <ul class="td-options">
       <li data-retour="C'est le plus cher, mais il ne rentre pas dans le sac (15 kg).">La Statue d'or</li>
       <li data-juste>Le Tableau de maître</li>
@@ -206,8 +216,8 @@ musee["Vase Ming"][1] = 60</pre><p>La liste du Vase devient <code>[2, 60]</code>
   </div>
 
   <h2 class="td-partie">3. Simulation des stratégies gloutonnes</h2>
-  <p data-support="papier">Complète les deux tableaux. Un objet trop lourd : on écrit « NON (trop lourd) » et on ne le prend pas.</p>
-  <p data-support="ecran">Complète les deux tableaux, écrits ici comme des listes Python : chaque ligne est une étape <code>(objet examiné, prix, poids utilisé, place restante)</code>. Un objet trop lourd a le prix <code>None</code> : on ne le prend pas.</p>
+  <p data-support="papier">Compléter les deux tableaux pour comparer les résultats des stratégies. Un objet trop lourd n'est pas pris.</p>
+  <p data-support="ecran">Complète les deux tableaux pour comparer les résultats des stratégies. Ils sont écrits ici comme des listes Python : chaque ligne est une étape <code>(objet examiné, prix, poids utilisé, place restante)</code>. Un objet trop lourd a le prix <code>None</code> : on ne le prend pas.</p>
 
   <section class="td-q" data-type="trous" id="q12" data-support="ecran" data-tolerer="casse">
     <p class="td-consigne"><b>Stratégie A : « priorité à la valeur »</b> (le plus cher d'abord).</p>
@@ -231,8 +241,8 @@ strategie_A = [
   </section>
 
   <section class="td-q" data-type="libre" id="q12-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne"><b>Stratégie A : « priorité à la valeur »</b> (le plus cher d'abord). Complète le tableau.</p>
-    <div class="td-table"><table data-pleine-largeur><thead><tr><th>Étape</th><th>Objet choisi</th><th>Prix (k€)</th><th>Poids utilisé</th><th>Place restante</th></tr></thead><tbody><tr><td>1</td><td>Statue d'or</td><td>NON (trop lourde)</td><td>0 kg</td><td>10 kg</td></tr><tr><td>2</td><td>Tableau de maître</td><td>150</td><td>5 kg</td><td>5 kg</td></tr><tr><td>3</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>4</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>5</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr></tbody></table></div>
+    <p class="td-consigne"><b>Stratégie A : « priorité à la valeur »</b> (le plus cher d'abord). Compléter le tableau.</p>
+    <div class="td-table"><table data-pleine-largeur><thead><tr><th>Étape</th><th>Objet examiné</th><th>Prix (k€)</th><th>Poids utilisé</th><th>Place restante</th></tr></thead><tbody><tr><td>1</td><td>Statue d'or</td><td>NON (trop lourde)</td><td>0 kg</td><td>10 kg</td></tr><tr><td>2</td><td>Tableau de maître</td><td>150</td><td>5 kg</td><td>5 kg</td></tr><tr><td>3</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>4</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>5</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr></tbody></table></div>
     <p class="td-consigne">Butin total :</p>
   </section>
 
@@ -260,17 +270,17 @@ strategie_B = [
   </section>
 
   <section class="td-q" data-type="libre" id="q13-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne"><b>Stratégie B : « priorité à la légèreté »</b> (le plus léger d'abord). Complète le tableau.</p>
-    <div class="td-table"><table data-pleine-largeur><thead><tr><th>Étape</th><th>Objet choisi</th><th>Prix (k€)</th><th>Poids utilisé</th><th>Place restante</th></tr></thead><tbody><tr><td>1</td><td>Diadème</td><td>40</td><td>1 kg</td><td>9 kg</td></tr><tr><td>2</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>3</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>4</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>5</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr></tbody></table></div>
+    <p class="td-consigne"><b>Stratégie B : « priorité à la légèreté »</b> (le plus léger d'abord). Compléter le tableau.</p>
+    <div class="td-table"><table data-pleine-largeur><thead><tr><th>Étape</th><th>Objet examiné</th><th>Prix (k€)</th><th>Poids utilisé</th><th>Place restante</th></tr></thead><tbody><tr><td>1</td><td>Diadème</td><td>40</td><td>1 kg</td><td>9 kg</td></tr><tr><td>2</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>3</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>4</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr><tr><td>5</td><td>&#160;</td><td>&#160;</td><td>&#160;</td><td>&#160;</td></tr></tbody></table></div>
     <p class="td-consigne">Butin total :</p>
   </section>
 
   <section class="td-q" data-type="qcu" id="q14" data-ordre="fixe">
-    <p class="td-consigne">Quelle solution est la meilleure ?</p>
+    <p class="td-consigne">Quelle stratégie, A ou B, est la meilleure ?</p>
     <ul class="td-options">
-      <li data-retour="Additionne les prix des objets pris par chaque stratégie : compare les deux totaux.">La stratégie A : elle rapporte plus que la B.</li>
-      <li data-retour="Additionne les prix des objets pris par chaque stratégie : compare les deux totaux.">La stratégie B : elle rapporte plus que la A.</li>
-      <li data-juste>Aucune : elles rapportent autant l'une que l'autre.</li>
+      <li data-retour="Additionne les prix des objets pris par chaque stratégie : compare les deux totaux.">A rapporte plus que B.</li>
+      <li data-retour="Additionne les prix des objets pris par chaque stratégie : compare les deux totaux.">B rapporte plus que A.</li>
+      <li data-juste>Elles rapportent autant.</li>
     </ul>
     <p class="td-aide">Les deux stratégies prennent-elles les mêmes objets ?</p>
     <div class="td-correction"><p>Les deux prennent le Tableau, le Vase et le Diadème, dans un ordre différent : <b>240 k€</b> chacune. Ce n'est pas toujours le cas : avec d'autres objets, les deux stratégies peuvent donner des butins différents.</p></div>
