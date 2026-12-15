@@ -595,7 +595,8 @@
     CV.langage = langage || "python";
     return CV.tablesSql(tables) + ex.niveaux.map(function (nv, i) {
       return '<section class="carte"><h2>' + CV.etoiles(i + 1, 3) + " " + NOMS_NIVEAUX[i] + "</h2>" + nv.items.map(function (q) {
-        return '<div class="corrige-item">' + (q.arbre ? CV.arbre(q.arbre) : "") + corrigeItem(ex.type, q, ex) + "</div>";
+        // T414 : dans le corrigé, l'arbre prend toute la largeur de la carte (sa marge intérieure comprise), comme dans le jeu
+        return '<div class="corrige-item">' + (q.arbre ? '<div class="arbre-corrige">' + CV.arbre(q.arbre) + "</div>" : "") + corrigeItem(ex.type, q, ex) + "</div>";
       }).join("") + "</section>";
     }).join("");
   };

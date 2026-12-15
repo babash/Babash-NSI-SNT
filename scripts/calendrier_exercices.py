@@ -301,9 +301,21 @@ def etiquettes(a):
         yield from etiquettes(a.get("d"))
 
 
+def sans_numero_de_ligne(message):
+    """Le message d'erreur sans ses numéros de ligne (« on line 7 », « (detected at line 3) », « line 7 ») :
+    deux messages égaux ainsi ne diffèrent que par le numéro."""
+    return re.sub(r"\bline \d+", "line ?", message)
+
+
 def norm_reponse(v):
     """La même normalisation que la page (CV.normReponse, jeux.js) : espaces autour des séparateurs, guillemets,
-    virgule finale d'une liste ou d'un dictionnaire ; jamais la casse ni le texte d'une chaîne."""
+    virgule finale d'une liste ou d'un dictionnaire ; jamais la casse ni le texte d'une chaîne.
+
+    Seul écart connu avec la page (T412, 60 063 chaînes essayées) : trois espaces exotiques, que `\\s` et la coupe
+    des bords ne traitent pas de la même façon en Python et en JavaScript. Écrits ici par leur code :
+    0xFEFF (espace insécable de largeur nulle) est un espace pour JavaScript, pas pour Python ;
+    0x1C (séparateur de fichier) et 0x85 (ligne suivante) en sont pour Python, pas pour JavaScript.
+    Sans effet pratique : au pire, une clé de « retours_par_reponse » refusée à tort, ou un retour jamais montré."""
     t, out, prof, i = re.sub(r"\s+", " ", str(v).strip()), "", 0, 0
     def colle(c):
         return c != "" and (c in ",[](){}" or (c == ":" and prof > 0))
@@ -541,6 +553,10 @@ def fond(chap, ex, ou, rp):
                         rp.erreur(o2, f"le programme fautif s'arrête sur une erreur : écrire \"message\": {err!r}")
                     elif m.split(":")[0] != err.split(":")[0]:
                         rp.erreur(o2, f"« message » annonce {m!r}, le programme donne {err!r}")
+                    elif m != err and sans_numero_de_ligne(m) == sans_numero_de_ligne(err):
+                        # T414 : seul le numéro de ligne diffère ; c'est celui de l'écran (préambule + code), jamais une version
+                        rp.erreur(o2, f"« message » cite un autre numéro de ligne que le programme réel ({err!r}) : "
+                                      "le message vient de l'exécution de préambule + code, et son numéro est celui affiché à l'écran")
                     elif m != err:
                         rp.avert(o2, f"« message » diffère un peu du message réel ({err!r}) : version de Python ou de SQLite ?")
                 elif "affiche_fautif" not in it:

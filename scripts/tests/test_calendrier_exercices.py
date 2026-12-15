@@ -312,6 +312,26 @@ class Preambule(unittest.TestCase):
         self.assertTrue(any("12 nœuds" in x for x in erreurs(d)))
         self.assertEqual([ce.police_320(court(k)) for k in (7, 8, 9, 10, 11)], [12, 12, 12, 10.8, 9.8])
 
+    def test_numero_de_ligne_du_message(self):
+        # T414 : le message cite le numéro de l'écran (préambule de 5 lignes + code) ; calculé sur le code seul, il est faux
+        d = banque_preambule(["erreur"])
+        for niv in d["exercices"][0]["niveaux"]:
+            niv["items"][0].update({
+                "but": "Afficher 0, puis 1.", "lignes": ["a = Noeud(0)", "for k in range(2):", "print(k)"], "ligne": 2,
+                "corrections": ["    print(k)", "    print(a.valeur)", "    print(k + 1)"], "bonne": 0, "affiche": "0\n1",
+                "message": "IndentationError: expected an indented block after 'for' statement on line 7"})
+        self.assertEqual(erreurs(d), [])  # à l'endroit : le `for` est la ligne 7 de l'écran
+        self.assertFalse(any("diffère un peu" in x for x in avertissements(d)))
+        d["exercices"][0]["niveaux"][1]["items"][0]["message"] = "IndentationError: expected an indented block after 'for' statement on line 2"
+        e = erreurs(d)  # à l'envers : « on line 2 » compte sans le préambule
+        self.assertEqual(len(e), 1)
+        self.assertIn("niveau 2", e[0])
+        self.assertIn("autre numéro de ligne", e[0])
+        self.assertEqual(ce.sans_numero_de_ligne("SyntaxError: unterminated string literal (detected at line 3)"),
+                         ce.sans_numero_de_ligne("SyntaxError: unterminated string literal (detected at line 8)"))
+        self.assertNotEqual(ce.sans_numero_de_ligne("IndexError: list index out of range"),
+                            ce.sans_numero_de_ligne("IndexError: tuple index out of range"))
+
     def test_sql_sans_preambule(self):
         d = banque_preambule(["sortie"])
         d["theme"]["langage"] = "sql"

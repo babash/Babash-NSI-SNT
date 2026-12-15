@@ -345,6 +345,10 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 .arbre line { stroke: var(--td-encre); stroke-width: 1.5; }
 .arbre circle { fill: var(--panel); stroke: var(--td-encre); stroke-width: 1.6; }
 .arbre text { fill: var(--td-encre); font: 700 12px var(--td-mono); text-anchor: middle; }
+/* T414 : dans le corrigé, l'arbre s'étend sur la marge intérieure de la carte (14 px, voir .carte), en gardant
+   4 px avant le bord pour que les cercles ne le touchent pas : 278 px utiles à 320 px au lieu de 258 (288 dans le
+   jeu) ; son dessin et sa taille maximale ne changent pas. */
+.arbre-corrige { margin: 0 -10px; }
 
 /* ── Fin d'une partie et corrigé ── */
 .bravo { text-align: center; padding: 14px; }
