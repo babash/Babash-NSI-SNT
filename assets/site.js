@@ -32,6 +32,7 @@
   var depotSite = null; // celui de reglages.js, vérifié ; null s'il manque ou s'il est mal écrit
   var rubriques = {};
   var nbRessources = null; // les ressources de la bibliothèque vues de l'extérieur (repère du bandeau de l'accueil)
+  var donneesBibliotheque = null; // T171 : bibliotheque.json, pour la rangée des notions clés des pages de niveau
   var erreurs = [];
 
   /* ── Erreurs dans les listes : on les affiche sur la page ─────── */
@@ -185,6 +186,7 @@
       var refs = b.referentiels || {};
       var r2 = rubriquesDeVitrine({ vitrine: b.vitrine, ressources: b.ressources, programmes: refs.programmes, valeurs: refs.valeurs });
       nbRessources = liste(b.ressources).length;
+      donneesBibliotheque = b;
       rubriques = r2.rubriques;
       reglagesSite.rubriques = r2.ordre;
       if (ici && !rubriques[ici]) {
@@ -269,7 +271,7 @@
      usages (en autonomie, éditeur de code…) restent dans la fiche et dans les filtres de la bibliothèque. */
   var ETIQUETTES = [
     ['usages', 'en-ligne', 'En ligne'], ['usages', 'a-imprimer', 'À imprimer'], ['usages', 'debranche', 'Débranché'],
-    ['usages', 'compte-ent', 'Connexion ENT'], ['types', 'cours', 'Cours'], ['types', 'jeu', 'Jeu'],
+    ['usages', 'compte-ent', 'Connexion ENT'], ['types', 'cours', 'Cours'], ['types', 'quizz', 'Quizz'], ['types', 'jeu', 'Jeu'],
     ['langages', 'python', 'Python'], ['langages', 'sql', 'SQL'], ['formats', 'notebook', 'Notebook'],
     ['usages', 'sans-installation', 'Rien à installer'],
     ['usages', 'pour-aller-plus-loin', 'Pour aller plus loin'], ['usages', 'a-adapter', 'À adapter']
@@ -277,7 +279,8 @@
   /* Décision de l'enseignant du 18/11 (T85) : « Cours » (type), « Notebook » et « Rien à installer » (usage
      « sans-installation ») s'ajoutent. « Notebook » : un des documents montrés a le format « notebook »
      (déduit à la construction de la bibliothèque) ; une activité Capytale dont le document principal est
-     la page de lecture reste un notebook. */
+     la page de lecture reste un notebook. Décision de l'enseignant du 14/12 (T404) : « Quizz » (type) s'affiche
+     sous chaque ressource qui le porte (un cours-quizz a donc « Cours » et « Quizz », en plus de son cadre). */
   function valeursEtiquette(f, champ, formats) {
     if (champ === 'formats') {
       // une fiche modifiée dans l'admin (aperçu) n'a pas encore son format : il se déduit comme à la construction
@@ -1116,6 +1119,18 @@
     ]);
   }
 
+  /* T171 (prototype) : la rangée des notions clés du niveau ; chaque pastille ouvre la page de la notion
+     dans la bibliothèque, où toutes ses ressources sont rangées par étape (assets/notions-cles.js) */
+  function rangeeNotionsCles(rub) {
+    var b = donneesBibliotheque;
+    if (!window.NotionsCles || !b || !b.referentiels || !b.referentiels.notions_cles) return null;
+    var cles = window.NotionsCles.preparer(b);
+    var L = cles.listeDeRubrique(rub.id);
+    if (!L) return null;
+    return el('div', { class: 'intro nc-intro' }, cles.rangee({ el: el, liste: L, active: '',
+      lien: function (k) { return urlBibliotheque('?cle=' + encodeURIComponent(k.cle)); } }));
+  }
+
   function pageRubrique(racine, rub) {
     document.title = rub.nom + ' – ' + titreSite();
     racine.appendChild(barreHaut(rub));
@@ -1140,6 +1155,8 @@
 
     var alerte = blocAlertes([rub.id + '/ressources.js', 'reglages.js', BIBLIOTHEQUE]);
     if (alerte) page.appendChild(alerte);
+    var rangee = rangeeNotionsCles(rub);
+    if (rangee) page.appendChild(rangee);
     if (apercu()) page.insertBefore(bandeauApercu(), page.firstChild);
 
     var corps = el('div', { class: 'rub-corps' });

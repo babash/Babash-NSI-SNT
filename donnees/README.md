@@ -13,6 +13,7 @@ donnees/
   referentiels/
     programmes.json           l'arbre des textes officiels : SNT 2019, NSI 1re et Tle 2019, missions du PP
     notions.json              le thésaurus des notions : boucle, dichotomie, routage… (modèle SKOS)
+    notions-cles.json         la liste courte des notions du bac par niveau (pastilles), devant le thésaurus
     valeurs.json              les listes de valeurs : types, usages, origines, rôles, langages…
     competences-pix.json      les 16 compétences numériques évaluées par Pix (champ facultatif en SNT)
   schema/                     la description exacte du format (JSON Schema)
@@ -108,6 +109,21 @@ ressource évalue se lit à son type pédagogique (évaluation, QCM Pronote, qui
 ressources pédagogiques : `teaches` et `assesses` réunies, puis `competencyRequired` ; un export vers d'autres
 plateformes restera possible. Les `mots_cles` libres restent.
 
+**Les notions clés** (`notions-cles.json`, T171 puis T325 et T404 ; principe validé par l'enseignant le 1/12/2026,
+liste validée mot pour mot le 14/12/2026) mettent en avant, par niveau, une liste courte : en terminale, les notions des sujets du bac
+(POO, Dictionnaires, Piles et files, Arbres, ABR, Graphes, SQL, Processus, Routage…) ; en première, les notions
+du programme ; en seconde, les thèmes de SNT. Chaque notion clé réunit des notions du thésaurus, avec toutes
+leurs notions plus étroites (« Arbres » réunit donc arbres et ABR) ; une ressource en relève si l'une de ses
+notions **travaillées** y entre et si elle a le niveau de la liste (en seconde, son programme suffit). Rien n'est
+écrit dans les fiches : tout se calcule. Les notions rares sont marquées `"repli": true` (repliées sous la
+rangée). `"annales"` nomme le ou les chapitres de `annales/notions-par-exercice.json` dont on compte les
+exercices du bac ; sinon `"annales_notions"`, les notions des en-têtes d'exercices (la page des annales les
+montre par `?notion=…`, avec la même règle). Une notion clé sans ressource garde sa pastille, en pointillés,
+avec le chiffre 0 (choix de l'enseignant du 14/12/2026) ; sa page le dit. Le texte court d'une pastille est un libellé du thésaurus ou du
+programme (le validateur le vérifie, C2) ; aucun numéro de chapitre. Les ressources d'ailleurs mises en avant
+par niveau ne sont pas ici : une seule liste, `MISES_EN_AVANT` d'`assets/bibliotheque.js`. Adresse de la page
+d'une notion : `bibliotheque/?cle=terminale:arbres`.
+
 ---
 
 ## Pour les agents
@@ -131,7 +147,8 @@ plateformes restera possible. Les `mots_cles` libres restent.
   navigateur, là où il faudrait d'habitude installer un logiciel ; c'est le contraire du prérequis `installation`,
   et une fiche qui porte les deux est refusée par la validation (le script et l'admin).
 - **Étiquettes des onglets** (sous chaque ressource des rubriques) : tirées de la fiche, avec les libellés des
-  anciennes listes : En ligne, À imprimer, Débranché, Connexion ENT, Cours (type), Jeu (type), Python, SQL,
+  anciennes listes : En ligne, À imprimer, Débranché, Connexion ENT, Cours (type), Quizz (type, décision de
+  l'enseignant du 14/12/2026), Jeu (type), Python, SQL,
   Notebook (un document montré au format `notebook`), Rien à installer, Pour aller plus loin, À adapter ;
   l'étiquette de « À la une » est retirée depuis le 25/11/2026. La liste est `ETIQUETTES`, dans `assets/site.js`.
 - **Compétences Pix** (facultatif, ressources de SNT) : `competences_pix`, identifiants de

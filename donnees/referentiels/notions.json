@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/notions.schema.json",
-  "version": "2026-11-13",
+  "version": "2026-12-14",
   "statut": "validé par l'enseignant le 13/11/2026 (« très bien comme ça ») ; publié le 12/11/2026 (T50a), complété le même jour (T60) ; il peut revenir sur chaque notion",
   "explication": "Le thésaurus des notions de la bibliothèque : chaque notion a un identifiant stable, un libellé, des libellés alternatifs (synonymes, termes anglais, mots du code) et cachés (fautes et graphies fréquentes, utilisés par la recherche sans être affichés), des notions plus larges et associées, une note d'usage, ses correspondances avec le référentiel des programmes et avec trois référentiels internationaux, et parfois les difficultés connues des élèves, avec leurs sources. Modèle : SKOS (W3C) et ISO 25964-1. Les fiches citent les notions dans « notions » : travaillées ou prérequises ; « travaillees » réunit les propriétés teaches et assesses de schema.org (issues de LRMI), « prerequises » correspond à competencyRequired. Qu'une ressource évalue se lit à son type pédagogique et à ses usages. Un identifiant ne change jamais une fois publié, même si la hiérarchie change : une notion abandonnée reste, marquée « obsolete », avec « remplacee_par ».",
   "modele": {
@@ -257,6 +257,23 @@
       "resume": "Validé par l'enseignant (« très bien comme ça », 13/11/2026). Une notion ajoutée, Compréhension globale d'un programme. Le constat de l'enseignant (la trace, la modélisation et la compréhension globale du code) est inscrit comme un relevé, distinct des études, avec une étude de plus (Lister et al., 2006). Dans les fiches, une seule liste « travaillees » remplace « enseignees » et « evaluees ».",
       "ajoutees": ["prog.comprehension"],
       "modifiees": ["prog.trace", "algo.pensee-informatique"]
+    },
+    {
+      "date": "2026-12-14",
+      "tache": "T325",
+      "resume": "Les textes courts des pastilles de la recherche par notions (donnees/referentiels/notions-cles.json) deviennent des libellés alternatifs, pour un seul vocabulaire (C2) : « piles et files », « mise au point », « paradigmes », « calculabilité », « flottants et texte », « Web », « architecture », « conditions et boucles », « gloutons », « parcours d'un tableau ». Aucune notion ajoutée, retirée ni renommée. Validé par l'enseignant avec la liste des notions clés (14/12/2026, « Publier telle quelle »).",
+      "modifiees": [
+        "donnees.pile",
+        "prog.debogage",
+        "prog.paradigme",
+        "prog.calculabilite",
+        "donnees.flottants",
+        "web",
+        "archi.von-neumann",
+        "prog.controle",
+        "algo.glouton",
+        "algo.parcours"
+      ]
     }
   ],
   "notions": [
@@ -298,7 +315,7 @@
     {
       "id": "prog.controle",
       "libelle": "Structures de contrôle",
-      "alternatifs": ["flot d'exécution", "structures algorithmiques de base"],
+      "alternatifs": ["flot d'exécution", "structures algorithmiques de base", "conditions et boucles"],
       "anglais": ["control structures", "control flow"],
       "plus_larges": ["prog"],
       "associees": ["algo"],
@@ -810,7 +827,7 @@
     {
       "id": "prog.debogage",
       "libelle": "Mise au point et débogage",
-      "alternatifs": ["débogage", "déboguer", "bug", "bogue", "erreur", "message d'erreur", "corriger un programme", "exception"],
+      "alternatifs": ["débogage", "déboguer", "bug", "bogue", "erreur", "message d'erreur", "corriger un programme", "exception", "mise au point"],
       "anglais": ["debugging", "bug", "error message", "exception"],
       "code": ["Traceback", "SyntaxError", "NameError", "TypeError", "IndentationError", "try", "except"],
       "caches": ["debuggage", "deboguage", "beug"],
@@ -862,7 +879,7 @@
     {
       "id": "prog.paradigme",
       "libelle": "Paradigmes de programmation",
-      "alternatifs": ["paradigme", "style de programmation"],
+      "alternatifs": ["paradigme", "style de programmation", "paradigmes"],
       "anglais": ["programming paradigms"],
       "plus_larges": ["prog"],
       "note": "Des façons différentes d'organiser un programme : impérative, fonctionnelle, objet, événementielle.",
@@ -1011,7 +1028,7 @@
     {
       "id": "prog.calculabilite",
       "libelle": "Calculabilité et décidabilité",
-      "alternatifs": ["programme en tant que donnée", "problème de l'arrêt", "décidabilité", "indécidable", "machine de Turing"],
+      "alternatifs": ["programme en tant que donnée", "problème de l'arrêt", "décidabilité", "indécidable", "machine de Turing", "calculabilité"],
       "anglais": ["computability", "decidability", "halting problem", "Turing machine"],
       "plus_larges": ["prog"],
       "associees": ["histoire"],
@@ -1111,7 +1128,7 @@
       "libelle": "Parcours séquentiel d'un tableau",
       "alternatifs": [
         "parcourir un tableau", "parcours de liste", "maximum d'un tableau", "minimum d'un tableau", "moyenne",
-        "compter les occurrences"
+        "compter les occurrences", "parcours d'un tableau"
       ],
       "anglais": ["array traversal"],
       "plus_larges": ["algo"],
@@ -1219,7 +1236,7 @@
     {
       "id": "algo.glouton",
       "libelle": "Algorithmes gloutons",
-      "alternatifs": ["glouton", "rendu de monnaie", "problème du sac à dos", "choix glouton"],
+      "alternatifs": ["glouton", "rendu de monnaie", "problème du sac à dos", "choix glouton", "gloutons"],
       "anglais": ["greedy algorithm", "knapsack problem", "change-making problem"],
       "caches": ["gloutton"],
       "plus_larges": ["algo.strategie"],
@@ -1397,7 +1414,7 @@
     {
       "id": "donnees.flottants",
       "libelle": "Nombres flottants",
-      "alternatifs": ["nombres réels", "virgule flottante", "flottant", "approximation des réels", "arrondi", "IEEE 754"],
+      "alternatifs": ["nombres réels", "virgule flottante", "flottant", "approximation des réels", "arrondi", "IEEE 754", "flottants et texte"],
       "anglais": ["floating-point numbers"],
       "code": ["float"],
       "plus_larges": ["donnees.representation"],
@@ -1761,7 +1778,7 @@
     {
       "id": "donnees.pile",
       "libelle": "Piles",
-      "alternatifs": ["pile", "empiler", "dépiler", "LIFO", "dernier entré, premier sorti"],
+      "alternatifs": ["pile", "empiler", "dépiler", "LIFO", "dernier entré, premier sorti", "piles et files"],
       "anglais": ["stack", "push", "pop"],
       "plus_larges": ["donnees.structure"],
       "note": "Le dernier élément ajouté est le premier retiré, comme une pile d'assiettes.",
@@ -2183,7 +2200,7 @@
     {
       "id": "web",
       "libelle": "Le Web",
-      "alternatifs": ["World Wide Web", "toile", "page web", "pages web", "site web", "site internet"],
+      "alternatifs": ["World Wide Web", "toile", "page web", "pages web", "site web", "site internet", "Web"],
       "anglais": ["website", "web page"],
       "plus_larges": [],
       "associees": ["reseau.internet"],
@@ -2383,7 +2400,7 @@
       "libelle": "Architecture de von Neumann",
       "alternatifs": [
         "modèle de von Neumann", "processeur", "unité arithmétique et logique", "UAL", "unité de commande", "registre",
-        "bus", "cycle d'exécution d'une instruction"
+        "bus", "cycle d'exécution d'une instruction", "architecture"
       ],
       "anglais": ["von Neumann architecture", "CPU", "ALU", "register"],
       "caches": ["von neuman", "vonneumann"],

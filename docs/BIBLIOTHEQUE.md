@@ -50,6 +50,31 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (79 cas le
   14 décembre 2026) et `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
+- la **recherche par notions** (T171, T325 et T404 ; liste validée mot pour mot par l'enseignant le
+  14 décembre 2026, `donnees/referentiels/notions-cles.json`, `assets/notions-cles.js`) : une rangée de
+  pastilles par niveau passe devant le thésaurus. Terminale, « Notions du bac » : POO, Dictionnaires,
+  Piles et files, Arbres, ABR, Graphes, SQL, Processus, Routage, Chiffrement, Récursivité, Diviser pour
+  régner, Programmation dynamique, Recherche textuelle (repliées sous « Autres notions du programme » :
+  Mise au point, Modularité, Paradigmes, Calculabilité, Systèmes sur puce, Histoire). Première,
+  « Notions clés » : Binaire, Booléens, Tableaux, p-uplets, Dictionnaires, Données en table, Web,
+  Architecture, Linux, Réseau, Conditions et boucles, Fonctions, Tris, Dichotomie, Gloutons, k plus
+  proches voisins (repliées : Flottants et texte, Variables, Chaînes de caractères, Parcours d'un
+  tableau, Complexité, Histoire). SNT : les sept thèmes, l'intelligence artificielle (hors programme)
+  et Programmation. Le chiffre d'une pastille compte les ressources de la bibliothèque ; une notion
+  sans ressource garde sa pastille, en pointillés, avec 0, et la légende le dit en mots (choix de
+  l'enseignant du 14 décembre 2026). Une pastille ouvre **la page de la notion**
+  (`?cle=<niveau>:<notion>`, par exemple `?cle=terminale:arbres`) : ses ressources rangées par étape
+  de séquence (cours-quizz, fiches, TD, TP et activités, TD type bac en terminale, réviser, contrôle,
+  puis pour l'enseignant·e et ailleurs sur le web ; une proposition déduite du type de chaque
+  ressource, en attendant les séquences), les étapes vides dites en une ligne, et le nombre
+  d'exercices du bac qui portent sur la notion, avec un lien vers la page des annales
+  (`bibliotheque/annales/?chapitre=…`, ou `?notion=<identifiant du thésaurus>` pour une notion sans
+  chapitre des fiches de révision : `?notion=secu.chiffrement`). Une notion sans ressource le dit
+  (« Aucune ressource de la bibliothèque sur … pour l'instant ») et garde ce lien. Une recherche qui
+  nomme une notion clé (« arbre binaire de recherche », « chiffrement ») montre d'abord la carte de
+  sa page ; un mot de niveau (« terminale », « 1re ») est lu comme le niveau. Les pages SNT, NSI
+  première et NSI terminale montrent la rangée de leur niveau. Tests :
+  `node scripts/tests/test_notions_cles.js` (dont la liste validée, mot pour mot et dans l'ordre) ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
 
 Son chapeau mène aussi à **la page des annales du bac NSI par notion** (`bibliotheque/annales/`,
@@ -97,7 +122,7 @@ La construction commence par la validation complète : une seule erreur l'arrêt
 publié. Pour essayer la bibliothèque sur ton ordinateur, à la racine du dépôt :
 `python3 scripts/construire_bibliotheque.py`, puis `python3 -m http.server`, et
 `http://localhost:8000/bibliotheque/`. Ses tests : `python3 -I -B scripts/tests/test_bibliotheque.py`
-et `node scripts/tests/test_recherche.js` ; pour la page des annales,
+et `node scripts/tests/test_recherche.js`, et `node scripts/tests/test_notions_cles.js` ; pour la page des annales,
 `node scripts/tests/test_annales_histogramme.js`. Le contrôle du site en ligne vérifie la bibliothèque
 publiée après chaque envoi sur `main` ([VERIFICATION.md](VERIFICATION.md)).
 
