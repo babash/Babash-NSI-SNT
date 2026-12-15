@@ -91,11 +91,30 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   (`scripts/tests/test_calendrier_structure.py` : deux portes seules dessinent un écran entier ou
   ouvrent une fenêtre ; quatre mises à jour partielles, nommées, écrivent encore dans la page, et une
   réponse de la base n'y est dessinée que pour la session qui l'a demandée ; un code n'arrive à
-  l'écran que par un seul chemin). Ce second essai lit le texte : il reconnaît les écritures de
-  contenu (`innerHTML`, `outerHTML`, `textContent`, `innerText`, l'ajout ou le retrait d'un élément,
-  l'avatar, le jeu), mais pas un attribut, une classe ou la valeur d'un champ (essayé par le Gardien
-  T415). Les autres essais de la page, avec une base locale et Chromium, se lancent à la main : leur
-  liste est dans `calendrier/supabase/LISEZMOI.md` (« Les essais »).
+  l'écran que par un seul chemin ; depuis le 15 décembre 2026 (T410, T419), la veille d'un code
+  affiché ne tourne qu'avec un code à l'écran). Ce second essai lit le texte. Il reconnaît les
+  écritures de contenu (`innerHTML`, `outerHTML`, `textContent`, `innerText`), l'ajout ou le retrait
+  d'un élément par les méthodes usuelles (`append`, `appendChild`, `insertAdjacentHTML`,
+  `replaceChildren`, `remove`…), l'avatar et le jeu ; depuis T419, aussi la valeur d'un champ
+  (`value`, `checked`…), les attributs les plus courants (`setAttribute`, `removeAttribute`, `title`,
+  `id`, `hidden`, `disabled`, `aria…`…), la classe (`className`, `classList`) et le style (`style`,
+  `setProperty`), écrits par leur nom : le Gardien T421 a essayé les 12 mutations de l'Architecte,
+  que l'essai d'avant laissait passer, et 8 autres, toutes vues. Il ne voit ni une écriture entre
+  crochets (`el[nom] = …`, même `el["textContent"] = …`), ni des propriétés ou méthodes moins
+  courantes : 15 autres essayées par le même Gardien passent sans être vues (`a.text`, `select.add`,
+  `valueAsNumber`, `role`, `type`, `maxLength`, `readOnly`, `srcset`, `label`, le texte d'un nœud par
+  `data` ou `appendData`, `Object.assign`, `setHTMLUnsafe`, `Range.insertNode`, `showModal`).
+  `calendrier/eleve.js` n'en emploie aucune aujourd'hui ; une telle écriture se cherche à la
+  relecture. Les autres essais de la page, avec une base locale et Chromium, se lancent à la main :
+  leur liste est dans `calendrier/supabase/LISEZMOI.md` (« Les essais »). Ils imitent le site et l'API
+  par des routes de Playwright, mais des demandes leur échappent (Gardien T421, sous un mandataire
+  local qui refuse tout et note chaque tentative) : l'essai de la veille
+  (`scripts/tests/test_calendrier_veille.py`) retire, à la fin de cinq cas, une route qui tenait une
+  demande `cv_reprise` sans réponse, et Playwright envoie alors cette demande au réseau, vers l'hôte
+  de la vraie base (5 tentatives par passage) ; le 15 décembre 2026, l'essai des invariants en a fait
+  14 (12 vers `babash.github.io`, 2 vers l'hôte de la base), celui de la planque une (vers
+  `babash.github.io`). D'ici leur correction, on ne les lance que sans accès au réseau, ou derrière
+  un mandataire qui refuse ces hôtes, comme celui des sessions des agents.
 - **Moteur d'avatars**, depuis le 24 novembre 2026 (T133b), à chaque modification, sur toutes les
   branches, et à la demande : `node charte/tester-equipage.js`, sans navigateur (une demi-minute
   environ). L'existant doit se dessiner au caractère près comme avec le moteur de référence (celui
