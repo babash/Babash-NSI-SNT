@@ -53,6 +53,9 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
 11. T265 : imprimer-td.py signale une case de code à trous à l'étroit ; un cadre de code à la largeur de son contenu n'a
    aucun blanc mesuré (il est grisé dans le PDF de contrôle), un cadre pleine largeur pour le même code est signalé ; un
    blanc sous un dessin, dans un encadré, est un trou.
+12. T368 : les liens du PDF sont cliquables et publics (un lien relatif récrit en adresse publique, la licence liée dans
+   le pied de chaque page, « Code source sur GitHub » cliquable) ; un lien local est refusé (PDF effacé) ; dans un
+   recueil, une feuille data-nouvelle-page imprime son encadré d'objectifs et « Nom et prénom ».
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -546,6 +549,57 @@ def essayer_t265(noter, base, pdf):
     noter(rc == 0 and len(sous) == 1, f'un blanc sous un dessin, dans un encadré : un trou ({sous[:1]})')
 
 
+def essayer_t368(noter, base, pdf):
+    """T368 (enseignant, 15/12 : « Rétablir les liens ») : les liens du PDF sont cliquables et publics ; un lien relatif est
+    récrit en adresse publique, la licence est liée dans le pied de chaque page, « Code source sur GitHub » est un lien ;
+    un PDF qui garderait un lien local est refusé et effacé. Un recueil : une feuille data-nouvelle-page imprime son
+    encadré d'objectifs, comme seule."""
+    dossier = os.path.join(ICI, 'gabarit-td')
+    chemins = []
+
+    def ecrire(nom, contenu):
+        c = os.path.join(dossier, nom); chemins.append(c)
+        open(c, 'w', encoding='utf-8').write(contenu)
+        return base + 'charte/gabarit-td/' + nom
+
+    def urls_du_pdf():
+        x = subprocess.run(['pdfinfo', '-url', pdf], capture_output=True, text=True).stdout.splitlines()[1:]
+        return [(int(l.split()[0]), l.split(None, 2)[2].strip()) for l in x if len(l.split(None, 2)) == 3]
+    try:
+        # 1. un lien relatif dans la page : adresse publique dans le PDF ; licence et code source cliquables
+        u = ecrire('.temoin-t368.html', temoin_page('<h2 class="td-partie">Témoin T368</h2><p>Voir le '
+                                                     '<a href="../td-pilote/index.html">TD pilote</a>.</p>'))
+        rc, out = lancer('charte/imprimer-td.py', u, pdf)
+        liens = urls_du_pdf() if os.path.exists(pdf) else []
+        pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout).group(1)) if liens else 0
+        adresses = [a for _, a in liens]
+        noter(rc == 0 and 'https://babash.github.io/Babash-NSI-SNT/charte/td-pilote/index.html' in adresses
+              and not any('127.0.0.1' in a or 'localhost' in a for a in adresses),
+              f'lien relatif : adresse publique dans le PDF, aucune adresse locale ({[a for a in adresses if "pilote" in a]})')
+        lic = {k for k, a in liens if a.startswith('https://creativecommons.org/licenses/by-sa/4.0')}
+        noter(pages > 0 and lic == set(range(1, pages + 1)), f'licence liée dans le pied de chaque page ({len(lic)} page(s) sur {pages})')
+        noter(any(a.startswith('https://github.com/babash/Babash-NSI-SNT/') for a in adresses) and 'liens :' in out,
+              '« Code source sur GitHub » : un lien cliquable dans le PDF, ligne « liens : » écrite')
+        # 2. un lien vers une adresse locale qui n'est pas la page servie : PDF refusé et effacé
+        u = ecrire('.temoin-t368-local.html', temoin_page('<h2 class="td-partie">Témoin T368</h2><p>Voir '
+                                                           '<a href="http://127.0.0.1:9/ailleurs.html">ailleurs</a>.</p>'))
+        rc, out = lancer('charte/imprimer-td.py', u, pdf)
+        noter(rc != 0 and 'lien local dans le PDF' in out and not os.path.exists(pdf), 'lien local : PDF refusé et effacé')
+        # 3. recueil : la feuille 2, data-nouvelle-page, imprime son encadré d'objectifs (et « Nom et prénom »)
+        page2 = temoin_page('<h2 class="td-partie">Feuille 2</h2>').replace('<main class="td"', '<main class="td" data-nouvelle-page data-feuille="2"', 1)
+        page2 = page2.replace("voir chaque nouveauté du moteur", "OBJECTIF DE LA FEUILLE DEUX")
+        u1 = ecrire('.temoin-t368-f1.html', temoin_page('<h2 class="td-partie">Feuille 1</h2>'))
+        u2 = ecrire('.temoin-t368-f2.html', page2)
+        rc, out = lancer('charte/imprimer-td.py', u1, u2, pdf)
+        texte = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout if os.path.exists(pdf) else ''
+        noter(rc == 0 and 'OBJECTIF DE LA FEUILLE DEUX' in texte and texte.count('Nom et prénom') == 2,
+              f'recueil : la feuille data-nouvelle-page imprime son encadré et « Nom et prénom » ({texte.count("Nom et prénom")} fois)')
+    finally:
+        for c in chemins:
+            if os.path.exists(c):
+                os.remove(c)
+
+
 def main():
     serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencieux, directory=RACINE))
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -583,6 +637,7 @@ def main():
     essayer_densite(noter, base, pdf)
     essayer_t261(noter, base, pdf)
     essayer_t265(noter, base, pdf)
+    essayer_t368(noter, base, pdf)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):

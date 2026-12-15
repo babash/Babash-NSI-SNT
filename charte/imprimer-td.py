@@ -60,6 +60,12 @@ Le script :
    alertes (les mêmes mesures que la ligne « blancs : », faites sur le PDF de contrôle ; mesurer-blancs.py --image,
    lancé seul sur un PDF publié, ne voit pas la place pour répondre grisée ni la boîte des dessins : il donne 0 à 5
    points de densité de moins, mesuré le 3/12 sur la feuille 3 des arbres).
+9. (T368, enseignant, 15/12 : « Rétablir les liens ») les liens du PDF sont cliquables et publics : avant d'imprimer,
+   chaque lien de la page vers le site local (la page est servie en http://127.0.0.1:PORT/) est récrit en adresse
+   publique (https://babash.github.io/Babash-NSI-SNT/…), avec une « Attention » si le fichier visé n'est pas dans le
+   dépôt ; après, un lien vers la licence est posé sur « CC BY-SA 4.0 » dans le pied de chaque page A4 (le pied posé
+   par @page ne peut pas porter de lien : annotation de lien, texte et image inchangés), et un PDF qui garde un lien
+   local (localhost, 127.x, file:) est effacé et refusé. Une ligne « liens : » dit combien de liens il porte.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
 import importlib.util
@@ -186,6 +192,93 @@ def encre_sous_le_haut(pdf, k):
     return False
 
 
+# T368 (enseignant, 15/12 : « Rétablir les liens ») : les liens du PDF sont cliquables et visent l'adresse PUBLIQUE.
+# La page est servie en local (http://127.0.0.1:PORT/ ou http://localhost:PORT/, à la racine du dépôt) : un lien relatif
+# y deviendrait une adresse locale dans le PDF (8 liens corrigés à la main par le Gardien le 14/12). imprimer-td.py
+# récrit donc chaque lien vers le site local en adresse publique avant d'imprimer, et refuse un PDF qui garde un lien local.
+PUBLIC = 'https://babash.github.io/Babash-NSI-SNT/'
+LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'
+LOCAL = re.compile(r'^(?:https?://(?:localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[::1\])(?::\d+)?(?:/|$)|file:)', re.I)
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIENS_PUBLICS_JS = r"""base => { const out = [];
+  document.querySelectorAll('a[href]').forEach(a => {
+    const brut = a.getAttribute('href'); if (!brut || brut.startsWith('#')) return;   // lien dans la page : laissé tel quel
+    let u; try { u = new URL(a.href); } catch (e) { return; }
+    if (u.origin !== location.origin) return;
+    const pub = base + u.pathname.replace(/^\/+/, '') + u.search + u.hash;
+    a.setAttribute('href', pub); out.push({ avant: brut, apres: pub, chemin: decodeURIComponent(u.pathname.replace(/^\/+/, '')) });
+  });
+  const lic = document.querySelector('.td-pied a[href*="creativecommons.org"]');
+  return { liens: out, licence: lic ? lic.href : null }; }"""
+
+
+def liens_publics(p):
+    """Récrit en adresse publique les liens de la page vers le site local ; renvoie (liens récrits, adresse de la
+    licence du pied) et dit chaque lien récrit dont le fichier visé n'est pas dans le dépôt."""
+    r = p.evaluate(LIENS_PUBLICS_JS, PUBLIC)
+    for x in r['liens']:
+        chemin = x['chemin'].split('#')[0]
+        if chemin.endswith('/') or not chemin:
+            chemin += 'index.html'
+        if not os.path.exists(os.path.join(RACINE, chemin)):
+            print(f"  Attention : lien vers un fichier absent du dépôt : {x['avant']} -> {x['apres']}")
+    return r['liens'], r['licence'] or LICENCE
+
+
+def lier_licence(pdf, adresse=LICENCE):
+    """Le pied de chaque page A4 (« … · CC BY-SA 4.0 · … », posé par @page : ni lien ni balise possibles) : un lien vers
+    la licence est posé sur « CC BY-SA 4.0 » (annotation de lien du PDF, le texte et l'image ne changent pas).
+    Renvoie le nombre de pages liées."""
+    import pikepdf
+    x = subprocess.run(['pdftotext', '-bbox', pdf, '-'], capture_output=True, text=True).stdout
+    pages, mots = [], None
+    for ligne in x.splitlines():
+        m = re.search(r'<page width="([\d.]+)" height="([\d.]+)"', ligne)
+        if m:
+            mots = []; pages.append((float(m.group(2)), mots)); continue
+        m = re.search(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', ligne)
+        if m and mots is not None:
+            mots.append((float(m.group(1)), float(m.group(2)), float(m.group(3)), float(m.group(4)), m.group(5)))
+    rects = {}
+    for k, (h, ms) in enumerate(pages):
+        for i in range(len(ms) - 2):
+            if [w[4] for w in ms[i:i + 3]] == ['CC', 'BY-SA', '4.0'] and ms[i][1] > h - 45:
+                a, c = ms[i], ms[i + 2]
+                rects[k] = [a[0] - 1, h - max(a[3], c[3]) - 1, c[2] + 1, h - min(a[1], c[1]) + 1]
+    if not rects:
+        return 0
+    with pikepdf.open(pdf, allow_overwriting_input=True) as d:
+        for k, r in rects.items():
+            page = d.pages[k].obj
+            annots = page.get('/Annots')
+            if annots is None:
+                annots = pikepdf.Array(); page['/Annots'] = annots
+            annots.append(d.make_indirect(pikepdf.Dictionary(
+                Type=pikepdf.Name.Annot, Subtype=pikepdf.Name.Link, Rect=pikepdf.Array(r), Border=pikepdf.Array([0, 0, 0]),
+                A=pikepdf.Dictionary(S=pikepdf.Name.URI, URI=pikepdf.String(adresse)))))
+        d.save(pdf)
+    return len(rects)
+
+
+def liens_du_pdf(pdf):
+    """Les adresses des liens du PDF (pdfinfo -url)."""
+    x = subprocess.run(['pdfinfo', '-url', pdf], capture_output=True, text=True).stdout.splitlines()[1:]
+    return [l.split(None, 2)[2].strip() for l in x if len(l.split(None, 2)) == 3]
+
+
+def finir_liens(pdf, licence=LICENCE):
+    """Après l'impression : le lien de la licence posé dans le pied de chaque page, puis aucun lien local. Un PDF qui
+    garde un lien local est effacé (il n'est jamais rendu) ; renvoie la liste des erreurs."""
+    n = lier_licence(pdf, licence)
+    liens = liens_du_pdf(pdf)
+    locaux = sorted({u for u in liens if LOCAL.match(u)})
+    if locaux:
+        os.remove(pdf)
+        return [f'lien local dans le PDF ({len(locaux)}) : ' + ', '.join(locaux[:3]) + ' : PDF effacé (adresse publique attendue)']
+    print(f'  liens : {len(liens)} lien(s) cliquable(s) dans le PDF, tous publics ; licence liée dans le pied de {n} page(s)')
+    return []
+
+
 def normal(t):
     return ' '.join(t.split())
 
@@ -227,9 +320,14 @@ def corriger_compact(b, urls, sortie):
         print('  - le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
         return ['pas de mode corrigé']
     n = p.evaluate("document.querySelectorAll('.td-cc-q').length")
+    _, licence = liens_publics(p)
     p.emulate_media(media='print')
     p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
     ctx.close()
+    err = finir_liens(sortie, licence)
+    if err:
+        print('  -', err[0])
+        return err
     m = blancs.mesurer(sortie)
     print(f'{sortie} : corrigé compact de {len(urls)} feuille(s), {n} question(s) imprimée(s) corrigée(s), {len(m)} page(s) A4')
     print('  blancs : ' + blancs.resume(m))
@@ -261,6 +359,7 @@ def corriger(b, urls, sortie):
                 erreurs.append(f'{u} : le moteur n\'a pas de mode corrigé (td-en-ligne.js trop ancien ?)')
                 ctx.close()
                 continue
+            _, licence = liens_publics(p)
             p.emulate_media(media='print')
             f = os.path.join(dossier_tmp, f'feuille-{k + 1}.pdf')
             p.pdf(path=f, format='A4', print_background=True, prefer_css_page_size=True)
@@ -272,6 +371,10 @@ def corriger(b, urls, sortie):
                 os.replace(morceaux[0], sortie)
             else:
                 subprocess.run(['pdfunite'] + morceaux + [sortie], check=True)
+            erreurs += finir_liens(sortie, licence)
+            if not os.path.exists(sortie):
+                morceaux = []
+        if morceaux:
             m = blancs.mesurer(sortie)
             print(f'{sortie} : corrigé, {len(m)} page(s) A4')
             print('  blancs : ' + blancs.resume(m))
@@ -600,6 +703,7 @@ def controler(b, url, sortie, html=None, analyser=True):
         # ces textes et leurs copies (retours, explications) : ce qui reste visible sur papier sans eux est le texte « permis »
         p.evaluate("""() => document.querySelectorAll('.td-aide, .td-correction, .td-retour, pre.td-attendu, .td-retour-zone, .td-explication')
             .forEach(e => e.setAttribute('data-imprimer-td-cache', ''))""")
+        _, licence = liens_publics(p)
         p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
         restes = p.evaluate("[...document.querySelectorAll('.td input, .td textarea')].filter(c => c.type === 'radio' || c.type === 'checkbox' ? c.checked : c.value).length")
         if restes:
@@ -631,6 +735,13 @@ def controler(b, url, sortie, html=None, analyser=True):
         maxi = p.evaluate("Math.max(...[...document.querySelectorAll('[data-td]')].map(m => +m.getAttribute('data-pages-max') || 4))")
         nb_feuilles = p.evaluate("document.querySelectorAll('[data-td]').length")
         p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
+        liens_err = finir_liens(sortie, licence) if analyser else []
+        if liens_err:
+            erreurs += liens_err
+            ctx.close()
+            for e in erreurs:
+                print('  -', e)
+            return erreurs, 0, 0
         nb_pages = int(next(l for l in subprocess.run(['pdfinfo', sortie], capture_output=True, text=True).stdout.splitlines()
                             if l.startswith('Pages:')).split()[1])
         cible = p.evaluate("+(document.querySelector('[data-td]') || {getAttribute(){return 0}}).getAttribute('data-pages-cible') || 0") or None

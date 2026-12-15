@@ -173,6 +173,11 @@ CAS = [
     # T207 : « les » avant « le » ; un article est un mot entier
     ('essais', 'e12', ['Mammifères', 'les Mammifères', 'les mammifères', 'la Mammifères', "l'Mammifères", 'groupe : Mammifères', 'le groupe : Mammifères'],
      ['les Oiseaux', 'lesMammifères', 'Oiseaux', 's Mammifères', 'les Mammifères et les Oiseaux']),
+    # T368 : l'espace entre un nombre et son unité ne compte pas ; jamais un autre nombre ni une autre unité
+    ('essais', 'e-unite', ['20 kg', '20kg', '20 KG', '20  kg'], ['2 kg', '200kg', '20 g', '20', '2 0kg', '20 kg 5']),
+    ('essais', 'e-unite2', ['350 k€', '350k€', '350 K€'], ['35 k€', '3500k€', '350 €', '350', '35 0k€']),
+    ('essais', 'e-unite3', ['chmod 600 logs.txt', 'ps7 ps6', '20 points'], ['chmod 600logs.txt', 'ps7ps6', '20points']),
+    ('essais', 'e-phrase', ['7', 'il y en a 7', 'renvoie 7', '7 jours', 'il y en a 7 jours'], ['5', 'il y en a 5', 'renvoie 6', '75', 'il y en a 77']),
 ]
 
 
@@ -602,6 +607,14 @@ def main():
         ok(vis('#e8 .td-actions button:has-text("Voir la correction")'), 'e8, 3e essai faux : la correction')
         repondre(p, 'e9', '5')
         ok('Et le week-end' in p.inner_text('#e9 .td-retour-zone'), 'e9 (aussitot) : le retour ciblé tout de suite')
+        # T368 (suite du Gardien T358) : une fausse réponse écrite en phrase reçoit le retour ciblé de sa valeur, avec la
+        # même tolérance que la bonne réponse ; une autre valeur fausse, non
+        for v, attendu in [('5', True), ('il y en a 5', True), ('renvoie 5', True), ('5 jours', True), ('il y en a 5 jours', True),
+                           ('il y en a 6', False), ('55', False), ('le 5 mai', False)]:
+            p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais'])
+            repondre(p, 'e-phrase', v)
+            vu = 'Et le week-end' in p.inner_text('#e-phrase .td-retour-zone')
+            ok(vu == attendu, f'e-phrase « {v} » : retour ciblé {"montré" if attendu else "absent"} (lu : {vu})')
         repondre(p, 'e10', '5')
         ok(not vis('#e10 .td-actions button:has-text("coup de pouce")') and not vis('#e10 .td-actions button:has-text("Voir la correction")'),
            'e10 (ni coup de pouce ni retour), 1er essai faux : rien à proposer')

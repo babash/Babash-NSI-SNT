@@ -734,6 +734,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-pied:not(.td-pied-redondant) .td-source-papier { display: none; }
   .td-pied:not(.td-pied-redondant) a.td-lien-source::after { content: " : " attr(href); overflow-wrap: anywhere; }
   .td-pied .td-adresse { font-family: var(--td-mono); overflow-wrap: anywhere; }
+  /* T368 : l'adresse est un vrai lien (cliquable dans le PDF), du même gris que le reste du pied */
+  .td-pied a.td-adresse { color: inherit; }
 
   /* TD à plusieurs feuilles, en un seul PDF continu (imprimer-td.py, ou data-feuille="2" et suivantes) :
      une bande de titre fine au lieu du bandeau ; « Nom et prénom » et le pied de page une seule fois */
@@ -755,6 +757,8 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td.td-suite[data-nouvelle-page] { break-before: page; }
   .td.td-suite[data-nouvelle-page] .td-bandeau { margin-top: 0; }
   .td.td-suite[data-nouvelle-page] .td-nom { display: flex !important; }
+  /* T368 : elle imprime aussi son encadré (objectifs, « Je sais… ») comme quand elle est imprimée seule (Golden Sac) */
+  .td.td-suite[data-nouvelle-page] .td-objectifs { display: block !important; }
   .td.td-suite-avant .td-pied { display: none; }
   .td-pied .td-margouillat { --l: 9mm; }
   .td-pied .td-ia { font-size: 10pt; }
