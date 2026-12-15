@@ -122,6 +122,19 @@ IndentationError: expected an indented block after 'for' statement on line 1</pr
     <p class="td-consigne">Le groupe des animaux à mamelles ?</p>
     <div class="td-correction"><p>Les Mammifères.</p></div>
   </section>
+  <!-- T368 : l'espace entre un nombre et son unité ne compte pas -->
+  <section class="td-q" data-type="courte" id="e-unite" data-reponse="20 kg">
+    <p class="td-consigne">La charge maximale du sac ?</p>
+    <div class="td-correction"><p>20 kg.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-unite2" data-reponse="350 k&euro;">
+    <p class="td-consigne">La valeur du butin ?</p>
+    <div class="td-correction"><p>350 k&euro;.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-unite3" data-reponse="chmod 600 logs.txt|ps7 ps6|20 points">
+    <p class="td-consigne">Pas une unité : l'espace compte.</p>
+    <div class="td-correction"><p>chmod 600 logs.txt.</p></div>
+  </section>
 
   <h2 class="td-partie">Échelle d'aide</h2>
   <section class="td-q" data-type="courte" id="e8" data-seuils="2 3" data-reponse="7">
@@ -132,6 +145,12 @@ IndentationError: expected an indented block after 'for' statement on line 1</pr
   </section>
   <section class="td-q" data-type="courte" id="e9" data-retours="aussitot" data-reponse="7">
     <p class="td-consigne">Retour aussitôt : combien de jours dans une semaine ?</p>
+    <p class="td-retour" data-si="5">Et le week-end ?</p>
+    <div class="td-correction"><p>7.</p></div>
+  </section>
+  <!-- T368 : une fausse réponse écrite en phrase reçoit le retour ciblé de sa valeur (même tolérance que la bonne) -->
+  <section class="td-q" data-type="courte" id="e-phrase" data-retours="aussitot" data-reponse="7" data-avant="il y en a|renvoie" data-unite="jours|jour">
+    <p class="td-consigne">Retour aussitôt, réponse en phrase : combien de jours dans une semaine ?</p>
     <p class="td-retour" data-si="5">Et le week-end ?</p>
     <div class="td-correction"><p>7.</p></div>
   </section>

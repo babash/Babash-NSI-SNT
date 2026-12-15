@@ -186,8 +186,13 @@
     if (mode === 'exact') return String(reponse).trim() === String(attendu).trim();
     var u = normRepr(normTexte(reponse)), v = normRepr(normTexte(attendu));
     if (tol.indexOf('accord') >= 0) { u = sansAccord(u); v = sansAccord(v); }
-    return u === v;
+    // T368 : l'espace entre un nombre et son unité ne compte pas (« 20kg » = « 20 kg », « 350k€ » = « 350 k€ ») : seulement
+    // devant une unité de mesure connue (UNITES), suivie d'une fin de mot ; jamais devant un autre mot (« 20 points »,
+    // « 600 backdoor »), un nom à chiffre (« ps7 ps6 ») ni entre deux nombres
+    var unite = function (s) { return s.replace(UNITES, '$1'); };
+    return u === v || unite(u) === unite(v);
   }
+  var UNITES = new RegExp('(\\d)\\s+(?=(?:k\u20ac|m\u20ac|\u20ac|%|\u00b0c|\u00b0|\\$|\u00a3|km/h|mbit/s|gbit/s|kbit/s|mb/s|kg|mg|g|t|km|cm|mm|m|ml|cl|l|ms|s|min|h|ko|mo|go|to|o|bits?|octets?|kb|mb|gb|kbps|mbps|gbps|hz|khz|mhz|ghz|kw|w|v)(?![a-z0-9]))', 'g');
   function unParmi(reponse, liste, mode) { return liste.some(function (x) { return egal(reponse, x, mode); }); }
   function alternatives(s) { return String(s || '').split('|'); }
   // garderDebut (data-espaces="exact") : les espaces de début de ligne comptent (motifs centrés, pyramides)
@@ -1254,6 +1259,14 @@
     for (var i = 0; i < this.retours.length; i++) {
       if (unParmi(valeur, alternatives(this.retours[i].getAttribute('data-si')), mode)) return this.retours[i];
     }
+    // T368 (suite du Gardien T358) : la réponse écrite en phrase (« il y en a 6 », « renvoie 4 ») reçoit le retour ciblé
+    // de sa valeur, après la même tolérance que la comparaison à la bonne réponse (data-avant, data-unite, article)
+    var valeurs = this.type === 'courte' && this.sansMots ? this.sansMots(valeur).slice(1) : [];
+    for (var k = 0; k < valeurs.length; k++) {
+      for (var j = 0; j < this.retours.length; j++) {
+        if (unParmi(valeurs[k], alternatives(this.retours[j].getAttribute('data-si')), mode)) return this.retours[j];
+      }
+    }
     return null;
   };
   Question.prototype.attenduTexte = function () { return esc(alternatives(this.s.getAttribute('data-reponse'))[0]); };
@@ -1363,9 +1376,16 @@
   // l'article devant la valeur : « l' » collé, ou un mot entier suivi d'une espace (« les » avant « le » : T207)
   var ARTICLE = /^(?:l'\s*|(?:les|la|le|une|un|du|de la|des)\s+)/;
   Question.prototype.avecMots = function (v) {
+    var liste = alternatives(this.s.getAttribute('data-reponse')), mode = this.mode;
+    return this.sansMots(v).some(function (x) { return unParmi(x, liste, mode); });
+  };
+  // T368 : les valeurs que la réponse peut porter, une fois retirés les mots permis (data-avant, data-unite, article) ;
+  // la réponse normalisée elle-même en tête. Vide sans data-avant ni data-unite. Sert à la bonne réponse (avecMots) et
+  // aux retours ciblés (retourPour) : « il y en a 6 » reçoit le retour de « 6 » avec la même tolérance.
+  Question.prototype.sansMots = function (v) {
     var u = this.s.getAttribute('data-unite'), a = this.s.getAttribute('data-avant');
-    if (!u && !a) return false;
-    var t = normTexte(v), liste = alternatives(this.s.getAttribute('data-reponse')), mode = this.mode;
+    if (!u && !a) return [];
+    var t = normTexte(v);
     var debuts = a ? alternatives(a).map(normTexte).filter(Boolean) : [], fins = u ? alternatives(u).map(normTexte).filter(Boolean) : [];
     // T326 : l'élision devant la valeur (« l'enfant droit d'Ibrahim » pour « l'enfant droit de ») : un début qui finit
     // par « de », « le », « la » ou « que » est aussi essayé élidé (« d' », « l' », « qu' »), collé à la valeur
@@ -1383,7 +1403,7 @@
       });
     });
     essais.slice().forEach(function (x) { fins.forEach(function (f) { if (x.length > f.length && x.slice(-f.length) === f) essais.push(x.slice(0, -f.length).trim()); }); });
-    return essais.some(function (x) { return x && x !== t && unParmi(x, liste, mode); }) || unParmi(t, liste, mode);
+    return [t].concat(essais.filter(function (x) { return x && x !== t; }));
   };
   Question.prototype.verifier_qcu = function () {
     var coche = this.options.filter(function (o) { return o.input.checked; });
@@ -2556,7 +2576,9 @@
       var lien = Array.prototype.filter.call(pied.querySelectorAll('a[href*="github.com"]'), function (a) { return /code source/i.test(a.textContent); })[0];
       if (lien && !pied.querySelector('.td-source-papier')) {
         var adresse = lien.getAttribute('href').replace(/^https?:\/\//, '').replace(/\/$/, '');
-        pied.insertBefore(el('p', { class: 'td-source-papier td-papier-seul', 'aria-hidden': 'true' }, [el('span', { text: 'Code source sur GitHub : ' }), el('span', { class: 'td-adresse', text: adresse })]), pied.querySelector('.td-margouillat'));
+        // T368 (enseignant, 15/12 : « Rétablir les liens ») : l'adresse écrite est aussi un vrai lien, cliquable dans le
+        // PDF ; même rendu qu'avant sur papier (le texte ne change pas). L'adresse visée est l'adresse complète du pied.
+        pied.insertBefore(el('p', { class: 'td-source-papier td-papier-seul', 'aria-hidden': 'true' }, [el('span', { text: 'Code source sur GitHub : ' }), el('a', { class: 'td-adresse', href: lien.href, tabindex: '-1', text: adresse })]), pied.querySelector('.td-margouillat'));
         lien.classList.add('td-lien-source');
       }
     }

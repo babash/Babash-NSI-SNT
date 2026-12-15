@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="nsi1-golden-sac-2" data-premiere-question="15" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-feuille="2" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="nsi1-golden-sac-2" data-premiere-question="15" data-td-version="3" data-pages-cible="2" data-nouvelle-page data-ordre="melange" data-code="obligatoire" data-feuille="2" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -45,17 +45,16 @@
         <li>parcourir un dictionnaire avec <code>items()</code> ;</li>
         <li>compléter une boucle <code>while</code> qui s'arrête quand plus rien ne rentre.</li>
       </ul>
-      <p class="td-duree">30 minutes · 6 questions · seul·e ou en binôme · après la feuille 1</p>
+      <p class="td-duree">30 minutes · 6 questions et 2 bonus <span class="td-marque-bonus"></span> · seul·e ou en binôme · après la feuille 1</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
   <p class="td-ecran-seul">Cette feuille fait suite à la <a href="./">feuille 1 de l'opération « Golden Sac »</a>.</p>
-  <p><b>Rappel :</b> ton sac est limité à <b>10 kg</b>, et la base de données <code>musee</code> associe à chaque objet la liste <code>[poids_en_kg, prix_en_keuros]</code> :</p>
-  <pre class="td-code">
-musee = {"Statue d'or": [15, 200], "Tableau de maître": [5, 150],
-         "Vase Ming": [2, 50], "Armure de samouraï": [25, 100],
-         "Diadème": [1, 40]}</pre>
+  <div class="td-encadre" data-genre="retenir">
+    <p><b>Recherche du meilleur</b> : on part d'une valeur qui sera battue (<code>-1</code> pour le prix, <code>None</code> pour l'élu), puis on parcourt les objets et on garde le meilleur candidat qui passe les tests.</p>
+    <p><b>Glouton</b> : tant qu'un objet rentre, on prend le meilleur et on met à jour la place libre ; on ne revient jamais en arrière.</p>
+  </div>
 
   <h2 class="td-partie">1. Inspection du code de sélection</h2>
   <pre class="td-code">
@@ -71,6 +70,7 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
                 elu = nom
     return elu</pre>
 
+  <div class="td-colonnes" data-colonnes="2" data-sens="lignes">
   <section class="td-q" data-type="qcu" id="q1" data-support="ecran">
     <p class="td-consigne">Pourquoi initialise-t-on <code>max_prix</code> à <code>-1</code> plutôt qu'à <code>0</code> ?</p>
     <ul class="td-options">
@@ -83,7 +83,7 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
     <div class="td-correction"><p>Avec 0, le test <code>0 &gt; 0</code> est faux : un objet gratuit ne serait jamais choisi. Avec <b>-1</b>, n'importe quel prix positif ou nul est plus grand.</p></div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="1">
+  <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="3">
     <p class="td-consigne">Pourquoi initialise-t-on <code>max_prix</code> à <code>-1</code> plutôt qu'à <code>0</code> ?</p>
   </section>
 
@@ -98,9 +98,10 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
     <div class="td-correction"><p><code>nom not in deja_pris</code> écarte les objets déjà dans le sac : sans ce test, la fonction renverrait toujours le même objet.</p></div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q2-papier" data-support="papier" data-lignes="1">
+  <section class="td-q" data-type="libre" id="q2-papier" data-support="papier" data-lignes="3">
     <p class="td-consigne">À quoi sert la liste <code>deja_pris</code> dans la condition <code>if</code> ?</p>
   </section>
+  </div>
 
   <section class="td-q" data-type="qcu" id="q3" data-support="ecran">
     <p class="td-consigne">Que contient la variable <code>infos</code> à chaque tour de la boucle <code>for</code> ?</p>
@@ -115,18 +116,18 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
   </section>
 
   <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne">Que contient la variable <code>infos</code> à chaque tour de la boucle <code>for</code> ?</p>
+    <p class="td-consigne">Que contient <code>infos</code> à chaque tour du <code>for</code> ?</p>
   </section>
 
   <section class="td-q" data-type="courte" id="q4" data-comparer="code" data-reponse="None|rien|Rien|RIEN|elu = None" data-etiquette="La fonction renvoie :">
-    <p class="td-consigne">Que renvoie cette fonction si aucun objet ne rentre dans le sac ?</p>
+    <p class="td-consigne" data-consigne-papier="Que renvoie la fonction si rien ne rentre ?">Que renvoie cette fonction si aucun objet ne rentre dans le sac ?</p>
     <p class="td-retour" data-si="-1|0">Regarde la valeur renvoyée : c'est <code>elu</code>, pas <code>max_prix</code>.</p>
     <p class="td-aide">Si aucun objet ne passe le test, la variable <code>elu</code> garde sa valeur de départ.</p>
     <div class="td-correction"><p><code>elu</code> n'est jamais modifiée : la fonction renvoie <b><code>None</code></b> (« rien »).</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q5" data-support="ecran">
-    <p class="td-consigne">Pour la stratégie B (le plus léger d'abord), quelle ligne faut-il changer en priorité ?</p>
+    <p class="td-consigne">Pour prendre le plus léger d'abord, quelle ligne faut-il changer en priorité ?</p>
     <ul class="td-options">
       <li data-retour="Cette ligne parcourt les objets : elle reste la même pour les deux stratégies."><code>for nom, infos in inventaire.items():</code></li>
       <li data-juste><code>if prix_obj &gt; max_prix:</code></li>
@@ -138,13 +139,31 @@ def choisir_meilleur(inventaire, deja_pris, place_restante):
   </section>
 
   <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne">Pour la stratégie B (le plus léger d'abord), quelle ligne du code faudrait-il changer ?</p>
+    <p class="td-consigne">Le plus léger d'abord : quelle ligne changer ?</p>
   </section>
 
   <h2 class="td-partie">2. Le script de fuite</h2>
+  <div class="td-encadre" data-genre="exemple">
+    <div class="td-cote-a-cote" data-proportions="2/5">
+      <div class="td-col" data-largeur-papier="contenu">
+    <pre class="td-code">
+poids = 0
+fini = False
+while not fini:
+    if poids + 2 <= 5:
+        poids = poids + 2
+    else:
+        fini = True</pre>
+      </div>
+      <div class="td-col">
+    <p>Au marché, on met des mangues de 2 kg dans un panier de 5 kg, une par une, tant que la suivante rentre (<code>poids + 2 &lt;= 5</code>).</p>
+    <p>Le drapeau <code>fini</code> vaut <code>False</code> au départ. Il passe à <code>True</code> quand la mangue suivante ne rentre plus : la boucle s'arrête, et <code>poids</code> vaut <code>4</code> (deux mangues).</p>
+      </div>
+    </div>
+  </div>
 
-  <section class="td-q" data-type="trous" data-ensemble id="q6">
-    <p class="td-consigne">Complète l'algorithme qui remplit le sac automatiquement. Il utilise <code>musee</code> et <code>choisir_meilleur</code>, rappelés en haut du programme.</p>
+  <section class="td-q" data-type="trous" data-ensemble data-trous-papier="reponse" id="q6">
+    <p class="td-consigne" data-consigne-papier="Compléter l'algorithme qui remplit le sac automatiquement.">Complète l'algorithme qui remplit le sac automatiquement. Il utilise <code>musee</code> et <code>choisir_meilleur</code>, rappelés en haut du programme.</p>
     <pre class="td-code">
 musee = {"Statue d'or": [15, 200], "Tableau de maître": [5, 150],
          "Vase Ming": [2, 50], "Armure de samouraï": [25, 100],
@@ -169,7 +188,7 @@ def braquage_glouton(dico_musee, limite_sac):
     while not fini:
         # 1. Calculer l'espace encore disponible
         place_libre = [[limite_sac]] - poids_actuel
-        # 2. Chercher l'objet optimal (fonction de la partie 1)
+        # 2. Chercher l'objet optimal avec choisir_meilleur
         cible = choisir_meilleur(dico_musee, butin, [[place_libre]])
         if cible == [[None]]:
             # 3. Si aucun objet n'est trouvé, on arrête la boucle
@@ -186,9 +205,9 @@ objets_voles, total_kg = braquage_glouton(musee, 10)
 print(f"Extraction terminée ! Objets : {objets_voles} | Poids : {total_kg} kg")</pre>
     <pre class="td-attendu">
 Extraction terminée ! Objets : ['Tableau de maître', 'Vase Ming', 'Diadème'] | Poids : 8 kg</pre>
-    <p class="td-aide">La place libre, c'est la limite du sac moins le poids déjà utilisé.</p>
-    <p class="td-aide">Quand <code>choisir_meilleur</code> ne trouve rien, elle renvoie <code>None</code>.</p>
-    <p class="td-aide"><code>dico_musee[cible]</code> donne la liste <code>[poids, prix]</code> : le poids est à l'indice 0.</p>
+    <p class="td-aide">Au premier tour, rien n'est encore pris : combien de place libre y a-t-il ? Dans quelle variable est cette valeur ?</p>
+    <p class="td-aide">Si aucun objet ne passe le test du <code>if</code>, quelle valeur garde <code>elu</code> jusqu'au <code>return</code> de <code>choisir_meilleur</code> ?</p>
+    <p class="td-aide">Quelle variable contient le nom de l'objet qu'on vient de choisir ?</p>
     <div class="td-correction"><pre class="td-code">
 place_libre = limite_sac - poids_actuel
 cible = choisir_meilleur(dico_musee, butin, place_libre)
@@ -196,14 +215,29 @@ if cible == None:
     fini = True
 else:
     butin.append(cible)
-    poids_actuel = poids_actuel + dico_musee[cible][0]</pre><p>Le programme affiche : <code>Extraction terminée ! Objets : ['Tableau de maître', 'Vase Ming', 'Diadème'] | Poids : 8 kg</code>. C'est la stratégie A de la feuille 1.</p></div>
+    poids_actuel = poids_actuel + dico_musee[cible][0]</pre><p>Le programme affiche : <code>Extraction terminée ! Objets : ['Tableau de maître', 'Vase Ming', 'Diadème'] | Poids : 8 kg</code>. C'est la stratégie « priorité à la valeur » : le plus cher d'abord.</p></div>
   </section>
 
-  <!-- MÉMO : l'essentiel à retenir, en 3 lignes au plus -->
-  <section class="td-memo">
-    <h2>Mémo</h2>
-    <p><b>Recherche du meilleur</b> : on part d'une valeur qui sera battue (<code>-1</code>, ou <code>None</code> pour l'élu), puis on garde le meilleur candidat qui passe les tests.</p>
-    <p><b>Glouton</b> : tant qu'un objet rentre, on prend le meilleur et on met à jour la place libre ; on ne revient jamais en arrière.</p>
+  <section class="td-aller-plus-loin">
+  <h2 class="td-partie">Pour aller plus loin</h2>
+  <p class="td-loin-note">Tu as fini la feuille : bravo. Ces questions sont en plus : tu peux t'arrêter avant, ce n'est pas noté contre toi.</p>
+  <p>Un sac de 15 kg : on lance <code>braquage_glouton(musee, 15)</code>, avec le même dictionnaire <code>musee</code> et les mêmes fonctions.</p>
+  <div class="td-colonnes" data-colonnes="2">
+  <section class="td-q" data-type="courte" id="q7" data-bonus data-reponse="200|200 k€|200 000 €|200000 €" data-unite="k€" data-etiquette="Valeur (k€) :">
+    <p class="td-consigne">Quelle est la valeur (en k€) du butin du script ?</p>
+    <p class="td-retour" data-si="15|15 kg|15kg">15 kg, c'est un poids. On demande la valeur : additionne les prix des objets pris.</p>
+    <p class="td-retour" data-si="240|240 k€|240k€">Suis le script pas à pas : au premier tour de la boucle, quel objet <code>choisir_meilleur</code> renvoie-t-il ?</p>
+    <p class="td-aide">Avec 15 kg de place, quel est l'objet le plus cher qui rentre ? Combien de place reste-t-il après lui ?</p>
+    <div class="td-correction"><p>Le script prend la Statue d'or (15 kg) : le sac est plein, plus rien ne rentre. Butin : <b>200</b> k€.</p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="q8" data-bonus data-reponse="240|240 k€|240 000 €|240000 €" data-unite="k€" data-etiquette="Valeur (k€) :">
+    <p class="td-consigne">Quelle est la plus grande valeur (en k€) d'un butin de 15 kg au plus ?</p>
+    <p class="td-retour" data-si="200|200 k€|200k€">200 k€ n'est pas le plus haut possible. Quels objets tiennent ensemble dans 15 kg, et combien rapportent-ils ?</p>
+    <p class="td-retour" data-si="350|350 k€|350k€">Un butin de 350 k€ pèse plus de 15 kg : il ne tient pas dans le sac.</p>
+    <p class="td-aide">Écris quelques butins de 15 kg au plus, avec leur poids et leur valeur : lequel rapporte le plus ?</p>
+    <div class="td-correction"><p>Tableau + Vase + Diadème : 8 kg, <b>240</b> k€, plus que les 200 k€ du script. Le glouton ne trouve pas toujours le meilleur butin : en prenant la Statue d'abord, il remplit le sac et ne peut plus rien ajouter.</p></div>
+  </section>
+  </div>
   </section>
 
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
