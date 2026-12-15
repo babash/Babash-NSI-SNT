@@ -240,7 +240,7 @@ Les fiches de révision de l'enseignant ont un seul libellé de crédit, « Fich
 (dépôt fiches-nsi) » (décision de l'enseignant du 1er décembre 2026) : les 22 fiches de la
 collection le portent et, depuis le 7 décembre 2026, les 25 fiches qui s'appuient sur l'une d'elles
 (cours-quizz et quizz de révision de QuizzNSI, contrôles de notions, annales par notion) la citent
-sous ce nom. « FichesNSI », l'ancien nom de la collection, reste un mot-clé de la fiche « Les
+sous ce nom. « FichesNSI », l'ancien nom de la collection, reste un mot-clé de la fiche « Fiche : Les
 variables et les opérateurs en Python » : la recherche de ce mot la trouve encore.
 
 Une fiche porte un ou plusieurs **types** (`types`, le principal en premier) : les types ne sont
@@ -265,8 +265,17 @@ ces fiches, et `scripts/tests/test_types_quizz.py` les essaie dans Chromium (fil
 étiquette). Règle de l'enseignant du 8 décembre 2026 pour les titres : « tout ce qui est TD
 commence par TD, idem pour le reste », sous la forme « Type : titre », avec une espace insécable
 avant les deux-points. Les deux escape games la suivent depuis le 14 décembre 2026 (« Escape game :
-six énigmes en SNT »), et leur ancien titre se retrouve toujours par la recherche ; les autres
-titres n'ont pas encore été repris.
+six énigmes en SNT »). Depuis le 15 décembre 2026 (décisions de l'enseignant des 14 et 15 décembre),
+la suivent aussi les 22 fiches de révision (« Fiche : Les piles et les files » ; leur accroche ne
+redit plus « Fiche de révision : »), les 22 cours-quizz de QuizzNSI (« Cours-quizz : Piles et
+files »), ses 3 quizz de révision (« Révision-Quizz : Piles et files », sans le « Révision : » de
+leur titre dans QuizzNSI) et les 17 QCM Pronote (« QCM Pronote : … », qui y gagnent l'espace
+insécable). Ces titres sont ceux des fiches du site (bibliothèque et onglets) : QuizzNSI n'ajoute
+pas ces préfixes à ses titres, l'étiquette de sa carte suffisant (décision du 15 décembre 2026), et
+le site des fiches de révision affiche les siens sans « Fiche : ». L'ancien titre se retrouve toujours par
+la recherche : « QuizzNSI » est un mot-clé des 25 fiches de QuizzNSI, et « fiche de révision » un
+mot-clé des 22 fiches de révision. Les autres titres (TD, TP, contrôles…) n'ont pas encore été
+repris.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec

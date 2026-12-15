@@ -17,7 +17,7 @@
 2. **Projette la page d'animation.** Elle affiche un code de séance et un QR code.
 3. **Les élèves rejoignent** depuis un téléphone ou un ordinateur, avec un prénom ou un pseudo.
 4. **Avance dans le cours.** À chaque question, les élèves répondent, puis voient l'explication de leur réponse. Arrête-toi sur l'erreur la plus fréquente : c'est le moment de faire parler la classe.
-5. **Le podium n'arrive qu'à la fin.** Compte environ 45 minutes, ou deux moments plus courts.
+5. **Le podium n'arrive qu'à la fin.** Compte 20 minutes environ pour un cours-quizz d'introduction, de 20 à 30 minutes pour un quizz de révision.
 6. **Sans téléphones** : imprime les questions (le corrigé s'imprime aussi).
 
 ## Les règles fondamentales
@@ -38,11 +38,11 @@
 
 ## Un exemple du site
 
-**[QuizzNSI : « Piles et files »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)** (terminale, environ 45 minutes) : 56 diapositives, dont 20 questions. La partie « Pourquoi ? » part de la boîte de chips en tube, de la file au doukabé et du bouchon jusqu'à Mamoudzou, puis du bouton « Annuler » et de l'imprimante de la salle. Viennent ensuite les définitions, la pile, la file et Python. Les questions vont de « quel élément sort ? » à l'analyse de code.
+**[Cours-quizz : Piles et files](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=quizznsi-piles-files)** (terminale, 20 minutes environ) : 22 écrans, dont 12 questions. La pile part de la boîte de chips en tube, la file du doukabé, du bouchon vers Mamoudzou et de la barge ; puis viennent le bouton « Annuler » et l'imprimante de la salle info. Les questions vont de « quel élément sort en premier ? » à l'analyse de code et aux erreurs.
 
 - Le site : [babash.github.io/quizz-nsi](https://babash.github.io/quizz-nsi/) ; le code source : [babash/quizz-nsi](https://github.com/babash/quizz-nsi).
 - Ce qui circule pendant une séance, et les limites acceptées, sont décrits sur la fiche de la ressource et dans [Les bases Supabase](../../SUPABASE.md).
 
 ## Où on en est
 
-« Piles et files » est le premier cours-quizz, validé par l'auteur en novembre 2026 ; il est plus long (environ 45 minutes, 20 questions) que le gabarit « introduction », décidé ensuite. Un second, de révision sur les conditions et les boucles en première, a été ajouté à QuizzNSI. Il est prévu d'en écrire un pour chaque fiche de révision.
+« Piles et files » est le premier cours-quizz, validé par l'auteur en novembre 2026, puis refait sur le gabarit « introduction » (12 questions, 20 minutes environ). Au 15 décembre 2026, QuizzNSI compte 22 cours-quizz d'introduction et 3 quizz de révision. Dans la bibliothèque et les onglets du site, leur fiche s'intitule « Cours-quizz : … » ou « Révision-Quizz : … » ; QuizzNSI n'ajoute pas ces préfixes à ses titres, l'étiquette de la carte suffit (décision de l'auteur du 15 décembre 2026).
