@@ -150,15 +150,25 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # T417 (accord du Gardien T416) : les messages d'erreur des banques sont ceux de Python 3.13, et un
+      # message dont seul le numéro de ligne diffère est une erreur : le contrôle et ses tests tournent
+      # donc avec Python 3.13, sans changer le python3 des autres étapes (update-environment: false).
+      - name: Installer Python 3.13
+        id: python313
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          update-environment: false
+
       # Chaque banque d'exercices : la forme, puis chaque programme exécuté (le même contrôle que
       # « Publier le site »). Une erreur fait échouer le job ; les avertissements se relisent.
       - name: Contrôler les banques d'exercices
         timeout-minutes: 15
-        run: python3 -B scripts/calendrier_exercices.py
+        run: '"${{ steps.python313.outputs.python-path }}" -B scripts/calendrier_exercices.py'
 
       - name: Tests du contrôle des banques
         timeout-minutes: 5
-        run: python3 -I -B scripts/tests/test_calendrier_exercices.py
+        run: '"${{ steps.python313.outputs.python-path }}" -I -B scripts/tests/test_calendrier_exercices.py'
 
       # Le moteur des 12 mini-jeux, joué dans Chromium avec les deux gabarits d'exemple : une erreur,
       # puis la bonne réponse, au doigt et au clavier, à 320 px en clair et en obscur, sans aucune
