@@ -67,7 +67,11 @@ const AVANT = {
 
 /* ---------------------------------------------------------------- les états (inventés) */
 const MARQUE_A = 'marqueA', MARQUE_B = 'marqueB';
-const PLANQUES = { aucune: null, A: { pseudo: 'Ana', appareil: false, marque: MARQUE_A }, B: { pseudo: 'Bilal', appareil: true, marque: MARQUE_B } };
+// T410 (Gardien T407, D) : deux planques sans marque (marque nulle, ou absente), inatteignables aujourd'hui
+// (CompteCommun.qui() donne toujours une marque) : une session sans marque n'y est jamais accordée, même si les deux
+// marques « valent » null ou undefined
+const PLANQUES = { aucune: null, A: { pseudo: 'Ana', appareil: false, marque: MARQUE_A }, B: { pseudo: 'Bilal', appareil: true, marque: MARQUE_B },
+  'sans-marque': { pseudo: 'Chams', appareil: false, marque: null }, 'marque-absente': { pseudo: 'Lou', appareil: true } };
 const SESSIONS = {
   aucune: null,
   'code-non-relie': { jeton: 'j1', pseudo: 'Ines', code: 'DOMINO-JOKER-482', proprio: 'x1', planque: false, relie: false },
@@ -83,13 +87,13 @@ const REPONSES = { aucune: null, 'pas-relie': { ok: true, relie: false }, relie:
 /* ---------------------------------------------------------------- 1. ce que disent les invariants */
 // I1, I4 (table du LISEZMOI) : avec le réglage
 const ATTENDU_I1 = {
-  aucune: { aucune: true, A: true, B: true },
-  'code-non-relie': { aucune: true, A: false, B: false },
-  'code-sans-code': { aucune: true, A: false, B: false },
-  'planque-A': { aucune: false, A: true, B: false },
-  'relie-A-ici': { aucune: false, A: true, B: false },
-  'relie-sans-marque': { aucune: false, A: false, B: false },
-  'planque-sans-marque': { aucune: false, A: false, B: false }
+  aucune: { aucune: true, A: true, B: true, 'sans-marque': true, 'marque-absente': true },
+  'code-non-relie': { aucune: true, A: false, B: false, 'sans-marque': false, 'marque-absente': false },
+  'code-sans-code': { aucune: true, A: false, B: false, 'sans-marque': false, 'marque-absente': false },
+  'planque-A': { aucune: false, A: true, B: false, 'sans-marque': false, 'marque-absente': false },
+  'relie-A-ici': { aucune: false, A: true, B: false, 'sans-marque': false, 'marque-absente': false },
+  'relie-sans-marque': { aucune: false, A: false, B: false, 'sans-marque': false, 'marque-absente': false },
+  'planque-sans-marque': { aucune: false, A: false, B: false, 'sans-marque': false, 'marque-absente': false }
 };
 for (const se of Object.keys(SESSIONS)) {
   for (const pl of Object.keys(PLANQUES)) {
