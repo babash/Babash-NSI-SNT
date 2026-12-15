@@ -9,6 +9,9 @@
    côtés, et une fois appliqués les retours réécrits déclarés dans la source (champ « retours_t375 » : chacun
    remplace exactement un retour de la référence) ; aucune question nouvelle ; les questions retirées sont celles du
    réglage « questions_retirees ».
+4. T379 (Critique T376) : en plus, les changements déclarés dans le champ « changements_t379 » de la source (objectif,
+   texte d'une option, consigne, fractions des cases fausses d'un choix multiple), appliqués chacun une fois à la
+   référence ; les retours repris en T379 sont dans « retours_t375 » (marqués « tache »: « T379 »).
 
 Usage : python3 -I qcm/outils/controler_condense.py [--ref origin/main]
 Auteur : Babash - NSI Tani Malandi. Licence MIT."""
@@ -86,6 +89,28 @@ def main():
             continue
         la[nom] = la[nom].replace(avant, apres)
     print(f'ok   {f} : {len(source.get("retours_t375", []))} retours réécrits déclarés, appliqués à la référence')
+    for c in source.get('changements_t379', []):
+        nom = noms[c['question']]
+        if c['champ'] == 'objectif':
+            formes = [(f'<strong>Objectif :</strong> {C.texte_html(c["avant"])}</p>',
+                       f'<strong>Objectif :</strong> {C.texte_html(c["apres"])}</p>')]
+        elif c['champ'] == 'option':
+            formes = [(f'<text><![CDATA[{C.texte_brut(c["avant"])}]]></text>\n\t\t\t<feedback>',
+                       f'<text><![CDATA[{C.texte_brut(c["apres"])}]]></text>\n\t\t\t<feedback>')]
+        elif c['champ'] == 'consigne':
+            formes = [(f'<p>{C.texte_html(c["avant"])}</p>', f'<p>{C.texte_html(c["apres"])}</p>')]
+        elif c['champ'] == 'fractions des cases fausses':
+            formes = [(f'<answer fraction="{c["avant"]}" format=', f'<answer fraction="{c["apres"]}" format=')]
+        else:
+            erreurs.append(f'{f} : champ inconnu « {c["champ"]} »')
+            continue
+        for avant, apres in formes:
+            n = la.get(nom, '').count(avant)
+            if n < 1 or (n > 1 and c['champ'] != 'fractions des cases fausses'):
+                erreurs.append(f'{f} : changement T379 introuvable ou ambigu dans la référence ({c["question"]}, {c["champ"]} : {n})')
+                continue
+            la[nom] = la[nom].replace(avant, apres)
+    print(f'ok   {f} : {len(source.get("changements_t379", []))} changements T379 déclarés, appliqués à la référence')
     for i, (nom, bloc) in enumerate(ici):
         if nom not in la:
             erreurs.append(f'{f} : question nouvelle « {nom} »')
@@ -93,7 +118,7 @@ def main():
             erreurs.append(f'{f} : « {nom} » a changé')
         else:
             print(f'ok   {f} : question {i + 1} « {nom} » identique à l\'octet' + (' (ouverture retirée)' if i == 0 else '')
-                  + ' hors retours déclarés')
+                  + ' hors retours et changements déclarés')
     absentes = set(la) - {n for n, _ in ici}
     if absentes != retirees:
         erreurs.append(f'{f} : questions absentes {sorted(absentes)} ≠ réglage questions_retirees {sorted(retirees)}')

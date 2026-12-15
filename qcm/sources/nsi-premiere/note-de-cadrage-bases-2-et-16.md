@@ -76,7 +76,7 @@ Les cinq premières se font sans calcul ; les calculs (deux à quatre étapes) v
 
 **La place des bonnes réponses** : chaque choix unique garde la lettre qu'il a dans la version publiée (réglage `positions` : BDCDCBAA, contrôlé : équilibré, sans série de trois, sans période). Le fichier de chaque question gardée est donc identique, à l'octet, à celui de `main`, hors les retours du § 3 bis et l'ouverture de la question 1 (nombre de questions et durée à jour) : `qcm/outils/controler_condense.py` le prouve.
 
-**La durée** : base 10,1 minutes ; × 1,5 = 15,15 ; + 12 retours (3) ; + ouverture (0,5) = 18,65, soit **20 minutes environ** (avant : 21 questions, 45 minutes). Sous la cible de 30 minutes : la question la plus calculatoire (q13) prend 3,1 minutes, × 1,5 compris.
+**La durée** : base 10,1 minutes ; × 1,5 = 15,15 ; + 12 retours (3) ; + ouverture (0,5) = 18,65, soit **20 minutes environ** (après T379 : base 10,3 ; × 1,5 = 15,4 ; + 3 + 0,5 = 18,9 ; toujours 20 minutes) (avant : 21 questions, 45 minutes). Sous la cible de 30 minutes : la question la plus calculatoire (q13) prend 3,1 minutes, × 1,5 compris.
 
 **Ce qui change autour des questions** (forme, pour que tout dise vrai) :
 - ouverture : « 12 questions, 20 minutes environ : tu cliques, coches, tapes ou relies. » (les façons de répondre sont tirées des types : elles ne changent pas) ; accroche, « Ce QCM t'entraîne… » et « Tu vérifies… » inchangés (toujours vrais : les conversions de nombres et d'une couleur restent) ;
@@ -108,7 +108,9 @@ En relisant les 12 questions gardées contre les règles de la tâche (« un ret
 | q13 | 111101100001 (en binaire) | C'est l'écriture binaire de F61 : les groupes 0001 et 0110 sont inversés. | C'est l'écriture binaire de F61 : deux groupes de 4 bits sont dans le mauvais ordre. Écris les 4 bits de chaque chiffre de F16, dans l'ordre des chiffres. |
 | q13 | 160 (en décimal) | 160 vaut A0 en hexadécimal. F16 est bien plus grand : F × 256 dépasse déjà 3800. | 160 vaut A0 en hexadécimal. F16 a trois chiffres, et F, le plus grand chiffre hexadécimal, a le poids 256 : F16 est bien plus grand que 160. |
 
-Contrôles : le script de calcul (`nsi1-bases-2-et-16-calculs.py`, lancé par `verifier_qcm.py`) recalcule chaque bonne réponse, chaque option qui vient d'une erreur programmée et chaque nombre écrit dans un retour (55 affirmations), et refuse un retour d'option fausse qui contient une bonne réponse. « Deux composantes sur trois sont justes » (q15) est vrai pour les deux options concernées et ne désigne pas la bonne case : deux options ont deux composantes justes.
+Contrôles : le script de calcul (`nsi1-bases-2-et-16-calculs.py`, lancé par `verifier_qcm.py`) recalcule chaque bonne réponse, chaque option qui vient d'une erreur programmée et chaque nombre écrit dans un retour, et refuse un retour d'option fausse qui contient une bonne réponse.
+
+**Correction (T379, Critique T376, I1).** Cette version de la note affirmait ici que « Deux composantes sur trois sont justes » (q15) ne désignait pas la bonne case. C'était faux : elle ne regardait que la première phrase. Le retour disait aussi quelle composante était fausse ; l'élève savait alors lesquelles étaient justes, et il ne restait qu'une option. De même, « 2898 est proche » (q07) désignait 2988, la seule option proche. Ces retours, et quatre autres, sont repris au § 7.
 
 ## 4. Les questions retirées ne sont pas perdues
 
@@ -133,3 +135,43 @@ Gardées entières dans la source (`questions` + réglage `questions_retirees`),
 ## 6. Les contrôles avant de rendre
 
 `construire_qcm.py` ; `verifier_qcm.py` (17 QCM, 0 erreur) ; `essais_a_l_envers.py` (0 essai raté ; l'essai « trous à taper annoncés à listes » se fait sur la version complète du QCM, puisque le QCM condensé n'a plus de trous) ; `duree_qcm.py` ; chaque réponse et chaque nombre d'un retour des 12 questions recalculés par exécution (les vérifications de la source, `python3 -I`) ; XML bien formé ; les 15 autres XML identiques à `main` ; aperçu à 320 px et corrigé imprimé regardés ; `caracteres.py`, `sensibles.py`.
+
+## 7. Corrections après la Critique T376 (T379, 15/12)
+
+Verdict de la Critique T376 : « à corriger » (1 bloquant, 4 importants). La révision touche au fond par décision de l'enseignant (« Condense-le », 14/12 ; « Le condenser », 15/12) ; les changements de fond ci-dessous (I2, I3, I4) sont soumis au chef d'orchestre, qui les a demandés (tâche T379). Le passage binaire → hexadécimal, jamais posé, n'est pas ajouté (question posée à l'enseignant) ; le QCM garde 12 questions.
+
+### Changements de fond (avant → après)
+
+| N° | Question | Avant | Après | Raison |
+|---|---|---|---|---|
+| 8 | q12, le nombre qui suit 9F | options 9F1, 9G, A0, 910 | options AF, 9G, A0, 910 | I2 : A0 était la seule option sans 9. AF (le 1 ajouté au chiffre de gauche, F inchangé) est une erreur typique, calculée par le script (`hex(0x9F + 16)`), et partage le A de la bonne option. Lettre juste inchangée (C). |
+| 7 | q11, les nombres 1, 10, 100… en base 16 | « les puissances de 2 / 8 / 10 / 16 » | les mêmes, suivies de leurs premiers termes : (1, 2, 4, 8…), (1, 8, 64, 512…), (1, 10, 100, 1000…), (1, 16, 256, 4096…) | I3 : « les puissances de 2 » était vraie terme à terme (16 = 2⁴, 256 = 2⁸). Les quatre options ont la même forme ; chaque suite est calculée par le script. |
+| 3 et 12 | q03 et q13, les deux choix multiples | cases fausses à 0 ; « Coche toutes les bonnes réponses. » | cases fausses à −50 (une case fausse retire autant qu'une case juste rapporte : réglage `penalite_qcm` du QCM modèle des arbres, dont l'import est confirmé) ; « Coche toutes les bonnes réponses, et seulement elles. », la consigne du modèle | I4 : sans cela, si Pronote suit les fractions du fichier, tout cocher rapportait le point. Les deux questions ont deux cases justes : −50, comme le modèle pour deux cases justes (la Critique proposait −100 et −33 ; le modèle applique −100 / nombre de cases justes). La notation reste « à essayer » (bloc pour l'enseignant·e). |
+
+### Changements de forme
+
+- **B1 (N6) : objectifs sans la réponse.** q10 : « Savoir qu'un chiffre hexadécimal s'écrit sur 4 bits. » → « Savoir combien de bits il faut pour écrire un chiffre hexadécimal. » ; q11 : « Relier l'écriture 1 suivi de zéros aux puissances de la base. » → « Lire la valeur des nombres 1, 10, 100… écrits en base 16. » ; q12 : « Compter en base 16 avec une retenue. » → « Compter en base 16. » (« avec une retenue » écartait AF et 9G). Les 12 noms et les 12 objectifs relus : les 9 autres ne contiennent ni la réponse ni le mot qui la distingue. Contrôle ajouté au script (`DISTINCTIFS`).
+- **I1 : retours qui désignaient la case**, et retours voisins relus avec `ne_designe_pas` (ajouté au script, comme celui des arbres : au moins deux autres options restent possibles après ce que le retour dit juste ou faux) :
+
+| Question | Option | Avant | Après |
+|---|---|---|---|
+| q07 | 2898 | 2898 est proche, mais ce n'est pas la somme exacte. Écris au brouillon… | 2898 n'est pas la somme exacte. Écris au brouillon… |
+| q07 | 8829 | 8829 ne vient pas de ce calcul. Le chiffre de gauche… | 8829 n'est pas la valeur de 0xBAC. Le chiffre de gauche… (S2 : « ce calcul » sans antécédent) |
+| q15 | (0, 134, 1B) | Deux composantes sur trois sont justes. Mais 134… | Le rouge (0) est juste. Mais 134… (restent possibles : (0, 56, 1B), (0, 56, 39)) |
+| q15 | (0, 56, 39) | Deux composantes sur trois sont justes. Mais 39… | Le rouge (0) est juste. Mais 39… (restent : (0, 134, 1B), (0, 56, 1B)) |
+| q15 | (0, 134, 39) | Les deux composantes ont été converties à l'envers : 0x86 vaut 134 et 0x27 vaut 39. Il faut partir de 86 et de 27, en décimal. | Le rouge (0) est juste. Mais 134 est l'écriture décimale de 0x86 : pour le vert, tu as converti dans le mauvais sens. Refais chaque conversion en partant de 86 et de 27, en décimal : combien de fois 16, et quel reste ? (l'ancien retour, non réécrit en T375, ne laissait que la bonne case) |
+| q13 | 111101100001 | C'est l'écriture binaire de F61 : deux groupes de 4 bits sont dans le mauvais ordre. Écris… | C'est l'écriture binaire de F61, pas de F16. Écris… (« dans le mauvais ordre » désignait l'autre option binaire) |
+| q05 | a en base 16, b en base 2 | Regarde la lettre de chaque préfixe : le b de 0b vient de binary (binaire, en anglais), le x de 0x vient de hexadecimal. Quelle base annonce chacun ? | Regarde la lettre de chaque préfixe : de quel mot anglais vient le b de 0b ? Et le x de 0x ? Quelle base annonce chacun ? |
+| q12 | AF (avant : 9F1) | Ajouter 1, ce n'est pas écrire un 1 à la fin. F + 1 donne 0 avec une retenue sur le chiffre de gauche. | Ici, 1 a été ajouté au 9, et le F n'a pas changé. Quand on ajoute 1, c'est le chiffre de droite qui augmente : que donne F + 1 en base 16 ? |
+| q11 | puissances de 2, de 10 | C'est vrai en base 2 (en base 10)… | Ce serait le cas en base 2 (en base 10)… (comme le retour de la base 8) |
+| q14 | 32 | 32 = 16 + 16 : on additionne au lieu de multiplier. Chaque valeur du premier chiffre se combine avec les 16 du second. | 32 = 16 + 16. Mais chaque valeur du premier chiffre se combine avec chacune des 16 valeurs du second : combien de paires cela fait-il ? (S3 : l'ancien donnait la fin du raisonnement) |
+| q04 | Base 10 | … Dans quelle base des lettres servent-elles de chiffres ? | … Dans quelle base les lettres servent-elles de chiffres ? (S4) |
+
+  Retours relus avec `ne_designe_pas` et gardés : q12 « 9G » (« on revient à 0 » : restent A0 et 910) et « 910 » (« il s'ajoute au 9 » : restent AF et A0 ; c'est AF qui rend ce retour sûr). Les autres retours des choix uniques ne disent rien de juste sur une option.
+- **Ouverture et bloc (S1, ne dire que le vrai)** : « Ce QCM t'entraîne à écrire un entier en binaire et en hexadécimal. » → « Ce QCM t'entraîne à lire et à écrire un entier en hexadécimal. » ; objectif du bloc : « S'entraîner aux conversions entre les bases 2, 10 et 16, à la main. » → « Lire l'écriture hexadécimale ; la convertir à la main en décimal et en binaire, et passer du décimal à l'hexadécimal. » ; barème : « les choix multiples sont notés en tout ou rien, sauf réglage de Pronote ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote) ».
+
+### Durée
+Base 10,3 minutes ; × 1,5 = 15,4 ; + 3 (retours) + 0,5 (ouverture) = 18,9 : **20 minutes environ**, inchangé.
+
+### Preuves
+`controler_condense.py` applique à `main` les 20 retours déclarés (`retours_t375`, dont 12 repris ou ajoutés en T379) et les 12 changements de `changements_t379` (3 objectifs, 5 options, 2 consignes, 2 réglages de fractions), et exige l'égalité à l'octet des 12 questions ; les 15 autres XML sont identiques à `main` ; pour les listes, seule l'accroche change. Le script de calcul (61 affirmations, 7 retours essayés par `ne_designe_pas`, noms et objectifs contrôlés) est essayé à l'envers par `essais_a_l_envers.py` (5 essais T379 : objectif qui donne la réponse, objectif qui isole la case, « deux composantes justes », « proche », l'ancienne option 9F1 : tous refusés).

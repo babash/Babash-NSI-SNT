@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Script de calcul du QCM « Bases 2 et 16 », version condensée (T375, 15/12/2026).
+"""Script de calcul du QCM « Bases 2 et 16 », version condensée (T375, 15/12/2026 ; corrigée en T379).
 
 Pour chacune des 12 questions gardées, recalcule par exécution :
 - la bonne réponse, et la valeur de chaque option fausse quand elle vient d'une erreur programmée ;
 - chaque nombre écrit dans un énoncé, une option ou un retour (AFFIRMATIONS : le fragment de texte, mot pour mot,
   et le calcul qui le prouve) ;
 puis vérifie que chaque nombre écrit dans les retours et les options est couvert par une affirmation (aucun nombre
-de retour n'échappe au calcul) et qu'aucun retour d'option fausse ne contient la bonne réponse (règle N7).
+de retour n'échappe au calcul) et qu'aucun retour d'option fausse ne contient la bonne réponse (règle N7) ;
+T379 (Critique T376) : le nom et l'objectif affichés ne contiennent ni la réponse ni le mot qui la distingue (N6,
+DISTINCTIFS) ; un retour qui dit ce qui est juste (ou faux) laisse au moins deux autres options possibles
+(ne_designe_pas, comme le script du QCM des arbres).
 
 Lancé par verifier_qcm.py (`--source <fichier json>`) ; seul : python3 -I qcm/sources/nsi-premiere/nsi1-bases-2-et-16-calculs.py
 Auteur : Babash - NSI Tani Malandi. Licence MIT."""
@@ -38,7 +41,7 @@ JUSTES = {
     'q05': ['a en base 2, b en base 16'],
     'q06': ['hex()'],
     'q10': len(b(0xF)),
-    'q11': ['les puissances de 16'],
+    'q11': [f'les puissances de 16 ({", ".join(str(16 ** k) for k in range(4))}…)'],
     'q12': [hex(h('9F') + 1)[2:].upper()],
     'q14': [str(16 * 16)],
     'q07': [str(h('BAC'))],
@@ -63,10 +66,10 @@ AFFIRMATIONS = [
     ('q04', "La base 10 n'a que les chiffres 0 à 9", max(int(c) for c in '0123456789') == 9),
     ('q04', 'en base 16, les chiffres vont de 0 à 9, puis de A', h('9') + 1 == h('A')),
     ('q05', '0b (pour binary) annonce la base 2, 0x (pour hexadecimal) la base 16', bin(5)[:2] == '0b' and hex(5)[:2] == '0x'),
-    ('q05', 'le b de 0b vient de binary', bin(5).startswith('0b')),
     ('q06', "oct() donne l'écriture en base 8 (octale)", oct(8) == '0o10'),
     ('q12', 'on écrit 0 et on retient 1', hex(h('F') + 1) == '0x10'),
-    ('q12', 'F + 1 donne 0 avec une retenue', (h('F') + 1) % 16 == 0 and (h('F') + 1) // 16 == 1),
+    ('q12', "Ici, 1 a été ajouté au 9, et le F n'a pas changé", hex(h('9F') + 16)[2:].upper() == 'AF'),
+    ('q12', 'que donne F + 1 en base 16', True),
     ('q12', 'on revient à 0 et on ajoute une retenue', (h('F') + 1) % 16 == 0),
     ('q05', 'a vaut 11 et b vaut 4113', 0b1011 == 11 and 0x1011 == 4113),
     ('q06', "int('ff', 16) lit un texte hexadécimal et donne l'entier 255", int('ff', 16) == 255),
@@ -80,6 +83,10 @@ AFFIRMATIONS = [
     ('q11', 'multiplie par 2', int('10', 2) == 2 * int('1', 2)),
     ('q11', 'où 10 vaut 8', int('10', 8) == 8),
     ('q11', '10 fois la précédente', int('10', 10) == 10),
+    ('q11', 'les puissances de 2 (1, 2, 4, 8…)', [2 ** k for k in range(4)] == [1, 2, 4, 8]),
+    ('q11', 'les puissances de 8 (1, 8, 64, 512…)', [8 ** k for k in range(4)] == [1, 8, 64, 512]),
+    ('q11', 'les puissances de 10 (1, 10, 100, 1000…)', [10 ** k for k in range(4)] == [1, 10, 100, 1000]),
+    ('q11', 'les puissances de 16 (1, 16, 256, 4096…)', [h(s) for s in ('1', '10', '100', '1000')] == [16 ** k for k in range(4)]),
     ('q11', '1 = 16⁰, 10 = 16¹ = 16, 100 = 16² = 256, 1000 = 16³ = 4096',
      [h(s) for s in ('1', '10', '100', '1000')] == [16 ** 0, 16, 256, 4096] == [1, 16, 16 ** 2, 16 ** 3]),
     ('q12', 'après F (15)', h('F') == 15),
@@ -88,6 +95,7 @@ AFFIRMATIONS = [
     ('q12', '9 + 1 = A', hex(9 + 1) == '0xa'),
     ('q12', 'Donc 9F + 1 = A0 (de 159 à 160)', h('9F') + 1 == h('A0') and h('9F') == 159 and h('A0') == 160),
     ('q14', '32 = 16 + 16', 16 + 16 == 32),
+    ('q14', 'chacune des 16 valeurs du second', len('0123456789ABCDEF') == 16),
     ('q14', '128 = 2⁷, ce serait avec 7 bits', 2 ** 7 == 128),
     ('q14', '16 × 16 = 256 nombres, de 00 à FF (0 à 255)', 16 * 16 == 256 and h('FF') == 255 and h('00') == 0),
     ('q14', "16, c'est avec un seul chiffre", len('0123456789ABCDEF') == 16),
@@ -95,22 +103,20 @@ AFFIRMATIONS = [
     ('q07', 'de droite à gauche : 1, 16, 256', [16 ** k for k in range(3)] == [1, 16, 256]),
     ('q07', 'B × 16² + A × 16 + C = 11 × 256 + 10 × 16 + 12 = 2816 + 160 + 12 = 2988',
      11 * 256 == 2816 and 10 * 16 == 160 and 2816 + 160 + 12 == 2988 == h('BAC')),
-    ('q07', '2898 est proche, mais ce n\'est pas la somme exacte', 2898 != h('BAC') and abs(2898 - h('BAC')) < 100),
-    ('q07', '8829 ne vient pas de ce calcul', 8829 != h('BAC')),
+    ('q07', "2898 n'est pas la somme exacte", 2898 != h('BAC')),
+    ('q07', "8829 n'est pas la valeur de 0xBAC", 8829 != h('BAC')),
     ('q15', 'codé (0, 86, 27) en décimal', True),
-    ('q15', 'Deux composantes sur trois sont justes. Mais 134 est l\'écriture décimale de 0x86',
-     h('86') == 134 and hex(0)[2:] == '0' and hex(27)[2:].upper() == '1B'),
-    ('q15', 'Deux composantes sur trois sont justes. Mais 39 est l\'écriture décimale de 0x27',
-     h('27') == 39 and hex(86)[2:] == '56'),
-    ('q15', '0x86 vaut 134 et 0x27 vaut 39', h('86') == 134 and h('27') == 39),
+    ('q15', "Le rouge (0) est juste. Mais 134 est l'écriture décimale de 0x86", hex(0)[2:] == '0' and h('86') == 134 != 86),
+    ('q15', "Le rouge (0) est juste. Mais 39 est l'écriture décimale de 0x27", hex(0)[2:] == '0' and h('27') == 39 != 27),
+    ('q15', 'en partant de 86 et de 27, en décimal', hex(86) == '0x56' and hex(27) == '0x1b'),
     ('q15', '86 = 5 × 16 + 6, donc 56 ; 27 = 1 × 16 + 11, donc 1B',
      divmod(86, 16) == (5, 6) and divmod(27, 16) == (1, 11) and hex(86) == '0x56' and hex(27) == '0x1b'),
     ('q15', 'on écrirait #00561B', '#' + ''.join(f'{v:02X}' for v in (0, 86, 27)) == '#00561B'),
     ('q13', '3937 vaut F61 en hexadécimal', hex(3937) == '0xf61'),
     ('q13', 'quel est le poids de 6 ? de 1 ? de F ?', True),
     ('q13', "C'est l'écriture binaire de F61", b(h('F61')) == '111101100001'),
-    ('q13', 'deux groupes de 4 bits sont dans le mauvais ordre',
-     b(h('F61'))[:4] == b(h('F16'))[:4] and b(h('F61'))[4:8] == b(h('F16'))[8:] and b(h('F61'))[8:] == b(h('F16'))[4:8]),
+    ('q13', "C'est l'écriture binaire de F61, pas de F16", b(h('F61')) != b(h('F16'))),
+    ('q13', 'Écris les 4 bits de chaque chiffre de F16', all(len(b(h(c)).zfill(4)) == 4 for c in 'F16') and h('F') < 2 ** 4),
     ('q13', '160 vaut A0 en hexadécimal', hex(160) == '0xa0'),
     ('q13', 'F, le plus grand chiffre hexadécimal, a le poids 256', h('F') == 15 and 16 ** 2 == 256),
     ('q13', 'F16 est bien plus grand que 160', h('F16') > 160),
@@ -128,7 +134,42 @@ ERREURS = {
             '160 (en décimal)': f'{h("A0")} (en décimal)'},
     'q14': {'32': str(16 + 16), '128': str(2 ** 7), '16': str(16)},
     'q07': {'8892': '2988'[::-1]},
+    'q12': {'AF': hex(h('9F') + 16)[2:].upper(),        # le 1 ajouté au chiffre de gauche (T379, à la place de 9F1)
+            '9G': '9' + chr(ord('F') + 1),               # F + 1 écrit comme une lettre de plus
+            '910': '9' + hex(h('F') + 1)[2:]},           # la retenue écrite à part
+    'q11': {f'les puissances de {n} ({", ".join(str(n ** k) for k in range(4))}…)':
+            f'les puissances de {n} ({", ".join(str(n ** k) for k in range(4))}…)' for n in (2, 8, 10)},
 }
+
+# N6 (T379) : le nom et l'objectif affichés ne contiennent ni la bonne réponse, ni le mot qui la distingue
+DISTINCTIFS = {
+    'q01': [], 'q04': ['Base 16', 'lettre'], 'q03': ['Base 10', 'Base 16'], 'q05': ['base 2', 'base 16', 'binaire'],
+    'q06': ['hex', 'hex()'], 'q10': ['4', 'quatre'], 'q11': ['puissance', 'puissances', '4096', '256'],
+    'q12': ['A0', 'retenue'], 'q14': ['256', 'octet'], 'q07': ['2988'], 'q15': ['56', '1B', '00561B'],
+    'q13': ['3862', '111100010110'],
+}
+
+# ne_designe_pas (T379) : pour chaque retour qui dit ce qui est juste ou faux, la phrase qui le dit (mot pour mot) et
+# ce qu'elle permet d'en déduire ; en plus de l'option de l'élève, au moins deux options doivent rester possibles.
+INDICES = ['proche', 'presque', 'sur trois sont justes', 'dans le mauvais ordre']
+
+
+def composantes(o):
+    return [c.strip() for c in o.strip('()').split(',')]
+
+
+PRESQUE = [
+    ('q15', '(0, 134, 1B)', ['Le rouge (0) est juste', 'pour le vert, tu as converti dans le mauvais sens'],
+     lambda o: composantes(o)[0] == '0' and composantes(o)[1] != '134'),
+    ('q15', '(0, 134, 39)', ['Le rouge (0) est juste', 'pour le vert, tu as converti dans le mauvais sens'],
+     lambda o: composantes(o)[0] == '0' and composantes(o)[1] != '134'),
+    ('q15', '(0, 56, 39)', ['Le rouge (0) est juste', 'pour le bleu, tu as converti dans le mauvais sens'],
+     lambda o: composantes(o)[0] == '0' and composantes(o)[2] != '39'),
+    ('q12', 'AF', ["le F n'a pas changé", "c'est le chiffre de droite qui augmente"], lambda o: o[-1] != 'F'),
+    ('q12', '9G', ['on revient à 0'], lambda o: o.endswith('0')),
+    ('q12', '910', ["il s'ajoute au 9"], lambda o: o[0] == 'A'),
+    ('q07', '2898', ["n'est pas la somme exacte"], lambda o: True),
+]
 
 NOMBRE = re.compile(r'(?<![\w])(?:0[box][0-9a-fA-F]+|[0-9][0-9A-Fa-f]*|[A-F][0-9A-F]+)(?![\w])')
 
@@ -186,9 +227,37 @@ def main():
         for n in NOMBRE.findall(q.get('feedback', '')):
             if n not in couverts:
                 erreurs.append(f'{qid} : nombre « {n} » du retour non couvert par un calcul')
+    par_id = {q['id']: q for q in gardees}
+    for q in gardees:   # N6
+        affiche = q['nom'] + ' ' + q.get('objectif', '')
+        for mot in DISTINCTIFS[q['id']] + ([str(JUSTES[q['id']])] if q.get('type') == 'numerique' else []):
+            if re.search(r'(?<![\w])' + re.escape(mot) + r'(?![\w])', affiche, re.I):
+                erreurs.append(f'{q["id"]} : le nom ou l\'objectif affiché contient « {mot} » (N6)')
+    for qid, eleve, phrases, compatible in PRESQUE:   # ne_designe_pas
+        q = par_id[qid]
+        textes = [o['texte'] for o in q['options']]
+        retour_eleve = next(o['feedback'] for o in q['options'] if o['texte'] == eleve)
+        for ph in phrases:
+            if ph not in retour_eleve:
+                erreurs.append(f'{qid} : « {ph} » absent du retour de « {eleve} »')
+        autres = [o for o in textes if o != eleve and compatible(o)]
+        if len(autres) < 2 or not any(o in JUSTES[qid] for o in autres):
+            erreurs.append(f'{qid} : le retour de « {eleve} » ne laisse que {autres} (ne_designe_pas)')
+    for o_q in gardees:   # un retour d'option fausse ne situe pas l'option par rapport à la bonne (Critique T376, I1)
+        for o in o_q.get('options', []):
+            for mot in INDICES:
+                if not o.get('juste') and mot in o['feedback'].lower():
+                    erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit « {mot} » (désigne la bonne case)')
+    for o_q in gardees:   # tout retour d'option fausse d'un choix unique qui dit « juste » est déclaré dans PRESQUE
+        if o_q.get('type', 'qcu') == 'qcu':
+            for o in o_q['options']:
+                if not o.get('juste') and re.search(r'\bjustes?\b|\bbien\b', o['feedback']) and \
+                        (o_q['id'], o['texte']) not in {(x, e) for x, e, _, _ in PRESQUE}:
+                    erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit ce qui est juste sans être déclaré à ne_designe_pas')
     for e in erreurs:
         print('ERREUR', e)
-    print(f'{len(gardees)} questions, {len(AFFIRMATIONS)} affirmations recalculées : {len(erreurs)} erreur(s)')
+    print(f'{len(gardees)} questions, {len(AFFIRMATIONS)} affirmations recalculées, {len(PRESQUE)} retours essayés '
+          f'contre les options (ne_designe_pas), noms et objectifs relus (N6) : {len(erreurs)} erreur(s)')
     sys.exit(1 if erreurs else 0)
 
 

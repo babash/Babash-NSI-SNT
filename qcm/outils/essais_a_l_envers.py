@@ -180,7 +180,16 @@ for nom, avant, apres in (
         ('T375 : un nombre non calculé ajouté à un retour', 'quel est le poids de 6 ?', 'quel est le poids de 6 (il vaut 7) ?'),
         ('T375 : le retour d\'une option fausse donne la bonne réponse', "Vérifie d'abord", "Le bon résultat est 2988. Vérifie d'abord"),
         ('T375 : une bonne option fausse', '"texte": "(0, 56, 1B)"', '"texte": "(0, 57, 1B)"'),
-        ('T375 : une option fausse qui n\'est plus l\'erreur programmée', '"texte": "(0, 134, 39)"', '"texte": "(0, 134, 38)"')):
+        ('T375 : une option fausse qui n\'est plus l\'erreur programmée', '"texte": "(0, 134, 39)"', '"texte": "(0, 134, 38)"'),
+        ('T379 : un objectif qui donne la réponse (N6, q10)', '"objectif": "Savoir combien de bits il faut pour écrire un chiffre hexadécimal."',
+         '"objectif": "Savoir qu\'un chiffre hexadécimal s\'écrit sur 4 bits."'),
+        ('T379 : un objectif qui isole la bonne option (N6, q12)', '"objectif": "Compter en base 16."',
+         '"objectif": "Compter en base 16 avec une retenue."'),
+        ('T379 : un retour qui désigne la case (q15, deux composantes justes)', 'Le rouge (0) est juste. Mais 134',
+         'Le rouge (0) et le bleu (1B) sont justes. Mais 134'),
+        ('T379 : un retour qui désigne la case (q07, « proche »)', "2898 n'est pas la somme exacte.",
+         "2898 est proche, mais ce n'est pas la somme exacte."),
+        ('T379 : l\'ancienne option 9F1, qui n\'est pas l\'erreur programmée', '"texte": "AF"', '"texte": "9F1"')):
     r = calcul_bases(avant, apres)
     print(f'{"ok " if r else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')
     if not r:
