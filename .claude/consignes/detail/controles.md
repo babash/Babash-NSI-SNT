@@ -23,6 +23,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 - **Début du sujet** : 4 ou 5 points de cours courts que tout le monde peut prendre ; points entiers ou demi-points, total 20.
 - **Longueur** : avant le 8/12, les fiches disaient « 2 à 3 fois le temps de l'enseignant·e » ; fonctions courtes : 8 lignes environ.
 - **C22** : les contrôles de terminale gardent « Recopier et compléter », comme au bac ; les contrôles de première suivent la règle des TD.
+- **Consignes** (14/12, confirmée le 15/12 ; source : `coordination/decisions-2026-12-15.md` du projet) : le Calendrier tutoie ; les contrôles restent impersonnels. Une consigne de contrôle est à l'infinitif, comme au bac (« Écrire une fonction… », « Compléter »). Ce n'est pas encore le cas partout : le 15/12, la plupart des sujets publiés vouvoient au moins une fois (« Complétez », « Justifiez », « Rédigez vos réponses »), et deux tutoient (`cc-prem-conditions-boucles-fonctions`, `cc-prem-types-construits`). À reprendre contrôle par contrôle, sans toucher aux énoncés officiels du bac.
 - **Style** : « les contrôles gardent le style de ceux d'Overleaf » (24/11).
 - **Aucune notion pas encore vue** : « Remplace le 3 par un sans récursivité » (24/11).
 - **Mi-chapitre** : un contrôle de notions simple à corriger (19/11), sur le modèle de son évaluation d'ABR.
