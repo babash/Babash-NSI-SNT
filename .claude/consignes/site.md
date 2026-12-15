@@ -25,7 +25,7 @@ Un site pratique pour un·e prof qui cherche une ressource : ses propres créati
 13. Une ressource externe ne se modifie pas ; sa fiche est créditée à son site d'origine et signale ce qui lui manque.
 
 ## La recherche
-14. **Une liste courte de « notions du bac » par niveau passe devant le thésaurus** (pastilles, page par notion, recherche) ; « Arbres » réunit arbres et ABR ; les notions rares sont repliées. Principe validé, pas encore publié. (C16, 1/12)
+14. **Une liste courte de « notions du bac » par niveau passe devant le thésaurus** (pastilles, page par notion, recherche) ; « Arbres » réunit arbres et ABR ; les notions rares sont repliées. Publiée le 15/12 ; la liste validée au clic (14/12, confirmée le 15/12) est `donnees/referentiels/notions-cles.json`. (C16, 1/12)
 15. Les filtres ont trois états : rien, inclure, exclure. (1/12)
 
 ## La visibilité

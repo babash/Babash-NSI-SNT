@@ -10,7 +10,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 | C16 | 30/11 | « Les mots-clés sont toujours aussi peu pratiques (ce qui devrait être mis en avant sont les notions de sujet de bac : arbres, graphes, protocoles de routage, POO…) ; à la place on a une architecture peut-être plus riche mais peu pratique. Garde l'ontologie si tu le souhaites mais rends la recherche plus pratique pour un prof. Tu peux prendre exemple sur d'autres sites de ressources. » | La recherche et les filtres mettent en avant une liste courte de notions, celles des sujets de bac ; l'arbre complet des référentiels reste derrière. | Bibliothèque, recherche |
 
 Précisions et remplacements :
-- **C16** : Principe d'une liste courte de notions validé le 1/12 ; pas encore publié.
+- **C16** : Principe d'une liste courte de notions validé le 1/12 ; liste par niveau validée au clic le 14/12 (« Publier telle quelle » ; pastilles sans ressource : « Les garder, en pointillés »), confirmée le 15/12 ; publiée le 15/12 (T366).
 
 ## Les règles proposées par les Critiques
 
@@ -20,7 +20,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 
 ## Décisions, cas limites et exceptions
 - **C13** : « SQL case » désigne CyberCase. Les préférences par niveau : `coordination/gout-de-l-enseignant.md`.
-- **C16, recherche par notions** : clics du 1/12 : publier les trois entrées ensemble (pastilles, page par notion, recherche) ; la pastille « Arbres » = arbres et ABR ensemble (ABR reste une pastille) ; notions rares repliées. Prototype sur `archi/t171-recherche-notions`, jamais publié ; premier des todos avancés (8/12 : « après l'avatar, la recherche par notions »). À montrer à l'enseignant avant publication si la liste des notions par niveau n'a pas été validée mot pour mot.
+- **C16, recherche par notions** : clics du 1/12 : publier les trois entrées ensemble (pastilles, page par notion, recherche) ; la pastille « Arbres » = arbres et ABR ensemble (ABR reste une pastille) ; notions rares repliées. Prototype sur `archi/t171-recherche-notions`, repris par T325 et T404 (`archi/t325-recherche-notions`) ; premier des todos avancés (8/12 : « après l'avatar, la recherche par notions ») ; la liste des notions par niveau a été validée mot pour mot au clic (14/12, confirmée le 15/12), puis publiée le 15/12 (T366).
 - **Types** (7/12, 8/12) : `quizz` (« Quizz »), `qcm-pronote` (« QCM Pronote »), `escape-game` (« Escape game » : « idem escape game, qui devient une catégorie »). Les 16 fiches `qcm-…` perdent « Évaluation ». Les quizz externes : au jugement du Bibliothécaire, dit dans le rapport.
 - **Séquence des arbres** : le QCM Pronote de révision va à l'étape « Réviser », après `td-bac-arbres` et `td-bac-abr` (délégation, 8/12).
 - **Filtres** (1/12) : « un appui qui tourne » (neutre, inclure, exclure).

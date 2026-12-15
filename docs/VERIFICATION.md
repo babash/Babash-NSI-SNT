@@ -52,7 +52,9 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   thésaurus et de la recherche (`scripts/tests/test_notions.py`, `scripts/tests/test_recherche.js`),
   celui de l'histogramme des annales, dont les nombres sont comparés à ceux de
   `scripts/annales_histogramme.py` (`scripts/tests/test_annales_histogramme.js`, depuis le
-  1er décembre 2026), celui de la validation de l'[espace administrateur](ADMIN.md), comparée à celle du script
+  1er décembre 2026), celui des notions clés de la recherche par notions, dont la liste validée par
+  l'enseignant, mot pour mot et dans l'ordre (`scripts/tests/test_notions_cles.js`, depuis le
+  15 décembre 2026), celui de la validation de l'[espace administrateur](ADMIN.md), comparée à celle du script
   (`scripts/tests/test_admin_donnees.js`), et celui des dépôts renommés
   (`scripts/tests/test_depots_renommes.py`, depuis le 21 novembre 2026) :
   une branche qui casserait la publication est ainsi repérée avant d'arriver sur `main`. Les avertissements et les informations sont dans le

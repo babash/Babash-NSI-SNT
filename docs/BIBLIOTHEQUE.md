@@ -16,20 +16,25 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
 - une **recherche** par mots-clés et par notions : elle comprend les synonymes du thésaurus,
   tolère les fautes de frappe et fouille aussi le texte des documents hébergés sur le site
   (chargé à la première recherche) ;
-- des **filtres** sur tous les classements : enseignement, niveau, programme officiel, notions
-  travaillées, type, modalités, prérequis, durée, documents, formats, langages, données d'élèves,
-  origine, autrices et auteurs, compétences Pix, statut de la fiche. Depuis le 1er décembre 2026
+- des **filtres** sur tous les classements : enseignement, niveau, notions clés (depuis le
+  15 décembre 2026, voir plus bas), programme officiel, toutes les notions du thésaurus (le filtre
+  « Notions travaillées » d'avant le 15 décembre 2026), type, modalités, prérequis, durée, documents,
+  formats, langages, données d'élèves, origine, autrices et auteurs, compétences Pix, statut de la
+  fiche. Depuis le 1er décembre 2026
   (T192), dans les filtres en liste, un même bouton rond tourne : rien, inclure (✓), exclure
   (« sans », valeur barrée), puis rien ; au clavier, Espace ou Entrée, et Suppr remet à rien. Les
   valeurs incluses d'un même filtre s'ajoutent ; une valeur exclue retire toujours. L'adresse note
   une exclusion par `sans-<filtre>=…` (`?sans-type=evaluation`), et les anciens liens restent
-  valides. « Programme officiel » et « Notions travaillées » gardent leurs cases à cocher et se
-  déplient par un chevron ; depuis T207, ces cases carrées sont dessinées par la feuille de style :
+  valides. « Programme officiel » et « Toutes les notions (thésaurus) » gardent leurs cases à cocher et se
+  déplient par un chevron (l'aide écrite au-dessus des filtres dit encore « Notions travaillées » le
+  15 décembre 2026) ; depuis T207, ces cases carrées sont dessinées par la feuille de style :
   vide, un cadre seul, en clair comme en obscur ; cochée, un carré plein dans le cadre, et le nom
   en gras souligné. Le style des filtres et de l'histogramme des annales est dans
   `assets/style.css` (§ 8 et 8 bis), et non plus injecté par les scripts ;
-- un tri, deux vues (liste ou cartes) et la **fiche complète** de chaque ressource
-  (`?r=identifiant`), avec ses documents et sa place dans les rubriques ;
+- un tri, deux vues (liste ou cartes), une troisième pour une seule notion clé choisie sans
+  recherche (« Par étape », la vue par défaut de la page d'une notion, voir plus bas ; `vue=liste` ou
+  `vue=cartes` dans l'adresse pour les deux autres), et la **fiche complète** de chaque ressource
+  (`?r=identifiant`), avec ses documents, ses notions clés et sa place dans les rubriques ;
 - depuis le 1er décembre 2026 (T218, demande de l'enseignant : « une sorte de tf-idf »), le tri
   **« Pertinence »**, choisi par défaut dès qu'une recherche ou une valeur incluse d'un filtre est
   active (`assets/recherche.js`, `Pertinence`, et `assets/bibliotheque.js`). On range d'abord par le
@@ -50,8 +55,9 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (79 cas le
   14 décembre 2026) et `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
-- la **recherche par notions** (T171, T325 et T404 ; liste validée mot pour mot par l'enseignant le
-  14 décembre 2026, `donnees/referentiels/notions-cles.json`, `assets/notions-cles.js`) : une rangée de
+- la **recherche par notions** (critique C16 de l'enseignant ; T171, T325 et T404 ; liste validée mot pour
+  mot par l'enseignant le 14 décembre 2026, confirmée le 15, et publiée le 15 décembre 2026 par T366 ;
+  `donnees/referentiels/notions-cles.json`, `assets/notions-cles.js`) : une rangée de
   pastilles par niveau passe devant le thésaurus. Terminale, « Notions du bac » : POO, Dictionnaires,
   Piles et files, Arbres, ABR, Graphes, SQL, Processus, Routage, Chiffrement, Récursivité, Diviser pour
   régner, Programmation dynamique, Recherche textuelle (repliées sous « Autres notions du programme » :
@@ -60,9 +66,14 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   Architecture, Linux, Réseau, Conditions et boucles, Fonctions, Tris, Dichotomie, Gloutons, k plus
   proches voisins (repliées : Flottants et texte, Variables, Chaînes de caractères, Parcours d'un
   tableau, Complexité, Histoire). SNT : les sept thèmes, l'intelligence artificielle (hors programme)
-  et Programmation. Le chiffre d'une pastille compte les ressources de la bibliothèque ; une notion
-  sans ressource garde sa pastille, en pointillés, avec 0, et la légende le dit en mots (choix de
-  l'enseignant du 14 décembre 2026). Une pastille ouvre **la page de la notion**
+  et Programmation. Le chiffre d'une pastille compte les ressources de la bibliothèque qui ont le
+  niveau de la liste et dont une notion travaillée entre dans la notion clé (avec ses notions plus
+  étroites ; en SNT, le programme suffit) : sur la page de niveau aussi, c'est toute la bibliothèque,
+  pas seulement la rubrique. Une notion sans ressource garde sa pastille, en pointillés, avec 0, et la
+  légende le dit en mots (choix de l'enseignant du 14 décembre 2026, confirmé le 15) ; le 15 décembre
+  2026, cinq pastilles de rangée sont dans ce cas : Chiffrement, Programmation dynamique et Recherche
+  textuelle en terminale, k plus proches voisins en première, Objets connectés en SNT. Une pastille
+  ouvre **la page de la notion**
   (`?cle=<niveau>:<notion>`, par exemple `?cle=terminale:arbres`) : ses ressources rangées par étape
   de séquence (cours-quizz, fiches, TD, TP et activités, TD type bac en terminale, réviser, contrôle,
   puis pour l'enseignant·e et ailleurs sur le web ; une proposition déduite du type de chaque
@@ -73,8 +84,18 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   (« Aucune ressource de la bibliothèque sur … pour l'instant ») et garde ce lien. Une recherche qui
   nomme une notion clé (« arbre binaire de recherche », « chiffrement ») montre d'abord la carte de
   sa page ; un mot de niveau (« terminale », « 1re ») est lu comme le niveau. Les pages SNT, NSI
-  première et NSI terminale montrent la rangée de leur niveau. Tests :
-  `node scripts/tests/test_notions_cles.js` (dont la liste validée, mot pour mot et dans l'ordre) ;
+  première et NSI terminale montrent la rangée de leur niveau. Les textes courts des pastilles sont
+  des libellés du thésaurus : dix y ont été ajoutés comme libellés alternatifs (« piles et files »,
+  « mise au point », « paradigmes », « calculabilité », « flottants et texte », « Web »,
+  « architecture », « conditions et boucles », « gloutons », « parcours d'un tableau » ; Linux,
+  Réseau et Tris l'étaient déjà). La recherche lit donc ces mots comme la notion qui les porte : le
+  15 décembre 2026, « web » trouve 43 ressources au lieu de 18, « conditions et boucles » 124 au lieu
+  de 46 (une seule notion, Structures de contrôle, au lieu de deux mots exigés), « piles et files »
+  35 au lieu de 24, « parcours d'un tableau » 13 au lieu de 60 et « mise au point » 14 au lieu de 35 ;
+  « quiz », « quizz », « QCM », « questionnaire », « boucle », « arbres », « routage » ou
+  « chiffrement » trouvent les mêmes ressources qu'avant. Tests :
+  `node scripts/tests/test_notions_cles.js` (50 cas le 15 décembre 2026, dont la liste validée, mot
+  pour mot et dans l'ordre) ;
 - une adresse qui garde la recherche, les filtres, le tri et la vue : elle se partage telle quelle.
 
 Son chapeau mène aussi à **la page des annales du bac NSI par notion** (`bibliotheque/annales/`,
