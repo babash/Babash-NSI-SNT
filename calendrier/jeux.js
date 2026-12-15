@@ -72,9 +72,12 @@
     if (q.affiche_fautif != null) return '<div class="console" role="note"><span class="console-titre">' + esc(q.etiquette || (sql ? "La requête affiche" : aucun ? "Ce qui se passe" : "Le programme affiche")) + ' :</span><pre>' + (q.affiche_fautif === "" ? (sql ? "(aucune ligne)" : "(rien)") : CV.esc(q.affiche_fautif)) + "</pre></div>";
     return "";
   };
-  // un arbre binaire { v, g, d }, dessiné en SVG : une colonne de 40 unités par nœud, réduite à la largeur de l'écran.
-  // T408, mesuré dans Chromium : à 320 px, étiquettes de 12 px jusqu'à 7 nœuds, 10,8 px à 8, 9,6 px à 9, 8,6 px à 10
-  // (le contrôle des banques refuse plus de 9 nœuds et signale 9)
+  // un arbre binaire { v, g, d }, dessiné en SVG : une colonne par nœud (l'ordre de gauche à droite est l'ordre infixe),
+  // réduite à la largeur de l'écran. T408 : à partir de 8 nœuds, si aucune étiquette n'a plus de 2 caractères, la
+  // colonne passe de 40 à 32 unités (deux nœuds voisins de colonne ne sont jamais à la même profondeur : les cercles
+  // ne se touchent pas). Mesuré dans Chromium à 320 px (288 px utiles) : étiquettes de 12 px jusqu'à 9 nœuds courts
+  // (7 sinon), puis 10,8 px à 10 nœuds courts, 9,8 px à 11 ; l'arbre est toujours vu en entier. Le contrôle des banques
+  // (scripts/calendrier_exercices.py) fait le même calcul : il signale sous 12 px et refuse sous 9,6 px.
   CV.arbre = function (a) {
     if (!a) return "";
     var noeuds = [], aretes = [], rang = 0, prof = 0;
@@ -85,7 +88,8 @@
       if (g) aretes.push([moi, g]); if (d) aretes.push([moi, d]);
       return moi;
     })(a, 0);
-    var L = 40, H = 52, r = 15, W = rang * L, Ht = (prof + 1) * H;
+    var court = noeuds.every(function (n) { return String(n.v).length <= 2; });
+    var L = rang >= 8 && court ? 32 : 40, H = 52, r = 15, W = rang * L, Ht = (prof + 1) * H;
     var X = function (n) { return n.x * L + L / 2; }, Y = function (n) { return n.y * H + r + 4; };
     return '<svg class="arbre" viewBox="0 0 ' + W + " " + Ht + '" role="img" aria-label="Arbre binaire de ' + noeuds.length + ' nœuds" style="max-width:' + Math.max(W, 120) + 'px">' +
       aretes.map(function (e) { return '<line x1="' + X(e[0]) + '" y1="' + Y(e[0]) + '" x2="' + X(e[1]) + '" y2="' + Y(e[1]) + '"/>'; }).join("") +

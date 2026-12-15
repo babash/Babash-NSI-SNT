@@ -2,7 +2,7 @@
 
 Cette page est pour l'Atelier qui écrit la banque d'un **thème**. Un thème est un chapitre (« Listes et dictionnaires ») ou une notion plus fine (« Les boucles », « Le binaire »). L'enseignant·e coche librement plusieurs thèmes pour un calendrier, quel que soit le niveau de sa classe (une terminale peut recevoir des thèmes de première), et les cases alternent entre eux, tour à tour (voir « Ce qu'un·e élève voit réellement d'une banque »). Une case du calendrier est un exercice : un mini-jeu de **10 minutes au plus**, en **3 niveaux** (Facile, Moyen, Costaud). L'élève choisit son niveau, et un niveau suffit pour valider la case.
 
-**Depuis T408 (15/12/2026)** : un préambule replié au-dessus du code (la classe `Noeud`, écrite une fois par exercice), un retour propre à la question pour « combien » et la sortie à taper, des en-têtes propres pour « associer », du code dans un « mémo » sans `executer`, et la limite vraie d'un arbre dessiné (9 nœuds). Voir « Le préambule », « Le retour d'une réponse fausse » et « Les compléments ».
+**Depuis T408 (15/12/2026)** : un préambule replié au-dessus du code (la classe `Noeud`, écrite une fois par exercice), un retour propre à la question pour « combien » et la sortie à taper, des en-têtes propres pour « associer », du code dans un « mémo » sans `executer`, et un arbre dessiné plus serré, avec ses vraies limites à 320 px. Voir « Le préambule », « Le retour d'une réponse fausse » et « Les compléments ».
 
 **État au 24/11/2026 :** 9 banques de 30 exercices (dont `snt-internet-web`, la première sans programme : `langage` « aucun »), **270 exercices** (le contrôle complet : 0 erreur). **Le moteur joue 12 types de mini-jeux** depuis le 24/11 (T135). Les arbres s'écrivent de deux façons, que les élèves doivent connaître toutes les deux (décision de l'enseignant du 20/11) : la classe courte `Noeud(v, g, d)` et la classe du cours `ArbreBinaire(valeur, gauche, droit)` ; un thème qui parle d'arbres les fait alterner.
 
@@ -177,7 +177,18 @@ Une question de chaque, juste (le contrôle passe) :
 
 - **Le message, toujours.** Une « trouver l'erreur » montre sous le code ce que fait le programme fautif (règle de l'enseignant du 20/11) : le message réel, sa sortie, ou « ne s'arrête jamais ». Le `but` dit seulement ce que doit faire le programme. `scripts/calendrier_migrer_erreurs.py --ecrire` range ces champs à partir de l'exécution.
 - **SQL.** Chaque programme s'exécute sur une base neuve : `PRAGMA foreign_keys = ON`, puis `base_sql` en entier. Un programme peut enchaîner des mises à jour (`INSERT`, `UPDATE`, `DELETE`) puis un `SELECT` : on affiche le résultat de la dernière instruction. La page montre les tables de `base_sql`, repliables, au-dessus de chaque question : après toute modification de `base_sql`, relancer `python3 scripts/calendrier_exercices.py --tables` (le contrôle refuse un fichier `<thème>.tables.json` pas à jour).
-- **Un arbre binaire.** Une question (sauf « associer », « paniers », « mémo » et « bits ») peut porter un champ `arbre` : `{"v": 8, "g": {"v": 3}, "d": {"v": 10, "d": {"v": 14}}}` (`v` : étiquette ; `g` et `d` : sous-arbres). La page le dessine au-dessus de la question : une colonne par nœud, le tout réduit à la largeur de l'écran. **Ce que l'on lit vraiment à 320 px** (mesuré dans Chromium le 15/12, T408) : des étiquettes de 12 px jusqu'à 7 nœuds, 10,8 px à 8 nœuds, 9,6 px à 9 nœuds (lisible avec une lettre, tout juste avec deux chiffres), 8,6 px à 10 nœuds, 5,8 px à 15. **Le contrôle refuse un arbre de plus de 9 nœuds et signale un arbre de 9 nœuds** ; 8 de préférence. Une étiquette de plus de 4 caractères déborde du cercle : le contrôle la signale ; au-delà de 3, elle touche le trait du cercle.
+- **Un arbre binaire.** Une question (sauf « associer », « paniers », « mémo » et « bits ») peut porter un champ `arbre` : `{"v": 8, "g": {"v": 3}, "d": {"v": 10, "d": {"v": 14}}}` (`v` : étiquette ; `g` et `d` : sous-arbres). La page le dessine au-dessus de la question, **toujours en entier** : une colonne par nœud (de gauche à droite, l'ordre infixe), le tout réduit à la largeur de l'écran ; à partir de 8 nœuds, si aucune étiquette n'a plus de 2 caractères, les colonnes se resserrent (32 unités au lieu de 40). **Ce que l'on lit vraiment à 320 px** (mesuré dans Chromium le 15/12, T408) :
+
+| Nœuds | Étiquettes de 1 ou 2 caractères | Étiquettes de 3 ou 4 caractères |
+|---|---|---|
+| jusqu'à 7 | 12 px | 12 px |
+| 8 | 12 px | 10,8 px |
+| 9 | 12 px | 9,6 px |
+| 10 | 10,8 px | 8,6 px (refusé) |
+| 11 | 9,8 px | refusé |
+| 12 et plus | refusé (9 px) | refusé |
+
+**Le contrôle fait le même calcul que la page : il signale une étiquette sous 12 px et refuse sous 9,6 px.** Des lettres ou des nombres de 2 chiffres, et 9 nœuds au plus : c'est le cas confortable. Un arbre de 15 nœuds (un ABR équilibré à 4 niveaux) ne tient pas à 320 px : il demanderait une autre disposition (Designer). Une étiquette de plus de 4 caractères déborde du cercle : le contrôle la signale ; au-delà de 3, elle touche le trait du cercle.
 - **Les places.** Le contrôle avertit quand la bonne réponse est toujours au même endroit : la ligne fausse toujours la dernière, la bonne proposition toujours la première, toutes les affirmations vraies. La page mélange les propositions, mais le corrigé et la relecture les lisent dans l'ordre.
 
 ## Le préambule : un début de programme commun, replié (T408)

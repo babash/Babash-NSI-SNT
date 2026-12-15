@@ -22,7 +22,7 @@ Pour chaque thème du catalogue (calendrier/exercices/catalogue.json) :
      - bits     : les bits valent la cible (base 10, 16 ou couleur RVB).
      T408 : une question peut avoir un préambule replié (la classe Noeud…), écrit dans l'exercice ou dans la
      question ; le programme exécuté est alors toujours préambule + code (et préambule + chaque carte), et le
-     préambule seul doit s'exécuter sans rien afficher. Un arbre dessiné a 9 nœuds au plus (lisible à 320 px).
+     préambule seul doit s'exécuter sans rien afficher. Un arbre dessiné garde des étiquettes de 9,6 px au moins à 320 px (même calcul que la page).
      Python : python3 -I dans un processus à part, 3 s au plus (une boucle infinie
      voulue dans un programme fautif compte comme « différent »). SQL : SQLite en
      mémoire, sur la base_sql du chapitre ; une ligne par enregistrement, les
@@ -278,7 +278,16 @@ def montre_programme(t, it):
     return False
 
 
-NOEUDS_MAX, NOEUDS_SIGNALES, ETIQUETTE_MAX = 9, 9, 4
+ETIQUETTE_MAX = 4
+UTILE_320 = 288  # la largeur du jeu sur un écran de 320 px (gouttières de 16 px)
+
+
+def police_320(a):
+    """La taille des étiquettes d'un arbre dessiné à 320 px, comme CV.arbre (jeux.js) : 12 px réduits à la largeur
+    utile ; une colonne de 40 unités par nœud, 32 à partir de 8 nœuds si aucune étiquette n'a plus de 2 caractères."""
+    n = noeuds(a)
+    col = 32 if n >= 8 and all(len(e) <= 2 for e in etiquettes(a)) else 40
+    return round(12 * min(1, UTILE_320 / (n * col)), 1)
 
 
 def noeuds(a):
@@ -455,11 +464,12 @@ def forme(chap, ex, ou, rp):
                 if INTERDITS_PY.search(pre):
                     rp.erreur(o2, "préambule : input, open, eval, exec ou un module : le résultat doit être le même à chaque exécution")
             if "arbre" in it:
-                nb = noeuds(it["arbre"])
-                if nb > NOEUDS_MAX:
-                    rp.erreur(o2, f"arbre de {nb} nœuds : {NOEUDS_MAX} au plus (à 320 px, 8,6 px d'étiquette à 10 nœuds, illisible)")
-                elif nb >= NOEUDS_SIGNALES:
-                    rp.avert(o2, f"arbre de {nb} nœuds : étiquettes de 9,6 px à 320 px, lisibles avec une lettre, tout juste avec deux chiffres ; 8 nœuds au plus de préférence")
+                nb, px = noeuds(it["arbre"]), police_320(it["arbre"])
+                pxt = str(px).replace(".", ",").removesuffix(",0")
+                if px < 9.6:
+                    rp.erreur(o2, f"arbre de {nb} nœuds : étiquettes de {pxt} px à 320 px, illisibles (9,6 px au moins ; moins de nœuds, ou des étiquettes de 2 caractères au plus)")
+                elif px < 12:
+                    rp.avert(o2, f"arbre de {nb} nœuds : étiquettes de {pxt} px à 320 px au lieu de 12 (lisibles avec une lettre, tout juste avec deux chiffres sous 10,8 px)")
                 longues = sorted(set(e for e in etiquettes(it["arbre"]) if len(e) > ETIQUETTE_MAX))
                 if longues:
                     rp.avert(o2, f"étiquettes de plus de {ETIQUETTE_MAX} caractères ({', '.join(longues[:3])}) : elles débordent du cercle")

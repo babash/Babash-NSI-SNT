@@ -926,7 +926,7 @@
       "required": [
         "v"
       ],
-      "description": "Un arbre binaire, dessiné par la page au-dessus de la question : v est l'étiquette du nœud, g et d ses sous-arbres gauche et droit (absents ou null pour un arbre vide). Une colonne par nœud, réduite à la largeur de l'écran : à 320 px, les étiquettes font 12 px jusqu'à 7 nœuds, 10,8 px à 8, 9,6 px à 9 (mesuré le 15/12, T408). Le contrôle refuse plus de 9 nœuds et signale 9 nœuds, et une étiquette de plus de 4 caractères (elle déborde du cercle).",
+      "description": "Un arbre binaire, dessiné par la page au-dessus de la question : v est l'étiquette du nœud, g et d ses sous-arbres gauche et droit (absents ou null pour un arbre vide). Une colonne par nœud, toujours vu en entier, réduit à la largeur de l'écran ; à partir de 8 nœuds, des colonnes plus serrées si aucune étiquette n'a plus de 2 caractères. À 320 px (mesuré le 15/12, T408) : étiquettes de 12 px jusqu'à 9 nœuds d'étiquettes courtes (7 nœuds sinon), 10,8 px à 10 nœuds courts (8 sinon), 9,8 px à 11 nœuds courts, 9,6 px à 9 nœuds longs. Le contrôle signale une étiquette sous 12 px, refuse sous 9,6 px, et signale une étiquette de plus de 4 caractères (elle déborde du cercle).",
       "properties": {
         "v": {
           "type": [

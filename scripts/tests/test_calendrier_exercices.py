@@ -295,13 +295,22 @@ class Preambule(unittest.TestCase):
 
     def test_arbre_trop_grand(self):
         def peigne(n):
-            return None if n == 0 else {"v": "N%d" % n, "g": peigne(n - 1)}
+            return None if n == 0 else {"v": "N%02d" % n, "g": peigne(n - 1)}
         d = banque_preambule(["sortie"])
-        d["exercices"][0]["niveaux"][0]["items"][0]["arbre"] = peigne(10)
-        self.assertTrue(any("10 nœuds" in x for x in erreurs(d)))
-        d["exercices"][0]["niveaux"][0]["items"][0]["arbre"] = peigne(9)
+        q = d["exercices"][0]["niveaux"][0]["items"][0]
+        q["arbre"] = peigne(10)  # étiquettes de 3 caractères (N01…N10) : colonnes de 40, 8,6 px
+        self.assertTrue(any("10 nœuds" in x and "illisibles" in x for x in erreurs(d)))
+        q["arbre"] = peigne(9)  # 9,6 px : signalé
         self.assertEqual(erreurs(d), [])
-        self.assertTrue(any("9 nœuds" in x for x in avertissements(d)))
+        self.assertTrue(any("9 nœuds" in x and "9,6 px" in x for x in avertissements(d)))
+        def court(n):
+            return None if n == 0 else {"v": n, "g": court(n - 1)}
+        q["arbre"] = court(9)  # étiquettes courtes : colonnes de 32, 12 px, rien à signaler
+        self.assertEqual(erreurs(d), [])
+        self.assertFalse(any("nœuds" in x for x in avertissements(d)))
+        q["arbre"] = court(12)  # 9 px
+        self.assertTrue(any("12 nœuds" in x for x in erreurs(d)))
+        self.assertEqual([ce.police_320(court(k)) for k in (7, 8, 9, 10, 11)], [12, 12, 12, 10.8, 9.8])
 
     def test_sql_sans_preambule(self):
         d = banque_preambule(["sortie"])
