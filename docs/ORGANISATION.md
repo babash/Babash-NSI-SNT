@@ -43,7 +43,10 @@ calendrier/                 le Calendrier des vacances, en service depuis le 20/
                             (index.html), l'espace enseignant·e (prof.html), les banques d'exercices
                             (exercices/, contrôlées à chaque envoi et à chaque publication ; depuis le 1/12/2026,
                             exercices/outils/aides_orphelines.py signale une aide qui cite un nom absent du code de
-                            sa question, à lancer à la main) et les migrations de sa base (supabase/, voir SUPABASE.md)
+                            sa question, à lancer à la main ; le format et ses règles : exercices/LISEZMOI.md, qui
+                            demande depuis le 15/12/2026 de garder à côté de chaque banque nouvelle le script qui la
+                            fabrique et calcule ses réponses, exercices/outils/<thème>.py ; les 9 banques publiées
+                            n'ont pas encore le leur) et les migrations de sa base (supabase/, voir SUPABASE.md)
 assets/                     mise en page et fonctionnement (ne pas toucher)
   signal-commun.css         la palette et les polices communes au site et aux TD (style « Signal
                             pirate », 21/11/2026), leur seule source depuis le 24/11/2026 ;

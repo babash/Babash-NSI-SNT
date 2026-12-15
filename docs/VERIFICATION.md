@@ -12,8 +12,11 @@ Depuis le 17 novembre 2026, le site est mis en ligne par le workflow **« Publie
 
 1. valide les données de la bibliothèque (`scripts/valider_donnees.py`) ;
 2. contrôle les banques d'exercices du Calendrier des vacances (`scripts/calendrier_exercices.py`,
-   depuis le 20 novembre 2026) : leur forme, puis chaque programme, exécuté avec Python ou SQLite,
-   doit afficher ce que l'exercice annonce ; une erreur arrête aussi la publication ;
+   depuis le 20 novembre 2026) : leur forme, puis chaque programme, précédé de son préambule s'il en
+   a un (T408), exécuté avec Python ou SQLite, doit afficher ce que l'exercice annonce ; une erreur
+   arrête aussi la publication. Depuis le 15 décembre 2026 (T417), cette étape tourne avec Python 3.13,
+   installé par l'action officielle setup-python pour elle seule (les autres gardent le `python3` de l'image) :
+   les messages d'erreur des banques sont ceux de Python 3.13 ;
 3. construit les fichiers de la bibliothèque à partir des fiches (`scripts/construire_bibliotheque.py`,
    voir [l'onglet Bibliothèque](BIBLIOTHEQUE.md#longlet-bibliothèque)) ;
 4. prépare le site à publier : tout le dépôt, sauf les fichiers et dossiers cachés (`.github/`,
@@ -70,14 +73,18 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
 - **Calendrier des vacances**, depuis le 24 novembre 2026 (T135), à chaque modification, sur toutes
   les branches, et à la demande : le contrôle des banques d'exercices (`scripts/calendrier_exercices.py`,
   le même que « Publier le site » : la forme, puis chaque programme exécuté avec Python ou SQLite),
-  ses tests (`scripts/tests/test_calendrier_exercices.py`), depuis le 15 décembre 2026 (T402, T410)
+  ses tests (`scripts/tests/test_calendrier_exercices.py`), tous deux avec Python 3.13 depuis le
+  15 décembre 2026 (T417, comme dans « Publier le site »), depuis le même jour (T402, T410)
   les tests de la page des élèves, sans base ni navigateur (voir plus bas), puis le moteur des 12 mini-jeux joué
   dans Chromium (`scripts/tests/test_calendrier_jeux.py`, avec Playwright 1.63.0) : chaque niveau
   des deux gabarits d'exemple, une erreur puis la bonne réponse, au doigt et au clavier, à 320 px
   en clair et en obscur, sans aucune requête hors de la machine. Une banque fautive est ainsi
   vue sur la branche de l'Atelier, avant d'arriver sur `main`. Une erreur fait échouer le contrôle ;
-  les avertissements (exercices pas encore relus, puzzles trop longs pour essayer toutes les
-  dispositions) se lisent dans le journal du job.
+  depuis le 15 décembre 2026 (T408, T414), c'en est une aussi qu'un arbre aux étiquettes de moins de
+  9,6 px sur un écran de 320 px, ou qu'un `message` d'« erreur » qui ne diffère du message réel
+  (préambule et code exécutés ensemble) que par son numéro de ligne : le numéro cité est celui de
+  l'écran, préambule compris. Les avertissements (exercices pas encore relus, puzzles trop longs pour
+  essayer toutes les dispositions) se lisent dans le journal du job.
   Les tests de la page des élèves : les décisions du portier (`calendrier/eleve-portier.js`) sur
   toutes les combinaisons d'états, avec leur équivalence aux décisions écrites avant T402
   (`scripts/tests/test_calendrier_portier.js`, 685 cas), et la structure de `calendrier/eleve.js`
