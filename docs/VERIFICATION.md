@@ -70,13 +70,25 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
 - **Calendrier des vacances**, depuis le 24 novembre 2026 (T135), à chaque modification, sur toutes
   les branches, et à la demande : le contrôle des banques d'exercices (`scripts/calendrier_exercices.py`,
   le même que « Publier le site » : la forme, puis chaque programme exécuté avec Python ou SQLite),
-  ses tests (`scripts/tests/test_calendrier_exercices.py`), puis le moteur des 12 mini-jeux joué
+  ses tests (`scripts/tests/test_calendrier_exercices.py`), depuis le 15 décembre 2026 (T402, T410)
+  les tests de la page des élèves, sans base ni navigateur (voir plus bas), puis le moteur des 12 mini-jeux joué
   dans Chromium (`scripts/tests/test_calendrier_jeux.py`, avec Playwright 1.63.0) : chaque niveau
   des deux gabarits d'exemple, une erreur puis la bonne réponse, au doigt et au clavier, à 320 px
   en clair et en obscur, sans aucune requête hors de la machine. Une banque fautive est ainsi
   vue sur la branche de l'Atelier, avant d'arriver sur `main`. Une erreur fait échouer le contrôle ;
   les avertissements (exercices pas encore relus, puzzles trop longs pour essayer toutes les
   dispositions) se lisent dans le journal du job.
+  Les tests de la page des élèves : les décisions du portier (`calendrier/eleve-portier.js`) sur
+  toutes les combinaisons d'états, avec leur équivalence aux décisions écrites avant T402
+  (`scripts/tests/test_calendrier_portier.js`, 685 cas), et la structure de `calendrier/eleve.js`
+  (`scripts/tests/test_calendrier_structure.py` : deux portes seules dessinent un écran entier ou
+  ouvrent une fenêtre ; quatre mises à jour partielles, nommées, écrivent encore dans la page, et une
+  réponse de la base n'y est dessinée que pour la session qui l'a demandée ; un code n'arrive à
+  l'écran que par un seul chemin). Ce second essai lit le texte : il reconnaît les écritures de
+  contenu (`innerHTML`, `outerHTML`, `textContent`, `innerText`, l'ajout ou le retrait d'un élément,
+  l'avatar, le jeu), mais pas un attribut, une classe ou la valeur d'un champ (essayé par le Gardien
+  T415). Les autres essais de la page, avec une base locale et Chromium, se lancent à la main : leur
+  liste est dans `calendrier/supabase/LISEZMOI.md` (« Les essais »).
 - **Moteur d'avatars**, depuis le 24 novembre 2026 (T133b), à chaque modification, sur toutes les
   branches, et à la demande : `node charte/tester-equipage.js`, sans navigateur (une demi-minute
   environ). L'existant doit se dessiner au caractère près comme avec le moteur de référence (celui
