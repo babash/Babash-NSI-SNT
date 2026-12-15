@@ -3,7 +3,7 @@
 
    Module sans dépendance. Il dessine en pixel art (grille de 48 x 64,
    gabarit A « tout rond », contour automatique de 1 px) un avatar
-   décrit par un petit objet JSON, dans l'un des sept états, et le
+   décrit par un petit objet JSON, dans l'un des huit états, et le
    margouillat vert à turbine, posable partout.
 
      Equipage.creer(element, description, options)  -> poignée
@@ -25,7 +25,7 @@
 (function (racine) {
   'use strict';
 
-  var VERSION = '2.3.0';
+  var VERSION = '2.4.0';
   var CONTOUR = '#1b1530', NOIR = '#2b2143';
   var NC = '#3ff0ff', NR = '#ff4fb8', NJ = '#e8ff3a', NV = '#8a5bff', NO = '#ff9a3a', NG = '#5dff8a';
 
@@ -463,12 +463,14 @@
   var POSES_BRAS = {
     repos: ['dddddd', 'dddddd'], haut: ['ooooou', 'ooooou'], salut: ['dddddd', 'ooooouu'], salut2: ['dddddd', 'oooouuu'],
     tenir: ['dddddd', 'dOdOdd'], ouvert: ['dOdOdd', 'dOdOdd'], assis: ['dOdOdd', 'dOdOdd'], triste: ['dddddd', 'dddddd'],
-    clavier: ['ddddiii', 'ddddiii'], clavier2: ['dddiiii', 'ddddiii'], clavier3: ['ddddiii', 'dddiiii']
+    clavier: ['ddddiii', 'ddddiii'], clavier2: ['dddiiii', 'ddddiii'], clavier3: ['ddddiii', 'dddiiii'],
+    /* 2.4 (T300b) : la marche, un bras qui balance vers l'avant à tour de rôle */
+    marche1: ['dOdddd', 'dddddd'], marche2: ['dddddd', 'dOdddd']
   };
   function bras(c, pose) {
     if (c.assis && (pose === 'repos' || pose === 'triste' || pose === 'ouvert' || pose === 'tenir')) pose = 'assis';
     var mv = (POSES_BRAS[pose] || POSES_BRAS.repos).slice();
-    if (pose === 'repos' && TIENT[c.cfg.acc]) mv[1] = POSES_BRAS.tenir[1];
+    if ((pose === 'repos' || pose === 'marche1' || pose === 'marche2') && TIENT[c.cfg.acc]) mv[1] = POSES_BRAS.tenir[1];
     var l = c.tx0 - 2, r = c.tx1 + 1;
     if (pose === 'triste') { l += 1; r -= 1; }
     return [chemin(l, TY + 1, -1, mv[0]), chemin(r, TY + 1, 1, mv[1]), pose];
@@ -478,7 +480,14 @@
     pose = pose || {};
     var c = new Ctx(cfg, pose);
     objetsDerriere(c);
-    arriere(c); jambes(c); objetsPieds(c); torse(c);
+    arriere(c); jambes(c);
+    /* 2.4 : le pied se lève avant ce qui reste au sol (le ballon), après ce qui se porte aux pieds (palmes, bottes…) */
+    var leve = pose.pas && !c.assis && !SANS_CORPS[c.lig], auSol = own(AU_SOL, cfg.o.pieds);
+    if (leve && auSol) leverPied(c, pose.pas);
+    if (!leve || auSol) lueurPied(c, leve);
+    objetsPieds(c);
+    if (leve && !auSol) { leverPied(c, pose.pas); lueurPied(c, leve); }
+    torse(c);
     var b = bras(c, pose.bras || 'repos');
     c.BL = b[0]; c.BR = b[1]; c.brasPose = b[2];
     peindreBras(c, c.BL, 0); peindreBras(c, c.BR, 1);
@@ -492,6 +501,30 @@
     R.sur(c.L); R.sur(c.F, 0, 0, false);
     R.main = c.BR[c.BR.length - 1];
     return R;
+  }
+
+  /* ---------- 2.4 (T300b) : la marche. Le pied (chaussure, cheville et ce qui est aux pieds) se lève de 2 pixels,
+     à gauche (pas 1) ou à droite (pas 2) ; seuls les pixels sous le bas du pantalon, de ce côté du corps, bougent (ce qui reste au sol, AU_SOL, est dessiné après le pied levé et ne bouge pas).
+     Rien n'est appelé hors de l'état « marche » : les autres images ne changent pas. */
+  var AU_SOL = { ballon_foot: 1, skate: 1, nuage_taxi: 1 }; /* T401 : le nuage-taxi reste entier sous les pieds */
+  function leverPied(c, cote) {
+    var L = c.L, x0 = cote === 1 ? 0 : CX, x1 = cote === 1 ? CX - 1 : W - 1, LEVE = 2, pris = [];
+    L.p.forEach(function (v, k) {
+      var x = k % K, y = (k - x) / K;
+      if (x >= x0 && x <= x1 && y >= SY0 && y <= G + 1) pris.push([x, y, v, L.m.has(k)]);
+    });
+    pris.forEach(function (a) { L.p.delete(a[1] * K + a[0]); L.m.delete(a[1] * K + a[0]); });
+    pris.forEach(function (a) { var k = (a[1] - LEVE) * K + a[0]; L.p.set(k, a[2]); if (a[3]) L.m.add(k); else L.m.delete(k); });
+  }
+
+  /* T411 : la lueur de la fleur du pied Greffé·e (calque des lueurs, que leverPied ne déplace pas) monte avec le pied ;
+     elle se pose juste après le pied levé, à la place qu'elle avait dans l'ordre du dessin */
+  function lueurPied(c, leve) {
+    var x = c.lueurPied;
+    if (x === undefined) return;
+    c.lueurPied = undefined;
+    var haut = leve && (c.pose.pas === 1 ? x < CX : x >= CX);
+    c.glow(x, G - (haut ? 2 : 0), NJ, 2, 0.3);
   }
 
   /* ---------- arrière */
@@ -657,7 +690,9 @@
     if (c.lig === 'greffe') {
       [[c.lx0 - 1, -1], [c.rx0 + c.legW, 1]].forEach(function (v) { for (var k = 1; k < 5; k++) c.px(v[0] + v[1] * k, G - (k === 2 ? 1 : 0), '#6b4a2e'); });
       x = c.rx0 + c.legW + 5;
-      c.px(x, G, NJ); c.px(x, G - 1, '#9aa3b8'); c.glow(x, G, NJ, 2, 0.3);
+      c.px(x, G, NJ); c.px(x, G - 1, '#9aa3b8');
+      /* T411 : dans la marche, la lueur attend que le pied soit levé (lueurPied) ; ailleurs, rien ne change */
+      if (c.pose.pas) c.lueurPied = x; else c.glow(x, G, NJ, 2, 0.3);
     }
   }
 
@@ -2443,7 +2478,7 @@
   }
 
   /* ════════════════════════════════════════════
-     LES SEPT ÉTATS
+     LES HUIT ÉTATS (et le geste « tempête »)
      Chaque état est une suite d'images ; la première est l'image fixe
      (mouvement réduit, impression, anime: false).
      ════════════════════════════════════════════ */
@@ -2486,6 +2521,13 @@
       I(900, { bras: 'repos', yeux: 'doux', bouche: 'neutre', tete: 'baisse', souffle: 1 }, { fx: [['zzz', 1], ['bulle_nez', 3]] }),
       I(250, { bras: 'repos', yeux: 'doux', bouche: 'o', tete: 'baisse' }, { fx: [['zzz', 2], ['bulle_nez', 4]] }),
       I(900, { bras: 'repos', yeux: 'doux', bouche: 'petit', tete: 'baisse' }, { fx: [['zzz', 3], ['bulle_nez', 1]] })] },
+    /* 2.4 (T300b) : la marche, de face (un pied levé à tour de rôle, le bras opposé qui balance, un léger rebond) ;
+       en fauteuil, les roues tournent ; Nuée et Esprit flottent. L'image fixe est un pas (le pied gauche levé). */
+    marche: { nom: 'marche', comp: 'neutre', images: [
+      I(220, { bras: 'marche2', yeux: 'ouverts', bouche: 'sourire', pas: 1, roue: 1 }, { cn: 1 }),
+      I(160, { bras: 'repos', yeux: 'ouverts', bouche: 'sourire', roue: 2 }, { dy: -1 }),
+      I(220, { bras: 'marche1', yeux: 'ouverts', bouche: 'sourire', pas: 2, roue: 3 }, { cn: 1 }),
+      I(160, { bras: 'repos', yeux: 'ouverts', bouche: 'sourire', roue: 4 }, { dy: -1 })] },
     /* le geste « tempête » (T133c) : un tour sur soi-même dans un petit tourbillon ; l'image fixe garde le tourbillon */
     tempete: { nom: 'tourbillonne', comp: 'content', images: [
       I(300, { bras: 'ouvert', yeux: 'grands', bouche: 'o' }, { fx: [['tourbillon', 0]] }),
