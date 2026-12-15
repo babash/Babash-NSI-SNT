@@ -34,16 +34,22 @@
    - les décisions sont dans le portier (calendrier/eleve-portier.js), en fonctions pures : accordee (I1, I4),
      codeAffichable (I2), intention et intentionValide (I3), nouvelleSession (I5). Ici, sessionAccordee() et
      codeAffichable() ne font que lui demander ;
-   - le rendu n'a que deux portes, toutes deux gardées : afficher() pour la page (le jeu compris), ouvrirFeuille() pour
-     la fenêtre ; elles consultent sessionAccordee() avant de dessiner, et renoncer() sinon (abandonner la session,
-     repartir du début). calendrier(), compte(), jouer() et reverifier() la consultent aussi avant d'appeler la base ;
+   - deux portes, toutes deux gardées, dessinent seules un écran entier ou ouvrent une fenêtre : afficher() pour la page
+     (le jeu compris), ouvrirFeuille() pour la fenêtre ; elles consultent sessionAccordee() avant de dessiner, et
+     renoncer() sinon (abandonner la session, repartir du début). calendrier(), compte(), jouer() et reverifier() la
+     consultent aussi avant d'appeler la base. fermer() retire la fenêtre ;
+   - après le dessin d'un écran, quatre mises à jour partielles, nommées, écrivent encore dans la page sans repasser par
+     une porte : la jauge (lancerDirect), l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? »
+     (relierOui) et le jeu, dans #jeu (CV.jouer, arrêté par afficher() au dessin suivant, par actif). Une réponse de la
+     base n'y est dessinée que pour la session qui l'a demandée (et, pour la jauge, le même calendrier) ;
    - un code ne s'affiche que par avecCodeVerifie() (cv_reprise juste avant, puis codeAffichable ; relié ou injoignable :
      pas de code), seule à appeler les deux écrans qui le montrent ; l'attente n'a aucun bouton ; demarrer() consomme
      l'intention (I3) ; garderSession() demande au portier où vit la session (I5).
    Table des états : calendrier/supabase/LISEZMOI.md. Un écran de plus (la carte) : une fonction qui dessine par
    afficher(), se déclare dans actif s'il tourne, et ajoute ses boutons dans ACTIONS.
    Essais : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons), test_calendrier_portier.js (les
-   décisions, sans navigateur), test_calendrier_structure.py (les deux portes, le code). */
+   décisions, sans navigateur), test_calendrier_structure.py (les deux portes, les quatre mises à jour partielles et
+   leurs gardes, le code). */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, P = CV.portier, racine = document.getElementById("app");
@@ -290,10 +296,13 @@
   window.addEventListener("online", function () { envoyer().then(function () { if (vue === "calendrier") calendrier(); }); });
 
   // ------------------------------------------------------------ affichage
-  // T402 : LA SEULE porte de la page (#app). Elle demande la décision du portier avant de dessiner : rien d'une session
-  // non accordée n'est rendu (sauf l'attente, sans bouton, et le fond neutre de la question). La seule autre porte est
-  // celle de la fenêtre, ouvrirFeuille(), gardée de même. Rien d'autre n'écrit dans #app ni n'ouvre de fenêtre
-  // (scripts/tests/test_calendrier_structure.py le vérifie).
+  // T402 : LA SEULE porte qui dessine un écran entier de la page (#app). Elle demande la décision du portier avant de
+  // dessiner : rien d'une session non accordée n'est rendu (sauf l'attente, sans bouton, et le fond neutre de la
+  // question). L'autre porte est celle de la fenêtre, ouvrirFeuille(), gardée de même ; elle seule ouvre une fenêtre.
+  // Après le dessin, seules quatre mises à jour partielles écrivent encore dans la page : la jauge (lancerDirect),
+  // l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? » (relierOui) et le jeu (CV.jouer, dans
+  // #jeu) ; une réponse de la base n'y est dessinée que pour la session qui l'a demandée (session === s0).
+  // scripts/tests/test_calendrier_structure.py vérifie que rien d'autre n'écrit dans la page, et ces gardes.
   // Un écran qui tourne (le jeu ; demain, la marche de la carte) se déclare dans actif ({ vue, arreter }) après s'être
   // dessiné : afficher() l'arrête dès que la page est redessinée, même pour le même écran (la carte redessinée ne doit
   // pas laisser tourner l'ancienne). o.telQuel : ni focus ni défilement (le jeu les règle lui-même).

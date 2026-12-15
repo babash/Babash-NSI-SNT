@@ -4,9 +4,15 @@ construction, et non par la discipline de qui ajoute un écran (la carte, après
 ni navigateur, ni base.
 
 Vérifie :
-- une seule porte de la page : seul afficher() écrit dans #app (racine.innerHTML), et il demande la décision du
-  portier (sessionAccordee) avant d'écrire ; une seule porte de la fenêtre : seul ouvrirFeuille() crée la fenêtre
+- une seule porte de la page : seul afficher() remplace tout le contenu de #app (racine.innerHTML), et il demande la
+  décision du portier (sessionAccordee) avant d'écrire ; une seule porte de la fenêtre : seul ouvrirFeuille() crée la fenêtre
   (.voile) et l'ajoute à la page, avec la même décision ;
+- toute autre écriture dans la page (innerHTML, outerHTML, textContent, ajout ou retrait d'un élément, un avatar
+  dessiné, le jeu lancé) est dans fermer() (qui retire la fenêtre) ou dans l'une des quatre mises à jour partielles
+  nommées : lancerDirect (la jauge), dessinerMonAvatar (l'avatar), relierOui (les messages de la question « Relier
+  … ? »), jouer (CV.jouer, dans #jeu) ; dans ces fonctions, chaque réponse attendue (.then) commence par vérifier
+  que la session est celle qui l'a demandée (session === s0 ou !==), et, pour la jauge, le même calendrier ; elles
+  n'ont pas d'autre attente (minuterie, événement), sauf la minuterie de la jauge ;
 - la décision et le code : sessionAccordee() et codeAffichable() ne font que demander au portier (calendrier/
   eleve-portier.js) ; codeAffichable() n'est appelé que par avecCodeVerifie() ; les deux écrans qui montrent un code
   (« Voici ton code » : ecranCodeVu ; « Mon compte » : compteCode) ne sont appelés que depuis avecCodeVerifie() ;
@@ -103,7 +109,7 @@ def main():
 
     # une seule porte de la page
     ecritures = [m.start() for m in re.finditer(r"\bracine\s*\.\s*(innerHTML|outerHTML|textContent|insertAdjacentHTML|appendChild|append|replaceChildren)\b", nu)]
-    verifier(len(ecritures) == 1 and dans(ecritures[0], fn["afficher"]), f"seul afficher() écrit dans #app ({len(ecritures)} écriture(s))")
+    verifier(len(ecritures) == 1 and dans(ecritures[0], fn["afficher"]), f"seul afficher() écrit par racine, tout #app ({len(ecritures)} écriture(s))")
     na, _ = corps("afficher")
     verifier(na.find("sessionAccordee()") >= 0 and na.find("sessionAccordee()") < na.find("racine.innerHTML"),
              "afficher() demande la décision du portier avant d'écrire")
@@ -114,6 +120,37 @@ def main():
     nf, _ = corps("ouvrirFeuille")
     verifier(nf.find("sessionAccordee()") >= 0 and nf.find("sessionAccordee()") < nf.find("createElement"),
              "ouvrirFeuille() demande la décision du portier avant d'ouvrir")
+    # T410 (Gardien T407, B) : les écritures hors des deux portes, chacune nommée et gardée
+    partielles = {"lancerDirect": "la jauge", "dessinerMonAvatar": "l'avatar", "relierOui": "les messages de la question", "jouer": "le jeu"}
+    motif = (r"\.\s*(innerHTML|outerHTML|textContent|innerText)\s*=(?!=)|\.\s*(insertAdjacentHTML|insertAdjacentElement|appendChild|append|prepend|"
+             r"replaceChildren|replaceWith|insertBefore|before|after|remove|removeChild)\s*\(|\bdocument\.write|\bdessinerAvatar\s*\(|\bCV\.jouer\s*\(")
+    toutes = [m.start() for m in re.finditer(motif, nu)]
+    hors = [(js[p:p + 30], englobantes(p, fn)) for p in toutes
+            if not any(dans(p, fn[k]) for k in ["afficher", "ouvrirFeuille", "fermer"] + list(partielles))]
+    verifier(not hors, f"rien d'autre n'écrit dans la page que les deux portes, fermer() et les quatre mises à jour partielles ({len(toutes)} écriture(s) ; hors : {hors})")
+    for nom, quoi in partielles.items():
+        verifier(len(fn.get(nom, [])) == 1 and any(dans(p, fn[nom]) for p in toutes), f"{nom}() ({quoi}) écrit dans la page, et une seule fois déclarée")
+    cv = [p for p in toutes if nu.startswith("CV.jouer", p)]
+    verifier(cv and all(dans(p, fn["jouer"]) for p in cv), "le jeu n'est lancé que par jouer(), juste après afficher(\"jeu\")")
+    _, tj = corps("jouer")
+    tj = re.sub(r"//[^\n]*", "", tj)
+    verifier(0 <= tj.find('afficher("jeu"') < tj.find('if (vue !== "jeu") return') < tj.find("CV.jouer("),
+             "jouer() lance le jeu seulement si afficher(\"jeu\") a dessiné (vue === \"jeu\")")
+    for nom in ("lancerDirect", "dessinerMonAvatar", "relierOui"):
+        nb, _ = corps(nom)
+        thens = [m.end() for m in re.finditer(r"\.then\(\s*function\s*\([^)]*\)\s*\{", nb)]
+        decl = nb.find("s0 = session")
+        gardes = [re.sub(r"\s+", " ", nb[t:t + 220].split(";")[0]) for t in thens]
+        ok = thens and 0 <= decl < thens[0] and all(re.search(r"session [!=]== s0", g) for g in gardes)
+        if nom == "lancerDirect":
+            ok = ok and all("calId === c0" in g for g in gardes) and "c0 = calId" in nb
+        verifier(bool(ok), f"{nom}() : chaque réponse de la base commence par vérifier la session qui l'a demandée{' et le calendrier' if nom == 'lancerDirect' else ''} ({gardes})")
+    # et aucune autre attente dans ces fonctions (une minuterie ou un événement y écrirait hors de ces gardes),
+    # sauf la minuterie de la jauge, dont chaque tour passe par la réponse gardée ci-dessus
+    for nom in ("lancerDirect", "dessinerMonAvatar", "relierOui", "jouer"):
+        nb, _ = corps(nom)
+        att = re.findall(r"\b(setTimeout|setInterval|requestAnimationFrame|addEventListener|queueMicrotask)\s*\(", nb)
+        verifier(att == (["setInterval"] if nom == "lancerDirect" else []), f"{nom}() : pas d'autre attente que la réponse gardée ({att})")
     inertes = [m.start() for m in re.finditer(r"\.inert\s*=", nu)]
     verifier(all(dans(p, fn["ouvrirFeuille"]) or dans(p, fn["fermer"]) for p in inertes), "seules ouvrirFeuille() et fermer() rendent la page inerte ou non")
 
