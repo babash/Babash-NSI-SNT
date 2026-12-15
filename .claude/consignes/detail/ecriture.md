@@ -19,8 +19,14 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 
 ## Décisions, cas limites et exceptions
 - **Titres** (8/12, 10:21) : « Pour le couche-tard et en nouvelle règle : tout ce qui est TD commence par TD, idem pour le reste, CC, etc. » ; forme : « Plutôt TD : » (10:22), « et le reste en cohérence » ; « Cours-quizz : … » et « Révision-Quizz : … » (clic) ; « Escape game : … ». Le titre est le même partout où il est écrit : page, `<title>`, bandeau, PDF, fiche de bibliothèque, vitrine, séquences, liens, README. L'espace avant les deux-points est insécable (`&#xa0;` en HTML). Pour les autres types (fiche de révision, activité, TD type bac, jeu…), le préfixe en usage le plus fréquent se fixe dans la table des noms de `coordination/homogeneisation.md` ; un type sans préfixe évident, ou un titre où le préfixe prêterait à confusion, va au rapport en question fermée, sans être changé. Les PDF dont le titre imprimé change sont régénérés et regardés.
+- **Titres, décisions des 14 et 15/12** (clics ; source : `coordination/decisions-2026-12-15.md` du projet) :
+  - QCM Pronote : « QCM Pronote : … » (14/12, confirmée le 15/12). La question « QCM : … » ou « QCM Pronote : … » est répondue ; rien à renommer.
+  - Fiches de révision : « Fiche : … » (tranché le 15/12 à 11 h 20 ; le 15/12 à 10 h : « Fiche de révision : … »). Le préfixe court revient ; remplace « le préfixe "Fiche :" est retiré » (19/11).
+  - Fiches de cours : « Fiche de cours : … » (réponse du 7/12 ; `coordination/homogeneisation.md` du projet).
+  - Cours-quizz : « Bibliothèque seulement » (tranché le 15/12 à 11 h 20 ; le 14/12 : « partout, étiquette gardée »). « Cours-quizz : … » et « Révision-Quizz : … » dans les fiches de la bibliothèque du site ; dans QuizzNSI, pas de préfixe : l'étiquette de la carte suffit. C'est la seule exception à « le même titre partout où il est écrit ».
+  - Inchangés : « TD : », « TP : », « CC : », « DM : », « Escape game : » ; toujours l'espace insécable avant les deux-points.
 - **« Quizz »** (7/12) : « Quizz avec deux z partout » ; « QCM reste QCM » ; « Tout devrait être écrit comme l'URL du quizz, qu'on ne souhaite pas changer ».
-- **Tutoiement** : `docs/pedagogie/regles-universelles.md` dit « le tutoiement, sauf dans un contrôle ou un sujet de bac » ; les QCM Pronote tutoient depuis le 8/12 ; les énoncés officiels du bac restent mot pour mot. Dans ses feuilles récentes, l'enseignant mêle tu, vous et l'impersonnel, sans l'avoir relevé (portrait, § 7 : à confirmer).
+- **Tutoiement** : `docs/pedagogie/regles-universelles.md` dit « le tutoiement, sauf dans un contrôle ou un sujet de bac » ; les QCM Pronote tutoient depuis le 8/12 ; les énoncés officiels du bac restent mot pour mot. Dans ses feuilles récentes, l'enseignant mêle tu, vous et l'impersonnel, sans l'avoir relevé (portrait, § 7 : à confirmer). **Tranché les 14 et 15/12** (clics ; source : `coordination/decisions-2026-12-15.md` du projet) : impersonnel sur papier, « tu » en ligne, pour les TD (feuilles nouvelles ou recomposées d'abord, les autres au fil du chantier « TD existants » ; `detail/td.md`) ; le Calendrier tutoie ; les contrôles restent impersonnels. Les quizz, les QCM Pronote et l'espace enseignant·e tutoient toujours.
 - **Clichés** : « Le problème n'est pas de dire banane ou coco, mais que les élèves voient systématiquement des exos avec ça, comme si c'était la seule spécificité de Mayotte. » On ne remplace pas un mot isolé. Autre mot de l'enseignant : « tu es extrêmement puritain » (20/11) : pas de frilosité.
 - **Religions** : « On ne promeut aucune religion, mais on ne fait pas comme si c'était problématique qu'elles existent ou d'en avoir une. » Admis : le croissant et les étoiles du drapeau des Comores sur un maillot.
 - **Armes** : une vraie bombe, assumée : exception voulue à « aucune arme », pour ce jeu seulement (clic de l'enseignant du 1/12, noté par le chef d'orchestre : ce ne sont pas ses mots ; l'escape game du binaire).
@@ -36,7 +42,11 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 | Les dépôts de redirection (20/11) | Sans dépôt de redirection (21/11) |
 | « Les huit dépôts » (21/11) | Neuf dépôts, avec `escape-nsi` (1/12) |
 | « Aucune arme », sans exception | Exception pour l'escape game seulement (1/12) |
-| Le préfixe « Fiche : » retiré des titres (19/11) | À revoir avec « le titre commence par son type » (8/12) : question au rapport |
+| Le préfixe « Fiche : » retiré des titres (19/11) ; puis « à revoir avec "le titre commence par son type" (8/12) : question au rapport » | « Fiche : … » revient (enseignant, 15/12, 11 h 20) |
+| « Fiche de révision : … » (clic du 15/12, 10 h) | « Fiche : … » (tranché le 15/12 à 11 h 20) |
+| « Cours-quizz : … » et « Révision-Quizz : … » partout où le titre est écrit (8/12 ; 14/12 : « partout, étiquette gardée ») | « Bibliothèque seulement » : pas de préfixe dans QuizzNSI (tranché le 15/12 à 11 h 20) |
+| « QCM : … » ou « QCM Pronote : … » : question posée le 14/12 | « QCM Pronote : … » (enseignant, 14/12, confirmé le 15/12) |
+| « Tutoiement des élèves », feuille imprimée des TD comprise | Impersonnel sur papier, « tu » en ligne (enseignant, 14/12, confirmé le 15/12) |
 | « quiz », « cours-quiz » dans les textes affichés | « quizz », deux z partout (7/12) |
 
 ## Le texte d'avant la refonte

@@ -15,9 +15,9 @@ Un site pratique pour un·e prof qui cherche une ressource : ses propres créati
 
 ## Le classement
 7. **La structure suit les programmes officiels** de SNT et de NSI de 2019 ; la rubrique Professeur principal garde ses thèmes. Tout autre écart est soumis à l'enseignant. (07/11)
-8. **Les types ne sont pas exclusifs.** Trois types récents : « Quizz », « QCM Pronote », « Escape game ». Un QCM Pronote porte « QCM Pronote » seul ; un cours-quizz d'introduction, « Cours » et « Quizz » ; un quizz de révision, « Quizz ». (7/12, 8/12)
+8. **Les types ne sont pas exclusifs.** Trois types récents : « Quizz », « QCM Pronote », « Escape game ». Un QCM Pronote porte « QCM Pronote » seul ; un cours-quizz d'introduction, « Cours » et « Quizz » ; un quizz de révision, « Quizz ». L'étiquette « Quizz » est affichée dans les rubriques. (7/12, 8/12, 15/12)
 9. **Les libellés sont ceux des référentiels** ; un synonyme va dans les mots-clés de recherche, jamais dans un titre ou un classement. (C2)
-10. **Le titre commence par le type** (« TD : … ») ; la recherche retrouve toujours l'ancien titre. (8/12 ; voir `ecriture.md`)
+10. **Le titre commence par le type** (« TD : … », « Fiche : … », « Cours-quizz : … ») ; la recherche retrouve toujours l'ancien titre. (8/12, 15/12 ; voir `ecriture.md`)
 
 ## La vitrine et les séquences
 11. **Les ressources sont groupées en séquences** ; en terminale : cours-quizz, fiches, TD, TP et activités, TD type bac, « Réviser », contrôle. Le cours-quizz vient en tête. (25/11)
@@ -25,7 +25,7 @@ Un site pratique pour un·e prof qui cherche une ressource : ses propres créati
 13. Une ressource externe ne se modifie pas ; sa fiche est créditée à son site d'origine et signale ce qui lui manque.
 
 ## La recherche
-14. **Une liste courte de « notions du bac » par niveau passe devant le thésaurus** (pastilles, page par notion, recherche) ; « Arbres » réunit arbres et ABR ; les notions rares sont repliées. Publiée le 15/12 ; la liste validée au clic (14/12, confirmée le 15/12) est `donnees/referentiels/notions-cles.json`. (C16, 1/12)
+14. **Une liste courte de « notions du bac » par niveau passe devant le thésaurus** (pastilles, page par notion, recherche) ; « Arbres » réunit arbres et ABR ; les notions rares sont repliées ; une pastille sans ressource reste, en pointillés. Publiée le 15/12, avec la liste validée « telle quelle » : `donnees/referentiels/notions-cles.json`. (C16, 1/12, 15/12)
 15. Les filtres ont trois états : rien, inclure, exclure. (1/12)
 
 ## La visibilité

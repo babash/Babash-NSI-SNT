@@ -48,7 +48,16 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 ### Écriture et types (7/12 et 8/12)
 - « Quizz avec deux z partout » ; « QCM reste QCM » ; « Tout devrait être écrit comme l'URL du quizz, qu'on ne souhaite pas changer » (`quizz-nsi`). « quiz » à un z reste un synonyme pour la recherche ; le type d'agent `quiz` et les clés `cours-quiz` du site ne sont pas renommés.
 - « Dans les types du site j'aimerais rajouter quizz et quizz Pronote ; les types ne sont pas exclusifs : le cas de quizz cours. »
-- **Préfixe du titre d'un QCM Pronote** : la forme en usage et publiée est « QCM Pronote : … » (le site, le QCM modèle des arbres et les 16 autres QCM). La todo list de l'enseignant du 8/12 portait les deux : « QCM » dans la liste des abréviations, « QCM Pronote : … » dans la règle des écrans d'ouverture. Lecture prudente du chef d'orchestre : « QCM : … » ou « QCM Pronote : … » est une question posée à l'enseignant le 14/12 ; on ne renomme rien d'ici sa réponse.
+- **Préfixe du titre d'un QCM Pronote** : la forme en usage et publiée est « QCM Pronote : … » (le site, le QCM modèle des arbres et les 16 autres QCM). La todo list de l'enseignant du 8/12 portait les deux : « QCM » dans la liste des abréviations, « QCM Pronote : … » dans la règle des écrans d'ouverture. Lecture prudente du chef d'orchestre : « QCM : … » ou « QCM Pronote : … » était une question posée à l'enseignant le 14/12. Réponse (14/12, confirmée le 15/12) : « QCM Pronote : … » ; rien à renommer.
+
+### Les décisions des 14 et 15/12
+Clics de l'enseignant ; source : `coordination/decisions-2026-12-15.md` du projet, colonne « Réponse qui vaut ».
+- **Titre d'un QCM Pronote** : « QCM Pronote : … » (14/12, confirmée le 15/12).
+- **Titre des cours-quizz** : « Bibliothèque seulement » (tranché le 15/12 à 11 h 20 ; le 14/12 : « partout, étiquette gardée »). « Cours-quizz : … » et « Révision-Quizz : … » dans les fiches du site ; dans QuizzNSI, pas de préfixe : l'étiquette de la carte suffit.
+- **QCM « Bases 2 et 16 »** (21 questions, 45 min) : « Le condenser » (tranché le 15/12 à 11 h 20 ; le 14/12 : « Condense-le »). Un seul QCM, plus court : ni gardé tel quel, ni coupé en deux ; la note de cadrage est validée par le chef d'orchestre. **La révision touche ici au fond, par décision de l'enseignant** : exception dite à « la révision d'un quizz existant ne touche que la forme », pour ce QCM seulement.
+- **QCM des listes, l'ouverture** : « tableaux (les listes de Python) » (mots exacts du 14/12 ; le clic du 15/12 disait « tableaux (listes Python) »).
+- **Étiquette « Quizz » dans les rubriques** : oui (14/12, confirmée le 15/12). Publiée le 15/12 avec la recherche par notions (T366).
+- **Consignes** : le Calendrier tutoie ; les contrôles restent impersonnels ; les QCM Pronote tutoient toujours (8/12).
 
 ## Décisions remplacées
 | Décision remplacée | Remplacée par |
@@ -59,6 +68,10 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 | Les QCM Pronote en type « Évaluation », les cours-quizz en « Exerciseur » | Types « QCM Pronote » et « Quizz » (7/12) |
 | La note de cadrage « validée par l'enseignant » (philosophie, règle 22) | Validée par le chef d'orchestre, par délégation (20/11, 14:45 : « corrige et valide sans moi ») |
 | L'écran d'ouverture en type `description` | En tête de la question 1 et dans la consigne du devoir (essais du 8/12) |
+| « QCM : … » ou « QCM Pronote : … » : question posée le 14/12, rien n'est renommé d'ici là | « QCM Pronote : … » (enseignant, 14/12, confirmé le 15/12) |
+| « Cours-quizz : … » et « Révision-Quizz : … » partout, dans QuizzNSI comme sur le site (8/12 ; 14/12) | « Bibliothèque seulement » (enseignant, 15/12, 11 h 20) |
+| « La révision d'un quizz existant ne touche que la forme », sans exception | Exception pour le QCM « Bases 2 et 16 » : « Le condenser » (enseignant, 15/12) |
+| QCM « Bases 2 et 16 » en 21 questions, 45 minutes | Un seul QCM, plus court (enseignant, 15/12) |
 
 ## Le texte d'avant la refonte
 

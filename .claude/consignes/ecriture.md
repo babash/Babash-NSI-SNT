@@ -7,11 +7,11 @@ Un français simple pour des élèves qui le lisent souvent en langue seconde ; 
 
 ## La langue
 1. **Français clair, phrases courtes, vocabulaire expliqué.** L'anglais technique est expliqué en français.
-2. **Tutoiement des élèves**, dans les TD, les quizz et les QCM Pronote ; l'espace enseignant·e tutoie aussi. (8/12)
+2. **« Tu » en ligne, impersonnel sur le papier des TD** : pages en ligne, quizz, QCM Pronote, Calendrier et espace enseignant·e tutoient ; la feuille imprimée d'un TD est à l'infinitif ; les contrôles restent impersonnels. (8/12, 15/12)
 3. **Langage inclusif complet** chaque fois que c'est pertinent : formulations épicènes, double flexion, féminisation, point médian. Un point médian n'est jamais une faute à corriger. (07/11)
 
 ## Les titres et les mots
-4. **Le titre d'une ressource commence par son type** : le type, une espace insécable, deux-points, puis le titre, partout où ce titre est écrit. « TD : », « TP : », « CC : », « DM : », « QCM Pronote : », « Cours-quizz : », « Révision-Quizz : », « Escape game : ». Les identifiants, noms de fichiers et adresses ne changent pas. « QCM Pronote : » est la forme publiée ; « QCM : » ou « QCM Pronote : » : question posée à l'enseignant le 14/12, on ne renomme rien d'ici sa réponse. (8/12)
+4. **Le titre d'une ressource commence par son type** : le type, une espace insécable, deux-points, puis le titre, partout où ce titre est écrit. « TD : », « TP : », « CC : », « DM : », « QCM Pronote : », « Fiche : » (fiche de révision), « Fiche de cours : », « Escape game : ». « Cours-quizz : » et « Révision-Quizz : » dans la bibliothèque du site seulement : dans QuizzNSI, pas de préfixe, l'étiquette de la carte suffit. Les identifiants, noms de fichiers et adresses ne changent pas. (8/12, 15/12)
 5. **« Quizz » avec deux z dans tout texte affiché** ; « QCM » et « QCM Pronote » ne changent pas. Un identifiant, un nom de fichier, une adresse ou une clé à un z ne se renomme pas : on le signale. (7/12)
 6. **Un seul vocabulaire** : les libellés des référentiels du site (`donnees/referentiels/`) servent partout ; les synonymes ne servent qu'à la recherche. (C2)
 7. **Aucun numéro de chapitre, de séance ou de dossier hérité d'une progression.** L'ordre des séances d'une même ressource (« séance 1 à 4 ») reste. (C3, R5)
@@ -31,7 +31,7 @@ Un français simple pour des élèves qui le lisent souvent en langue seconde ; 
 
 ## Les liens et les adresses
 17. **Le lien principal d'une ressource pointe vers elle**, jamais vers une page GitHub. Chaque page publiée porte un lien secondaire « Code source sur GitHub ». (10/11)
-18. **Dans un document qui devient un PDF, tout lien est une adresse complète.** (N1)
+18. **Dans un document qui devient un PDF, tout lien est une adresse complète** ; dans le PDF d'un TD, la licence et « Code source sur GitHub » sont cliquables. (N1, 15/12 ; voir `design.md`)
 19. **Neuf dépôts de ressources, en minuscules et tirets, sans redirection** : `snt-premier-jour`, `quizz-nsi`, `fiches-nsi`, `timeline-nsi`, `mirage`, `gombessa`, `os-humain`, `nsi-terminale`, `escape-nsi`, sous `https://babash.github.io/<dépôt>/` quand le dépôt a son site (`os-humain` et `nsi-terminale` n'en ont pas : leurs documents sont servis par le site). On n'écrit plus aucune ancienne adresse. (21/11, 1/12)
 
 ## Quand lire le détail

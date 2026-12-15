@@ -21,6 +21,13 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 ## Décisions, cas limites et exceptions
 - **C13** : « SQL case » désigne CyberCase. Les préférences par niveau : `coordination/gout-de-l-enseignant.md`.
 - **C16, recherche par notions** : clics du 1/12 : publier les trois entrées ensemble (pastilles, page par notion, recherche) ; la pastille « Arbres » = arbres et ABR ensemble (ABR reste une pastille) ; notions rares repliées. Prototype sur `archi/t171-recherche-notions`, repris par T325 et T404 (`archi/t325-recherche-notions`) ; premier des todos avancés (8/12 : « après l'avatar, la recherche par notions ») ; la liste des notions par niveau a été validée mot pour mot au clic (14/12, confirmée le 15/12), puis publiée le 15/12 (T366).
+- **La liste validée** (clic « Publier telle quelle », 14/12 et 15/12 ; source : `coordination/decisions-2026-12-15.md` du projet ; publiée le 15/12 par le Gardien T366, `main` `048fe28`). Texte des pastilles, dans l'ordre de `donnees/referentiels/notions-cles.json`, qui fait foi et qu'un test fige :
+  - **Terminale, « Notions du bac »** : POO ; Dictionnaires ; Piles et files ; Arbres ; ABR ; Graphes ; SQL ; Processus ; Routage ; Chiffrement ; Récursivité ; Diviser pour régner ; Programmation dynamique ; Recherche textuelle. Repliées : Mise au point ; Modularité ; Paradigmes ; Calculabilité ; Systèmes sur puce ; Histoire.
+  - **Première, « Notions clés »** : Binaire ; Booléens ; Tableaux ; p-uplets ; Dictionnaires ; Données en table ; Web ; Architecture ; Linux ; Réseau ; Conditions et boucles ; Fonctions ; Tris ; Dichotomie ; Gloutons ; k plus proches voisins. Repliées : Flottants et texte ; Variables ; Chaînes de caractères ; Parcours d'un tableau ; Complexité ; Histoire.
+  - **Seconde, « Les thèmes de SNT »** : Internet ; Le Web ; Réseaux sociaux ; Données structurées ; Localisation ; Objets connectés ; Photographie numérique ; Intelligence artificielle ; Programmation.
+- **Pastilles sans ressource** (14/12, confirmée le 15/12) : les garder, en pointillés. Au 14/12 : Chiffrement, Programmation dynamique, Recherche textuelle ; la règle vaut pour toute notion sans ressource (délégation du chef d'orchestre, 15/12). Publié le 15/12.
+- **Étiquette « Quizz » dans les rubriques** (14/12, confirmée le 15/12) : oui ; publiée le 15/12 avec la recherche par notions.
+- **Titres dans la bibliothèque** (15/12) : « Fiche : … », « Cours-quizz : … », « Révision-Quizz : … », « QCM Pronote : … » (`detail/ecriture.md`).
 - **Types** (7/12, 8/12) : `quizz` (« Quizz »), `qcm-pronote` (« QCM Pronote »), `escape-game` (« Escape game » : « idem escape game, qui devient une catégorie »). Les 16 fiches `qcm-…` perdent « Évaluation ». Les quizz externes : au jugement du Bibliothécaire, dit dans le rapport.
 - **Séquence des arbres** : le QCM Pronote de révision va à l'étape « Réviser », après `td-bac-arbres` et `td-bac-abr` (délégation, 8/12).
 - **Filtres** (1/12) : « un appui qui tourne » (neutre, inclure, exclure).
@@ -36,6 +43,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 | Un seul type pédagogique par ressource | Plusieurs types possibles (07/11) |
 | Les anciennes listes `*/ressources.js` | Une fiche par ressource (lues depuis le 17/11) |
 | Filtre par case et bouton « sans » | Un appui qui tourne (1/12) |
+| La recherche par notions « à construire, pas encore publiée » (1/12) | Publiée le 15/12, avec la liste validée « Publier telle quelle » |
 
 ## Le texte d'avant la refonte
 

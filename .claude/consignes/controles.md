@@ -21,8 +21,8 @@ Un contrôle court, sans surprise, simple à corriger : il évalue ce qui a ét�
 9. **Le style LaTeX des contrôles de l'enseignant** est gardé ; le style « Signal pirate » ne s'y applique pas encore. (24/11)
 10. **Pleines pages A4** : chaque page est remplie jusqu'en bas ; seule la dernière page d'un corrigé peut rester en partie vide. (C14)
 11. **La place pour répondre** est sur le sujet, à la taille de l'écriture à la main.
-12. **« Recopier et compléter »** : gardé dans les contrôles de terminale seulement, comme au bac ; ailleurs, le code est imprimé avec ses cases et la consigne dit « Complète ». (C22)
-13. **Les énoncés officiels du bac** restent mot pour mot, avec leur référence. (21/11)
+12. **« Recopier et compléter »** : gardé dans les contrôles de terminale seulement, comme au bac ; ailleurs, le code est imprimé avec ses cases et la consigne dit « Compléter ». (C22)
+13. **Les consignes restent impersonnelles**, à l'infinitif, comme au bac ; **les énoncés officiels du bac** restent mot pour mot, avec leur référence. (15/12, 21/11)
 14. Les questions ne renvoient pas à une autre question : chacune porte sa figure, son code, ses données. (C21)
 
 ## Le corrigé et ce qui entoure le contrôle

@@ -7,18 +7,18 @@ Apprendre par la question, avec peu de texte, et corriger l'erreur avec bienveil
 
 ## Pour tous les quizz
 1. **Une note de cadrage validée avant toute génération** ; pour les QCM Pronote, le chef d'orchestre la valide par délégation. (règle 22, 20/11)
-2. **Des questions à choix unique à 4 options par défaut**, un retour par option. D'autres types (association, nombre simple, réponse courte de 1 à 3 mots) varient, avec mesure : la variété se décide dans la note de cadrage. (règle 22, 8/12)
+2. **Des questions à choix unique à 4 options par défaut**, un retour par option. D'autres types (association, nombre simple, réponse courte de 1 à 3 mots) se décident, avec mesure, dans la note de cadrage. (règle 22, 8/12)
 3. **Le nom et l'objectif affichés d'une question ne contiennent jamais sa réponse ; le retour d'une option fausse ne donne pas la bonne.** (N6, N7)
 4. **La bonne option ne se repère pas à sa forme** ; une option fausse n'est jamais une phrase vraie « mais pas la bonne raison ». (règle 22, QCM-1, QCM-2, QCM-6 ; contrôle : `.github/gardien/qcu_forme.py`)
-5. **La révision d'un quizz existant ne touche que la forme**, jamais le fond ; une erreur de fond se corrige avec l'accord du chef d'orchestre. (règle 22, 20/11)
+5. **La révision d'un quizz existant ne touche que la forme**, jamais le fond ; une erreur de fond se corrige avec l'accord du chef d'orchestre. Exception décidée : le QCM « Bases 2 et 16 », à condenser. (règle 22, 20/11, 15/12)
 6. Deux quizz voisins ne posent pas la même question ; un même quizz ne reprend pas deux fois la même forme d'exemple. (N10, QCM-5)
 7. **« Trouve l'erreur »** : une erreur dont le symptôme dépend de l'entrée, et le message réel. (N8)
-8. **Écriture** : « quizz » avec deux z dans tout texte affiché ; « QCM » reste « QCM ». Titres : « Cours-quizz : … », « Révision-Quizz : … », « QCM Pronote : … » (forme publiée ; « QCM : … » ? Question posée le 14/12 : rien n'est renommé d'ici là). (7/12, 8/12)
+8. **Écriture** : « quizz » avec deux z dans tout texte affiché ; « QCM » reste « QCM ». Titres : « QCM Pronote : … » ; « Cours-quizz : … » et « Révision-Quizz : … » dans la bibliothèque du site seulement, sans préfixe dans QuizzNSI. (7/12, 8/12, 15/12)
 9. **Une durée compte le travail**, pas seulement la lecture : un calcul à étapes a son temps au barème, essayé sur la question la plus calculatoire. (QCM-10)
 
 ## Les QCM Pronote
 10. **Tous s'autocorrigent** : aucun type à correction manuelle ; une réponse saisie seulement si Pronote accepte seul toutes les écritures justes raisonnables. (8/12)
-11. **Ils tutoient**, comme les TD : consignes et retours. (8/12 ; remplace « énoncés impersonnels »)
+11. **Ils tutoient** : consignes et retours. (8/12 ; remplace « énoncés impersonnels »)
 12. **L'ouverture** (à quoi sert le quizz, notions, durée, comment on répond ; adressée à l'élève) va en tête de la question 1 et dans la consigne du devoir. Pronote ne garde que le nom, le niveau et la matière. (8/12)
 13. **Ce qui passe dans Pronote** est écrit dans `qcm/LISEZMOI.md` : dessins en SVG en ligne, jamais de dessin dans un retour (l'import échoue). (8/12)
 14. **Le retour d'une réponse presque juste dit d'abord ce qui est juste**, sans désigner la bonne case. (8/12, QCM-7)

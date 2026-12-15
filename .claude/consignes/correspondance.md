@@ -312,6 +312,20 @@ Les fiches gardent la mission, les fichiers, la méthode et les verdicts du rôl
 | 7/12 : la tâche hebdomadaire « couche-tard » et sa todo list | `CLAUDE.md` « 3. Qui parle à qui, qui décide » | `.claude/consignes/detail/socle.md` « Décisions, cas limites et exceptions » |
 | 8/12 : la refonte des consignes, « comme le GIEC » | `CLAUDE.md` « 2. Deux niveaux de lecture » | `.claude/consignes/detail/socle.md` « Décisions, cas limites et exceptions » |
 
+## Les décisions des 14 et 15/12 (T372)
+
+Source : `coordination/decisions-2026-12-15.md` du projet (17 réponses de l'enseignant ; la colonne « Réponse qui vaut » fait foi). Aucun numéro nouveau : les plages C, R, N et QCM ne changent pas.
+
+| Règle ou décision | Résumé | Détail |
+|---|---|---|
+| 14 et 15/12 : durée de tout TD, « 30 min, 20 au barème » ; exception Golden Sac, feuille 1, « Garder (une séance) » | `.claude/consignes/td.md` « Le tronc et les bonus » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
+| 14 et 15/12 : impersonnel sur papier, « tu » en ligne ; le Calendrier tutoie ; les contrôles restent impersonnels | `.claude/consignes/td.md` « Le papier » ; `.claude/consignes/ecriture.md` « La langue » ; `.claude/consignes/controles.md` « La forme » ; `.claude/consignes/applications.md` « Le modèle commun » | `.claude/consignes/detail/ecriture.md` « Décisions, cas limites et exceptions » |
+| 14 et 15/12, titres : « QCM Pronote : … » ; « Fiche : … » ; cours-quizz : « Bibliothèque seulement » | `.claude/consignes/ecriture.md` « Les titres et les mots » ; `.claude/consignes/quizz.md` « Pour tous les quizz » ; `.claude/consignes/site.md` « Le classement » ; `.claude/consignes/fiches.md` « La forme » | `.claude/consignes/detail/ecriture.md` « Décisions, cas limites et exceptions » |
+| 15/12 : QCM « Bases 2 et 16 », « Le condenser » ; ouverture du QCM des listes, « tableaux (les listes de Python) » | `.claude/consignes/quizz.md` « Pour tous les quizz » | `.claude/consignes/detail/quizz.md` « Les décisions des 14 et 15/12 » |
+| 14 et 15/12 : recherche par notions, « Publier telle quelle » ; pastilles sans ressource en pointillés ; étiquette « Quizz » dans les rubriques | `.claude/consignes/site.md` « La recherche » ; `.claude/consignes/site.md` « Le classement » | `.claude/consignes/detail/site.md` « Décisions, cas limites et exceptions » |
+| 14 et 15/12 : liens de la licence et de « Code source » rétablis dans les PDF des TD | `.claude/consignes/design.md` « Le moteur » ; `.claude/consignes/ecriture.md` « Les liens et les adresses » | `.claude/consignes/detail/design.md` « Décisions, cas limites et exceptions » |
+| 15/12, confirmations : « sur la copie », « Oui, retirer partout » ; TD des arbres, question 55 et « hauteur 1 » ; graphes, question 15, « Indiquer, parmi… » | `.claude/consignes/td.md` « Le papier » | `.claude/consignes/detail/td.md` « Décisions, cas limites et exceptions » |
+
 ## Ce qui ne bouge pas
 
 - Dans le projet : `coordination/philosophie-educative.md` (les règles de conception 1 à 22), `coordination/decisions.md`, `coordination/gout-de-l-enseignant.md` (le portrait, traits P, 2de, 1re, Tle), `coordination/critiques-enseignant.md` (le registre, regroupé par thème par la refonte ; `critiques-enseignant-suite.md` y est fondu).
