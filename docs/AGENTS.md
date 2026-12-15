@@ -175,7 +175,12 @@ titre d'une ressource commence par son type (« TD : … ») ; une application d
 (8 décembre : « faire comme le GIEC : des versions pour les dirigeants et des versions
 détaillées »), les consignes ont été refondues : `CLAUDE.md` est un socle court ; chaque domaine a
 un résumé d'une page (`.claude/consignes/`) et un détail (`.claude/consignes/detail/`) ; la table
-`.claude/consignes/correspondance.md` dit où est passée chaque ancienne règle.
+`.claude/consignes/correspondance.md` dit où est passée chaque ancienne règle. Le 15 décembre 2026,
+résumés et détail reprennent les réponses de l'enseignant des 14 et 15 décembre : tout TD annonce
+30 minutes, avec un tronc de 20 minutes au plus au barème (sauf la feuille 1 de Golden Sac) ; la
+feuille imprimée d'un TD est impersonnelle et sa page en ligne tutoie ; les titres « Fiche : … »,
+« QCM Pronote : … », et « Cours-quizz : … » ou « Révision-Quizz : … » dans les fiches du site
+seulement.
 
 Règle d'écriture : les pages du site et les documents pour les élèves s'écrivent en langage
 inclusif chaque fois que c'est pertinent (formulations épicènes, double flexion, féminisation
