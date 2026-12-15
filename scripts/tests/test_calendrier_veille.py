@@ -356,8 +356,9 @@ def main():
         e.pg.wait_for_timeout(500)
         apres_refus(e, "V15 rechargement pendant la panne", jeton, "Réponse illisible (503).")
         e.pg.unroute(COUPE)
-        e.pg.get_by_role("button", name="Réessayer").click()
-        attendre(e.pg.get_by_text("Voici ton code"))
+        if e.pg.get_by_role("button", name="Réessayer").count():  # (sur la page d'avant T419, il n'y en a pas : l'essai va au bout)
+            e.pg.get_by_role("button", name="Réessayer").click()
+            attendre(e.pg.get_by_text("Voici ton code"))
         verifier(e.code_visible(), "V15 : la base revenue, « Réessayer » : « Voici ton code » revient, avec le code (rien n'est perdu)")
         e.fermer()
 
