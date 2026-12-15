@@ -770,13 +770,13 @@ def ex03():
 def ex04():
     s1 = arbre("s1", T(7, T(2), T(9, T(8))))
     s2 = arbre("s2", T(6, None, T(4, None, T(3))))
-    c1 = "d = Noeud(9, Noeud(8))\na = Noeud(7, Noeud(2), d)\nprint(a.droit.gauche.valeur)"
+    c1 = "d = Noeud(9, Noeud(8))\na = Noeud(7, Noeud(2), d)\nn = a.droit.gauche\nprint(n.valeur)"
     c2 = "d = Noeud(4, None, Noeud(3))\na = Noeud(6, None, d)\nprint(a.gauche)\nprint(a.droit.valeur)"
     F = [
         sortie(c1, ("8", "a.droit est 9, et l'enfant gauche de 9 est 8."),
-               [("2", "2 est l'enfant gauche de la racine. Par quel côté l'expression commence-t-elle ?"),
+               [("2", f"2 est l'enfant gauche de la racine. Par quel côté la ligne {num(PRE_NOEUD, 2)} commence-t-elle ?"),
                 ("9", "9 est a.droit : as-tu lu .gauche, après .droit ?"),
-                ("7", "7 est la racine a. Combien de fois l'expression descend-elle ?")],
+                ("7", f"7 est la racine a. Combien de fois la ligne {num(PRE_NOEUD, 2)} descend-elle ?")],
                ["Lis de gauche à droite : d'abord a, puis .droit, puis .gauche."], t=s1, ou="ex04 F1"),
         sortie(c2, ("None / 4", "6 n'a pas d'enfant gauche (None) ; son enfant droit est 4."),
                [("4 / 3", "Dans Noeud(6, None, d), quel argument est l'enfant gauche ?"),
@@ -785,7 +785,7 @@ def ex04():
                [f"À la ligne {num(PRE_NOEUD, 1)}, que vaut le deuxième argument de Noeud ?"], t=s2, ou="ex04 F2"),
     ]
     m1 = 'e = Noeud("E", Noeud("H"))\nb = Noeud("B", None, e)\na = Noeud("A", b)\nx = a.gauche.droit\nprint(x.gauche.valeur)'
-    m2 = "d = Noeud(12, Noeud(11))\na = Noeud(8, Noeud(3), d)\nprint(a.droit.valeur)\nprint(a.droit.gauche.valeur)"
+    m2 = "d = Noeud(12, Noeud(11))\na = Noeud(8, Noeud(3), d)\ny = a.droit.gauche\nprint(a.droit.valeur)\nprint(y.valeur)"
     m3 = "n = Noeud(9, Noeud(1))\na = Noeud(4, n, Noeud(7))\nx = a.gauche\nprint(x.gauche.valeur)\nprint(x.valeur)"
     M = [
         sortie(m1, ("H", "a.gauche est B, x est son enfant droit E, et l'enfant gauche de E est H."),
@@ -793,9 +793,9 @@ def ex04():
                 ("A", "A est la racine a. Combien d'étages x descend-il, puis la dernière ligne ?"),
                 ("B", "B est a.gauche. Combien d'étages x descend-il, puis la dernière ligne ?")],
                ["Dessine l'arbre au brouillon : b est l'enfant gauche de A."], ou="ex04 M1"),
-        sortie(m2, ("12 / 11", "a.droit est d, de valeur 12, et son enfant gauche est 11."),
+        sortie(m2, ("12 / 11", "a.droit est d, de valeur 12, et y, son enfant gauche, est 11."),
                [("12 / None", "Dans Noeud(12, Noeud(11)), quelle place a Noeud(11) : gauche ou droite ?"),
-                ("3 / 11", "3 est l'enfant gauche de 8. Par quel côté la première ligne commence-t-elle ?"),
+                ("3 / 11", f"3 est l'enfant gauche de 8. Par quel côté la ligne {num(PRE_NOEUD, 3)} commence-t-elle ?"),
                 ("8 / 12", "a.droit.valeur est la valeur de l'enfant droit de a : est-ce a lui-même ?")],
                [f"Que vaut a.droit ? Regarde la ligne {num(PRE_NOEUD, 1)}, qui crée a."], ou="ex04 M2"),
         sortie(m3, ("1 / 9", "x est le nœud 9 ; x.gauche est 1."),
@@ -805,16 +805,16 @@ def ex04():
                [f"Après la ligne {num(PRE_NOEUD, 2)}, quel nœud x désigne-t-il ?"], ou="ex04 M3"),
     ]
     k1 = ("a = ArbreBinaire(5)\na.droit = ArbreBinaire(8)\ng = ArbreBinaire(2)\ng.droit = ArbreBinaire(3)\n"
-          "a.gauche = g\nprint(a.gauche.droit.valeur)")
+          "a.gauche = g\nx = a.gauche.droit\nprint(x.valeur)")
     k2 = ("a = Noeud(5, Noeud(2))\na.droit = Noeud(8, Noeud(6))\na.gauche.droit = Noeud(3)\nx = a.gauche.droit.valeur\n"
           "y = a.droit.gauche.valeur\nprint(x, y)")
-    k3 = "g = Noeud(2, None, Noeud(3))\na = Noeud(1, g)\nprint(a.gauche.droit.droit)"
+    k3 = "g = Noeud(2, None, Noeud(3))\na = Noeud(1, g)\nx = a.gauche.droit\nprint(x.droit)"
     C = [
         sortie_tapee(k1, "3", f"g est le nœud 2, avec 3 à sa droite ; la ligne {num(PRE_AB, 4)} en fait l'enfant gauche de 5. a.gauche.droit est donc 3.",
                      [f"Dessine l'arbre ligne après ligne : à la ligne {num(PRE_AB, 4)}, que devient a.gauche ?"],
-                     "Dessine l'arbre ligne après ligne, puis suis le chemin de la dernière ligne.",
+                     f"Dessine l'arbre ligne après ligne, puis suis le chemin de la ligne {num(PRE_AB, 5)}.",
                      {"2": f"a.gauche est le nœud 2 : que vaut son enfant droit, après la ligne {num(PRE_AB, 3)} ?",
-                      "8": "8 est a.droit. Par quel côté la dernière ligne commence-t-elle ?"},
+                      "8": f"8 est a.droit. Par quel côté la ligne {num(PRE_AB, 5)} commence-t-elle ?"},
                      pre=PRE_AB, consigne="Qu'affiche ce programme ? " + AUTRE_NOM, ou="ex04 C1"),
         sortie_tapee(k2, "3 6", f"La ligne {num(PRE_NOEUD, 2)} donne à 2 un enfant droit, 3 : x vaut 3. L'enfant gauche de 8 est 6 : y vaut 6.",
                      [f"La ligne {num(PRE_NOEUD, 2)} change l'arbre : dessine-le après elle."],
@@ -822,10 +822,10 @@ def ex04():
                      {"3, 6": "print sépare-t-il ses valeurs par une virgule, ou par une espace ?",
                       "[3, 6]": "print(x, y) écrit-il des crochets ?",
                       "6 3": "Dans quel ordre print écrit-il x et y ?"}, ou="ex04 C2"),
-        sortie_tapee(k3, "None", "a.gauche est 2, a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, que print écrit None.",
-                     ["3 est une feuille. Que vaut son enfant droit ?"],
-                     "Suis le chemin nœud par nœud : où arrives-tu après .droit.droit ?",
-                     {"3": "a.gauche.droit est le nœud 3 : la ligne va-t-elle encore plus bas ?",
+        sortie_tapee(k3, "None", "a.gauche est 2, et x = a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, que print écrit None.",
+                     ["x est une feuille. Que vaut son enfant droit ?"],
+                     "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ?",
+                     {"3": "x est le nœud 3 : la dernière ligne lit-elle x, ou x.droit ?",
                       "rien": "Comment print écrit-il l'arbre vide ?", "0": "Comment print écrit-il l'arbre vide ?"}, ou="ex04 C3"),
     ]
     return exercice(4, "sortie", "Descendre avec .gauche et .droit",
@@ -841,7 +841,7 @@ def ex05():
     p6 = arbre("p6", T("V", T("O", None, T("S")), T("Y", T("W"))))
     but = "Construire l'arbre dessiné."
     F = [
-        completer(but, ["d = Noeud(9, {0}, Noeud(11))", "a = Noeud(6, {1}, d)", "print(d.gauche.valeur)", "print(a.gauche)"],
+        completer(but, ["e = Noeud(11)", "d = Noeud(9, {0}, e)", "a = Noeud(6, {1}, d)", "print(d.gauche.valeur)", "print(a.gauche)"],
                   [("Noeud(4)", ["4", "None", "Noeud(9)"]), ("None", ["0", "Noeud(4)"])],
                   "4 est l'enfant gauche de 9 : Noeud(4), un nœud, pas le nombre 4. 6 n'a pas d'enfant gauche : None, l'arbre vide.",
                   ["L'arbre vide ne s'écrit pas 0 : comment s'écrit-il en Python ?"], t=p1, ou="ex05 F1"),
@@ -852,7 +852,7 @@ def ex05():
     ]
     M = [
         completer(but, ["q = Noeud(15, {0})", "g = Noeud(12, {1}, q)", "a = Noeud(20, g, {2})", "print(a.gauche.gauche)",
-                        "x = a.gauche.droit.gauche", "print(x.valeur)", "print(a.droit.droit.valeur)"],
+                        "x = a.gauche.droit.gauche", "print(x.valeur)", "w = a.droit.droit", "print(w.valeur)"],
                   [("Noeud(14)", ["None", "14", "Noeud(15)"]), ("None", ["Noeud(14)", "14"]),
                    ("Noeud(25, None, Noeud(30))", ["Noeud(25, Noeud(30), None)", "Noeud(30, None, Noeud(25))"])],
                   "14 est l'enfant gauche de 15 : Noeud(14), un nœud. 12 n'a rien à gauche : None. 25 n'a qu'un enfant, 30, à droite : None vient d'abord, à gauche.",
@@ -865,8 +865,8 @@ def ex05():
     ]
     C = [
         completer(but, ["z = Noeud(25)", "x = Noeud(20, {0}, z)", "y = Noeud(50, Noeud(45))", "g = Noeud(10, {1}, x)",
-                        "a = Noeud(30, g, {2})", "print(x.gauche.valeur)", "print(g.gauche.valeur)", "print(a.droit.droit.valeur)"],
-                  [("Noeud(15)", ["Noeud(25)", "None"]), ("Noeud(5)", ["Noeud(10)", "None"]),
+                        "a = Noeud(30, g, {2})", "print(x.gauche.valeur)", "print(g.gauche.valeur)", "w = a.droit.droit", "print(w.valeur)"],
+                  [("Noeud(15)", ["Noeud(25)", "None"]), ("Noeud(5)", ["Noeud(15)", "None"]),
                    ("Noeud(40, None, y)", ["Noeud(40, y, None)", "Noeud(40, None, 50)"])],
                   "x est le sous-arbre de 20 (15 à gauche, 25 à droite), y celui de 50. 40 n'a rien à gauche et y à droite. Un enfant est un nœud : y, pas le nombre 50.",
                   ["Repère sur le dessin les nœuds de x, de y et de g.", "40 a un seul enfant : de quel côté ?"], t=p5, ou="ex05 C1"),
