@@ -15,8 +15,11 @@ Vérifie :
   n'ont pas d'autre attente (minuterie, événement), sauf la minuterie de la jauge ;
 - la décision et le code : sessionAccordee() et codeAffichable() ne font que demander au portier (calendrier/
   eleve-portier.js) ; codeAffichable() n'est appelé que par avecCodeVerifie() ; les deux écrans qui montrent un code
-  (« Voici ton code » : ecranCodeVu ; « Mon compte » : compteCode) ne sont appelés que depuis avecCodeVerifie() ;
+  (« Voici ton code » : ecranCodeVu ; « Mon compte » : compteCode) ne sont appelés que depuis la fonction passée à
+  avecCodeVerifie(), avec le code qu'elle reçoit, ou avec null ;
   session.code ne sert ailleurs qu'à comparer ce que l'élève tape (note, relierOui) ;
+- la veille d'un code affiché (T410) : elle ne démarre que s'il y a un code à l'écran, et afficher() et fermer(), seules
+  à retirer un code de l'écran, l'arrêtent quand il n'y en a plus ;
 - le portier est chargé avant la page, et ne lit ni n'écrit rien d'autre que ses paramètres.
 
 Usage (depuis la racine du dépôt) :  python3 -I -B scripts/tests/test_calendrier_structure.py [DOSSIER_DU_DEPOT]
@@ -100,7 +103,7 @@ def main():
     nu = sans_chaines(js)
     verifier(len(nu) == len(js), "lecture : le texte nu garde les positions")
     fn = fonctions(js, nu)
-    for nom in ("afficher", "ouvrirFeuille", "sessionAccordee", "codeAffichable", "avecCodeVerifie", "ecranCodeVu", "compteCode", "renoncer"):
+    for nom in ("afficher", "ouvrirFeuille", "fermer", "sessionAccordee", "codeAffichable", "avecCodeVerifie", "ecranCodeVu", "compteCode", "renoncer", "veillerCode"):
         verifier(len(fn.get(nom, [])) == 1, f"une seule fonction {nom}()")
 
     def corps(nom):
@@ -163,16 +166,35 @@ def main():
         return [m.start() for m in re.finditer(r"(?<![\w.])" + nom + r"\s*\(", nu) if not nu[max(0, m.start() - 9):m.start()].endswith("function ")]
     ca = appels("codeAffichable")
     verifier(ca and all(dans(p, fn["avecCodeVerifie"]) for p in ca), f"codeAffichable() n'est appelé que dans avecCodeVerifie() ({len(ca)} appel(s))")
+    # les fonctions passées à avecCodeVerifie() (« function (code) » ou « function (code, r) ») : leurs corps
+    passees = []
+    for m in re.finditer(r"avecCodeVerifie\(function \(code(, r)?\) \{", nu):
+        k, prof = m.end() - 1, 0
+        for j in range(k, len(nu)):
+            prof += {"{": 1, "}": -1}.get(nu[j], 0)
+            if prof == 0:
+                passees.append((k, j + 1))
+                break
     for nom in ("ecranCodeVu", "compteCode"):
         ap = appels(nom)
-        # ou sans code du tout (null : la veille de T402 retire le code de « Mon compte »)
-        ok = ap and all(re.search(r"avecCodeVerifie\(function \(code\) \{ $", js[max(0, p - 60):p]) or js.startswith(nom + "(null,", p) for p in ap)
+        # dans le corps d'une fonction passée à avecCodeVerifie(), avec le code qu'elle reçoit (ecranCodeVu(msg, code),
+        # compteCode(code, n)) ; ou sans code du tout (null : la veille de T402 retire le code de « Mon compte »)
+        arg = {"ecranCodeVu": "ecranCodeVu(msg, code)", "compteCode": "compteCode(code, n)"}[nom]
+        ok = ap and all((dans(p, passees) and js.startswith(arg, p)) or js.startswith(nom + "(null,", p) for p in ap)
         verifier(ok, f"{nom}() n'est appelé que par la fonction passée à avecCodeVerifie(), avec le code qu'elle reçoit, ou avec null ({len(ap)} appel(s))")
     lectures = [m.start() for m in re.finditer(r"\bsession\.code\b", nu)]
     ou = [englobantes(p, fn)[-1:] for p in lectures]
     verifier(all(e and e[0] in ("note", "relierOui") for e in ou), f"session.code ne sert qu'à comparer ce que l'élève tape (note, relierOui) : {ou}")
     codes = [m.start() for m in re.finditer(r'class="grand-code"', js)]
     verifier(codes and all(dans(p, fn["ecranCodeVu"]) or dans(p, fn["compteCode"]) for p in codes), "le grand code n'est dessiné que par ecranCodeVu() et compteCode()")
+
+    # T410 : la veille d'un code affiché s'arrête dès qu'aucun code n'est à l'écran : afficher() et fermer(), les seules
+    # fonctions qui retirent un code de l'écran, l'arrêtent alors ; elle ne démarre que s'il y a un code à l'écran
+    for nom in ("afficher", "fermer"):
+        nb, _ = corps(nom)
+        verifier("if (veille && !codeALEcran()) arreterVeille()" in re.sub(r"\s+", " ", nb), f"{nom}() arrête la veille quand aucun code n'est plus à l'écran")
+    nv, _ = corps("veillerCode")
+    verifier(re.search(r"arreterVeille\(\);\s*if \(!codeALEcran\(\)\) return;", nv) is not None, "veillerCode() ne démarre que si un code est à l'écran")
 
     # le portier
     html = open(os.path.join(RACINE, "calendrier", "index.html"), encoding="utf-8").read()

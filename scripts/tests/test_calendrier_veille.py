@@ -6,8 +6,15 @@ Tant qu'un code du Calendrier est à l'écran (« Mon compte », « Voici ton co
 les 20 secondes environ (onglet au premier plan), si ce compte a été relié ailleurs (invariant I2) :
 - relié : la session est abandonnée (I1), le code part avec elle ;
 - pas relié : le code reste ;
-- toute autre réponse (refus, réseau, ou rien en 10 secondes) : le code est retiré de l'écran, la session reste.
-Sans le réglage « vacances », aucune demande de plus (la page de main).
+- toute autre réponse (refus, réseau, ou rien en 10 secondes) : TOUS les codes à l'écran sont retirés ensemble (la
+  page et la fenêtre), la session reste.
+Sans code à l'écran, aucune demande ; sans le réglage « vacances », aucune demande de plus (la page de main).
+T410 (renvoi du Gardien T407) : V11, deux codes à l'écran (« Voici ton code » et « Mon compte » par-dessus), relié
+ailleurs, puis la base injoignable, muette ou qui refuse : tout part en une trentaine de secondes au plus, et la
+fenêtre ne dit jamais « ne s'affiche pas » sous un code affiché ; V12, « Mon compte » ouvert sur « Voici ton code »,
+base injoignable ; V13, de mauvais chiffres, base injoignable : le message « Pas de réseau », jamais « Voici ton code »
+sans code, et aucune demande ensuite (la veille ne tourne pas sans code) ; V14, le compte relié à la planque depuis
+« Voici ton code » : le calendrier, jamais « Voici ton code » sans code.
 
 Usage (depuis la racine du dépôt) :
   python3 -I -B scripts/tests/test_calendrier_veille.py --psql "psql -h /chemin/socket -p 54394 -U postgres" [--captures DOSSIER]
@@ -36,6 +43,15 @@ def verifier(cond, quoi):
     print(("OK     " if cond else "ÉCHEC  ") + quoi, flush=True)
     if not cond:
         ECHECS.append(quoi)
+
+
+def attendre(loc, ms=15000):
+    """Attendre un élément sans arrêter l'essai : faux s'il ne vient pas (la vérification qui suit le dit, nommée)."""
+    try:
+        loc.wait_for(timeout=ms)
+        return True
+    except Exception:  # noqa: BLE001 (le délai de Playwright)
+        return False
 
 
 class Eleve:
@@ -74,6 +90,13 @@ class Eleve:
 
     def code_visible(self):
         return self.code in W.texte(self.pg)
+
+    def ou_est_le_code(self):
+        """Où le code est dans la page (#app), dans la fenêtre, et si la fenêtre dit « ne s'affiche pas »."""
+        return self.pg.evaluate("""(c) => ({
+            app: (document.getElementById('app').textContent || '').indexOf(c) >= 0,
+            fenetre: !!document.querySelector('.voile') && document.querySelector('.voile').textContent.indexOf(c) >= 0,
+            pasAffiche: !!document.querySelector('.voile') && document.querySelector('.voile').textContent.indexOf("ne s'affiche pas") >= 0 })""", self.code)
 
     def compter(self, secondes):
         n0 = len(self.reprises)
@@ -199,6 +222,99 @@ def main():
         e.pg.evaluate("Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } })")
         n = e.compter(PERIODE + 5)
         verifier(n == 0, f"V9 : onglet caché : aucune demande ({n})")
+        e.fermer()
+
+        # V11 (T410, A1) : deux codes à l'écran, « Voici ton code » et « Mon compte » par-dessus ; le compte est relié
+        # ailleurs, puis la base ne répond plus à cette page : injoignable (R), muette (M), ou qui refuse (S, 503)
+        for mode in ("R", "M", "S"):
+            e = Eleve(m, code_cal, "Veil" + mode.lower() + "2")
+            e.voici_ton_code()
+            e.mon_compte()
+            o = e.ou_est_le_code()
+            verifier(o["app"] and o["fenetre"], f"V11 {mode} préparation : le code est dans la page et dans la fenêtre ({o})")
+            T.anon("commun_entrer", p_code=e.code, p_garde_jours=1)
+            if mode == "R":
+                e.pg.route(COUPE, lambda r: r.abort())
+            elif mode == "M":
+                e.pg.route(COUPE, lambda r: None)
+            else:
+                e.pg.route(COUPE, lambda r: r.fulfill(status=503, body="Service Unavailable", headers={"Content-Type": "text/plain", "Access-Control-Allow-Origin": "*"}))
+            fin, faux, t = None, [], 0
+            while t <= 45:
+                o = e.ou_est_le_code()
+                if o["pasAffiche"] and (o["app"] or o["fenetre"]):
+                    faux.append(t)
+                if not o["app"] and not o["fenetre"]:
+                    fin = t
+                    break
+                e.pg.wait_for_timeout(1000)
+                t += 1
+            if mode == "R":
+                capture(e, "v11-deux-codes-reseau")
+            verifier(fin is not None and fin <= PERIODE + 10 + 3,
+                     f"V11 {mode} : les deux codes ont quitté l'écran ensemble, en {fin} s (I2 : une trentaine de secondes au plus)")
+            verifier(not faux, f"V11 {mode} : la fenêtre ne dit jamais « ne s'affiche pas » sous un code affiché ({faux})")
+            verifier(not e.pg.locator(".voile").count() and e.pg.get_by_role("button", name="Réessayer").count() == 1 and e.session() is not None,
+                     f"V11 {mode} : la fenêtre est fermée, la page dit le message avec « Réessayer » (atteignable), la session reste")
+            e.pg.unroute(COUPE)
+            e.fermer()
+
+        # V12 (T410, A1) : « Voici ton code », la base injoignable, puis « Mon compte » : la page ne garde pas son code
+        e = Eleve(m, code_cal, "Veili")
+        e.voici_ton_code()
+        e.pg.route(COUPE, lambda r: r.abort())
+        e.pg.get_by_role("button", name="Mon code et mon compte").click()
+        e.pg.locator(".voile").wait_for(timeout=15000)
+        e.pg.wait_for_timeout(500)
+        o = e.ou_est_le_code()
+        capture(e, "v12-mon-compte-sans-reseau")
+        verifier(not o["app"] and not o["fenetre"] and o["pasAffiche"] and "Pas de réseau pour l'instant" in e.pg.locator("#app").inner_text(),
+                 f"V12 : « Mon compte » sans réseau sur « Voici ton code » : plus aucun code, ni dans la page ni dans la fenêtre ({o})")
+        e.pg.unroute(COUPE)
+        e.fermer()
+
+        # V13 (T410, A2 et A3) : « Voici ton code », la base injoignable, de mauvais chiffres
+        e = Eleve(m, code_cal, "Veilj")
+        e.voici_ton_code()
+        e.pg.route(COUPE, lambda r: r.abort())
+        e.pg.locator("#chiffres").fill("111" if not e.code.endswith("111") else "222")
+        e.pg.get_by_role("button", name="Je l'ai noté").click()
+        attendre(e.pg.get_by_text("Pas de réseau pour l'instant"))
+        e.pg.wait_for_timeout(500)
+        capture(e, "v13-mauvais-chiffres-sans-reseau")
+        corps = W.texte(e.pg)
+        verifier("Voici ton code" not in corps and "Ce ne sont pas les bons chiffres" not in corps and not e.pg.locator(".grand-code").count()
+                 and e.pg.get_by_role("button", name="Réessayer").count() == 1,
+                 "V13 : mauvais chiffres sans réseau : « Pas de réseau pour l'instant », avec « Réessayer » ; jamais « Voici ton code » sans code")
+        e.pg.unroute(COUPE)
+        n = e.compter(2 * PERIODE + 5)
+        verifier(n == 0, f"V13 : aucun code à l'écran, la base revenue : aucune demande en {2 * PERIODE + 5} s ({n})")
+        if e.pg.get_by_role("button", name="Réessayer").count():
+            e.pg.get_by_role("button", name="Réessayer").click()
+            attendre(e.pg.get_by_text("Voici ton code"))
+        verifier(e.code_visible(), "V13 : « Réessayer », la base répond « pas relié » : « Voici ton code » revient, avec le code")
+        e.fermer()
+
+        # V14 (T410, A3) : relier à sa planque depuis « Voici ton code » (« Mon compte », « Relier à ma planque », la
+        # planque, le retour) : relié ici, le code ne se montre plus ; le calendrier, jamais « Voici ton code » vide
+        e = Eleve(m, code_cal, "Veilk")
+        e.voici_ton_code()
+        A = T.anon("commun_creer", p_pseudo="Maya", p_garde_jours=1)
+        e.pg.evaluate("""([j]) => {
+            const s = JSON.parse(sessionStorage.getItem('cv:session') || localStorage.getItem('cv:session'));
+            sessionStorage.setItem('cv:relier', JSON.stringify(CV.portier.intention(s, Date.now(), 15 * 60000)));
+            sessionStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Maya', appareil: false }));
+        }""", [A["jeton"]])
+        e.pg.reload()
+        e.pg.locator("#code-relier").wait_for(timeout=15000)
+        e.pg.locator("#code-relier").fill(e.code)
+        e.pg.get_by_role("button", name="Relier les deux").click()
+        attendre(e.pg.locator(".grille").first)
+        e.pg.wait_for_timeout(500)
+        capture(e, "v14-relie-depuis-voici-ton-code")
+        corps = W.texte(e.pg)
+        verifier("Voici ton code" not in corps and e.pg.locator("#app .grille").count() > 0 and not e.code_visible() and e.session()["relie"] is True,
+                 "V14 : relié à sa planque depuis « Voici ton code » : le calendrier, sans code (I2), jamais « Voici ton code » vide")
         e.fermer()
 
         # V10 : sans le réglage, la page de main : aucune demande, le code reste
