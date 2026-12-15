@@ -18,7 +18,7 @@ Pour chacune, ce que la page doit montrer est calculé d'après les invariants (
 comparé à ce qu'elle montre :
 - I1 : une session reliée n'est montrée qu'avec CETTE planque ouverte ici ; sinon elle est abandonnée, en base aussi ;
 - I2 : le code d'un compte que la base dit relié n'apparaît pas (page, « Mon compte ») ; la base est consultée juste
-  avant de montrer un code (un code déjà affiché reste jusqu'au retour au premier plan ou au geste suivant) ;
+  avant de montrer un code (la veille d'un code déjà affiché a son propre essai, test_calendrier_veille.py) ;
 - I3 : l'intention est consommée au premier retour ;
 - I4 : rien d'une session non accordée n'est dessiné (ni calendrier, ni pseudo, ni code), la question a un fond neutre ;
 - I5 : sans « C'est mon téléphone », une session ne passe pas dans un autre onglet ; et, nommé à part (T410), une
