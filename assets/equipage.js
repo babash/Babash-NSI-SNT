@@ -3,7 +3,7 @@
 
    Module sans dépendance. Il dessine en pixel art (grille de 48 x 64,
    gabarit A « tout rond », contour automatique de 1 px) un avatar
-   décrit par un petit objet JSON, dans l'un des sept états, et le
+   décrit par un petit objet JSON, dans l'un des huit états, et le
    margouillat vert à turbine, posable partout.
 
      Equipage.creer(element, description, options)  -> poignée
@@ -484,8 +484,9 @@
     /* 2.4 : le pied se lève avant ce qui reste au sol (le ballon), après ce qui se porte aux pieds (palmes, bottes…) */
     var leve = pose.pas && !c.assis && !SANS_CORPS[c.lig], auSol = own(AU_SOL, cfg.o.pieds);
     if (leve && auSol) leverPied(c, pose.pas);
+    if (!leve || auSol) lueurPied(c, leve);
     objetsPieds(c);
-    if (leve && !auSol) leverPied(c, pose.pas);
+    if (leve && !auSol) { leverPied(c, pose.pas); lueurPied(c, leve); }
     torse(c);
     var b = bras(c, pose.bras || 'repos');
     c.BL = b[0]; c.BR = b[1]; c.brasPose = b[2];
@@ -514,6 +515,16 @@
     });
     pris.forEach(function (a) { L.p.delete(a[1] * K + a[0]); L.m.delete(a[1] * K + a[0]); });
     pris.forEach(function (a) { var k = (a[1] - LEVE) * K + a[0]; L.p.set(k, a[2]); if (a[3]) L.m.add(k); else L.m.delete(k); });
+  }
+
+  /* T411 : la lueur de la fleur du pied Greffé·e (calque des lueurs, que leverPied ne déplace pas) monte avec le pied ;
+     elle se pose juste après le pied levé, à la place qu'elle avait dans l'ordre du dessin */
+  function lueurPied(c, leve) {
+    var x = c.lueurPied;
+    if (x === undefined) return;
+    c.lueurPied = undefined;
+    var haut = leve && (c.pose.pas === 1 ? x < CX : x >= CX);
+    c.glow(x, G - (haut ? 2 : 0), NJ, 2, 0.3);
   }
 
   /* ---------- arrière */
@@ -679,7 +690,9 @@
     if (c.lig === 'greffe') {
       [[c.lx0 - 1, -1], [c.rx0 + c.legW, 1]].forEach(function (v) { for (var k = 1; k < 5; k++) c.px(v[0] + v[1] * k, G - (k === 2 ? 1 : 0), '#6b4a2e'); });
       x = c.rx0 + c.legW + 5;
-      c.px(x, G, NJ); c.px(x, G - 1, '#9aa3b8'); c.glow(x, G, NJ, 2, 0.3);
+      c.px(x, G, NJ); c.px(x, G - 1, '#9aa3b8');
+      /* T411 : dans la marche, la lueur attend que le pied soit levé (lueurPied) ; ailleurs, rien ne change */
+      if (c.pose.pas) c.lueurPied = x; else c.glow(x, G, NJ, 2, 0.3);
     }
   }
 
@@ -2465,7 +2478,7 @@
   }
 
   /* ════════════════════════════════════════════
-     LES SEPT ÉTATS
+     LES HUIT ÉTATS (et le geste « tempête »)
      Chaque état est une suite d'images ; la première est l'image fixe
      (mouvement réduit, impression, anime: false).
      ════════════════════════════════════════════ */
