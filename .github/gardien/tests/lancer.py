@@ -22,8 +22,8 @@ propre processus :
                     au clavier suivant la page, T215), commun, liens et
                     annexes_code_source sur un site qui lit la vitrine (T51b),
                     sensibles (adresses masquées, T65), impression (beforeprint, T306)
-  harnais  19 cas   harnais du Gardien : empreintes_migration, annexes_code_source, depots.sh,
-                    pdf_comparer, texte_rendu, diapo_dessous, pages_depot (T47)
+  harnais  21 cas   harnais du Gardien : empreintes_migration, annexes_code_source, depots.sh,
+                    pdf_comparer, liens_pdf (T373), texte_rendu, diapo_dessous, pages_depot (T47)
 La bibliothèque (donnees/bibliotheque.json, jamais commitée) est d'abord construite dans la copie
 testée : les copies des tests en héritent (depuis T51b, les rubriques la lisent).
 Les tests lancent les scripts de la copie (scripts/valider_donnees.py, .github/verifier-site.py…) :

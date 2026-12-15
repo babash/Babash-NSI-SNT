@@ -13,6 +13,9 @@ dossier de travail, sans réseau :
     « attendre » et « etat » passent par l'API GitHub : ils ne sont pas essayés ici ;
   - pdf_comparer.py : des PDF imprimés par Chrome (identiques ; mot perdu, pages en plus, mention
     absente, mention chevauchée, mot dans la marge du bas ; PDF d'un seul côté) ;
+  - liens_pdf.py (T373) : deux PDF imprimés par Chrome, avec un faux dépôt (licence liée sur chaque page, code
+    source et fichier du site présents : 0 défaut ; lien local, ancienne adresse, fichier absent, autre licence,
+    page sans licence, adresse du code source absente du dépôt et non imprimée : 7 défauts) ;
   - texte_rendu.py : une phrase et une adresse de lien qui changent, pages par défaut (Chrome) ;
   - diapo_dessous.py : un faux reveal.js, servi comme un CDN (contenu caché, commandes
     chevauchées, élément absent, reveal.js absent) (Chrome) ;
@@ -247,6 +250,50 @@ attendre("pdf_comparer.py : dossiers ; mot perdu, pages, mention absente, chevau
     r"p\. 3 : « INTRUS » chevauche la mention", r"p\. 4 : « DESSUS » chevauche la mention",
     r"^1 PDF comparé\(s\) ; 3 point\(s\) à examiner$",
 ])
+
+# ── liens_pdf.py (PDF imprimés par Chrome, T373) ─────────────────────────────
+LIC = "https://creativecommons.org/licenses/by-sa/4.0/deed.fr"
+GH = "https://github.com/babash/Babash-NSI-SNT/tree/main/snt/td"
+depot_liens = os.path.join(travail, "liens-depot")
+ecrire(os.path.join(depot_liens, "snt", "td", "index.html"), page_html("<p>TD</p>"))
+ecrire(os.path.join(depot_liens, "snt", "td", "programme.py"), "print(1)\n")
+ecrire(os.path.join(depot_liens, "scripts", "depots-renommes", "QuizzNSI.json"),
+       '{"ancien": "QuizzNSI", "nouveau": "quizz-nsi"}\n')
+PIED = '<p class="mention">%s · <a href="%s">CC BY-SA 4.0</a></p>' % (MENTION, LIC)
+SOURCE = '<p>Code source sur GitHub : <a href="%s">github.com/babash/Babash-NSI-SNT/tree/main/snt/td</a></p>' % GH
+LIENS_PDF = {
+    "liens-bon.pdf": [("Une page.", False, PIED),
+                      ('<a href="https://babash.github.io/Babash-NSI-SNT/snt/td/programme.py">programme</a>',
+                       False, PIED + SOURCE)],
+    "liens-mauvais.pdf": [('<a href="http://127.0.0.1:8000/snt/td/index.html">local</a> '
+                           '<a href="https://babash.github.io/QuizzNSI/">ancien</a> '
+                           '<a href="https://babash.github.io/Babash-NSI-SNT/snt/absent.html">absent</a>', False, PIED),
+                          ('<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">autre licence</a> '
+                           '<a href="https://github.com/babash/Babash-NSI-SNT/tree/main/snt/manque">manque</a>', False,
+                           '<p class="mention">%s · CC BY-SA 4.0</p>' % MENTION)],
+}
+with sync_playwright() as p:
+    nav = commun.lancer(p)
+    for nom, pages in LIENS_PDF.items():
+        pg = nav.new_page()
+        pg.set_content(document(pages), wait_until="load")
+        pg.pdf(path=os.path.join(travail, nom), format="A4", print_background=True, prefer_css_page_size=True)
+        pg.close()
+    nav.close()
+code, sortie = outil("liens_pdf.py", "--depot", depot_liens, os.path.join(travail, "liens-bon.pdf"))
+attendre("liens_pdf.py : licence liée sur chaque page, code source et site présents dans le dépôt, code 0", code, sortie, 0,
+         presents=[r"liens-bon\.pdf : 2 page\(s\), 4 lien\(s\), licence liée sur 2 page\(s\), code source : " + re.escape(GH) + "$",
+                   r"^Bilan : 1 PDF, 2 page\(s\), licence liée sur 2 ; 0 défaut\(s\)\.$"], absents=[r"^  - "])
+code, sortie = outil("liens_pdf.py", "--depot", depot_liens, os.path.join(travail, "liens-mauvais.pdf"))
+attendre("liens_pdf.py : lien local, ancienne adresse, fichier absent, autre licence, page sans licence, pas de code source",
+         code, sortie, 1, presents=[
+             r"p\. 1 : lien local ou relatif : http://127\.0\.0\.1:8000/snt/td/index\.html",
+             r"p\. 1 : ancienne adresse de dépôt : https://babash\.github\.io/QuizzNSI/",
+             r"p\. 1 : fichier du site absent du dépôt : snt/absent\.html",
+             r"p\. 2 : licence inattendue : https://creativecommons\.org/licenses/by-nc-sa/4\.0/",
+             r"p\. 2 : code source absent du dépôt : snt/manque", r"licence non liée p\. 2$",
+             r"adresse du code source non imprimée telle quelle : https://github\.com/babash/Babash-NSI-SNT/tree/main/snt/manque",
+             r"^Bilan : 1 PDF, 2 page\(s\), licence liée sur 1 ; 7 défaut\(s\)\.$"])
 
 # ── texte_rendu.py (Chrome) ─────────────────────────────────────────────────
 for version, phrase, cible, en_plus, hors in (

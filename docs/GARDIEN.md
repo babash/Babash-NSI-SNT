@@ -75,13 +75,32 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   (aucune réponse fausse acceptée de plus, aucune juste refusée de plus, sauf ce que la branche dit vouloir ; T328, puis
   T340 sur le moteur du 14 décembre 2026 : 131 pages, 1 970 questions, 60 146 saisies avec chaque moteur, et seuls
   1 148 verdicts changent, de refusé à accepté, tous des élisions justes voulues par T326, comme « l'enfant
-  d'Ibrahim » ou « d'25 », sur la feuille 1 des ABR et la page d'essai du moteur) ;
-  depuis le 14 décembre 2026 (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), **82 PDF figés de TD
-  sont faits avec le moteur publié** (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
+  d'Ibrahim » ou « d'25 », sur la feuille 1 des ABR et la page d'essai du moteur ; puis T373 sur le moteur du
+  15 décembre 2026, T368, avec en plus, pour chaque réponse et chaque réponse fausse connue, l'unité collée ou
+  décollée, des pièges (unité tronquée ou au pluriel, nombre coupé ou faux, autre unité) et les écritures en phrase
+  (débuts et unités bornés à 4 par question : les feuilles des ABR en déclarent jusqu'à 1 578 et 40) : 131 pages,
+  1 977 questions, 106 840 saisies avec chaque moteur ; aucune réponse acceptée n'est refusée ; 19 verdicts passent de
+  refusé à accepté, tous des unités collées justes (« 20kg », « 350k€ », « 240 000€ », « 150L », « 10000kbps »,
+  « 8bits »…) ; 1 102 saisies, sur 87 questions, reçoivent le retour ciblé prévu pour leur valeur seule
+  (« taille 5 », « 3 appels », « le 8 » : voulu par T368) ; « 4 8kg » reste accepté pour « 48 » avec `data-unite`,
+  par les deux moteurs, car un nombre peut s'écrire avec des espaces) ;
+  depuis le 15 décembre 2026 (moteur et outils T368, PDF refaits par T369, publiés par T373), **89 PDF figés de TD
+  sont faits avec le moteur publié**, avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
+  `main` (`pdftotext`, et `pdftoppm` à 100 ppp), 83 sont identiques en texte et en pixels (seuls des liens
+  s'ajoutent) ; 6 changent d'image, au même nombre de pages : Golden Sac, recomposé, et 5 PDF faits avec un moteur
+  plus ancien (`dm-premiers-pas`, `exercices-boucles`, `exercices-variables`, `tp-boucles-sapin-juste-prix-des`,
+  `td-bac-graphes-2`) ; T373 en a refait 6 avec `charte/imprimer-td.py` de la branche, identiques en texte, en pixels et
+  en liens. Trois PDF sont
+  restés tels qu'avant, sans ces liens, à remettre en page puis à refaire : `tp-pygame-attrape-objets.pdf` (question 29),
+  `seance-revision-eleves.pdf` (l'encadré de la feuille 2, imprimé dans un recueil depuis T368, sépare la question 7 de
+  sa place pour répondre) et `dm-conversion-binaire-liste.pdf` (le code de départ de la question 3 s'imprimerait deux
+  fois) ; les 7 témoins du Designer (`charte/essais/`, `charte/td-pilote/`) ne sont pas refaits. Le 14 décembre 2026
+  (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
+  moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
   `--corrige`), tous identiques en texte et en pixels, page par page, puis a rendu publics leurs liens locaux (voir
   plus bas) ; `tp-pygame-attrape-objets.pdf` est resté tel qu'avant, sa question 29 se séparant de sa ligne de réponse
-  avec ce moteur (à corriger dans la page, puis à refaire). Les autres PDF de TD n'ont pas été refaits : pour eux, ce
+  avec ce moteur (à corriger dans la page, puis à refaire). Pour les PDF de TD qui n'ont pas été refaits, ce
   qui suit reste vrai. Du 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la
   réponse, codes coupables, robot à côté de sa grille) au 14 décembre, aucun PDF de TD publié n'était fait avec le
   moteur publié : la feuille régénérée par `charte/imprimer-td.py` en différait. Pour un PDF pas encore refait, on compare un PDF publié au PDF régénéré avec le
@@ -93,7 +112,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   refaits le 14 décembre 2026 (T310, publiée par T312) avec le moteur publié ce jour-là : ils se comparent à
   `charte/imprimer-td.py` de `main` (4 et 5 pages, comme avant ; leur ligne « Code source sur GitHub », en fin de feuille,
   écrit l'adresse du dépôt en entier, et ni elle ni la licence ne sont plus des liens cliquables : il n'y reste qu'un
-  lien, vers le cours-quizz). Leurs pages sont moins pleines qu'avec l'ancien moteur ; la page de `main` d'avant T310,
+  lien, vers le cours-quizz ; refaits le 15 décembre 2026 par T369, ils ont retrouvé ces deux liens). Leurs pages sont moins pleines qu'avec l'ancien moteur ; la page de `main` d'avant T310,
   imprimée avec le moteur de `main`, donne les mêmes mesures et le même lien unique : ces deux changements viennent du
   moteur. La remise en page papier de ces deux TD est une suite. Le moteur du 1er décembre 2026
   (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
@@ -197,7 +216,20 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   `td-tp-tri.pdf`) ; on la remplace par l'adresse publique (`qpdf --qdf`, puis `fix-qdf`), texte et pixels
   inchangés, page par page, et `pdfinfo -url` ne montre plus aucune adresse `127.0.0.1` (T340, 14 décembre 2026 :
   8 liens dans 5 PDF). La source du défaut est un lien relatif de la page, que la règle des PDF interdit (tout lien
-  y est une adresse complète). Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  y est une adresse complète). Depuis le 15 décembre 2026 (T368 ; décision de l'enseignant « Rétablir les liens »),
+  `imprimer-td.py` récrit avant d'imprimer chaque lien vers le site local en adresse publique
+  (`https://babash.github.io/Babash-NSI-SNT/…`, avec une « Attention » si le fichier visé n'est pas dans le dépôt),
+  pose un lien vers la licence (`https://creativecommons.org/licenses/by-sa/4.0/deed.fr`) sur « CC BY-SA 4.0 », au
+  pied de chaque page (une annotation du PDF : texte et image inchangés), et efface et refuse un PDF qui garde un lien
+  local ; la ligne « Code source sur GitHub » de fin de feuille est un vrai lien, qui écrit son adresse en entier, aussi
+  avec « Imprimer la feuille » du navigateur, dont le pied (posé par `@page`) reste sans lien vers la licence (essayé par
+  T373). `liens_pdf.py` (T373) relit ces liens dans un PDF, sans navigateur :
+  `python3 -I .github/gardien/liens_pdf.py --diff origin/main...origin/<branche>` (ou des PDF nommés) dit, pour chaque
+  PDF, si la licence est liée sur chaque page et vers CC BY-SA 4.0, si l'adresse du code source existe dans le dépôt et
+  est imprimée telle quelle, si chaque lien vers le site vise un fichier du dépôt, et s'il reste un lien local ou
+  relatif, ou une ancienne adresse de dépôt (`scripts/depots-renommes/`) ; il ne vérifie pas les autres adresses
+  (`babash.github.io` est injoignable depuis les sessions : « Vérifier le site » les contrôle en ligne). Le
+  15 décembre 2026 : 89 PDF, 338 pages liées, 0 défaut. Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
