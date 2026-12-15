@@ -8,9 +8,10 @@ Vérifie :
   décision du portier (sessionAccordee) avant d'écrire ; une seule porte de la fenêtre : seul ouvrirFeuille() crée la fenêtre
   (.voile) et l'ajoute à la page, avec la même décision ;
 - toute autre écriture dans la page (innerHTML, outerHTML, textContent, ajout ou retrait d'un élément, un avatar
-  dessiné, le jeu lancé) est dans fermer() (qui retire la fenêtre) ou dans l'une des quatre mises à jour partielles
-  nommées : lancerDirect (la jauge), dessinerMonAvatar (l'avatar), relierOui (les messages de la question « Relier
-  … ? »), jouer (CV.jouer, dans #jeu) ; dans ces fonctions, chaque réponse attendue (.then) commence par vérifier
+  dessiné, le jeu lancé ; depuis T419, aussi la valeur d'un champ, un attribut, une classe, un style, écrits par leur
+  nom : une écriture par un nom calculé, el[nom] = …, ne se voit pas) est dans fermer() (qui retire la fenêtre) ou
+  dans l'une des quatre mises à jour partielles nommées : lancerDirect (la jauge), dessinerMonAvatar (l'avatar),
+  relierOui (les messages de la question « Relier … ? »), jouer (CV.jouer, dans #jeu) ; dans ces fonctions, chaque réponse attendue (.then) commence par vérifier
   que la session est celle qui l'a demandée (session === s0 ou !==), et, pour la jauge, le même calendrier ; elles
   n'ont pas d'autre attente (minuterie, événement), sauf la minuterie de la jauge ;
 - la décision et le code : sessionAccordee() et codeAffichable() ne font que demander au portier (calendrier/
@@ -125,8 +126,16 @@ def main():
              "ouvrirFeuille() demande la décision du portier avant d'ouvrir")
     # T410 (Gardien T407, B) : les écritures hors des deux portes, chacune nommée et gardée
     partielles = {"lancerDirect": "la jauge", "dessinerMonAvatar": "l'avatar", "relierOui": "les messages de la question", "jouer": "le jeu"}
-    motif = (r"\.\s*(innerHTML|outerHTML|textContent|innerText)\s*=(?!=)|\.\s*(insertAdjacentHTML|insertAdjacentElement|appendChild|append|prepend|"
-             r"replaceChildren|replaceWith|insertBefore|before|after|remove|removeChild)\s*\(|\bdocument\.write|\bdessinerAvatar\s*\(|\bCV\.jouer\s*\(")
+    # T419 (Gardien T415, M14 à M16) : aussi la valeur d'un champ, un attribut, une classe, un style (le contenu ne
+    # passe pas que par innerHTML : un champ rempli, un title ou une classe qui montre un texte écrivent aussi)
+    motif = (r"\.\s*(innerHTML|outerHTML|textContent|innerText|outerText|nodeValue|"
+             r"value|defaultValue|checked|selected|selectedIndex|disabled|hidden|inert|open|className|id|title|lang|dir|"
+             r"src|href|alt|placeholder|htmlFor|tabIndex|contentEditable|aria[A-Z]\w*|style|cssText)\s*[-+]?=(?!=)|"
+             r"\.\s*(dataset|style)\s*(\.\s*\w+|\[[^\]]*\])\s*[-+]?=(?!=)|"
+             r"\.\s*(insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|appendChild|append|prepend|"
+             r"replaceChildren|replaceWith|replaceChild|insertBefore|before|after|remove|removeChild|"
+             r"setAttribute|setAttributeNS|removeAttribute|toggleAttribute|setProperty|removeProperty|setRangeText|select)\s*\(|"
+             r"\.\s*classList\s*\.\s*(add|remove|toggle|replace)\s*\(|\bdocument\.write|\bdessinerAvatar\s*\(|\bCV\.jouer\s*\(")
     toutes = [m.start() for m in re.finditer(motif, nu)]
     hors = [(js[p:p + 30], englobantes(p, fn)) for p in toutes
             if not any(dans(p, fn[k]) for k in ["afficher", "ouvrirFeuille", "fermer"] + list(partielles))]
