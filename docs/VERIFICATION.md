@@ -90,6 +90,14 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   refusées sont essayés, et les fichiers de données (`assets/equipage/catalogue.json` et
   `assets/equipage/applis.json`) doivent être à jour. Une erreur fait échouer le contrôle. Un
   changement voulu d'un dessin existant demande de changer le moteur de référence de l'essai.
+  Depuis le 15 décembre 2026 (version 2.4), le tee-shirt y est aussi essayé dans l'état « marche ».
+  Se lancent à la main, à chaque changement du moteur, et ne tournent pas dans ce job :
+  `node charte/essais/essai-marche.js` (la marche, sur 605 avatars : chaque image du pas est
+  comparée à la même image sans pas ; il échoue sur un moteur sans pied levé, ou qui lève le
+  mauvais pied), `node charte/essais/comparer-moteur.js <moteur> <moteur de référence>` (les
+  autres états, au caractère près) et `python3 -I -B scripts/apparences_compte_commun.py --verifier`
+  (les apparences du compte commun, `donnees/compte-commun/apparences.json`, à régénérer quand le
+  catalogue ou la version du moteur change).
 - **Liens des ressources** : les liens de `reglages.js`, des fichiers `ressources.js` et des
   fiches de la bibliothèque (`donnees/ressources/*.json` : les documents, les auteurs et autrices,
   les crédits). Depuis le 1er décembre 2026 (T191), leur portée dépend de la branche :

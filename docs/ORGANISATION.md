@@ -59,9 +59,10 @@ assets/                     mise en page et fonctionnement (ne pas toucher)
                             charte/bandeaux-td.py
   fonts/                    les polices des TD et du site, hébergées sur le site (aucun appel à un
                             serveur de polices), avec leurs licences (LISEZMOI.md)
-  equipage.js, equipage/    le moteur d'avatars (pixel art, sans dépendance ; version 2.3 depuis le
-                            8/12/2026, avec l'interface des applications de jeu et le tee-shirt
-                            noir à tête de mort, un haut à gagner) ; equipage/ : son contrat
+  equipage.js, equipage/    le moteur d'avatars (pixel art, sans dépendance ; version 2.4 depuis le
+                            15/12/2026, avec l'interface des applications de jeu, le tee-shirt
+                            noir à tête de mort, un haut à gagner (2.3), et l'état « marche » (2.4),
+                            qu'aucune page du site n'utilise encore) ; equipage/ : son contrat
                             (LISEZMOI.md), son catalogue (catalogue.json) et le fichier des
                             applications (applis.json : les phrases de la liste fermée, les gestes,
                             les objets de trophée et leurs hauts faits), générés depuis le module par
@@ -94,7 +95,9 @@ charte/                     les pages de démonstration du Designer, sans lien d
                             démonstration du moteur d'avatars (avatars.html), celle du socle des
                             applications (applis.html, avec son mode d'emploi applis.md) et les
                             essais du moteur (tester-equipage.js, joué à chaque envoi par
-                            « Vérifier le site », et tester-applis.py, dans Chromium), et celui
+                            « Vérifier le site », et tester-applis.py, dans Chromium ; pour la
+                            marche : essais/essai-marche.js, essais/comparer-moteur.js et la
+                            planche essais/pose-de-marche.html), et celui
                             du miroir coloré de l'éditeur d'Alien Python (tester-alien-miroir.py)
 qcm/                        les QCM Pronote (qcm/LISEZMOI.md) : par niveau (snt/, nsi-premiere/,
                             nsi-terminale/), le fichier XML Moodle à importer dans Pronote, l'aperçu
@@ -118,7 +121,8 @@ donnees/                    les fiches et les référentiels de la bibliothèque
                             pièces marquées « libre » (le kishali, sur la tête ou sur les épaules,
                             et le bandana) ne se vendent jamais ; puis pour la version 2.3 : le
                             tee-shirt noir à tête de mort y est un trophée de l'emplacement « haut »,
-                            rangé à part dans « tenues », jamais parmi les hauts libres) et les tableaux de bord
+                            rangé à part dans « tenues », jamais parmi les hauts libres ; puis pour
+                            la version 2.4, où seul le numéro de version change) et les tableaux de bord
                             des applications (tableaux-de-bord.json)
 .github/                    publication et vérification automatique (VERIFICATION.md), outils du Gardien (GARDIEN.md)
 scripts/                    vérification automatique, validation des données, construction de la
