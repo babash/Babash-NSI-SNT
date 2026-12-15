@@ -34,7 +34,7 @@ Une identité graphique qui parle à des ados, sans jamais gêner la lecture : �
 ## Le moteur
 19. **Les fondations d'abord** : le moteur est publié avant la ressource qui en dépend. Un changement du moteur ne casse aucun TD publié : on dit combien de PDF changent, et on les régénère en une passe. (1/12)
 20. Les Ateliers n'écrivent aucun style : ce qui leur manque passe par le Designer.
-21. **Dans le PDF d'un TD, la licence et « Code source sur GitHub » sont des liens cliquables**, à l'adresse complète, toujours publique. (15/12, N1 ; publié le 15/12 : `charte/imprimer-td.py`, contrôle `.github/gardien/liens_pdf.py`)
+21. **Dans le PDF d'un TD, la licence et « Code source sur GitHub » sont des liens cliquables**, à l'adresse complète, toujours publique. La licence est liée sur « CC BY-SA 4.0 », sans son adresse écrite : question posée à l'enseignant le 15/12. (15/12, N1 ; publié le 15/12 : `charte/imprimer-td.py`, contrôle `.github/gardien/liens_pdf.py`)
 
 ## Quand lire le détail
 Pour un cas de clin d'œil, de religion ou de maillot, une mesure de contraste contestée, le catalogue des avatars, ou pour relire comme Gardien : `detail/design.md`, puis `design/charte.md` du projet.

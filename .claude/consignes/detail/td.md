@@ -16,7 +16,7 @@ Le « rapport complet » du domaine. **À lire seulement si c'est nécessaire** 
 Précisions et remplacements :
 - **C14** : Précisée le 1/12 : seule la dernière page d'un corrigé peut rester en partie vide. Complétée par C20 (dense partout, pas seulement en bas).
 - **C17** : Précise C15. Le dosage des TD des arbres, validé au clic le 1/12, est le modèle.
-- **C22** : La dernière phrase de la règle (« l'écran n'est pas concerné ») est remplacée par la décision du 7/12 au soir : à l'écran aussi, « Compléter » partout ; « sur la copie » est retiré des TD type bac (confirmé le 15/12 : « Oui, retirer partout »). Depuis le 15/12, le verbe est à l'infinitif sur papier (« Compléter ») et au « tu » en ligne (« Complète »).
+- **C22** : La dernière phrase de la règle (« l'écran n'est pas concerné ») est remplacée par la décision du 7/12 au soir : à l'écran aussi, « Compléter » partout ; « sur la copie » est retiré des TD type bac (confirmé le 15/12 : « Oui, retirer partout »). Depuis le 15/12, le verbe est à l'infinitif sur papier (« Compléter ») et au « tu » en ligne (« Complète »). Cela ne vaut pas pour les TD type bac : leurs 15 feuilles disent « Compléter » à l'écran comme sur papier (7/12 : « Oui, "Compléter" partout »), et le restent.
 
 ## Les règles proposées par les Critiques
 
@@ -80,7 +80,7 @@ Appliquées par délégation, en attendant l'avis de l'enseignant. Sur les numé
 | Tronc de 35 à 40 minutes (1/12) ; cible par délégation : 30 minutes pour un·e élève moyen·ne, 45 au plus pour un·e élève fragile (1/12) | C24 (8/12) : le temps calculé est multiplié par 1,5, pour tout TD ; sur les TD des arbres, annoncé 30 minutes, 20 minutes au plus au barème (clic du 8/12) ; puis, pour tous les TD : « 30 min, 20 au barème » (enseignant, 14/12, confirmé le 15/12) |
 | « Pour les autres TD, la durée annoncée est à trancher par l'enseignant » (question posée le 14/12) | « 30 min, 20 au barème », pour tous les TD ; exception : Golden Sac, feuille 1, « Garder (une séance) » (15/12) |
 | Le « tu » sur la feuille imprimée d'un TD | Impersonnel sur papier, « tu » en ligne (enseignant, 14/12, confirmé le 15/12) |
-| C22 : sur papier, la consigne dit « Complète » | « Compléter » sur papier, « Complète » en ligne (suite de « impersonnel sur papier », 15/12) |
+| C22 : sur papier, la consigne dit « Complète » | « Compléter » sur papier, « Complète » en ligne (suite de « impersonnel sur papier », 15/12) ; TD type bac : « Compléter » sur papier comme à l'écran |
 | TD type bac des graphes, feuille 2, question 15 : « Recopier, parmi… » | « Indiquer, parmi… » (enseignant, 15/12) |
 | Les bonus marqués « ★ » (délégation, 2/12) | Le coffre (enseignant, 7/12) |
 | C22, lecture du 7/12 : « l'écran n'est pas concerné » | « Oui, "Compléter" partout », à l'écran aussi (enseignant, 7/12 au soir) |
