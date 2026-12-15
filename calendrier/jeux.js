@@ -382,8 +382,9 @@
     }
     function info(msg) { G.msg = msg; G.cls = "info"; dessiner(); }
     // T408 : le retour d'une réponse fausse à « combien » ou à la sortie à taper. D'abord celui que la question
-    // prévoit pour cette réponse précise (« retours_par_reponse », clés comparées comme la réponse), puis, pour
-    // « combien », celui de la question (« retour ») ; sinon une phrase vraie quelle que soit la question.
+    // prévoit pour cette réponse précise (« retours_par_reponse », clés comparées comme la réponse) ; pour la sortie,
+    // sinon, un « Presque : … » écrit seul (CV.presque) ; puis celui de la question (« retour ») ; sinon une phrase
+    // vraie quelle que soit la question.
     function retourPropre(q, donne) {
       var t = q.retours_par_reponse; if (!t) return "";
       var cle = Object.keys(t).filter(function (k) { return type === "combien" ? String(+k) === donne : CV.normReponse(k) === CV.normReponse(donne); })[0];
@@ -595,7 +596,8 @@
     CV.langage = langage || "python";
     return CV.tablesSql(tables) + ex.niveaux.map(function (nv, i) {
       return '<section class="carte"><h2>' + CV.etoiles(i + 1, 3) + " " + NOMS_NIVEAUX[i] + "</h2>" + nv.items.map(function (q) {
-        // T414 : dans le corrigé, l'arbre prend toute la largeur de la carte (sa marge intérieure comprise), comme dans le jeu
+        // T414 : dans le corrigé, l'arbre s'étend de 10 px, de chaque côté, dans la marge intérieure
+        // de la carte (14 px), et garde 4 px avant le bord (.arbre-corrige, calendrier.css) : 278 px de large au plus à 320 px, 288 dans le jeu
         return '<div class="corrige-item">' + (q.arbre ? '<div class="arbre-corrige">' + CV.arbre(q.arbre) + "</div>" : "") + corrigeItem(ex.type, q, ex) + "</div>";
       }).join("") + "</section>";
     }).join("");

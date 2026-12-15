@@ -312,6 +312,15 @@ class Preambule(unittest.TestCase):
         self.assertTrue(any("12 nœuds" in x for x in erreurs(d)))
         self.assertEqual([ce.police_320(court(k)) for k in (7, 8, 9, 10, 11)], [12, 12, 12, 10.8, 9.8])
 
+    def test_etiquette_comme_la_page(self):
+        # T417 : la page écrit String(v) ; une étiquette 10.0 (lue en float par Python) s'affiche « 10 »
+        def flottants(n):
+            return None if n == 0 else {"v": float(n + 9), "g": flottants(n - 1)}
+        a = json.loads(json.dumps(flottants(9)))  # étiquettes 10.0 à 18.0
+        self.assertEqual(sorted(ce.etiquettes(a)), [str(k) for k in range(10, 19)])
+        self.assertEqual(ce.police_320(a), 12)  # 2 caractères : colonnes de 32, comme dans la page
+        self.assertEqual([ce.etiquette(v) for v in (2.5, -3.0, 7, "10.0", "A")], ["2.5", "-3", "7", "10.0", "A"])
+
     def test_numero_de_ligne_du_message(self):
         # T414 : le message cite le numéro de l'écran (préambule de 5 lignes + code) ; calculé sur le code seul, il est faux
         d = banque_preambule(["erreur"])

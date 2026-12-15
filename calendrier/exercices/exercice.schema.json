@@ -690,7 +690,7 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 200,
-          "description": "T408, facultatif : le retour après toute réponse fausse, propre à la question, sans donner la réponse (la page écrit d'abord « Ce n'est pas … »). Sans lui : « Refais la trace, ligne par ligne : note la valeur de chaque variable. »"
+          "description": "T408, facultatif : le retour d'une réponse fausse, propre à la question, sans donner la réponse, après « Ce n'est pas … ». La page ne le montre que si la réponse n'a pas son retour propre (« retours_par_reponse ») et n'appelle pas un « Presque : … », écrit seul (elle ne diffère de la bonne que par les majuscules et les minuscules, ou par des guillemets autour). Sans lui : « Refais la trace, ligne par ligne : note la valeur de chaque variable. »"
         },
         "retours_par_reponse": {
           "type": "object",
@@ -1100,7 +1100,7 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 200,
-          "description": "T408, facultatif : le retour après toute réponse fausse, propre à la question, sans donner la réponse (la page écrit d'abord « Ce n'est pas … »). Sans lui : « Recompte pas à pas : écris ce qui se passe à chaque tour. » si le code a une boucle, « … suis le programme ligne par ligne. » s'il n'en a pas, « Recompte sur le dessin, pas à pas. » avec un arbre sans code, « Relis la question, puis recompte pas à pas. » sinon."
+          "description": "T408, facultatif : le retour d'une réponse fausse, propre à la question, sans donner la réponse, après « Ce n'est pas … ». La page ne le montre que si la réponse n'a pas son retour propre (« retours_par_reponse »). Sans lui : « Recompte pas à pas : écris ce qui se passe à chaque tour. » si le code a une boucle, « … suis le programme ligne par ligne. » s'il n'en a pas, « Recompte sur le dessin, pas à pas. » avec un arbre sans code, « Relis la question, puis recompte pas à pas. » sinon."
         },
         "retours_par_reponse": {
           "type": "object",

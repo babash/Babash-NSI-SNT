@@ -294,9 +294,17 @@ def noeuds(a):
     return 0 if not a else 1 + noeuds(a.get("g")) + noeuds(a.get("d"))
 
 
+def etiquette(v):
+    """L'étiquette telle que la page l'écrit (String(v) en JavaScript) : un nombre entier écrit 10.0 dans la
+    banque s'affiche 10, en 2 caractères (str(10.0) en donnerait 4)."""
+    if isinstance(v, float) and v.is_integer() and abs(v) < 1e21:
+        return str(int(v))
+    return str(v)
+
+
 def etiquettes(a):
     if a:
-        yield str(a.get("v"))
+        yield etiquette(a.get("v"))
         yield from etiquettes(a.get("g"))
         yield from etiquettes(a.get("d"))
 
@@ -311,10 +319,11 @@ def norm_reponse(v):
     """La même normalisation que la page (CV.normReponse, jeux.js) : espaces autour des séparateurs, guillemets,
     virgule finale d'une liste ou d'un dictionnaire ; jamais la casse ni le texte d'une chaîne.
 
-    Seul écart connu avec la page (T412, 60 063 chaînes essayées) : trois espaces exotiques, que `\\s` et la coupe
-    des bords ne traitent pas de la même façon en Python et en JavaScript. Écrits ici par leur code :
-    0xFEFF (espace insécable de largeur nulle) est un espace pour JavaScript, pas pour Python ;
-    0x1C (séparateur de fichier) et 0x85 (ligne suivante) en sont pour Python, pas pour JavaScript.
+    Seul écart connu avec la page : six espaces exotiques, que `\\s` et la coupe des bords ne traitent pas de la
+    même façon en Python et en JavaScript (T417 : tous les points de code essayés, dans Python 3.13 et Node 22).
+    Écrits ici par leur code : 0xFEFF (espace insécable de largeur nulle) est un espace pour JavaScript, pas pour
+    Python ; 0x1C, 0x1D, 0x1E et 0x1F (séparateurs de fichier, de groupe, d'enregistrement et d'unité) et 0x85
+    (ligne suivante) en sont pour Python, pas pour JavaScript.
     Sans effet pratique : au pire, une clé de « retours_par_reponse » refusée à tort, ou un retour jamais montré."""
     t, out, prof, i = re.sub(r"\s+", " ", str(v).strip()), "", 0, 0
     def colle(c):
