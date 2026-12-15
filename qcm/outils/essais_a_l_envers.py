@@ -135,7 +135,14 @@ essai('T317 : tête de la question 1 de plus de 40 mots (et moins de 60)', mots_
       lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
 essai('T317 : consigne du devoir de plus de 60 mots (tête de 40 au plus)', mots_en_plus(listes, 'a_la_fin', 12),
       lambda q: V.verifier_ouverture_q1(q, questions_du_xml(q)))
-bases = [q for q in C.lire_sources() if q['id'] == 'nsi1-bases-2-et-16'][0]
+# T375 : le QCM des bases condensé n'a plus de texte à trous ; la règle B1 s'essaie sur sa version complète de
+# 21 questions (la même source, sans le réglage « questions_retirees »), qui a trois textes à trous à taper.
+bases = json.load(open([q for q in C.lire_sources() if q['id'] == 'nsi1-bases-2-et-16'][0]['_chemin'], encoding='utf-8'))
+bases['reglages']['questions_retirees'] = []
+bases['reglages']['positions'] = ''   # les lettres tirées de l'identifiant, comme avant T375
+C.appliquer_replis(bases)
+C.appliquer_variante(bases)
+assert len(bases['questions']) == 21
 xml_bases = B.construire_xml(bases, B.positions_du_quiz(bases))
 qs_bases = ET.fromstring(xml_bases).findall('question')[1:]
 for nom, avant, apres in (
@@ -151,6 +158,37 @@ essai('témoin : le bloc du QCM des bases', bases, lambda q: V.verifier_bloc_ens
 lc = [q for q in C.lire_sources() if q['id'] == 'nsi1-ligne-de-commande'][0]
 essai('témoin : le bloc du QCM de la ligne de commande (trous à listes)', lc,
       lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)), questions_du_xml(q)), refuse=False)
+
+# T375 : le QCM des bases condensé ; son bloc, et son script de calcul essayé à l'envers (QCM-8)
+bases_c = [q for q in C.lire_sources() if q['id'] == 'nsi1-bases-2-et-16'][0]
+essai('témoin : le bloc du QCM des bases condensé', bases_c,
+      lambda q: V.verifier_bloc_enseignant(q, B.construire_xml(q, B.positions_du_quiz(q)), questions_du_xml(q)), refuse=False)
+script_bases = os.path.join(racine, 'qcm', 'sources', 'nsi-premiere', 'nsi1-bases-2-et-16-calculs.py')
+texte_bases = open(bases_c['_chemin'], encoding='utf-8').read()
+
+
+def calcul_bases(avant, apres):
+    assert texte_bases.count(avant) >= 1, avant
+    with tempfile.TemporaryDirectory() as d:
+        chemin = os.path.join(d, 's.json')
+        open(chemin, 'w', encoding='utf-8').write(texte_bases.replace(avant, apres, 1))
+        return subprocess.run([sys.executable, '-I', script_bases, '--source', chemin], capture_output=True).returncode
+
+
+for nom, avant, apres in (
+        ('T375 : un nombre faux dans un retour (2817)', '2816 + 160 + 12 = 2988', '2817 + 160 + 12 = 2988'),
+        ('T375 : un nombre non calculé ajouté à un retour', 'quel est le poids de 6 ?', 'quel est le poids de 6 (il vaut 7) ?'),
+        ('T375 : le retour d\'une option fausse donne la bonne réponse', "Vérifie d'abord", "Le bon résultat est 2988. Vérifie d'abord"),
+        ('T375 : une bonne option fausse', '"texte": "(0, 56, 1B)"', '"texte": "(0, 57, 1B)"'),
+        ('T375 : une option fausse qui n\'est plus l\'erreur programmée', '"texte": "(0, 134, 39)"', '"texte": "(0, 134, 38)"')):
+    r = calcul_bases(avant, apres)
+    print(f'{"ok " if r else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')
+    if not r:
+        RATES.append(nom)
+r = calcul_bases('"', '"')
+print(f'{"ok " if r == 0 else "RATÉ"}  {"témoin : la source des bases":72s} {"refusé" if r else "accepté"}')
+if r:
+    RATES.append('témoin des bases')
 
 # Règles 3 et R1 : le script de calcul du QCM des arbres
 script = os.path.join(racine, 'qcm', 'sources', 'nsi-terminale', 'nsit-arbres-revision-calculs.py')

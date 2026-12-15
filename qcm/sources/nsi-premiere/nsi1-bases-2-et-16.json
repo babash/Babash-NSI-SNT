@@ -9,8 +9,7 @@
  ],
  "notions": [
   "donnees.binaire",
-  "donnees.image.couleur",
-  "prog.fonction"
+  "donnees.image.couleur"
  ],
  "auteur": "Babash - NSI Tani Malandi",
  "licence": "CC BY-SA 4.0",
@@ -21,11 +20,10 @@
  "prelude_python": [],
  "objectifs": [
   "Reconnaître dans quelles bases un nombre écrit peut être lu, et les préfixes 0b et 0x de Python.",
-  "Convertir entre les bases 2, 10 et 16, à la main et avec Python (bin, hex, int).",
-  "Passer d'un code couleur RVB décimal à son écriture hexadécimale, et inversement.",
-  "Compléter et remettre en ordre une fonction de conversion."
+  "Lire l'écriture hexadécimale : 4 bits par chiffre, les puissances de 16, compter en base 16.",
+  "Convertir à la main entre les bases 2, 10 et 16, un nombre ou un code couleur RVB."
  ],
- "progression": "Q1 à Q5 : les bases et leurs chiffres ; Q6 à Q14 : conversions ; Q15 à Q21 : couleurs, algorithmes de conversion et calculs posés.",
+ "progression": "Version condensée (T375, 15/12) : Q1 à Q5, reconnaître une base et ses préfixes, sans calcul ; Q6 à Q9, la structure de l'écriture hexadécimale ; Q10 à Q12, les conversions à la main, une par question, la plus riche à la fin.",
  "forme": [
   "Noms « [Bases] … » pour toutes les questions (14 noms étaient vides, un autre était « Copie de ») ; numéros retirés des énoncés (Q7 et Q10 apparaissaient deux fois) ; objectif affiché.",
   "Code Python de la question à trous en bloc à chasse fixe et coloré (il était en police proportionnelle, sans indentation visible) ; lignes de l'appariement en texte simple, noms en français : dec_vers_hex, indice_hex, hex_vers_dec.",
@@ -34,12 +32,50 @@
   "Positions de la bonne réponse replacées.",
   "Relecture du Gardien (20/11) : 6 retour(s) réécrit(s) (q07, q08, q13), pour ne dire que l'erreur vérifiée par le calcul ou l'exécution, avec le message complet de Python 3.13, de SQLite ou de Bash.",
   "Noms ou objectifs reformulés sans le mot de la réponse (q04, q06) : l'objectif dit la compétence, pas la réponse.",
-  "q17 : les lignes à numéroter sont mélangées (elles étaient dans l'ordre de la solution)."
+  "q17 : les lignes à numéroter sont mélangées (elles étaient dans l'ordre de la solution).",
+  "T375 (15/12, décision de l'enseignant « Le condenser ») : 12 questions gardées sur 21, remises dans un ordre progressif ; chaque question gardée est inchangée (texte, options, retours, lettre de la bonne réponse : réglage positions) ; la question 1 porte l'ouverture à jour (12 questions, 20 minutes). Note de cadrage : note-de-cadrage-bases-2-et-16.md.",
+  "T375 : 17 retours d'options fausses réécrits (q04, q05, q07, q11, q13, q14, q15), qui donnaient la bonne réponse ou la fin du calcul (règle N7 ; tâche T375 : un retour ne donne pas la réponse) : ils nomment l'erreur et posent une question. Liste exacte, avant et après : champ retours_t375 ; preuve : qcm/outils/controler_condense.py."
  ],
  "retirees": [
   {
    "origine": "Base 2 et 16 Q14 (un pixel en niveaux de gris : combien d'octets ?)",
    "raison": "notion d'image numérique (SNT) plutôt que de bases : déplacée vers le futur quiz SNT « pixels et couleurs » (reste à faire)."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q02 « [Bases] Dans quelles bases lire 10111 ? »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : redite de la question « 10113 » (même notion : dans quelles bases lire un nombre) ; ses trois cases sont toutes justes. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q08 « [Bases] Convertir 0x1984 en décimal »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : redite de « 0xBAC en décimal » (même savoir-faire), plus calculatoire (4 chiffres). La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q09 « [Bases] Convertir A340 en binaire »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : saisie fragile : 16 bits à taper, et « 10100011 01000000 » (par octets), juste, était refusé (Critique T314) ; le passage hexadécimal → binaire reste dans la question « F16 » et dans « 4 bits par chiffre ». La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q16 « [Bases] Compléter une fonction de conversion en hexadécimal »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : saisie fragile (« HEX[q] + HEX[r] » écrit autrement était refusé, Critique T314) ; cases à taper dans du code jamais regardées dans Pronote. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q17 « [Bases] Remettre en ordre une conversion en décimal »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : la plus longue des questions à cliquer (11 listes de numéros) ; porte sur l'écriture d'une fonction plus que sur les bases. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q18 « [Bases] Les composantes d'un code couleur hexadécimal »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : saisie fragile : « 233 ; 56 ; 63 » ou « 233 56 63 », justes, étaient refusés. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q19 « [Bases] Le même code lu comme un seul nombre »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : la plus calculatoire des conversions (multiplications par 65 536), 8 chiffres à taper. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q20 « [Bases] Divisions successives par 16 »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : calculatoire (5 cases), cases à taper jamais regardées dans Pronote. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
+  },
+  {
+   "origine": "Version de 21 questions (14/12), q21 « [Bases] Développer FAC03 en puissances de 16 »",
+   "raison": "retirée par le condensé (T375, décision de l'enseignant du 15/12 : « Le condenser ») : la plus calculatoire du QCM ; « 1 027 075 », juste, était refusé (Critique T314) ; cases à taper jamais regardées dans Pronote. La question entière reste dans « questions » (réglage questions_retirees) : pour un cours-quizz, le Calendrier ou un TD."
   }
  ],
  "reglages": {
@@ -47,30 +83,41 @@
   "enseignant_forme": "commentaire",
   "objectif_couleur": true,
   "pied_ia": true,
-  "regles_t287": false
+  "regles_t287": false,
+  "questions_retirees": [
+   "q02",
+   "q08",
+   "q09",
+   "q16",
+   "q17",
+   "q18",
+   "q19",
+   "q20",
+   "q21"
+  ],
+  "positions": "BDCDCBAA"
  },
- "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur.",
+ "reglages_note": "T313 : réglages qui gardent les questions à l'octet près (objectif en gris, code sans passage à la ligne, positions tirées de l'identifiant) ; seuls changent le nom, le commentaire pour l'enseignant·e et le texte d'ouverture en tête de la question 1. Les règles de la Critique T287 (regles_t287) valent pour les QCM écrits depuis le 8/12 ; celui-ci est antérieur. T375 : questions_retirees (les 9 questions retirées par le condensé, gardées entières) ; positions BDCDCBAA, les lettres justes de la version publiée, pour que chaque question gardée reste identique à l'octet.",
  "ouverture": {
   "nom": "[Ouverture] Avant de commencer",
   "accroche": "Binaire, hexadécimal : où en es-tu ?",
   "revise": "Ce QCM t'entraîne à écrire un entier en binaire et en hexadécimal.",
   "a_la_fin": "Tu vérifies que tu sais convertir un nombre ou une couleur d'une base à l'autre.",
-  "duree_minutes": 45,
+  "duree_minutes": 20,
   "reponses": "tu cliques, coches, tapes ou relies"
  },
  "enseignant": {
   "notions_libelles": [
    "Écriture binaire et hexadécimale",
-   "Codage des couleurs",
-   "Fonction"
+   "Codage des couleurs"
   ],
-  "objectif": "S'entraîner aux conversions entre les bases 2, 10 et 16, à la main et en Python.",
+  "objectif": "S'entraîner aux conversions entre les bases 2, 10 et 16, à la main.",
   "moment": "après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
   "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
-  "bareme": "1 point par question, 21 points (notation des textes à trous et des associations : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer).",
+  "bareme": "1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer).",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16",
-  "version": "1.1",
-  "date": "14/12/2026"
+  "version": "2.0",
+  "date": "15/12/2026"
  },
  "questions": [
   {
@@ -104,39 +151,46 @@
    }
   },
   {
-   "id": "q02",
-   "origine": "Bases Q4",
-   "type": "qcm",
-   "nom": "[Bases] Dans quelles bases lire 10111 ?",
-   "objectif": "Reconnaître les bases dans lesquelles une écriture est possible.",
+   "id": "q04",
+   "origine": "Bases Q6",
+   "nom": "[Bases] Dans quelle base lire 10A11 ?",
+   "objectif": "Reconnaître la base d'un nombre à partir des chiffres qu'il utilise.",
    "question": [
-    "Sans autre indication, le nombre 10111 peut être écrit dans quelles bases ? Coche toutes les bonnes réponses."
+    "Sans autre indication, le nombre 10A11 est écrit dans quelle base ?"
    ],
    "options": [
     {
      "texte": "Base 2",
-     "juste": true,
-     "feedback": "Oui : 10111 n'utilise que les chiffres 0 et 1, permis en base 2. Il vaudrait alors 23."
+     "feedback": "La base 2 n'a que les chiffres 0 et 1 : A n'y existe pas."
+    },
+    {
+     "texte": "Base 8",
+     "feedback": "La base 8 a les chiffres 0 à 7 : la lettre A n'y existe pas."
     },
     {
      "texte": "Base 10",
-     "juste": true,
-     "feedback": "Oui : 0 et 1 sont aussi des chiffres de la base 10. Lu en décimal, c'est dix mille cent onze."
+     "feedback": "La base 10 n'a que les chiffres 0 à 9 : la lettre A n'y existe pas. Dans quelle base des lettres servent-elles de chiffres ?"
     },
     {
      "texte": "Base 16",
      "juste": true,
-     "feedback": "Oui : 0 et 1 sont aussi des chiffres hexadécimaux. Sans préfixe ni indice, on ne peut pas savoir dans quelle base il est écrit."
+     "feedback": "Oui : en base 16, les chiffres vont de 0 à 9, puis de A (qui vaut 10) à F (qui vaut 15). C'est la seule base possible ici."
     }
    ],
    "verifications": [
     {
      "code": [
-      "print(int('10111', 2), int('10111', 10), int('10111', 16))"
+      "print(int('10A11', 16))",
+      "int('10A11', 10)"
      ],
-     "sortie": "23 10111 65809"
+     "erreur": "ValueError"
     }
-   ]
+   ],
+   "fond": {
+    "avant": "choix multiple à 3 options (base 2, 10, 16), une seule juste",
+    "apres": "QCU à 4 options, avec la base 8",
+    "raison": "une seule réponse juste : QCU ; règle des 4 options."
+   }
   },
   {
    "id": "q03",
@@ -174,48 +228,6 @@
    ]
   },
   {
-   "id": "q04",
-   "origine": "Bases Q6",
-   "nom": "[Bases] Dans quelle base lire 10A11 ?",
-   "objectif": "Reconnaître la base d'un nombre à partir des chiffres qu'il utilise.",
-   "question": [
-    "Sans autre indication, le nombre 10A11 est écrit dans quelle base ?"
-   ],
-   "options": [
-    {
-     "texte": "Base 2",
-     "feedback": "La base 2 n'a que les chiffres 0 et 1 : A n'y existe pas."
-    },
-    {
-     "texte": "Base 8",
-     "feedback": "La base 8 a les chiffres 0 à 7 : la lettre A n'y existe pas."
-    },
-    {
-     "texte": "Base 10",
-     "feedback": "La base 10 n'a que les chiffres 0 à 9. La lettre A est un chiffre de la base 16, qui vaut 10."
-    },
-    {
-     "texte": "Base 16",
-     "juste": true,
-     "feedback": "Oui : en base 16, les chiffres vont de 0 à 9, puis de A (qui vaut 10) à F (qui vaut 15). C'est la seule base possible ici."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print(int('10A11', 16))",
-      "int('10A11', 10)"
-     ],
-     "erreur": "ValueError"
-    }
-   ],
-   "fond": {
-    "avant": "choix multiple à 3 options (base 2, 10, 16), une seule juste",
-    "apres": "QCU à 4 options, avec la base 8",
-    "raison": "une seule réponse juste : QCU ; règle des 4 options."
-   }
-  },
-  {
    "id": "q05",
    "origine": "Bases Q7 et Q8",
    "nom": "[Bases] Les préfixes 0b et 0x de Python",
@@ -235,15 +247,15 @@
     },
     {
      "texte": "a en base 16, b en base 2",
-     "feedback": "C'est l'inverse : le b de 0b vient de binary (binaire), le x de 0x vient de hexadecimal."
+     "feedback": "Regarde la lettre de chaque préfixe : le b de 0b vient de binary (binaire, en anglais), le x de 0x vient de hexadecimal. Quelle base annonce chacun ?"
     },
     {
      "texte": "a et b en base 2",
-     "feedback": "Les chiffres sont les mêmes, mais les préfixes diffèrent : 0x annonce la base 16."
+     "feedback": "Les chiffres sont les mêmes, mais les préfixes diffèrent : 0b et 0x n'annoncent pas la même base. Que veut dire le x de 0x ?"
     },
     {
      "texte": "a et b en base 10",
-     "feedback": "Les préfixes servent justement à dire que le nombre n'est pas en base 10 : 0b pour la base 2, 0x pour la base 16."
+     "feedback": "Les préfixes servent justement à dire que le nombre n'est pas écrit en base 10. Que veulent dire le b de 0b et le x de 0x ?"
     }
    ],
    "verifications": [
@@ -302,22 +314,166 @@
    }
   },
   {
+   "id": "q10",
+   "origine": "Bases Q13",
+   "type": "numerique",
+   "nom": "[Bases] Bits nécessaires pour un chiffre hexadécimal",
+   "objectif": "Savoir qu'un chiffre hexadécimal s'écrit sur 4 bits.",
+   "question": [
+    "Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal (de 0 à F) ? Réponds par un nombre."
+   ],
+   "reponse": 4,
+   "tolerance": 0,
+   "feedback": "Il y a 16 chiffres hexadécimaux, et 4 bits donnent 2⁴ = 16 combinaisons : de 0000 (0) à 1111 (F). C'est pourquoi 1 chiffre hexadécimal = 4 bits.",
+   "verifications": [
+    {
+     "code": [
+      "print(len(bin(0xF)[2:]), 2**4)"
+     ],
+     "sortie": "4 16"
+    }
+   ],
+   "fond": {
+    "avant": "« Combien a-t-on besoin de bits au maximum pour coder un chiffre hexadécimal quelconque ? »",
+    "apres": "« Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal ? »",
+    "raison": "« au maximum » brouillait la question : on cherche le nombre de bits suffisant pour tous les chiffres."
+   }
+  },
+  {
+   "id": "q11",
+   "origine": "Bases Q15",
+   "nom": "[Bases] Les nombres 1, 10, 100… en base 16",
+   "objectif": "Relier l'écriture 1 suivi de zéros aux puissances de la base.",
+   "question": [
+    "Les entiers dont l'écriture en base 16 est un 1 suivi de zéros (1, 10, 100, 1000…) sont :"
+   ],
+   "options": [
+    {
+     "texte": "les puissances de 2",
+     "feedback": "C'est vrai en base 2 : 1, 10, 100 y valent 1, 2, 4, car chaque zéro ajouté multiplie par 2. En base 16, par combien multiplie un zéro ajouté ?"
+    },
+    {
+     "texte": "les puissances de 8",
+     "feedback": "Ce serait le cas en base 8, où 10 vaut 8. En base 16, combien vaut 10 ? Et 100 ?"
+    },
+    {
+     "texte": "les puissances de 10",
+     "feedback": "C'est vrai en base 10, où chaque position vaut 10 fois la précédente. Et en base 16, combien de fois ?"
+    },
+    {
+     "texte": "les puissances de 16",
+     "juste": true,
+     "feedback": "Oui : en base 16, 1 = 16⁰, 10 = 16¹ = 16, 100 = 16² = 256, 1000 = 16³ = 4096. Cela marche dans toutes les bases."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print([int(s, 16) for s in ['1', '10', '100', '1000']])"
+     ],
+     "sortie": "[1, 16, 256, 4096]"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "origine": "Bases Q16",
+   "nom": "[Bases] Le nombre qui suit 9F",
+   "objectif": "Compter en base 16 avec une retenue.",
+   "question": [
+    "Quel nombre hexadécimal suit 9F ?"
+   ],
+   "options": [
+    {
+     "texte": "9F1",
+     "feedback": "Ajouter 1, ce n'est pas écrire un 1 à la fin. F + 1 donne 0 avec une retenue sur le chiffre de gauche."
+    },
+    {
+     "texte": "9G",
+     "feedback": "G n'est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue."
+    },
+    {
+     "texte": "A0",
+     "juste": true,
+     "feedback": "Oui : F + 1 = 10 en base 16, on écrit 0 et on retient 1 ; 9 + 1 = A. Donc 9F + 1 = A0 (de 159 à 160)."
+    },
+    {
+     "texte": "910",
+     "feedback": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print(hex(0x9F + 1), 0x9F, 0xA0)"
+     ],
+     "sortie": "0xa0 159 160"
+    }
+   ],
+   "fond": {
+    "avant": "options B et D identiques (« 9G »)",
+    "apres": "option D « 910 »",
+    "raison": "deux options identiques : il ne restait que 3 choix différents."
+   }
+  },
+  {
+   "id": "q14",
+   "origine": "Bases Q18",
+   "nom": "[Bases] Combien de nombres avec 2 chiffres hexadécimaux ?",
+   "objectif": "Compter les valeurs qu'on écrit avec 2 chiffres hexadécimaux.",
+   "question": [
+    "Combien de nombres différents peut-on écrire avec 2 chiffres hexadécimaux ?"
+   ],
+   "options": [
+    {
+     "texte": "16",
+     "feedback": "16, c'est avec un seul chiffre. Avec deux, chaque valeur du premier chiffre se combine avec chaque valeur du second : faut-il additionner ou multiplier ?"
+    },
+    {
+     "texte": "32",
+     "feedback": "32 = 16 + 16 : on additionne au lieu de multiplier. Chaque valeur du premier chiffre se combine avec les 16 du second."
+    },
+    {
+     "texte": "128",
+     "feedback": "128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?"
+    },
+    {
+     "texte": "256",
+     "juste": true,
+     "feedback": "Oui : 16 × 16 = 256 nombres, de 00 à FF (0 à 255). C'est exactement un octet."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print(16 * 16, 0xFF + 1)"
+     ],
+     "sortie": "256 256"
+    }
+   ],
+   "fond": {
+    "avant": "6 options (2, 16, 32, 128, 256, 1024)",
+    "apres": "4 options (16, 32, 128, 256)",
+    "raison": "règle des 4 options ; 2 et 1024, les moins plausibles, sont retirées."
+   }
+  },
+  {
    "id": "q07",
    "origine": "Bases Q10",
    "nom": "[Bases] Convertir 0xBAC en décimal",
    "objectif": "Convertir un nombre hexadécimal en décimal.",
-   "calcul": 3,
+   "calcul": 4,
    "question": [
     "Quelle est l'écriture décimale du nombre hexadécimal 0xBAC ?"
    ],
    "options": [
     {
      "texte": "8829",
-     "feedback": "8829 ne vient pas du calcul. B est le chiffre de gauche, de poids 256 : B × 256 + A × 16 + C = 2816 + 160 + 12."
+     "feedback": "8829 ne vient pas de ce calcul. Le chiffre de gauche a le plus grand poids : quel est le poids de B, de A, de C ? Écris la valeur de chaque chiffre, puis fais la somme des produits."
     },
     {
      "texte": "8892",
-     "feedback": "8892, ce sont les chiffres du bon résultat, 2988, écrits dans l'ordre inverse. Vérifie : B = 11, A = 10, C = 12, et les poids 256, 16, 1."
+     "feedback": "Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme."
     },
     {
      "texte": "2988",
@@ -326,7 +482,7 @@
     },
     {
      "texte": "2898",
-     "feedback": "Presque : les chiffres sont bons, mais deux sont inversés. Refais l'addition : 2816 + 160 + 12."
+     "feedback": "2898 est proche, mais ce n'est pas la somme exacte. Écris au brouillon B × 256, A × 16 et C, puis pose l'addition en colonnes."
     }
    ],
    "verifications": [
@@ -335,6 +491,124 @@
       "print(0xBAC, 11 * 256 + 10 * 16 + 12)"
      ],
      "sortie": "2988 2988"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "origine": "Bases Q19",
+   "nom": "[Bases] Un code couleur RVB en hexadécimal",
+   "objectif": "Convertir chaque composante d'une couleur RVB en hexadécimal.",
+   "calcul": 2,
+   "enonce": [
+    "Une couleur se code par trois nombres de 0 à 255 (rouge, vert, bleu). Le « vert impérial » est codé (0, 86, 27) en décimal."
+   ],
+   "question": [
+    "Quel est son codage hexadécimal ?"
+   ],
+   "options": [
+    {
+     "texte": "(0, 134, 1B)",
+     "feedback": "Deux composantes sur trois sont justes. Mais 134 est l'écriture décimale de 0x86 : pour le vert, tu as converti dans le mauvais sens. Pars de 86, en décimal : combien de fois 16, et quel reste ?"
+    },
+    {
+     "texte": "(0, 134, 39)",
+     "feedback": "Les deux composantes ont été converties à l'envers : 0x86 vaut 134 et 0x27 vaut 39. Il faut partir de 86 et de 27, en décimal."
+    },
+    {
+     "texte": "(0, 56, 1B)",
+     "juste": true,
+     "feedback": "Oui : 86 = 5 × 16 + 6, donc 56 ; 27 = 1 × 16 + 11, donc 1B. En HTML, on écrirait #00561B."
+    },
+    {
+     "texte": "(0, 56, 39)",
+     "feedback": "Deux composantes sur trois sont justes. Mais 39 est l'écriture décimale de 0x27 : pour le bleu, tu as converti dans le mauvais sens. Pars de 27, en décimal : combien de fois 16, et quel reste ? Écris le reste avec un chiffre hexadécimal."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print(hex(86), hex(27), 0x86, 0x27)"
+     ],
+     "sortie": "0x56 0x1b 134 39"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "origine": "Bases Q17",
+   "type": "qcm",
+   "nom": "[Bases] D'autres écritures de F16",
+   "objectif": "Reconnaître un même nombre écrit dans plusieurs bases.",
+   "calcul": 5,
+   "question": [
+    "Quelles écritures ont la même valeur que le nombre hexadécimal F16 ? Coche toutes les bonnes réponses."
+   ],
+   "options": [
+    {
+     "texte": "3937 (en décimal)",
+     "feedback": "3937 vaut F61 en hexadécimal : les deux derniers chiffres de F16 sont échangés. Lis F16 de droite à gauche : quel est le poids de 6 ? de 1 ? de F ?"
+    },
+    {
+     "texte": "111100010110 (en binaire)",
+     "juste": true,
+     "feedback": "Oui : F = 1111, 1 = 0001, 6 = 0110. Mis bout à bout : 1111 0001 0110."
+    },
+    {
+     "texte": "111101100001 (en binaire)",
+     "feedback": "C'est l'écriture binaire de F61 : deux groupes de 4 bits sont dans le mauvais ordre. Écris les 4 bits de chaque chiffre de F16, dans l'ordre des chiffres."
+    },
+    {
+     "texte": "160 (en décimal)",
+     "feedback": "160 vaut A0 en hexadécimal. F16 a trois chiffres, et F, le plus grand chiffre hexadécimal, a le poids 256 : F16 est bien plus grand que 160."
+    },
+    {
+     "texte": "3862 (en décimal)",
+     "juste": true,
+     "feedback": "Oui : F × 256 + 1 × 16 + 6 = 3840 + 16 + 6 = 3862."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print(0xF16, bin(0xF16)[2:], hex(3937), bin(0xF61)[2:], hex(160))"
+     ],
+     "sortie": "3862 111100010110 0xf61 111101100001 0xa0"
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "origine": "Bases Q4",
+   "type": "qcm",
+   "nom": "[Bases] Dans quelles bases lire 10111 ?",
+   "objectif": "Reconnaître les bases dans lesquelles une écriture est possible.",
+   "question": [
+    "Sans autre indication, le nombre 10111 peut être écrit dans quelles bases ? Coche toutes les bonnes réponses."
+   ],
+   "options": [
+    {
+     "texte": "Base 2",
+     "juste": true,
+     "feedback": "Oui : 10111 n'utilise que les chiffres 0 et 1, permis en base 2. Il vaudrait alors 23."
+    },
+    {
+     "texte": "Base 10",
+     "juste": true,
+     "feedback": "Oui : 0 et 1 sont aussi des chiffres de la base 10. Lu en décimal, c'est dix mille cent onze."
+    },
+    {
+     "texte": "Base 16",
+     "juste": true,
+     "feedback": "Oui : 0 et 1 sont aussi des chiffres hexadécimaux. Sans préfixe ni indice, on ne peut pas savoir dans quelle base il est écrit."
+    }
+   ],
+   "verifications": [
+    {
+     "code": [
+      "print(int('10111', 2), int('10111', 10), int('10111', 16))"
+     ],
+     "sortie": "23 10111 65809"
     }
    ]
   },
@@ -404,233 +678,6 @@
     "apres": "réponse courte acceptant aussi « 1010 0011 0100 0000 » et « 0b1010001101000000 »",
     "raison": "une réponse numérique lit 1010… comme un nombre décimal, et refusait l'écriture par groupes de 4 bits, pourtant juste."
    }
-  },
-  {
-   "id": "q10",
-   "origine": "Bases Q13",
-   "type": "numerique",
-   "nom": "[Bases] Bits nécessaires pour un chiffre hexadécimal",
-   "objectif": "Savoir qu'un chiffre hexadécimal s'écrit sur 4 bits.",
-   "question": [
-    "Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal (de 0 à F) ? Réponds par un nombre."
-   ],
-   "reponse": 4,
-   "tolerance": 0,
-   "feedback": "Il y a 16 chiffres hexadécimaux, et 4 bits donnent 2⁴ = 16 combinaisons : de 0000 (0) à 1111 (F). C'est pourquoi 1 chiffre hexadécimal = 4 bits.",
-   "verifications": [
-    {
-     "code": [
-      "print(len(bin(0xF)[2:]), 2**4)"
-     ],
-     "sortie": "4 16"
-    }
-   ],
-   "fond": {
-    "avant": "« Combien a-t-on besoin de bits au maximum pour coder un chiffre hexadécimal quelconque ? »",
-    "apres": "« Combien de bits faut-il pour écrire n'importe quel chiffre hexadécimal ? »",
-    "raison": "« au maximum » brouillait la question : on cherche le nombre de bits suffisant pour tous les chiffres."
-   }
-  },
-  {
-   "id": "q11",
-   "origine": "Bases Q15",
-   "nom": "[Bases] Les nombres 1, 10, 100… en base 16",
-   "objectif": "Relier l'écriture 1 suivi de zéros aux puissances de la base.",
-   "question": [
-    "Les entiers dont l'écriture en base 16 est un 1 suivi de zéros (1, 10, 100, 1000…) sont :"
-   ],
-   "options": [
-    {
-     "texte": "les puissances de 2",
-     "feedback": "C'est vrai en base 2 : 1, 10, 100 y valent 1, 2, 4. En base 16, chaque zéro ajouté multiplie par 16."
-    },
-    {
-     "texte": "les puissances de 8",
-     "feedback": "Ce serait le cas en base 8. En base 16, 10 vaut 16, 100 vaut 16² = 256."
-    },
-    {
-     "texte": "les puissances de 10",
-     "feedback": "C'est vrai en base 10. En base 16, chaque position vaut 16 fois la précédente."
-    },
-    {
-     "texte": "les puissances de 16",
-     "juste": true,
-     "feedback": "Oui : en base 16, 1 = 16⁰, 10 = 16¹ = 16, 100 = 16² = 256, 1000 = 16³ = 4096. Cela marche dans toutes les bases."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print([int(s, 16) for s in ['1', '10', '100', '1000']])"
-     ],
-     "sortie": "[1, 16, 256, 4096]"
-    }
-   ]
-  },
-  {
-   "id": "q12",
-   "origine": "Bases Q16",
-   "nom": "[Bases] Le nombre qui suit 9F",
-   "objectif": "Compter en base 16 avec une retenue.",
-   "question": [
-    "Quel nombre hexadécimal suit 9F ?"
-   ],
-   "options": [
-    {
-     "texte": "9F1",
-     "feedback": "Ajouter 1, ce n'est pas écrire un 1 à la fin. F + 1 donne 0 avec une retenue sur le chiffre de gauche."
-    },
-    {
-     "texte": "9G",
-     "feedback": "G n'est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue."
-    },
-    {
-     "texte": "A0",
-     "juste": true,
-     "feedback": "Oui : F + 1 = 10 en base 16, on écrit 0 et on retient 1 ; 9 + 1 = A. Donc 9F + 1 = A0 (de 159 à 160)."
-    },
-    {
-     "texte": "910",
-     "feedback": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print(hex(0x9F + 1), 0x9F, 0xA0)"
-     ],
-     "sortie": "0xa0 159 160"
-    }
-   ],
-   "fond": {
-    "avant": "options B et D identiques (« 9G »)",
-    "apres": "option D « 910 »",
-    "raison": "deux options identiques : il ne restait que 3 choix différents."
-   }
-  },
-  {
-   "id": "q13",
-   "origine": "Bases Q17",
-   "type": "qcm",
-   "nom": "[Bases] D'autres écritures de F16",
-   "objectif": "Reconnaître un même nombre écrit dans plusieurs bases.",
-   "calcul": 3,
-   "question": [
-    "Quelles écritures ont la même valeur que le nombre hexadécimal F16 ? Coche toutes les bonnes réponses."
-   ],
-   "options": [
-    {
-     "texte": "3937 (en décimal)",
-     "feedback": "3937 vaut F61 en hexadécimal : les deux derniers chiffres de F16 sont échangés. F16 vaut F × 256 + 1 × 16 + 6."
-    },
-    {
-     "texte": "111100010110 (en binaire)",
-     "juste": true,
-     "feedback": "Oui : F = 1111, 1 = 0001, 6 = 0110. Mis bout à bout : 1111 0001 0110."
-    },
-    {
-     "texte": "111101100001 (en binaire)",
-     "feedback": "C'est l'écriture binaire de F61 : les groupes 0001 et 0110 sont inversés."
-    },
-    {
-     "texte": "160 (en décimal)",
-     "feedback": "160 vaut A0 en hexadécimal. F16 est bien plus grand : F × 256 dépasse déjà 3800."
-    },
-    {
-     "texte": "3862 (en décimal)",
-     "juste": true,
-     "feedback": "Oui : F × 256 + 1 × 16 + 6 = 3840 + 16 + 6 = 3862."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print(0xF16, bin(0xF16)[2:], hex(3937), bin(0xF61)[2:], hex(160))"
-     ],
-     "sortie": "3862 111100010110 0xf61 111101100001 0xa0"
-    }
-   ]
-  },
-  {
-   "id": "q14",
-   "origine": "Bases Q18",
-   "nom": "[Bases] Combien de nombres avec 2 chiffres hexadécimaux ?",
-   "objectif": "Compter les valeurs qu'on écrit avec 2 chiffres hexadécimaux.",
-   "question": [
-    "Combien de nombres différents peut-on écrire avec 2 chiffres hexadécimaux ?"
-   ],
-   "options": [
-    {
-     "texte": "16",
-     "feedback": "16, c'est avec un seul chiffre. Avec deux, chaque chiffre a 16 valeurs : 16 × 16."
-    },
-    {
-     "texte": "32",
-     "feedback": "32 = 16 + 16 : on additionne au lieu de multiplier. Chaque valeur du premier chiffre se combine avec les 16 du second."
-    },
-    {
-     "texte": "128",
-     "feedback": "128 = 2⁷, ce serait avec 7 bits. Deux chiffres hexadécimaux font 8 bits : 2⁸ = 256."
-    },
-    {
-     "texte": "256",
-     "juste": true,
-     "feedback": "Oui : 16 × 16 = 256 nombres, de 00 à FF (0 à 255). C'est exactement un octet."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print(16 * 16, 0xFF + 1)"
-     ],
-     "sortie": "256 256"
-    }
-   ],
-   "fond": {
-    "avant": "6 options (2, 16, 32, 128, 256, 1024)",
-    "apres": "4 options (16, 32, 128, 256)",
-    "raison": "règle des 4 options ; 2 et 1024, les moins plausibles, sont retirées."
-   }
-  },
-  {
-   "id": "q15",
-   "origine": "Bases Q19",
-   "nom": "[Bases] Un code couleur RVB en hexadécimal",
-   "objectif": "Convertir chaque composante d'une couleur RVB en hexadécimal.",
-   "calcul": 2,
-   "enonce": [
-    "Une couleur se code par trois nombres de 0 à 255 (rouge, vert, bleu). Le « vert impérial » est codé (0, 86, 27) en décimal."
-   ],
-   "question": [
-    "Quel est son codage hexadécimal ?"
-   ],
-   "options": [
-    {
-     "texte": "(0, 134, 1B)",
-     "feedback": "134 est l'écriture décimale de 0x86 : tu as converti dans le mauvais sens. 86 en décimal vaut 5 × 16 + 6, soit 56."
-    },
-    {
-     "texte": "(0, 134, 39)",
-     "feedback": "Les deux composantes ont été converties à l'envers : 0x86 vaut 134 et 0x27 vaut 39. Il faut partir de 86 et de 27, en décimal."
-    },
-    {
-     "texte": "(0, 56, 1B)",
-     "juste": true,
-     "feedback": "Oui : 86 = 5 × 16 + 6, donc 56 ; 27 = 1 × 16 + 11, donc 1B. En HTML, on écrirait #00561B."
-    },
-    {
-     "texte": "(0, 56, 39)",
-     "feedback": "56 est juste, mais 39 est l'écriture décimale de 0x27. 27 en décimal vaut 1 × 16 + 11, soit 1B."
-    }
-   ],
-   "verifications": [
-    {
-     "code": [
-      "print(hex(86), hex(27), 0x86, 0x27)"
-     ],
-     "sortie": "0x56 0x1b 134 39"
-    }
-   ]
   },
   {
    "id": "q16",
@@ -875,6 +922,110 @@
      "sortie": "1027075 1027075"
     }
    ]
+  }
+ ],
+ "retours_t375": [
+  {
+   "question": "q04",
+   "option": "Base 10",
+   "avant": "La base 10 n'a que les chiffres 0 à 9. La lettre A est un chiffre de la base 16, qui vaut 10.",
+   "apres": "La base 10 n'a que les chiffres 0 à 9 : la lettre A n'y existe pas. Dans quelle base des lettres servent-elles de chiffres ?"
+  },
+  {
+   "question": "q05",
+   "option": "a en base 16, b en base 2",
+   "avant": "C'est l'inverse : le b de 0b vient de binary (binaire), le x de 0x vient de hexadecimal.",
+   "apres": "Regarde la lettre de chaque préfixe : le b de 0b vient de binary (binaire, en anglais), le x de 0x vient de hexadecimal. Quelle base annonce chacun ?"
+  },
+  {
+   "question": "q05",
+   "option": "a et b en base 2",
+   "avant": "Les chiffres sont les mêmes, mais les préfixes diffèrent : 0x annonce la base 16.",
+   "apres": "Les chiffres sont les mêmes, mais les préfixes diffèrent : 0b et 0x n'annoncent pas la même base. Que veut dire le x de 0x ?"
+  },
+  {
+   "question": "q05",
+   "option": "a et b en base 10",
+   "avant": "Les préfixes servent justement à dire que le nombre n'est pas en base 10 : 0b pour la base 2, 0x pour la base 16.",
+   "apres": "Les préfixes servent justement à dire que le nombre n'est pas écrit en base 10. Que veulent dire le b de 0b et le x de 0x ?"
+  },
+  {
+   "question": "q11",
+   "option": "les puissances de 2",
+   "avant": "C'est vrai en base 2 : 1, 10, 100 y valent 1, 2, 4. En base 16, chaque zéro ajouté multiplie par 16.",
+   "apres": "C'est vrai en base 2 : 1, 10, 100 y valent 1, 2, 4, car chaque zéro ajouté multiplie par 2. En base 16, par combien multiplie un zéro ajouté ?"
+  },
+  {
+   "question": "q11",
+   "option": "les puissances de 8",
+   "avant": "Ce serait le cas en base 8. En base 16, 10 vaut 16, 100 vaut 16² = 256.",
+   "apres": "Ce serait le cas en base 8, où 10 vaut 8. En base 16, combien vaut 10 ? Et 100 ?"
+  },
+  {
+   "question": "q11",
+   "option": "les puissances de 10",
+   "avant": "C'est vrai en base 10. En base 16, chaque position vaut 16 fois la précédente.",
+   "apres": "C'est vrai en base 10, où chaque position vaut 10 fois la précédente. Et en base 16, combien de fois ?"
+  },
+  {
+   "question": "q14",
+   "option": "16",
+   "avant": "16, c'est avec un seul chiffre. Avec deux, chaque chiffre a 16 valeurs : 16 × 16.",
+   "apres": "16, c'est avec un seul chiffre. Avec deux, chaque valeur du premier chiffre se combine avec chaque valeur du second : faut-il additionner ou multiplier ?"
+  },
+  {
+   "question": "q14",
+   "option": "128",
+   "avant": "128 = 2⁷, ce serait avec 7 bits. Deux chiffres hexadécimaux font 8 bits : 2⁸ = 256.",
+   "apres": "128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?"
+  },
+  {
+   "question": "q07",
+   "option": "8829",
+   "avant": "8829 ne vient pas du calcul. B est le chiffre de gauche, de poids 256 : B × 256 + A × 16 + C = 2816 + 160 + 12.",
+   "apres": "8829 ne vient pas de ce calcul. Le chiffre de gauche a le plus grand poids : quel est le poids de B, de A, de C ? Écris la valeur de chaque chiffre, puis fais la somme des produits."
+  },
+  {
+   "question": "q07",
+   "option": "8892",
+   "avant": "8892, ce sont les chiffres du bon résultat, 2988, écrits dans l'ordre inverse. Vérifie : B = 11, A = 10, C = 12, et les poids 256, 16, 1.",
+   "apres": "Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme."
+  },
+  {
+   "question": "q07",
+   "option": "2898",
+   "avant": "Presque : les chiffres sont bons, mais deux sont inversés. Refais l'addition : 2816 + 160 + 12.",
+   "apres": "2898 est proche, mais ce n'est pas la somme exacte. Écris au brouillon B × 256, A × 16 et C, puis pose l'addition en colonnes."
+  },
+  {
+   "question": "q15",
+   "option": "(0, 134, 1B)",
+   "avant": "134 est l'écriture décimale de 0x86 : tu as converti dans le mauvais sens. 86 en décimal vaut 5 × 16 + 6, soit 56.",
+   "apres": "Deux composantes sur trois sont justes. Mais 134 est l'écriture décimale de 0x86 : pour le vert, tu as converti dans le mauvais sens. Pars de 86, en décimal : combien de fois 16, et quel reste ?"
+  },
+  {
+   "question": "q15",
+   "option": "(0, 56, 39)",
+   "avant": "56 est juste, mais 39 est l'écriture décimale de 0x27. 27 en décimal vaut 1 × 16 + 11, soit 1B.",
+   "apres": "Deux composantes sur trois sont justes. Mais 39 est l'écriture décimale de 0x27 : pour le bleu, tu as converti dans le mauvais sens. Pars de 27, en décimal : combien de fois 16, et quel reste ? Écris le reste avec un chiffre hexadécimal."
+  },
+  {
+   "question": "q13",
+   "option": "3937 (en décimal)",
+   "avant": "3937 vaut F61 en hexadécimal : les deux derniers chiffres de F16 sont échangés. F16 vaut F × 256 + 1 × 16 + 6.",
+   "apres": "3937 vaut F61 en hexadécimal : les deux derniers chiffres de F16 sont échangés. Lis F16 de droite à gauche : quel est le poids de 6 ? de 1 ? de F ?"
+  },
+  {
+   "question": "q13",
+   "option": "111101100001 (en binaire)",
+   "avant": "C'est l'écriture binaire de F61 : les groupes 0001 et 0110 sont inversés.",
+   "apres": "C'est l'écriture binaire de F61 : deux groupes de 4 bits sont dans le mauvais ordre. Écris les 4 bits de chaque chiffre de F16, dans l'ordre des chiffres."
+  },
+  {
+   "question": "q13",
+   "option": "160 (en décimal)",
+   "avant": "160 vaut A0 en hexadécimal. F16 est bien plus grand : F × 256 dépasse déjà 3800.",
+   "apres": "160 vaut A0 en hexadécimal. F16 a trois chiffres, et F, le plus grand chiffre hexadécimal, a le poids 256 : F16 est bien plus grand que 160."
   }
  ]
 }
