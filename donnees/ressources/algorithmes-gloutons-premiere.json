@@ -4,7 +4,7 @@
   "titre": "Algorithmes gloutons : sac à dos, rendu de monnaie, voyageur de commerce",
   "accroche": "Trois missions pour comprendre les algorithmes gloutons : sac à dos, ratio et force brute, tournée d'un drone à Mayotte. Page en ligne corrigée ou PDF à imprimer.",
   "resume": "Dictionnaires de listes, stratégies gloutonnes (plus cher, plus léger, ratio), contre-exemples, explosion combinatoire, rendu de monnaie, tuples, plus proche voisin et tournée gloutonne sur 14 villes de Mayotte.",
-  "presentation": "Pour introduire les algorithmes gloutons de façon ludique : trois missions, chacune en page en ligne auto-corrective et en PDF vierge à imprimer.\n**Les élèves** simulent les stratégies à la main sur des tableaux, complètent du code, comparent avec la force brute et chiffrent la complexité. À l'écran, ils saisissent leurs réponses (réponses courtes, textes à compléter, choix, recherche d'erreur sur le vrai message de Python) et la page les corrige aussitôt, sans compte ; chaque question a sa correction, proposée après deux essais, et la plupart ont des coups de pouce. Sur papier, les questions ouvertes gardent leurs lignes de rédaction ; à l'écran, elles deviennent des choix corrigés aussitôt.\n**Pour la lancer** : un navigateur suffit (ou l'impression du PDF vierge) ; un interpréteur Python sert à tester son code, sauf pour la question de code de la feuille 2 de l'Odyssée, exécutée dans la page (Python 3.13, chargé depuis Internet). Durée : 3 séances (Golden Sac 40 min + 30 min, Le Casse du Siècle 1 h, L'Odyssée du livreur 50 min + 1 h). Les réponses sont gardées un jour sur l'appareil, puis effacées.",
+  "presentation": "Pour introduire les algorithmes gloutons de façon ludique : trois missions, chacune en page en ligne auto-corrective et en PDF vierge à imprimer.\n**Les élèves** simulent les stratégies à la main sur des tableaux, complètent du code, comparent avec la force brute et chiffrent la complexité ; dans Golden Sac, la feuille 2 (questions 15 à 22) finit par 2 bonus : un sac de 15 kg, où le glouton prend 200 k€ alors qu'il existe 240 k€. À l'écran, elles et ils saisissent leurs réponses (réponses courtes, textes à compléter, choix, recherche d'erreur sur le vrai message de Python) et la page les corrige aussitôt, sans compte ; chaque question a sa correction, proposée après deux essais, et la plupart ont des coups de pouce. Sur papier, les questions ouvertes gardent leurs lignes de rédaction ; à l'écran, elles deviennent des choix corrigés aussitôt.\n**Pour la lancer** : un navigateur suffit (ou l'impression du PDF vierge) ; un interpréteur Python sert à tester son code, sauf pour la question de code de la feuille 2 de l'Odyssée, exécutée dans la page (Python 3.13, chargé depuis Internet). Durée : 3 séances (Golden Sac 40 min + 30 min, Le Casse du Siècle 1 h, L'Odyssée du livreur 50 min + 1 h). Les réponses sont gardées un jour sur l'appareil, puis effacées.",
   "objectif": "Comprendre un algorithme glouton, ses limites, et le comparer à la recherche exhaustive.",
   "enseignements": [
     "nsi"
@@ -65,7 +65,7 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-16",
-    "modification": "2026-12-14"
+    "modification": "2026-12-15"
   },
   "notes": [
     {
@@ -91,6 +91,10 @@
     {
       "date": "2026-11-25",
       "texte": "Fiche relue contre les pages publiées : nombres de questions et durées relevés dans l'en-tête de chaque page, pages des PDF comptées. L'Odyssée du livreur a maintenant ses deux pages en ligne (la fiche la disait en PDF seul)."
+    },
+    {
+      "date": "2026-12-15",
+      "texte": "T364 à T373 : Golden Sac recomposé pour le papier (Critique T365, corrections T367, Gardien T373). Feuille 1 (questions 1 à 14, 2 pages A4) : « À retenir » en tête, exemple résolu du panier du marché avant les questions 3 et 5, poids et prix des cinq objets en tableau sur la page 2 ; tronc de 40 minutes gardé (décision de l'enseignant du 15/12 : « Garder (une séance) »). Feuille 2 (questions 15 à 22, 2 pages A4) : « À retenir », exemple résolu d'une boucle while avant la question 20, bonus 21 et 22 (sac de 15 kg : 200 k€ pour le glouton, 240 k€ au mieux ; source/bonus-sac-15kg.py). PDF réuni de 4 pages, régénéré avec le moteur du 15/12 (T368, T369) : licence et code source cliquables."
     }
   ],
   "documents": [
@@ -106,7 +110,7 @@
     },
     {
       "role": "enonce",
-      "titre": "Golden Sac (sac à dos), feuille 2/2 : page en ligne, auto-corrective (30 minutes, 6 questions)",
+      "titre": "Golden Sac (sac à dos), feuille 2/2 : page en ligne, auto-corrective (30 minutes, 6 questions et 2 bonus)",
       "fichier": "nsi-premiere/fichiers/algorithmes-gloutons-premiere/golden-sac/feuille-2.html",
       "visible": {
         "exterieur": true,
@@ -225,6 +229,6 @@
   "td_en_ligne": {
     "responsive": true,
     "auto_corrective": true,
-    "remarque": "Cinq pages en ligne (Golden Sac en 2 feuilles, Le Casse du Siècle, L'Odyssée du livreur en 2 feuilles), rendu relevé le 25/11 à 320, 768 et 1440 px sans défilement horizontal ; la correction de chaque question est intégrée à la page."
+    "remarque": "Cinq pages en ligne (Golden Sac en 2 feuilles, Le Casse du Siècle, L'Odyssée du livreur en 2 feuilles), rendu relevé le 25/11 (Golden Sac recomposé : le 15/12) à 320, 768 et 1440 px sans défilement horizontal de la page (à 320 px, le tableau des objets de Golden Sac défile dans son cadre) ; la correction de chaque question est intégrée à la page."
   }
 }
