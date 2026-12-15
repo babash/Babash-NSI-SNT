@@ -488,9 +488,9 @@
         "Pointe chaque nœud du doigt en comptant, la racine aussi."
        ],
        "explication": "7 nœuds : 9, 5, 2, 12, 10, 14 et 16.",
-       "retour": "Recompte sur le dessin, nœud par nœud : la racine compte aussi.",
+       "retour": "Recompte sur le dessin, nœud par nœud, sans en oublier ni en compter deux fois.",
        "retours_par_reponse": {
-        "6": "As-tu compté la racine, le nœud du haut ?"
+        "6": "As-tu compté chaque nœud, la racine du haut comprise ?"
        },
        "arbre": {
         "v": 9,
@@ -591,7 +591,7 @@
        "aides": [
         "Cherche le nœud le plus bas, puis compte les arêtes jusqu'à la racine."
        ],
-       "explication": "Le plus long chemin, Q X R U S, a 4 arêtes (et 5 nœuds : la hauteur compte les arêtes).",
+       "explication": "Le plus long chemin, Q X R U S, a 4 arêtes : la hauteur compte les arêtes, pas les nœuds.",
        "retour": "Cherche le nœud le plus bas, puis compte les traits jusqu'à la racine.",
        "retours_par_reponse": {
         "5": "As-tu compté les nœuds au lieu des arêtes ?"
@@ -627,8 +627,8 @@
        "explication": "Il commence à 20 : 20, 10, 15, 30 et 25, soit 5 nœuds.",
        "retour": "Entoure le sous-arbre gauche sur le dessin, puis compte ses nœuds.",
        "retours_par_reponse": {
-        "6": "As-tu compté la racine 50 ? Est-elle dans son propre sous-arbre gauche ?",
-        "4": "As-tu compté 20, le premier nœud du sous-arbre ?"
+        "6": "As-tu compté un nœud qui n'est pas sous 20, comme la racine 50 ?",
+        "4": "As-tu compté chaque nœud sous 20, et 20 lui-même ?"
        },
        "arbre": {
         "v": 50,
@@ -815,8 +815,8 @@
   {
    "id": "nsi2-arbres-003",
    "type": "paniers",
-   "titre": "Arbre ou pas ?",
-   "objectif": "Reconnaître une situation qui se range en arbre, un arbre binaire, sa racine et ses feuilles.",
+   "titre": "Arbre, binaire, racine",
+   "objectif": "Reconnaître une situation qui se range en arbre, un arbre binaire, et sa racine.",
    "notions": [
     "donnees.arbre"
    ],
@@ -838,9 +838,9 @@
          "retour": "Un dossier peut-il contenir d'autres dossiers, qui en contiennent d'autres ?"
         },
         {
-         "texte": "La file d'attente à la station de taxis",
+         "texte": "Les chansons d'une playlist",
          "panier": 1,
-         "retour": "Chaque personne a-t-elle des personnes « sous » elle, ou seulement une personne après elle ?"
+         "retour": "Une chanson contient-elle d'autres chansons, ou vient-elle seulement après une autre ?"
         },
         {
          "texte": "Le menu d'une appli : rubriques et sous-rubriques",
@@ -848,17 +848,17 @@
          "retour": "Une rubrique peut-elle s'ouvrir sur d'autres rubriques ?"
         },
         {
-         "texte": "La liste des courses pour le marché",
+         "texte": "Ce qu'on achète au marché, noté sur un papier",
          "panier": 1,
          "retour": "Un article contient-il d'autres articles ?"
         },
         {
-         "texte": "Le sommaire d'un manuel : parties, sections, sous-sections",
+         "texte": "Le sommaire d'un manuel : parties, chapitres, paragraphes",
          "panier": 0,
-         "retour": "Une partie contient-elle des sections, qui contiennent des sous-sections ?"
+         "retour": "Une partie contient-elle des chapitres, qui contiennent des paragraphes ?"
         },
         {
-         "texte": "Les arrêts d'une ligne de bus, dans l'ordre",
+         "texte": "Les arrêts d'une ligne de bus",
          "panier": 1,
          "retour": "Après un arrêt, combien d'arrêts suivants y a-t-il ?"
         }
@@ -886,9 +886,9 @@
          "retour": "Combien de nombres (ou de calculs) chaque signe + ou × relie-t-il ?"
         },
         {
-         "texte": "Les dossiers d'un téléphone",
+         "texte": "Les messages d'un groupe de discussion et leurs réponses",
          "panier": 1,
-         "retour": "Un dossier peut-il contenir dix sous-dossiers ?"
+         "retour": "Un message peut-il recevoir plus de deux réponses ?"
         },
         {
          "texte": "Un jeu de questions à répondre par oui ou non, pour deviner un animal",
@@ -903,7 +903,7 @@
         {
          "texte": "Les salles du lycée, rangées par bâtiment puis par étage",
          "panier": 1,
-         "retour": "Un bâtiment a-t-il au plus deux étages ?"
+         "retour": "Le lycée a-t-il plus de deux bâtiments ? Un étage, plus de deux salles ?"
         },
         {
          "texte": "Le jeu « plus grand ou plus petit » pour deviner un nombre",
@@ -924,7 +924,7 @@
        "aides": [
         "Pour chaque situation, demande-toi : combien de suites un élément peut-il avoir au plus ?"
        ],
-       "explication": "Un arbre binaire a au plus deux enfants par nœud : deux nombres sous un signe, deux suites après une question. Un dossier, un menu ou un bâtiment peut en avoir beaucoup plus."
+       "explication": "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu ou un bâtiment peut en avoir beaucoup plus."
       }
      ]
     },
@@ -932,31 +932,36 @@
      "duree": 3,
      "items": [
       {
-       "consigne": "Dans l'arbre de chaque situation, cet élément est-il la racine ou une feuille ?",
+       "consigne": "Dans l'arbre de chaque situation, cet élément est-il la racine ?",
        "paniers": [
         "La racine",
-        "Une feuille"
+        "Pas la racine"
        ],
        "cartes": [
         {
-         "texte": "Les dossiers d'un téléphone : le dossier qui contient tout",
+         "texte": "Le calcul 7 − 2 × 5 : le signe −",
          "panier": 0,
-         "retour": "Est-il au départ de tout, ou au bout d'un chemin ?"
+         "retour": "Quel calcul fait-on en dernier : la soustraction ou la multiplication ?"
         },
         {
-         "texte": "Les dossiers d'un téléphone : une photo",
+         "texte": "Le calcul 7 − 2 × 5 : le signe ×",
          "panier": 1,
-         "retour": "Une photo peut-elle contenir un dossier ?"
+         "retour": "Dans 7 − 2 × 5, la multiplication se fait-elle en premier ou en dernier ?"
+        },
+        {
+         "texte": "Le calcul (2 + 3) × 4 : le signe +",
+         "panier": 1,
+         "retour": "Les parenthèses font-elles faire l'addition en premier ou en dernier ?"
         },
         {
          "texte": "Le calcul (2 + 3) × 4 : le signe ×",
          "panier": 0,
-         "retour": "Quel calcul fait-on en dernier ? Où est-il dans l'arbre ?"
+         "retour": "Quel calcul fait-on en dernier, une fois la parenthèse calculée ?"
         },
         {
-         "texte": "Le calcul (2 + 3) × 4 : le nombre 3",
-         "panier": 1,
-         "retour": "Y a-t-il quelque chose sous un nombre ?"
+         "texte": "Le calcul 2 × 3 + 4 × 5 : le signe +",
+         "panier": 0,
+         "retour": "Peut-on faire l'addition avant d'avoir calculé les deux multiplications ?"
         },
         {
          "texte": "Le jeu des questions par oui ou non : la première question",
@@ -964,25 +969,20 @@
          "retour": "D'où partent toutes les autres questions ?"
         },
         {
-         "texte": "Le jeu des questions par oui ou non : « C'est un maki ! »",
+         "texte": "Le jeu des questions par oui ou non : « Il vit dans l'eau ? », posée après un premier « oui »",
          "panier": 1,
-         "retour": "Pose-t-on encore une question après cette réponse ?"
+         "retour": "Une question posée après une autre peut-elle être au départ de tout ?"
         },
         {
-         "texte": "Le calcul 7 − 2 × 5 : le signe −",
-         "panier": 0,
-         "retour": "Quel calcul fait-on en dernier : la soustraction ou la multiplication ?"
-        },
-        {
-         "texte": "Le calcul 7 − 2 × 5 : le nombre 7",
+         "texte": "Les dossiers d'un téléphone : le dossier Photos, rangé dans le dossier principal",
          "panier": 1,
-         "retour": "Un nombre peut-il avoir un calcul sous lui ?"
+         "retour": "Un dossier rangé dans un autre peut-il contenir tout le reste ?"
         }
        ],
        "aides": [
-        "La racine est le point de départ ; une feuille n'a plus rien sous elle."
+        "La racine est le point de départ de tout le reste. Dans un calcul, quelle opération fait-on en dernier ?"
        ],
-       "explication": "La racine est le départ de tout le reste : le dossier qui contient tout, le calcul fait en dernier, la première question. Une feuille n'a rien sous elle : un fichier, un nombre, une réponse finale."
+       "explication": "La racine est le départ de tout : la première question, le dossier principal, l'opération faite en dernier. Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : la racine est ×."
       }
      ]
     }
@@ -1007,16 +1007,16 @@
      "duree": 2,
      "items": [
       {
-       "code": "d = Noeud(9, Noeud(8))\na = Noeud(7, Noeud(2), d)\nn = a.droit.gauche\nprint(n.valeur)",
+       "code": "d = Noeud(9, Noeud(5))\na = Noeud(7, Noeud(2), d)\nn = a.droit.gauche\nprint(n.valeur)",
        "options": [
-        "8",
+        "5",
         "2",
         "9",
         "7"
        ],
        "bonne": 0,
        "retours": [
-        "a.droit est 9, et l'enfant gauche de 9 est 8.",
+        "a.droit est 9, et l'enfant gauche de 9 est 5.",
         "2 est l'enfant gauche de la racine. Par quel côté la ligne 8 commence-t-elle ?",
         "9 est a.droit : as-tu lu .gauche, après .droit ?",
         "7 est la racine a. Combien de fois la ligne 8 descend-elle ?"
@@ -1032,7 +1032,7 @@
         "d": {
          "v": 9,
          "g": {
-          "v": 8
+          "v": 5
          }
         }
        }
@@ -1151,16 +1151,19 @@
        }
       },
       {
-       "code": "a = Noeud(5, Noeud(2))\na.droit = Noeud(8, Noeud(6))\na.gauche.droit = Noeud(3)\nx = a.gauche.droit.valeur\ny = a.droit.gauche.valeur\nprint(x, y)",
+       "code": "a = Noeud(5, Noeud(2))\na.droit = Noeud(9, Noeud(6))\na.gauche.droit = Noeud(3)\nx = a.gauche.droit.valeur\ny = a.droit.gauche.valeur\nprint(x, y)",
        "reponse": "3 6",
-       "explication": "La ligne 8 donne à 2 un enfant droit, 3 : x vaut 3. L'enfant gauche de 8 est 6 : y vaut 6.",
+       "explication": "La ligne 8 donne à 2 un enfant droit, 3 : x vaut 3. L'enfant gauche de 9 est 6 : y vaut 6.",
        "aides": [
         "La ligne 8 change l'arbre : dessine-le après elle."
        ],
-       "retour": "Dessine l'arbre après chaque ligne, puis calcule x et y.",
+       "retour": "Dessine l'arbre après chaque ligne, puis calcule x et y. Écris-les comme print(x, y) : séparés par une espace.",
        "retours_par_reponse": {
-        "3, 6": "print sépare-t-il ses valeurs par une virgule, ou par une espace ?",
-        "[3, 6]": "print(x, y) écrit-il des crochets ?",
+        "3 et 6": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print écrit-il le mot « et » entre elles ?",
+        "3, 6": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) les sépare-t-il par une virgule, ou par une espace ?",
+        "x = 3, y = 6": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il aussi les noms des variables ?",
+        "(3, 6)": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il des parenthèses ?",
+        "[3, 6]": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il des crochets ?",
         "6 3": "Dans quel ordre print écrit-il x et y ?"
        }
       },
@@ -1169,13 +1172,16 @@
        "reponse": "None",
        "explication": "a.gauche est 2, et x = a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, que print écrit None.",
        "aides": [
-        "x est une feuille. Que vaut son enfant droit ?"
+        "Quel nœud est x ? A-t-il un enfant droit ?"
        ],
-       "retour": "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ?",
+       "retour": "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ? Écris ce que print affiche, tel quel.",
        "retours_par_reponse": {
         "3": "x est le nœud 3 : la dernière ligne lit-elle x, ou x.droit ?",
-        "rien": "Comment print écrit-il l'arbre vide ?",
-        "0": "Comment print écrit-il l'arbre vide ?"
+        "vide": "C'est bien l'arbre vide. Comment print écrit-il l'arbre vide ?",
+        "arbre vide": "C'est bien l'arbre vide. Comment print écrit-il l'arbre vide ?",
+        "rien": "print écrit-il vraiment rien ? Comment écrit-il l'arbre vide ?",
+        "0": "L'arbre vide s'écrit-il 0 en Python ? Comment print l'écrit-il ?",
+        "erreur": "x est un nœud : x.droit existe-t-il, même quand il est vide ?"
        }
       }
      ]
@@ -1249,23 +1255,24 @@
       {
        "but": "Construire l'arbre dessiné.",
        "lignes": [
+        "c = Noeud(\"C\")",
+        "b = {0}",
         "e = Noeud(\"E\")",
-        "a = Noeud(\"D\", {0}, e)",
-        "b = a.gauche",
+        "a = Noeud(\"D\", b, e)",
         "print(b.gauche.valeur)"
        ],
        "trous": [
         {
          "options": [
-          "Noeud(\"B\", None, Noeud(\"A\"))",
-          "Noeud(\"A\", Noeud(\"B\"))",
-          "Noeud(\"B\", Noeud(\"A\"))"
+          "Noeud(\"B\", None, c)",
+          "Noeud(\"C\", Noeud(\"B\"))",
+          "Noeud(\"B\", c, None)"
          ],
          "bonne": 2
         }
        ],
-       "affiche": "A",
-       "explication": "Le sous-arbre gauche de D part de B, qui a un seul enfant, à gauche : A.",
+       "affiche": "C",
+       "explication": "B a un seul enfant, C, à gauche : son côté droit est vide, None.",
        "aides": [
         "Dans Noeud(valeur, gauche, droit), quel argument est l'enfant gauche ?"
        ],
@@ -1274,7 +1281,7 @@
         "g": {
          "v": "B",
          "g": {
-          "v": "A"
+          "v": "C"
          }
         },
         "d": {
@@ -1292,12 +1299,13 @@
        "lignes": [
         "q = Noeud(15, {0})",
         "g = Noeud(12, {1}, q)",
-        "a = Noeud(20, g, {2})",
+        "t = Noeud(30)",
+        "d = {2}",
+        "a = Noeud(20, g, d)",
         "print(a.gauche.gauche)",
         "x = a.gauche.droit.gauche",
         "print(x.valeur)",
-        "w = a.droit.droit",
-        "print(w.valeur)"
+        "print(d.droit.valeur)"
        ],
        "trous": [
         {
@@ -1319,17 +1327,17 @@
         },
         {
          "options": [
-          "Noeud(25, None, Noeud(30))",
-          "Noeud(25, Noeud(30), None)",
-          "Noeud(30, None, Noeud(25))"
+          "Noeud(25, None, t)",
+          "Noeud(25, t, None)",
+          "Noeud(25, None, 30)"
          ],
          "bonne": 0
         }
        ],
        "affiche": "None\n14\n30",
-       "explication": "14 est l'enfant gauche de 15 : Noeud(14), un nœud. 12 n'a rien à gauche : None. 25 n'a qu'un enfant, 30, à droite : None vient d'abord, à gauche.",
+       "explication": "14 est l'enfant gauche de 15 : Noeud(14), un nœud. 12 n'a rien à gauche : None. 25 n'a qu'un enfant, 30, à droite : None vient d'abord, à gauche, puis le nœud t, pas le nombre 30.",
        "aides": [
-        "Construis de bas en haut : q, puis g, puis a. Où sont 14 et 30 sur le dessin ?"
+        "Construis de bas en haut : q, puis g, puis d. Où sont 14 et 30 sur le dessin ?"
        ],
        "arbre": {
         "v": 20,
@@ -1353,8 +1361,10 @@
       {
        "but": "Construire l'arbre dessiné.",
        "lignes": [
-        "a = Noeud(\"K\", {0}, {1})",
-        "f = a.gauche",
+        "c = Noeud(\"C\")",
+        "h = Noeud(\"H\")",
+        "f = {0}",
+        "a = Noeud(\"K\", f, {1})",
         "print(f.gauche.valeur)",
         "print(f.droit.valeur)",
         "print(a.droit)"
@@ -1362,17 +1372,17 @@
        "trous": [
         {
          "options": [
-          "Noeud(\"F\", Noeud(\"H\"), Noeud(\"C\"))",
-          "Noeud(\"F\", Noeud(\"C\", Noeud(\"H\")))",
-          "Noeud(\"F\", Noeud(\"C\"), Noeud(\"H\"))"
+          "Noeud(\"F\", h, c)",
+          "Noeud(\"F\", c)",
+          "Noeud(\"F\", c, h)"
          ],
          "bonne": 2
         },
         {
          "options": [
           "None",
-          "Noeud(\"H\")",
-          "\"H\""
+          "h",
+          "Noeud()"
          ],
          "bonne": 0
         }
@@ -1407,11 +1417,11 @@
         "x = Noeud(20, {0}, z)",
         "y = Noeud(50, Noeud(45))",
         "g = Noeud(10, {1}, x)",
-        "a = Noeud(30, g, {2})",
+        "d = {2}",
+        "a = Noeud(30, g, d)",
         "print(x.gauche.valeur)",
         "print(g.gauche.valeur)",
-        "w = a.droit.droit",
-        "print(w.valeur)"
+        "print(d.droit.valeur)"
        ],
        "trous": [
         {
@@ -1476,6 +1486,8 @@
       {
        "but": "Construire l'arbre dessiné.",
        "lignes": [
+        "s = Noeud(\"S\")",
+        "w = Noeud(\"W\")",
         "o = {0}",
         "y = {1}",
         "a = Noeud(\"V\", o, y)",
@@ -1485,23 +1497,23 @@
        "trous": [
         {
          "options": [
-          "Noeud(\"O\", Noeud(\"S\"), None)",
-          "Noeud(\"O\", None, Noeud(\"S\"))",
-          "Noeud(\"S\", None, Noeud(\"O\"))"
+          "Noeud(\"O\", s, None)",
+          "Noeud(\"O\", None, s)",
+          "Noeud(\"O\", None, \"S\")"
          ],
          "bonne": 1
         },
         {
          "options": [
-          "Noeud(\"Y\", Noeud(\"W\"), None)",
-          "Noeud(\"Y\", None, Noeud(\"W\"))",
-          "Noeud(\"W\", Noeud(\"Y\"), None)"
+          "Noeud(\"Y\", w, None)",
+          "Noeud(\"Y\", None, w)",
+          "Noeud(\"W\", Noeud(\"Y\"))"
          ],
          "bonne": 0
         }
        ],
        "affiche": "S\nW",
-       "explication": "O a un seul enfant, S, à droite : None à gauche, puis Noeud(\"S\"). Y a un seul enfant, W, à gauche : Noeud(\"W\"), puis None à droite.",
+       "explication": "O a un seul enfant, S, à droite : None à gauche, puis le nœud s. Y a un seul enfant, W, à gauche : le nœud w, puis None à droite.",
        "aides": [
         "Sur le dessin, de quel côté de O est S ? Et de quel côté de Y est W ?"
        ],
@@ -1563,9 +1575,9 @@
        }
       },
       {
-       "texte": "Le parcours préfixe de cet arbre est J G K D P L.",
-       "reponse": true,
-       "explication": "J, puis le sous-arbre gauche (G K D), puis le droit (P L).",
+       "texte": "Le parcours préfixe de cet arbre est J G P K L D.",
+       "reponse": false,
+       "explication": "C'est la largeur, niveau par niveau. En préfixe, tout le sous-arbre gauche de J passe avant le droit.",
        "arbre": {
         "v": "J",
         "g": {
@@ -1586,9 +1598,9 @@
        }
       },
       {
-       "texte": "Le parcours infixe de cet arbre est D K G J L P.",
-       "reponse": false,
-       "explication": "K est l'enfant droit de G : en infixe, G s'écrit avant D et K.",
+       "texte": "Le parcours infixe de cet arbre est G D K J L P.",
+       "reponse": true,
+       "explication": "G n'a pas d'enfant gauche : il vient en premier, puis D K, J, L P.",
        "arbre": {
         "v": "J",
         "g": {
@@ -1611,7 +1623,7 @@
       {
        "texte": "Le parcours suffixe de cet arbre se termine par J.",
        "reponse": true,
-       "explication": "En suffixe, un nœud s'écrit après ses sous-arbres : la racine vient en dernier.",
+       "explication": "En suffixe, la racine s'écrit après ses sous-arbres : en dernier.",
        "arbre": {
         "v": "J",
         "g": {
@@ -1657,12 +1669,12 @@
      ]
     },
     {
-     "duree": 4,
+     "duree": 5,
      "items": [
       {
        "texte": "Le parcours infixe de cet arbre commence par A.",
        "reponse": true,
-       "explication": "En infixe, on écrit le sous-arbre gauche avant la racine : on commence tout en bas à gauche.",
+       "explication": "En infixe, on écrit le sous-arbre gauche avant la racine : on descend à gauche depuis la racine tant qu'on peut. A n'a pas d'enfant gauche : on commence par lui.",
        "arbre": {
         "v": "S",
         "g": {
@@ -1714,7 +1726,7 @@
       {
        "texte": "Le parcours en largeur de cet arbre est S C A F H V T.",
        "reponse": false,
-       "explication": "Ce serait le préfixe. En largeur, on lit étage par étage, de gauche à droite : après C vient V, qui est au même étage.",
+       "explication": "Ce serait le préfixe. En largeur, on lit niveau par niveau, de gauche à droite : après C vient V, qui est au même niveau.",
        "arbre": {
         "v": "S",
         "g": {
@@ -1792,7 +1804,7 @@
       {
        "texte": "Le parcours en largeur de cet arbre se termine par H.",
        "reponse": true,
-       "explication": "En largeur, le dernier étage vient en dernier : H est seul tout en bas.",
+       "explication": "En largeur, le dernier niveau vient en dernier, et H y est seul : c'est le nœud le plus profond.",
        "arbre": {
         "v": "S",
         "g": {
@@ -1821,9 +1833,137 @@
      "duree": 5,
      "items": [
       {
-       "texte": "Le parcours préfixe de cet arbre est N E B H K R P W T.",
+       "texte": "Le parcours en largeur de cet arbre commence par N E R.",
        "reponse": true,
-       "explication": "N, puis le sous-arbre gauche en préfixe (E B H K), puis le droit (R P W T).",
+       "explication": "En largeur, on lit niveau par niveau : la racine, puis les deux nœuds du niveau suivant, de gauche à droite.",
+       "arbre": {
+        "v": "N",
+        "g": {
+         "v": "E",
+         "g": {
+          "v": "B"
+         },
+         "d": {
+          "v": "H",
+          "d": {
+           "v": "K"
+          }
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Dans le parcours en largeur, K vient avant P.",
+       "reponse": false,
+       "explication": "P est à la profondeur 2, K à la profondeur 3 : en largeur, le niveau de P passe avant.",
+       "arbre": {
+        "v": "N",
+        "g": {
+         "v": "E",
+         "g": {
+          "v": "B"
+         },
+         "d": {
+          "v": "H",
+          "d": {
+           "v": "K"
+          }
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Le parcours préfixe de cet arbre est N E R B H P W K T.",
+       "reponse": false,
+       "explication": "Cette suite lit l'arbre niveau par niveau : c'est le parcours en largeur. En préfixe, on finit tout le sous-arbre gauche de N (E B H K) avant de passer à R.",
+       "arbre": {
+        "v": "N",
+        "g": {
+         "v": "E",
+         "g": {
+          "v": "B"
+         },
+         "d": {
+          "v": "H",
+          "d": {
+           "v": "K"
+          }
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Le parcours suffixe de cet arbre commence par B.",
+       "reponse": true,
+       "explication": "En suffixe, on commence par le sous-arbre gauche de chaque nœud : B, la feuille la plus à gauche du dessin, s'écrit la première.",
+       "arbre": {
+        "v": "N",
+        "g": {
+         "v": "E",
+         "g": {
+          "v": "B"
+         },
+         "d": {
+          "v": "H",
+          "d": {
+           "v": "K"
+          }
+         }
+        },
+        "d": {
+         "v": "R",
+         "g": {
+          "v": "P"
+         },
+         "d": {
+          "v": "W",
+          "g": {
+           "v": "T"
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Le parcours suffixe de cet arbre est B K H E P T W R N.",
+       "reponse": true,
+       "explication": "Le sous-arbre gauche de N (B K H E), puis le droit (P T W R), et N en dernier.",
        "arbre": {
         "v": "N",
         "g": {
@@ -1883,134 +2023,6 @@
          }
         }
        }
-      },
-      {
-       "texte": "Le parcours suffixe de cet arbre commence par B.",
-       "reponse": true,
-       "explication": "B est une feuille, tout en bas à gauche : en suffixe, rien ne s'écrit avant elle.",
-       "arbre": {
-        "v": "N",
-        "g": {
-         "v": "E",
-         "g": {
-          "v": "B"
-         },
-         "d": {
-          "v": "H",
-          "d": {
-           "v": "K"
-          }
-         }
-        },
-        "d": {
-         "v": "R",
-         "g": {
-          "v": "P"
-         },
-         "d": {
-          "v": "W",
-          "g": {
-           "v": "T"
-          }
-         }
-        }
-       }
-      },
-      {
-       "texte": "Le parcours suffixe de cet arbre se termine par R.",
-       "reponse": false,
-       "explication": "En suffixe, la racine s'écrit en dernier, après ses deux sous-arbres : R n'est pas la racine.",
-       "arbre": {
-        "v": "N",
-        "g": {
-         "v": "E",
-         "g": {
-          "v": "B"
-         },
-         "d": {
-          "v": "H",
-          "d": {
-           "v": "K"
-          }
-         }
-        },
-        "d": {
-         "v": "R",
-         "g": {
-          "v": "P"
-         },
-         "d": {
-          "v": "W",
-          "g": {
-           "v": "T"
-          }
-         }
-        }
-       }
-      },
-      {
-       "texte": "Le parcours en largeur de cet arbre commence par N E R.",
-       "reponse": true,
-       "explication": "En largeur, on lit étage par étage : la racine, puis les deux nœuds de l'étage 1, de gauche à droite.",
-       "arbre": {
-        "v": "N",
-        "g": {
-         "v": "E",
-         "g": {
-          "v": "B"
-         },
-         "d": {
-          "v": "H",
-          "d": {
-           "v": "K"
-          }
-         }
-        },
-        "d": {
-         "v": "R",
-         "g": {
-          "v": "P"
-         },
-         "d": {
-          "v": "W",
-          "g": {
-           "v": "T"
-          }
-         }
-        }
-       }
-      },
-      {
-       "texte": "Dans le parcours en largeur, K vient avant P.",
-       "reponse": false,
-       "explication": "P est à la profondeur 2, K à la profondeur 3 : en largeur, l'étage de P passe avant.",
-       "arbre": {
-        "v": "N",
-        "g": {
-         "v": "E",
-         "g": {
-          "v": "B"
-         },
-         "d": {
-          "v": "H",
-          "d": {
-           "v": "K"
-          }
-         }
-        },
-        "d": {
-         "v": "R",
-         "g": {
-          "v": "P"
-         },
-         "d": {
-          "v": "W",
-          "g": {
-           "v": "T"
-          }
-         }
-        }
-       }
       }
      ]
     }
@@ -2037,7 +2049,7 @@
      "items": [
       {
        "consigne": "Les dossards du cross du lycée sont rangés dans cet arbre binaire de recherche (ABR), de racine a. Remplis le tableau : la valeur de k à la fin de chaque tour.",
-       "code": "c = Noeud(5, None, Noeud(8))\ng = Noeud(12, c)\na = Noeud(20, g, Noeud(30))\nk = a.valeur\nwhile a.gauche is not None:\n    a = a.gauche\n    k = a.valeur",
+       "code": "c = Noeud(5, None, Noeud(8))\ng = Noeud(12, c)\na = Noeud(20, g, Noeud(30))\nn, k = a, a.valeur\nwhile n.gauche is not None:\n    n = n.gauche\n    k = n.valeur",
        "colonnes": [
         "k"
        ],
@@ -2059,9 +2071,9 @@
          0
         ]
        ],
-       "explication": "La boucle descend à gauche tant qu'il y a un enfant gauche : 5 n'en a pas, la boucle s'arrête, même si 8 est sous lui. Dans un ABR, la plus petite clé est tout en bas à gauche.",
+       "explication": "La boucle descend à gauche tant qu'il y a un enfant gauche : 5 n'en a pas, la boucle s'arrête, même si 8 est sous lui. Dans un ABR, la plus petite clé est au bout de la branche de gauche : on descend à gauche tant qu'on peut.",
        "aides": [
-        "À chaque tour, a devient son enfant gauche : quel est l'enfant gauche de 20 ?"
+        "À chaque tour, n devient son enfant gauche : quel est l'enfant gauche de 20 ?"
        ],
        "arbre": {
         "v": 20,
@@ -2086,7 +2098,7 @@
      "items": [
       {
        "consigne": "Les dossards du cross du lycée sont rangés dans cet arbre binaire de recherche (ABR), de racine a. On cherche le dossard 27. Remplis le tableau : la valeur de k à la fin de chaque tour.",
-       "code": "f = Noeud(24)\nf.droit = Noeud(27)\nd = Noeud(30, f, Noeud(41))\na = Noeud(20, Noeud(12), d)\nv = 27\nk = a.valeur\nwhile k != v:\n    if v < k:\n        a = a.gauche\n    else:\n        a = a.droit\n    k = a.valeur",
+       "code": "f = Noeud(24)\nf.droit = Noeud(27)\nd = Noeud(30, f, Noeud(41))\na = Noeud(20, Noeud(12), d)\nv = 27\nn, k = a, a.valeur\nwhile k != v:\n    if v < k:\n        n = n.gauche\n    else:\n        n = n.droit\n    k = n.valeur",
        "colonnes": [
         "k"
        ],
@@ -2141,7 +2153,7 @@
      "items": [
       {
        "consigne": "Les dossards du cross du lycée sont rangés dans cet arbre binaire de recherche (ABR), de racine a. On cherche le dossard 16. Remplis le tableau : la valeur de k et de c à la fin de chaque tour.",
-       "code": "h = Noeud(17, Noeud(16))\ng = Noeud(10, Noeud(4), h)\na = Noeud(20, g, Noeud(31))\nv, c = 16, 1\nk = a.valeur\nwhile k != v:\n    if v < k:\n        a = a.gauche\n    else:\n        a = a.droit\n    k = a.valeur\n    c = c + 1",
+       "code": "h = Noeud(17, Noeud(16))\ng = Noeud(10, Noeud(4), h)\na = Noeud(20, g, Noeud(31))\nv, c = 16, 1\nn, k = a, a.valeur\nwhile k != v:\n    if v < k:\n        n = n.gauche\n    else:\n        n = n.droit\n    k = n.valeur\n    c = c + 1",
        "colonnes": [
         "k",
         "c"
@@ -2255,10 +2267,10 @@
          "La place à droite de 30 est-elle libre ?",
          "Compare 37 et 42 : de quel côté de 42 va-t-on ?",
          "Après 42, va-t-on vers 51, ou de l'autre côté ?",
-         "37 > 30, à droite ; 37 < 42, à gauche, et la place est libre."
+         "37 > 30, puis 37 < 42 : la place à gauche de 42 est libre."
         ]
        },
-       "explication": "On compare d'abord à la racine 30 : 12, 21 et 27 sont plus petits, ils vont à gauche. 37 va à droite, puis à gauche de 42.",
+       "explication": "12, 21 et 27 sont plus petits que la racine 30 : ils vont dans son sous-arbre gauche. 37 est le seul plus grand que 30.",
        "retours": [
         "12 < 30 : il part à gauche de la racine.",
         "",
@@ -2301,19 +2313,19 @@
        "pourquoi": {
         "options": [
          "Il devient l'enfant gauche de 18.",
-         "Il devient l'enfant gauche de 25.",
+         "Il devient l'enfant gauche de 9.",
          "Il devient l'enfant droit de 9.",
-         "Il devient l'enfant gauche de 9."
+         "Il devient l'enfant gauche de 46."
         ],
         "bonne": 2,
         "retours": [
          "La place à gauche de 18 est-elle libre ?",
-         "Compare 15 et 18 : de quel côté de 18 va-t-on ?",
-         "15 < 40, 15 < 18, puis 15 > 9 : à droite de 9.",
-         "Compare 15 et 9 : de quel côté de 9 va-t-on ?"
+         "Compare 15 et 9 : de quel côté de 9 va-t-on ?",
+         "15 < 40, 15 < 18, puis 15 > 9 : la place à droite de 9 est libre.",
+         "Compare 15 et 40 : de quel côté de la racine va-t-on ?"
         ]
        },
-       "explication": "21, 27 et 33 sont entre 18 et 40 : ils descendent jusqu'à 25. 15 est plus petit que 18 : il part vers 9, et va à sa droite.",
+       "explication": "21, 27 et 33 sont entre 18 et 40 : ils descendent jusqu'à 25. 15 est le seul plus petit que 18.",
        "retours": [
         "21 : 40, 18, 25, puis une place libre sous 25.",
         "27 : 40, 18, 25, puis une place libre sous 25.",
@@ -2350,20 +2362,20 @@
        "intrus": 0,
        "pourquoi": {
         "options": [
-         "Il devient l'enfant gauche de 52.",
+         "Il devient l'enfant droit de 40.",
          "Il devient l'enfant gauche de 46.",
          "Il devient l'enfant droit de 46.",
-         "Il devient l'enfant droit de 52."
+         "Il devient l'enfant droit de 25."
         ],
         "bonne": 2,
         "retours": [
-         "La place à gauche de 52 est-elle libre ?",
+         "La place à droite de 40 est-elle libre ?",
          "Compare 48 et 46 : de quel côté de 46 va-t-on ?",
-         "48 > 40, 48 < 52, puis 48 > 46 : à droite de 46.",
-         "Compare 48 et 52 : de quel côté de 52 va-t-on ?"
+         "48 > 40, 48 < 52, puis 48 > 46 : la place à droite de 46 est libre.",
+         "Compare 48 et 40 : de quel côté de la racine va-t-on ?"
         ]
        },
-       "explication": "55, 70 et 60 sont plus grands que 52 : ils prennent la place libre à droite de 52. 48 est plus petit que 52 : il descend vers 46.",
+       "explication": "55, 70 et 60 sont plus grands que 52 : ils prennent la place libre à droite de 52. 48 est le seul plus petit que 52.",
        "retours": [
         "",
         "55 > 40, puis 55 > 52 : la place à droite de 52 est libre.",
@@ -2387,6 +2399,9 @@
          },
          "d": {
           "v": 24,
+          "g": {
+           "v": 20
+          },
           "d": {
            "v": 29
           }
@@ -2400,33 +2415,33 @@
         }
        },
        "elements": [
-        "10",
+        "5",
         "50",
         "26",
-        "21"
+        "43"
        ],
        "intrus": 2,
        "pourquoi": {
         "options": [
-         "Il devient l'enfant droit de 24.",
+         "Il devient l'enfant droit de 29.",
          "Il devient l'enfant gauche de 29.",
-         "Il devient l'enfant gauche de 24.",
-         "Il devient l'enfant droit de 29."
+         "Il devient l'enfant droit de 20.",
+         "Il devient l'enfant droit de 16."
         ],
         "bonne": 1,
         "retours": [
-         "La place à droite de 24 est-elle libre ?",
-         "26 < 35, 26 > 16, 26 > 24, puis 26 < 29 : à gauche de 29, à la profondeur 4.",
+         "Compare 26 et 29 : de quel côté de 29 va-t-on ?",
+         "26 > 24, puis 26 < 29 : il va à gauche de 29, à la profondeur 4.",
          "Compare 26 et 24 : de quel côté de 24 va-t-on ?",
-         "Compare 26 et 29 : de quel côté de 29 va-t-on ?"
+         "La place à droite de 16 est-elle libre ?"
         ]
        },
-       "explication": "10, 21 et 50 deviennent des feuilles à 3 arêtes de la racine. 26 descend plus bas : 35, 16, 24, 29, puis à gauche de 29, à la profondeur 4.",
+       "explication": "5, 43 et 50 deviennent des feuilles à 3 arêtes de la racine. 26 est le seul à passer par 24 et 29 : il descend plus profond.",
        "retours": [
-        "10 : 35, 16, 8, puis une place libre, à 3 arêtes de la racine.",
+        "5 : 35, 16, 8, puis une place libre, à 3 arêtes de la racine.",
         "50 : 35, 60, 47, puis une place libre, à 3 arêtes de la racine.",
         "",
-        "21 : 35, 16, 24, puis une place libre, à 3 arêtes de la racine."
+        "43 : 35, 60, 47, puis une place libre, à 3 arêtes de la racine."
        ]
       },
       {
@@ -2440,6 +2455,9 @@
          },
          "d": {
           "v": 24,
+          "g": {
+           "v": 20
+          },
           "d": {
            "v": 29
           }
@@ -2453,7 +2471,7 @@
         }
        },
        "elements": [
-        "20",
+        "22",
         "30",
         "27",
         "14"
@@ -2464,19 +2482,19 @@
          "Il devient l'enfant droit de 8.",
          "Il devient l'enfant gauche de 16.",
          "Il devient l'enfant gauche de 8.",
-         "Il devient l'enfant gauche de 24."
+         "Il devient l'enfant gauche de 47."
         ],
         "bonne": 0,
         "retours": [
-         "14 < 35, 14 < 16, puis 14 > 8 : à droite de 8.",
+         "14 < 35, 14 < 16, puis 14 > 8 : la place à droite de 8 est libre.",
          "La place à gauche de 16 est-elle libre ?",
          "Compare 14 et 8 : de quel côté de 8 va-t-on ?",
-         "Compare 14 et 16 : de quel côté de 16 va-t-on ?"
+         "Compare 14 et 35 : de quel côté de la racine va-t-on ?"
         ]
        },
-       "explication": "20, 30 et 27 sont entre 16 et 35 : ils passent par 24. 14 est plus petit que 16 : il part vers 8, et va à sa droite.",
+       "explication": "22, 30 et 27 sont entre 16 et 35 : ils passent par 24. 14 est le seul plus petit que 16.",
        "retours": [
-        "20 : 35, 16, 24, puis la place libre à gauche de 24.",
+        "22 : 35, 16, 24, 20, puis la place libre à droite de 20.",
         "30 : 35, 16, 24, 29, puis la place libre à droite de 29.",
         "27 : 35, 16, 24, 29, puis la place libre à gauche de 29.",
         ""
@@ -2507,7 +2525,7 @@
      "items": [
       {
        "texte": "Que renvoie f(a), pour l'arbre a dessiné ?",
-       "code": "def f(a):\n    if a is None:\n        return 0\n    return 1 + f(a.gauche)\ne = Noeud(7, Noeud(8))\nd = Noeud(9, e)\na = Noeud(6, Noeud(3), d)",
+       "code": "def f(a):\n    if a is None:\n        return 0\n    return 1 + f(a.gauche)\nn13 = Noeud(13, Noeud(14))\nn15 = Noeud(15, n13)\na = Noeud(4, Noeud(1), n15)",
        "reponse": 2,
        "min": 0,
        "max": 8,
@@ -2516,23 +2534,23 @@
        "aides": [
         "La ligne 9 n'appelle f que sur un seul côté : lequel ?"
        ],
-       "explication": "f(a) = 1 + f(a.gauche) : on compte 6, puis 3, puis l'arbre vide sous 3 renvoie 0. 1 + 1 + 0 = 2.",
-       "retour": "Écris les appels l'un sous l'autre : f(nœud 6), puis f sur son enfant gauche…",
+       "explication": "f(a) = 1 + f(a.gauche) : on compte 4, puis 1, puis l'arbre vide sous 1 renvoie 0. 1 + 1 + 0 = 2.",
+       "retour": "Écris les appels l'un sous l'autre : f(nœud 4), puis f sur son enfant gauche…",
        "retours_par_reponse": {
         "5": "f s'appelle-t-elle aussi sur a.droit ?",
-        "3": "À la ligne 9, f descend-elle à gauche ou à droite ?"
+        "3": "Que renvoie f sur l'arbre vide, à la ligne 8 ?"
        },
        "arbre": {
-        "v": 6,
+        "v": 4,
         "g": {
-         "v": 3
+         "v": 1
         },
         "d": {
-         "v": 9,
+         "v": 15,
          "g": {
-          "v": 7,
+          "v": 13,
           "g": {
-           "v": 8
+           "v": 14
           }
          }
         }
@@ -2540,32 +2558,32 @@
       },
       {
        "texte": "Que renvoie f(a.droit), pour l'arbre a dessiné ?",
-       "code": "def f(a):\n    if a is None:\n        return 0\n    return 1 + f(a.gauche)\ne = Noeud(7, Noeud(8))\nd = Noeud(9, e)\na = Noeud(6, Noeud(3), d)",
+       "code": "def f(a):\n    if a is None:\n        return 0\n    return 1 + f(a.gauche)\nn13 = Noeud(13, Noeud(14))\nn15 = Noeud(15, n13)\na = Noeud(4, Noeud(1), n15)",
        "reponse": 3,
        "min": 0,
        "max": 8,
        "depart": 0,
        "verifier": "f(a.droit)",
        "aides": [
-        "a.droit est le nœud 9 : que vaut son enfant gauche ?"
+        "a.droit est le nœud 15 : que vaut son enfant gauche ?"
        ],
-       "explication": "f compte les nœuds en descendant toujours à gauche : 9, 7, puis 8. Le sous-arbre droit donne plus que l'arbre entier.",
-       "retour": "Écris les appels l'un sous l'autre, en partant du nœud 9.",
+       "explication": "f compte les nœuds en descendant toujours à gauche : 15, 13 et 14. Le sous-arbre droit donne plus que l'arbre entier.",
+       "retour": "Écris les appels l'un sous l'autre, en partant du nœud 15.",
        "retours_par_reponse": {
-        "1": "Le nœud 9 a-t-il un enfant gauche ?",
-        "2": "Le nœud 7 a-t-il un enfant gauche ?"
+        "1": "Le nœud 15 a-t-il un enfant gauche ?",
+        "2": "Le nœud 13 a-t-il un enfant gauche ?"
        },
        "arbre": {
-        "v": 6,
+        "v": 4,
         "g": {
-         "v": 3
+         "v": 1
         },
         "d": {
-         "v": 9,
+         "v": 15,
          "g": {
-          "v": 7,
+          "v": 13,
           "g": {
-           "v": 8
+           "v": 14
           }
          }
         }
@@ -2578,7 +2596,7 @@
      "items": [
       {
        "texte": "Que renvoie hauteur(a.gauche), pour l'arbre a dessiné ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\ng = Noeud(2, u, w)\ne = Noeud(9, Noeud(7))\nd = Noeud(8, None, e)\na = Noeud(5, g, d)",
+       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\nn2 = Noeud(2, u, w)\nn9 = Noeud(9, Noeud(7))\nn8 = Noeud(8, None, n9)\na = Noeud(5, n2, n8)",
        "reponse": 1,
        "min": 0,
        "max": 8,
@@ -2616,7 +2634,7 @@
       },
       {
        "texte": "Que renvoie hauteur(a.droit), pour l'arbre a dessiné ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\ng = Noeud(2, u, w)\ne = Noeud(9, Noeud(7))\nd = Noeud(8, None, e)\na = Noeud(5, g, d)",
+       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\nn2 = Noeud(2, u, w)\nn9 = Noeud(9, Noeud(7))\nn8 = Noeud(8, None, n9)\na = Noeud(5, n2, n8)",
        "reponse": 2,
        "min": 0,
        "max": 8,
@@ -2654,7 +2672,7 @@
       },
       {
        "texte": "Que renvoie hauteur(a), pour l'arbre a dessiné ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\ng = Noeud(2, u, w)\ne = Noeud(9, Noeud(7))\nd = Noeud(8, None, e)\na = Noeud(5, g, d)",
+       "code": "def hauteur(a):\n    if a is None:\n        return -1\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nu, w = Noeud(1), Noeud(4)\nn2 = Noeud(2, u, w)\nn9 = Noeud(9, Noeud(7))\nn8 = Noeud(8, None, n9)\na = Noeud(5, n2, n8)",
        "reponse": 3,
        "min": 0,
        "max": 8,
@@ -2663,7 +2681,7 @@
        "aides": [
         "max garde le plus grand des deux côtés : lequel est le plus haut ?"
        ],
-       "explication": "La racine renvoie 1 + max(hauteur à gauche, hauteur à droite). Le côté qui a le plus de nœuds en largeur n'est pas forcément le plus haut.",
+       "explication": "La racine renvoie 1 + max(hauteur à gauche, hauteur à droite). Le côté le plus large n'est pas forcément le plus haut.",
        "retour": "Calcule ce que renvoient les deux sous-arbres de la racine, puis la dernière ligne.",
        "retours_par_reponse": {
         "4": "Que renvoie hauteur(None) ? Et donc une feuille ?",
@@ -2694,29 +2712,50 @@
      ]
     },
     {
-     "duree": 4,
+     "duree": 5,
      "items": [
       {
-       "texte": "Que renvoie f(Noeud(5)), une feuille ?",
-       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\ng = Noeud(2, None, Noeud(3))\ne = Noeud(6, Noeud(5))\nd = Noeud(8, e, Noeud(9))\na = Noeud(4, g, d)",
+       "texte": "a.gauche.droit est la feuille 3. Que renvoie f(a.gauche.droit) ?",
+       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\nn3 = Noeud(3)\nn2 = Noeud(2, None, n3)\nn6 = Noeud(6, Noeud(5))\nn7 = Noeud(7, n6, Noeud(9))\na = Noeud(4, n2, n7)",
        "reponse": 2,
        "min": 0,
        "max": 6,
        "depart": 0,
-       "verifier": "f(Noeud(5))",
+       "verifier": "f(a.gauche.droit)",
        "aides": [
-        "Une feuille a deux sous-arbres vides : que renvoie la ligne 8 pour chacun ?"
+        "Une feuille a deux sous-arbres vides : que renvoie f pour chacun ?"
        ],
        "explication": "f(None) renvoie 1 : sur une feuille, g et d valent 1, et f renvoie 1 + 1 = 2.",
        "retour": "Écris les deux appels sur les sous-arbres vides, puis la dernière ligne.",
        "retours_par_reponse": {
         "1": "Une feuille a-t-elle un seul sous-arbre vide, ou deux ?",
-        "0": "Que renvoie la ligne 8 ?"
+        "0": "Que renvoie f(None) ?"
+       },
+       "arbre": {
+        "v": 4,
+        "g": {
+         "v": 2,
+         "d": {
+          "v": 3
+         }
+        },
+        "d": {
+         "v": 7,
+         "g": {
+          "v": 6,
+          "g": {
+           "v": 5
+          }
+         },
+         "d": {
+          "v": 9
+         }
+        }
        }
       },
       {
        "texte": "Que renvoie f(a.gauche), pour l'arbre a dessiné ?",
-       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\ng = Noeud(2, None, Noeud(3))\ne = Noeud(6, Noeud(5))\nd = Noeud(8, e, Noeud(9))\na = Noeud(4, g, d)",
+       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\nn3 = Noeud(3)\nn2 = Noeud(2, None, n3)\nn6 = Noeud(6, Noeud(5))\nn7 = Noeud(7, n6, Noeud(9))\na = Noeud(4, n2, n7)",
        "reponse": 3,
        "min": 0,
        "max": 10,
@@ -2739,7 +2778,7 @@
          }
         },
         "d": {
-         "v": 8,
+         "v": 7,
          "g": {
           "v": 6,
           "g": {
@@ -2754,14 +2793,14 @@
       },
       {
        "texte": "Que renvoie f(a), pour l'arbre a dessiné ?",
-       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\ng = Noeud(2, None, Noeud(3))\ne = Noeud(6, Noeud(5))\nd = Noeud(8, e, Noeud(9))\na = Noeud(4, g, d)",
+       "code": "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d\nn3 = Noeud(3)\nn2 = Noeud(2, None, n3)\nn6 = Noeud(6, Noeud(5))\nn7 = Noeud(7, n6, Noeud(9))\na = Noeud(4, n2, n7)",
        "reponse": 8,
        "min": 0,
        "max": 14,
        "depart": 0,
        "verifier": "f(a)",
        "aides": [
-        "f n'ajoute rien pour un nœud : seuls les arbres vides comptent. Combien y en a-t-il sous les feuilles et les nœuds à un enfant ?"
+        "Pour un nœud, f ajoute-t-elle quelque chose à ce que renvoient ses sous-arbres ?"
        ],
        "explication": "f compte les arbres vides : 8 pour un arbre de 7 nœuds. Un arbre binaire a toujours un vide de plus que de nœuds.",
        "retour": "Compte les arbres vides sur le dessin : deux sous une feuille, un sous un nœud qui n'a qu'un enfant.",
@@ -2777,7 +2816,7 @@
          }
         },
         "d": {
-         "v": 8,
+         "v": 7,
          "g": {
           "v": 6,
           "g": {
@@ -2823,9 +2862,9 @@
         "    g = taille(a.gauche)",
         "    d = taille(a.droit)",
         "    return 1 + g + d",
-        "u, w = Noeud(1), Noeud(5)",
-        "g = Noeud(3, u, w)",
-        "a = Noeud(8, g, Noeud(9))",
+        "u, w = Noeud(1), Noeud(3)",
+        "b = Noeud(2, u, w)",
+        "a = Noeud(4, b, Noeud(5))",
         "print(taille(a))"
        ],
        "ligne": 2,
@@ -2842,18 +2881,18 @@
        ],
        "affiche_fautif": "11",
        "arbre": {
-        "v": 8,
+        "v": 4,
         "g": {
-         "v": 3,
+         "v": 2,
          "g": {
           "v": 1
          },
          "d": {
-          "v": 5
+          "v": 3
          }
         },
         "d": {
-         "v": 9
+         "v": 5
         }
        }
       }
@@ -2872,8 +2911,8 @@
         "    d = hauteur(a.droit)",
         "    return 1 + max(g, d)",
         "e = Noeud(5, None, Noeud(2))",
-        "g = Noeud(4, None, e)",
-        "a = Noeud(6, g, Noeud(1))",
+        "b = Noeud(1, None, e)",
+        "a = Noeud(4, b, Noeud(16))",
         "print(hauteur(a))"
        ],
        "ligne": 2,
@@ -2890,9 +2929,9 @@
        ],
        "affiche_fautif": "4",
        "arbre": {
-        "v": 6,
+        "v": 4,
         "g": {
-         "v": 4,
+         "v": 1,
          "d": {
           "v": 5,
           "d": {
@@ -2901,7 +2940,7 @@
          }
         },
         "d": {
-         "v": 1
+         "v": 16
         }
        }
       },
@@ -2914,9 +2953,9 @@
         "    g = taille(a.gauche)",
         "    d = taille(a.droit)",
         "    1 + g + d",
-        "g = Noeud(2, Noeud(1))",
-        "d = Noeud(9, None, Noeud(8))",
-        "a = Noeud(7, g, d)",
+        "b = Noeud(2, Noeud(1))",
+        "c = Noeud(5, None, Noeud(3))",
+        "a = Noeud(4, b, c)",
         "print(taille(a))"
        ],
        "ligne": 5,
@@ -2933,7 +2972,7 @@
        ],
        "message": "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'",
        "arbre": {
-        "v": 7,
+        "v": 4,
         "g": {
          "v": 2,
          "g": {
@@ -2941,9 +2980,9 @@
          }
         },
         "d": {
-         "v": 9,
+         "v": 5,
          "d": {
-          "v": 8
+          "v": 3
          }
         }
        }
@@ -2962,9 +3001,9 @@
         "    g = taille(a)",
         "    d = taille(a.droit)",
         "    return 1 + g + d",
-        "e = Noeud(6, None, Noeud(5))",
-        "d = Noeud(7, e)",
-        "a = Noeud(4, Noeud(2), d)",
+        "e = Noeud(1, None, Noeud(3))",
+        "c = Noeud(5, e)",
+        "a = Noeud(4, Noeud(2), c)",
         "print(taille(a))"
        ],
        "ligne": 3,
@@ -2986,11 +3025,11 @@
          "v": 2
         },
         "d": {
-         "v": 7,
+         "v": 5,
          "g": {
-          "v": 6,
+          "v": 1,
           "d": {
-           "v": 5
+           "v": 3
           }
          }
         }
@@ -3009,11 +3048,11 @@
         "    g = hauteur(a.gauche)",
         "    d = hauteur(a.droit)",
         "    return 1 + g + d",
-        "c = ArbreBinaire(8)",
-        "c.droit = ArbreBinaire(7)",
-        "d = ArbreBinaire(9, None, c)",
-        "a = ArbreBinaire(6, None, d)",
-        "a.gauche = ArbreBinaire(5)",
+        "c = ArbreBinaire(4)",
+        "c.droit = ArbreBinaire(3)",
+        "b = ArbreBinaire(5, None, c)",
+        "a = ArbreBinaire(1, None, b)",
+        "a.gauche = ArbreBinaire(2)",
         "print(hauteur(a))"
        ],
        "ligne": 5,
@@ -3030,50 +3069,50 @@
        ],
        "affiche_fautif": "-1",
        "arbre": {
-        "v": 6,
+        "v": 1,
         "g": {
-         "v": 5
+         "v": 2
         },
         "d": {
-         "v": 9,
+         "v": 5,
          "d": {
-          "v": 8,
+          "v": 4,
           "d": {
-           "v": 7
+           "v": 3
           }
          }
         }
        }
       },
       {
-       "but": "Afficher la taille de l'arbre dessiné : 6.",
+       "but": "La fonction somme doit renvoyer la somme des valeurs des nœuds. Afficher la somme de l'arbre dessiné : 31.",
        "lignes": [
-        "def taille(a):",
-        "    if a.gauche is None:",
-        "        return 0",
-        "    g = taille(a.gauche)",
-        "    d = taille(a.droit)",
-        "    return 1 + g + d",
-        "e = Noeud(4, Noeud(3))",
-        "d = Noeud(5, e, Noeud(6))",
-        "a = Noeud(2, Noeud(1), d)",
-        "print(taille(a))"
-       ],
-       "ligne": 1,
-       "corrections": [
-        "    if a == 0:",
+        "def somme(a):",
         "    if a is None:",
-        "    if a.valeur is None:"
+        "        return a.valeur",
+        "    g = somme(a.gauche)",
+        "    d = somme(a.droit)",
+        "    return a.valeur + g + d",
+        "e = Noeud(4, Noeud(2))",
+        "c = Noeud(5, e, Noeud(16))",
+        "a = Noeud(3, Noeud(1), c)",
+        "print(somme(a))"
+       ],
+       "ligne": 2,
+       "corrections": [
+        "        return None",
+        "        return 0",
+        "        return 1"
        ],
        "bonne": 1,
-       "affiche": "6",
-       "explication": "Le cas de base est l'arbre vide : a is None. En testant a.gauche, la fonction finit par être appelée sur None, qui n'a pas d'attribut gauche.",
+       "affiche": "31",
+       "explication": "Au cas de base, a est l'arbre vide, None : il n'a pas de valeur. La somme d'un arbre vide vaut 0 ; la dernière ligne ajoute les valeurs des nœuds.",
        "aides": [
-        "Quel est le cas de base d'une fonction récursive sur un arbre ?"
+        "Au cas de base, que vaut a ? A-t-il une valeur ?"
        ],
-       "message": "AttributeError: 'NoneType' object has no attribute 'gauche'",
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
        "arbre": {
-        "v": 2,
+        "v": 3,
         "g": {
          "v": 1
         },
@@ -3082,11 +3121,11 @@
          "g": {
           "v": 4,
           "g": {
-           "v": 3
+           "v": 2
           }
          },
          "d": {
-          "v": 6
+          "v": 16
          }
         }
        }
