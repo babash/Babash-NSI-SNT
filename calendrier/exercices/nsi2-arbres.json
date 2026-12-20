@@ -3702,6 +3702,173 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-013",
+   "type": "paniers",
+   "titre": "Taille et hauteur possibles",
+   "objectif": "Encadrer la hauteur d'un arbre binaire de taille donnée, et sa taille pour une hauteur donnée.",
+   "notions": [
+    "donnees.arbre",
+    "donnees.arbre.abr"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
+       "paniers": [
+        "Possible",
+        "Impossible"
+       ],
+       "cartes": [
+        {
+         "texte": "5 nœuds, hauteur 4",
+         "panier": 0,
+         "retour": "Placés les uns sous les autres, 5 nœuds sont reliés par combien d'arêtes ?"
+        },
+        {
+         "texte": "5 nœuds, hauteur 5",
+         "panier": 1,
+         "retour": "Un chemin de 5 arêtes passe par combien de nœuds ?"
+        },
+        {
+         "texte": "2 nœuds, hauteur 1",
+         "panier": 0,
+         "retour": "Une racine et un enfant : combien d'arêtes entre eux ?"
+        },
+        {
+         "texte": "1 nœud, hauteur 1",
+         "panier": 1,
+         "retour": "Un nœud seul a-t-il une arête sous lui ?"
+        },
+        {
+         "texte": "6 nœuds, hauteur 0",
+         "panier": 1,
+         "retour": "Avec une hauteur 0, combien de nœuds l'arbre peut-il avoir ?"
+        },
+        {
+         "texte": "4 nœuds, hauteur 2",
+         "panier": 0,
+         "retour": "Peux-tu ranger 4 nœuds aux profondeurs 0, 1 et 2, sans aller plus bas ?"
+        }
+       ],
+       "aides": [
+        "Dessine au brouillon l'arbre le plus haut possible : une seule branche. Combien d'arêtes a-t-il ?"
+       ],
+       "explication": "Avec n nœuds, la hauteur va au plus jusqu'à n − 1 : l'arbre filiforme, une seule branche. Dans l'autre sens, une hauteur h demande au moins h + 1 nœuds."
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
+       "paniers": [
+        "Possible",
+        "Impossible"
+       ],
+       "cartes": [
+        {
+         "texte": "6 nœuds, hauteur 2",
+         "panier": 0,
+         "retour": "Combien de nœuds tiennent au plus aux profondeurs 0, 1 et 2 ?"
+        },
+        {
+         "texte": "8 nœuds, hauteur 2",
+         "panier": 1,
+         "retour": "Remplis les profondeurs 0, 1 et 2 : combien de nœuds au plus ?"
+        },
+        {
+         "texte": "4 nœuds, hauteur 1",
+         "panier": 1,
+         "retour": "Une racine et ses enfants : combien de nœuds au plus ?"
+        },
+        {
+         "texte": "12 nœuds, hauteur 3",
+         "panier": 0,
+         "retour": "Combien de nœuds tiennent au plus jusqu'à la profondeur 3 ? Et au moins ?"
+        },
+        {
+         "texte": "32 nœuds, hauteur 4",
+         "panier": 1,
+         "retour": "Combien de nœuds tiennent au plus aux profondeurs 0 à 4 ?"
+        },
+        {
+         "texte": "20 nœuds, hauteur 4",
+         "panier": 0,
+         "retour": "Jusqu'à la profondeur 3, combien de nœuds tiennent au plus ? Et jusqu'à 4 ?"
+        }
+       ],
+       "aides": [
+        "Pour être le plus bas possible, un arbre remplit chaque niveau avant de descendre : combien de nœuds par niveau ?"
+       ],
+       "explication": "Le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. Une hauteur 2 tient au plus 7 nœuds, une hauteur 3 au plus 15, une hauteur 4 au plus 31."
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "consigne": "Peut-on construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus hauteur + 1 comparaisons.",
+       "paniers": [
+        "Possible",
+        "Impossible"
+       ],
+       "cartes": [
+        {
+         "texte": "Un ABR de 20 clés, où toute recherche fait au plus 4 comparaisons",
+         "panier": 1,
+         "retour": "Avec au plus 4 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"
+        },
+        {
+         "texte": "Un ABR de 20 clés, où toute recherche fait au plus 5 comparaisons",
+         "panier": 0,
+         "retour": "Avec au plus 5 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"
+        },
+        {
+         "texte": "Un ABR de 20 clés, où chercher une clé peut demander 20 comparaisons",
+         "panier": 0,
+         "retour": "Insérées dans l'ordre croissant, 20 clés donnent quelle hauteur ?"
+        },
+        {
+         "texte": "Un ABR de 20 clés, où chercher une clé peut demander 21 comparaisons",
+         "panier": 1,
+         "retour": "Une recherche compare des clés de l'arbre : combien de clés au plus sur un seul chemin ?"
+        },
+        {
+         "texte": "Un arbre de hauteur 3, avec 3 nœuds",
+         "panier": 1,
+         "retour": "Un chemin de 3 arêtes passe par combien de nœuds ?"
+        },
+        {
+         "texte": "Un arbre de hauteur 5, avec 40 nœuds",
+         "panier": 0,
+         "retour": "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?"
+        },
+        {
+         "texte": "Un arbre de hauteur 2, avec 9 nœuds",
+         "panier": 1,
+         "retour": "Aux profondeurs 0, 1 et 2, combien de nœuds tiennent au plus ?"
+        },
+        {
+         "texte": "Un arbre de hauteur 6, avec 7 nœuds",
+         "panier": 0,
+         "retour": "7 nœuds les uns sous les autres : quelle hauteur ?"
+        }
+       ],
+       "aides": [
+        "Pour chaque carte, cherche l'arbre le plus bas et le plus haut de cette taille. La valeur demandée est-elle entre les deux ?"
+       ],
+       "explication": "Un arbre de hauteur h a entre h + 1 nœuds (une seule branche) et 1 + 2 + 4 + … nœuds jusqu'à la profondeur h (chaque niveau rempli). Une recherche dans un ABR suit un seul chemin : au plus hauteur + 1 comparaisons."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

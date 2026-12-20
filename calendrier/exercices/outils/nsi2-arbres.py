@@ -207,6 +207,19 @@ def possibles(t, x="?", haut=100):
     return [v for v in range(1, haut) if v not in cles and est_abr(remplace(t, x, v))]
 
 
+def hauteurs_possibles(nmax=64):
+    """T428 : les hauteurs possibles d'un arbre binaire de n nœuds, pour n de 0 à nmax, par énumération : un arbre est
+    vide (hauteur −1) ou une racine et deux sous-arbres de tailles k et n − 1 − k, eux-mêmes possibles. Aucune formule :
+    le contrôle des cartes de l'ex. 13 en dépend, et ce calcul sert à vérifier la règle de l'explication."""
+    h = {0: {-1}}
+    for n in range(1, nmax + 1):
+        h[n] = {1 + max(a, b) for k in range(n) for a in h[k] for b in h[n - 1 - k]}
+    return h
+
+
+HAUTEURS = hauteurs_possibles()
+
+
 def chemin_abr(t, v):
     """Les clés comparées en cherchant v dans l'ABR t (jusqu'à v, ou jusqu'au dernier nœud avant le vide)."""
     out, n = [], t
@@ -603,12 +616,16 @@ def carte(texte, panier, retour):
     return {"texte": texte, "panier": panier, "retour": retour}
 
 
-def paniers(consigne, noms, cartes, aides, explication):
+def paniers(consigne, noms, cartes, aides, explication, reflexion=0):
+    """reflexion (T428) : les secondes de calcul que demande chaque carte, en plus du barème (voir « la durée »)."""
     exiger(4 <= len(cartes) <= 8 and len({c["texte"] for c in cartes}) == len(cartes), f"paniers « {consigne} » : cartes")
     exiger({c["panier"] for c in cartes} == {0, 1}, f"paniers « {consigne} » : un panier vide")
     for c in cartes:
         exiger(c["retour"].rstrip().endswith("?"), f"paniers : le retour de « {c['texte']} » n'est pas une question")
-    return item({"consigne": consigne, "paniers": noms, "cartes": cartes, "aides": aides, "explication": explication}, None)
+    q = item({"consigne": consigne, "paniers": noms, "cartes": cartes, "aides": aides, "explication": explication}, None)
+    if reflexion:
+        q["_reflexion"] = reflexion * len(cartes)
+    return q
 
 
 # ------------------------------------------------------------------ la durée (R-C2), le barème écrit
@@ -627,7 +644,10 @@ def paniers(consigne, noms, cartes, aides, explication):
 #    + 0,6 s par appui ; panier 5 s par carte ; intrus 12 s + pourquoi 10 s ; sortie à choix 12 s
 #    (+ 6 s par .gauche ou .droit de la dernière ligne) ; sortie à taper 25 s ; compléter 12 s par trou ;
 #    erreur 15 s (la ligne) + 12 s (la correction) ; trace 8 s par case à remplir ;
-#  - une erreur sur trois questions, comptée 15 s ; 8 s pour l'objectif et l'écran.
+#  - une erreur sur trois questions, comptée 15 s ; 8 s pour l'objectif et l'écran ;
+#  - T428 : quand une carte de paniers demande un calcul (ex. 13 : la taille la plus grande d'une hauteur), le temps de
+#    ce calcul, écrit dans l'exercice (« reflexion », en secondes par carte) ; associer : 6 s par paire (le geste et la
+#    comparaison) ; mémo : 10 s par paire (retourner, retenir, retrouver), plus la lecture des cartes.
 # Puis × 1,5 (C24 : les élèves sont 1,5 fois plus lent·e·s que le calcul), arrondi à la minute la plus proche :
 # c'est la durée affichée, même sous la fourchette du niveau (1 minute au moins, le schéma l'exige).
 FOURCHETTE = {0: (2, 3), 1: (3, 5), 2: (4, 8)}
@@ -672,6 +692,11 @@ def secondes(typ, items, appels=None):
             t += 27 + sum(mots(c) for c in q["corrections"]) / 2.5 + mots(q.get("message", "")) / 2.5
         elif typ == "trace":
             t += 8 * (sum(len(l) for l in q["tours"]) - len(q.get("visibles", [])))
+        elif typ == "associer":
+            t += 6 * len(q["paires"]) + sum(mots(x) for p in q["paires"] for x in p) / 2.5
+        elif typ == "memo":
+            t += 10 * len(q["paires"]) + sum(mots(x) for p in q["paires"] for x in p) / 2.5
+        t += q.get("_reflexion", 0)
     return t + 15 * len(items) / 3 + 8
 
 
@@ -828,6 +853,8 @@ def exercice(rang, typ, titre, objectif, notions, niveaux, pre=None):
                 q = {"preambule": p, **q}
             propres.append(q)
         ex["niveaux"].append({"duree": duree(typ, propres, n, ou, appels), "items": propres})
+        for q in propres:
+            q.pop("_reflexion", None)
     mo, co = MINUTES[f"{ex['id']} Moyen"], MINUTES[f"{ex['id']} Costaud"]
     exiger(co >= mo - 0.05, f"{ex['id']} : le Costaud ({co:.1f} min) est plus court que le Moyen ({mo:.1f} min) (R-C13)")
     return ex
@@ -1657,6 +1684,70 @@ def ex12():
                     ["donnees.arbre.abr"], [F, M, C])
 
 
+
+def possible(n, h):
+    return h in HAUTEURS[n]
+
+
+def ex13():
+    # Encadrer la hauteur d'un arbre de taille donnée, et la taille pour une hauteur donnée (décision du 15/12), en
+    # paniers « Possible » / « Impossible ». Chaque carte est vérifiée par l'énumération HAUTEURS (aucune formule).
+    # Le TD fait calculer la plus grande et la plus petite hauteur pour 7 et 10 nœuds, et l'encadrement pour la hauteur
+    # 3 (de 4 à 15 nœuds) : aucune de ces valeurs ne revient ici. Le Costaud relie la hauteur au coût d'une recherche
+    # dans un ABR (au plus hauteur + 1 comparaisons, le cours) : chaque carte demande le calcul, aucune ne se range au mot.
+    def c(texte, juste, retour):
+        return carte(texte, 0 if juste else 1, retour)
+    noms = ["Possible", "Impossible"]
+    consigne = ("Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? "
+                "La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.")
+    F = [paniers(consigne, noms, [
+        c("5 nœuds, hauteur 4", possible(5, 4), "Placés les uns sous les autres, 5 nœuds sont reliés par combien d'arêtes ?"),
+        c("5 nœuds, hauteur 5", possible(5, 5), "Un chemin de 5 arêtes passe par combien de nœuds ?"),
+        c("2 nœuds, hauteur 1", possible(2, 1), "Une racine et un enfant : combien d'arêtes entre eux ?"),
+        c("1 nœud, hauteur 1", possible(1, 1), "Un nœud seul a-t-il une arête sous lui ?"),
+        c("6 nœuds, hauteur 0", possible(6, 0), "Avec une hauteur 0, combien de nœuds l'arbre peut-il avoir ?"),
+        c("4 nœuds, hauteur 2", possible(4, 2), "Peux-tu ranger 4 nœuds aux profondeurs 0, 1 et 2, sans aller plus bas ?")],
+        ["Dessine au brouillon l'arbre le plus haut possible : une seule branche. Combien d'arêtes a-t-il ?"],
+        "Avec n nœuds, la hauteur va au plus jusqu'à n − 1 : l'arbre filiforme, une seule branche. "
+        "Dans l'autre sens, une hauteur h demande au moins h + 1 nœuds.", reflexion=5)]
+    M = [paniers(consigne, noms, [
+        c("6 nœuds, hauteur 2", possible(6, 2), "Combien de nœuds tiennent au plus aux profondeurs 0, 1 et 2 ?"),
+        c("8 nœuds, hauteur 2", possible(8, 2), "Remplis les profondeurs 0, 1 et 2 : combien de nœuds au plus ?"),
+        c("4 nœuds, hauteur 1", possible(4, 1), "Une racine et ses enfants : combien de nœuds au plus ?"),
+        c("12 nœuds, hauteur 3", possible(12, 3), "Combien de nœuds tiennent au plus jusqu'à la profondeur 3 ? Et au moins ?"),
+        c("32 nœuds, hauteur 4", possible(32, 4), "Combien de nœuds tiennent au plus aux profondeurs 0 à 4 ?"),
+        c("20 nœuds, hauteur 4", possible(20, 4), "Jusqu'à la profondeur 3, combien de nœuds tiennent au plus ? Et jusqu'à 4 ?")],
+        ["Pour être le plus bas possible, un arbre remplit chaque niveau avant de descendre : combien de nœuds par niveau ?"],
+        "Le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. "
+        "Une hauteur 2 tient au plus 7 nœuds, une hauteur 3 au plus 15, une hauteur 4 au plus 31.", reflexion=10)]
+    # le coût d'une recherche : au plus hauteur + 1 comparaisons ; « toute recherche » : la hauteur la plus petite
+    # possible ; « peut demander » : une hauteur possible assez grande
+    def toute(n, k):
+        return any(h + 1 <= k for h in HAUTEURS[n])
+    def peut(n, k):
+        return any(h + 1 >= k for h in HAUTEURS[n])
+    consigne_c = ("Peut-on construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus "
+                  "hauteur + 1 comparaisons.")
+    C = [paniers(consigne_c, noms, [
+        c("Un ABR de 20 clés, où toute recherche fait au plus 4 comparaisons", toute(20, 4),
+          "Avec au plus 4 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"),
+        c("Un ABR de 20 clés, où toute recherche fait au plus 5 comparaisons", toute(20, 5),
+          "Avec au plus 5 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"),
+        c("Un ABR de 20 clés, où chercher une clé peut demander 20 comparaisons", peut(20, 20),
+          "Insérées dans l'ordre croissant, 20 clés donnent quelle hauteur ?"),
+        c("Un ABR de 20 clés, où chercher une clé peut demander 21 comparaisons", peut(20, 21),
+          "Une recherche compare des clés de l'arbre : combien de clés au plus sur un seul chemin ?"),
+        c("Un arbre de hauteur 3, avec 3 nœuds", possible(3, 3), "Un chemin de 3 arêtes passe par combien de nœuds ?"),
+        c("Un arbre de hauteur 5, avec 40 nœuds", possible(40, 5), "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?"),
+        c("Un arbre de hauteur 2, avec 9 nœuds", possible(9, 2), "Aux profondeurs 0, 1 et 2, combien de nœuds tiennent au plus ?"),
+        c("Un arbre de hauteur 6, avec 7 nœuds", possible(7, 6), "7 nœuds les uns sous les autres : quelle hauteur ?")],
+        ["Pour chaque carte, cherche l'arbre le plus bas et le plus haut de cette taille. La valeur demandée est-elle entre les deux ?"],
+        "Un arbre de hauteur h a entre h + 1 nœuds (une seule branche) et 1 + 2 + 4 + … nœuds jusqu'à la profondeur h "
+        "(chaque niveau rempli). Une recherche dans un ABR suit un seul chemin : au plus hauteur + 1 comparaisons.", reflexion=10)]
+    return exercice(13, "paniers", "Taille et hauteur possibles",
+                    "Encadrer la hauteur d'un arbre binaire de taille donnée, et sa taille pour une hauteur donnée.",
+                    ["donnees.arbre", "donnees.arbre.abr"], [F, M, C])
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -1862,6 +1953,41 @@ def reprises_td(b, vues=None):
     return constats
 
 
+# ------------------------------------------------------------------ T428 : les cartes « taille et hauteur », relues dans la banque
+
+CARTES_HAUTEUR = [
+    (re.compile(r"^(\d+) nœuds?, hauteur (\d+)$"), lambda n, h: possible(n, h)),
+    (re.compile(r"^Un arbre de hauteur (\d+), avec (\d+) nœuds?$"), lambda h, n: possible(n, h)),
+    (re.compile(r"^Un ABR de (\d+) clés, où toute recherche fait au plus (\d+) comparaisons$"),
+     lambda n, k: any(h + 1 <= k for h in HAUTEURS[n])),
+    (re.compile(r"^Un ABR de (\d+) clés, où chercher une clé peut demander (\d+) comparaisons$"),
+     lambda n, k: any(h + 1 >= k for h in HAUTEURS[n])),
+]
+
+
+def cartes_hauteur(b):
+    """Relit chaque carte de paniers « Possible / Impossible » dans la banque écrite, retrouve ses nombres dans son texte
+    et refait le calcul (énumération HAUTEURS) : le panier doit être celui du calcul. Une carte qu'aucun motif ne lit
+    est refusée. Renvoie les constats."""
+    constats = []
+    for ex in b["exercices"]:
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                if q.get("paniers") != ["Possible", "Impossible"]:
+                    continue
+                for c in q["cartes"]:
+                    t = c["texte"].replace(NBSP, " ")
+                    lus = [(m, f) for r, f in CARTES_HAUTEUR for m in [r.match(t)] if m]
+                    if len(lus) != 1:
+                        constats.append(f"{ex['id']} : carte illisible « {t} »")
+                        continue
+                    m, f = lus[0]
+                    juste = 0 if f(*map(int, m.groups())) else 1
+                    if c["panier"] != juste:
+                        constats.append(f"{ex['id']} : carte « {t} » dans le panier {c['panier']}, le calcul dit {juste}")
+    return constats
+
+
 FAUX_MINIMUM = re.compile(r"tout en bas|en bas à gauche|plus bas à gauche|le plus loin de la racine", re.I)
 
 
@@ -1885,7 +2011,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12())],
+                                              ex11(), ex12(), ex13())],
     }
 
 
@@ -1897,6 +2023,8 @@ def main():
     exiger(len([v for v in vues if v[0].startswith("nsi-terminale")]) >= 5,
            f"R-C17 : {len(vues)} erreurs lues ; le TD des arbres en a 5 (pages introuvables ?)")
     for c in reprises_td(b, vues):
+        exiger(False, c)
+    for c in cartes_hauteur(b):
         exiger(False, c)
     for a in AVIS:
         print("avis :", a)
