@@ -628,6 +628,46 @@ def intrus(consigne, elements, k_intrus, calcul, pourquoi, explication, retours=
     return item(q, None)
 
 
+def arbre_de(expr, pre=PRE_NOEUD):
+    """T428 : l'arbre (classe T) que construit une expression Python (une carte de code), par exécution réelle."""
+    out, err = CE.executer_python(CE.programme(code_de(pre), "_x = " + expr), SUITE_LISTE.format(var="_x", v="valeur", g="gauche", d="droit"))
+    exiger(err is None, f"carte « {expr} » : {err}")
+    def t(l):
+        return None if l is None else T(l[0], t(l[1]), t(l[2]))
+    return t(json.loads(out.splitlines()[-1])) if err is None else None
+
+
+def alignement_ok(code, ou):
+    """T428 : une expression coupée sur plusieurs lignes reprend sous le premier argument de l'appel qu'elle continue
+    (la colonne qui suit la dernière parenthèse encore ouverte) : un alignement faux ferait lire un autre arbre."""
+    lignes = code.split("\n")
+    for avant, apres in zip(lignes, lignes[1:]):
+        pile = []
+        for i, ch in enumerate(avant):
+            if ch == "(":
+                pile.append(i)
+            elif ch == ")":
+                pile.pop()
+        attendu = pile[-1] + 1 if pile else 0
+        retrait = len(apres) - len(apres.lstrip(" "))
+        exiger(retrait == attendu, f"{ou} : « {apres.strip()} » commence colonne {retrait}, sous un autre appel que le sien (colonne {attendu})")
+
+
+def associer(consigne, paires, entetes, explication, calcul, pre=PRE_NOEUD, ou=""):
+    """T428 : un « associer » dont la gauche est du code qu'on ne fait pas tourner (code_gauche) : un arbre écrit en Python.
+    calcul(arbre) -> le texte de droite : chaque paire est vérifiée en reconstruisant l'arbre de la carte (exécution)."""
+    exiger(3 <= len(paires) <= 6, f"{ou} : {len(paires)} paires")
+    exiger(len({g for g, _ in paires}) == len(paires) and len({d for _, d in paires}) == len(paires), f"{ou} : deux cartes pareilles")
+    for g, d in paires:
+        lignes_ok(g, ou, maxi=3)
+        alignement_ok(g, ou)
+        t = arbre_de(g, pre)
+        exiger(t is not None and calcul(t) == d, f"{ou} : « {g} » donne « {calcul(t) if t else '?'} », pas « {d} »")
+    exiger(all(2 <= len(e) <= 30 for e in entetes), f"{ou} : en-têtes de 2 à 30 caractères")
+    return item({"consigne": consigne, "code_gauche": True, "entetes": entetes, "paires": [list(p) for p in paires],
+                 "explication": explication}, pre)
+
+
 def carte(texte, panier, retour):
     return {"texte": texte, "panier": panier, "retour": retour}
 
@@ -663,7 +703,7 @@ def paniers(consigne, noms, cartes, aides, explication, reflexion=0):
 #  - une erreur sur trois questions, comptée 15 s ; 8 s pour l'objectif et l'écran ;
 #  - T428 : quand une carte de paniers demande un calcul (ex. 13 : la taille la plus grande d'une hauteur), le temps de
 #    ce calcul, écrit dans l'exercice (« reflexion », en secondes par carte) ; associer : 6 s par paire (le geste et la
-#    comparaison) ; mémo : 10 s par paire (retourner, retenir, retrouver), plus la lecture des cartes.
+#    comparaison), et 4 s par ligne d'une carte de code, comme tout code lu ; mémo : 10 s par paire (retourner, retenir, retrouver), plus la lecture des cartes.
 # Puis × 1,5 (C24 : les élèves sont 1,5 fois plus lent·e·s que le calcul), arrondi à la minute la plus proche :
 # c'est la durée affichée, même sous la fourchette du niveau (1 minute au moins, le schéma l'exige).
 FOURCHETTE = {0: (2, 3), 1: (3, 5), 2: (4, 8)}
@@ -710,6 +750,8 @@ def secondes(typ, items, appels=None):
             t += 8 * (sum(len(l) for l in q["tours"]) - len(q.get("visibles", [])))
         elif typ == "associer":
             t += 6 * len(q["paires"]) + sum(mots(x) for p in q["paires"] for x in p) / 2.5
+            if q.get("code_gauche") or q.get("executer"):
+                t += 4 * sum(len(p[0].split("\n")) for p in q["paires"])
         elif typ == "memo":
             t += 10 * len(q["paires"]) + sum(mots(x) for p in q["paires"] for x in p) / 2.5
         t += q.get("_reflexion", 0)
@@ -1907,6 +1949,63 @@ def ex15():
                     "Lire la convention d'un sujet : hauteur comptée en nœuds, autres noms pour la classe et ses attributs.",
                     ["donnees.arbre", "prog.poo.attribut", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
 
+
+def decrit(t):
+    """« 8, et 3 à sa gauche »… (une racine et au plus un enfant, une feuille)."""
+    if t.g is None and t.d is None:
+        return f"{t.v} seul : une feuille"
+    exiger((t.g is None) != (t.d is None) and taille(t) == 2, "decrit : une racine et un seul enfant")
+    return f"{t.v}, et {t.g.v} à sa gauche" if t.g else f"{t.v}, et {t.d.v} à sa droite"
+
+
+def chemin_vers(t, v):
+    """« gauche, puis droite » : les côtés pris de la racine jusqu'au nœud v."""
+    def ch(n):
+        if n is None:
+            return None
+        if n.v == v:
+            return []
+        for cote, s in (("gauche", n.g), ("droite", n.d)):
+            r = ch(s)
+            if r is not None:
+                return [cote] + r
+        return None
+    r = ch(t)
+    return ", puis ".join(r)
+
+
+def ex16():
+    # Repris du premier pilote (T403, ex. 8 « Phrase et code »), corrigé : des en-têtes propres (entetes, T408) au lieu de
+    # « À gauche » et « À droite », trompeurs quand on parle de côtés (Critique T405, H2) ; le code en police de code
+    # (code_gauche) ; 28 caractères par ligne (une carte longue passe à la ligne après une virgule, comme dans le TD).
+    # Chaque texte est recalculé en reconstruisant l'arbre de sa carte. Les mêmes valeurs dans toutes les cartes d'un
+    # niveau : on ne trouve la paire qu'en lisant les arguments, pas en reconnaissant un nombre.
+    F = [associer("Relie chaque arbre écrit en Python à ce qu'il dessine.",
+                  [("Noeud(8)", "8 seul : une feuille"), ("Noeud(8, Noeud(3))", "8, et 3 à sa gauche"),
+                   ("Noeud(8, None, Noeud(3))", "8, et 3 à sa droite"), ("Noeud(3, Noeud(8))", "3, et 8 à sa gauche")],
+                  ["L'arbre en Python", "Ce qu'il dessine"],
+                  "Le premier argument de Noeud est la valeur, le deuxième le sous-arbre gauche, le troisième le droit. None garde "
+                  "la place d'un côté vide ; un côté droit vide peut s'omettre.", decrit, ou="ex16 F")]
+    M = [associer("Relie chaque arbre écrit en Python au chemin qui mène de sa racine jusqu'au nœud 3.",
+                  [("Noeud(1, Noeud(2), Noeud(3))", "droite"), ("Noeud(1,\n      Noeud(2, Noeud(3)))", "gauche, puis gauche"),
+                   ("Noeud(1, None,\n      Noeud(2, Noeud(3)))", "droite, puis gauche"),
+                   ("Noeud(1, Noeud(2, None,\n               Noeud(3)))", "gauche, puis droite")],
+                  ["L'arbre en Python", "Le chemin vers 3"],
+                  "L'appel le plus extérieur crée la racine. Dans chaque Noeud, le deuxième argument part à gauche, le troisième à "
+                  "droite : on suit les parenthèses de l'extérieur vers l'intérieur jusqu'à Noeud(3).",
+                  lambda t: chemin_vers(t, 3), ou="ex16 M")]
+    C = [associer("Relie chaque arbre écrit en Python à ses feuilles, de gauche à droite.",
+                  [("Noeud(5, Noeud(2),\n      Noeud(9, Noeud(4)))", "2 et 4"), ("Noeud(5, Noeud(2, Noeud(4)),\n      Noeud(9))", "4 et 9"),
+                   ("Noeud(9, Noeud(4, Noeud(2),\n               Noeud(5)))", "2 et 5"),
+                   ("Noeud(4, Noeud(2, Noeud(9)))", "9 seulement"),
+                   ("Noeud(9, None,\n      Noeud(2, Noeud(4),\n            Noeud(5)))", "4 et 5")],
+                  ["L'arbre en Python", "Ses feuilles"],
+                  "Une feuille s'écrit Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9.",
+                  lambda t: et(feuilles(t)) if len(feuilles(t)) > 1 else f"{feuilles(t)[0]} seulement", ou="ex16 C")]
+    return exercice(16, "associer", "Du Python au dessin",
+                    "Lire un arbre écrit avec Noeud : la racine, les côtés, le chemin vers un nœud, les feuilles.",
+                    ["donnees.arbre", "prog.poo"], [F, M, C], pre=PRE_NOEUD)
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -2170,7 +2269,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12(), ex13(), ex14(), ex15())],
+                                              ex11(), ex12(), ex13(), ex14(), ex15(), ex16())],
     }
 
 

@@ -4336,6 +4336,123 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-016",
+   "type": "associer",
+   "titre": "Du Python au dessin",
+   "objectif": "Lire un arbre écrit avec Noeud : la racine, les côtés, le chemin vers un nœud, les feuilles.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 2,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre écrit en Python à ce qu'il dessine.",
+       "code_gauche": true,
+       "entetes": [
+        "L'arbre en Python",
+        "Ce qu'il dessine"
+       ],
+       "paires": [
+        [
+         "Noeud(8)",
+         "8 seul : une feuille"
+        ],
+        [
+         "Noeud(8, Noeud(3))",
+         "8, et 3 à sa gauche"
+        ],
+        [
+         "Noeud(8, None, Noeud(3))",
+         "8, et 3 à sa droite"
+        ],
+        [
+         "Noeud(3, Noeud(8))",
+         "3, et 8 à sa gauche"
+        ]
+       ],
+       "explication": "Le premier argument de Noeud est la valeur, le deuxième le sous-arbre gauche, le troisième le droit. None garde la place d'un côté vide ; un côté droit vide peut s'omettre."
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre écrit en Python au chemin qui mène de sa racine jusqu'au nœud 3.",
+       "code_gauche": true,
+       "entetes": [
+        "L'arbre en Python",
+        "Le chemin vers 3"
+       ],
+       "paires": [
+        [
+         "Noeud(1, Noeud(2), Noeud(3))",
+         "droite"
+        ],
+        [
+         "Noeud(1,\n      Noeud(2, Noeud(3)))",
+         "gauche, puis gauche"
+        ],
+        [
+         "Noeud(1, None,\n      Noeud(2, Noeud(3)))",
+         "droite, puis gauche"
+        ],
+        [
+         "Noeud(1, Noeud(2, None,\n               Noeud(3)))",
+         "gauche, puis droite"
+        ]
+       ],
+       "explication": "L'appel le plus extérieur crée la racine. Dans chaque Noeud, le deuxième argument part à gauche, le troisième à droite : on suit les parenthèses de l'extérieur vers l'intérieur jusqu'à Noeud(3)."
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Relie chaque arbre écrit en Python à ses feuilles, de gauche à droite.",
+       "code_gauche": true,
+       "entetes": [
+        "L'arbre en Python",
+        "Ses feuilles"
+       ],
+       "paires": [
+        [
+         "Noeud(5, Noeud(2),\n      Noeud(9, Noeud(4)))",
+         "2 et 4"
+        ],
+        [
+         "Noeud(5, Noeud(2, Noeud(4)),\n      Noeud(9))",
+         "4 et 9"
+        ],
+        [
+         "Noeud(9, Noeud(4, Noeud(2),\n               Noeud(5)))",
+         "2 et 5"
+        ],
+        [
+         "Noeud(4, Noeud(2, Noeud(9)))",
+         "9 seulement"
+        ],
+        [
+         "Noeud(9, None,\n      Noeud(2, Noeud(4),\n            Noeud(5)))",
+         "4 et 5"
+        ]
+       ],
+       "explication": "Une feuille s'écrit Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
