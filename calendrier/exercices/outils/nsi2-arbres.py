@@ -49,6 +49,16 @@ Contrôles propres à cette banque, en plus du contrôle commun :
     d'un même niveau ne portent pas la même suite ; R-C20, les secrets cherchés aussi en lettres (« trois arêtes »)
     et sous la forme « est de 3 ». R-C18 (un retour par réponse vrai pour toutes les causes de cette réponse, relu
     précédé de « Ce n'est pas … ») se relit à la main.
+  - T432 (Critique T430), des contrôles qui lisent la banque écrite, et se rejouent sur une autre version avec
+    « --controler fichier.json » : R-C21, deux options ne font jamais la même chose (sortie, message, arbre laissé, et
+    la fonction essayée sur deux arbres d'essai), et la bonne pièce n'est pas la seule de sa sorte (options_equivalentes) ;
+    R-C23, toute écriture « d'un sujet » est celle d'un sujet réel du site, relue dans la page de son TD type bac, nommée
+    par sa référence, et deux exercices n'emploient pas les fonctions du même sujet (sujets_reels) ; R-C24, une
+    affirmation sur un ABR a la même réponse quelle que soit la place des clés égales (conventions_abr) ; R-C25, une
+    forme de 4 nœuds au plus jamais deux fois dans un exercice, au plus dans deux exercices (formes_reprises) ; R-C26,
+    les clés « 3 nœuds », « 3 noeuds », « hauteur 3 » d'une sortie à taper (cles_unites) ; R-C27, les phrases déjà
+    refusées par une critique (phrases_refusees). R-C22 est dans le barème : les appels récursifs d'une sortie, et toute
+    écriture d'un côté (fg, sag, filsgauche(…)…).
 
 Convention (CLAUDE.md, « Arbres ») : classe Noeud(valeur, gauche, droit), arbre vide None, hauteur en
 arêtes (arbre vide : -1, un nœud seul : 0) ; ArbreBinaire, l'autre nom de la classe, alterne avec Noeud.
@@ -174,10 +184,25 @@ def suite(lst):
     return " ".join(map(str, lst))
 
 
+# T432 (Critique T430, I5, R-C24) : la place des clés égales. Le cours dit « clés toutes différentes » ; le sujet du TD
+# type bac des ABR (22-NSIJ2LR1) met les clés égales à droite (« supérieures ou égales »), d'autres sujets à gauche.
+# Une affirmation sur un ABR doit avoir la même réponse dans les trois conventions : CONVENTION les fait changer.
+CONVENTIONS = ("toutes différentes", "égales à droite", "égales à gauche")
+CONVENTION = {"c": CONVENTIONS[0]}
+
+
+def _hors(v, lo, hi):
+    """La clé v sort-elle de l'encadrement donné par ses ancêtres (lo : un ancêtre dont elle est à droite ; hi : à gauche) ?"""
+    c = CONVENTION["c"]
+    trop_bas = lo is not None and (v < lo if c == "égales à droite" else v <= lo)
+    trop_haut = hi is not None and (v > hi if c == "égales à gauche" else v >= hi)
+    return trop_bas or trop_haut
+
+
 def est_abr(t, lo=None, hi=None):
     if t is None:
         return True
-    if (lo is not None and t.v <= lo) or (hi is not None and t.v >= hi):
+    if _hors(t.v, lo, hi):
         return False
     return est_abr(t.g, lo, t.v) and est_abr(t.d, t.v, hi)
 
@@ -186,7 +211,7 @@ def mal_placees(t, lo=None, hi=None):
     """T428 : les clés qui ne respectent pas l'encadrement donné par TOUS leurs ancêtres (pas seulement le parent)."""
     if t is None:
         return []
-    faute = (lo is not None and t.v <= lo) or (hi is not None and t.v >= hi)
+    faute = _hors(t.v, lo, hi)
     return ([t.v] if faute else []) + mal_placees(t.g, lo, t.v) + mal_placees(t.d, t.v, hi)
 
 
@@ -204,7 +229,8 @@ def possibles(t, x="?", haut=100):
     """Les entiers de 1 à haut − 1 que peut valoir la clé x pour que t soit un ABR (clés toutes différentes) :
     calculés par essai de chaque valeur, pas par la règle."""
     cles = {n.v for n in t.noeuds() if n.v != x}
-    return [v for v in range(1, haut) if v not in cles and est_abr(remplace(t, x, v))]
+    distinctes = CONVENTION["c"] == CONVENTIONS[0]
+    return [v for v in range(1, haut) if (v not in cles or not distinctes) and est_abr(remplace(t, x, v))]
 
 
 def hauteurs_possibles(nmax=64):
@@ -263,14 +289,46 @@ ARBRE_BINAIRE = NOEUD.replace("class Noeud:", "class ArbreBinaire:")
 PRE_NOEUD = {"titre": "la classe Noeud", "code": NOEUD}
 PRE_AB = {"titre": "la classe ArbreBinaire", "code": ARBRE_BINAIRE}
 AUTRE_NOM = "ArbreBinaire est l'autre nom de la classe Noeud."
-# T428 (ex. 15) : la classe d'un sujet, avec d'autres noms d'attributs, et l'interface d'un sujet (des fonctions qui
-# cachent les attributs). Un même titre a toujours le même code dans la banque (le contrôle commun l'exige).
-PRE_SUJET = {"titre": "la classe Arbre d'un sujet",
-             "code": "\n".join(["class Arbre:", "    def __init__(self, e, fg=None, fd=None):", "        self.etiquette = e",
-                                "        self.fg = fg", "        self.fd = fd"])}
-PRE_INTERFACE = {"titre": "la classe Noeud et l'interface du sujet",
-                 "code": NOEUD + "\n" + "\n".join(["def racine(a):", "    return a.valeur", "def fils_gauche(a):",
-                                                    "    return a.gauche", "def fils_droit(a):", "    return a.droit"])}
+# T432 (Critique T430, I4, R-C23) : « l'écriture du sujet » est celle d'un sujet RÉEL, présent sur le site (ses TD type
+# bac), reprise à la lettre et nommée avec sa référence ; jamais une écriture inventée (T428 avait écrit une classe
+# Arbre(e, fg, fd) et des fonctions fils_gauche, fils_droit qu'aucun sujet du site n'emploie). Chaque sujet employé est
+# décrit dans SUJETS : la page du TD type bac qui en reprend l'énoncé, et les écritures qu'on en prend ; le contrôle
+# sujets_reels() relit ces pages à chaque passage. Deux exercices n'emploient pas la même interface (l'ex. 18 Costaud ne
+# redemande pas celle de l'ex. 15).
+TD_BAC = os.path.join(RACINE, "nsi-terminale", "fichiers")
+SUJETS = {
+    # bac 2022, Métropole, jour 2, exercice 1 (TD type bac des ABR, feuille 2) : la hauteur en nœuds, la classe Noeud(g, v, d)
+    "22-NSIJ2ME1": {"page": "td-bac-abr/feuille-2.html", "lieu": "bac 2022, Métropole",
+                    "ecritures": ["def __init__(self, g, v, d):", "On convient que la hauteur d’un arbre ne contenant qu’un "
+                                  "nœud vaut 1 et la hauteur de l’arbre vide vaut 0"],
+                    "fonctions": []},
+    # bac 2022, La Réunion et Mayotte, jour 2, exercice 4 (TD type bac des ABR, feuille 1) : billet, filsgauche, filsdroit
+    "22-NSIJ2LR1": {"page": "td-bac-abr/index.html", "lieu": "bac 2022, La Réunion et Mayotte",
+                    "ecritures": ["billet(a)", "filsgauche(a)", "filsdroit(a)"],
+                    "fonctions": ["billet", "filsgauche", "filsdroit"]},
+    # bac 2022, Métropole, jour 1, exercice 4 (TD type bac des arbres, feuille 1) : est_vide, valeur_racine, arbre_gauche…
+    "22-NSIJ1ME1": {"page": "td-bac-arbres/index.html", "lieu": "bac 2022, Métropole",
+                    "ecritures": ["est_vide(arbre)", "valeur_racine(arbre)", "arbre_gauche(arbre)", "arbre_droit(arbre)"],
+                    "fonctions": ["est_vide", "valeur_racine", "arbre_gauche", "arbre_droit"]},
+}
+# La classe du sujet 22-NSIJ2ME1, à la lettre (« def __init__(self, g, v, d): ») : la valeur est le DEUXIÈME paramètre.
+PRE_ME1 = {"titre": "la classe Noeud du sujet 22-NSIJ2ME1",
+           "code": "\n".join(["class Noeud:", "    def __init__(self, g, v, d):", "        self.gauche = g",
+                              "        self.valeur = v", "        self.droit = d"])}
+# Les fonctions du sujet 22-NSIJ2LR1 (« La fonction filsgauche(a) retourne le sous arbre gauche du nœud a et null si le
+# nœud a n'a pas de fils gauche… billet(a) retourne la première valeur du nœud a (c'est-à-dire le numéro du billet) ») :
+# ici, un nœud n'a qu'une valeur, le numéro du billet ; null s'écrit None.
+PRE_LR1 = {"titre": "la classe Noeud et l'interface du sujet",
+           "code": NOEUD + "\n" + "\n".join(["def billet(a):", "    return a.valeur", "def filsgauche(a):",
+                                              "    return a.gauche", "def filsdroit(a):", "    return a.droit"])}
+# Les fonctions du sujet 22-NSIJ1ME1, pour vérifier les paires du mémo de l'ex. 18 par exécution (pas un préambule affiché).
+ESSAI_NSIJ1ME1 = ("def est_vide(arbre):\n    return arbre is None\ndef valeur_racine(arbre):\n    return arbre.valeur\n"
+                  "def arbre_gauche(arbre):\n    return arbre.gauche\ndef arbre_droit(arbre):\n    return arbre.droit\n")
+
+
+def ref_sujet(ref):
+    """« le sujet 22-NSIJ2LR1 (bac 2022, La Réunion et Mayotte) »."""
+    return f"le sujet {ref} ({SUJETS[ref]['lieu']})"
 
 
 def code_de(pre):
@@ -291,10 +349,9 @@ SUITE_LISTE = ("\ndef _s(n):\n    return None if n is None else [n.{v}, _s(n.{g}
 
 
 def construit(code, t, var="a", pre=PRE_NOEUD):
-    """Le code construit-il bien l'arbre t dans la variable var ? (T428 : avec la classe Arbre d'un sujet, ses noms
-    d'attributs, etiquette, fg et fd.)"""
-    v, g, d = ("etiquette", "fg", "fd") if pre is not None and pre["titre"] == PRE_SUJET["titre"] else ("valeur", "gauche", "droit")
-    out, err = CE.executer_python(CE.programme(code_de(pre), code), SUITE_LISTE.format(var=var, v=v, g=g, d=d))
+    """Le code construit-il bien l'arbre t dans la variable var ? (La classe du sujet 22-NSIJ2ME1 a les mêmes noms
+    d'attributs que celle du cours : valeur, gauche, droit ; seul l'ordre des paramètres change.)"""
+    out, err = CE.executer_python(CE.programme(code_de(pre), code), SUITE_LISTE.format(var=var, v="valeur", g="gauche", d="droit"))
     if err:
         return exiger(False, f"le code ne s'exécute pas : {err}\n{code}")
     derniere = out.splitlines()[-1]
@@ -433,8 +490,47 @@ def appels_suivis(code, pre, expr):
     return [json.dumps(x) for x in json.loads(out.splitlines()[-1])] if err is None else []
 
 
+# T432 (Critique T430, I1, R-C22) : R-C12 vaut aussi pour une sortie dont la réponse est ce que renvoie une fonction
+# récursive : les appels que fait le programme entier (toutes ses lignes après les fonctions), relevés en l'exécutant.
+APPELS_PROGRAMME = """import sys as _sys, json as _j
+def _s(n):
+    if n is None:
+        return None
+    v = getattr(n, "valeur", getattr(n, "etiquette", None))
+    g = getattr(n, "gauche", getattr(n, "fg", getattr(n, "sag", None)))
+    return [v, _s(g), _s(getattr(n, "droit", getattr(n, "fd", getattr(n, "sad", None))))]
+_vus = []
+def _t(f, e, x):
+    if e == "call" and f.f_code.co_name in {noms!r}:
+        _vus.append([f.f_code.co_name, _s(f.f_locals.get("a"))])
+_sys.settrace(_t)
+"""
+
+
+def appels_programme(code, pre):
+    """Les appels des fonctions du programme pendant toute son exécution : [nom, sous-arbre en liste] (vide sans fonction)."""
+    import ast
+    noms = {n.name for n in ast.parse(code).body if isinstance(n, ast.FunctionDef)}
+    if not noms:
+        return []
+    prog = CE.programme(code_de(pre), APPELS_PROGRAMME.format(noms=noms) + code)
+    out, err = CE.executer_python(prog, "\n_sys.settrace(None)\nprint(_j.dumps(_vus))")
+    exiger(err is None, f"appels du programme : {err}")
+    return [json.dumps(x) for x in json.loads(out.splitlines()[-1])] if err is None else []
+
+
+# T432 (R-C22) : toute écriture d'un côté compte comme .gauche et .droit (attributs d'une autre classe, fonctions ou méthodes
+# d'un sujet) dans le barème de la sortie à choix (+ 6 s par côté de la dernière ligne).
+COTES = re.compile(r"\.(?:gauche|droit|fg|fd|sag|sad)\b|\b(?:filsgauche|filsdroit|fils_gauche|fils_droit|arbre_gauche|"
+                   r"arbre_droit)\(|\.(?:sg|sd)\(\)")
+
+
+VF_ABR = []  # T432 (R-C24) : les affirmations de l'ex. 12, recalculées dans les trois conventions des clés égales
+
+
 def vf(t, texte, test, attendu, explication, secrets=()):
     r = bool(test(t))
+    VF_ABR.append((t, texte, test))
     exiger(r == attendu, f"vrai ou faux « {texte} » : le calcul donne {r}, le texte prévoit {attendu}")
     return item({"texte": texte, "reponse": r, "explication": explication, "arbre": t.dessin()}, None, secrets)
 
@@ -488,7 +584,7 @@ def sortie(code, juste, fausses, aides, t=None, var="a", pre=PRE_NOEUD, consigne
         q = {"consigne": consigne, **q}
     if t is not None:
         q["arbre"] = t.dessin()
-    return item(q, pre)
+    return item(q, pre, appels=appels_programme(code, pre))
 
 
 def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pre=PRE_NOEUD, consigne=None, ou="", t=None):
@@ -507,7 +603,7 @@ def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pr
         q = {"consigne": consigne, **q}
     if t is not None:
         q["arbre"] = t.dessin()
-    return item(q, pre)
+    return item(q, pre, appels=appels_programme(code, pre))
 
 
 def variantes(l, prog=()):
@@ -735,11 +831,11 @@ def memo(consigne, paires, explication, pre=PRE_NOEUD, ou="", equivalentes=False
     exiger(len(set(textes)) == len(textes), f"{ou} : deux cartes pareilles")
     if equivalentes:
         codes = [p for p in paires if re.match(r"^\w+\(.*\)$", p[1])]
-        essai = ("def est_vide(a):\n    return a is None\n"
+        essai = (ESSAI_NSIJ1ME1 +
                  "a = Noeud(1, Noeud(2, Noeud(4), Noeud(5)), Noeud(3, Noeud(6), Noeud(7)))\n"
                  "g = [" + ", ".join(p[0] for p in codes) + "]\nd = [" + ", ".join(p[1] for p in codes) + "]\n"
                  "print([[x is y or (type(x) is bool and x == y) for y in d] for x in g])")
-        out, err = executer(essai, PRE_INTERFACE)
+        out, err = executer(essai, PRE_NOEUD)
         exiger(err is None, f"{ou} : {err}")
         if err is None:
             m = json.loads(out.lower())
@@ -776,12 +872,15 @@ def paniers(consigne, noms, cartes, aides, explication, reflexion=0):
 #  - suivre une fonction récursive (R-C12, Critique T422) : 3 s par appel à suivre pour trouver ce que renvoie
 #    l'expression demandée, un appel étant une fonction et le sous-arbre qu'elle reçoit (l'arbre vide compris) ;
 #    un appel déjà suivi dans le niveau (le même sous-arbre, même dans une autre question) n'est pas recompté.
-#    Compté pour « combien » quand la réponse est ce que renvoie une fonction du programme ; pas pour « erreur »,
+#    Compté pour « combien » quand la réponse est ce que renvoie une fonction du programme, et (T432, R-C22) pour
+#    toute sortie, à choix ou à taper, dont le programme appelle une fonction ; pas pour « erreur »,
 #    où l'on cherche la ligne fausse sans dérouler tous les appels ;
 #  - un arbre dessiné : 2 s par nœud la première fois, 0,5 s quand le même arbre revient ;
 #  - le geste et la réflexion, par type : vrai ou faux 6 s ; combien 1,5 s par nœud compté (6 sans arbre)
 #    + 0,6 s par appui ; panier 5 s par carte ; intrus 12 s + pourquoi 10 s ; sortie à choix 12 s
-#    (+ 6 s par .gauche ou .droit de la dernière ligne) ; sortie à taper 25 s ; compléter 12 s par trou ;
+#    (+ 6 s par .gauche ou .droit de la dernière ligne, et, T432, par toute autre écriture d'un côté : .fg, .sag,
+#    filsgauche(…), arbre_droit(…), .sg()… ; dans une sortie, une ligne reprise telle quelle, à la même place, de la
+#    question précédente compte 1 s, pas 4) ; sortie à taper 25 s ; compléter 12 s par trou ;
 #    erreur 15 s (la ligne) + 12 s (la correction) ; trace 8 s par case à remplir ;
 #  - une erreur sur trois questions, comptée 15 s ; 8 s pour l'objectif et l'écran ;
 #  - T428 : quand une carte de paniers demande un calcul (ex. 13 : la taille la plus grande d'une hauteur), le temps de
@@ -810,7 +909,15 @@ def secondes(typ, items, appels=None):
             vu = json.dumps(q["arbre"])
         code = q.get("code") or q.get("lignes")
         if code:
-            t += (1 if code == deja else 4) * len(code.split("\n") if isinstance(code, str) else code)
+            # T432 : dans une sortie, une ligne reprise telle quelle, à la même place, de la question précédente est relue
+            # (1 s), pas lue (4 s) : le travail de suivre la fonction est compté à part (R-C12, R-C22). Pas en « erreur »,
+            # où relire chaque ligne est le travail demandé. Les durées des ex. 1 à 10 n'en changent pas (essayé).
+            lignes = code.split("\n") if isinstance(code, str) else list(code)
+            avant = (deja.split("\n") if isinstance(deja, str) else list(deja)) if deja else []
+            if typ == "sortie":
+                t += sum(1 if k < len(avant) and avant[k] == l else 4 for k, l in enumerate(lignes))
+            else:
+                t += (1 if code == deja else 4) * len(lignes)
         deja = code
         if typ == "vraifaux":
             t += 6
@@ -822,7 +929,7 @@ def secondes(typ, items, appels=None):
             t += 22 + sum(mots(o) for o in q["pourquoi"]["options"]) / 2.5 + sum(mots(x) for x in q["elements"]) / 2.5
         elif typ == "sortie":
             if "options" in q:
-                t += 12 + 6 * len(re.findall(r"\.(gauche|droit)", q["code"].split("\n")[-1]))
+                t += 12 + 6 * len(COTES.findall(q["code"].split("\n")[-1]))
             else:
                 t += 25
         elif typ == "completer":
@@ -1702,35 +1809,45 @@ def ex11():
     # (cas de base, deux appels, une ligne qui combine) avec d'autres combinaisons. 10 lignes au plus, 28 caractères :
     # d'où « v = a.valeur » (la ligne « return max(a.valeur, g, d) » en aurait 30).
     # Les arbres : la valeur cherchée est dans le sous-arbre que l'erreur typique oublie (C23).
+    # T432 (Critique T430) :
+    #  - I2, R-C21 : deux pièces d'un trou ne font jamais la même chose (au Facile, « a » et « None » renvoyaient tous deux
+    #    None) et la bonne n'est pas la seule de sa sorte (0 était le seul nombre) : « 20 », le cas de base du minimum
+    #    (l'erreur : confondre ce que renvoie l'arbre vide pour max et pour min), et « a.valeur » (une vraie erreur de cas
+    #    de base, AttributeError) ;
+    #  - I6 : « positives » se lit « 0 compris » en mathématiques, alors que le code teste v > 0 : « plus grandes que 0 ».
+    #    Au Moyen, des températures et le gel (au-dessus de 0 : pas de gel), un exemple d'ailleurs, qui donne son sens au
+    #    « > 0 » ;
+    #  - D8 : au Costaud, un coup de pouce par trou (le troisième portait sur aucun).
     tf = arbre("f11", T(6, T(3, None, T(9)), T(4)))
     mx = max(n.v for n in tf.noeuds())
-    exiger(mx == tf.g.d.v, "ex11 F : le maximum doit être dans le sous-arbre gauche")
-    F = [completer(f"La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont positives). "
-                   f"Afficher celle de l'arbre dessiné : {mx}.",
+    exiger(mx == tf.g.d.v and min(n.v for n in tf.noeuds()) > 0, "ex11 F : le maximum doit être dans le sous-arbre gauche")
+    F = [completer(f"La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont plus "
+                   f"grandes que 0). Afficher celle de l'arbre dessiné : {mx}.",
                    ["def maxi(a):", "    if a is None:", "        return {0}", "    v = a.valeur", "    g = maxi(a.gauche)",
                     "    d = maxi(a.droit)", "    return max(v, {1})", "b = Noeud(3, None, Noeud(9))", "a = Noeud(6, b, Noeud(4))",
                     "print(maxi(a))"],
-                   [("0", ["a", "None"]), ("g, d", ["d", "g + d"])],
-                   "L'arbre vide renvoie 0, plus petit que toute valeur positive : max ne le garde jamais à la place d'une vraie "
-                   "valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : la plus grande "
-                   "peut être n'importe où, ici sous le nœud 3.",
+                   [("0", ["20", "a.valeur"]), ("g, d", ["d", "g + d"])],
+                   "L'arbre vide renvoie 0, plus petit que toutes les valeurs de l'arbre : max ne le garde jamais à la place "
+                   "d'une vraie valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : "
+                   "la plus grande peut être n'importe où, ici sous le nœud 3.",
                    ["Que doit renvoyer l'arbre vide pour que max ne le choisisse jamais à la place d'une vraie valeur ?",
                     "Où est la plus grande valeur du dessin ? La dernière ligne regarde-t-elle ce côté ?"],
                    t=tf, ou="ex11 F")]
-    # Moyen : un « et » de trois conditions ; la valeur négative est dans le sous-arbre droit, que les deux erreurs
+    # Moyen : un « et » de trois conditions ; la température sous 0 est dans le sous-arbre droit, que les deux erreurs
     # proposées oublient (l'appel sur a.gauche, le « and » sans d). Le cas de base (True) est donné, et expliqué.
     tm = arbre("m11", T(5, T(2), T(8, T(-3))))
-    M = [completer("La fonction positifs doit renvoyer True si toutes les valeurs d'un arbre sont positives, et False sinon. "
-                   "Afficher le résultat pour l'arbre dessiné : False.",
-                   ["def positifs(a):", "    if a is None:", "        return True", "    v = a.valeur", "    g = positifs(a.gauche)",
-                    "    d = positifs({0})", "    return {1}", "c = Noeud(8, Noeud(-3))", "a = Noeud(5, Noeud(2), c)",
-                    "print(positifs(a))"],
+    exiger(min(n.v for n in tm.noeuds()) == tm.d.g.v < 0, "ex11 M : la seule valeur sous 0 est à droite")
+    M = [completer("Des températures (en °C) sont rangées dans un arbre. La fonction sans_gel doit renvoyer True si toutes "
+                   "sont plus grandes que 0, et False sinon. Afficher le résultat pour l'arbre dessiné : False.",
+                   ["def sans_gel(a):", "    if a is None:", "        return True", "    v = a.valeur", "    g = sans_gel(a.gauche)",
+                    "    d = sans_gel({0})", "    return {1}", "c = Noeud(8, Noeud(-3))", "a = Noeud(5, Noeud(2), c)",
+                    "print(sans_gel(a))"],
                    [("a.droit", ["a.gauche", "a"]), ("v > 0 and g and d", ["v > 0 or g or d", "v > 0 and g"])],
-                   f"L'arbre est positif s'il l'est partout : la valeur du nœud, tout le sous-arbre gauche et tout le sous-arbre droit. "
+                   f"Pas de gel : chaque température est plus grande que 0, celle du nœud et celles de ses deux sous-arbres. "
                    f"D'où and, et un appel sur chaque sous-arbre : ici, {nb(-3)} est sous le nœud 8, à droite de la racine. "
-                   f"L'arbre vide ne contient aucune valeur négative : il renvoie True.",
-                   [f"Où est la valeur négative du dessin ? L'appel de la ligne {num(PRE_NOEUD, 5)} descend-il de ce côté ?",
-                    "Pour que tout l'arbre soit positif, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"],
+                   f"L'arbre vide n'a aucune température à 0 ou en dessous : il renvoie True.",
+                   [f"Où est la température sous 0 du dessin ? L'appel de la ligne {num(PRE_NOEUD, 5)} descend-il de ce côté ?",
+                    "Pour qu'il n'y ait aucun gel, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"],
                    t=tm, ou="ex11 M")]
     # Costaud : le cas de base n'est plus 0. Des notes sur 20 : l'arbre vide renvoie 20, qui ne gagne jamais contre une
     # vraie note plus petite. La plus petite note est dans le sous-arbre droit, sous un nœud qui n'a qu'un enfant.
@@ -1746,8 +1863,10 @@ def ex11():
                    "Une note ne dépasse jamais 20 : l'arbre vide renvoie 20, que min ne garde jamais à la place d'une note plus "
                    "petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min "
                    "compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
+                   # D8 : trois trous, deux coups de pouce au plus (le schéma) ; le second porte sur les trous 2 et 3
                    ["Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
-                    f"À la ligne {num(PRE_NOEUD, 4)}, l'appel doit recevoir un arbre plus petit que a : lequel ?"],
+                    f"Quel arbre l'appel de la ligne {num(PRE_NOEUD, 4)} reçoit-il : est-il plus petit que a ? "
+                    "Et la dernière ligne, quelles notes compare-t-elle : où est la plus petite note du dessin ?"],
                    t=tc, ou="ex11 C")]
     return exercice(11, "completer", "La fonction récursive à compléter",
                     "Compléter une fonction récursive sur un arbre : ce que renvoie l'arbre vide, les appels, ce qu'on en fait.",
@@ -1759,6 +1878,7 @@ def ex12():
     # le TD le fait cocher sur trois arbres de même forme). L'erreur visée : comparer une clé à son parent seulement
     # (TD : « Il faut comparer chaque clé à tous ses ancêtres »). Chaque affirmation a son arbre ; tout est calculé :
     # est_abr (bornes de tous les ancêtres), mal_placees, localement_ordonne, possibles (chaque valeur essayée).
+    VF_ABR.clear()
     ABR = "Cet arbre est un arbre binaire de recherche (ABR)."
     def exp_abr(t):
         return f"Pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, celles de son sous-arbre droit plus grandes. Son parcours infixe, {suite(infixe(t))}, est croissant."
@@ -1811,17 +1931,33 @@ def ex12():
            "La clé « ? » est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient."),
         vf(cb, PEUT.format(9), lambda t: 9 in possibles(t), False,
            "La clé « ? » est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas."),
-        vf(cc, "Pour que cet arbre soit un ABR, la clé « ? » doit être plus grande que 40.", lambda t: all(v > 40 for v in possibles(t)), True,
-           "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent."),
+        # T432 (I5, R-C24) : « doit être plus grande que 40 » dépendait de la place des clés égales (vrai si elles sont
+        # toutes différentes, faux si les égales vont à droite, comme dans le sujet du TD type bac) : une valeur hors de
+        # l'encadrement, fausse dans les trois conventions.
+        vf(cc, PEUT.format(38), lambda t: 38 in possibles(t), False,
+           "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40. 38 ne convient pas."),
+        # T432 (D9) : l'explication la plus longue de la banque (36 mots), coupée en deux phrases
         vf(cd, "Aucune valeur de la clé « ? » ne fait de cet arbre un ABR.", lambda t: possibles(t) == [], True,
-           "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? »."),
+           "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30. Il est plus grand qu'eux : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? »."),
         vf(ce, PEUT.format(26), lambda t: 26 in possibles(t), False,
            "La clé « ? » est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41."),
         vf(cf, "Pour que cet arbre soit un ABR, la clé « ? » doit être plus petite que la racine 14.", lambda t: all(v < 14 for v in possibles(t)), False,
            "La clé « ? » est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22."),
     ]
+    # T432 (R-C24) : chaque affirmation a la même réponse quelle que soit la place des clés égales (toutes différentes,
+    # égales à droite comme dans le sujet du TD type bac, égales à gauche) : recalculée dans les trois conventions.
+    for t, texte, test in VF_ABR:
+        reponses = set()
+        for c in CONVENTIONS:
+            CONVENTION["c"] = c
+            reponses.add(bool(test(t)))
+        CONVENTION["c"] = CONVENTIONS[0]
+        exiger(len(reponses) == 1, f"ex12 : « {texte} » dépend de la place des clés égales (R-C24)")
+    VF_ABR.clear()
+    # L'objectif dit la convention du cours, que suivent les explications (« plus grande que 40 »).
     return exercice(12, "vraifaux", "Est-ce un ABR ?",
-                    "Dire si un arbre binaire est un arbre binaire de recherche, en comparant chaque clé à tous ses ancêtres.",
+                    "Dire si un arbre binaire est un arbre binaire de recherche (clés toutes différentes), en comparant chaque "
+                    "clé à tous ses ancêtres.",
                     ["donnees.arbre.abr"], [F, M, C])
 
 
@@ -1839,13 +1975,15 @@ def ex13():
     def c(texte, juste, retour):
         return carte(texte, 0 if juste else 1, retour)
     noms = ["Possible", "Impossible"]
-    consigne = ("Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? "
+    # T432 (R-C27 : D5 de T405, « Peut-on dessiner… » devient « Peux-tu dessiner… », revenu ici)
+    consigne = ("Peux-tu dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? "
                 "La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.")
     F = [paniers(consigne, noms, [
         c("5 nœuds, hauteur 4", possible(5, 4), "Placés les uns sous les autres, 5 nœuds sont reliés par combien d'arêtes ?"),
         c("5 nœuds, hauteur 5", possible(5, 5), "Un chemin de 5 arêtes passe par combien de nœuds ?"),
         c("2 nœuds, hauteur 1", possible(2, 1), "Une racine et un enfant : combien d'arêtes entre eux ?"),
-        c("1 nœud, hauteur 1", possible(1, 1), "Un nœud seul a-t-il une arête sous lui ?"),
+        # T432 (D6) : « 1 nœud, hauteur 1 » avait sa réponse dans la consigne (« un nœud seul a une hauteur 0 »)
+        c("3 nœuds, hauteur 3", possible(3, 3), "Une hauteur 3 demande un chemin de 3 arêtes : combien de nœuds au moins ?"),
         c("6 nœuds, hauteur 0", possible(6, 0), "Avec une hauteur 0, combien de nœuds l'arbre peut-il avoir ?"),
         c("4 nœuds, hauteur 2", possible(4, 2), "Peux-tu ranger 4 nœuds aux profondeurs 0, 1 et 2, sans aller plus bas ?")],
         ["Dessine au brouillon l'arbre le plus haut possible : une seule branche. Combien d'arêtes a-t-il ?"],
@@ -1867,7 +2005,7 @@ def ex13():
         return any(h + 1 <= k for h in HAUTEURS[n])
     def peut(n, k):
         return any(h + 1 >= k for h in HAUTEURS[n])
-    consigne_c = ("Peut-on construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus "
+    consigne_c = ("Peux-tu construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus "
                   "hauteur + 1 comparaisons.")
     C = [paniers(consigne_c, noms, [
         c("Un ABR de 20 clés, où toute recherche fait au plus 4 comparaisons", toute(20, 4),
@@ -1878,13 +2016,19 @@ def ex13():
           "Insérées dans l'ordre croissant, 20 clés donnent quelle hauteur ?"),
         c("Un ABR de 20 clés, où chercher une clé peut demander 21 comparaisons", peut(20, 21),
           "Une recherche compare des clés de l'arbre : combien de clés au plus sur un seul chemin ?"),
-        c("Un arbre de hauteur 3, avec 3 nœuds", possible(3, 3), "Un chemin de 3 arêtes passe par combien de nœuds ?"),
-        c("Un arbre de hauteur 5, avec 40 nœuds", possible(40, 5), "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?"),
-        c("Un arbre de hauteur 2, avec 9 nœuds", possible(9, 2), "Aux profondeurs 0, 1 et 2, combien de nœuds tiennent au plus ?"),
-        c("Un arbre de hauteur 6, avec 7 nœuds", possible(7, 6), "7 nœuds les uns sous les autres : quelle hauteur ?")],
+        # T432 (D5, règle de T424 § 6.9) : chaque carte du Costaud demande le raisonnement du niveau, en deux étapes. Les
+        # cartes « hauteur 3, avec 3 nœuds », « hauteur 6, avec 7 nœuds » (le Facile) et « hauteur 2, avec 9 nœuds » (le
+        # Moyen) sont remplacées : deux ABR près de la borne (7 clés tiennent en hauteur 2, pas 8), et la hauteur 5 de
+        # part et d'autre de sa borne (63 nœuds au plus).
+        c("Un ABR de 7 clés, où toute recherche fait au plus 3 comparaisons", toute(7, 3),
+          "Avec au plus 3 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"),
+        c("Un ABR de 8 clés, où toute recherche fait au plus 3 comparaisons", toute(8, 3),
+          "Avec au plus 3 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"),
+        c("Un arbre de hauteur 5, avec 40 nœuds", possible(40, 5), "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ? Et au moins ?"),
+        c("Un arbre de hauteur 5, avec 64 nœuds", possible(64, 5), "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?")],
         ["Pour chaque carte, cherche l'arbre le plus bas et le plus haut de cette taille. La valeur demandée est-elle entre les deux ?"],
         "Un arbre de hauteur h a entre h + 1 nœuds (une seule branche) et 1 + 2 + 4 + … nœuds jusqu'à la profondeur h "
-        "(chaque niveau rempli). Une recherche dans un ABR suit un seul chemin : au plus hauteur + 1 comparaisons.", reflexion=10)]
+        "(chaque niveau rempli). Une recherche dans un ABR suit un seul chemin : au plus hauteur + 1 comparaisons.", reflexion=12)]
     return exercice(13, "paniers", "Taille et hauteur possibles",
                     "Encadrer la hauteur d'un arbre binaire de taille donnée, et sa taille pour une hauteur donnée.",
                     ["donnees.arbre", "donnees.arbre.abr"], [F, M, C])
@@ -1948,88 +2092,108 @@ def h_noeuds(t):
 
 
 def ex15():
-    # La convention d'un sujet (décision du 15/12) : la hauteur comptée en nœuds, et d'autres noms (une classe aux
-    # attributs etiquette, fg, fd ; une interface racine, fils_gauche, fils_droit). La convention est celle du sujet
-    # 22-NSIJ2ME1 (bac 2022, Métropole, jour 2), dite plus court (la consigne d'une sortie a 120 caractères au plus).
-    # Le TD fait compter la hauteur « en nœuds » à la main ; ici, on lit le code du sujet, et chaque arbre a un
-    # plus long chemin d'un seul côté (C23) : les distracteurs viennent de la convention du cours (arêtes) et de la taille.
-    SUJET = "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0."
+    # Ce qu'un sujet de bac change (décision du 15/12 : « la convention du sujet »), toujours pris dans un sujet réel du
+    # site (R-C23, Critique T430, I4), nommé avec sa référence dans le retour juste ou l'explication :
+    #  - la hauteur comptée en nœuds (22-NSIJ2ME1 : « On convient que la hauteur d'un arbre ne contenant qu'un nœud vaut 1
+    #    et la hauteur de l'arbre vide vaut 0 »), dite comme le TD des arbres la dit (« Un sujet dit : « un arbre réduit à un
+    #    nœud a une hauteur 1, l'arbre vide 0 » ») : F1, M2, C1 ;
+    #  - l'ordre des paramètres de la classe du même sujet, Noeud(g, v, d), écrit dans la consigne (D2 : le TD apprend à ne
+    #    pas le supposer) : F2, et C2 avec sa convention de hauteur, lue dans le code ;
+    #  - des fonctions à la place des attributs, celles du sujet 22-NSIJ2LR1 (La Réunion et Mayotte, le TD type bac des
+    #    ABR) : billet, filsgauche, filsdroit (M1). L'ex. 18 prend celles d'un autre sujet.
+    # T432 : « Dans ce sujet » sans sujet à l'écran (D1) devient « Un sujet dit » ; le Facile est allégé (I1 : 4 nœuds en F1,
+    # durée recalculée avec les appels de hauteur et toute écriture d'un côté) ; les écritures justes autrement ont leur
+    # clé (I3, D11, R-C26). Chaque arbre a son plus long chemin d'un seul côté (C23) : les distracteurs viennent de la
+    # convention du cours (arêtes) et de la taille.
+    SUJET = "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 »."
+    CLASSE = "Un sujet écrit la classe Noeud(g, v, d) : la valeur est au milieu."
+    ME1, LR1 = ref_sujet("22-NSIJ2ME1"), ref_sujet("22-NSIJ2LR1")
     fonc = "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)"
     l0 = num(PRE_NOEUD, 2)
-    t1 = arbre("f15a", T(6, T(4, T(9, T(3))), T(2)))
-    exiger((h_noeuds(t1), hauteur(t1), taille(t1)) == (4, 3, 5), "ex15 F1 : mesures")
-    t2 = arbre("f15b", T(5, T(8, None, T(1)), T(3)))
+    t1 = arbre("f15a", T(6, T(5), T(7, None, T(9))))
+    exiger((h_noeuds(t1), hauteur(t1), taille(t1), h_noeuds(t1.d), hauteur(t1.d)) == (3, 2, 4, 2, 1), "ex15 F : mesures")
+    code_f = fonc + "\nb = Noeud(7, None, Noeud(9))\na = Noeud(6, Noeud(5), b)\nprint(hauteur(a))"
+    # Au Facile, la convention seule : la seconde question reprend le même programme et le même arbre (relus, pas lus) et
+    # mesure un sous-arbre, dont la racine 4 est aussi un distracteur (la valeur du nœud au lieu de sa hauteur).
     F = [
-        sortie(fonc + "\nc = Noeud(9, Noeud(3))\nb = Noeud(4, c)\na = Noeud(6, b, Noeud(2))\nprint(hauteur(a))",
-               ("4", f"Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, {et(chemin_long(t1))}."),
-               [("3", f"3, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ? Et donc une feuille ?"),
-                ("5", "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?"),
-                ("2", "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine.")],
+        sortie(code_f,
+               # le retour juste ne cite pas le chemin (6, 4 et 9) : il donnerait la réponse de la question suivante (R-C1)
+               ("3", "Une feuille renvoie 1 + max(0, 0) = 1, et chaque nœud ajoute 1 en remontant : on compte les nœuds du "
+                     f"plus long chemin depuis la racine. C'est la convention du {ME1[3:]}."),
+               # R28 : « 2 » vient des arêtes (le cours), ou du chemin le plus court (6 et 5) : une question
+               [("2", f"As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne {l0} ? Et quel chemin la hauteur suit-elle ?"),
+                ("4", "4 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?"),
+                ("1", "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine.")],
                ["Que renvoie hauteur sur une feuille, avec ce cas de base ?"], t=t1, consigne=SUJET + " Qu'affiche ce programme ?",
                ou="ex15 F1"),
-        sortie("b = Arbre(8, None, Arbre(1))\na = Arbre(5, b, Arbre(3))\nprint(a.fg.fd.etiquette)",
-               ("1", "a.fg est le nœud 8 ; son fils droit, fd, est le nœud 1 ; on lit son etiquette."),
-               [("8", "8 est a.fg. Il reste .fd à suivre : quel est le fils droit de 8 ?"),
-                ("3", "3 est a.fd, le fils droit de la racine. Par quel côté le programme part-il de a ?"),
-                ("None", f"8 a-t-il un fils droit ? Regarde la ligne {num(PRE_SUJET, 0)}.")],
-               ["fg veut dire fils gauche, fd fils droit : par quel côté part-on de a, puis du nœud suivant ?"], t=t2,
-               pre=PRE_SUJET, consigne="Dans la classe de ce sujet, etiquette est la valeur ; fg et fd, les fils gauche et droit. "
-               "Qu'affiche ce programme ?", ou="ex15 F2"),
+        sortie(code_f.replace("print(hauteur(a))", "print(hauteur(b))"),
+               ("2", f"b est le nœud 7 : son plus long chemin, {et(chemin_long(t1.d))}, a 2 nœuds."),
+               [("1", f"As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
+                ("3", "3 est la hauteur de tout l'arbre. Depuis quel nœud la dernière ligne compte-t-elle ?"),
+                ("7", "7 est la valeur du nœud b. Que renvoie hauteur : une valeur de l'arbre, ou une hauteur ?")],
+               ["b est le nœud 7 : quel est le plus long chemin qui part de lui ?"], t=t1, consigne=SUJET + " Qu'affiche ce programme ?",
+               ou="ex15 F2"),
     ]
-    t3 = arbre("m15a", T(5, T(1), T(8, T(7))))
-    t4 = arbre("m15b", T(10, T(5, T(3)), T(14, T(12, T(11)), T(18))))
-    exiger((h_noeuds(t4.d), hauteur(t4.d), h_noeuds(t4), taille(t4.d), taille(t4)) == (3, 2, 4, 4, 7), "ex15 M2 : mesures")
+    t2 = arbre("m15b", T(5, T(8, None, T(1)), T(3)))
+    t3 = arbre("m15a", T(40, T(25), T(61, T(52), T(70, None, T(83)))))
     M = [
-        sortie("c = Noeud(8, Noeud(7))\na = Noeud(5, Noeud(1), c)\nx = fils_droit(a)\ny = fils_gauche(x)\nprint(racine(y))",
-               ("7", "x est le fils droit de 5, le nœud 8 ; y est son fils gauche, 7 ; racine(y) donne sa valeur."),
-               [("8", "8 est racine(x) : y descend encore d'un côté. Lequel ?"),
-                ("1", "1 est le fils gauche de la racine. x part-il de ce côté ?"),
-                ("5", "5 est racine(a). Quels nœuds x et y désignent-ils ?")],
-               ["fils_droit(a) donne a.droit, et racine(a) donne a.valeur : que désignent x, puis y ?"], t=t3, pre=PRE_INTERFACE,
-               consigne="Ici, racine(a) donne la valeur de a ; fils_gauche(a) et fils_droit(a), ses sous-arbres. "
+        sortie("n = Noeud(83)\ne = Noeud(70, None, n)\nc = Noeud(61, Noeud(52), e)\na = Noeud(40, Noeud(25), c)"
+               "\nx = filsdroit(a)\ny = filsgauche(x)\nprint(billet(y))",
+               ("52", f"x est le fils droit de 40, le nœud 61 ; y est son fils gauche, 52 ; billet(y) donne sa valeur. "
+                      f"Ce sont les fonctions du {LR1[3:]}."),
+               [("61", "61 est billet(x) : y descend encore d'un côté. Lequel ?"),
+                ("25", "25 est le fils gauche de la racine. x part-il de ce côté ?"),
+                ("70", f"70 est un fils de 61. Relis la ligne {num(PRE_LR1, 5)} : quelle fonction donne y ?")],
+               ["filsdroit(a) donne a.droit, et billet(a) donne a.valeur : que désignent x, puis y ?"], t=t3, pre=PRE_LR1,
+               consigne="Un sujet écrit billet(a) pour la valeur de a, filsgauche(a) et filsdroit(a) pour ses fils. "
                "Qu'affiche ce programme ?", ou="ex15 M1"),
-        sortie(fonc + "\np = Noeud(12, Noeud(11))\nq = Noeud(14, p, Noeud(18))\nb = Noeud(5, Noeud(3))\na = Noeud(10, b, q)"
-               "\nprint(hauteur(a.droit))",
-               ("3", f"a.droit est le nœud 14 : le plus long chemin depuis lui, {et(chemin_long(t4.d))}, a 3 nœuds."),
-               [("2", f"2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
-                ("4", "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 14 ? Que mesure hauteur, depuis quel nœud ?"),
-                ("7", "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?")],
-               ["a.droit est le nœud 14 : quel est le plus long chemin qui part de lui ?"], t=t4, consigne=SUJET + " Qu'affiche ce programme ?",
-               ou="ex15 M2"),
+        sortie("f = Noeud(None, 1, None)\nb = Noeud(None, 8, f)\nc = Noeud(None, 3, None)\na = Noeud(b, 5, c)"
+               "\nprint(a.gauche.droit.valeur)",
+               ("1", f"Noeud(g, v, d) : le premier paramètre est le sous-arbre gauche. a.gauche est le nœud 8 ; son fils droit "
+                     f"est 1. C'est la classe du {ME1[3:]}."),
+               [("8", "8 est a.gauche. Il reste .droit à suivre : quel est le fils droit de 8 ?"),
+                ("3", "3 est a.droit, le fils droit de la racine. Par quel côté le programme part-il de a ?"),
+                ("5", "5 est la valeur de a. Dans Noeud(b, 5, c), quel paramètre est le sous-arbre gauche ?")],
+               ["Dans Noeud(g, v, d), lequel des trois paramètres est la valeur ? Lesquels sont les sous-arbres ?"], t=t2,
+               pre=PRE_ME1, consigne=CLASSE + " Qu'affiche ce programme ?", ou="ex15 M2"),
     ]
-    t5 = arbre("c15a", T(9, T(3, T(6, T(7)), T(1)), T(12)))
+    t5 = arbre("c15a", T(9, T(5, T(6, T(7)), T(1)), T(12)))
     r5 = f"{h_noeuds(t5)} {h_noeuds(t5.g)}"
     exiger(r5 == "4 3" and (hauteur(t5), hauteur(t5.g), taille(t5), taille(t5.g)) == (3, 2, 6, 4), "ex15 C1 : mesures")
-    t6 = arbre("c15b", T(7, T(1), T(5, T(2), T(4, None, T(9)))))
+    t6 = arbre("c15b", T(7, None, T(5, T(2), T(6, None, T(9)))))
     exiger((h_noeuds(t6.d), hauteur(t6.d), h_noeuds(t6), taille(t6.d)) == (3, 2, 4, 4), "ex15 C2 : mesures")
-    fonc_s = fonc.replace("a.gauche", "a.fg").replace("a.droit", "a.fd")
+    LETTRES_OK = "Le nombre est le bon. Mais print écrit-il un nombre en chiffres, ou en lettres ?"
     C = [
-        sortie_tapee(fonc + "\nx = Noeud(6, Noeud(7))\nb = Noeud(3, x, Noeud(1))\na = Noeud(9, b, Noeud(12))"
+        sortie_tapee(fonc + "\nx = Noeud(6, Noeud(7))\nb = Noeud(5, x, Noeud(1))\na = Noeud(9, b, Noeud(12))"
                      "\nh = hauteur(a.gauche)\nprint(hauteur(a), h)", r5,
                      f"Avec ce cas de base, une feuille renvoie 1 : on compte les nœuds. Le plus long chemin est {et(chemin_long(t5))} ; "
-                     f"depuis a.gauche, c'est {et(chemin_long(t5.g))}.",
+                     f"depuis a.gauche, c'est {et(chemin_long(t5.g))}. C'est la convention du {ME1[3:]}.",
                      ["Que renvoie hauteur sur une feuille, avec ce cas de base ?"],
                      "Calcule d'abord ce que renvoie une feuille, puis remonte. Écris les deux nombres comme print les écrit : séparés par une espace.",
-                     {"3 2": f"Ce sont les hauteurs du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ?",
+                     {"3 2": f"As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne {l0} ?",
                       "6 4": "As-tu compté tous les nœuds ? La hauteur ne suit qu'un seul chemin, le plus long.",
                       "4, 3": f"{BONNES_VALEURS} print sépare-t-il deux nombres par une virgule, ou par une espace ?",
                       "4 et 3": f"{BONNES_VALEURS} print écrit-il le mot « et » entre elles ?",
+                      "(4, 3)": f"{BONNES_VALEURS} print écrit-il des parenthèses autour ?",
                       "3 4": "Quel nombre la dernière ligne écrit-elle en premier : hauteur(a), ou h ?"},
                      consigne=SUJET + " Qu'affiche ce programme ?", ou="ex15 C1", t=t5),
-        sortie_tapee(fonc_s + '\nx = Arbre(4, None, Arbre(9))\ny = Arbre(5, Arbre(2), x)\na = Arbre(7, Arbre(1), y)'
-                     "\nprint(hauteur(a.fd))", "3",
-                     f"a.fd est le nœud 5. Avec ce cas de base, on compte les nœuds du plus long chemin depuis lui : {et(chemin_long(t6.d))}.",
-                     ["fd veut dire fils droit : depuis quel nœud compte-t-on ? Que renvoie une feuille ?"],
-                     "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
-                     {"2": f"2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {num(PRE_SUJET, 2)} ?",
+        sortie_tapee(fonc + "\nf = Noeud(None, 9, None)\nx = Noeud(None, 6, f)\nc = Noeud(None, 2, None)\ny = Noeud(c, 5, x)"
+                     "\na = Noeud(None, 7, y)\nprint(hauteur(a.droit))", "3",
+                     f"Avec Noeud(g, v, d), a.droit est le nœud 5. Le cas de base renvoie 0 : on compte les nœuds du plus long "
+                     f"chemin qui part de 5 : {et(chemin_long(t6.d))}. C'est la classe et la convention du {ME1[3:]}.",
+                     ["Dans Noeud(g, v, d), où est le sous-arbre droit ? Depuis quel nœud compte-t-on ? Que renvoie une feuille ?"],
+                     "Repère d'abord a.droit sur le dessin, puis lis le cas de base : que renvoie une feuille ?",
+                     {"2": f"As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne {l0} ? Et quel chemin la hauteur suit-elle ?",
                       "4": "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 5 ? Que mesure hauteur, depuis quel nœud ?",
-                      "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
-                      "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"},
-                     pre=PRE_SUJET, consigne="Classe Arbre du sujet : fg et fd sont les fils. Hauteur en nœuds : un nœud seul "
-                     "vaut 1. Qu'affiche ce programme ?", ou="ex15 C2", t=t6),
+                      "trois": LETTRES_OK,
+                      "3 noeuds": "Le nombre est le bon. Mais print écrit-il aussi le mot « nœuds » ?",
+                      "3 nœuds": "Le nombre est le bon. Mais print écrit-il aussi le mot « nœuds » ?",
+                      "hauteur 3": "Le nombre est le bon. Mais print écrit-il aussi le mot « hauteur » ?"},
+                     pre=PRE_ME1, consigne=CLASSE + " Qu'affiche ce programme ?", ou="ex15 C2", t=t6),
     ]
-    return exercice(15, "sortie", "La convention du sujet",
-                    "Lire la convention d'un sujet : hauteur comptée en nœuds, autres noms pour la classe et ses attributs.",
+    return exercice(15, "sortie", "Lire ce que change un sujet",
+                    "Lire ce qu'un sujet de bac change : la hauteur en nœuds, l'ordre des paramètres de la classe, des "
+                    "fonctions à la place des attributs.",
                     ["donnees.arbre", "prog.poo.attribut", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
 
 
@@ -2083,9 +2247,10 @@ def ex16():
                    ("Noeud(4, Noeud(2, Noeud(9)))", "9 seulement"),
                    ("Noeud(9, None,\n      Noeud(2, Noeud(4),\n            Noeud(5)))", "4 et 5")],
                   ["L'arbre en Python", "Ses feuilles"],
-                  "Une feuille s'écrit Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9.",
+                  "Une feuille peut s'écrire Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9.",
                   lambda t: et(feuilles(t)) if len(feuilles(t)) > 1 else f"{feuilles(t)[0]} seulement", ou="ex16 C")]
-    return exercice(16, "associer", "Du Python au dessin",
+    # T432 (D3, déjà D4 de T405) : « Du Python au dessin » promettait un dessin, et il n'y en a aucun (à droite, des mots).
+    return exercice(16, "associer", "Lire un arbre écrit en Python",
                     "Lire un arbre écrit avec Noeud : la racine, les côtés, le chemin vers un nœud, les feuilles.",
                     ["donnees.arbre", "prog.poo"], [F, M, C], pre=PRE_NOEUD)
 
@@ -2118,17 +2283,21 @@ def ex17():
          erreur("Ajouter 25 dans l'arbre, pour obtenir l'arbre dessiné, puis afficher 13, puis 25.",
                 ["x = Noeud(13, Noeud(11))", "a = Noeud(20, x)", "a.gauche = Noeud(25)", "print(a.gauche.valeur)",
                  "print(a.droit.valeur)"], 2,
-                "a.droit = Noeud(25)", ["x.droit = Noeud(25)", "a.gauche.droit = Noeud(25)"],
+                # T432 (I2, R-C21) : « a.gauche.droit = … » était la même affectation que « x.droit = … » (x est a.gauche)
+                "a.droit = Noeud(25)", ["x.droit = Noeud(25)", "a.droit = 25"],
                 "a.gauche = Noeud(25) remplaçait 13, et tout son sous-arbre : le côté gauche de 20 était déjà pris. "
                 "Sur le dessin, 25 est du côté libre, à droite : a.droit.",
                 ["Sur le dessin, de quel côté de 20 est 25 ? Et 13 ?"], t=tm2, ou="ex17 M2")]
-    tc1 = arbre("c17a", T(4, T(2, T(1)), T(15)))
+    # T432 (D7) : le Costaud 1 avait la forme et la correction du Moyen 2 (a.droit = Noeud(…)). Ici, l'enfant GAUCHE de 4
+    # est remplacé, et un distracteur reprend l'erreur de la ligne fausse sur une autre variable (b = …, qui ne change pas
+    # l'arbre non plus).
+    tc1 = arbre("c17a", T(4, T(15), T(5)))
     tc2 = arbre("c17b", T(12, None, T(20, None, T(30, None, T(40)))))
-    C = [erreur("Remplacer l'enfant droit de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
-                ["b = Noeud(2, Noeud(1))", "a = Noeud(4, b, Noeud(5))", "a = Noeud(15)", "print(a.valeur)", "print(a.droit.valeur)"], 2,
-                "a.droit = Noeud(15)", ["a.droit = 15", "b.droit = Noeud(15)"],
+    C = [erreur("Remplacer l'enfant gauche de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
+                ["b = Noeud(2, Noeud(1))", "a = Noeud(4, b, Noeud(5))", "a = Noeud(15)", "print(a.valeur)", "print(a.gauche.valeur)"], 2,
+                "a.gauche = Noeud(15)", ["b = Noeud(15)", "b.gauche = Noeud(15)"],
                 "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. "
-                "Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
+                "Pour changer un enfant, on modifie l'attribut du parent : a.gauche. Donner un autre arbre à b ne change pas a.",
                 ["Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?",
                  "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?"], t=tc1, ou="ex17 C1"),
          erreur("Construire la branche 12, 20, 30, 40, chaque clé à droite de la précédente (l'arbre dessiné), puis afficher 30.",
@@ -2149,20 +2318,27 @@ def ex18():
     # Critique T405, H5), 4 ou 6 paires (D12), des cartes de code de 9 caractères au plus (une carte fait le tiers de
     # 320 px). Il porte maintenant sur les écritures des sujets de bac (le TD les cite dans son rappel, « fils », « SAG »,
     # « étiquette », sans les faire travailler) : le mot du sujet et l'écriture Python du cours. Au Costaud, l'interface
-    # d'un sujet (racine, fils_gauche, fils_droit, est_vide) : ces paires-là sont vérifiées par exécution.
+    # d'un sujet réel (T432 : celle de 22-NSIJ1ME1, est_vide, valeur_racine, arbre_gauche, arbre_droit) : ces paires-là
+    # sont vérifiées par exécution.
     F = [memo("Retrouve les paires : une écriture Python, et le mot qu'emploient les sujets de bac (a est un arbre non vide).",
               [("None", "l'arbre vide"), ("a.valeur", "l'étiquette"), ("a.gauche", "le fils gauche"), ("a.droit", "le fils droit")],
               "Les sujets disent « fils » pour enfant et « étiquette » pour valeur. En Python, l'arbre vide est None.", ou="ex18 F")]
-    M = [memo("Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet (a est un arbre non vide).",
+    # T432 (D10) : plus de « (a est un arbre non vide) » au Moyen, qui a la paire « a is None ↔ a est vide » ; (D4, déjà
+    # D15 de T405) une feuille PEUT s'écrire Noeud(7) (Noeud(7, None, None) aussi).
+    M = [memo("Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet.",
               [("a is None", "a est vide"), ("Noeud(7)", "une feuille"), ("a.gauche", "le SAG"), ("a.droit", "le SAD")],
               "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est "
-              "vide ; une feuille s'écrit Noeud(7) : une étiquette, sans fils.", ou="ex18 M")]
+              "vide ; une feuille peut s'écrire Noeud(7) : une étiquette, sans fils.", ou="ex18 M")]
+    # T432 (I4, R-C23, D10) : l'interface d'un sujet réel, 22-NSIJ1ME1 (le TD type bac des arbres), à la lettre ; une autre
+    # que celle de l'ex. 15 (22-NSIJ2LR1). Quatre paires, toutes « cours ↔ sujet », comme le promet la consigne (les deux
+    # paires de mots, « None ↔ l'arbre vide » et « Noeud(5) ↔ une feuille », sont retirées).
     C = [memo("Un sujet cache les attributs derrière des fonctions. Retrouve les paires : l'écriture du cours et celle du sujet.",
-              [("a.valeur", "racine(a)"), ("a.gauche", "fils_gauche(a)"), ("a.droit", "fils_droit(a)"),
-               ("a is None", "est_vide(a)"), ("None", "l'arbre vide"), ("Noeud(5)", "une feuille")],
-              "racine(a) donne a.valeur, fils_gauche(a) et fils_droit(a) donnent a.gauche et a.droit, est_vide(a) teste "
-              "a is None. Un sujet qui les donne n'a pas besoin de montrer sa classe.", ou="ex18 C", equivalentes=True)]
-    return exercice(18, "memo", "Les mots des sujets",
+              [("a.valeur", "valeur_racine(a)"), ("a.gauche", "arbre_gauche(a)"), ("a.droit", "arbre_droit(a)"),
+               ("a is None", "est_vide(a)")],
+              f"Dans {ref_sujet('22-NSIJ1ME1')}, valeur_racine(arbre) donne la valeur de la racine, arbre_gauche(arbre) et "
+              "arbre_droit(arbre) ses deux sous-arbres, est_vide(arbre) dit s'il est vide. Un sujet qui les donne n'a pas besoin "
+              "de montrer sa classe.", ou="ex18 C", equivalentes=True)]
+    return exercice(18, "memo", "Les mots et les fonctions des sujets",
                     "Passer de l'écriture Python du cours aux mots et aux fonctions d'un sujet de bac.",
                     ["donnees.arbre", "prog.poo.attribut"], [F, M, C], pre=PRE_NOEUD)
 
@@ -2422,6 +2598,327 @@ def regles_vraies(o, ou="banque"):
             regles_vraies(v, o.get("id", ou))
 
 
+# ================================================================== T432 : les contrôles nouveaux de la Critique T430
+# Ils lisent une banque écrite (le JSON), pas le script : on peut donc les rejouer sur une version publiée ou ancienne
+# (« --controler fichier.json », sans rien écrire), et vérifier qu'ils trouvent ce que la Critique a trouvé (à l'envers).
+
+def _pre_item(ex, q):
+    """Le code du préambule qui précède une question (celui de la question, sinon celui de l'exercice)."""
+    if "preambule" in q:
+        return (q["preambule"] or {}).get("code")
+    return (ex.get("preambule") or {}).get("code")
+
+
+EFFET = """import json as _j
+def _s(n):
+    if n is None or not hasattr(n, "valeur"):
+        return repr(n)
+    return [n.valeur, _s(n.gauche), _s(n.droit)]
+try:
+    exec({code!r}, globals())
+except Exception as _e:
+    print(type(_e).__name__ + ": " + str(_e))
+print("arbre a :", _j.dumps(_s(globals().get("a"))))
+for _t in {essais}:
+    try:
+        print("{f} :", {f}(eval(_t)))
+    except Exception as _e:
+        print("{f} :", type(_e).__name__ + ": " + str(_e))
+"""
+# deux arbres d'essai, en plus de celui de la question : des valeurs négatives, nulles et positives, des côtés vides
+ARBRES_ESSAI = ["Noeud(2, Noeud(7, Noeud(-1)), Noeud(0, None, Noeud(5)))", "Noeud(-4, None, Noeud(9, Noeud(3)))"]
+
+
+def _effet(pre, code):
+    """Ce que fait un programme, « partout » (R-C21) : sa sortie, son message d'erreur, l'arbre a qu'il laisse, et, s'il
+    définit une fonction d'un arbre a (avec la classe du cours), ce qu'elle renvoie sur deux arbres d'essai."""
+    f = re.findall(r"^def (\w+)\(a\):", code, re.M)
+    cours = pre is not None and SIGNATURE_COURS in pre
+    essais = ARBRES_ESSAI if f and cours else []
+    out, err = CE.executer_python(CE.programme(pre, EFFET.format(code=code, essais=essais, f=f[0] if f else "_")))
+    return (out, err)
+
+
+def _sorte(o):
+    """Un nombre écrit tel quel, ou du code (nom, attribut, appel, expression, None)."""
+    return "nombre" if re.fullmatch(r"-?\d+(?:\.\d+)?", o.strip()) else "code"
+
+
+def options_equivalentes(b):
+    """R-C21 (Critique T430, I2) : deux pièces d'un même trou, ou deux corrections d'une même « erreur », ne font jamais
+    la même chose (même sortie et même message), sinon on trouve la bonne en éliminant les deux autres ; et la bonne pièce
+    n'est pas la seule de sa sorte (le seul nombre parmi du code, ou l'inverse). Renvoie les constats."""
+    constats = []
+    for ex in b["exercices"]:
+        for n, nv in enumerate(ex["niveaux"]):
+            for k, q in enumerate(nv["items"]):
+                ou = f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]} Q{k + 1}"
+                pre = _pre_item(ex, q)
+                if ex["type"] == "completer" and "trous" in q:
+                    bonnes = [t["options"][t["bonne"]] for t in q["trous"]]
+                    for i, tr in enumerate(q["trous"]):
+                        effets = {}
+                        for o in tr["options"]:
+                            pieces = list(bonnes)
+                            pieces[i] = o
+                            effets.setdefault(_effet(pre, "\n".join(q["lignes"]).format(*pieces)), []).append(o)
+                        for e, os_ in effets.items():
+                            if len(os_) > 1:
+                                constats.append(f"{ou} trou {i + 1} : les pièces {' et '.join(map(repr, os_))} font la même chose ({e[1] or e[0]!r})")
+                        sortes = [_sorte(o) for o in tr["options"]]
+                        sb = sortes[tr["bonne"]]
+                        if len(set(sortes)) > 1 and sortes.count(sb) == 1:
+                            constats.append(f"{ou} trou {i + 1} : la bonne pièce {tr['options'][tr['bonne']]!r} est la seule de sa sorte ({sb})")
+                if ex["type"] == "erreur" and "corrections" in q:
+                    effets = {}
+                    for c in q["corrections"]:
+                        lignes = list(q["lignes"])
+                        lignes[q["ligne"]] = c
+                        effets.setdefault(_effet(pre, "\n".join(lignes)), []).append(c.strip())
+                    for e, cs in effets.items():
+                        if len(cs) > 1:
+                            constats.append(f"{ou} : les corrections {' et '.join(map(repr, cs))} font la même chose ({e[1] or e[0]!r})")
+    return constats
+
+
+def _texte_page(rel):
+    import html
+    s = open(os.path.join(TD_BAC, rel), encoding="utf-8").read()
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", s, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
+
+
+SIGNATURE_COURS = "def __init__(self, valeur, g=None, d=None):"
+NOMS_LIBRES = {"print", "max", "min", "len", "range", "Noeud", "ArbreBinaire", "str", "int", "abs", "sum"}
+
+
+def sujets_reels(b):
+    """R-C23 (Critique T430, I4) : toute écriture « d'un sujet » est celle d'un sujet réel du site.
+    - Chaque sujet de SUJETS : ses écritures sont bien dans la page du TD type bac qui reprend son énoncé (relue ici).
+    - Dans la banque : toute fonction écrite dans un préambule, toute classe d'une autre signature que celle du cours,
+      toute carte de mémo écrite comme un appel, toute fonction appelée sans être définie, appartient à un sujet de
+      SUJETS ; l'exercice nomme ce sujet par sa référence ; deux exercices n'emploient pas les fonctions du même sujet.
+    Renvoie les constats."""
+    constats = []
+    for ref, s in SUJETS.items():
+        page = os.path.join(TD_BAC, s["page"])
+        if not os.path.exists(page):
+            constats.append(f"{ref} : page introuvable ({s['page']})")
+            continue
+        texte = _texte_page(s["page"])
+        if ref not in texte:
+            constats.append(f"{ref} : la page {s['page']} ne cite pas ce sujet")
+        for e in s["ecritures"]:
+            if re.sub(r"\s+", " ", e) not in texte:
+                constats.append(f"{ref} : « {e} » n'est pas dans la page {s['page']}")
+    fonctions = {f: ref for ref, s in SUJETS.items() for f in s["fonctions"]}
+    signatures = {e: ref for ref, s in SUJETS.items() for e in s["ecritures"] if e.startswith("def __init__")}
+    par_ref = {}
+    for ex in b["exercices"]:
+        refs, codes = set(), []
+        pres = [ex.get("preambule")] + [q.get("preambule") for nv in ex["niveaux"] for q in nv["items"]]
+        for p in pres:
+            if not p:
+                continue
+            for sig in re.findall(r"def __init__\(.*?\):", p["code"]):
+                if sig == SIGNATURE_COURS:
+                    continue
+                if sig in signatures:
+                    refs.add(signatures[sig])
+                else:
+                    constats.append(f"{ex['id']} : la classe « {sig} » (préambule « {p['titre']} ») n'est celle d'aucun sujet du site")
+            for f in re.findall(r"^def (\w+)\(", p["code"], re.M):
+                if f in fonctions:
+                    refs.add(fonctions[f])
+                else:
+                    constats.append(f"{ex['id']} : la fonction {f} (préambule « {p['titre']} ») n'est celle d'aucun sujet du site")
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                code = q.get("code") or "\n".join(q.get("lignes", []))
+                definies = set(re.findall(r"^def (\w+)\(", code, re.M))
+                pre = _pre_item(ex, q) or ""
+                definies |= set(re.findall(r"^def (\w+)\(", pre, re.M))
+                for f in re.findall(r"(?<![\w.])([A-Za-z_]\w*)\(", code):
+                    if f not in definies and f not in NOMS_LIBRES and f != "def":
+                        if f in fonctions:
+                            refs.add(fonctions[f])
+                        else:
+                            constats.append(f"{ex['id']} : {f}(…) n'est définie nulle part et n'est la fonction d'aucun sujet du site")
+                for p in q.get("paires", []) if ex["type"] == "memo" else []:
+                    for carte in p:
+                        m = re.match(r"^(\w+)\(.*\)$", carte)
+                        if m and m.group(1) not in NOMS_LIBRES:
+                            if m.group(1) in fonctions:
+                                refs.add(fonctions[m.group(1)])
+                            else:
+                                constats.append(f"{ex['id']} : la carte « {carte} » n'est l'écriture d'aucun sujet du site")
+        textes = json.dumps(ex, ensure_ascii=False)
+        for ref in refs:
+            if ref not in textes:
+                constats.append(f"{ex['id']} : il emploie une écriture du sujet {ref} sans le nommer")
+            if any(f in fonctions and fonctions[f] == ref for f in SUJETS[ref]["fonctions"]) and SUJETS[ref]["fonctions"]:
+                par_ref.setdefault(ref, []).append(ex["id"])
+    for ref, exs in par_ref.items():
+        if len(exs) > 1:
+            constats.append(f"les exercices {', '.join(exs)} emploient tous les fonctions du sujet {ref}")
+    return constats
+
+
+def _t_de(d):
+    return None if not d else T(d["v"], _t_de(d.get("g")), _t_de(d.get("d")))
+
+
+AFFIRMATIONS_ABR = [
+    (re.compile(r"^Cet arbre est un arbre binaire de recherche \(ABR\)\.$"), lambda t: est_abr(t)),
+    (re.compile(r"^Dans cet arbre, la clé (\d+) est mal placée\.$"), lambda t, v: int(v) in mal_placees(t)),
+    (re.compile(r"^Dans cet arbre, chaque enfant gauche est plus petit que son parent, et chaque enfant droit plus grand\.$"),
+     lambda t: localement_ordonne(t)),
+    (re.compile(r"^Pour que cet arbre soit un ABR, la clé « \? » peut valoir (\d+)\.$"), lambda t, v: int(v) in possibles(t)),
+    (re.compile(r"^Pour que cet arbre soit un ABR, la clé « \? » doit être plus grande que (\d+)\.$"),
+     lambda t, v: all(x > int(v) for x in possibles(t))),
+    (re.compile(r"^Pour que cet arbre soit un ABR, la clé « \? » doit être plus petite que la racine (\d+)\.$"),
+     lambda t, v: all(x < int(v) for x in possibles(t))),
+    (re.compile(r"^Aucune valeur de la clé « \? » ne fait de cet arbre un ABR\.$"), lambda t: possibles(t) == []),
+]
+
+
+def conventions_abr(b):
+    """R-C24 (Critique T430, I5) : chaque affirmation de l'ex. 12 (« Est-ce un ABR ? »), relue dans la banque écrite, a la
+    même réponse quelle que soit la place des clés égales ; et c'est la réponse écrite. Une affirmation qu'aucun motif ne
+    lit est refusée. Renvoie les constats."""
+    constats = []
+    for ex in b["exercices"]:
+        if ex["id"] != "nsi2-arbres-012":
+            continue
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                texte = q["texte"].replace(NBSP, " ")
+                lus = [(m, f) for r, f in AFFIRMATIONS_ABR for m in [r.match(texte)] if m]
+                if len(lus) != 1:
+                    constats.append(f"affirmation illisible : « {texte} »")
+                    continue
+                m, f = lus[0]
+                t = _t_de(q["arbre"])
+                reponses = {}
+                for c in CONVENTIONS:
+                    CONVENTION["c"] = c
+                    reponses[c] = bool(f(t, *m.groups()))
+                CONVENTION["c"] = CONVENTIONS[0]
+                if len(set(reponses.values())) > 1:
+                    constats.append(f"« {texte} » dépend de la place des clés égales : {reponses}")
+                if reponses[CONVENTIONS[0]] != q["reponse"]:
+                    constats.append(f"« {texte} » : la banque dit {q['reponse']}, le calcul {reponses[CONVENTIONS[0]]}")
+    return constats
+
+
+def _forme_dessin(d):
+    return "(" + (_forme_dessin(d["g"]) if d.get("g") else ".") + (_forme_dessin(d["d"]) if d.get("d") else ".") + ")"
+
+
+def formes_reprises(b):
+    """R-C25 (Critique T430, D7, D12) : une forme d'arbre dessiné de 4 nœuds au plus ne revient jamais dans un même
+    exercice (avec d'autres étiquettes), et au plus deux fois dans la banque (deux exercices). Le même arbre repris d'une
+    question à l'autre d'un exercice compte une fois. Renvoie les constats."""
+    constats, par_forme = [], {}
+    for ex in b["exercices"]:
+        vus = {}
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                d = q.get("arbre")
+                if not d or CE.noeuds(d) > 4:
+                    continue
+                f = _forme_dessin(d)
+                vus.setdefault(f, set()).add(json.dumps(d, sort_keys=True))
+        for f, ds in vus.items():
+            if len(ds) > 1:
+                constats.append(f"{ex['id']} : la forme {f} est dessinée {len(ds)} fois, avec d'autres étiquettes")
+            par_forme.setdefault(f, []).append(ex["id"])
+    for f, exs in par_forme.items():
+        if len(exs) > 2:
+            constats.append(f"la forme {f} revient dans {len(exs)} exercices : {', '.join(exs)}")
+    return constats
+
+
+def cles_unites(b):
+    """R-C26 (Critique T430, I3) : une sortie à taper dont la réponse est un nombre que renvoie hauteur (ou taille) a ses
+    clés pour le nombre suivi de son unité (« 3 nœuds » et « 3 noeuds ») et pour le mot de la consigne devant lui
+    (« hauteur 3 »). Renvoie les constats."""
+    constats = []
+    for ex in b["exercices"]:
+        for n, nv in enumerate(ex["niveaux"]):
+            for k, q in enumerate(nv["items"]):
+                if ex["type"] != "sortie" or "reponse" not in q or not re.fullmatch(r"-?\d+", q["reponse"]):
+                    continue
+                m = re.search(r"\b(hauteur|taille)\(", q["code"].split("\n")[-1])
+                if not m:
+                    continue
+                r, cles = q["reponse"], set(q.get("retours_par_reponse") or {})
+                for c in (f"{r} nœuds", f"{r} noeuds", f"{m.group(1)} {r}"):
+                    if c not in cles:
+                        constats.append(f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]} Q{k + 1} : pas de clé « {c} »")
+    return constats
+
+
+# R-C27 (Critique T430, D3, D4) : ce qu'une critique a relevé ne revient pas quand l'exercice est repris. Les phrases
+# refusées partout (avec la critique qui les a relevées) ; les autres défauts déjà relevés sont repris à la main dans le
+# rapport T432 (tableau R-C27).
+PHRASES_REFUSEES = [
+    (re.compile(r"(?<!peut )(?<!peuvent )s'écri(?:t|vent) (?:Noeud|ArbreBinaire)\("),
+     "une feuille « s'écrit » Noeud(v) : elle PEUT s'écrire ainsi (Noeud(v, None, None) aussi) (T405 D15, T430 D4)"),
+    (re.compile(r"\b(?:dans|de|du|avec) ce sujet\b", re.I), "« ce sujet » sans sujet à l'écran (T430 D1)"),
+    (re.compile(r"\bpositi(?:f|ve|fs|ves)\b", re.I), "« positif » : 0 compris en mathématiques (T430 I6)"),
+    (re.compile(r"étage par étage|l'étage (?:\d|de\b)", re.I), "« étage » pour le parcours en largeur : le TD dit « niveau » (T422 D8)"),
+    (re.compile(r"^À (?:gauche|droite)$"), "en-tête « À gauche » ou « À droite » (T405 H2)"),
+    (re.compile(r"\bPeut-on (?:dessiner|construire|écrire)\b"), "« Peut-on… » : le Calendrier tutoie, « Peux-tu… » (T405 D5)"),
+]
+
+
+def phrases_refusees(b):
+    """R-C27 : les phrases déjà refusées par une critique ; un titre qui promet un dessin dans un exercice sans arbre
+    dessiné (T405 D4, T430 D3) ; une consigne qui suppose « a non vide » quand une carte teste « a is None » (T430 D10).
+    Renvoie les constats."""
+    constats = []
+    def tous(o, ou):
+        if isinstance(o, str):
+            for r, pourquoi in PHRASES_REFUSEES:
+                if r.search(o.replace(NBSP, " ")):
+                    constats.append(f"{ou} : {pourquoi} : « {o} »")
+        elif isinstance(o, list):
+            for x in o:
+                tous(x, ou)
+        elif isinstance(o, dict):
+            for kk, v in o.items():
+                if kk not in ("code", "lignes", "preambule", "corrections"):  # le code n'est pas une phrase
+                    tous(v, ou)
+    for ex in b["exercices"]:
+        tous({k: v for k, v in ex.items() if k != "id"}, ex["id"])
+        a_dessin = any("arbre" in q for nv in ex["niveaux"] for q in nv["items"])
+        if re.search(r"\bdessin", ex["titre"], re.I) and not a_dessin:
+            constats.append(f"{ex['id']} : le titre « {ex['titre']} » promet un dessin, et l'exercice n'en a aucun")
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                if "non vide" in q.get("consigne", "") and any("is None" in c for p in q.get("paires", []) for c in p):
+                    constats.append(f"{ex['id']} : la consigne suppose « a non vide », et une carte teste « is None »")
+    return constats
+
+
+CONTROLES_T432 = [("R-C21", options_equivalentes), ("R-C23", sujets_reels), ("R-C24", conventions_abr),
+                  ("R-C25", formes_reprises), ("R-C26", cles_unites), ("R-C27", phrases_refusees)]
+
+
+def controler(fichier):
+    """Rejoue les contrôles T432 sur une banque écrite (sans rien fabriquer ni écrire) : « --controler fichier.json »."""
+    b = json.load(open(fichier, encoding="utf-8"))
+    total = 0
+    for nom, f in CONTROLES_T432:
+        cs = list(dict.fromkeys(f(b)))  # un même constat, vu sur plusieurs lignes, n'est dit qu'une fois
+        total += len(cs)
+        print(f"{nom} ({f.__name__}) : {len(cs)} constat(s)")
+        for c in cs:
+            print("   ", c)
+    return total
+
+
 def banque():
     return {
         "$schema": "./exercice.schema.json",
@@ -2434,7 +2931,12 @@ def banque():
 
 
 def main():
+    if "--controler" in sys.argv:
+        return 1 if controler(sys.argv[sys.argv.index("--controler") + 1]) else 0
     b = banque()
+    for nom, f in CONTROLES_T432:
+        for c in dict.fromkeys(f(b)):
+            exiger(False, f"{nom} : {c}")
     regles_vraies(b)
     reprises(b)
     vues = erreurs_deja_vues()

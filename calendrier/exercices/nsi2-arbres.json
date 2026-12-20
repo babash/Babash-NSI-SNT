@@ -3154,7 +3154,7 @@
      "duree": 3,
      "items": [
       {
-       "but": "La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont positives). Afficher celle de l'arbre dessiné : 9.",
+       "but": "La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont plus grandes que 0). Afficher celle de l'arbre dessiné : 9.",
        "lignes": [
         "def maxi(a):",
         "    if a is None:",
@@ -3171,8 +3171,8 @@
         {
          "options": [
           "0",
-          "a",
-          "None"
+          "20",
+          "a.valeur"
          ],
          "bonne": 0
         },
@@ -3186,7 +3186,7 @@
         }
        ],
        "affiche": "9",
-       "explication": "L'arbre vide renvoie 0, plus petit que toute valeur positive : max ne le garde jamais à la place d'une vraie valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : la plus grande peut être n'importe où, ici sous le nœud 3.",
+       "explication": "L'arbre vide renvoie 0, plus petit que toutes les valeurs de l'arbre : max ne le garde jamais à la place d'une vraie valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : la plus grande peut être n'importe où, ici sous le nœud 3.",
        "aides": [
         "Que doit renvoyer l'arbre vide pour que max ne le choisisse jamais à la place d'une vraie valeur ?",
         "Où est la plus grande valeur du dessin ? La dernière ligne regarde-t-elle ce côté ?"
@@ -3210,18 +3210,18 @@
      "duree": 3,
      "items": [
       {
-       "but": "La fonction positifs doit renvoyer True si toutes les valeurs d'un arbre sont positives, et False sinon. Afficher le résultat pour l'arbre dessiné : False.",
+       "but": "Des températures (en °C) sont rangées dans un arbre. La fonction sans_gel doit renvoyer True si toutes sont plus grandes que 0, et False sinon. Afficher le résultat pour l'arbre dessiné : False.",
        "lignes": [
-        "def positifs(a):",
+        "def sans_gel(a):",
         "    if a is None:",
         "        return True",
         "    v = a.valeur",
-        "    g = positifs(a.gauche)",
-        "    d = positifs({0})",
+        "    g = sans_gel(a.gauche)",
+        "    d = sans_gel({0})",
         "    return {1}",
         "c = Noeud(8, Noeud(-3))",
         "a = Noeud(5, Noeud(2), c)",
-        "print(positifs(a))"
+        "print(sans_gel(a))"
        ],
        "trous": [
         {
@@ -3242,10 +3242,10 @@
         }
        ],
        "affiche": "False",
-       "explication": "L'arbre est positif s'il l'est partout : la valeur du nœud, tout le sous-arbre gauche et tout le sous-arbre droit. D'où and, et un appel sur chaque sous-arbre : ici, −3 est sous le nœud 8, à droite de la racine. L'arbre vide ne contient aucune valeur négative : il renvoie True.",
+       "explication": "Pas de gel : chaque température est plus grande que 0, celle du nœud et celles de ses deux sous-arbres. D'où and, et un appel sur chaque sous-arbre : ici, −3 est sous le nœud 8, à droite de la racine. L'arbre vide n'a aucune température à 0 ou en dessous : il renvoie True.",
        "aides": [
-        "Où est la valeur négative du dessin ? L'appel de la ligne 11 descend-il de ce côté ?",
-        "Pour que tout l'arbre soit positif, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"
+        "Où est la température sous 0 du dessin ? L'appel de la ligne 11 descend-il de ce côté ?",
+        "Pour qu'il n'y ait aucun gel, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"
        ],
        "arbre": {
         "v": 5,
@@ -3309,7 +3309,7 @@
        "explication": "Une note ne dépasse jamais 20 : l'arbre vide renvoie 20, que min ne garde jamais à la place d'une note plus petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
        "aides": [
         "Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
-        "À la ligne 10, l'appel doit recevoir un arbre plus petit que a : lequel ?"
+        "Quel arbre l'appel de la ligne 10 reçoit-il : est-il plus petit que a ? Et la dernière ligne, quelles notes compare-t-elle : où est la plus petite note du dessin ?"
        ],
        "arbre": {
         "v": 12,
@@ -3332,7 +3332,7 @@
    "id": "nsi2-arbres-012",
    "type": "vraifaux",
    "titre": "Est-ce un ABR ?",
-   "objectif": "Dire si un arbre binaire est un arbre binaire de recherche, en comparant chaque clé à tous ses ancêtres.",
+   "objectif": "Dire si un arbre binaire est un arbre binaire de recherche (clés toutes différentes), en comparant chaque clé à tous ses ancêtres.",
    "notions": [
     "donnees.arbre.abr"
    ],
@@ -3599,9 +3599,9 @@
        }
       },
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé « ? » doit être plus grande que 40.",
-       "reponse": true,
-       "explication": "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » peut valoir 38.",
+       "reponse": false,
+       "explication": "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40. 38 ne convient pas.",
        "arbre": {
         "v": 40,
         "g": {
@@ -3627,7 +3627,7 @@
       {
        "texte": "Aucune valeur de la clé « ? » ne fait de cet arbre un ABR.",
        "reponse": true,
-       "explication": "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? ».",
+       "explication": "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30. Il est plus grand qu'eux : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? ».",
        "arbre": {
         "v": 30,
         "g": {
@@ -3718,7 +3718,7 @@
      "duree": 3,
      "items": [
       {
-       "consigne": "Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
+       "consigne": "Peux-tu dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
        "paniers": [
         "Possible",
         "Impossible"
@@ -3740,9 +3740,9 @@
          "retour": "Une racine et un enfant : combien d'arêtes entre eux ?"
         },
         {
-         "texte": "1 nœud, hauteur 1",
+         "texte": "3 nœuds, hauteur 3",
          "panier": 1,
-         "retour": "Un nœud seul a-t-il une arête sous lui ?"
+         "retour": "Une hauteur 3 demande un chemin de 3 arêtes : combien de nœuds au moins ?"
         },
         {
          "texte": "6 nœuds, hauteur 0",
@@ -3766,7 +3766,7 @@
      "duree": 4,
      "items": [
       {
-       "consigne": "Peut-on dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
+       "consigne": "Peux-tu dessiner un arbre binaire de cette taille (nombre de nœuds) et de cette hauteur ? La hauteur compte les arêtes du plus long chemin : un nœud seul a une hauteur 0.",
        "paniers": [
         "Possible",
         "Impossible"
@@ -3814,7 +3814,7 @@
      "duree": 5,
      "items": [
       {
-       "consigne": "Peut-on construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus hauteur + 1 comparaisons.",
+       "consigne": "Peux-tu construire cet arbre ? La hauteur compte les arêtes ; dans un ABR, une recherche fait au plus hauteur + 1 comparaisons.",
        "paniers": [
         "Possible",
         "Impossible"
@@ -3841,24 +3841,24 @@
          "retour": "Une recherche compare des clés de l'arbre : combien de clés au plus sur un seul chemin ?"
         },
         {
-         "texte": "Un arbre de hauteur 3, avec 3 nœuds",
+         "texte": "Un ABR de 7 clés, où toute recherche fait au plus 3 comparaisons",
+         "panier": 0,
+         "retour": "Avec au plus 3 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"
+        },
+        {
+         "texte": "Un ABR de 8 clés, où toute recherche fait au plus 3 comparaisons",
          "panier": 1,
-         "retour": "Un chemin de 3 arêtes passe par combien de nœuds ?"
+         "retour": "Avec au plus 3 comparaisons, quelle hauteur au plus ? Combien de clés tiennent alors ?"
         },
         {
          "texte": "Un arbre de hauteur 5, avec 40 nœuds",
          "panier": 0,
-         "retour": "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?"
+         "retour": "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ? Et au moins ?"
         },
         {
-         "texte": "Un arbre de hauteur 2, avec 9 nœuds",
+         "texte": "Un arbre de hauteur 5, avec 64 nœuds",
          "panier": 1,
-         "retour": "Aux profondeurs 0, 1 et 2, combien de nœuds tiennent au plus ?"
-        },
-        {
-         "texte": "Un arbre de hauteur 6, avec 7 nœuds",
-         "panier": 0,
-         "retour": "7 nœuds les uns sous les autres : quelle hauteur ?"
+         "retour": "Jusqu'à la profondeur 5, combien de nœuds tiennent au plus ?"
         }
        ],
        "aides": [
@@ -4086,8 +4086,8 @@
   {
    "id": "nsi2-arbres-015",
    "type": "sortie",
-   "titre": "La convention du sujet",
-   "objectif": "Lire la convention d'un sujet : hauteur comptée en nœuds, autres noms pour la classe et ses attributs.",
+   "titre": "Lire ce que change un sujet",
+   "objectif": "Lire ce qu'un sujet de bac change : la hauteur en nœuds, l'ordre des paramètres de la classe, des fonctions à la place des attributs.",
    "notions": [
     "donnees.arbre",
     "prog.poo.attribut",
@@ -4103,19 +4103,19 @@
      "duree": 3,
      "items": [
       {
-       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nc = Noeud(9, Noeud(3))\nb = Noeud(4, c)\na = Noeud(6, b, Noeud(2))\nprint(hauteur(a))",
+       "consigne": "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nb = Noeud(7, None, Noeud(9))\na = Noeud(6, Noeud(5), b)\nprint(hauteur(a))",
        "options": [
-        "4",
         "3",
-        "5",
-        "2"
+        "2",
+        "4",
+        "1"
        ],
        "bonne": 0,
        "retours": [
-        "Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, 6, 4, 9 et 3.",
-        "3, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ? Et donc une feuille ?",
-        "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?",
+        "Une feuille renvoie 1 + max(0, 0) = 1, et chaque nœud ajoute 1 en remontant : on compte les nœuds du plus long chemin depuis la racine. C'est la convention du sujet 22-NSIJ2ME1 (bac 2022, Métropole).",
+        "As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne 8 ? Et quel chemin la hauteur suit-elle ?",
+        "4 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?",
         "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine."
        ],
        "aides": [
@@ -4124,41 +4124,117 @@
        "arbre": {
         "v": 6,
         "g": {
-         "v": 4,
-         "g": {
-          "v": 9,
-          "g": {
-           "v": 3
-          }
-         }
+         "v": 5
         },
         "d": {
-         "v": 2
+         "v": 7,
+         "d": {
+          "v": 9
+         }
+        }
+       }
+      },
+      {
+       "consigne": "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nb = Noeud(7, None, Noeud(9))\na = Noeud(6, Noeud(5), b)\nprint(hauteur(b))",
+       "options": [
+        "1",
+        "3",
+        "2",
+        "7"
+       ],
+       "bonne": 2,
+       "retours": [
+        "As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "3 est la hauteur de tout l'arbre. Depuis quel nœud la dernière ligne compte-t-elle ?",
+        "b est le nœud 7 : son plus long chemin, 7 et 9, a 2 nœuds.",
+        "7 est la valeur du nœud b. Que renvoie hauteur : une valeur de l'arbre, ou une hauteur ?"
+       ],
+       "aides": [
+        "b est le nœud 7 : quel est le plus long chemin qui part de lui ?"
+       ],
+       "arbre": {
+        "v": 6,
+        "g": {
+         "v": 5
+        },
+        "d": {
+         "v": 7,
+         "d": {
+          "v": 9
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "preambule": {
+        "titre": "la classe Noeud et l'interface du sujet",
+        "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ndef billet(a):\n    return a.valeur\ndef filsgauche(a):\n    return a.gauche\ndef filsdroit(a):\n    return a.droit"
+       },
+       "consigne": "Un sujet écrit billet(a) pour la valeur de a, filsgauche(a) et filsdroit(a) pour ses fils. Qu'affiche ce programme ?",
+       "code": "n = Noeud(83)\ne = Noeud(70, None, n)\nc = Noeud(61, Noeud(52), e)\na = Noeud(40, Noeud(25), c)\nx = filsdroit(a)\ny = filsgauche(x)\nprint(billet(y))",
+       "options": [
+        "61",
+        "52",
+        "25",
+        "70"
+       ],
+       "bonne": 1,
+       "retours": [
+        "61 est billet(x) : y descend encore d'un côté. Lequel ?",
+        "x est le fils droit de 40, le nœud 61 ; y est son fils gauche, 52 ; billet(y) donne sa valeur. Ce sont les fonctions du sujet 22-NSIJ2LR1 (bac 2022, La Réunion et Mayotte).",
+        "25 est le fils gauche de la racine. x part-il de ce côté ?",
+        "70 est un fils de 61. Relis la ligne 17 : quelle fonction donne y ?"
+       ],
+       "aides": [
+        "filsdroit(a) donne a.droit, et billet(a) donne a.valeur : que désignent x, puis y ?"
+       ],
+       "arbre": {
+        "v": 40,
+        "g": {
+         "v": 25
+        },
+        "d": {
+         "v": 61,
+         "g": {
+          "v": 52
+         },
+         "d": {
+          "v": 70,
+          "d": {
+           "v": 83
+          }
+         }
         }
        }
       },
       {
        "preambule": {
-        "titre": "la classe Arbre d'un sujet",
-        "code": "class Arbre:\n    def __init__(self, e, fg=None, fd=None):\n        self.etiquette = e\n        self.fg = fg\n        self.fd = fd"
+        "titre": "la classe Noeud du sujet 22-NSIJ2ME1",
+        "code": "class Noeud:\n    def __init__(self, g, v, d):\n        self.gauche = g\n        self.valeur = v\n        self.droit = d"
        },
-       "consigne": "Dans la classe de ce sujet, etiquette est la valeur ; fg et fd, les fils gauche et droit. Qu'affiche ce programme ?",
-       "code": "b = Arbre(8, None, Arbre(1))\na = Arbre(5, b, Arbre(3))\nprint(a.fg.fd.etiquette)",
+       "consigne": "Un sujet écrit la classe Noeud(g, v, d) : la valeur est au milieu. Qu'affiche ce programme ?",
+       "code": "f = Noeud(None, 1, None)\nb = Noeud(None, 8, f)\nc = Noeud(None, 3, None)\na = Noeud(b, 5, c)\nprint(a.gauche.droit.valeur)",
        "options": [
         "8",
         "3",
-        "1",
-        "None"
+        "5",
+        "1"
        ],
-       "bonne": 2,
+       "bonne": 3,
        "retours": [
-        "8 est a.fg. Il reste .fd à suivre : quel est le fils droit de 8 ?",
-        "3 est a.fd, le fils droit de la racine. Par quel côté le programme part-il de a ?",
-        "a.fg est le nœud 8 ; son fils droit, fd, est le nœud 1 ; on lit son etiquette.",
-        "8 a-t-il un fils droit ? Regarde la ligne 6."
+        "8 est a.gauche. Il reste .droit à suivre : quel est le fils droit de 8 ?",
+        "3 est a.droit, le fils droit de la racine. Par quel côté le programme part-il de a ?",
+        "5 est la valeur de a. Dans Noeud(b, 5, c), quel paramètre est le sous-arbre gauche ?",
+        "Noeud(g, v, d) : le premier paramètre est le sous-arbre gauche. a.gauche est le nœud 8 ; son fils droit est 1. C'est la classe du sujet 22-NSIJ2ME1 (bac 2022, Métropole)."
        ],
        "aides": [
-        "fg veut dire fils gauche, fd fils droit : par quel côté part-on de a, puis du nœud suivant ?"
+        "Dans Noeud(g, v, d), lequel des trois paramètres est la valeur ? Lesquels sont les sous-arbres ?"
        ],
        "arbre": {
         "v": 5,
@@ -4176,110 +4252,29 @@
      ]
     },
     {
-     "duree": 4,
+     "duree": 6,
      "items": [
       {
-       "preambule": {
-        "titre": "la classe Noeud et l'interface du sujet",
-        "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ndef racine(a):\n    return a.valeur\ndef fils_gauche(a):\n    return a.gauche\ndef fils_droit(a):\n    return a.droit"
-       },
-       "consigne": "Ici, racine(a) donne la valeur de a ; fils_gauche(a) et fils_droit(a), ses sous-arbres. Qu'affiche ce programme ?",
-       "code": "c = Noeud(8, Noeud(7))\na = Noeud(5, Noeud(1), c)\nx = fils_droit(a)\ny = fils_gauche(x)\nprint(racine(y))",
-       "options": [
-        "8",
-        "7",
-        "1",
-        "5"
-       ],
-       "bonne": 1,
-       "retours": [
-        "8 est racine(x) : y descend encore d'un côté. Lequel ?",
-        "x est le fils droit de 5, le nœud 8 ; y est son fils gauche, 7 ; racine(y) donne sa valeur.",
-        "1 est le fils gauche de la racine. x part-il de ce côté ?",
-        "5 est racine(a). Quels nœuds x et y désignent-ils ?"
-       ],
-       "aides": [
-        "fils_droit(a) donne a.droit, et racine(a) donne a.valeur : que désignent x, puis y ?"
-       ],
-       "arbre": {
-        "v": 5,
-        "g": {
-         "v": 1
-        },
-        "d": {
-         "v": 8,
-         "g": {
-          "v": 7
-         }
-        }
-       }
-      },
-      {
-       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\np = Noeud(12, Noeud(11))\nq = Noeud(14, p, Noeud(18))\nb = Noeud(5, Noeud(3))\na = Noeud(10, b, q)\nprint(hauteur(a.droit))",
-       "options": [
-        "2",
-        "4",
-        "7",
-        "3"
-       ],
-       "bonne": 3,
-       "retours": [
-        "2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
-        "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 14 ? Que mesure hauteur, depuis quel nœud ?",
-        "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?",
-        "a.droit est le nœud 14 : le plus long chemin depuis lui, 14, 12 et 11, a 3 nœuds."
-       ],
-       "aides": [
-        "a.droit est le nœud 14 : quel est le plus long chemin qui part de lui ?"
-       ],
-       "arbre": {
-        "v": 10,
-        "g": {
-         "v": 5,
-         "g": {
-          "v": 3
-         }
-        },
-        "d": {
-         "v": 14,
-         "g": {
-          "v": 12,
-          "g": {
-           "v": 11
-          }
-         },
-         "d": {
-          "v": 18
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "duree": 5,
-     "items": [
-      {
-       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nx = Noeud(6, Noeud(7))\nb = Noeud(3, x, Noeud(1))\na = Noeud(9, b, Noeud(12))\nh = hauteur(a.gauche)\nprint(hauteur(a), h)",
+       "consigne": "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nx = Noeud(6, Noeud(7))\nb = Noeud(5, x, Noeud(1))\na = Noeud(9, b, Noeud(12))\nh = hauteur(a.gauche)\nprint(hauteur(a), h)",
        "reponse": "4 3",
-       "explication": "Avec ce cas de base, une feuille renvoie 1 : on compte les nœuds. Le plus long chemin est 9, 3, 6 et 7 ; depuis a.gauche, c'est 3, 6 et 7.",
+       "explication": "Avec ce cas de base, une feuille renvoie 1 : on compte les nœuds. Le plus long chemin est 9, 5, 6 et 7 ; depuis a.gauche, c'est 5, 6 et 7. C'est la convention du sujet 22-NSIJ2ME1 (bac 2022, Métropole).",
        "aides": [
         "Que renvoie hauteur sur une feuille, avec ce cas de base ?"
        ],
        "retour": "Calcule d'abord ce que renvoie une feuille, puis remonte. Écris les deux nombres comme print les écrit : séparés par une espace.",
        "retours_par_reponse": {
-        "3 2": "Ce sont les hauteurs du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "3 2": "As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne 8 ?",
         "6 4": "As-tu compté tous les nœuds ? La hauteur ne suit qu'un seul chemin, le plus long.",
         "4, 3": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print sépare-t-il deux nombres par une virgule, ou par une espace ?",
         "4 et 3": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print écrit-il le mot « et » entre elles ?",
+        "(4, 3)": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print écrit-il des parenthèses autour ?",
         "3 4": "Quel nombre la dernière ligne écrit-elle en premier : hauteur(a), ou h ?"
        },
        "arbre": {
         "v": 9,
         "g": {
-         "v": 3,
+         "v": 5,
          "g": {
           "v": 6,
           "g": {
@@ -4297,35 +4292,34 @@
       },
       {
        "preambule": {
-        "titre": "la classe Arbre d'un sujet",
-        "code": "class Arbre:\n    def __init__(self, e, fg=None, fd=None):\n        self.etiquette = e\n        self.fg = fg\n        self.fd = fd"
+        "titre": "la classe Noeud du sujet 22-NSIJ2ME1",
+        "code": "class Noeud:\n    def __init__(self, g, v, d):\n        self.gauche = g\n        self.valeur = v\n        self.droit = d"
        },
-       "consigne": "Classe Arbre du sujet : fg et fd sont les fils. Hauteur en nœuds : un nœud seul vaut 1. Qu'affiche ce programme ?",
-       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.fg)\n    d = hauteur(a.fd)\n    return 1 + max(g, d)\nx = Arbre(4, None, Arbre(9))\ny = Arbre(5, Arbre(2), x)\na = Arbre(7, Arbre(1), y)\nprint(hauteur(a.fd))",
+       "consigne": "Un sujet écrit la classe Noeud(g, v, d) : la valeur est au milieu. Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nf = Noeud(None, 9, None)\nx = Noeud(None, 6, f)\nc = Noeud(None, 2, None)\ny = Noeud(c, 5, x)\na = Noeud(None, 7, y)\nprint(hauteur(a.droit))",
        "reponse": "3",
-       "explication": "a.fd est le nœud 5. Avec ce cas de base, on compte les nœuds du plus long chemin depuis lui : 5, 4 et 9.",
+       "explication": "Avec Noeud(g, v, d), a.droit est le nœud 5. Le cas de base renvoie 0 : on compte les nœuds du plus long chemin qui part de 5 : 5, 6 et 9. C'est la classe et la convention du sujet 22-NSIJ2ME1 (bac 2022, Métropole).",
        "aides": [
-        "fd veut dire fils droit : depuis quel nœud compte-t-on ? Que renvoie une feuille ?"
+        "Dans Noeud(g, v, d), où est le sous-arbre droit ? Depuis quel nœud compte-t-on ? Que renvoie une feuille ?"
        ],
-       "retour": "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
+       "retour": "Repère d'abord a.droit sur le dessin, puis lis le cas de base : que renvoie une feuille ?",
        "retours_par_reponse": {
-        "2": "2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "2": "As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne 8 ? Et quel chemin la hauteur suit-elle ?",
         "4": "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 5 ? Que mesure hauteur, depuis quel nœud ?",
-        "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
-        "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"
+        "trois": "Le nombre est le bon. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
+        "3 noeuds": "Le nombre est le bon. Mais print écrit-il aussi le mot « nœuds » ?",
+        "3 nœuds": "Le nombre est le bon. Mais print écrit-il aussi le mot « nœuds » ?",
+        "hauteur 3": "Le nombre est le bon. Mais print écrit-il aussi le mot « hauteur » ?"
        },
        "arbre": {
         "v": 7,
-        "g": {
-         "v": 1
-        },
         "d": {
          "v": 5,
          "g": {
           "v": 2
          },
          "d": {
-          "v": 4,
+          "v": 6,
           "d": {
            "v": 9
           }
@@ -4340,7 +4334,7 @@
   {
    "id": "nsi2-arbres-016",
    "type": "associer",
-   "titre": "Du Python au dessin",
+   "titre": "Lire un arbre écrit en Python",
    "objectif": "Lire un arbre écrit avec Noeud : la racine, les côtés, le chemin vers un nœud, les feuilles.",
    "notions": [
     "donnees.arbre",
@@ -4448,7 +4442,7 @@
          "4 et 5"
         ]
        ],
-       "explication": "Une feuille s'écrit Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9."
+       "explication": "Une feuille peut s'écrire Noeud(v), sans sous-arbre. Noeud(2, Noeud(9)) n'est pas une feuille : 2 a un enfant gauche, 9."
       }
      ]
     }
@@ -4565,7 +4559,7 @@
        "corrections": [
         "a.droit = Noeud(25)",
         "x.droit = Noeud(25)",
-        "a.gauche.droit = Noeud(25)"
+        "a.droit = 25"
        ],
        "bonne": 0,
        "affiche": "13\n25",
@@ -4593,23 +4587,23 @@
      "duree": 5,
      "items": [
       {
-       "but": "Remplacer l'enfant droit de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
+       "but": "Remplacer l'enfant gauche de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
        "lignes": [
         "b = Noeud(2, Noeud(1))",
         "a = Noeud(4, b, Noeud(5))",
         "a = Noeud(15)",
         "print(a.valeur)",
-        "print(a.droit.valeur)"
+        "print(a.gauche.valeur)"
        ],
        "ligne": 2,
        "corrections": [
-        "a.droit = 15",
-        "b.droit = Noeud(15)",
-        "a.droit = Noeud(15)"
+        "b = Noeud(15)",
+        "b.gauche = Noeud(15)",
+        "a.gauche = Noeud(15)"
        ],
        "bonne": 2,
        "affiche": "4\n15",
-       "explication": "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
+       "explication": "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. Pour changer un enfant, on modifie l'attribut du parent : a.gauche. Donner un autre arbre à b ne change pas a.",
        "aides": [
         "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?",
         "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?"
@@ -4618,13 +4612,10 @@
        "arbre": {
         "v": 4,
         "g": {
-         "v": 2,
-         "g": {
-          "v": 1
-         }
+         "v": 15
         },
         "d": {
-         "v": 15
+         "v": 5
         }
        }
       },
@@ -4672,7 +4663,7 @@
   {
    "id": "nsi2-arbres-018",
    "type": "memo",
-   "titre": "Les mots des sujets",
+   "titre": "Les mots et les fonctions des sujets",
    "objectif": "Passer de l'écriture Python du cours aux mots et aux fonctions d'un sujet de bac.",
    "notions": [
     "donnees.arbre",
@@ -4716,7 +4707,7 @@
      "duree": 2,
      "items": [
       {
-       "consigne": "Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet (a est un arbre non vide).",
+       "consigne": "Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet.",
        "code_gauche": true,
        "paires": [
         [
@@ -4736,12 +4727,12 @@
          "le SAD"
         ]
        ],
-       "explication": "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est vide ; une feuille s'écrit Noeud(7) : une étiquette, sans fils."
+       "explication": "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est vide ; une feuille peut s'écrire Noeud(7) : une étiquette, sans fils."
       }
      ]
     },
     {
-     "duree": 3,
+     "duree": 2,
      "items": [
       {
        "consigne": "Un sujet cache les attributs derrière des fonctions. Retrouve les paires : l'écriture du cours et celle du sujet.",
@@ -4749,30 +4740,22 @@
        "paires": [
         [
          "a.valeur",
-         "racine(a)"
+         "valeur_racine(a)"
         ],
         [
          "a.gauche",
-         "fils_gauche(a)"
+         "arbre_gauche(a)"
         ],
         [
          "a.droit",
-         "fils_droit(a)"
+         "arbre_droit(a)"
         ],
         [
          "a is None",
          "est_vide(a)"
-        ],
-        [
-         "None",
-         "l'arbre vide"
-        ],
-        [
-         "Noeud(5)",
-         "une feuille"
         ]
        ],
-       "explication": "racine(a) donne a.valeur, fils_gauche(a) et fils_droit(a) donnent a.gauche et a.droit, est_vide(a) teste a is None. Un sujet qui les donne n'a pas besoin de montrer sa classe."
+       "explication": "Dans le sujet 22-NSIJ1ME1 (bac 2022, Métropole), valeur_racine(arbre) donne la valeur de la racine, arbre_gauche(arbre) et arbre_droit(arbre) ses deux sous-arbres, est_vide(arbre) dit s'il est vide. Un sujet qui les donne n'a pas besoin de montrer sa classe."
       }
      ]
     }
