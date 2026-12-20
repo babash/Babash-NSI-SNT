@@ -78,7 +78,10 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   les tests de la page des élèves, sans base ni navigateur (voir plus bas), puis le moteur des 12 mini-jeux joué
   dans Chromium (`scripts/tests/test_calendrier_jeux.py`, avec Playwright 1.63.0) : chaque niveau
   des deux gabarits d'exemple, une erreur puis la bonne réponse, au doigt et au clavier, à 320 px
-  en clair et en obscur, sans aucune requête hors de la machine. Une banque fautive est ainsi
+  en clair et en obscur (depuis le 20 décembre 2026, T425 : sur un écran de 320 × 568, le retour de
+  l'erreur et celui de la bonne réponse doivent être entiers à l'écran et dits au lecteur d'écran),
+  derrière un mandataire témoin (voir plus bas) : aucune requête ne peut sortir de la machine, et
+  l'essai échoue si une requête l'a tenté. Une banque fautive est ainsi
   vue sur la branche de l'Atelier, avant d'arriver sur `main`. Une erreur fait échouer le contrôle ;
   depuis le 15 décembre 2026 (T408, T414), c'en est une aussi qu'un arbre aux étiquettes de moins de
   9,6 px sur un écran de 320 px, ou qu'un `message` d'« erreur » qui ne diffère du message réel
@@ -107,16 +110,27 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   `calendrier/eleve.js` n'en emploie aucune aujourd'hui ; une telle écriture se cherche à la
   relecture. Les autres essais de la page, avec une base locale et Chromium, se lancent à la main :
   leur liste est dans `calendrier/supabase/LISEZMOI.md` (« Les essais »). Ils imitent le site et l'API
-  par des routes de Playwright, mais des demandes leur échappent (Gardien T421, sous un mandataire
-  local qui refuse tout et note chaque tentative) : l'essai de la veille
-  (`scripts/tests/test_calendrier_veille.py`) retire, à la fin de cinq cas, une route qui tenait une
-  demande `cv_reprise` sans réponse, et Playwright envoie alors cette demande au réseau, vers l'hôte
-  de la vraie base (5 tentatives par passage) ; le 15 décembre 2026, l'essai des invariants en a fait
-  14 (12 vers `babash.github.io`, 2 vers l'hôte de la base), celui de la planque une (vers
-  `babash.github.io`) ; le 20 décembre 2026 (Gardien T429, même faux mandataire), la veille 6 (vers
-  l'hôte de la base), les invariants 10 (9 vers `babash.github.io`, 1 vers l'hôte de la base) et la
-  planque 2 (vers `babash.github.io`). D'ici leur correction, on ne les lance que sans accès au réseau, ou derrière
-  un mandataire qui refuse ces hôtes, comme celui des sessions des agents. Depuis le 20 décembre 2026
+  par des routes de Playwright. Des demandes leur échappaient (Gardiens T421 et T429, sous un mandataire
+  local qui refuse tout et note chaque tentative) : la veille 5 ou 6 par passage, vers l'hôte de la
+  vraie base, quand l'essai retirait une route qui tenait une demande `cv_reprise` sans réponse ; les
+  invariants 10 à 14 et la planque 1 ou 2, surtout vers `babash.github.io`, quand l'essai fermait une
+  page ou un contexte avec des demandes encore en route. Depuis le 20 décembre 2026 (T425), ces essais
+  (planque, invariants, veille, courses) et celui des mini-jeux lancent Chromium par
+  `scripts/tests/calendrier_reseau.py`, derrière un **mandataire témoin** local qui refuse tout et note
+  chaque demande avec son heure : rien ne peut sortir de la machine, et l'essai échoue dès qu'une
+  demande a visé un autre hôte que le serveur local. Une demande tenue sans réponse est coupée avant que
+  sa route soit retirée, et, avant de fermer une page ou un contexte, l'essai laisse les routes répondre
+  aux demandes encore en route, 5 secondes au plus. `scripts/tests/test_calendrier_reseau.py` (sans
+  base, une minute) montre que le garde voit chacune de ces fuites, et rien quand elle est fermée. Ces
+  essais peuvent donc se lancer avec le réseau. Le 20 décembre 2026, le Gardien T431 les a joués sur la
+  fusion de T425, avec en plus un mandataire mort dans l'environnement : l'essai à l'envers 3 fois, la
+  planque 3 fois, les invariants et les courses 2 fois, la veille et les mini-jeux une fois ; tous
+  passent, le témoin n'a reçu aucune demande, et les demandes des pages (4 338 dans la planque, 6 015 dans
+  les invariants) visent toutes une adresse imitée. L'Architecte a vu une seule tentative, vers `babash.github.io`, dans l'essai de la
+  planque (1 passage sur 6), refusée par le témoin : l'essai échoue alors, comme il doit. Sa cause la plus
+  probable est une fermeture : des demandes déjà servies restent comptées « en route » (Playwright n'en
+  signale pas la fin), le calme attend alors ses 5 secondes entières, puis ferme sans voir une demande
+  partie dans les derniers instants. Depuis le 20 décembre 2026
   (T426), l'essai de l'envoi différé d'un résultat (`scripts/tests/test_calendrier_envoi.py`) joue la
   page sur une base simulée (`scripts/tests/calendrier_simule.py` : un serveur local répond aux
   fonctions de la base, avec des données inventées) ; il vérifie qu'aucune demande ne part vers un
