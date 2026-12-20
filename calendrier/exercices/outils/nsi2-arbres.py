@@ -259,7 +259,11 @@ FORMES = {}
 
 def arbre(nom, t):
     f = t.forme()
-    if f in FORMES and FORMES[f][0] != nom:
+    # T428 : un arbre de 4 nœuds au plus peut reprendre une forme déjà dessinée (il n'y en a que 14), avec d'autres
+    # étiquettes : c'est le cas des « compléter », dont les 10 lignes ne laissent que deux lignes pour construire l'arbre.
+    petit_autre = taille(t) <= 4 and f in FORMES and sorted(map(str, (n.v for n in t.noeuds()))) != \
+        sorted(map(str, (n.v for n in FORMES[f][1].noeuds())))
+    if f in FORMES and FORMES[f][0] != nom and not petit_autre:
         exiger(False, f"forme d'arbre déjà prise : {nom} a la forme de {FORMES[f][0]} ({f})")
     FORMES.setdefault(f, (nom, t))
     exiger(taille(t) <= 9, f"{nom} : {taille(t)} nœuds (9 au plus, lisible à 320 px)")
@@ -525,13 +529,16 @@ def completer(but, lignes, trous, explication, aides, t=None, var="a", pre=PRE_N
     return item(q, pre)
 
 
-def trace(code, colonnes, visibles, explication, aides, t, construction, var="a", pre=PRE_NOEUD, consigne=None, ou=""):
-    """construction : le début du code, qui construit l'arbre dessiné (vérifié par exécution)."""
+def trace(code, colonnes, visibles, explication, aides, t, construction, var="a", pre=PRE_NOEUD, consigne=None, ou="",
+          depart=True):
+    """construction : le début du code, qui construit l'arbre dessiné (vérifié par exécution).
+    depart=False (T428) : pas de ligne « Avant la boucle » (une variable qui n'existe pas encore avant la boucle)."""
     lignes_ok(code, ou)
-    it = {"code": code, "colonnes": colonnes, "depart": True}
+    it = {"code": code, "colonnes": colonnes, "depart": depart}
     vus, err = CE.tracer(it, code_de(pre))
     exiger(err is None, f"{ou} : traceur : {err}")
-    q = {"code": code, "colonnes": colonnes, "depart": True, "tours": vus or [], "visibles": visibles,
+    exiger(all("?" not in l for l in (vus or [])), f"{ou} : une case vaut « ? » (variable pas encore définie)")
+    q = {"code": code, "colonnes": colonnes, "depart": depart, "tours": vus or [], "visibles": visibles,
          "explication": explication, "aides": aides}
     if consigne:
         q = {"consigne": consigne, **q}
@@ -1488,6 +1495,72 @@ def ex10():
                     ["donnees.arbre", "algo.arbre", "prog.recursivite", "prog.debogage"], [F, M, C], pre=PRE_NOEUD)
 
 
+# ================================================================== les exercices 11 à 18 (T428)
+# Décision de l'enseignant du 15/12 : les exercices 11 à 15 sont « le cœur du bac » (avec deux thèmes cochés, ce sont les
+# derniers qu'une classe voit ; chacun tient seul) : compléter une fonction récursive (11), est-ce un ABR (12), encadrer la
+# hauteur (13), la largeur avec une file (14), la convention d'un sujet (15). Les exercices 16 à 18 reprennent trois
+# exercices du premier pilote (T403), corrigés : associer (16), erreur de construction (17), mémo (18).
+# Rien n'est repris du TD des arbres (arbre/, abr/), des TD type bac (td-bac-arbres/, td-bac-abr/) ni de la banque
+# « Structures de données » (lus avant d'écrire : voir le rapport T428).
+
+def ex11():
+    # Trois fonctions que ni le TD, ni les TD type bac, ni « Structures de données » ne font écrire. Le TD fait compléter
+    # taille, hauteur, somme, nb_feuilles ; le TD type bac, la plus grande somme racine-feuille : on garde la forme
+    # (cas de base, deux appels, une ligne qui combine) avec d'autres combinaisons. 10 lignes au plus, 28 caractères :
+    # d'où « v = a.valeur » (la ligne « return max(a.valeur, g, d) » en aurait 30).
+    # Les arbres : la valeur cherchée est dans le sous-arbre que l'erreur typique oublie (C23).
+    tf = arbre("f11", T(6, T(3, None, T(9)), T(4)))
+    mx = max(n.v for n in tf.noeuds())
+    exiger(mx == tf.g.d.v, "ex11 F : le maximum doit être dans le sous-arbre gauche")
+    F = [completer(f"La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont positives). "
+                   f"Afficher celle de l'arbre dessiné : {mx}.",
+                   ["def maxi(a):", "    if a is None:", "        return {0}", "    v = a.valeur", "    g = maxi(a.gauche)",
+                    "    d = maxi(a.droit)", "    return max(v, {1})", "b = Noeud(3, None, Noeud(9))", "a = Noeud(6, b, Noeud(4))",
+                    "print(maxi(a))"],
+                   [("0", ["a", "None"]), ("g, d", ["d", "g + d"])],
+                   "L'arbre vide renvoie 0, plus petit que toute valeur positive : max ne le garde jamais à la place d'une vraie "
+                   "valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : la plus grande "
+                   "peut être n'importe où, ici sous le nœud 3.",
+                   ["Que doit renvoyer l'arbre vide pour que max ne le choisisse jamais à la place d'une vraie valeur ?",
+                    "Où est la plus grande valeur du dessin ? La dernière ligne regarde-t-elle ce côté ?"],
+                   t=tf, ou="ex11 F")]
+    # Moyen : un « et » de trois conditions ; la valeur négative est dans le sous-arbre droit, que les deux erreurs
+    # proposées oublient (l'appel sur a.gauche, le « and » sans d). Le cas de base (True) est donné, et expliqué.
+    tm = arbre("m11", T(5, T(2), T(8, T(-3))))
+    M = [completer("La fonction positifs doit renvoyer True si toutes les valeurs d'un arbre sont positives, et False sinon. "
+                   "Afficher le résultat pour l'arbre dessiné : False.",
+                   ["def positifs(a):", "    if a is None:", "        return True", "    v = a.valeur", "    g = positifs(a.gauche)",
+                    "    d = positifs({0})", "    return {1}", "c = Noeud(8, Noeud(-3))", "a = Noeud(5, Noeud(2), c)",
+                    "print(positifs(a))"],
+                   [("a.droit", ["a.gauche", "a"]), ("v > 0 and g and d", ["v > 0 or g or d", "v > 0 and g"])],
+                   f"L'arbre est positif s'il l'est partout : la valeur du nœud, tout le sous-arbre gauche et tout le sous-arbre droit. "
+                   f"D'où and, et un appel sur chaque sous-arbre : ici, {nb(-3)} est sous le nœud 8, à droite de la racine. "
+                   f"L'arbre vide ne contient aucune valeur négative : il renvoie True.",
+                   [f"Où est la valeur négative du dessin ? L'appel de la ligne {num(PRE_NOEUD, 5)} descend-il de ce côté ?",
+                    "Pour que tout l'arbre soit positif, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"],
+                   t=tm, ou="ex11 M")]
+    # Costaud : le cas de base n'est plus 0. Des notes sur 20 : l'arbre vide renvoie 20, qui ne gagne jamais contre une
+    # vraie note plus petite. La plus petite note est dans le sous-arbre droit, sous un nœud qui n'a qu'un enfant.
+    tc = arbre("c11", T(12, T(15), T(9, None, T(4))))
+    mn = min(n.v for n in tc.noeuds())
+    exiger(mn == tc.d.d.v, "ex11 C : le minimum doit être au bout du sous-arbre droit")
+    C = [completer(f"Les notes sur 20 d'un devoir sont rangées dans un arbre. La fonction mini doit renvoyer la plus petite note. "
+                   f"Afficher celle de l'arbre dessiné : {mn}.",
+                   ["def mini(a):", "    if a is None:", "        return {0}", "    v = a.valeur", "    g = mini({1})",
+                    "    d = mini(a.droit)", "    return min(v, {2})", "c = Noeud(9, None, Noeud(4))", "a = Noeud(12, Noeud(15), c)",
+                    "print(mini(a))"],
+                   [("20", ["0", "None"]), ("a.gauche", ["a", "a.valeur"]), ("g, d", ["g", "g + d"])],
+                   "Une note ne dépasse jamais 20 : l'arbre vide renvoie 20, que min ne garde jamais à la place d'une note plus "
+                   "petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min "
+                   "compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
+                   ["Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
+                    "Chaque appel doit recevoir un arbre plus petit que a : lequel, à cette ligne ?"],
+                   t=tc, ou="ex11 C")]
+    return exercice(11, "completer", "La fonction récursive à compléter",
+                    "Compléter une fonction récursive sur un arbre : ce que renvoie l'arbre vide, les appels, ce qu'on en fait.",
+                    ["donnees.arbre", "algo.arbre", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
+
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -1715,7 +1788,8 @@ def banque():
         "theme": {"id": "nsi2-arbres", "titre": "Arbres", "nature": "chapitre", "niveaux": ["nsi-tle"], "langage": "python",
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
-        "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10())],
+        "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
+                                              ex11())],
     }
 
 

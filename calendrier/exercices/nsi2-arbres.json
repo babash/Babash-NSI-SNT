@@ -3133,6 +3133,200 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-011",
+   "type": "completer",
+   "titre": "La fonction récursive à compléter",
+   "objectif": "Compléter une fonction récursive sur un arbre : ce que renvoie l'arbre vide, les appels, ce qu'on en fait.",
+   "notions": [
+    "donnees.arbre",
+    "algo.arbre",
+    "prog.recursivite"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "but": "La fonction maxi doit renvoyer la plus grande valeur d'un arbre (ici, toutes les valeurs sont positives). Afficher celle de l'arbre dessiné : 9.",
+       "lignes": [
+        "def maxi(a):",
+        "    if a is None:",
+        "        return {0}",
+        "    v = a.valeur",
+        "    g = maxi(a.gauche)",
+        "    d = maxi(a.droit)",
+        "    return max(v, {1})",
+        "b = Noeud(3, None, Noeud(9))",
+        "a = Noeud(6, b, Noeud(4))",
+        "print(maxi(a))"
+       ],
+       "trous": [
+        {
+         "options": [
+          "0",
+          "a",
+          "None"
+         ],
+         "bonne": 0
+        },
+        {
+         "options": [
+          "d",
+          "g + d",
+          "g, d"
+         ],
+         "bonne": 2
+        }
+       ],
+       "affiche": "9",
+       "explication": "L'arbre vide renvoie 0, plus petit que toute valeur positive : max ne le garde jamais à la place d'une vraie valeur. Puis max compare la valeur du nœud et les plus grandes valeurs de ses deux sous-arbres : la plus grande peut être n'importe où, ici sous le nœud 3.",
+       "aides": [
+        "Que doit renvoyer l'arbre vide pour que max ne le choisisse jamais à la place d'une vraie valeur ?",
+        "Où est la plus grande valeur du dessin ? La dernière ligne regarde-t-elle ce côté ?"
+       ],
+       "arbre": {
+        "v": 6,
+        "g": {
+         "v": 3,
+         "d": {
+          "v": 9
+         }
+        },
+        "d": {
+         "v": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "but": "La fonction positifs doit renvoyer True si toutes les valeurs d'un arbre sont positives, et False sinon. Afficher le résultat pour l'arbre dessiné : False.",
+       "lignes": [
+        "def positifs(a):",
+        "    if a is None:",
+        "        return True",
+        "    v = a.valeur",
+        "    g = positifs(a.gauche)",
+        "    d = positifs({0})",
+        "    return {1}",
+        "c = Noeud(8, Noeud(-3))",
+        "a = Noeud(5, Noeud(2), c)",
+        "print(positifs(a))"
+       ],
+       "trous": [
+        {
+         "options": [
+          "a.gauche",
+          "a",
+          "a.droit"
+         ],
+         "bonne": 2
+        },
+        {
+         "options": [
+          "v > 0 or g or d",
+          "v > 0 and g",
+          "v > 0 and g and d"
+         ],
+         "bonne": 2
+        }
+       ],
+       "affiche": "False",
+       "explication": "L'arbre est positif s'il l'est partout : la valeur du nœud, tout le sous-arbre gauche et tout le sous-arbre droit. D'où and, et un appel sur chaque sous-arbre : ici, −3 est sous le nœud 8, à droite de la racine. L'arbre vide ne contient aucune valeur négative : il renvoie True.",
+       "aides": [
+        "Où est la valeur négative du dessin ? L'appel de la ligne 11 descend-il de ce côté ?",
+        "Pour que tout l'arbre soit positif, faut-il qu'une seule des trois conditions soit vraie, ou les trois ?"
+       ],
+       "arbre": {
+        "v": 5,
+        "g": {
+         "v": 2
+        },
+        "d": {
+         "v": 8,
+         "g": {
+          "v": -3
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "but": "Les notes sur 20 d'un devoir sont rangées dans un arbre. La fonction mini doit renvoyer la plus petite note. Afficher celle de l'arbre dessiné : 4.",
+       "lignes": [
+        "def mini(a):",
+        "    if a is None:",
+        "        return {0}",
+        "    v = a.valeur",
+        "    g = mini({1})",
+        "    d = mini(a.droit)",
+        "    return min(v, {2})",
+        "c = Noeud(9, None, Noeud(4))",
+        "a = Noeud(12, Noeud(15), c)",
+        "print(mini(a))"
+       ],
+       "trous": [
+        {
+         "options": [
+          "0",
+          "20",
+          "None"
+         ],
+         "bonne": 1
+        },
+        {
+         "options": [
+          "a.gauche",
+          "a",
+          "a.valeur"
+         ],
+         "bonne": 0
+        },
+        {
+         "options": [
+          "g",
+          "g + d",
+          "g, d"
+         ],
+         "bonne": 2
+        }
+       ],
+       "affiche": "4",
+       "explication": "Une note ne dépasse jamais 20 : l'arbre vide renvoie 20, que min ne garde jamais à la place d'une note plus petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
+       "aides": [
+        "Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
+        "Chaque appel doit recevoir un arbre plus petit que a : lequel, à cette ligne ?"
+       ],
+       "arbre": {
+        "v": 12,
+        "g": {
+         "v": 15
+        },
+        "d": {
+         "v": 9,
+         "d": {
+          "v": 4
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
