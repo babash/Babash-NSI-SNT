@@ -3327,6 +3327,381 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-012",
+   "type": "vraifaux",
+   "titre": "Est-ce un ABR ?",
+   "objectif": "Dire si un arbre binaire est un arbre binaire de recherche, en comparant chaque clé à tous ses ancêtres.",
+   "notions": [
+    "donnees.arbre.abr"
+   ],
+   "relu": false,
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": true,
+       "explication": "Chaque clé est plus grande que tout son sous-arbre gauche et plus petite que tout le droit : l'infixe 11 20 32 36 40 est croissant.",
+       "arbre": {
+        "v": 20,
+        "g": {
+         "v": 11
+        },
+        "d": {
+         "v": 32,
+         "d": {
+          "v": 40,
+          "g": {
+           "v": 36
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": false,
+       "explication": "25 est à gauche de 18, mais il est plus grand que 18 : il devrait être à sa droite.",
+       "arbre": {
+        "v": 18,
+        "g": {
+         "v": 25,
+         "g": {
+          "v": 9
+         }
+        },
+        "d": {
+         "v": 30,
+         "g": {
+          "v": 22
+         }
+        }
+       }
+      },
+      {
+       "texte": "Dans cet arbre, chaque enfant gauche est plus petit que son parent, et chaque enfant droit plus grand.",
+       "reponse": true,
+       "explication": "C'est vrai nœud par nœud : 9 < 14 < 35 et 14 < 30 < 41.",
+       "arbre": {
+        "v": 30,
+        "g": {
+         "v": 14,
+         "g": {
+          "v": 9
+         },
+         "d": {
+          "v": 35
+         }
+        },
+        "d": {
+         "v": 41
+        }
+       }
+      },
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": false,
+       "explication": "35 est bien à droite de 14, mais dans le sous-arbre gauche de 30 : il devrait être plus petit que 30. On compare chaque clé à tous ses ancêtres.",
+       "arbre": {
+        "v": 30,
+        "g": {
+         "v": 14,
+         "g": {
+          "v": 9
+         },
+         "d": {
+          "v": 35
+         }
+        },
+        "d": {
+         "v": 41
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": false,
+       "explication": "22 est bien à gauche de 40, mais il est dans le sous-arbre droit de 25 : il devrait être plus grand que 25.",
+       "arbre": {
+        "v": 25,
+        "g": {
+         "v": 12,
+         "g": {
+          "v": 7
+         },
+         "d": {
+          "v": 18
+         }
+        },
+        "d": {
+         "v": 40,
+         "g": {
+          "v": 22
+         },
+         "d": {
+          "v": 47
+         }
+        }
+       }
+      },
+      {
+       "texte": "Dans cet arbre, la clé 55 est mal placée.",
+       "reponse": true,
+       "explication": "55 est à droite de 45 (juste), mais dans le sous-arbre gauche de 50 : il devrait être plus petit que 50.",
+       "arbre": {
+        "v": 50,
+        "g": {
+         "v": 30,
+         "g": {
+          "v": 20
+         },
+         "d": {
+          "v": 45,
+          "d": {
+           "v": 55
+          }
+         }
+        },
+        "d": {
+         "v": 70
+        }
+       }
+      },
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": true,
+       "explication": "Pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, celles de son sous-arbre droit plus grandes. Son parcours infixe, 8 11 15 21 33 39 47 60, est croissant. Un ABR n'a pas besoin d'être équilibré.",
+       "arbre": {
+        "v": 33,
+        "g": {
+         "v": 15,
+         "g": {
+          "v": 8,
+          "d": {
+           "v": 11
+          }
+         },
+         "d": {
+          "v": 21
+         }
+        },
+        "d": {
+         "v": 60,
+         "g": {
+          "v": 47,
+          "g": {
+           "v": 39
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Dans cet arbre, la clé 47 est mal placée.",
+       "reponse": false,
+       "explication": "47 est à gauche de 52 et à droite de 40 : il est bien placé. C'est 44 qui l'est mal : il est dans le sous-arbre gauche de 40 et de 28.",
+       "arbre": {
+        "v": 40,
+        "g": {
+         "v": 28,
+         "g": {
+          "v": 21,
+          "d": {
+           "v": 44
+          }
+         }
+        },
+        "d": {
+         "v": 52,
+         "g": {
+          "v": 47
+         }
+        }
+       }
+      },
+      {
+       "texte": "Cet arbre est un arbre binaire de recherche (ABR).",
+       "reponse": true,
+       "explication": "35 est à droite de 20 et dans le sous-arbre gauche de 50 : entre les deux. 28 est entre 20 et 35. Un ABR peut avoir une seule branche, qui tourne.",
+       "arbre": {
+        "v": 50,
+        "g": {
+         "v": 20,
+         "d": {
+          "v": 35,
+          "g": {
+           "v": 28
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "items": [
+      {
+       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 17.",
+       "reponse": true,
+       "explication": "La clé ? est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient.",
+       "arbre": {
+        "v": 20,
+        "g": {
+         "v": 12,
+         "g": {
+          "v": 7,
+          "d": {
+           "v": 9
+          }
+         },
+         "d": {
+          "v": "?"
+         }
+        },
+        "d": {
+         "v": 31
+        }
+       }
+      },
+      {
+       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 9.",
+       "reponse": false,
+       "explication": "La clé ? est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas.",
+       "arbre": {
+        "v": 8,
+        "g": {
+         "v": 3,
+         "g": {
+          "v": 1
+         },
+         "d": {
+          "v": 6,
+          "d": {
+           "v": "?"
+          }
+         }
+        },
+        "d": {
+         "v": 13,
+         "g": {
+          "v": 11
+         }
+        }
+       }
+      },
+      {
+       "texte": "Pour que cet arbre soit un ABR, la clé ? doit être plus grande que 40.",
+       "reponse": true,
+       "explication": "La clé ? est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent.",
+       "arbre": {
+        "v": 40,
+        "g": {
+         "v": 25,
+         "g": {
+          "v": 18
+         }
+        },
+        "d": {
+         "v": 50,
+         "g": {
+          "v": "?"
+         },
+         "d": {
+          "v": 62,
+          "g": {
+           "v": 57
+          }
+         }
+        }
+       }
+      },
+      {
+       "texte": "Aucune valeur de la clé ? ne fait de cet arbre un ABR.",
+       "reponse": true,
+       "explication": "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la clé ?.",
+       "arbre": {
+        "v": 30,
+        "g": {
+         "v": 12,
+         "g": {
+          "v": 5,
+          "d": {
+           "v": 33
+          }
+         }
+        },
+        "d": {
+         "v": 45,
+         "d": {
+          "v": "?"
+         }
+        }
+       }
+      },
+      {
+       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 26.",
+       "reponse": false,
+       "explication": "La clé ? est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41.",
+       "arbre": {
+        "v": 60,
+        "g": {
+         "v": 27,
+         "g": {
+          "v": 15
+         },
+         "d": {
+          "v": 41,
+          "g": {
+           "v": "?"
+          }
+         }
+        },
+        "d": {
+         "v": 72,
+         "d": {
+          "v": 80
+         }
+        }
+       }
+      },
+      {
+       "texte": "Pour que cet arbre soit un ABR, la clé ? doit être plus petite que la racine 14.",
+       "reponse": false,
+       "explication": "La clé ? est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22.",
+       "arbre": {
+        "v": 14,
+        "g": {
+         "v": 6
+        },
+        "d": {
+         "v": 22,
+         "g": {
+          "v": "?",
+          "g": {
+           "v": 16
+          }
+         },
+         "d": {
+          "v": 29,
+          "d": {
+           "v": 35
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -182,6 +182,31 @@ def est_abr(t, lo=None, hi=None):
     return est_abr(t.g, lo, t.v) and est_abr(t.d, t.v, hi)
 
 
+def mal_placees(t, lo=None, hi=None):
+    """T428 : les clés qui ne respectent pas l'encadrement donné par TOUS leurs ancêtres (pas seulement le parent)."""
+    if t is None:
+        return []
+    faute = (lo is not None and t.v <= lo) or (hi is not None and t.v >= hi)
+    return ([t.v] if faute else []) + mal_placees(t.g, lo, t.v) + mal_placees(t.d, t.v, hi)
+
+
+def localement_ordonne(t):
+    """Chaque enfant gauche est plus petit que son parent, chaque enfant droit plus grand (la vérification fausse)."""
+    return all((n.g is None or n.g.v < n.v) and (n.d is None or n.d.v > n.v) for n in t.noeuds())
+
+
+def remplace(t, x, v):
+    """Une copie de t où l'étiquette x devient v."""
+    return None if t is None else T(v if t.v == x else t.v, remplace(t.g, x, v), remplace(t.d, x, v))
+
+
+def possibles(t, x="?", haut=100):
+    """Les entiers de 1 à haut − 1 que peut valoir la clé x pour que t soit un ABR (clés toutes différentes) :
+    calculés par essai de chaque valeur, pas par la règle."""
+    cles = {n.v for n in t.noeuds() if n.v != x}
+    return [v for v in range(1, haut) if v not in cles and est_abr(remplace(t, x, v))]
+
+
 def chemin_abr(t, v):
     """Les clés comparées en cherchant v dans l'ABR t (jusqu'à v, ou jusqu'au dernier nœud avant le vide)."""
     out, n = [], t
@@ -1561,6 +1586,77 @@ def ex11():
                     ["donnees.arbre", "algo.arbre", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
 
 
+def ex12():
+    # « Est-ce un ABR ? » sur des arbres DESSINÉS (la banque voisine, 019 Moyen, le demande sur un arbre écrit en code, et
+    # le TD le fait cocher sur trois arbres de même forme). L'erreur visée : comparer une clé à son parent seulement
+    # (TD : « Il faut comparer chaque clé à tous ses ancêtres »). Chaque affirmation a son arbre ; tout est calculé :
+    # est_abr (bornes de tous les ancêtres), mal_placees, localement_ordonne, possibles (chaque valeur essayée).
+    ABR = "Cet arbre est un arbre binaire de recherche (ABR)."
+    def exp_abr(t):
+        return f"Pour chaque nœud, toutes les clés de son sous-arbre gauche sont plus petites, celles de son sous-arbre droit plus grandes. Son parcours infixe, {suite(infixe(t))}, est croissant."
+    fa = arbre("f12a", T(20, T(11), T(32, None, T(40, T(36)))))
+    fb = arbre("f12b", T(18, T(25, T(9)), T(30, T(22))))
+    fd = arbre("f12d", T(30, T(14, T(9), T(35)), T(41)))
+    exiger(est_abr(fa) and not est_abr(fb) and not est_abr(fd), "ex12 F : ABR")
+    exiger(mal_placees(fb) == [25] and mal_placees(fd) == [35] and localement_ordonne(fd), "ex12 F : clés mal placées")
+    F = [
+        vf(fa, ABR, est_abr, True, f"Chaque clé est plus grande que tout son sous-arbre gauche et plus petite que tout le droit : l'infixe {suite(infixe(fa))} est croissant."),
+        vf(fb, ABR, est_abr, False, "25 est à gauche de 18, mais il est plus grand que 18 : il devrait être à sa droite."),
+        # la vérification fausse, vraie ici, juste avant l'affirmation sur le même arbre
+        vf(fd, "Dans cet arbre, chaque enfant gauche est plus petit que son parent, et chaque enfant droit plus grand.",
+           localement_ordonne, True, "C'est vrai nœud par nœud : 9 < 14 < 35 et 14 < 30 < 41.", secrets=["n'est pas un ABR"]),
+        vf(fd, ABR, est_abr, False,
+           "35 est bien à droite de 14, mais dans le sous-arbre gauche de 30 : il devrait être plus petit que 30. "
+           "On compare chaque clé à tous ses ancêtres."),
+    ]
+    ma = arbre("m12a", T(25, T(12, T(7), T(18)), T(40, T(22), T(47))))
+    mb = arbre("m12b", T(50, T(30, T(20), T(45, None, T(55))), T(70)))
+    mc = arbre("m12c", T(33, T(15, T(8, None, T(11)), T(21)), T(60, T(47, T(39)))))
+    md = arbre("m12d", T(40, T(28, T(21, None, T(44))), T(52, T(47))))
+    mf = arbre("m12f", T(50, T(20, None, T(35, T(28)))))
+    exiger(mal_placees(ma) == [22] and mal_placees(mb) == [55] and est_abr(mc) and mal_placees(md) == [44]
+           and est_abr(mf), "ex12 M : clés mal placées")
+    M = [
+        vf(ma, ABR, est_abr, False,
+           "22 est bien à gauche de 40, mais il est dans le sous-arbre droit de 25 : il devrait être plus grand que 25."),
+        vf(mb, "Dans cet arbre, la clé 55 est mal placée.", lambda t: mal_placees(t) == [55], True,
+           "55 est à droite de 45 (juste), mais dans le sous-arbre gauche de 50 : il devrait être plus petit que 50."),
+        vf(mc, ABR, est_abr, True, exp_abr(mc) + " Un ABR n'a pas besoin d'être équilibré."),
+        vf(md, "Dans cet arbre, la clé 47 est mal placée.", lambda t: 47 in mal_placees(t), False,
+           "47 est à gauche de 52 et à droite de 40 : il est bien placé. C'est 44 qui l'est mal : il est dans le sous-arbre gauche de 40 et de 28."),
+        vf(mf, ABR, est_abr, True,
+           "35 est à droite de 20 et dans le sous-arbre gauche de 50 : entre les deux. 28 est entre 20 et 35. Un ABR peut avoir une seule branche, qui tourne."),
+    ]
+    # Costaud : une clé « ? » à placer. Les valeurs possibles sont calculées en essayant chaque entier de 1 à 99.
+    ca = arbre("c12a", T(20, T(12, T(7, None, T(9)), T("?")), T(31)))
+    cb = arbre("c12b", T(8, T(3, T(1), T(6, None, T("?"))), T(13, T(11))))
+    cc = arbre("c12c", T(40, T(25, T(18)), T(50, T("?"), T(62, T(57)))))
+    cd = arbre("c12d", T(30, T(12, T(5, None, T(33))), T(45, None, T("?"))))
+    ce = arbre("c12e", T(60, T(27, T(15), T(41, T("?"))), T(72, None, T(80))))
+    cf = arbre("c12f", T(14, T(6), T(22, T("?", T(16)), T(29, None, T(35)))))
+    pa, pb, pc, pd, pe, pf = (possibles(x) for x in (ca, cb, cc, cd, ce, cf))
+    exiger(pa == list(range(13, 20)) and pb == [7] and pc == list(range(41, 50)) and pd == [] and
+           pe == list(range(28, 41)) and pf == list(range(17, 22)), f"ex12 C : valeurs possibles {pa} {pb} {pc} {pd} {pe} {pf}")
+    PEUT = "Pour que cet arbre soit un ABR, la clé ? peut valoir {}."
+    C = [
+        vf(ca, PEUT.format(17), lambda t: 17 in possibles(t), True,
+           "La clé ? est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient."),
+        vf(cb, PEUT.format(9), lambda t: 9 in possibles(t), False,
+           "La clé ? est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas."),
+        vf(cc, "Pour que cet arbre soit un ABR, la clé ? doit être plus grande que 40.", lambda t: all(v > 40 for v in possibles(t)), True,
+           "La clé ? est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent."),
+        vf(cd, "Aucune valeur de la clé ? ne fait de cet arbre un ABR.", lambda t: possibles(t) == [], True,
+           "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la clé ?."),
+        vf(ce, PEUT.format(26), lambda t: 26 in possibles(t), False,
+           "La clé ? est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41."),
+        vf(cf, "Pour que cet arbre soit un ABR, la clé ? doit être plus petite que la racine 14.", lambda t: all(v < 14 for v in possibles(t)), False,
+           "La clé ? est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22."),
+    ]
+    return exercice(12, "vraifaux", "Est-ce un ABR ?",
+                    "Dire si un arbre binaire est un arbre binaire de recherche, en comparant chaque clé à tous ses ancêtres.",
+                    ["donnees.arbre.abr"], [F, M, C])
+
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -1789,7 +1885,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11())],
+                                              ex11(), ex12())],
     }
 
 
