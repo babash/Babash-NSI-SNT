@@ -695,7 +695,7 @@
         "retours_par_reponse": {
           "type": "object",
           "minProperties": 1,
-          "maxProperties": 6,
+          "maxProperties": 12,
           "propertyNames": {
             "minLength": 1,
             "maxLength": 60
@@ -705,7 +705,19 @@
             "minLength": 3,
             "maxLength": 200
           },
-          "description": "T408, facultatif : un retour pour une réponse fausse précise (la réponse tapée, comparée comme la réponse juste : espaces, guillemets, virgule finale), montré avant « retour ». Seulement si l'erreur que le retour nomme est la seule cause possible de cette réponse (R28). Jamais la réponse juste."
+          "description": "T408, facultatif : un retour pour une réponse fausse précise, montré avant « retour ». La réponse tapée et la clé sont comparées comme la réponse juste (espaces, guillemets, virgule finale) et, depuis T425, sans la casse ni les espaces autour de « = », « == », « != », « <= », « >= ». Seulement si l'erreur que le retour nomme est la seule cause possible de cette réponse (R28). Jamais la réponse juste. 12 clés au plus (T425 : 6 erreurs typiques et 6 écritures de la bonne réponse, voir « formes »)."
+        },
+        "formes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "description": "T425, facultatif (sortie à taper seulement) : les clés de « retours_par_reponse » qui sont la bonne réponse écrite autrement (« 3 et 6 » pour « 3 6 », « vide » pour « None »). Leur retour s'écrit seul, sans « Ce n'est pas … » : il dit ce qui est juste, puis comment le programme l'écrit, sans donner la réponse. La page ne l'accepte pas pour autant : c'est un essai à reprendre."
         }
       },
       "oneOf": [

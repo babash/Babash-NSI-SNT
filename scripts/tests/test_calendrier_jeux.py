@@ -457,7 +457,24 @@ def preambule(page):
     verifier("Lequel des deux s'affiche en premier ?" in annonce(page), f"sortie, retour par réponse : {annonce(page)!r}")
     page.fill("#rep", "1, 5")
     page.press("#rep", "Enter")
-    verifier("Ce n'est pas 1, 5. Suis chaque flèche depuis la racine." in annonce(page), f"sortie, retour de la question : {annonce(page)!r}")
+    # T425 (M9) : la réponse tapée est citée entre guillemets, avec ses espaces insécables
+    o, f = chr(0xAB) + chr(0xA0), chr(0xA0) + chr(0xBB)
+    verifier(f"Ce n'est pas {o}1, 5{f}. Suis chaque flèche depuis la racine." in annonce(page), f"sortie, retour de la question : {annonce(page)!r}")
+    # T425 : une écriture juste autrement (« formes ») : son retour seul, sans « Ce n'est pas » ; clés sans la casse
+    # ni les espaces autour de « = » ; une longue réponse sans espace se replie dans le retour, sans défilement
+    ex = json.loads(json.dumps(par_type["sortie"]))
+    q = ex["niveaux"][0]["items"][0]
+    q["retours_par_reponse"] = {"1 et 5": "Tes deux valeurs sont les bonnes. Mais print écrit-il le mot et ?", "g = 1, d = 5": "Que fait print des noms des variables ?"}
+    q["formes"] = ["1 et 5", "g = 1, d = 5"]
+    page.evaluate("([ex, n]) => lancer(ex, n)", [ex, 1])
+    for tape in ("1 ET 5", "G=1,d=5"):
+        page.fill("#rep", tape)
+        page.press("#rep", "Enter")
+        a = annonce(page)
+        verifier(a.startswith("À revoir : ") and "Ce n'est pas" not in a and ("le mot et" in a or "noms des variables" in a), f"sortie, forme « {tape} » : {a!r}")
+    page.fill("#rep", "x" * 60)
+    page.press("#rep", "Enter")
+    verifier(o + "x" * 60 + f in annonce(page) and page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "sortie : une longue réponse citée, sans défilement horizontal")
     # associer : les en-têtes de la question, dans la consigne et au-dessus des listes
     page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["associer"], 1])
     verifier(page.locator(".colonnes h3").all_text_contents() == ["Les programmes", "Ce qu'ils affichent"] and "Touche un élément de « Les programmes »" in page.inner_text("#zone"),

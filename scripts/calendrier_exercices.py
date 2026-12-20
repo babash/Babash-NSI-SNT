@@ -351,6 +351,12 @@ def norm_reponse(v):
     return out
 
 
+def cle_retour(v):
+    """Une clé de « retours_par_reponse » d'une sortie à taper, comparée comme la page (CV.cleRetour, jeux.js, T425) :
+    comme la réponse (norm_reponse), sans la casse, ni les espaces autour de « = », « == », « != », « <= », « >= »."""
+    return re.sub(r" ?([!<>=]?=) ?", r"\1", norm_reponse(v).lower())
+
+
 def opt_sortie(o):
     return "\n".join(x.strip() for x in o.split(" / "))
 
@@ -505,9 +511,24 @@ def forme(chap, ex, ou, rp):
                         elif int(k) == it.get("reponse"):
                             rp.erreur(o2, f"retours_par_reponse : « {k} » est la bonne réponse")
                 elif "reponse" in it:
+                    vues = {}
                     for k in rpr:
                         if norm_reponse(k) == norm_reponse(it["reponse"]):
                             rp.erreur(o2, f"retours_par_reponse : « {k} » s'écrit comme la bonne réponse : la page l'accepte, ce retour ne serait jamais montré")
+                        elif cle_retour(k) in vues:
+                            rp.erreur(o2, f"retours_par_reponse : « {k} » et « {vues[cle_retour(k)]} » sont la même clé pour la page (sans la casse ni les espaces autour de « = ») : seul le premier retour serait montré")
+                        vues.setdefault(cle_retour(k), k)
+                    if len(rpr) > 12:
+                        rp.erreur(o2, f"retours_par_reponse : {len(rpr)} clés, 12 au plus")
+                    for k in it.get("formes") or []:
+                        if k not in rpr:
+                            rp.erreur(o2, f"formes : « {k} » n'est pas une clé de « retours_par_reponse »")
+                        elif norm_reponse(k) == norm_reponse(it["reponse"]):
+                            rp.erreur(o2, f"formes : « {k} » s'écrit comme la bonne réponse : ce n'est pas une autre écriture")
+                if t == "combien" and len(rpr) > 6:
+                    rp.erreur(o2, f"retours_par_reponse : {len(rpr)} clés, 6 au plus pour un compteur")
+                if it.get("formes") is not None and not (t == "sortie" and "reponse" in it):
+                    rp.erreur(o2, "« formes » ne sert qu'à une sortie à taper (un compteur n'a qu'une écriture de chaque nombre)")
                 juste_txt = str(it.get("reponse", ""))
                 for txt in [it.get("retour", "")] + list(rpr.values()):
                     if txt and juste_txt and (re.search(r"(?<![\w.])" + re.escape(juste_txt) + r"(?![\w])", txt) if t == "combien" else (len(juste_txt) >= 2 and juste_txt in txt)):

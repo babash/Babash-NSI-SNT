@@ -187,7 +187,7 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 @media (min-width: 560px) { .colonnes { grid-template-columns: 1fr 1fr; } }
 .colonnes h3, .sous { font: 400 .8rem var(--td-mono); text-transform: uppercase; color: var(--ink-soft); margin: 6px 0; }
 .affirmation { font-size: 1.05rem; }
-.retour-jeu { min-height: 1.5em; }
+.retour-jeu { min-height: 1.5em; overflow-wrap: anywhere; } /* T425 : une longue réponse citée sans espace se replie */
 .aide { margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--td-encre); background: var(--td-encore-fond); font-size: .92rem; }
 .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .actions .btn { flex: 1 1 auto; }

@@ -36,6 +36,14 @@
     }
     return out;
   };
+  // T425 : une clé de « retours_par_reponse » (sortie à taper) et la réponse tapée, écrites pour être comparées :
+  // comme la réponse (CV.normReponse), et en plus sans la casse ni les espaces autour de « = », « == », « != », « <= », « >= »
+  // (« x=3, Y = 6 » retrouve la clé « x = 3, y = 6 »). La réponse juste, elle, reste comparée par CV.normReponse seul (Python distingue la casse).
+  CV.cleRetour = function (v) { return CV.normReponse(v).toLowerCase().replace(/ ?([!<>=]?=) ?/g, "$1"); };
+  // T425 : un texte tapé par l'élève, cité entre guillemets français, avec les espaces insécables de la typographie
+  // (écrites par leur code), échappé pour la page
+  var GUI_O = String.fromCharCode(0xAB, 0xA0), GUI_F = String.fromCharCode(0xA0, 0xBB);
+  CV.cite = function (t) { return GUI_O + CV.esc(t) + GUI_F; };
   // ce qui manque à une réponse « presque » juste (pour un retour qui aide, sans donner la réponse)
   CV.presque = function (tape, attendu) {
     var a = CV.normReponse(tape), b = CV.normReponse(attendu);
@@ -391,13 +399,15 @@
     }
     function info(msg) { G.msg = msg; G.cls = "info"; aMontrer = 2; dessiner(); }
     // T408 : le retour d'une réponse fausse à « combien » ou à la sortie à taper. D'abord celui que la question
-    // prévoit pour cette réponse précise (« retours_par_reponse », clés comparées comme la réponse) ; pour la sortie,
-    // sinon, un « Presque : … » écrit seul (CV.presque) ; puis celui de la question (« retour ») ; sinon une phrase
-    // vraie quelle que soit la question.
+    // prévoit pour cette réponse précise (« retours_par_reponse ») ; pour la sortie, sinon, un « Presque : … » écrit
+    // seul (CV.presque) ; puis celui de la question (« retour ») ; sinon une phrase vraie quelle que soit la question.
+    // T425 : pour la sortie, les clés sont comparées comme CV.cleRetour les écrit (sans la casse, ni les espaces autour
+    // de « = ») ; une clé de « formes » est une réponse juste écrite autrement : son retour s'écrit seul, sans
+    // « Ce n'est pas … ». Renvoie { texte, forme } (texte vide : aucune clé).
     function retourPropre(q, donne) {
-      var t = q.retours_par_reponse; if (!t) return "";
-      var cle = Object.keys(t).filter(function (k) { return type === "combien" ? String(+k) === donne : CV.normReponse(k) === CV.normReponse(donne); })[0];
-      return cle == null ? "" : t[cle];
+      var t = q.retours_par_reponse; if (!t) return { texte: "" };
+      var cle = Object.keys(t).filter(function (k) { return type === "combien" ? String(+k) === donne : CV.cleRetour(k) === CV.cleRetour(donne); })[0];
+      return cle == null ? { texte: "" } : { texte: t[cle], forme: type === "sortie" && (q.formes || []).indexOf(cle) >= 0 };
     }
     function retourCombien(q) {
       if (q.retour) return q.retour;
@@ -524,7 +534,7 @@
         }
         if (type === "combien") {
           if (s.n === q.reponse) return juste(q.explication);
-          return rate("Ce n'est pas " + s.n + ". " + esc(retourPropre(q, String(s.n)) || retourCombien(q)));
+          return rate("Ce n'est pas " + s.n + ". " + esc(retourPropre(q, String(s.n)).texte || retourCombien(q)));
         }
         if (type === "bits") {
           if (s.bits === q.reponse) return juste(q.explication);
@@ -547,8 +557,11 @@
           s.rep = rep;
           if (!rep) return info("Écris ta réponse avant de vérifier.");
           if (CV.normReponse(rep) === CV.normReponse(q.reponse)) return juste(q.explication);
-          var propre = retourPropre(q, rep), presque = propre ? "" : CV.presque(rep, q.reponse);
-          return rate(presque ? esc(presque) : "Ce n'est pas " + esc(rep) + ". " + esc(propre || q.retour || "Refais la trace, ligne par ligne : note la valeur de chaque variable."));
+          var propre = retourPropre(q, rep), presque = propre.texte ? "" : CV.presque(rep, q.reponse);
+          if (propre.forme) return rate(esc(propre.texte));
+          // T425 (M9 de la Critique T424) : la réponse tapée est citée entre guillemets (« Ce n'est pas « vide ». ») :
+          // sans eux, une réponse en mots se lit comme une affirmation sur le programme (« Ce n'est pas l'arbre vide. »)
+          return rate(presque ? esc(presque) : "Ce n'est pas " + CV.cite(rep) + ". " + esc(propre.texte || q.retour || "Refais la trace, ligne par ligne : note la valeur de chaque variable."));
         }
       }
     }
