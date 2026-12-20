@@ -296,7 +296,9 @@ def noeuds(a):
 
 def etiquette(v):
     """L'étiquette telle que la page l'écrit (String(v) en JavaScript) : un nombre entier écrit 10.0 dans la
-    banque s'affiche 10, en 2 caractères (str(10.0) en donnerait 4)."""
+    banque s'affiche 10, en 2 caractères (str(10.0) en donnerait 4). Vrai pour toute étiquette réaliste (entiers,
+    décimaux, lettres ; relevé du Gardien T418 sur 20 024 valeurs) ; seules diffèrent les écritures en exposant
+    (1e-07 ici, 1e-7 dans la page) et des valeurs absurdes pour une étiquette (true, null, un entier au-delà de 2**53)."""
     if isinstance(v, float) and v.is_integer() and abs(v) < 1e21:
         return str(int(v))
     return str(v)
