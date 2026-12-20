@@ -12,7 +12,8 @@
    (cv_entrer_commun, par assets/compte-commun.js, qui garde le jeton de la planque), on y voit son
    avatar, la base annonce les gains (crédits, hauts faits) ; un ancien code du Calendrier marche
    encore et se relie (cv_relier_planque) ; « Jouer sans compte » (cv_calendrier_sans_compte) ne
-   garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant, mot pour mot.
+   garde rien, ni en ligne ni sur l'appareil. Sans ce réglage, la page est celle d'avant T294, mot pour mot, sauf
+   l'écran du calendrier, qui montre depuis T426 la carte (voir LA CARTE plus bas), sans un mot de la planque.
    LES INVARIANTS DE L'APPAREIL (T298, après le quatrième tour du Gardien T299), avec le réglage « vacances ». Ils sont
    tenus par construction :
    - I1. Une session du Calendrier reliée à une planque (entrée par la planque, ou code relié, quel que soit le chemin
@@ -46,20 +47,33 @@
      (le jeu compris), ouvrirFeuille() pour la fenêtre ; elles consultent sessionAccordee() avant de dessiner, et
      renoncer() sinon (abandonner la session, repartir du début). calendrier(), compte(), jouer() et reverifier() la
      consultent aussi avant d'appeler la base. fermer() retire la fenêtre ;
-   - après le dessin d'un écran, quatre mises à jour partielles, nommées, écrivent encore dans la page sans repasser par
+   - après le dessin d'un écran, cinq mises à jour partielles, nommées, écrivent encore dans la page sans repasser par
      une porte : la jauge (lancerDirect), l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? »
-     (relierOui) et le jeu, dans #jeu (CV.jouer, arrêté par afficher() au dessin suivant, par actif). Une réponse de la
-     base n'y est dessinée que pour la session qui l'a demandée (et, pour la jauge, le même calendrier) ;
+     (relierOui), le jeu, dans #jeu (CV.jouer, arrêté par afficher() au dessin suivant, par actif) et, depuis T426, la
+     carte, dans #carte (dessinerCarte : la route, les balises, l'avatar qui marche ; arrêtée de même, par actif). Une
+     réponse de la base n'y est dessinée que pour la session qui l'a demandée (et, pour la jauge, le même calendrier) ;
+     chaque attente de la carte (l'avatar de la planque, un pas de la marche, la bulle, un changement de largeur)
+     commence par encore() : la même session, le même calendrier, le même état, le même écran, et elle dans actif ;
    - un code ne s'affiche que par avecCodeVerifie() (cv_reprise juste avant, puis codeAffichable ; relié ou injoignable :
      pas de code), seule à appeler les deux écrans qui le montrent ; puis veillerCode() redemande à la base tant qu'un
      code est à l'écran (afficher() et fermer() l'arrêtent dès qu'il n'y en a plus), et retirerCode() les retire tous
      ensemble ; l'attente n'a aucun bouton ; demarrer() consomme l'intention (I3) ; garderSession() demande au portier
      où vit la session (I5).
-   Table des états : calendrier/supabase/LISEZMOI.md. Un écran de plus (la carte) : une fonction qui dessine par
-   afficher(), se déclare dans actif s'il tourne, et ajoute ses boutons dans ACTIONS.
+   Table des états : calendrier/supabase/LISEZMOI.md. Un écran de plus : une fonction qui dessine par afficher(), se
+   déclare dans actif s'il tourne, et ajoute ses boutons dans ACTIONS (ce qu'a fait la carte, T426).
+   LA CARTE (T426, « Le relais des balises », maquette et feuille du Designer : assets/carte-calendrier.css) : la vue
+   par défaut du calendrier (« Ta route ») ; « Voir les cases » montre la vue d'avant (tuiles, « À faire maintenant »,
+   la grille), « Voir ma route » y revient, sans rien redemander à la base. Le calcul est dans calendrier/carte.js
+   (fonctions pures). Tout se déduit de ce que la base rend déjà (cv_calendrier, ou cv_calendrier_sans_compte) : rien de
+   nouveau en base, rien de gardé sur l'appareil (la vue choisie et la place de l'avatar restent en mémoire, le temps
+   que la page est ouverte). L'avatar : celui de la planque (entrée par la planque, avec le réglage ; lu par
+   commun_reprise, comme avant) ; sinon l'Esprit en capuche et le margouillat, le compagnon de départ de tout le
+   monde, qui ne sont l'avatar de personne. Avec plusieurs thèmes par jour, le chemin d'un jour est sa première
+   branche réussie (le fait_le que la base rend déjà).
    Essais : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons), test_calendrier_portier.js (les
-   décisions, sans navigateur), test_calendrier_structure.py (les deux portes, les quatre mises à jour partielles et
-   leurs gardes, le code), test_calendrier_veille.py (la veille d'un code affiché). */
+   décisions, sans navigateur), test_calendrier_structure.py (les deux portes, les cinq mises à jour partielles et
+   leurs gardes, le code), test_calendrier_veille.py (la veille d'un code affiché), test_calendrier_envoi.py (l'envoi
+   différé d'un résultat), test_calendrier_carte.js et test_calendrier_carte.py (la carte). */
 (function () {
   "use strict";
   var CV = window.CV, esc = CV.esc, P = CV.portier, racine = document.getElementById("app");
@@ -384,14 +398,18 @@
   // T402 : LA SEULE porte qui dessine un écran entier de la page (#app). Elle demande la décision du portier avant de
   // dessiner : rien d'une session non accordée n'est rendu (sauf l'attente, sans bouton, et le fond neutre de la
   // question). L'autre porte est celle de la fenêtre, ouvrirFeuille(), gardée de même ; elle seule ouvre une fenêtre.
-  // Après le dessin, seules quatre mises à jour partielles écrivent encore dans la page : la jauge (lancerDirect),
-  // l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? » (relierOui) et le jeu (CV.jouer, dans
-  // #jeu) ; une réponse de la base n'y est dessinée que pour la session qui l'a demandée (session === s0).
-  // scripts/tests/test_calendrier_structure.py vérifie, en lisant le texte, que rien d'autre n'écrit dans la page (le
-  // contenu, la valeur d'un champ, un attribut, une classe ou un style, écrits par leur nom), et ces gardes.
-  // Un écran qui tourne (le jeu ; demain, la marche de la carte) se déclare dans actif ({ vue, arreter }) après s'être
-  // dessiné : afficher() l'arrête dès que la page est redessinée, même pour le même écran (la carte redessinée ne doit
-  // pas laisser tourner l'ancienne). o.telQuel : ni focus ni défilement (le jeu les règle lui-même).
+  // Après le dessin, seules cinq mises à jour partielles écrivent encore dans la page : la jauge (lancerDirect),
+  // l'avatar (dessinerMonAvatar), les messages de la question « Relier … ? » (relierOui), le jeu (CV.jouer, dans #jeu)
+  // et la carte (dessinerCarte, dans #carte) ; une réponse de la base n'y est dessinée que pour la session qui l'a
+  // demandée (session === s0). scripts/tests/test_calendrier_structure.py vérifie, en lisant le texte, que rien
+  // d'autre n'écrit dans la page (le contenu, l'ajout ou le retrait d'un élément, la valeur d'un champ, les attributs,
+  // la classe et le style les plus courants, écrits par leur nom, et l'avatar du moteur), et ces gardes. Il ne voit pas
+  // une écriture par un nom calculé (el[nom] = …) ni par une propriété ou une méthode moins courante (la liste :
+  // docs/VERIFICATION.md) ; aucune n'est employée ici.
+  // Un écran qui tourne (le jeu, la carte et la marche de son avatar) se déclare dans actif ({ vue, arreter }) après
+  // s'être dessiné : afficher() l'arrête dès que la page est redessinée, même pour le même écran (la carte redessinée
+  // ne laisse pas tourner l'ancienne). o.telQuel : ni focus ni défilement (le jeu les règle lui-même) ; o.large et
+  // o.barre : la carte (la largeur de la page, la place de la barre du bas).
   function afficher(v, html, o) {
     if (BRANCHE && session && v !== "question" && v !== "attente" && !sessionAccordee()) return renoncer();
     vue = v; if (actif) { actif.arreter(); actif = null; }

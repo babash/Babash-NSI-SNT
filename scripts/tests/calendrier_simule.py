@@ -18,6 +18,8 @@ import json
 import os
 import re
 import threading
+import urllib.error
+import urllib.request
 import urllib.parse
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +33,7 @@ class Simulation:
 
     def __init__(self, code_dans=("quizz_nsi",), remplacements=None):
         self.reponses = {}
+        self.relai = None         # l'adresse d'un serveur d'essai sur une base locale, pour ce que reponses ne dit pas
         self.appels = []          # (fonction, params), dans l'ordre
         self.remplacements = dict(remplacements or {})
         r = open(os.path.join(RACINE, "reglages.js"), encoding="utf-8").read()
@@ -81,6 +84,14 @@ class Simulation:
                 fn = m.group(1)
                 sim.appels.append((fn, params))
                 f = sim.reponses.get(fn)
+                if f is None and sim.relai:
+                    # une base Postgres LOCALE derrière (scripts/calendrier_serveur_essai.py) : la demande lui est passée
+                    req = urllib.request.Request(sim.relai + self.path, data=json.dumps(params).encode(), headers={"Content-Type": "application/json"}, method="POST")
+                    try:
+                        with urllib.request.urlopen(req, timeout=30) as rep:
+                            return self.envoyer(rep.status, rep.read(), "application/json")
+                    except urllib.error.HTTPError as e:
+                        return self.envoyer(e.code, e.read(), "application/json")
                 if f is None:
                     return self.envoyer(404, json.dumps({"message": "fonction absente de la simulation : " + fn}).encode(), "application/json")
                 r = f(params)
@@ -103,7 +114,6 @@ class Simulation:
 
         def projet(route):
             # l'adresse d'essai du compte commun : servie par le serveur local, sans sortir du navigateur
-            import urllib.request
             q = route.request
             chemin = urllib.parse.urlsplit(q.url).path
             if q.method == "OPTIONS":
