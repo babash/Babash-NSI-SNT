@@ -343,7 +343,12 @@
     var r0 = a[0];
     return CV.rpc("cv_resultat", { p_jeton: session.jeton, p_calendrier: r0.calendrier, p_numero: r0.numero, p_niveau: r0.niveau, p_reussi: r0.reussi,
       p_etoiles: r0.etoiles, p_essais: r0.essais, p_coups_de_pouce: r0.coups, p_duree_s: r0.duree }).then(function (r) {
-      if (r.reseau || r.horsService) return null;
+      // T426 : la base ne répond pas (pas de réseau, page hors service, ou erreur du service, que commun.js marque panne :
+      // un statut HTTP d'erreur, une réponse illisible comme un 503 au corps non JSON) : le résultat reste sur l'appareil
+      // et repartira. Avant T426, un 503 au corps non JSON (« Réponse illisible (503). ») passait pour le refus définitif
+      // de la base (« Résultat illisible : il n'a pas été gardé. ») : le résultat était retiré, donc perdu, et la fin de
+      // partie disait « Résultat enregistré. ». Seule une réponse de la base elle-même (ni reseau ni panne) le retire.
+      if (r.reseau || r.horsService || r.panne) return null;
       if (r.ok || /illisible|pas encore ouverte|pas dans ce calendrier/.test(r.message || "")) {
         // reçu (ou refusé pour de bon : on ne le renvoie pas sans fin)
         retirerAttente(r0);
