@@ -79,10 +79,15 @@
   // - sansCompte : le calendrier du lien, joué sans compte ; calsDuLien : les calendriers de l'élève, quand le lien en
   //   propose un autre ;
   // - avatarFiche, derniersGains, creditsHF, attenteHF, annonceRelier, planqueFermee : ce que la planque a dit
-  //   (l'avatar, les gains pas encore montrés, les crédits des hauts faits, le message du lien, la planque fermée).
+  //   (l'avatar, les gains pas encore montrés, les crédits des hauts faits, le message du lien, la planque fermée) ;
+  // - T426 : vueCal, la vue du calendrier (« route » : la carte, par défaut ; « cases » : les tuiles et la grille, comme
+  //   avant), horsLigneVu (le calendrier montré est celui d'avant la coupure du réseau), routeVue (où l'avatar se tenait
+  //   au dernier dessin de la carte, et quelles balises étaient rallumées : pour qu'il marche jusqu'à sa nouvelle place).
+  //   En mémoire seulement : rien de cela n'est gardé sur l'appareil.
   menage();
   var session = lireSession(), etatCal = null, calId = null, banques = {}, tables = {}, minuterie = null;
   var vue = "", actif = null, questionRelier = false, sansCompte = null, calsDuLien = null;
+  var vueCal = "route", horsLigneVu = false, routeVue = null;
   var avatarFiche = null, derniersGains = null, creditsHF = null, attenteHF = Promise.resolve(), annonceRelier = null, planqueFermee = false;
   if (session) calId = repris(cleEleve("calendrier"), null);
 
@@ -391,6 +396,10 @@
     if (BRANCHE && session && v !== "question" && v !== "attente" && !sessionAccordee()) return renoncer();
     vue = v; if (actif) { actif.arreter(); actif = null; }
     racine.innerHTML = html + CV.pied();
+    // T426 : la carte prend la largeur de la page (o.large) et laisse la place de la barre du bas (o.barre) ; tout
+    // autre écran garde la page d'avant (seulement la classe page)
+    racine.classList.toggle("large", !!(o && o.large));
+    racine.classList.toggle("route-avec-barre", !!(o && o.barre));
     if (veille && !codeALEcran()) arreterVeille(); // T410 : plus de code à l'écran, plus de veille
     if (o && o.telQuel) return;
     var h = racine.querySelector("h1, h2"); if (h && v !== "calendrier") { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -644,14 +653,17 @@
   }
   function resultatsCase(c) { var o = {}; (c.resultats || []).forEach(function (r) { o[r.niveau] = r; }); return o; }
   function enAttente(c) { return attente().filter(function (a) { return a.calendrier === calId && a.numero === c.numero; }); }
+  // T426 : deux vues du même calendrier, sans rien demander de plus à la base : la carte (« Ta route », par défaut) et
+  // les cases (les tuiles, « À faire maintenant » et la grille, comme avant) ; on passe de l'une à l'autre d'un bouton.
   function dessinerCalendrier(horsLigne) {
+    horsLigneVu = !!horsLigne;
+    if (vueCal === "route" && CV.carte) return dessinerRoute(horsLigne);
     var e = etatCal, cal = e.calendrier, s = e.score, cases = e.cases;
     var aFaire = cases.filter(function (c) { return c.etat === "ouverte" && !enAttente(c).length; });
     var nAtt = attente().length;
     var html = bandeau(session.pseudo + " · " + cal.nom) +
       (horsLigne ? '<div class="message info" role="status">Pas de réseau : voici ton calendrier tel qu\'il était quand cette page l\'a chargé.</div>' : "") +
-      (BRANCHE ? cartePlanqueCalendrier() : "") +
-      (nAtt ? '<div class="message info" role="status">' + nAtt + " résultat" + (nAtt > 1 ? "s attendent" : " attend") + ' sur ce téléphone jusqu\'au ' + esc(jusquA(attente())) + ' : ' + (nAtt > 1 ? "ils partiront" : "il partira") + ' dès que le réseau revient. <button class="lien" data-act="renvoyer">Réessayer maintenant</button></div>' : "") +
+      (BRANCHE ? cartePlanqueCalendrier() : "") + messageAttente() + boutonVue("route") +
       '<section class="carte" aria-label="Mon score"><div class="score">' +
       '<div class="tuile"><b>' + s.etoiles + "</b><span>étoiles</span></div>" +
       '<div class="tuile"><b>' + s.faites + "/" + cases.length + "</b><span>cases faites</span></div>" +
@@ -664,6 +676,213 @@
     afficher("calendrier", html);
     if (BRANCHE && session.planque) dessinerMonAvatar();
     lancerDirect();
+  }
+  function messageAttente() {
+    var nAtt = attente().length;
+    return nAtt ? '<div class="message info" role="status">' + nAtt + " résultat" + (nAtt > 1 ? "s attendent" : " attend") + ' sur ce téléphone jusqu\'au ' + esc(jusquA(attente())) + ' : ' + (nAtt > 1 ? "ils partiront" : "il partira") + ' dès que le réseau revient. <button class="lien" data-act="renvoyer">Réessayer maintenant</button></div>' : "";
+  }
+  // le bouton qui passe d'une vue à l'autre (T426)
+  function boutonVue(vers) {
+    return vers === "route" ? '<p class="vue-bascule"><button class="lien" data-act="vue-route">Voir ma route</button></p>' : "";
+  }
+
+  // ------------------------------------------------------------ T426 : la carte, « Le relais des balises »
+  // La page : l'en-tête, la ligne de l'élève, la carte (vide : dessinerCarte() la remplit, une fois sa largeur connue),
+  // et à côté (sur ordinateur) ou dessous, « Aujourd'hui », les chemins (plusieurs thèmes par jour) et la classe ; sur
+  // téléphone, « Aujourd'hui » passe dans la barre du bas. Tout vient de l'état déjà lu (cv_calendrier) : aucune demande
+  // de plus à la base. Le calcul de la carte est dans calendrier/carte.js (fonctions pures).
+  function modeleCarte() {
+    var titres = {}, envoi = {};
+    Object.keys(banques).forEach(function (t) { if (banques[t]) titres[t] = CV.themeDe(banques[t]).titre || t; });
+    if (!sansCompte) attente().forEach(function (a) { if (a.calendrier === calId) envoi[a.numero] = true; });
+    return CV.carte.preparer(etatCal, { sansCompte: !!sansCompte, envoi: envoi, titres: titres });
+  }
+  function dessinerRoute(horsLigne) {
+    var e = etatCal, cal = e.calendrier, m = modeleCarte(), sc = !!sansCompte, credits = BRANCHE && !sc && session && (session.planque || session.relie);
+    var tete = sc ? bandeau(cal.nom + " · sans compte") +
+        '<div class="message info" role="status">Tu joues sans compte : rien n\'est gardé, ni ici ni en ligne. Pour garder tes cases et gagner des crédits pour ton avatar, entre avec le code de ta planque.</div>' +
+        '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>'
+      : bandeau(session.pseudo + " · " + cal.nom) +
+        (horsLigne ? '<div class="message info" role="status">Pas de réseau : voici ton calendrier tel qu\'il était quand cette page l\'a chargé.</div>' : "") +
+        ligneEleve(m) + messageAttente();
+    var recit = !m.fini && m.allumees === 0 ? '<p class="route-recit">Les balises de la Flottille se sont éteintes pour les vacances. Chaque case réussie en rallume une sur ta route.' +
+      (credits ? " Chaque case validée rapporte aussi 5 crédits à ton avatar, une fois par case ; chaque haut fait en rapporte aussi." : "") + "</p>" : "";
+    var html = tete + recit + '<div class="route-mise"><div><section class="route-boite" aria-labelledby="t-carte"><div class="route-tete"><h2 id="t-carte">Ta route</h2>' +
+      '<button class="route-lien" data-act="retrouver">Me retrouver</button><button class="route-lien" data-act="vue-cases">Voir les cases</button></div>' +
+      '<div class="route-defile" id="defile"><ol class="route-carte" id="carte"></ol></div></section></div>' +
+      '<aside class="route-cote" aria-label="À côté de ta route">' + coteRoute(m, credits) + (sc ? "" : jauge(e.classe)) + "</aside></div>";
+    var barre = barreRoute(m);
+    afficher(sc ? "sans-compte" : "calendrier", html + barre, { large: true, barre: !!barre });
+    if (vue !== (sc ? "sans-compte" : "calendrier")) return; // la porte a refusé (I1, I4) : rien de plus
+    dessinerCarte();
+    if (!sc) lancerDirect();
+  }
+  // la ligne de l'élève : qui, combien de balises rallumées, combien de jours différents ; aucun total, aucun rang.
+  // Avec la planque : son lien, et les gains annoncés par la base (ou « Relier à ma planque »).
+  function ligneEleve(m) {
+    var j = etatCal.score.jours_differents || 0, n = m.allumees;
+    var t = n === 0 ? "Aucune balise rallumée pour l'instant." : n + " balise" + (n > 1 ? "s rallumées" : " rallumée") + " · " + j + " jour" + (j > 1 ? "s différents" : " joué");
+    if (BRANCHE && !(session.planque || session.relie)) return '<div class="route-eleve"><b>' + esc(session.pseudo) + '</b><span class="route-doux">' + esc(t) + "</span></div>" + cartePlanqueCalendrier();
+    var g = BRANCHE ? prendreGains() : null, annonce = BRANCHE && annonceRelier ? '<div class="message ok" role="status">' + esc(annonceRelier) + "</div>" : "";
+    if (BRANCHE) annonceRelier = null;
+    return '<div class="route-eleve"><b>' + esc(session.pseudo) + '</b><span class="route-doux">' + esc(t) + "</span>" +
+      (BRANCHE ? '<a href="' + esc(lienPlanque()) + '">Mon avatar et ma planque</a>' : "") + "</div>" + annonce + (BRANCHE ? lignesGains(g) : "");
+  }
+  function coteRoute(m, credits) {
+    var auj = m.aujourdhui, c = m.duJour, fourches = m.mode === "chaque_theme", h, d = m.jours.filter(function (x) { return x.jour === auj; })[0];
+    if (m.fini) {
+      h = "<h2 id=\"t-auj\">Les vacances sont finies</h2><p>Toutes les cases restent ouvertes : " + (m.sansCompte ? "tu peux les jouer, et revoir les corrigés." : "tu peux rallumer les balises qui manquent, et revoir les corrigés.") + "</p>";
+    } else if (!c.length) {
+      h = "<h2 id=\"t-auj\">Aujourd'hui</h2><p>" + prochaine(etatCal.cases, auj) + "</p>";
+    } else if (!fourches) {
+      var x = c[0];
+      h = "<h2 id=\"t-auj\">Aujourd'hui</h2>" + (x.allumee ? "<p>La case du jour est faite. " + prochaine(etatCal.cases, auj) + "</p>"
+        : "<p><b>" + esc(CV.carte.long(auj)) + "</b><br>" + esc(x.titre) + (x.envoi ? " : ton résultat attend d'être envoyé." : "") + "</p>" +
+          '<div class="pile"><button class="btn plein large" data-act="case" data-n="' + x.numero + '">Jouer la case du jour</button></div>');
+    } else if (d && d.chemin !== null) {
+      h = "<h2 id=\"t-auj\">Aujourd'hui</h2><p>Ton chemin du jour passe par « " + esc(d.cases[d.chemin].titre) + " ». Les autres branches restent ouvertes. " + prochaine(etatCal.cases, auj) + "</p>";
+    } else {
+      h = "<h2 id=\"t-auj\">Aujourd'hui</h2><p><b>" + esc(CV.carte.long(auj)) + "</b><br>" + (m.sansCompte ? "Choisis une branche : une par thème." :
+        "Choisis ton chemin : une branche par thème. La première que tu rallumes devient ton chemin du jour ; les autres restent ouvertes.") + "</p>" +
+        '<div class="pile"><button class="btn plein large" data-act="aller-jour">' + (m.sansCompte ? "Voir les branches du jour" : "Choisir mon chemin") + "</button></div>";
+    }
+    var n = fourches ? m.joursRates.length : m.aRallumer.length;
+    if (n && !m.sansCompte) h += '<p class="doux mt">' + (fourches ? n + " jour" + (n > 1 ? "s" : "") + " sans chemin" : n + " balise" + (n > 1 ? "s" : "") + " à rallumer") +
+      " : rien n'est perdu, " + (fourches ? "une branche" : "une case") + " se rattrape.</p>";
+    var out = '<section class="carte route-aujourd" aria-labelledby="t-auj">' + h + "</section>";
+    if (fourches) out += '<section class="carte" aria-labelledby="t-leg"><h2 id="t-leg">Les chemins</h2><ul class="route-legende">' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-pris"/></svg>ton chemin, rallumé</li>' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-detour"/></svg>un détour rallumé</li>' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-laisse"/></svg>une branche laissée, toujours ouverte</li></ul>' +
+      (m.sansCompte ? "" : '<p class="doux mt">Le chemin d\'un jour est la première branche que tu rallumes ce jour-là.' + (credits ? " Chaque branche rallumée rapporte 5 crédits, celle du chemin comme les autres." : "") + "</p>") + "</section>";
+    return out;
+  }
+  // sur le téléphone (moins de 900 px) : la case du jour reste sous le pouce
+  function barreRoute(m) {
+    var auj = m.aujourdhui, c = m.duJour, fourches = m.mode === "chaque_theme", d = m.jours.filter(function (x) { return x.jour === auj; })[0], quoi, bouton = "";
+    if (m.fini) {
+      var r0 = m.sansCompte ? null : m.cases.filter(function (x) { return !x.allumee; })[0];
+      quoi = "<b>Les vacances sont finies</b>" + (m.sansCompte ? "Toutes les cases restent ouvertes." : esc(m.allumees + " balise" + (m.allumees > 1 ? "s rallumées" : " rallumée") + " sur " + m.cases.length));
+      if (r0) bouton = '<button class="btn" data-act="case" data-n="' + r0.numero + '">Rallumer</button>';
+    } else if (!c.length) return "";
+    else if (!fourches) {
+      if (c[0].allumee) return "";
+      var n = m.sansCompte ? 0 : m.aRallumer.length;
+      quoi = "<b>Aujourd'hui</b>" + esc(CV.carte.jourCourt(auj) + " · " + c[0].titre + (c[0].envoi ? " · envoi en attente" : n ? " · " + n + " à rallumer" : ""));
+      bouton = '<button class="btn plein" data-act="case" data-n="' + c[0].numero + '">Jouer</button>';
+    } else {
+      if (d && d.chemin !== null) return "";
+      quoi = "<b>Aujourd'hui</b>" + esc(CV.carte.jourCourt(auj) + " · " + (m.sansCompte ? "une branche par thème" : "choisis ton chemin"));
+      bouton = '<button class="btn plein" data-act="aller-jour">Choisir</button>';
+    }
+    return '<div class="route-barre"><div class="route-quoi">' + quoi + "</div>" + bouton + "</div>";
+  }
+  // LA CINQUIÈME MISE À JOUR PARTIELLE (T426) : la carte, dans #carte, juste après afficher() (il faut sa largeur).
+  // Elle écrit la route, les balises et l'avatar ; puis l'avatar marche (état « marche » du moteur 2.4) jusqu'à sa
+  // nouvelle place quand une balise s'est rallumée depuis le dernier dessin, et la carte se redessine si sa largeur
+  // change. Elle se déclare dans actif (afficher() l'arrête au dessin suivant) ; chacune de ses attentes (l'avatar de
+  // la planque, chaque pas de la marche, la bulle, le changement de largeur) commence par encore() : la même session, le
+  // même calendrier, le même état, le même écran, et toujours elle dans actif. Mouvement réduit : l'avatar est posé à
+  // sa nouvelle place, sans marcher.
+  function dessinerCarte() {
+    var ol = document.getElementById("carte"), box = document.getElementById("defile");
+    if (!ol || !box || !etatCal || !CV.carte) return;
+    var s0 = session, c0 = calId, e0 = etatCal, v0 = vue, E = window.Equipage, moi = { vue: v0, arreter: arreter };
+    var poignee = null, raf = 0, minuteurs = [], g = null, largeur = -1, posee = null;
+    var calme = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var m = modeleCarte(), cle = (s0 ? s0.proprio : "sans-compte") + "|" + (sansCompte ? sansCompte.calendrier.id || "" : c0);
+    var avant = routeVue && routeVue.cle === cle ? routeVue : null, perso = !!(BRANCHE && s0 && s0.planque && !sansCompte);
+    function encore() { return session === s0 && calId === c0 && etatCal === e0 && vue === v0 && actif === moi; }
+    function arreter() {
+      cancelAnimationFrame(raf); minuteurs.forEach(clearTimeout); minuteurs = [];
+      window.removeEventListener("resize", surTaille);
+      if (poignee) poignee.detruire();
+      poignee = null;
+    }
+    if (actif) actif.arreter();
+    actif = moi;
+    var lit = {}; m.cases.forEach(function (c) { if (c.allumee) lit[c.numero] = true; });
+    function centrer(p, doux) {
+      if (!p) return;
+      var cible = Math.max(0, p.y - box.clientHeight * 0.48);
+      if (doux && !calme) box.scrollTo({ top: cible, behavior: "smooth" }); else box.scrollTop = cible;
+    }
+    function poser(p) {
+      var li = ol.querySelector(".route-avatar"); if (!li || !p) return;
+      var q = CV.carte.placer(p.x, p.y, p.dy, g.AV, g.W);
+      li.style.left = q.left + "px"; li.style.top = q.top + "px";
+    }
+    function creerAvatar(etat) {
+      var z = ol.querySelector(".route-avatar > span");
+      if (!z || !E || typeof E.creer !== "function") return;
+      if (poignee) poignee.detruire();
+      poignee = null;
+      var desc = perso ? avatarFiche : E.neutre();
+      if (!desc) return;
+      try { poignee = E.creer(z, desc, { taille: g.AV, cadre: "entier", etat: etat, alt: "", net: true }); } catch (e) { poignee = null; }
+    }
+    function dessiner(eclats) {
+      largeur = ol.clientWidth;
+      g = CV.carte.route(m, largeur, { bulle: m.allumees === 0 });
+      ol.classList.toggle("serre", !!g.serre);
+      ol.style.height = g.H + "px";
+      var ec = "";
+      if (eclats && !calme) Object.keys(lit).forEach(function (n) { if (!avant.allumees[n]) { var b = g.balise(+n); if (b) ec += '<span class="route-eclat" style="left:' + b.x + "px;top:" + b.y + 'px"></span>'; } });
+      ol.innerHTML = g.html + ec + '<svg class="route-trace" width="1" height="1" aria-hidden="true" focusable="false"><path id="route-mesure" fill="none" stroke="none" d=""/></svg>' +
+        '<li class="route-avatar" aria-hidden="true"><span></span></li>';
+    }
+    function arrivee() { return m.mode !== "chaque_theme" && g.posIci.cle === g.etapes.length - 1; }
+    // la marche : d'où l'avatar se tenait au dessin d'avant, jusqu'à sa nouvelle place, le long de la route
+    function marcher(depuis) {
+      var p = document.getElementById("route-mesure"), d = g.trajet(depuis, g.posIci);
+      p.setAttribute("d", d);
+      var L = p.getTotalLength(), t0 = null, DUREE = Math.min(3000, Math.max(800, L * 8));
+      if (poignee) poignee.etat("marche");
+      raf = requestAnimationFrame(function pas(t) {
+        if (!encore()) return;
+        if (!t0) t0 = t;
+        var u = Math.min(1, (t - t0) / DUREE), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, pt = p.getPointAtLength(e * L);
+        poser({ x: pt.x, y: pt.y, dy: u < 1 ? (depuis.dy + (g.posIci.dy - depuis.dy) * u) : g.posIci.dy });
+        if (u < 1) { raf = requestAnimationFrame(pas); return; }
+        poser(g.posIci);
+        if (poignee) { poignee.etat(arrivee() ? "tres_content" : "repos"); poignee.geste("saute", { duree: 1800 }); }
+      });
+    }
+    function surTaille() {
+      minuteurs.push(setTimeout(function () {
+        if (!encore()) return;
+        if (ol.clientWidth === largeur) return;
+        cancelAnimationFrame(raf); dessiner(false); creerAvatar(arrivee() ? "tres_content" : "repos"); poser(g.posIci); centrer(g.posIci);
+      }, 200));
+    }
+    dessiner(!!avant);
+    // l'avatar avance s'il est plus loin qu'au dessin d'avant (il ne recule jamais) : il part d'où il était
+    var depuis = avant && avant.pos.cle < g.posIci.cle && !m.sansCompte ? g.posDe(avant.pos) : null;
+    routeVue = { cle: cle, pos: { cle: g.posIci.cle, i: g.posIci.i || 0, k: g.posIci.k || 0 }, allumees: lit };
+    function commencer() {
+      creerAvatar(depuis && !calme ? "repos" : arrivee() ? "tres_content" : "repos");
+      if (depuis && !calme) { poser(depuis); centrer(g.posIci); marcher(depuis); }
+      else { poser(g.posIci); centrer(g.posIci); }
+      // la bulle du départ (phrase 4 de la liste fermée du moteur), au premier dessin, tant qu'aucune balise n'est rallumée
+      if (!avant && m.allumees === 0 && !m.fini && poignee) minuteurs.push(setTimeout(function () { if (!encore()) return; if (poignee) poignee.bulle(4, null, { duree: 8000 }); }, 300));
+    }
+    if (perso && !avatarFiche) {
+      poser(g.posIci); centrer(g.posIci);
+      CC.reprendre().then(function (r) {
+        if (session !== s0 || !encore()) return;
+        if (r.ok && r.fiche) avatarFiche = r.fiche.avatar;
+        else perso = false; // la planque ne répond pas : l'Esprit en capuche fait la route
+        commencer();
+      });
+    } else commencer();
+    window.addEventListener("resize", surTaille);
+    moi.retrouver = function () { if (!encore() || !g) return; centrer(g.posIci, true); };
+    moi.allerJour = function () {
+      if (!encore() || !g) return;
+      var p = g.carrefour ? g.carrefour(m.aujourdhui) : null;
+      if (p) centrer({ y: p.y + 60 }, true);
+      var b = ol.querySelector(".route-branche.du-jour .route-balise"); if (b) b.focus({ preventScroll: true });
+    };
   }
   // T294 : en haut du calendrier, l'avatar de la planque et les gains, ou « Relier à ma planque »
   function cartePlanqueCalendrier() {
@@ -761,6 +980,12 @@
     return '<button class="jour ' + cls + (rat ? " rattrapee" : "") + (c.jour === auj ? " aujourdhui" : "") + '" data-act="case" data-n="' + c.numero + '" aria-label="' + esc(nom) + '">' +
       '<span class="j">' + esc(CV.jourCourt(c.jour)) + '</span><span class="n">' + CV.versDate(c.jour).getUTCDate() + '</span><span class="e">' + marque + "</span></button>";
   }
+  function changerVue(v) {
+    if (!etatCal || (vue !== "calendrier" && vue !== "sans-compte")) return;
+    vueCal = v;
+    if (sansCompte) dessinerSansCompte(); else dessinerCalendrier(horsLigneVu);
+    var b = document.querySelector('[data-act="' + (v === "route" ? "vue-cases" : "vue-route") + '"]'); if (b) b.focus({ preventScroll: true });
+  }
   function trouverCase(n) { return etatCal.cases.filter(function (c) { return c.numero === n; })[0]; }
 
   // ------------------------------------------------------------ la fenêtre d'une case
@@ -775,7 +1000,7 @@
     } else {
       var cor = c.etat === "corrigee";
       html = "<h2>" + esc(x.ex.titre) + '</h2><p class="doux">' + esc(CV.dateLongue(c.jour)) + " · " + esc(CV.NOMS_TYPES[x.ex.type]) + " · " + esc(x.titreTheme) + (x.revision ? " · révision" : "") + "</p>" +
-        '<p class="objectif">Objectif : ' + esc(x.ex.objectif) + "</p>" +
+        '<p class="objectif">Objectif : ' + esc(x.ex.objectif) + "</p>" + cheminDeLaCase(c) +
         (x.revision ? '<p class="message info">Révision : cet exercice est déjà passé dans le calendrier. Il revient pour t\'entraîner encore ; il compte comme une nouvelle case.</p>' : "") +
         (c.etat === "en_attente" ? '<p class="message info">Cette case attend son tour : fais d\'abord les plus anciennes. Tu peux quand même la jouer.</p>' : "") +
         (cor ? '<p class="message info">Le corrigé est ouvert. Tu peux encore jouer : c\'est un rattrapage, il compte comme case faite.</p>'
@@ -789,6 +1014,17 @@
         (cor ? '<div class="pile"><button class="btn large" data-act="corrige" data-n="' + n + '">Voir le corrigé expliqué</button></div>' : "");
     }
     ouvrirFeuille(html, "Case du " + CV.dateLongue(c.jour));
+  }
+  // T426 : plusieurs thèmes par jour, sur la carte : ce que la branche est pour le chemin du jour (aucune donnée de plus :
+  // le chemin d'un jour est sa première branche réussie)
+  function cheminDeLaCase(c) {
+    if (vueCal !== "route" || !CV.carte || sansCompte || etatCal.calendrier.mode !== "chaque_theme" || c.etat === "a_venir") return "";
+    var m = modeleCarte(), d = m.jours.filter(function (x) { return x.jour === c.jour; })[0], k = m.cases.filter(function (x) { return x.numero === c.numero; })[0];
+    if (!d || !k) return "";
+    var ce = c.jour === m.aujourdhui ? "Ton chemin du jour" : "Le chemin de ce jour";
+    if (d.chemin === null) return "<p>" + ce + " sera la première branche que tu rallumes. Les autres restent ouvertes.</p>";
+    if (d.chemin === k.k) return "<p>Cette branche est " + ce.charAt(0).toLowerCase() + ce.slice(1) + ".</p>";
+    return "<p>" + ce + " passe par « " + esc(d.cases[d.chemin].titre) + " ». Cette branche reste ouverte : si tu la réussis, c'est un détour.</p>";
   }
   function ouvrirFeuille(html, titre, estQuestion) {
     if (BRANCHE && session && !estQuestion && !sessionAccordee()) return renoncer();
@@ -910,10 +1146,12 @@
     });
   }
   function dessinerSansCompte() {
+    // T426 : la carte aussi, avec l'Esprit en capuche (rien n'est gardé : aucune route derrière lui)
+    if (vueCal === "route" && CV.carte) { etatCal = sansCompte; return dessinerRoute(false); }
     var e = sansCompte, cases = e.cases, aFaire = cases.filter(function (c) { return c.etat === "ouverte"; });
     afficher("sans-compte", bandeau(e.calendrier.nom + " · sans compte") +
       '<div class="message info" role="status">Tu joues sans compte : rien n\'est gardé, ni ici ni en ligne. Pour garder tes cases et gagner des crédits pour ton avatar, entre avec le code de ta planque.</div>' +
-      '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>' +
+      '<div class="pile"><a class="btn large" href="' + esc(lienPlanque()) + '">Aller à ma planque</a></div>' + boutonVue("route") +
       "<h2>À faire maintenant</h2><div class=\"a-faire\">" + (aFaire.length ? aFaire.map(carteCase).join("") : '<p class="doux">Rien à faire pour l\'instant. ' + prochaine(cases, e.aujourdhui) + "</p>") + "</div>" +
       '<h2>Le calendrier</h2><div class="grille">' + cases.map(function (c) { return tuile(c, e.aujourdhui); }).join("") + "</div>" +
       '<div class="legende"><span class="l-ouv">ouverte</span><span class="l-cor">corrigé ouvert</span><span class="l-av">à venir</span></div>');
@@ -940,6 +1178,12 @@
     "pas-moi-code": function () { return renoncer(); },
     "mes-calendriers": function () { return CV.rpc("cv_reprise", { p_jeton: session.jeton }).then(function (r) { if (r.ok) apresEntreeSansLien(r); }); },
     "case": function (el) { return fenetreCase(+el.getAttribute("data-n")); },
+    // T426 : les deux vues du calendrier (la carte, les cases), sans rien redemander à la base ; et, sur la carte,
+    // « Me retrouver » (l'avatar) et « Choisir » (les branches du jour)
+    "vue-cases": function () { return changerVue("cases"); },
+    "vue-route": function () { return changerVue("route"); },
+    retrouver: function () { if (actif && actif.retrouver) actif.retrouver(); },
+    "aller-jour": function () { if (actif && actif.allerJour) actif.allerJour(); },
     jouer: function (el) { return jouer(+el.getAttribute("data-n"), +el.getAttribute("data-niv")); },
     corrige: function (el) { return corrige(+el.getAttribute("data-n")); },
     renvoyer: function () { return envoyer().then(calendrier); },

@@ -407,3 +407,14 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 .gains { font-weight: 700; }
 .sans-compte { margin: 4px 0 14px; font-size: .95rem; color: var(--ink-soft); }
 a.btn { text-decoration: none; }
+
+/* ── T426 : la carte « Le relais des balises » dans la page élève (feuille du Designer : assets/carte-calendrier.css) ── */
+/* la fenêtre d'une case passe devant la barre du bas de la carte (z-index 20 dans la feuille de la carte) */
+.voile { z-index: 30; }
+/* les sections à côté de la carte : des cartes de la page, au titre resserré */
+.route-cote .carte h2 { font-size: 1.1rem; margin: 0 0 6px; }
+/* plusieurs thèmes par jour, quand le nom court ne tient pas : la branche garde sa taille de téléphone (44 px, le mot
+   de Python), à toute largeur d'écran */
+.route-carte.serre .route-branche .route-balise { width: 44px; left: -22px; font: 700 .95rem/1 var(--td-mono); }
+/* le bouton qui passe d'une vue à l'autre (la carte, les cases) */
+.vue-bascule { margin: 0 0 12px; }

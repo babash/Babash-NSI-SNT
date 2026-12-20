@@ -8,6 +8,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/signal-commun.css">
 <link rel="stylesheet" href="calendrier.css">
+<!-- T426 : la carte « Le relais des balises » (feuille du Designer, classes route-…), après calendrier.css -->
+<link rel="stylesheet" href="../assets/carte-calendrier.css">
 </head>
 <body>
 <main class="page" id="app">
@@ -18,10 +20,13 @@
 <script>window.reglages = function (r) { window.CV_SITE = r || {}; };</script>
 <script src="../reglages.js"></script>
 <script src="../assets/compte-commun.js"></script>
+<!-- T426 : le moteur d'avatars (l'avatar marche sur la carte ; sans compte, l'Esprit en capuche) -->
+<script src="../assets/equipage.js"></script>
 <script src="config.js"></script>
 <script src="commun.js"></script>
 <script src="jeux.js"></script>
 <script src="eleve-portier.js"></script>
+<script src="carte.js"></script>
 <script src="eleve.js"></script>
 </body>
 </html>

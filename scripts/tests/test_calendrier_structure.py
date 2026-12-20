@@ -8,12 +8,18 @@ Vérifie :
   décision du portier (sessionAccordee) avant d'écrire ; une seule porte de la fenêtre : seul ouvrirFeuille() crée la fenêtre
   (.voile) et l'ajoute à la page, avec la même décision ;
 - toute autre écriture dans la page (innerHTML, outerHTML, textContent, ajout ou retrait d'un élément, un avatar
-  dessiné, le jeu lancé ; depuis T419, aussi la valeur d'un champ, un attribut, une classe, un style, écrits par leur
-  nom : une écriture par un nom calculé, el[nom] = …, ne se voit pas) est dans fermer() (qui retire la fenêtre) ou
-  dans l'une des quatre mises à jour partielles nommées : lancerDirect (la jauge), dessinerMonAvatar (l'avatar),
-  relierOui (les messages de la question « Relier … ? »), jouer (CV.jouer, dans #jeu) ; dans ces fonctions, chaque réponse attendue (.then) commence par vérifier
-  que la session est celle qui l'a demandée (session === s0 ou !==), et, pour la jauge, le même calendrier ; elles
-  n'ont pas d'autre attente (minuterie, événement), sauf la minuterie de la jauge ;
+  dessiné, le jeu lancé ; depuis T419, aussi la valeur d'un champ, les attributs, la classe et le style les plus
+  courants, écrits par leur nom ; depuis T426, l'avatar du moteur créé ou changé, Equipage.creer, poignee.etat…) est
+  dans fermer() (qui retire la fenêtre) ou dans l'une des cinq mises à jour partielles nommées : lancerDirect (la
+  jauge), dessinerMonAvatar (l'avatar), relierOui (les messages de la question « Relier … ? »), jouer (CV.jouer, dans
+  #jeu) et, depuis T426, dessinerCarte (la carte, dans #carte). Ce motif ne voit pas tout : une écriture par un nom
+  calculé (el[nom] = …), ou par une propriété ou une méthode moins courante (la liste exacte de ce qu'il ne voit pas :
+  docs/VERIFICATION.md, Gardien T421) ; aucune n'est employée aujourd'hui. Dans ces fonctions, chaque réponse attendue
+  (.then) commence par vérifier que la session est celle qui l'a demandée (session === s0 ou !==), et, pour la jauge,
+  le même calendrier ; elles n'ont pas d'autre attente (minuterie, événement), sauf la minuterie de la jauge et, pour
+  la carte, ses pas de marche, sa bulle et le changement de largeur, dont chacun commence par encore() (la même
+  session, le même calendrier, le même état, le même écran, et la carte toujours déclarée dans actif) ; afficher()
+  arrête la carte (actif.arreter) au dessin suivant ;
 - la décision et le code : sessionAccordee() et codeAffichable() ne font que demander au portier (calendrier/
   eleve-portier.js) ; codeAffichable() n'est appelé que par avecCodeVerifie() ; les deux écrans qui montrent un code
   (« Voici ton code » : ecranCodeVu ; « Mon compte » : compteCode) ne sont appelés que depuis la fonction passée à
@@ -125,7 +131,8 @@ def main():
     verifier(nf.find("sessionAccordee()") >= 0 and nf.find("sessionAccordee()") < nf.find("createElement"),
              "ouvrirFeuille() demande la décision du portier avant d'ouvrir")
     # T410 (Gardien T407, B) : les écritures hors des deux portes, chacune nommée et gardée
-    partielles = {"lancerDirect": "la jauge", "dessinerMonAvatar": "l'avatar", "relierOui": "les messages de la question", "jouer": "le jeu"}
+    partielles = {"lancerDirect": "la jauge", "dessinerMonAvatar": "l'avatar", "relierOui": "les messages de la question", "jouer": "le jeu",
+                  "dessinerCarte": "la carte"}
     # T419 (Gardien T415, M14 à M16) : aussi la valeur d'un champ, un attribut, une classe, un style (le contenu ne
     # passe pas que par innerHTML : un champ rempli, un title ou une classe qui montre un texte écrivent aussi)
     motif = (r"\.\s*(innerHTML|outerHTML|textContent|innerText|outerText|nodeValue|"
@@ -135,11 +142,13 @@ def main():
              r"\.\s*(insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|appendChild|append|prepend|"
              r"replaceChildren|replaceWith|replaceChild|insertBefore|before|after|remove|removeChild|"
              r"setAttribute|setAttributeNS|removeAttribute|toggleAttribute|setProperty|removeProperty|setRangeText|select)\s*\(|"
-             r"\.\s*classList\s*\.\s*(add|remove|toggle|replace)\s*\(|\bdocument\.write|\bdessinerAvatar\s*\(|\bCV\.jouer\s*\(")
+             r"\.\s*classList\s*\.\s*(add|remove|toggle|replace)\s*\(|\bdocument\.write|\bdessinerAvatar\s*\(|\bCV\.jouer\s*\(|"
+             # T426 : l'avatar du moteur d'avatars, créé ou changé (il écrit dans l'élément qu'on lui donne)
+             r"\b(E|Equipage)\.creer\s*\(|\bpoignee\.(etat|geste|bulle|detruire|maj)\s*\(")
     toutes = [m.start() for m in re.finditer(motif, nu)]
     hors = [(js[p:p + 30], englobantes(p, fn)) for p in toutes
             if not any(dans(p, fn[k]) for k in ["afficher", "ouvrirFeuille", "fermer"] + list(partielles))]
-    verifier(not hors, f"rien d'autre n'écrit dans la page que les deux portes, fermer() et les quatre mises à jour partielles ({len(toutes)} écriture(s) ; hors : {hors})")
+    verifier(not hors, f"rien d'autre n'écrit dans la page que les deux portes, fermer() et les cinq mises à jour partielles ({len(toutes)} écriture(s) ; hors : {hors})")
     for nom, quoi in partielles.items():
         verifier(len(fn.get(nom, [])) == 1 and any(dans(p, fn[nom]) for p in toutes), f"{nom}() ({quoi}) écrit dans la page, et une seule fois déclarée")
     cv = [p for p in toutes if nu.startswith("CV.jouer", p)]
@@ -163,6 +172,32 @@ def main():
         nb, _ = corps(nom)
         att = re.findall(r"\b(setTimeout|setInterval|requestAnimationFrame|addEventListener|queueMicrotask)\s*\(", nb)
         verifier(att == (["setInterval"] if nom == "lancerDirect" else []), f"{nom}() : pas d'autre attente que la réponse gardée ({att})")
+    # T426 : la carte (dessinerCarte), la cinquième mise à jour partielle. Sa garde, encore(), dit : la même session, le
+    # même calendrier, le même état, le même écran, et elle toujours déclarée dans actif (afficher() l'arrête). Chacune de
+    # ses attentes commence par cette garde ; elle n'en a pas d'autre ; arreter() les annule toutes.
+    nc, tc_ = corps("dessinerCarte")
+    gen = re.search(r"function encore\(\) \{ return ([^;]*); \}", nc)
+    verifier(gen and all(x in gen.group(1) for x in ("session === s0", "calId === c0", "etatCal === e0", "vue === v0", "actif === moi")),
+             f"dessinerCarte() : sa garde encore() vérifie la session, le calendrier, l'état, l'écran et actif ({gen.group(1) if gen else None})")
+    verifier(re.search(r"s0 = session, c0 = calId, e0 = etatCal, v0 = vue", nc) is not None and nc.find("s0 = session") < nc.find("actif = moi"),
+             "dessinerCarte() : la session, le calendrier, l'état et l'écran sont notés avant tout dessin, et elle se déclare dans actif")
+    rappels = [m.end() for m in re.finditer(r"(\.then|setTimeout|requestAnimationFrame)\(\s*function\s*\w*\s*\([^)]*\)\s*\{", nc)]
+    gardes = [re.sub(r"\s+", " ", nc[t:t + 60]).strip() for t in rappels]
+    verifier(len(rappels) >= 4 and all(g.startswith("if (!encore()) return;") or g.startswith("if (session !== s0 || !encore()) return;") for g in gardes),
+             f"dessinerCarte() : chaque attente (réponse, pas de marche, bulle, largeur) commence par encore() ({len(rappels)} : {gardes})")
+    att = re.findall(r"\b(setTimeout|setInterval|requestAnimationFrame|addEventListener|queueMicrotask)\s*\(", nc)
+    verifier(sorted(set(att)) == ["addEventListener", "requestAnimationFrame", "setTimeout"] and nc.count("addEventListener(") == 1
+             and 'window.addEventListener("resize", surTaille)' in tc_, f"dessinerCarte() : pas d'autre attente que la marche, la bulle et la largeur ({att})")
+    na2 = re.search(r"function arreter\(\) \{(.*?)\n    \}", tc_, re.S)
+    verifier(na2 and all(x in na2.group(1) for x in ("cancelAnimationFrame(raf)", "minuteurs.forEach(clearTimeout)", 'removeEventListener("resize", surTaille)', "poignee.detruire()")),
+             "dessinerCarte() : arreter() annule la marche, les minuteries, l'écoute de la largeur, et détruit l'avatar")
+    st = re.search(r"function surTaille\(\) \{\s*minuteurs\.push\(setTimeout\(function \(\) \{\s*if \(!encore\(\)\) return;", nc)
+    verifier(st is not None, "dessinerCarte() : le changement de largeur passe par une minuterie gardée")
+    for f_ in ("moi.retrouver", "moi.allerJour"):
+        mm = re.search(re.escape(f_) + r" = function \(\) \{\s*if \(!encore\(\)", nc)
+        verifier(mm is not None, f"dessinerCarte() : {f_}() (un bouton de la carte) commence par encore()")
+    na, _ = corps("afficher")
+    verifier("if (actif) { actif.arreter(); actif = null; }" in re.sub(r"\s+", " ", na), "afficher() arrête l'écran qui tourne (le jeu, la carte) avant de dessiner")
     inertes = [m.start() for m in re.finditer(r"\.inert\s*=", nu)]
     verifier(all(dans(p, fn["ouvrirFeuille"]) or dans(p, fn["fermer"]) for p in inertes), "seules ouvrirFeuille() et fermer() rendent la page inerte ou non")
 
