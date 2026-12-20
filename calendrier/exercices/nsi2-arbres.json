@@ -4082,6 +4082,260 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-015",
+   "type": "sortie",
+   "titre": "La convention du sujet",
+   "objectif": "Lire la convention d'un sujet : hauteur comptée en nœuds, autres noms pour la classe et ses attributs.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo.attribut",
+    "prog.recursivite"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nc = Noeud(9, Noeud(3))\nb = Noeud(4, c)\na = Noeud(6, b, Noeud(2))\nprint(hauteur(a))",
+       "options": [
+        "4",
+        "3",
+        "5",
+        "2"
+       ],
+       "bonne": 0,
+       "retours": [
+        "Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, 6, 4, 9 et 3.",
+        "3 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ? Et donc une feuille ?",
+        "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?",
+        "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine."
+       ],
+       "aides": [
+        "Que renvoie hauteur sur une feuille, avec ce cas de base ?"
+       ],
+       "arbre": {
+        "v": 6,
+        "g": {
+         "v": 4,
+         "g": {
+          "v": 9,
+          "g": {
+           "v": 3
+          }
+         }
+        },
+        "d": {
+         "v": 2
+        }
+       }
+      },
+      {
+       "preambule": {
+        "titre": "la classe Arbre d'un sujet",
+        "code": "class Arbre:\n    def __init__(self, e, fg=None, fd=None):\n        self.etiquette = e\n        self.fg = fg\n        self.fd = fd"
+       },
+       "consigne": "Dans la classe de ce sujet, etiquette est la valeur ; fg et fd, les fils gauche et droit. Qu'affiche ce programme ?",
+       "code": "b = Arbre(8, None, Arbre(1))\na = Arbre(5, b, Arbre(3))\nprint(a.fg.fd.etiquette)",
+       "options": [
+        "8",
+        "3",
+        "1",
+        "None"
+       ],
+       "bonne": 2,
+       "retours": [
+        "8 est a.fg. Il reste .fd à suivre : quel est le fils droit de 8 ?",
+        "3 est a.fd, le fils droit de la racine. Par quel côté le programme part-il de a ?",
+        "a.fg est le nœud 8 ; son fils droit, fd, est le nœud 1 ; on lit son etiquette.",
+        "8 a-t-il un fils droit ? Regarde la ligne 6."
+       ],
+       "aides": [
+        "fg veut dire fils gauche, fd fils droit : par quel côté part-on de a, puis du nœud suivant ?"
+       ],
+       "arbre": {
+        "v": 5,
+        "g": {
+         "v": 8,
+         "d": {
+          "v": 1
+         }
+        },
+        "d": {
+         "v": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "preambule": {
+        "titre": "la classe Noeud et l'interface du sujet",
+        "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ndef racine(a):\n    return a.valeur\ndef fils_gauche(a):\n    return a.gauche\ndef fils_droit(a):\n    return a.droit"
+       },
+       "consigne": "Ici, racine(a) donne la valeur de a ; fils_gauche(a) et fils_droit(a), ses sous-arbres. Qu'affiche ce programme ?",
+       "code": "c = Noeud(8, Noeud(7))\na = Noeud(5, Noeud(1), c)\nx = fils_droit(a)\ny = fils_gauche(x)\nprint(racine(y))",
+       "options": [
+        "8",
+        "7",
+        "1",
+        "5"
+       ],
+       "bonne": 1,
+       "retours": [
+        "8 est racine(x) : y descend encore d'un côté. Lequel ?",
+        "x est le fils droit de 5, le nœud 8 ; y est son fils gauche, 7 ; racine(y) donne sa valeur.",
+        "1 est le fils gauche de la racine. x part-il de ce côté ?",
+        "5 est racine(a). Quels nœuds x et y désignent-ils ?"
+       ],
+       "aides": [
+        "fils_droit(a) donne a.droit, et racine(a) donne a.valeur : que désignent x, puis y ?"
+       ],
+       "arbre": {
+        "v": 5,
+        "g": {
+         "v": 1
+        },
+        "d": {
+         "v": 8,
+         "g": {
+          "v": 7
+         }
+        }
+       }
+      },
+      {
+       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\np = Noeud(12, Noeud(11))\nq = Noeud(14, p, Noeud(18))\nb = Noeud(5, Noeud(3))\na = Noeud(10, b, q)\nprint(hauteur(a.droit))",
+       "options": [
+        "2",
+        "4",
+        "7",
+        "3"
+       ],
+       "bonne": 3,
+       "retours": [
+        "2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "As-tu compté depuis la racine, ou compté tous les nœuds sous 14 ? Que mesure hauteur, depuis quel nœud ?",
+        "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?",
+        "a.droit est le nœud 14 : le plus long chemin depuis lui, 14, 12 et 11, a 3 nœuds."
+       ],
+       "aides": [
+        "a.droit est le nœud 14 : quel est le plus long chemin qui part de lui ?"
+       ],
+       "arbre": {
+        "v": 10,
+        "g": {
+         "v": 5,
+         "g": {
+          "v": 3
+         }
+        },
+        "d": {
+         "v": 14,
+         "g": {
+          "v": 12,
+          "g": {
+           "v": 11
+          }
+         },
+         "d": {
+          "v": 18
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "consigne": "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0. Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nx = Noeud(6, Noeud(7))\nb = Noeud(3, x, Noeud(1))\na = Noeud(9, b, Noeud(12))\nh = hauteur(a.gauche)\nprint(hauteur(a), h)",
+       "reponse": "4 3",
+       "explication": "Avec ce cas de base, une feuille renvoie 1 : on compte les nœuds. Le plus long chemin est 9, 3, 6 et 7 ; depuis a.gauche, c'est 3, 6 et 7.",
+       "aides": [
+        "Que renvoie hauteur sur une feuille, avec ce cas de base ?"
+       ],
+       "retour": "Calcule d'abord ce que renvoie une feuille, puis remonte. Écris les deux nombres comme print les écrit : séparés par une espace.",
+       "retours_par_reponse": {
+        "3 2": "Ce sont les hauteurs du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "6 4": "As-tu compté tous les nœuds ? La hauteur ne suit qu'un seul chemin, le plus long.",
+        "4, 3": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print sépare-t-il deux nombres par une virgule, ou par une espace ?",
+        "4 et 3": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print écrit-il le mot « et » entre elles ?",
+        "3 4": "Quel nombre la dernière ligne écrit-elle en premier : hauteur(a), ou h ?"
+       },
+       "arbre": {
+        "v": 9,
+        "g": {
+         "v": 3,
+         "g": {
+          "v": 6,
+          "g": {
+           "v": 7
+          }
+         },
+         "d": {
+          "v": 1
+         }
+        },
+        "d": {
+         "v": 12
+        }
+       }
+      },
+      {
+       "preambule": {
+        "titre": "la classe Arbre d'un sujet",
+        "code": "class Arbre:\n    def __init__(self, e, fg=None, fd=None):\n        self.etiquette = e\n        self.fg = fg\n        self.fd = fd"
+       },
+       "consigne": "Classe Arbre du sujet : fg et fd sont les fils. Hauteur en nœuds : un nœud seul vaut 1. Qu'affiche ce programme ?",
+       "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.fg)\n    d = hauteur(a.fd)\n    return 1 + max(g, d)\nx = Arbre(4, None, Arbre(9))\ny = Arbre(5, Arbre(2), x)\na = Arbre(7, Arbre(1), y)\nprint(hauteur(a.fd))",
+       "reponse": "3",
+       "explication": "a.fd est le nœud 5. Avec ce cas de base, on compte les nœuds du plus long chemin depuis lui : 5, 4 et 9.",
+       "aides": [
+        "fd veut dire fils droit : depuis quel nœud compte-t-on ? Que renvoie une feuille ?"
+       ],
+       "retour": "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
+       "retours_par_reponse": {
+        "2": "2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "4": "As-tu compté depuis la racine, ou compté tous les nœuds sous 5 ? Que mesure hauteur, depuis quel nœud ?",
+        "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
+        "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"
+       },
+       "arbre": {
+        "v": 7,
+        "g": {
+         "v": 1
+        },
+        "d": {
+         "v": 5,
+         "g": {
+          "v": 2
+         },
+         "d": {
+          "v": 4,
+          "d": {
+           "v": 9
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

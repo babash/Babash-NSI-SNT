@@ -263,6 +263,14 @@ ARBRE_BINAIRE = NOEUD.replace("class Noeud:", "class ArbreBinaire:")
 PRE_NOEUD = {"titre": "la classe Noeud", "code": NOEUD}
 PRE_AB = {"titre": "la classe ArbreBinaire", "code": ARBRE_BINAIRE}
 AUTRE_NOM = "ArbreBinaire est l'autre nom de la classe Noeud."
+# T428 (ex. 15) : la classe d'un sujet, avec d'autres noms d'attributs, et l'interface d'un sujet (des fonctions qui
+# cachent les attributs). Un même titre a toujours le même code dans la banque (le contrôle commun l'exige).
+PRE_SUJET = {"titre": "la classe Arbre d'un sujet",
+             "code": "\n".join(["class Arbre:", "    def __init__(self, e, fg=None, fd=None):", "        self.etiquette = e",
+                                "        self.fg = fg", "        self.fd = fd"])}
+PRE_INTERFACE = {"titre": "la classe Noeud et l'interface du sujet",
+                 "code": NOEUD + "\n" + "\n".join(["def racine(a):", "    return a.valeur", "def fils_gauche(a):",
+                                                    "    return a.gauche", "def fils_droit(a):", "    return a.droit"])}
 
 
 def code_de(pre):
@@ -278,13 +286,15 @@ def executer(code, pre=None):
     return CE.executer_python(CE.programme(code_de(pre), code))
 
 
-SUITE_LISTE = ("\ndef _s(n):\n    return None if n is None else [n.valeur, _s(n.gauche), _s(n.droit)]\n"
+SUITE_LISTE = ("\ndef _s(n):\n    return None if n is None else [n.{v}, _s(n.{g}), _s(n.{d})]\n"
                "import json as _j\nprint(_j.dumps(_s({var})))")
 
 
 def construit(code, t, var="a", pre=PRE_NOEUD):
-    """Le code construit-il bien l'arbre t dans la variable var ?"""
-    out, err = CE.executer_python(CE.programme(code_de(pre), code), SUITE_LISTE.format(var=var))
+    """Le code construit-il bien l'arbre t dans la variable var ? (T428 : avec la classe Arbre d'un sujet, ses noms
+    d'attributs, etiquette, fg et fd.)"""
+    v, g, d = ("etiquette", "fg", "fd") if pre is not None and pre["titre"] == PRE_SUJET["titre"] else ("valeur", "gauche", "droit")
+    out, err = CE.executer_python(CE.programme(code_de(pre), code), SUITE_LISTE.format(var=var, v=v, g=g, d=d))
     if err:
         return exiger(False, f"le code ne s'exécute pas : {err}\n{code}")
     derniere = out.splitlines()[-1]
@@ -463,6 +473,7 @@ def combien(t, texte, valeur, attendu, mini, maxi, aides, explication, retour, p
 def sortie(code, juste, fausses, aides, t=None, var="a", pre=PRE_NOEUD, consigne=None, ou=""):
     """fausses : [(option, retour)] ; juste : (option, retour). La sortie réelle doit être l'option juste."""
     lignes_ok(code, ou)
+    exiger(consigne is None or len(consigne) <= 120, f"{ou} : consigne de {len(consigne or '')} caractères (120 au plus)")
     out, err = executer(code, pre)
     exiger(err is None, f"{ou} : le programme plante : {err}")
     exiger(out is not None and out.replace("\n", " / ") == juste[0], f"{ou} : le programme affiche {out!r}, l'option juste est {juste[0]!r}")
@@ -480,8 +491,11 @@ def sortie(code, juste, fausses, aides, t=None, var="a", pre=PRE_NOEUD, consigne
     return item(q, pre)
 
 
-def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pre=PRE_NOEUD, consigne=None, ou=""):
+def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pre=PRE_NOEUD, consigne=None, ou="", t=None):
     lignes_ok(code, ou)
+    exiger(consigne is None or len(consigne) <= 120, f"{ou} : consigne de {len(consigne or '')} caractères (120 au plus)")
+    if t is not None:
+        construit(code, t, "a", pre)
     out, err = executer(code, pre)
     exiger(err is None and out == reponse, f"{ou} : le programme affiche {out!r} ({err}), réponse prévue {reponse!r}")
     q = {"code": code, "reponse": reponse, "explication": explication, "aides": aides, "retour": retour}
@@ -491,6 +505,8 @@ def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pr
         q["retours_par_reponse"] = par_reponse
     if consigne:
         q = {"consigne": consigne, **q}
+    if t is not None:
+        q["arbre"] = t.dessin()
     return item(q, pre)
 
 
@@ -1800,6 +1816,97 @@ def ex14():
                     "Suivre le parcours en largeur d'un arbre avec une file : quel nœud sort, à chaque tour.",
                     ["donnees.arbre", "algo.arbre", "donnees.file"], [F, M, C], pre=PRE_NOEUD)
 
+
+def h_noeuds(t):
+    """La hauteur comptée en nœuds (arbre vide : 0, un nœud seul : 1), la convention de certains sujets."""
+    return 0 if t is None else 1 + max(h_noeuds(t.g), h_noeuds(t.d))
+
+
+def ex15():
+    # La convention d'un sujet (décision du 15/12) : la hauteur comptée en nœuds, et d'autres noms (une classe aux
+    # attributs etiquette, fg, fd ; une interface racine, fils_gauche, fils_droit). La convention est celle du sujet
+    # 22-NSIJ2ME1 (bac 2022, Métropole, jour 2), dite plus court (la consigne d'une sortie a 120 caractères au plus).
+    # Le TD fait compter la hauteur « en nœuds » à la main ; ici, on lit le code du sujet, et chaque arbre a un
+    # plus long chemin d'un seul côté (C23) : les distracteurs viennent de la convention du cours (arêtes) et de la taille.
+    SUJET = "Dans ce sujet, la hauteur d'un nœud seul vaut 1, celle de l'arbre vide 0."
+    fonc = "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)"
+    l0 = num(PRE_NOEUD, 2)
+    t1 = arbre("f15a", T(6, T(4, T(9, T(3))), T(2)))
+    exiger((h_noeuds(t1), hauteur(t1), taille(t1)) == (4, 3, 5), "ex15 F1 : mesures")
+    t2 = arbre("f15b", T(5, T(8, None, T(1)), T(3)))
+    F = [
+        sortie(fonc + "\nc = Noeud(9, Noeud(3))\nb = Noeud(4, c)\na = Noeud(6, b, Noeud(2))\nprint(hauteur(a))",
+               ("4", f"Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, {et(chemin_long(t1))}."),
+               [("3", f"3 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {l0} ? Et donc une feuille ?"),
+                ("5", "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?"),
+                ("2", "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine.")],
+               ["Que renvoie hauteur sur une feuille, avec ce cas de base ?"], t=t1, consigne=SUJET + " Qu'affiche ce programme ?",
+               ou="ex15 F1"),
+        sortie("b = Arbre(8, None, Arbre(1))\na = Arbre(5, b, Arbre(3))\nprint(a.fg.fd.etiquette)",
+               ("1", "a.fg est le nœud 8 ; son fils droit, fd, est le nœud 1 ; on lit son etiquette."),
+               [("8", "8 est a.fg. Il reste .fd à suivre : quel est le fils droit de 8 ?"),
+                ("3", "3 est a.fd, le fils droit de la racine. Par quel côté le programme part-il de a ?"),
+                ("None", f"8 a-t-il un fils droit ? Regarde la ligne {num(PRE_SUJET, 0)}.")],
+               ["fg veut dire fils gauche, fd fils droit : par quel côté part-on de a, puis du nœud suivant ?"], t=t2,
+               pre=PRE_SUJET, consigne="Dans la classe de ce sujet, etiquette est la valeur ; fg et fd, les fils gauche et droit. "
+               "Qu'affiche ce programme ?", ou="ex15 F2"),
+    ]
+    t3 = arbre("m15a", T(5, T(1), T(8, T(7))))
+    t4 = arbre("m15b", T(10, T(5, T(3)), T(14, T(12, T(11)), T(18))))
+    exiger((h_noeuds(t4.d), hauteur(t4.d), h_noeuds(t4), taille(t4.d), taille(t4)) == (3, 2, 4, 4, 7), "ex15 M2 : mesures")
+    M = [
+        sortie("c = Noeud(8, Noeud(7))\na = Noeud(5, Noeud(1), c)\nx = fils_droit(a)\ny = fils_gauche(x)\nprint(racine(y))",
+               ("7", "x est le fils droit de 5, le nœud 8 ; y est son fils gauche, 7 ; racine(y) donne sa valeur."),
+               [("8", "8 est racine(x) : y descend encore d'un côté. Lequel ?"),
+                ("1", "1 est le fils gauche de la racine. x part-il de ce côté ?"),
+                ("5", "5 est racine(a). Quels nœuds x et y désignent-ils ?")],
+               ["fils_droit(a) donne a.droit, et racine(a) donne a.valeur : que désignent x, puis y ?"], t=t3, pre=PRE_INTERFACE,
+               consigne="Ici, racine(a) donne la valeur de a ; fils_gauche(a) et fils_droit(a), ses sous-arbres. "
+               "Qu'affiche ce programme ?", ou="ex15 M1"),
+        sortie(fonc + "\np = Noeud(12, Noeud(11))\nq = Noeud(14, p, Noeud(18))\nb = Noeud(5, Noeud(3))\na = Noeud(10, b, q)"
+               "\nprint(hauteur(a.droit))",
+               ("3", f"a.droit est le nœud 14 : le plus long chemin depuis lui, {et(chemin_long(t4.d))}, a 3 nœuds."),
+               [("2", f"2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
+                ("4", "As-tu compté depuis la racine, ou compté tous les nœuds sous 14 ? Que mesure hauteur, depuis quel nœud ?"),
+                ("7", "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?")],
+               ["a.droit est le nœud 14 : quel est le plus long chemin qui part de lui ?"], t=t4, consigne=SUJET + " Qu'affiche ce programme ?",
+               ou="ex15 M2"),
+    ]
+    t5 = arbre("c15a", T(9, T(3, T(6, T(7)), T(1)), T(12)))
+    r5 = f"{h_noeuds(t5)} {h_noeuds(t5.g)}"
+    exiger(r5 == "4 3" and (hauteur(t5), hauteur(t5.g), taille(t5), taille(t5.g)) == (3, 2, 6, 4), "ex15 C1 : mesures")
+    t6 = arbre("c15b", T(7, T(1), T(5, T(2), T(4, None, T(9)))))
+    exiger((h_noeuds(t6.d), hauteur(t6.d), h_noeuds(t6), taille(t6.d)) == (3, 2, 4, 4), "ex15 C2 : mesures")
+    fonc_s = fonc.replace("a.gauche", "a.fg").replace("a.droit", "a.fd")
+    C = [
+        sortie_tapee(fonc + "\nx = Noeud(6, Noeud(7))\nb = Noeud(3, x, Noeud(1))\na = Noeud(9, b, Noeud(12))"
+                     "\nh = hauteur(a.gauche)\nprint(hauteur(a), h)", r5,
+                     f"Avec ce cas de base, une feuille renvoie 1 : on compte les nœuds. Le plus long chemin est {et(chemin_long(t5))} ; "
+                     f"depuis a.gauche, c'est {et(chemin_long(t5.g))}.",
+                     ["Que renvoie hauteur sur une feuille, avec ce cas de base ?"],
+                     "Calcule d'abord ce que renvoie une feuille, puis remonte. Écris les deux nombres comme print les écrit : séparés par une espace.",
+                     {"3 2": f"Ce sont les hauteurs du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ?",
+                      "6 4": "As-tu compté tous les nœuds ? La hauteur ne suit qu'un seul chemin, le plus long.",
+                      "4, 3": f"{BONNES_VALEURS} print sépare-t-il deux nombres par une virgule, ou par une espace ?",
+                      "4 et 3": f"{BONNES_VALEURS} print écrit-il le mot « et » entre elles ?",
+                      "3 4": "Quel nombre la dernière ligne écrit-elle en premier : hauteur(a), ou h ?"},
+                     consigne=SUJET + " Qu'affiche ce programme ?", ou="ex15 C1", t=t5),
+        sortie_tapee(fonc_s + '\nx = Arbre(4, None, Arbre(9))\ny = Arbre(5, Arbre(2), x)\na = Arbre(7, Arbre(1), y)'
+                     "\nprint(hauteur(a.fd))", "3",
+                     f"a.fd est le nœud 5. Avec ce cas de base, on compte les nœuds du plus long chemin depuis lui : {et(chemin_long(t6.d))}.",
+                     ["fd veut dire fils droit : depuis quel nœud compte-t-on ? Que renvoie une feuille ?"],
+                     "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
+                     {"2": f"2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {num(PRE_SUJET, 2)} ?",
+                      "4": "As-tu compté depuis la racine, ou compté tous les nœuds sous 5 ? Que mesure hauteur, depuis quel nœud ?",
+                      "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
+                      "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"},
+                     pre=PRE_SUJET, consigne="Classe Arbre du sujet : fg et fd sont les fils. Hauteur en nœuds : un nœud seul "
+                     "vaut 1. Qu'affiche ce programme ?", ou="ex15 C2", t=t6),
+    ]
+    return exercice(15, "sortie", "La convention du sujet",
+                    "Lire la convention d'un sujet : hauteur comptée en nœuds, autres noms pour la classe et ses attributs.",
+                    ["donnees.arbre", "prog.poo.attribut", "prog.recursivite"], [F, M, C], pre=PRE_NOEUD)
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -2063,7 +2170,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12(), ex13(), ex14())],
+                                              ex11(), ex12(), ex13(), ex14(), ex15())],
     }
 
 
