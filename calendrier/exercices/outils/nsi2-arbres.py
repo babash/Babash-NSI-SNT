@@ -969,8 +969,8 @@ def ex03():
                   carte("Le calcul 2 × 3 + 4 × 5 : le premier signe ×", 1, "Dans 2 × 3 + 4 × 5, ce × se fait-il avant ou après l'addition ?"),
                   carte("Le tableau du tournoi inter-classes : la finale", 0, "Tous les matchs du tableau mènent-ils à un même match ?"),
                   carte("Le tableau du tournoi inter-classes : une demi-finale", 1, "Une demi-finale mène-t-elle encore à un autre match ?")],
-                 ["La racine est en haut de l'arbre : tout le reste est sous elle. Dans un calcul, quelle opération fait-on en dernier ?"],
-                 "La racine est en haut de l'arbre : tout le reste est sous elle. C'est la finale d'un tournoi, l'opération faite en dernier. "
+                 ["Quel élément a tout le reste sous lui ? Dans un calcul, quelle opération fait-on en dernier ?"],
+                 "La racine est en haut de l'arbre : tout le reste est sous elle. C'est la finale d'un tournoi ; dans un calcul, l'opération faite en dernier. "
                  "Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : "
                  "la racine est ×.")]
     return exercice(3, "paniers", "Arbre, binaire, racine",
