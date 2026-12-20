@@ -69,9 +69,9 @@
     var nom = (document.getElementById("nom").value || "").trim();
     CV.rpc("cv_prof_creer_espace", { p_nom: nom }).then(function (r) {
       if (!r.ok) return accueil(r.message);
-      afficher('<section class="carte"><h2>Voici votre code</h2><div class="grand-code">' + esc(r.code_affiche) + "</div>" +
-        "<p><b>Il n'est montré qu'une seule fois</b> et personne ne peut le retrouver, pas même la personne qui gère la base. Notez-le ou imprimez-le. Il ouvre votre espace depuis n'importe quel appareil.</p>" +
-        '<label for="verif">Pour vérifier, tapez les 4 chiffres du code</label><input type="text" id="verif" inputmode="numeric" maxlength="4" autocomplete="off"><div id="msg"></div>' +
+      afficher('<section class="carte"><h2>Voici ton code</h2><div class="grand-code">' + esc(r.code_affiche) + "</div>" +
+        "<p><b>Il n'est montré qu'une seule fois</b> et personne ne peut le retrouver, pas même la personne qui gère la base. Note-le ou imprime-le. Il ouvre ton espace depuis n'importe quel appareil.</p>" +
+        '<label for="verif">Pour vérifier, tape les 4 chiffres du code</label><input type="text" id="verif" inputmode="numeric" maxlength="4" autocomplete="off"><div id="msg"></div>' +
         '<div class="pile"><button class="btn large" data-act="imprimer">Imprimer</button><button class="btn plein large" data-act="note">Je l\'ai noté</button></div></section>');
       document.querySelector("[data-act=note]").onclick = function () {
         if (document.getElementById("verif").value.trim() !== r.code_affiche.split("-").pop()) { document.getElementById("msg").innerHTML = message("Ce ne sont pas les bons chiffres."); return; }
@@ -88,7 +88,7 @@
         return '<button class="case-carte" data-act="voir" data-id="' + esc(c.id) + '"><span class="date"><b>' + esc(c.code) + '</b></span><span class="quoi"><b>' + esc(c.nom) + "</b><span>du " +
           esc(CV.dateCourte(c.debut)) + " au " + esc(CV.dateCourte(c.fin)) + " · " + c.eleves + " élève" + (c.eleves > 1 ? "s" : "") + " · " + (c.themes || []).length + " thème" + ((c.themes || []).length > 1 ? "s" : "") + "</span></span></button>";
       }).join("") + "</div>" : '<p class="doux">Aucun calendrier pour l\'instant.</p>') +
-      '<section class="carte"><h2>Le réseau de la salle</h2><p class="doux">Si trop de codes faux ont été tapés depuis le lycée, les élèves sont bloqué·e·s une heure. Depuis le même réseau, vous pouvez les débloquer.</p>' +
+      '<section class="carte"><h2>Le réseau de la salle</h2><p class="doux">Si trop de codes faux ont été tapés depuis le lycée, les élèves sont bloqué·e·s une heure. Depuis le même réseau, tu peux les débloquer.</p>' +
       '<button class="btn" data-act="debloquer">Débloquer le réseau</button></section>');
   }
 
@@ -109,8 +109,8 @@
       '<div class="dates"><label>Premier jour <input type="date" id="debut" value="' + debut + '"' + (commence ? " disabled" : ' min="' + auj + '"') + '></label><label>Dernier jour <input type="date" id="fin" value="' + fin + '"></label></div>' +
       (vac.length ? '<p class="doux">' + (vac.length > 1 ? "Raccourcis" : "Raccourci") + " : " + vac.map(function (v, i) { return '<button class="lien" data-act="vac" data-i="' + i + '">' + esc(v.nom) + "</button>"; }).join(" · ") + "</p>" : "") +
       '<p class="doux" id="coupee">' + esc(coupee) + '</p><p class="doux" id="duree"></p></section>' +
-      '<section class="carte"><h3>Les thèmes</h3><p class="doux">Cochez librement, quel que soit le niveau de la classe. Les cases alternent entre les thèmes, dans l\'ordre où vous les cochez.</p><div id="themes">Chargement du catalogue…</div><p id="besoin" class="doux"></p></section>' +
-      '<section class="carte"><label class="case-a-cocher"><input type="checkbox" id="jauge"' + (!cal || cal.affichage_classe === "jauge" ? " checked" : "") + '> Montrer aux élèves la jauge de toute la classe (des nombres, aucun nom). Décochez pour une très petite classe.</label></section>' +
+      '<section class="carte"><h3>Les thèmes</h3><p class="doux">Coche librement, quel que soit le niveau de la classe. Les cases alternent entre les thèmes, dans l\'ordre où tu les coches.</p><div id="themes">Chargement du catalogue…</div><p id="besoin" class="doux"></p></section>' +
+      '<section class="carte"><label class="case-a-cocher"><input type="checkbox" id="jauge"' + (!cal || cal.affichage_classe === "jauge" ? " checked" : "") + '> Montrer aux élèves la jauge de toute la classe (des nombres, aucun nom). Décoche pour une très petite classe.</label></section>' +
       '<div id="msg-cal"></div><div class="pile"><button class="btn plein large" data-act="' + (cal ? "modifier-cal" : "creer-cal") + '">' + (cal ? "Enregistrer les changements" : "Créer le calendrier") + "</button></div>");
     nouveau.ordre = cal ? (cal.themes || []).slice() : []; nouveau.vac = vac; nouveau.cal = cal || null;
     CV.catalogue().then(function (cat) {
@@ -128,7 +128,7 @@
           nouveau.ordre.forEach(function (id) { var c = document.querySelector('input[data-theme="' + id + '"]'); if (c) c.checked = true; });
           majBesoin();
         });
-    }, function () { document.getElementById("themes").innerHTML = message("Le catalogue des thèmes est illisible : rechargez la page."); });
+    }, function () { document.getElementById("themes").innerHTML = message("Le catalogue des thèmes est illisible : recharge la page."); });
     racine.removeEventListener("change", majBesoin);
     racine.addEventListener("change", majBesoin);
     majBesoin();
@@ -156,7 +156,7 @@
     var alerte = nouveau.courts.length ? '<div class="alerte-banque" role="alert"><b>Pas assez d\'exercices.</b><ul>' + nouveau.courts.map(function (c) {
       return "<li>« " + esc(c.titre) + " » n'a que " + c.n + " exercices pour " + c.besoin + " cases : à partir de la case n° " + (c.n + 1) + " de ce thème, " + (Math.min(c.n, c.besoin - c.n) > 1 ? "les exercices 1 à " + Math.min(c.n, c.besoin - c.n) + " reviennent" : "l'exercice 1 revient") +
         ", en révision (" + (Math.min(c.n, c.besoin - c.n) > 1 ? "leur corrigé est" : "son corrigé est") + " déjà ouvert). Aucune case ne reste vide.</li>";
-    }).join("") + "</ul><p class=\"mt\">Pour l'éviter : cochez un thème de plus, ou raccourcissez le calendrier. Vous pouvez aussi enregistrer ainsi.</p></div>" : "";
+    }).join("") + "</ul><p class=\"mt\">Pour l'éviter : coche un thème de plus, ou raccourcis le calendrier. Tu peux aussi enregistrer ainsi.</p></div>" : "";
     b.innerHTML = "Ordre des cases : " + o2.map(function (id) { return esc(trouver(id).titre); }).join(", puis ") + ".<ul class=\"liste\">" + parTheme.join("") + "</ul>" + alerte;
   }
   // les cases que fabriquera la base (vacances.generer_cases, mode « alternance ») : le rang le plus haut
@@ -180,7 +180,7 @@
   function datesRefusees(d, f) {
     var jours = d && f ? CV.ecart(d, f) + 1 : 0;
     if (jours < 1) return "Les dates ne vont pas : le dernier jour suit le premier.";
-    if (jours > DUREE) return "Le calendrier dure " + jours + " jours ; il en dure " + DUREE + " au plus : avancez le dernier jour.";
+    if (jours > DUREE) return "Le calendrier dure " + jours + " jours ; il en dure " + DUREE + " au plus : avance le dernier jour.";
     return "";
   }
   function erreurCal(msg) { var z = document.getElementById("msg-cal"); if (!z) return; z.innerHTML = message(msg); z.scrollIntoView({ block: "center" }); }
@@ -193,7 +193,7 @@
     var nom = document.getElementById("nomc").value.trim(), d = document.getElementById("debut").value, f = document.getElementById("fin").value;
     var o = nouveau.ordre || [];
     if (datesRefusees(d, f)) return erreurCal(datesRefusees(d, f));
-    if (!o.length) return erreurCal("Cochez au moins un thème.");
+    if (!o.length) return erreurCal("Coche au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
     CV.rpc("cv_prof_creer_calendrier", { p_code: code, p_nom: nom, p_debut: d, p_fin: f, p_themes: o, p_mode: "alternance",
@@ -208,7 +208,7 @@
     var c = nouveau.cal, o = nouveau.ordre || [];
     var refus = datesRefusees(document.getElementById("debut").value, document.getElementById("fin").value);
     if (refus) return erreurCal(refus);
-    if (!o.length) return erreurCal("Cochez au moins un thème.");
+    if (!o.length) return erreurCal("Coche au moins un thème.");
     if (!confirmerCourts()) return;
     occupe(true);
     CV.rpc("cv_prof_modifier_calendrier", { p_code: code, p_calendrier: c.id, p_nom: document.getElementById("nomc").value.trim(),
@@ -271,7 +271,7 @@
   function dessinerTableau() {
     var z = document.getElementById("tableau"); if (!z || !tableau) return;
     var t = tableau, auj = t.aujourdhui, ouvertes = t.cases.filter(function (c) { return c.jour <= auj; });
-    if (!t.eleves.length) { z.innerHTML = '<p class="doux">Aucun·e élève inscrit·e pour l\'instant. Projetez le lien ou le QR code.</p>'; return; }
+    if (!t.eleves.length) { z.innerHTML = '<p class="doux">Aucun·e élève inscrit·e pour l\'instant. Projette le lien ou le QR code.</p>'; return; }
     var tete = "<tr><th scope=\"col\">Élève</th><th scope=\"col\">Code</th><th scope=\"col\">Cases faites</th><th scope=\"col\">Jours différents</th><th scope=\"col\">Vu le</th>" +
       t.cases.map(function (c) { return '<th scope="col" class="t-jour" title="' + esc(CV.dateLongue(c.jour) + " · " + c.theme + " n° " + c.rang) + '">' + CV.versDate(c.jour).getUTCDate() + "</th>"; }).join("") + "<th></th></tr>";
     var lignes = t.eleves.map(function (e) {
@@ -316,8 +316,8 @@
     v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc(e.pseudo) + '"><h2>' + esc(e.pseudo) + "</h2>" +
       (e.code_affiche ? '<p>Code : <span class="mono">' + esc(e.code_affiche) + "</span></p>" : "<p>Cet·te élève est entré·e avec le code de sa planque ; ce compte n'a pas de code du Calendrier.</p>") +
       '<div class="pile"><button class="btn large" data-act="nouveau-code" data-id="' + esc(id) + '">Nouveau code (code perdu ou divulgué)</button>' +
-      (!e.code_affiche ? '<p class="doux">Ce code s\'entre à l\'entrée de sa planque : il ouvre sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donnez-le à cet·te élève seulement.</p>'
-        : RELIE ? '<p class="doux">Si son code est relié à sa planque, le nouveau s\'entre à l\'entrée de sa planque et l\'ouvre (avatar, crédits, classes), puis le Calendrier ; sinon, il s\'entre dans le Calendrier. Donnez-le à cet·te élève seulement.</p>' : "") +
+      (!e.code_affiche ? '<p class="doux">Ce code s\'entre à l\'entrée de sa planque : il ouvre sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donne-le à cet·te élève seulement.</p>'
+        : RELIE ? '<p class="doux">Si son code est relié à sa planque, le nouveau s\'entre à l\'entrée de sa planque et l\'ouvre (avatar, crédits, classes), puis le Calendrier ; sinon, il s\'entre dans le Calendrier. Donne-le à cet·te élève seulement.</p>' : "") +
       '<button class="btn large" data-act="renommer" data-id="' + esc(id) + '">Renommer</button><button class="btn large" data-act="retirer" data-id="' + esc(id) + '">Retirer de ce calendrier…</button>' +
       '<button class="btn large" data-act="fermer">Fermer</button></div><div id="msg-eleve"></div></div>';
     document.body.appendChild(v);
@@ -329,8 +329,8 @@
     if (a === "nouveau-code") {
       // T298 : un code du Calendrier d'un·e élève relié·e à sa planque ouvre aussi sa planque (risque accepté le 8/12, et dit)
       var question = !e.code_affiche
-        ? "Donner un code du Calendrier à " + e.pseudo + " ? Ce code s'entrera à l'entrée de sa planque : il ouvrira sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donnez-le à cet·te élève seulement. Les résultats restent."
-        : "Donner un nouveau code à " + e.pseudo + " ? L'ancien ne marchera plus ; les résultats restent." + (RELIE ? " Si son code est relié à sa planque, le nouveau s'entrera à l'entrée de sa planque et l'ouvrira : donnez-le à cet·te élève seulement." : "");
+        ? "Donner un code du Calendrier à " + e.pseudo + " ? Ce code s'entrera à l'entrée de sa planque : il ouvrira sa planque (avatar, crédits, classes ; une nouvelle, si la sienne a été effacée), puis le Calendrier. Donne-le à cet·te élève seulement. Les résultats restent."
+        : "Donner un nouveau code à " + e.pseudo + " ? L'ancien ne marchera plus ; les résultats restent." + (RELIE ? " Si son code est relié à sa planque, le nouveau s'entrera à l'entrée de sa planque et l'ouvrira : donne-le à cet·te élève seulement." : "");
       if (!window.confirm(question)) return;
       var planque = !e.code_affiche;
       return CV.rpc("cv_prof_nouveau_code_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id }).then(function (r) { fin(r, "Nouveau code : " + r.code_affiche + (planque ? ". Il s'entre à l'entrée de sa planque." : "")); });
@@ -340,7 +340,7 @@
       return CV.rpc("cv_prof_renommer_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id, p_pseudo: p }).then(function (r) { fin(r, "Renommé·e."); });
     }
     if (a === "retirer") {
-      var c = window.prompt("Retirer " + e.pseudo + " de ce calendrier efface ses résultats de ce calendrier. Écrivez RETIRER pour confirmer :"); if (!c) return;
+      var c = window.prompt("Retirer " + e.pseudo + " de ce calendrier efface ses résultats de ce calendrier. Écris RETIRER pour confirmer :"); if (!c) return;
       return CV.rpc("cv_prof_retirer_eleve", { p_code: code, p_calendrier: calCourant.id, p_eleve: id, p_confirmation: c.trim().toUpperCase() }).then(function (r) { fin(r, "Retiré·e."); });
     }
   }
@@ -367,7 +367,7 @@
     if (a === "modifier") { clearInterval(minuterie); return nouveau("", calCourant); }
     if (a === "modifier-cal") return modifierCalendrier();
     if (a === "voir") return voir(el.getAttribute("data-id"));
-    if (a === "copier") { var l = lienEleves(calCourant); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { document.getElementById("msg-invite").innerHTML = message("Lien copié.", "ok"); }, function () { window.prompt("Copiez le lien :", l); }); return; }
+    if (a === "copier") { var l = lienEleves(calCourant); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { document.getElementById("msg-invite").innerHTML = message("Lien copié.", "ok"); }, function () { window.prompt("Copie le lien :", l); }); return; }
     if (a === "message") {
       var m = "Calendrier des vacances « " + calCourant.nom + " » : un mini-jeu par jour, 10 minutes au plus, à partir du " + CV.dateLongue(calCourant.debut) + ". Ouvre ce lien : " + lienEleves(calCourant) +
         " (code " + calCourant.code + ")." + (RELIE ? " Entre avec le code de ta planque (tu peux le créer depuis ce lien) ; jamais ton nom de famille."
@@ -379,7 +379,7 @@
     if (a === "eleve") return gererEleve(el.getAttribute("data-id"));
     if (a === "nouveau-code" || a === "renommer" || a === "retirer") return actionEleve(a, el.getAttribute("data-id"));
     if (a === "supprimer") {
-      var conf = window.prompt("Supprimer « " + calCourant.nom + " », ses cases et tous les résultats ? Écrivez le code du calendrier (" + calCourant.code + ") pour confirmer :"); if (!conf) return;
+      var conf = window.prompt("Supprimer « " + calCourant.nom + " », ses cases et tous les résultats ? Écris le code du calendrier (" + calCourant.code + ") pour confirmer :"); if (!conf) return;
       return CV.rpc("cv_prof_supprimer_calendrier", { p_code: code, p_calendrier: calCourant.id, p_confirmation: conf }).then(function (r) {
         if (!r.ok) return window.alert(r.message);
         CV.rpc("cv_prof_ouvrir", { p_code: code }).then(function (e) { if (e.ok) espace = e; listeCalendriers("Calendrier supprimé."); });
