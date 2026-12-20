@@ -43,6 +43,12 @@ Contrôles propres à cette banque, en plus du contrôle commun :
     lignes de « compléter » mesurées pièce posée (28 caractères ; 12 lignes au plus, 10 en « compléter ») ; D16,
     des secrets tirés de la réponse (secrets_calcules) ; D13, aucune reprise d'un programme ou d'une erreur de la
     banque publiée « Structures de données » (reprises).
+  - T427 (Critique T424) : R-C17, aucune erreur « trouve l'erreur » déjà corrigée dans le TD des arbres (ses pages
+    HTML, lues à chaque passage) ni dans « Structures de données », comparée par le sens : fonction oubliée,
+    variables locales remplacées par leur appel, gauche et droite échangées (reprises_td) ; R-C19, deux vrai ou faux
+    d'un même niveau ne portent pas la même suite ; R-C20, les secrets cherchés aussi en lettres (« trois arêtes »)
+    et sous la forme « est de 3 ». R-C18 (un retour par réponse vrai pour toutes les causes de cette réponse, relu
+    précédé de « Ce n'est pas … ») se relit à la main.
 
 Convention (CLAUDE.md, « Arbres ») : classe Noeud(valeur, gauche, droit), arbre vide None, hauteur en
 arêtes (arbre vide : -1, un nœud seul : 0) ; ArbreBinaire, l'autre nom de la classe, alterne avec Noeud.
@@ -676,13 +682,22 @@ def textes_de(q):
     return [x for x in t if x]
 
 
+LETTRES = {0: "zéro", 1: "(?:un|une)", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six", 7: "sept", 8: "huit",
+           9: "neuf", 10: "dix", 11: "onze", 12: "douze", 13: "treize", 14: "quatorze", 15: "quinze", 16: "seize"}
+
+
 def secrets_calcules(typ, q):
     """D16 (Critique T422) : les « secrets » tirés du calcul, en plus de ceux écrits à la main : la réponse, avec ce qui
     l'annonce dans une phrase (« renvoie 3 », « 6 vides », « affiche None »…). Ce sont des expressions régulières."""
     out = []
     def nombre(r, unite):
-        r = re.escape(str(r))
-        return [rf"renvoie {r}\b", rf"= {r}(?![\d,])", rf"\bvaut {r}\b", rf"(?<![\d.,−-]){r} {unite}"]
+        # D9 (Critique T424, R-C20) : aussi les nombres en lettres (« trois arêtes ») et « est de 3 », « hauteur est 3 »
+        formes = [re.escape(str(r))] + ([LETTRES[r]] if isinstance(r, int) and r in LETTRES else [])
+        out = []
+        for f in formes:
+            out += [rf"renvoie {f}\b", rf"\bvaut {f}\b", rf"(?<![\d.,−-])\b{f} {unite}", rf"\best de {f}\b",
+                    rf"\b(?:hauteur|taille|profondeur|somme)(?: \w+)? est {f}\b"]
+        return out + [rf"= {formes[0]}(?![\d,])"]
     if typ == "combien":
         t = q["texte"].lower()
         unite = ("arêtes?" if "hauteur" in t or "profondeur" in t else "feuilles?" if "feuilles" in t
@@ -766,6 +781,9 @@ def exercice(rang, typ, titre, objectif, notions, niveaux, pre=None):
     for n, items in enumerate(niveaux):
         ou = f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]}"
         fuites(items, typ, ou, (titre, objectif))
+        if typ == "vraifaux":  # R-C19 (Critique T424, D4) : deux affirmations d'un niveau ne portent pas la même suite
+            suites = [m.group(0) for q in items for m in re.finditer(r"\b(?:\w{1,2} ){3,}\w{1,2}\b(?=\.)", q["texte"])]
+            exiger(len(suites) == len(set(suites)), f"{ou} : la même suite dans deux affirmations (R-C19) : {suites}")
         propres, appels = [], []
         for k, q in enumerate(items):
             p = q.pop("_pre")
@@ -901,7 +919,7 @@ def ex02():
                 ["Pour chaque nœud, compte ses enfants : 0, 1 ou 2."],
                 "22, 31, 55 et 63 ont un seul enfant. 40 en a deux ; 27 et 70 sont des feuilles.",
                 "Pour chaque nœud, compte ses enfants : 0, 1 ou 2.",
-                {"5": "La racine a-t-elle un seul enfant, ou deux ?"}),
+                {"5": "As-tu compté un nœud qui a deux enfants, ou une feuille, qui n'en a aucun ?"}),
         combien(c3, "Quelle est la hauteur du sous-arbre droit de la racine ? On compte les arêtes.", hauteur(c3.d), 2, 0, 6,
                 ["Le sous-arbre droit a pour racine l'enfant droit de F : compte depuis lui."],
                 "Le sous-arbre droit part de K : K M L (ou K M N), 2 arêtes. L'arbre entier a une hauteur 3, mais la question porte sur le sous-arbre.",
@@ -935,7 +953,7 @@ def ex03():
                   carte("L'arbre du calcul 7 − 2 × 5", 0, "Chaque signe relie-t-il plus de deux nombres ou calculs ?"),
                   carte("Les rayons d'une boutique en ligne et leurs sous-rayons", 1, "Un rayon peut-il avoir plus de deux sous-rayons ?")],
                  ["Pour chaque situation, demande-toi : combien de suites un élément peut-il avoir au plus ?"],
-                 "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu ou un bâtiment peut en avoir beaucoup plus.")]
+                 "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu, un lycée (ses bâtiments) ou un étage (ses salles) peut en avoir beaucoup plus.")]
     # Costaud (I3, Critique T422) : des nœuds du milieu, et des signes des deux côtés : la priorité des opérations
     # (7 − 2 × 5, 2 × 3 + 4 × 5) et les parenthèses ((2 + 3) × 4) décident de la racine ; aucune règle de surface.
     C = [paniers("Dans l'arbre de chaque situation, cet élément est-il la racine ?",
@@ -945,11 +963,14 @@ def ex03():
                   carte("Le calcul (2 + 3) × 4 : le signe +", 1, "Les parenthèses font-elles faire l'addition en premier ou en dernier ?"),
                   carte("Le calcul (2 + 3) × 4 : le signe ×", 0, "Quel calcul fait-on en dernier, une fois la parenthèse calculée ?"),
                   carte("Le calcul 2 × 3 + 4 × 5 : le signe +", 0, "Peut-on faire l'addition avant d'avoir calculé les deux multiplications ?"),
-                  carte("Le jeu des questions par oui ou non : la première question", 0, "D'où partent toutes les autres questions ?"),
-                  carte("Le jeu des questions par oui ou non : « Il vit dans l'eau ? », posée après un premier « oui »", 1, "Une question posée après une autre peut-elle être au départ de tout ?"),
-                  carte("Les dossiers d'un téléphone : le dossier Photos, rangé dans le dossier principal", 1, "Un dossier rangé dans un autre peut-il contenir tout le reste ?")],
-                 ["La racine est le point de départ de tout le reste. Dans un calcul, quelle opération fait-on en dernier ?"],
-                 "La racine est le départ de tout : la première question, le dossier principal, l'opération faite en dernier. "
+                  # D6 (Critique T424) : plus aucune carte qui se range au mot (« la première », « posée après »,
+                  # « rangé dans ») : la finale est la racine du tableau, comme dans le TD (le tournoi inter-classes),
+                  # bien qu'elle se joue en dernier ; le premier × de 2 × 3 + 4 × 5 demande la priorité.
+                  carte("Le calcul 2 × 3 + 4 × 5 : le premier signe ×", 1, "Dans 2 × 3 + 4 × 5, ce × se fait-il avant ou après l'addition ?"),
+                  carte("Le tableau du tournoi inter-classes : la finale", 0, "Tous les matchs du tableau mènent-ils à un même match ?"),
+                  carte("Le tableau du tournoi inter-classes : une demi-finale", 1, "Une demi-finale mène-t-elle encore à un autre match ?")],
+                 ["La racine est en haut de l'arbre : tout le reste est sous elle. Dans un calcul, quelle opération fait-on en dernier ?"],
+                 "La racine est en haut de l'arbre : tout le reste est sous elle. C'est la finale d'un tournoi, l'opération faite en dernier. "
                  "Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : "
                  "la racine est ×.")]
     return exercice(3, "paniers", "Arbre, binaire, racine",
@@ -1020,13 +1041,13 @@ def ex04():
                       "x = 3, y = 6": f"{BONNES_VALEURS} print(x, y) écrit-il aussi les noms des variables ?",
                       "(3, 6)": f"{BONNES_VALEURS} print(x, y) écrit-il des parenthèses ?",
                       "[3, 6]": f"{BONNES_VALEURS} print(x, y) écrit-il des crochets ?",
-                      "6 3": "Dans quel ordre print écrit-il x et y ?"}, ou="ex04 C2"),
+                      "6 3": "Quel nœud est x, quel nœud est y ? Dans quel ordre print les écrit-il ?"}, ou="ex04 C2"),
         sortie_tapee(k3, "None", "a.gauche est 2, et x = a.gauche.droit est 3, une feuille : son enfant droit est l'arbre vide, que print écrit None.",
                      ["Quel nœud est x ? A-t-il un enfant droit ?"],
                      "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ? Écris ce que print affiche, tel quel.",
-                     {"3": "x est le nœud 3 : la dernière ligne lit-elle x, ou x.droit ?",
+                     {"3": f"Quel nœud est x après la ligne {num(PRE_NOEUD, 2)} ? La dernière ligne lit-elle x, ou x.droit ?",
                       "vide": f"{BON_VIDE} Comment print écrit-il l'arbre vide ?",
-                      "arbre vide": f"{BON_VIDE} Comment print écrit-il l'arbre vide ?",
+                      "l'arbre vide": f"{BON_VIDE} Comment print écrit-il l'arbre vide ?",
                       "rien": "print écrit-il vraiment rien ? Comment écrit-il l'arbre vide ?",
                       "0": "L'arbre vide s'écrit-il 0 en Python ? Comment print l'écrit-il ?",
                       "erreur": "x est un nœud : x.droit existe-t-il, même quand il est vide ?"}, ou="ex04 C3"),
@@ -1110,6 +1131,8 @@ def ex06():
     exiger(faux_inf_m == infixe(T("S", T("C", T("A"), T("F", None, T("H"))), T("V", T("T")))), "ex06 M : infixe faux")
     faux_inf_c = infixe(T("N", T("E", T("B"), T("H", T("K"))), T("R", T("P"), T("W", T("T")))))  # K lu à gauche de H
     exiger(largeur(f) != prefixe(f) and largeur(c) != prefixe(c), "ex06 : largeur et préfixe confondus")
+    larg_m_faux = [largeur(m)[0], largeur(m)[2], largeur(m)[1]] + largeur(m)[3:]  # le 2e niveau lu de droite à gauche
+    exiger(larg_m_faux != largeur(m) and larg_m_faux[3:] == largeur(m)[3:], "ex06 M : largeur presque juste")
     F = [
         vf(f, "Le parcours préfixe de cet arbre commence par J.", lambda t: prefixe(t)[0] == "J", True,
            "En préfixe, la racine s'écrit d'abord, puis le sous-arbre gauche, puis le droit."),
@@ -1129,8 +1152,10 @@ def ex06():
            "A n'a pas d'enfant gauche : on commence par lui."),
         vf(m, f"Le parcours préfixe de cet arbre est {suite(pre_m)}.", lambda t: prefixe(t) == pre_m, True,
            f"S, puis tout le sous-arbre gauche en préfixe ({suite(prefixe(m.g))}), puis tout le droit ({suite(prefixe(m.d))})."),
-        vf(m, f"Le parcours en largeur de cet arbre est {suite(pre_m)}.", lambda t: largeur(t) == pre_m, False,
-           f"Ce serait le préfixe. En largeur, on lit {PAR_NIVEAU}, de gauche à droite : après C vient V, qui est au même {NIVEAU}.",
+        # D4 (Critique T424, R-C19) : une autre suite que celle de la question 2 (le préfixe) : la largeur, avec le
+        # deuxième niveau lu de droite à gauche (V avant C), une erreur typique.
+        vf(m, f"Le parcours en largeur de cet arbre est {suite(larg_m_faux)}.", lambda t: largeur(t) == larg_m_faux, False,
+           f"Chaque {NIVEAU} se lit de gauche à droite : C, l'enfant gauche de S, vient avant V.",
            secrets=["V vient après C", "après C vient V"]),
         vf(m, "Dans le parcours suffixe, H vient avant F.", lambda t: suffixe(t).index("H") < suffixe(t).index("F"), True,
            "H est dans le sous-arbre droit de F : en suffixe, F s'écrit après ses deux sous-arbres."),
@@ -1331,12 +1356,12 @@ def ex09():
                 ["8 n'a pas d'enfant gauche : que renvoie l'appel sur ce côté vide ?"],
                 "7 renvoie 0 ; 9 renvoie 1 + max(0, −1) = 1 ; 8 renvoie 1 + max(−1, 1) = 2.",
                 "Remonte depuis la feuille 7 : que renvoie chaque appel ?",
-                {"3": plus_un}, code=code_m, verifier="hauteur(a.droit)", pre=PRE_NOEUD),
+                {"3": f"Pars-tu bien de a.droit, le nœud {tm.d.v} ? Que renvoie hauteur sur une feuille ?"}, code=code_m, verifier="hauteur(a.droit)", pre=PRE_NOEUD),
         combien(tm, "Que renvoie hauteur(a), pour l'arbre a dessiné ?", None, 3, 0, 8,
                 ["max garde le plus grand des deux côtés : lequel est le plus haut ?"],
                 "La racine renvoie 1 + max(hauteur à gauche, hauteur à droite). Le côté le plus large n'est pas forcément le plus haut.",
                 "Calcule ce que renvoient les deux sous-arbres de la racine, puis la dernière ligne.",
-                {"4": plus_un, "2": "max garde-t-il le côté gauche, ou le plus grand des deux ?"},
+                {"4": plus_un, "2": "As-tu gardé le plus grand des deux côtés, puis ajouté 1 ?"},
                 code=code_m, verifier="hauteur(a)", pre=PRE_NOEUD),
     ]
     fonc_c = "def f(a):\n    if a is None:\n        return 1\n    g = f(a.gauche)\n    d = f(a.droit)\n    return g + d"
@@ -1393,14 +1418,20 @@ def ex10():
         l = list(l)
         l[i] = x
         return l
-    tf = arbre("f10", T(4, T(2, T(1), T(3)), T(5)))
-    bf = ["u, w = Noeud(1), Noeud(3)", "b = Noeud(2, u, w)", "a = Noeud(4, b, Noeud(5))", "print(taille(a))"]
+    # B1 (Critique T424, décision du 15/12) : ni « return 1 » au cas de base, ni l'appel sur a, déjà corrigés dans la
+    # feuille 2 du TD. F1 : la dernière ligne additionne g deux fois et oublie d, bien visible sur un arbre dont le côté
+    # droit est le plus gros (3 au lieu de 5). Pas « d = taille(a.gauche) » : « g = taille(a.droit) » le corrigerait aussi
+    # (deux lignes corrigeables, R-C5). Contrôlé par R-C17 (reprises_td).
+    tf = arbre("f10", T(2, T(1), T(4, T(3), T(5))))
+    bf = ["u, w = Noeud(3), Noeud(5)", "c = Noeud(4, u, w)", "a = Noeud(2, Noeud(1), c)", "print(taille(a))"]
     F = [
         erreur(f"La fonction taille doit renvoyer le nombre de nœuds. Afficher la taille de l'arbre dessiné : {taille(tf)}.",
-               avec(taille_ok, 2, "        return 1") + bf, 2, "        return 0", ["        return -1", "        return None"],
-               "L'arbre vide n'a aucun nœud : taille(None) renvoie 0. Avec 1, chaque arbre vide comptait pour un nœud de plus.",
-               ["Combien de nœuds a l'arbre vide ? Que doit donc renvoyer taille(None) ?"], t=tf, ou="ex10 F1",
-               autres_lignes=[(5, "    return g + d")]),
+               avec(taille_ok, 5, "    return 1 + g + g") + bf, 5, "    return 1 + g + d",
+               ["    return g + d", "    return 1 + d + d"],
+               f"La dernière ligne ajoutait deux fois g, la taille du sous-arbre gauche (la feuille {tf.g.v}), et jamais d, "
+               f"celle du sous-arbre droit. Elle doit compter le nœud, puis ses deux sous-arbres.",
+               ["Quels nœuds le programme a-t-il comptés pour trouver ce résultat ? Lesquels a-t-il oubliés ?"],
+               t=tf, ou="ex10 F1", autres_lignes=[(3, "    g = taille(a.droit)"), (4, "    d = taille(a.gauche)")]),
     ]
     tm1 = arbre("m10", T(4, T(1, None, T(5, None, T(2))), T(16)))
     tm2 = arbre("n10", T(4, T(2, T(1)), T(5, None, T(3))))
@@ -1428,11 +1459,16 @@ def ex10():
     bc3 = ["e = Noeud(4, Noeud(2))", "c = Noeud(5, e, Noeud(16))", "a = Noeud(3, Noeud(1), c)", "print(somme(a))"]
     som = sum(n.v for n in tc3.noeuds())
     C = [
+        # B1 (Critique T424) : une autre erreur d'appel que celle du TD (l'appel sur a) : l'appel reçoit la valeur du nœud,
+        # un nombre, au lieu d'un sous-arbre. Le message vient de l'appel suivant, où a est ce nombre : il faut lire la
+        # trace d'une récursion. Pas « g = a.gauche » : « return 1 + taille(g) + d » le corrigerait aussi (R-C5).
         erreur(f"Afficher la taille de l'arbre dessiné : {taille(tc1)}.",
-               avec(taille_ok, 3, "    g = taille(a)") + bc1, 3, "    g = taille(a.gauche)", ["    g = taille(a.droit)", "    g = a.gauche"],
-               "taille(a) s'appelait sur le même arbre, sans jamais descendre : les appels ne s'arrêtaient pas, jusqu'à ce que Python abandonne. Chaque appel doit recevoir un arbre plus petit.",
-               ["Chaque appel récursif reçoit-il un arbre plus petit ? Lequel ne descend pas ?"], t=tc1, ou="ex10 C1",
-               autres_lignes=[(4, "    d = taille(a.gauche)")]),
+               avec(taille_ok, 3, "    g = taille(a.valeur)") + bc1, 3, "    g = taille(a.gauche)",
+               ["    g = taille(a.droit)", "    g = a.gauche"],
+               "L'appel recevait a.valeur, un nombre : dans l'appel suivant, a est ce nombre, qui n'a pas d'attribut valeur. "
+               "Chaque appel récursif doit recevoir un sous-arbre.",
+               ["Le message dit qu'un int n'a pas d'attribut valeur. Dans quel appel a est-il un nombre ? D'où vient ce nombre ?"],
+               t=tc1, ou="ex10 C1", autres_lignes=[(1, "    if a is None or a == 0:"), (5, "    return 1 + d")]),
         erreur(f"Afficher la hauteur de l'arbre dessiné : {hauteur(tc2)}. " + AUTRE_NOM,
                avec(haut_ok, 5, "    return 1 + g + d") + bc2, 5, "    return 1 + max(g, d)", ["    return max(g, d)", "    return 1 + min(g, d)"],
                "La hauteur suit le plus long chemin : elle garde le plus haut des deux côtés, max(g, d). Additionner g et d mélange les deux côtés, comme pour la taille.",
@@ -1544,6 +1580,119 @@ def reprises(b):
                                f"{ou} : même erreur que {idv} (correction « {q['corrections'][q['bonne']].strip()} »)")
 
 
+# ------------------------------------------------------------------ R-C17 : aucune erreur déjà corrigée ailleurs
+# Décision de l'enseignant du 15/12 : dans « trouve l'erreur », on ne reprend pas une erreur déjà corrigée dans le TD
+# des arbres (ni dans la banque « Structures de données ») : « une autre, de la même famille ». Le contrôle compare
+# par le sens : le nom de la fonction est oublié (l'erreur passée de hauteur à taille reste la même), les variables
+# locales sont remplacées par l'appel qu'elles reçoivent (« return 1 + g + d » = « return 1 + taille(a.gauche) +
+# taille(a.droit) »), et la même erreur du côté droit vaut celle du côté gauche.
+
+TD_ARBRES = [os.path.join(RACINE, "nsi-terminale", "fichiers", "arbres-binaires-exercices-terminale", p, f)
+             for p in ("arbre", "abr") for f in ("index.html", "feuille-2.html", "feuille-3.html")] + \
+            [os.path.join(RACINE, "nsi-terminale", "fichiers", "td-bac-abr", f) for f in ("index.html", "feuille-2.html")]
+
+
+def _code_td(bloc):
+    """Le texte d'un bloc <pre class="td-code"> du TD : balises retirées, entités décodées, trous [[a|b]] remplis."""
+    import html
+    t = html.unescape(re.sub(r"<[^>]+>", "", bloc))
+    t = re.sub(r"\[\[([^|\]]*)[^\]]*\]\]", r"\1", t)
+    return t.strip("\n").split("\n")
+
+
+def erreurs_du_td():
+    """Les « trouve l'erreur » des pages du TD des arbres : [(page#question, programme, indice de la ligne fausse,
+    correction juste)]. Deux formes : une question « erreur » (data-ligne, data-reponse) ; une question « Écris la
+    ligne N corrigée » (data-reponse), qui porte sur le programme écrit juste avant elle dans la page."""
+    import html
+    out = []
+    for page in TD_ARBRES:
+        if not os.path.exists(page):
+            continue
+        s = open(page, encoding="utf-8").read()
+        nom = os.path.relpath(page, RACINE)
+        for m in re.finditer(r'<section class="td-q" data-type="erreur"([^>]*)>(.*?)</section>', s, re.S):
+            attrs, corps_q = m.group(1), m.group(2)
+            ligne = re.search(r'data-ligne="(\d+)"', attrs)
+            rep = re.search(r'data-reponse="([^"]*)"', attrs)
+            code = re.search(r'<pre class="td-code"[^>]*>(.*?)</pre>', corps_q, re.S)
+            ident = re.search(r'id="([^"]+)"', attrs).group(1)
+            if ligne and rep and code:
+                out.append((f"{nom}#{ident}", _code_td(code.group(1)), int(ligne.group(1)) - 1,
+                            html.unescape(rep.group(1)).split("|")[0]))
+        for m in re.finditer(r'<section class="td-q"([^>]*)>\s*<p class="td-consigne">\s*Écris la ligne (\d+) corrigée', s):
+            rep = re.search(r'data-reponse="([^"]*)"', m.group(1))
+            codes = list(re.finditer(r'<pre class="td-code"[^>]*>(.*?)</pre>', s[:m.start()], re.S))
+            ident = re.search(r'id="([^"]+)"', m.group(1)).group(1)
+            if rep and codes:
+                out.append((f"{nom}#{ident}", _code_td(codes[-1].group(1)), int(m.group(2)) - 1,
+                            html.unescape(rep.group(1)).split("|")[0]))
+    return out
+
+
+def _miroir(s):
+    s = s.replace("gauche", "\0").replace("droit", "gauche").replace("\0", "droit")
+    return re.sub(r"^([gd])=", lambda m: ("d" if m.group(1) == "g" else "g") + "=", s)
+
+
+def sens_erreur(lignes, i, juste):
+    """La signature d'une erreur, par le sens : (ligne fausse, ligne juste), chacune normalisée (fonction F, variables
+    locales remplacées par leur appel, espaces retirés), et son miroir (gauche et droite échangés)."""
+    noms = set(re.findall(r"^\s*def (\w+)\(", "\n".join(lignes), re.M))
+    def f_(l):
+        for n in noms:
+            l = re.sub(rf"\b{n}\b", "F", l)
+        return l
+    juste_prog = list(lignes)
+    juste_prog[i] = juste
+    locales = {}
+    for l in juste_prog:
+        m = re.match(r"^\s+(\w+)\s*=\s*(.*\bF\(.*)$", f_(l))
+        if m:
+            locales[m.group(1)] = m.group(2).strip()
+    def norm(l):
+        l = f_(l.strip())
+        m = re.match(r"^(\w+\s*=\s*)(.*)$", l)
+        tete, rhs = (m.group(1), m.group(2)) if m and not l.startswith(("return", "if", "while")) else ("", l)
+        for v, e in locales.items():
+            rhs = re.sub(rf"\b{v}\b(?!\s*=[^=])", e, rhs)
+        return re.sub(r"\s+", "", tete + rhs)
+    paire = (norm(lignes[i]), norm(juste))
+    return {paire, (_miroir(paire[0]), _miroir(paire[1]))}
+
+
+def erreurs_deja_vues():
+    """Les erreurs déjà corrigées : celles du TD des arbres et celles de la banque publiée « Structures de données »."""
+    vues = [(ou, sens_erreur(l, i, j)) for ou, l, i, j in erreurs_du_td()]
+    voisine = json.load(open(VOISINE, encoding="utf-8"))
+    for ex in voisine["exercices"]:
+        for nv in ex["niveaux"]:
+            for q in nv["items"]:
+                if "corrections" in q:
+                    vues.append((ex["id"], sens_erreur(q["lignes"], q["ligne"], q["corrections"][q["bonne"]])))
+    return vues
+
+
+def reprises_td(b, vues=None):
+    """R-C17 : refuse un « trouve l'erreur » dont l'erreur, comparée par le sens, est déjà corrigée dans le TD des
+    arbres ou dans « Structures de données » (même ligne fausse et même correction, à la fonction et au côté près).
+    Renvoie la liste des constats (vide si tout va bien)."""
+    vues = erreurs_deja_vues() if vues is None else vues
+    constats = []
+    for ex in b["exercices"]:
+        for n, nv in enumerate(ex["niveaux"]):
+            for k, q in enumerate(nv["items"]):
+                if "corrections" not in q:
+                    continue
+                sig = sens_erreur(q["lignes"], q["ligne"], q["corrections"][q["bonne"]])
+                for ou_v, sig_v in vues:
+                    if sig & sig_v:
+                        constats.append(f"{ex['id']} {['Facile', 'Moyen', 'Costaud'][n]} Q{k + 1} : erreur déjà corrigée "
+                                        f"dans {ou_v} (« {q['lignes'][q['ligne']].strip()} » → "
+                                        f"« {q['corrections'][q['bonne']].strip()} »)")
+    return constats
+
+
 FAUX_MINIMUM = re.compile(r"tout en bas|en bas à gauche|plus bas à gauche|le plus loin de la racine", re.I)
 
 
@@ -1574,6 +1723,11 @@ def main():
     b = banque()
     regles_vraies(b)
     reprises(b)
+    vues = erreurs_deja_vues()
+    exiger(len([v for v in vues if v[0].startswith("nsi-terminale")]) >= 5,
+           f"R-C17 : {len(vues)} erreurs lues ; le TD des arbres en a 5 (pages introuvables ?)")
+    for c in reprises_td(b, vues):
+        exiger(False, c)
     for a in AVIS:
         print("avis :", a)
     if "--durees" in sys.argv:

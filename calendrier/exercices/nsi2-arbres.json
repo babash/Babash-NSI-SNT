@@ -742,7 +742,7 @@
        "explication": "22, 31, 55 et 63 ont un seul enfant. 40 en a deux ; 27 et 70 sont des feuilles.",
        "retour": "Pour chaque nœud, compte ses enfants : 0, 1 ou 2.",
        "retours_par_reponse": {
-        "5": "La racine a-t-elle un seul enfant, ou deux ?"
+        "5": "As-tu compté un nœud qui a deux enfants, ou une feuille, qui n'en a aucun ?"
        },
        "arbre": {
         "v": 40,
@@ -924,7 +924,7 @@
        "aides": [
         "Pour chaque situation, demande-toi : combien de suites un élément peut-il avoir au plus ?"
        ],
-       "explication": "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu ou un bâtiment peut en avoir beaucoup plus."
+       "explication": "Un arbre binaire a au plus deux enfants par nœud : deux nombres ou calculs sous un signe, deux suites après une question. Un message, un menu, un lycée (ses bâtiments) ou un étage (ses salles) peut en avoir beaucoup plus."
       }
      ]
     },
@@ -964,25 +964,25 @@
          "retour": "Peut-on faire l'addition avant d'avoir calculé les deux multiplications ?"
         },
         {
-         "texte": "Le jeu des questions par oui ou non : la première question",
+         "texte": "Le calcul 2 × 3 + 4 × 5 : le premier signe ×",
+         "panier": 1,
+         "retour": "Dans 2 × 3 + 4 × 5, ce × se fait-il avant ou après l'addition ?"
+        },
+        {
+         "texte": "Le tableau du tournoi inter-classes : la finale",
          "panier": 0,
-         "retour": "D'où partent toutes les autres questions ?"
+         "retour": "Tous les matchs du tableau mènent-ils à un même match ?"
         },
         {
-         "texte": "Le jeu des questions par oui ou non : « Il vit dans l'eau ? », posée après un premier « oui »",
+         "texte": "Le tableau du tournoi inter-classes : une demi-finale",
          "panier": 1,
-         "retour": "Une question posée après une autre peut-elle être au départ de tout ?"
-        },
-        {
-         "texte": "Les dossiers d'un téléphone : le dossier Photos, rangé dans le dossier principal",
-         "panier": 1,
-         "retour": "Un dossier rangé dans un autre peut-il contenir tout le reste ?"
+         "retour": "Une demi-finale mène-t-elle encore à un autre match ?"
         }
        ],
        "aides": [
-        "La racine est le point de départ de tout le reste. Dans un calcul, quelle opération fait-on en dernier ?"
+        "La racine est en haut de l'arbre : tout le reste est sous elle. Dans un calcul, quelle opération fait-on en dernier ?"
        ],
-       "explication": "La racine est le départ de tout : la première question, le dossier principal, l'opération faite en dernier. Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : la racine est ×."
+       "explication": "La racine est en haut de l'arbre : tout le reste est sous elle. C'est la finale d'un tournoi, l'opération faite en dernier. Dans 7 − 2 × 5, × se fait d'abord : il est sous −, la racine. Dans (2 + 3) × 4, l'addition se fait d'abord : la racine est ×."
       }
      ]
     }
@@ -1164,7 +1164,7 @@
         "x = 3, y = 6": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il aussi les noms des variables ?",
         "(3, 6)": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il des parenthèses ?",
         "[3, 6]": "Tes deux valeurs sont les bonnes, dans le bon ordre. Mais print(x, y) écrit-il des crochets ?",
-        "6 3": "Dans quel ordre print écrit-il x et y ?"
+        "6 3": "Quel nœud est x, quel nœud est y ? Dans quel ordre print les écrit-il ?"
        }
       },
       {
@@ -1176,9 +1176,9 @@
        ],
        "retour": "Suis le chemin nœud par nœud : quel nœud est x, puis où mène x.droit ? Écris ce que print affiche, tel quel.",
        "retours_par_reponse": {
-        "3": "x est le nœud 3 : la dernière ligne lit-elle x, ou x.droit ?",
+        "3": "Quel nœud est x après la ligne 8 ? La dernière ligne lit-elle x, ou x.droit ?",
         "vide": "C'est bien l'arbre vide. Comment print écrit-il l'arbre vide ?",
-        "arbre vide": "C'est bien l'arbre vide. Comment print écrit-il l'arbre vide ?",
+        "l'arbre vide": "C'est bien l'arbre vide. Comment print écrit-il l'arbre vide ?",
         "rien": "print écrit-il vraiment rien ? Comment écrit-il l'arbre vide ?",
         "0": "L'arbre vide s'écrit-il 0 en Python ? Comment print l'écrit-il ?",
         "erreur": "x est un nœud : x.droit existe-t-il, même quand il est vide ?"
@@ -1724,9 +1724,9 @@
        }
       },
       {
-       "texte": "Le parcours en largeur de cet arbre est S C A F H V T.",
+       "texte": "Le parcours en largeur de cet arbre est S V C A F T H.",
        "reponse": false,
-       "explication": "Ce serait le préfixe. En largeur, on lit niveau par niveau, de gauche à droite : après C vient V, qui est au même niveau.",
+       "explication": "Chaque niveau se lit de gauche à droite : C, l'enfant gauche de S, vient avant V.",
        "arbre": {
         "v": "S",
         "g": {
@@ -2646,7 +2646,7 @@
        "explication": "7 renvoie 0 ; 9 renvoie 1 + max(0, −1) = 1 ; 8 renvoie 1 + max(−1, 1) = 2.",
        "retour": "Remonte depuis la feuille 7 : que renvoie chaque appel ?",
        "retours_par_reponse": {
-        "3": "Que renvoie hauteur(None) ? Et donc une feuille ?"
+        "3": "Pars-tu bien de a.droit, le nœud 8 ? Que renvoie hauteur sur une feuille ?"
        },
        "arbre": {
         "v": 5,
@@ -2685,7 +2685,7 @@
        "retour": "Calcule ce que renvoient les deux sous-arbres de la racine, puis la dernière ligne.",
        "retours_par_reponse": {
         "4": "Que renvoie hauteur(None) ? Et donc une feuille ?",
-        "2": "max garde-t-il le côté gauche, ou le plus grand des deux ?"
+        "2": "As-tu gardé le plus grand des deux côtés, puis ajouté 1 ?"
        },
        "arbre": {
         "v": 5,
@@ -2858,41 +2858,41 @@
        "lignes": [
         "def taille(a):",
         "    if a is None:",
-        "        return 1",
+        "        return 0",
         "    g = taille(a.gauche)",
         "    d = taille(a.droit)",
-        "    return 1 + g + d",
-        "u, w = Noeud(1), Noeud(3)",
-        "b = Noeud(2, u, w)",
-        "a = Noeud(4, b, Noeud(5))",
+        "    return 1 + g + g",
+        "u, w = Noeud(3), Noeud(5)",
+        "c = Noeud(4, u, w)",
+        "a = Noeud(2, Noeud(1), c)",
         "print(taille(a))"
        ],
-       "ligne": 2,
+       "ligne": 5,
        "corrections": [
-        "        return 0",
-        "        return -1",
-        "        return None"
+        "    return 1 + g + d",
+        "    return g + d",
+        "    return 1 + d + d"
        ],
        "bonne": 0,
        "affiche": "5",
-       "explication": "L'arbre vide n'a aucun nœud : taille(None) renvoie 0. Avec 1, chaque arbre vide comptait pour un nœud de plus.",
+       "explication": "La dernière ligne ajoutait deux fois g, la taille du sous-arbre gauche (la feuille 1), et jamais d, celle du sous-arbre droit. Elle doit compter le nœud, puis ses deux sous-arbres.",
        "aides": [
-        "Combien de nœuds a l'arbre vide ? Que doit donc renvoyer taille(None) ?"
+        "Quels nœuds le programme a-t-il comptés pour trouver ce résultat ? Lesquels a-t-il oubliés ?"
        ],
-       "affiche_fautif": "11",
+       "affiche_fautif": "3",
        "arbre": {
-        "v": 4,
+        "v": 2,
         "g": {
-         "v": 2,
-         "g": {
-          "v": 1
-         },
-         "d": {
-          "v": 3
-         }
+         "v": 1
         },
         "d": {
-         "v": 5
+         "v": 4,
+         "g": {
+          "v": 3
+         },
+         "d": {
+          "v": 5
+         }
         }
        }
       }
@@ -2998,7 +2998,7 @@
         "def taille(a):",
         "    if a is None:",
         "        return 0",
-        "    g = taille(a)",
+        "    g = taille(a.valeur)",
         "    d = taille(a.droit)",
         "    return 1 + g + d",
         "e = Noeud(1, None, Noeud(3))",
@@ -3014,11 +3014,11 @@
        ],
        "bonne": 1,
        "affiche": "5",
-       "explication": "taille(a) s'appelait sur le même arbre, sans jamais descendre : les appels ne s'arrêtaient pas, jusqu'à ce que Python abandonne. Chaque appel doit recevoir un arbre plus petit.",
+       "explication": "L'appel recevait a.valeur, un nombre : dans l'appel suivant, a est ce nombre, qui n'a pas d'attribut valeur. Chaque appel récursif doit recevoir un sous-arbre.",
        "aides": [
-        "Chaque appel récursif reçoit-il un arbre plus petit ? Lequel ne descend pas ?"
+        "Le message dit qu'un int n'a pas d'attribut valeur. Dans quel appel a est-il un nombre ? D'où vient ce nombre ?"
        ],
-       "message": "RecursionError: maximum recursion depth exceeded",
+       "message": "AttributeError: 'int' object has no attribute 'valeur'",
        "arbre": {
         "v": 4,
         "g": {
