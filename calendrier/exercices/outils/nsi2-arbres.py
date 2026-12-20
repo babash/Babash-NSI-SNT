@@ -1748,6 +1748,58 @@ def ex13():
                     "Encadrer la hauteur d'un arbre binaire de taille donnée, et sa taille pour une hauteur donnée.",
                     ["donnees.arbre", "donnees.arbre.abr"], [F, M, C])
 
+
+BOUCLE_LARGEUR = ["f = [a]", "while len(f) > 0:", "    n = f.pop(0)", "    v = n.valeur",
+                  "    if n.gauche is not None:", "        f.append(n.gauche)", "    if n.droit is not None:", "        f.append(n.droit)"]
+
+
+def niveaux_de(t, inverse=False):
+    """Les niveaux d'un arbre, chacun de gauche à droite (ou de droite à gauche) : « 7 ; puis 3 et 9 ; puis … »."""
+    out, niv = [], [t]
+    while niv:
+        out.append([n.v for n in (niv[::-1] if inverse else niv)])
+        niv = [x for n in niv for x in (n.g, n.d) if x]
+    return "".join((" ; puis " if i else "") + et(l) for i, l in enumerate(out))
+
+
+def ex14():
+    # Le parcours en largeur avec une file, « niveau par niveau » (mot choisi par l'enseignant le 15/12). Une trace :
+    # la valeur v du nœud qui sort de la file, à chaque tour (pas de ligne « Avant la boucle » : v n'existe pas encore).
+    # Le TD fait compléter les deux append et compter les tours (avec les None dans la file) ; « Structures de
+    # données » fait remettre la boucle en ordre et afficher len(f) : ici, on suit la file, sans len(f).
+    # Les arbres : un nœud peu profond à droite sort avant un nœud plus profond à gauche, et le préfixe diffère de la
+    # largeur dès le troisième nœud (l'erreur typique : lire en profondeur).
+    tf = arbre("f14", T(7, T(3, T(1)), T(9, T(8), T(12))))
+    cf = "b = Noeud(3, Noeud(1))\ne = Noeud(12)\nc = Noeud(9, Noeud(8), e)\na = Noeud(7, b, c)"
+    tm = arbre("m14", T(7, T(4, T(2), T(6, T(5))), T(9, T(8))))
+    cm = "x = Noeud(6, Noeud(5))\ny = Noeud(9, Noeud(8))\nb = Noeud(4, Noeud(2), x)\na = Noeud(7, b, y)"
+    tc = arbre("c14", T(2, T(5, T(3, None, T(1)), T(4)), T(8, T(6))))
+    cc = "x = Noeud(3, None, Noeud(1))\ny = Noeud(8, Noeud(6))\nb = Noeud(5, x, Noeud(4))\na = Noeud(2, b, y)"
+    boucle_c = BOUCLE_LARGEUR[:4] + BOUCLE_LARGEUR[6:] + BOUCLE_LARGEUR[4:6]  # l'enfant droit entre le premier
+    for t, code, inv in ((tf, cf + "\n" + "\n".join(BOUCLE_LARGEUR), False), (tm, cm + "\n" + "\n".join(BOUCLE_LARGEUR), False),
+                         (tc, cc + "\n" + "\n".join(boucle_c), True)):
+        vus, _ = CE.tracer({"code": code, "colonnes": ["v"], "depart": False}, NOEUD)
+        attendu = [str(x) for niv in niveaux_de(t, inv).split(" ; puis ") for x in re.split(r", | et ", niv)]
+        exiger([l[0] for l in (vus or [])] == attendu, f"ex14 : la trace {vus} n'est pas la largeur {attendu}")
+        exiger(largeur(t)[:3] != prefixe(t)[:3], "ex14 : la largeur et le préfixe se distinguent dès le 3e nœud")
+    consigne = "Remplis le tableau : la valeur de v à la fin de chaque tour de boucle."
+    F = [trace(cf + "\n" + "\n".join(BOUCLE_LARGEUR), ["v"], [[0, 0]],
+               f"La file fait sortir les nœuds dans l'ordre où ils sont entrés : la racine, puis ses enfants de gauche à droite, "
+               f"puis les leurs. v lit l'arbre {PAR_NIVEAU} : {niveaux_de(tf)}.",
+               ["Au premier tour, la racine sort, et ses deux enfants entrent dans la file : lequel entre le premier ?"],
+               tf, cf, consigne=consigne, ou="ex14 F", depart=False)]
+    M = [trace(cm + "\n" + "\n".join(BOUCLE_LARGEUR), ["v"], [[0, 0]],
+               f"v lit l'arbre {PAR_NIVEAU} : {niveaux_de(tm)}. 8 sort avant 5 : il est moins profond, même s'il est à droite.",
+               ["Quand 9 sort de la file, quels nœuds y attendent déjà ? Dans quel ordre y sont-ils entrés ?"],
+               tm, cm, consigne=consigne, ou="ex14 M", depart=False)]
+    C = [trace(cc + "\n" + "\n".join(boucle_c), ["v"], [[0, 0]],
+               f"L'enfant droit entre dans la file avant le gauche : chaque {NIVEAU} sort de droite à gauche. {niveaux_de(tc, True)}.",
+               ["Au premier tour, quel enfant de la racine entre le premier dans la file ? Lequel sort donc au tour suivant ?"],
+               tc, cc, consigne=consigne + " Ici, l'enfant droit entre dans la file avant l'enfant gauche.", ou="ex14 C", depart=False)]
+    return exercice(14, "trace", "La file, niveau par niveau",
+                    "Suivre le parcours en largeur d'un arbre avec une file : quel nœud sort, à chaque tour.",
+                    ["donnees.arbre", "algo.arbre", "donnees.file"], [F, M, C], pre=PRE_NOEUD)
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -2011,7 +2063,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12(), ex13())],
+                                              ex11(), ex12(), ex13(), ex14())],
     }
 
 

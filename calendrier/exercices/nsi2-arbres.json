@@ -3869,6 +3869,219 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-014",
+   "type": "trace",
+   "titre": "La file, niveau par niveau",
+   "objectif": "Suivre le parcours en largeur d'un arbre avec une file : quel nœud sort, à chaque tour.",
+   "notions": [
+    "donnees.arbre",
+    "algo.arbre",
+    "donnees.file"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Remplis le tableau : la valeur de v à la fin de chaque tour de boucle.",
+       "code": "b = Noeud(3, Noeud(1))\ne = Noeud(12)\nc = Noeud(9, Noeud(8), e)\na = Noeud(7, b, c)\nf = [a]\nwhile len(f) > 0:\n    n = f.pop(0)\n    v = n.valeur\n    if n.gauche is not None:\n        f.append(n.gauche)\n    if n.droit is not None:\n        f.append(n.droit)",
+       "colonnes": [
+        "v"
+       ],
+       "depart": false,
+       "tours": [
+        [
+         "7"
+        ],
+        [
+         "3"
+        ],
+        [
+         "9"
+        ],
+        [
+         "1"
+        ],
+        [
+         "8"
+        ],
+        [
+         "12"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ]
+       ],
+       "explication": "La file fait sortir les nœuds dans l'ordre où ils sont entrés : la racine, puis ses enfants de gauche à droite, puis les leurs. v lit l'arbre niveau par niveau : 7 ; puis 3 et 9 ; puis 1, 8 et 12.",
+       "aides": [
+        "Au premier tour, la racine sort, et ses deux enfants entrent dans la file : lequel entre le premier ?"
+       ],
+       "arbre": {
+        "v": 7,
+        "g": {
+         "v": 3,
+         "g": {
+          "v": 1
+         }
+        },
+        "d": {
+         "v": 9,
+         "g": {
+          "v": 8
+         },
+         "d": {
+          "v": 12
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Remplis le tableau : la valeur de v à la fin de chaque tour de boucle.",
+       "code": "x = Noeud(6, Noeud(5))\ny = Noeud(9, Noeud(8))\nb = Noeud(4, Noeud(2), x)\na = Noeud(7, b, y)\nf = [a]\nwhile len(f) > 0:\n    n = f.pop(0)\n    v = n.valeur\n    if n.gauche is not None:\n        f.append(n.gauche)\n    if n.droit is not None:\n        f.append(n.droit)",
+       "colonnes": [
+        "v"
+       ],
+       "depart": false,
+       "tours": [
+        [
+         "7"
+        ],
+        [
+         "4"
+        ],
+        [
+         "9"
+        ],
+        [
+         "2"
+        ],
+        [
+         "6"
+        ],
+        [
+         "8"
+        ],
+        [
+         "5"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ]
+       ],
+       "explication": "v lit l'arbre niveau par niveau : 7 ; puis 4 et 9 ; puis 2, 6 et 8 ; puis 5. 8 sort avant 5 : il est moins profond, même s'il est à droite.",
+       "aides": [
+        "Quand 9 sort de la file, quels nœuds y attendent déjà ? Dans quel ordre y sont-ils entrés ?"
+       ],
+       "arbre": {
+        "v": 7,
+        "g": {
+         "v": 4,
+         "g": {
+          "v": 2
+         },
+         "d": {
+          "v": 6,
+          "g": {
+           "v": 5
+          }
+         }
+        },
+        "d": {
+         "v": 9,
+         "g": {
+          "v": 8
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "items": [
+      {
+       "consigne": "Remplis le tableau : la valeur de v à la fin de chaque tour de boucle. Ici, l'enfant droit entre dans la file avant l'enfant gauche.",
+       "code": "x = Noeud(3, None, Noeud(1))\ny = Noeud(8, Noeud(6))\nb = Noeud(5, x, Noeud(4))\na = Noeud(2, b, y)\nf = [a]\nwhile len(f) > 0:\n    n = f.pop(0)\n    v = n.valeur\n    if n.droit is not None:\n        f.append(n.droit)\n    if n.gauche is not None:\n        f.append(n.gauche)",
+       "colonnes": [
+        "v"
+       ],
+       "depart": false,
+       "tours": [
+        [
+         "2"
+        ],
+        [
+         "8"
+        ],
+        [
+         "5"
+        ],
+        [
+         "6"
+        ],
+        [
+         "4"
+        ],
+        [
+         "3"
+        ],
+        [
+         "1"
+        ]
+       ],
+       "visibles": [
+        [
+         0,
+         0
+        ]
+       ],
+       "explication": "L'enfant droit entre dans la file avant le gauche : chaque niveau sort de droite à gauche. 2 ; puis 8 et 5 ; puis 6, 4 et 3 ; puis 1.",
+       "aides": [
+        "Au premier tour, quel enfant de la racine entre le premier dans la file ? Lequel sort donc au tour suivant ?"
+       ],
+       "arbre": {
+        "v": 2,
+        "g": {
+         "v": 5,
+         "g": {
+          "v": 3,
+          "d": {
+           "v": 1
+          }
+         },
+         "d": {
+          "v": 4
+         }
+        },
+        "d": {
+         "v": 8,
+         "g": {
+          "v": 6
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
