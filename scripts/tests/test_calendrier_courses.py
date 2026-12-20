@@ -84,7 +84,7 @@ def main():
         pg.get_by_text("Continuer en tant que Bao").wait_for(timeout=15000)
         pg.get_by_role("button", name="Oui, c'est moi").click()
         try:
-            pg.locator(".grille").first.wait_for(timeout=10000)
+            W.calendrier_vu(pg, 10000)
             ouvert = True
         except Exception:
             ouvert = False
@@ -105,12 +105,12 @@ def main():
         pt.evaluate(ESPION)
         pt.evaluate("window.__retarder = true")
         pt.get_by_role("button", name="Oui, c'est moi").click()
-        pt.locator(".grille").first.wait_for(timeout=15000)
+        W.calendrier_vu(pt, 15000)
         # pendant que l'avatar de Pia se lit (5 secondes), la planque de Bilal s'ouvre dans l'autre onglet
         pu.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Bilal', appareil: true }))", [B["jeton"]])
         pt.get_by_text("Continuer en tant que Bilal").wait_for(timeout=15000)
         pt.get_by_role("button", name="Oui, c'est moi").click()
-        pt.locator(".grille").first.wait_for(timeout=15000)
+        W.calendrier_vu(pt, 15000)
         pt.wait_for_timeout(7000)
         dessins = pt.evaluate("window.__dessins")
         verifier("ancienne" not in dessins and dessins[-1:] == ["autre"],

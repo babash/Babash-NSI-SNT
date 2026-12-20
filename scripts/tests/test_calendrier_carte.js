@@ -88,7 +88,7 @@ function boutons(html) { var r = [], re = /<button class="route-balise[^"]*" dat
         var b = boutons(g.html);
         verifier(b.length === jours * nt && b.every(function (x, i) { return x.n === i + 1; }), quoi + " : une branche par case, dans l'ordre");
         verifier(!/undefined|NaN|null/.test(g.html), quoi + " : ni undefined, ni NaN, ni null");
-        verifier((g.html.match(/u es ici/g) || []).length <= 1, quoi + " : « Tu es ici » une fois au plus");
+        verifier((g.html.match(/u es ici/g) || []).length === 1, quoi + " : « Tu es ici » une fois");
         // le chemin de chaque jour : la première branche réussie (fait_le le plus ancien)
         var dernier = null;
         m.jours.forEach(function (d) {

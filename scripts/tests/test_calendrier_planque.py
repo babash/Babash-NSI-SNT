@@ -117,6 +117,16 @@ class Monde:
         return pg
 
 
+def calendrier_vu(pg, delai=15000):
+    """T426 : le calendrier à l'écran, dans l'une ou l'autre vue (la carte « Ta route », par défaut, ou les cases), puis
+    la vue des cases (tuiles, « À faire maintenant », la grille), que ces essais lisent ; « Voir les cases » n'appelle
+    pas la base. La carte elle-même : scripts/tests/test_calendrier_carte.py."""
+    pg.locator("#app .grille, #app #carte button.route-balise").first.wait_for(timeout=delai)
+    if not pg.locator("#app .grille").count():
+        pg.locator("#app [data-act=vue-cases]").click()
+        pg.locator("#app .grille").first.wait_for(timeout=delai)
+
+
 def deborde(pg):
     return pg.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
 
@@ -168,7 +178,7 @@ def entrer_calendrier(pg, code, pseudo):
     pg.goto(SITE + "calendrier/?c=" + code)
     pg.get_by_text("Continuer en tant que " + pseudo).wait_for(timeout=15000)
     pg.get_by_role("button", name="Oui, c'est moi").click()
-    pg.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(pg, 15000)
 
 
 def jouer_premiere(pg):
@@ -194,7 +204,7 @@ def appareil(m, code_prof, cap):
     verifier(s and not l and json.loads(s).get("onglet") is True, "A. planque dans l'onglet : la session du Calendrier est dans l'onglet seulement (sessionStorage)")
     verifier(jouer_premiere(pn) and credits(nina) == "25", f"A. Nina joue sa case : sa planque reçoit 25 ({credits(nina)})")
     pn.get_by_role("button", name="Retour au calendrier").click()
-    pn.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(pn, 15000)
     pn.get_by_role("button", name="Mon code et mon compte").click()
     verifier("Tu es connecté·e dans cet onglet seulement." in texte(pn), "A. « Mon compte » : « Tu es connecté·e dans cet onglet seulement. » (vrai)")
     capture(pn, cap, "appareil-a-compte-onglet")
@@ -202,7 +212,7 @@ def appareil(m, code_prof, cap):
     # B. un autre onglet du même navigateur : rien de Nina
     p2 = m.page(ctx, "calendrier/?c=" + code)
     p2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
-    verifier("Nina" not in texte(p2) and not p2.locator(".grille").count(), "B. un autre onglet : ni la planque ni le calendrier de Nina")
+    verifier("Nina" not in texte(p2) and not p2.locator("#app .grille, #app #carte").count(), "B. un autre onglet : ni la planque ni le calendrier de Nina")
     capture(p2, cap, "appareil-b-autre-onglet")
     p2.close()
     # C. Nina ferme son onglet ; Sami, ensuite, ouvre sa planque puis le Calendrier (poste partagé)
@@ -213,7 +223,7 @@ def appareil(m, code_prof, cap):
     verifier("Nina" not in texte(ps), "C. poste partagé : Sami, sa planque ouverte, arrive à « Continuer en tant que Sami ? », jamais chez Nina")
     capture(ps, cap, "appareil-c-sami-ouvre-le-calendrier")
     ps.get_by_role("button", name="Oui, c'est moi").click()
-    ps.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(ps, 15000)
     jouer_premiere(ps)
     verifier(credits(nina) == "25" and credits(sami) == "25", f"C. la case de Sami crédite Sami ({credits(sami)}), pas Nina ({credits(nina)})")
     ctx.close()
@@ -229,7 +239,7 @@ def appareil(m, code_prof, cap):
     capture(py, cap, "appareil-d-compte-navigateur")
     jeton_yanis = json.loads(l)["jeton"]
     p2 = m.page(ctx, "calendrier/?c=" + code)
-    p2.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(p2, 15000)
     verifier("Yanis" in texte(p2), "D. un autre onglet : Yanis y est aussi (comme sa planque, « dans ce navigateur »)")
     p2.close()
     pm, maelle = ouvrir_planque(m, ctx, "Maëlle")
@@ -255,7 +265,7 @@ def appareil(m, code_prof, cap):
     pi.wait_for_timeout(800)
     pi.go_back()
     pi.wait_for_timeout(1500)
-    verifier("Ilyas" not in texte(pi) and not pi.locator(".grille").count() and stockage(pi) == [None, None],
+    verifier("Ilyas" not in texte(pi) and not pi.locator("#app .grille, #app #carte").count() and stockage(pi) == [None, None],
              "E. « Me déconnecter » dans la planque, puis retour arrière : le calendrier d'Ilyas ne s'affiche plus, sa session est abandonnée")
     capture(pi, cap, "appareil-e-retour-apres-deconnexion")
     ctx.close()
@@ -267,9 +277,9 @@ def appareil(m, code_prof, cap):
     po.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
     po.locator("#code").fill(o["code_affiche"])
     po.get_by_role("button", name="Entrer").click()
-    po.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(po, 15000)
     po.goto(SITE + "calendrier/?c=" + code)
-    po.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(po, 15000)
     verifier("Omar" in texte(po), "F. ancien code, aucune planque ouverte : la session du Calendrier reste (comme avant)")
     ouvrir_planque(m, ctx, "Lina", page=po)
     po.goto(SITE + "calendrier/?c=" + code)
@@ -284,7 +294,7 @@ def appareil(m, code_prof, cap):
     entrer_calendrier(pr, code, "Rayan")
     pr.close()
     pg = m.page(ctx, "calendrier/?c=" + code)
-    pg.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(pg, 15000)
     pg.get_by_role("button", name="Mon code et mon compte").click()
     pg.get_by_role("button", name="Me déconnecter (ce n'est pas moi)").click()
     pg.get_by_role("button", name="Jouer sans compte").wait_for(timeout=15000)
@@ -293,6 +303,7 @@ def appareil(m, code_prof, cap):
     avant = T.sql("select (select count(*) from vacances.resultats) || '|' || (select count(*) from commun.xp_journal);")
     pg.get_by_role("button", name="Jouer sans compte").click()
     pg.get_by_text("Tu joues sans compte").wait_for(timeout=15000)
+    calendrier_vu(pg)
     pg.locator(".a-faire [data-act=case]").first.click()
     pg.locator("[data-act=jouer][data-niv='1']").click()
     jouer_case(pg)
@@ -312,7 +323,7 @@ def appareil(m, code_prof, cap):
         ph.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
         ph.locator("#code").fill(ines["code_affiche"])
         ph.get_by_role("button", name="Entrer").click()
-        ph.locator(".grille").first.wait_for(timeout=15000)
+        calendrier_vu(ph, 15000)
         ph.get_by_role("button", name="Relier à ma planque").first.click()
         ph.get_by_text("Ouvre d'abord ta planque").wait_for(timeout=15000)
     entrer_ines()
@@ -350,7 +361,7 @@ def appareil(m, code_prof, cap):
     ph.goto(SITE + "calendrier/?c=" + code)
     ph.get_by_text("Relier le compte du Calendrier de Inès à la planque de Tom B").wait_for(timeout=15000)
     derriere = ph.locator("#app").inner_text()
-    verifier("Inès" not in derriere and not ph.locator("#app .grille, #app [data-act=compte]").count() and ph.evaluate("document.getElementById('app').inert") is True,
+    verifier("Inès" not in derriere and not ph.locator("#app .grille, #app #carte, #app [data-act=compte]").count() and ph.evaluate("document.getElementById('app').inert") is True,
              f"H2b. derrière la question : ni le calendrier, ni le nom, ni « Mon code et mon compte » d'Inès ; la page est inerte ({derriere[:80]!r})")
     for theme in ("light", "dark"):
         for l in (320, 1440):
@@ -376,7 +387,7 @@ def appareil(m, code_prof, cap):
     py1.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
     py1.locator("#code").fill(yara["code_affiche"])
     py1.get_by_role("button", name="Entrer").click()
-    py1.locator(".grille").first.wait_for(timeout=15000)
+    calendrier_vu(py1, 15000)
     s3, l3 = stockage(py1)
     py2 = m.page(ctx, "calendrier/?c=" + code)
     py2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
@@ -395,7 +406,7 @@ def appareil(m, code_prof, cap):
     pk1.locator("#code").fill(k["code_affiche"])
     pk1.get_by_role("button", name="Entrer").click()
     pk1.get_by_text("Ce code du Calendrier est relié à une planque").wait_for(timeout=15000)
-    verifier(stockage(pk1) == [None, None] and k["code_affiche"] not in texte(pk1) and not pk1.locator(".grille").count(),
+    verifier(stockage(pk1) == [None, None] and k["code_affiche"] not in texte(pk1) and not pk1.locator("#app .grille, #app #carte").count(),
              "I. (invariant I1) un ancien code relié tapé dans le Calendrier n'ouvre pas de session : « entre par ta planque, avec le code de ta planque ou avec ce code »")
     pk2 = m.page(ctx, "calendrier/?c=" + code)
     pk2.get_by_text("Aller à ma planque").first.wait_for(timeout=15000)
@@ -669,6 +680,7 @@ def main():
         verifier("Tu es connecté·e dans cet onglet seulement." in texte(pg), "de retour : « Continuer en tant que Zoé ? » et ce qui reste ouvert (« dans cet onglet seulement »)")
         capture(pg, a.captures, "apres-continuer")
         pg.get_by_role("button", name="Oui, c'est moi").click()
+        calendrier_vu(pg)
         pg.get_by_text("Chaque case validée rapporte 5 crédits").wait_for(timeout=15000)
         pg.locator("#mon-avatar svg, #mon-avatar .avatar-dessin").first.wait_for(timeout=15000)
         verifier(True, "le calendrier s'ouvre, avec l'avatar de la planque")
@@ -722,6 +734,7 @@ def main():
         pg = m.page(ctx, "calendrier/?c=" + code_cal)
         pg.get_by_role("button", name="Jouer sans compte").click()
         pg.get_by_text("Tu joues sans compte").wait_for(timeout=15000)
+        calendrier_vu(pg)
         avant = T.sql("select (select count(*) from vacances.resultats) || '|' || (select count(*) from vacances.eleves);")
         pg.locator(".a-faire [data-act=case]").first.click()
         pg.locator("[data-act=jouer][data-niv='1']").click()

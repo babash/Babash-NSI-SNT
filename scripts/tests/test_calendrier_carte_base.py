@@ -59,7 +59,8 @@ def partie_b(nav, psql, verifier, cap):
                              " sessionStorage.setItem('compte-commun:session', JSON.stringify({ jeton: %s, jusqu: new Date(Date.now() + 864e5).toISOString(), pseudo: 'Ilyan', appareil: false })); })();") % json.dumps(c["jeton"])
         else:
             init = ESPION
-        ctx = sim.contexte(nav, largeur=390, init=init)
+        largeur = 320 if etape in ("avant", "0003+0004") else 768   # de vraies données à 320 px, et sur tablette
+        ctx = sim.contexte(nav, largeur=largeur, init=init)
         pg = sim.page(ctx, "calendrier/?c=" + code_cal)
         if planque:
             pg.get_by_role("button", name="Oui, c'est moi").click(timeout=15000)
@@ -77,7 +78,7 @@ def partie_b(nav, psql, verifier, cap):
                  f"{etape} : l'avatar est {'celui de la planque' if planque else 'l’Esprit en capuche'} ({lignee})")
         lu = pg.evaluate(LECTURE)
         verifier(lu["ici"] == ["Départ de la route : tu es ici."], f"{etape} : au départ, l'avatar est sur le départ ({lu['ici']})")
-        verifier(not pg.evaluate(GEOMETRIE), f"{etape} : rien ne se recouvre")
+        verifier(not pg.evaluate(GEOMETRIE), f"{etape} ({largeur} px) : rien ne se recouvre, rien ne déborde")
         t = pg.locator("body").inner_text()
         verifier(("planque" in t.lower()) == planque, f"{etape} : la page {'parle' if planque else 'ne parle pas'} de la planque")
         appels_avant = [f for f, _ in sim.appels]

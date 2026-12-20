@@ -62,7 +62,15 @@ GEOMETRIE = """() => {
   const zones = [];
   ol.querySelectorAll('.route-troncon h3 span, .route-troncon h3 small, .route-paysage, .route-etiq b, .route-etiq span, .route-date b, .route-date span').forEach(e => { const r = e.getBoundingClientRect(); if (r.width) zones.push([e.className.baseVal !== undefined ? 'paysage' : (e.closest('.route-troncon') ? 'titre' : 'étiquette'), rel(r), e.textContent.trim().slice(0, 14)]); });
   const pb = [];
-  ol.querySelectorAll('.route-trace path:not(#route-mesure)').forEach(p => { if (!p.getAttribute('d')) return; const L = p.getTotalLength(); for (let s = 0; s <= L; s += 3) { const q = p.getPointAtLength(s); for (const z of zones) { const r = z[1]; if (q.x > r.l + 1 && q.x < r.r - 1 && q.y > r.t + 1 && q.y < r.b - 1) { pb.push('route sur ' + z[0] + ' « ' + z[2] + ' »'); } } } });
+  // (T426) chaque tracé est mesuré par morceaux (un par « M ») et les zones rangées par bandes de 40 px : la même
+  // vérification que celle du Designer, en quelques dizaines de millisecondes au lieu de plusieurs secondes
+  const bandes = {}; zones.forEach(z => { for (let k = Math.floor(z[1].t / 40); k <= Math.floor(z[1].b / 40); k++) (bandes[k] = bandes[k] || []).push(z); });
+  const ns = 'http://www.w3.org/2000/svg', bac = document.createElementNS(ns, 'svg'); bac.setAttribute('style', 'position:absolute;width:0;height:0'); document.body.appendChild(bac);
+  ol.querySelectorAll('.route-trace path:not(#route-mesure)').forEach(p => { const d = p.getAttribute('d'); if (!d) return;
+    d.split(/(?=M)/).forEach(m => { const q0 = document.createElementNS(ns, 'path'); q0.setAttribute('d', m); bac.appendChild(q0); const L = q0.getTotalLength();
+      for (let s = 0; s <= L; s += 3) { const q = q0.getPointAtLength(s); for (const z of (bandes[Math.floor(q.y / 40)] || [])) { const r = z[1]; if (q.x > r.l + 1 && q.x < r.r - 1 && q.y > r.t + 1 && q.y < r.b - 1) { pb.push('route sur ' + z[0] + ' « ' + z[2] + ' »'); } } }
+      q0.remove(); }); });
+  bac.remove();
   const bal = [...ol.querySelectorAll('.route-balise')].map(e => rel(e.getBoundingClientRect()));
   for (let i = 0; i < bal.length; i++) for (let j = i + 1; j < bal.length; j++) { const a = bal[i], c = bal[j]; if (a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b) pb.push('balises ' + i + ' et ' + j); }
   for (const z of zones) { const r = z[1]; if (r.l < -1 || r.r > b0.width + 1) pb.push('hors de la carte : ' + z[2]); }
@@ -295,7 +303,9 @@ def a2_avatar(nav):
     t = pg.locator("body").inner_text()
     verifier(cr and cr[-1]["lignee"] == "esprit" and cr[-1]["taille"] == 56, f"sans le réglage : l'Esprit en capuche (et le margouillat), 56 px à 320 px ({cr[-1:]})")
     verifier("planque" not in t.lower() and "crédit" not in t.lower(), "sans le réglage : la page ne dit pas un mot de la planque ni des crédits (la base ne les donne pas encore)")
-    verifier("14 balises rallumées · 14 jours différents" in t, "la ligne de l'élève : « 14 balises rallumées · 14 jours différents » (aucun total d'étoiles, aucun rang)")
+    n_lit = sum(1 for c in etat["cases"] if c["resultats"])
+    ligne = f"{n_lit} balises rallumées · {etat['score']['jours_differents']} jours différents"
+    verifier(ligne in t and "étoiles" not in t, f"la ligne de l'élève : « {ligne} » (aucun total d'étoiles, aucun rang)")
     capture(pg, "a2-sans-compte-commun-320")
     ctx.close()
     sim.fermer()

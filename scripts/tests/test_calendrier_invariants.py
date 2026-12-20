@@ -101,7 +101,7 @@ def entrer_code(pg, code_cal, code):
     pg.get_by_role("button", name="Entrer avec mon code du Calendrier").click()
     pg.locator("#code").fill(code)
     pg.get_by_role("button", name="Entrer").click()
-    pg.locator(".grille").first.wait_for(timeout=15000)
+    W.calendrier_vu(pg, 15000)
 
 
 def lire_session(pg):
@@ -135,7 +135,7 @@ def i5_entree(m, code_cal):
                 pg.goto(W.SITE + "calendrier/?c=" + code_cal)
                 pg.get_by_role("button", name="Oui, c'est moi").click()
                 pseudo = A["fiche"]["pseudo"]
-            pg.locator(".grille").first.wait_for(timeout=15000)
+            W.calendrier_vu(pg, 15000)
             onglet, navigateur = lire_session(pg)
             s = json.loads(onglet or navigateur or "null") or {}
             reste = (s.get("expire") or 0) - pg.evaluate("Date.now()")
@@ -149,7 +149,7 @@ def i5_entree(m, code_cal):
                          f"(onglet : {onglet is not None}, navigateur : {navigateur is not None}, reste : {round(reste / UN_JOUR, 2)} j)")
             pg2 = m.page(ctx, "calendrier/?c=" + code_cal)
             pg2.wait_for_timeout(1800)
-            vu = pg2.locator("#app .grille").count() > 0 and pseudo in pg2.locator("#app").inner_text()
+            vu = pg2.locator("#app .grille, #app #carte").count() > 0 and pseudo in pg2.locator("#app").inner_text()
             verifier(vu == garder, f"I5 à l'entrée : {quoi} : un autre onglet {'retrouve' if garder else 'ne voit pas'} la session "
                                    f"({'avec' if garder else 'sans'} « C'est mon téléphone »)")
             ctx.close()
@@ -181,7 +181,7 @@ def dynamiques(m, code_cal, cap):
             pt.get_by_role("button", name="Mon code et mon compte").click()
             pt.wait_for_timeout(1500)
         corps = W.texte(pt)
-        verifier(r["code_affiche"] not in corps and not pt.locator("#app .grille").count() and W.stockage(pt) == [None, None]
+        verifier(r["code_affiche"] not in corps and not pt.locator("#app .grille, #app #carte").count() and W.stockage(pt) == [None, None]
                  and not T.anon("cv_reprise", p_jeton=jeton_page)["ok"],
                  f"A ({declencheur}) : la page restée ouverte apprend de la base que le code est relié : pas de code, session abandonnée (I1, I2)")
         ctx.close()
@@ -200,7 +200,7 @@ def dynamiques(m, code_cal, cap):
     if cap:
         pt.screenshot(path=os.path.join(cap, "inv-attente.png"), full_page=True)
     pt.wait_for_timeout(4500)
-    verifier(boutons == 0 and r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille").count(),
+    verifier(boutons == 0 and r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille, #app #carte").count(),
              f"A' : pendant l'attente de la base, aucun bouton hors du thème ({boutons}) ; ensuite, ni code ni calendrier (I1, I2, I4)")
     ctx.close()
 
@@ -212,7 +212,7 @@ def dynamiques(m, code_cal, cap):
     pt.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Pia', appareil: true }))", [A["jeton"]])
     pt.goto(W.SITE + "calendrier/?c=" + code_cal)
     pt.get_by_role("button", name="Oui, c'est moi").click()
-    pt.locator(".grille").first.wait_for(timeout=15000)
+    W.calendrier_vu(pt, 15000)
     jeton_cal = json.loads(pt.evaluate("localStorage.getItem('cv:session')"))["jeton"]
     pt.locator(".a-faire [data-act=case]").first.click()
     pt.locator("[data-act=jouer][data-niv='1']").click()
@@ -220,14 +220,14 @@ def dynamiques(m, code_cal, cap):
     pu = m.page(ctx, "eleve/")
     pu.evaluate("localStorage.removeItem('compte-commun:session')")
     pt.wait_for_timeout(1500)
-    verifier(not pt.locator("#jeu").count() and not pt.locator("#app .grille").count() and not T.anon("cv_reprise", p_jeton=jeton_cal)["ok"],
+    verifier(not pt.locator("#jeu").count() and not pt.locator("#app .grille, #app #carte").count() and not T.anon("cv_reprise", p_jeton=jeton_cal)["ok"],
              "partie en cours, la planque se ferme dans un autre onglet : la partie s'arrête, la session est abandonnée (I1)")
     # les événements entre onglets : une autre planque s'ouvre dans le navigateur
     B = T.anon("commun_creer", p_pseudo="Bao", p_garde_jours=30)
     pu.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Pia', appareil: true }))", [A["jeton"]])
     pt.goto(W.SITE + "calendrier/?c=" + code_cal)
     pt.get_by_role("button", name="Oui, c'est moi").click()
-    pt.locator(".grille").first.wait_for(timeout=15000)
+    W.calendrier_vu(pt, 15000)
     pu.evaluate("([j]) => localStorage.setItem('compte-commun:session', JSON.stringify({ jeton: j, jusqu: '2099-01-01T00:00:00.000Z', pseudo: 'Bao', appareil: true }))", [B["jeton"]])
     pt.get_by_text("Continuer en tant que Bao").wait_for(timeout=15000)
     verifier("Pia" not in pt.locator("#app").inner_text(), "une autre planque s'ouvre dans un autre onglet : la page ouverte quitte le calendrier de Pia, « Continuer en tant que Bao ? » (I1)")
@@ -245,7 +245,7 @@ def dynamiques(m, code_cal, cap):
     pt.locator("[data-act=jouer][data-niv='1']").click()
     W.jouer_case(pt)
     pt.wait_for_timeout(2500)
-    verifier(r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille").count() and W.stockage(pt) == [None, None],
+    verifier(r["code_affiche"] not in W.texte(pt) and not pt.locator("#app .grille, #app #carte").count() and W.stockage(pt) == [None, None],
              "une case jouée crédite une planque (le compte a été relié ailleurs) : la page suit I1, sans code")
     ctx.close()
 
@@ -338,7 +338,7 @@ def main():
                 attendu = "calendrier"
             else:
                 attendu = "question" if intention_vue else "abandon"
-            grille = pg2.locator("#app .grille").count() > 0
+            grille = pg2.locator("#app .grille, #app #carte").count() > 0
             question = pg2.locator("#code-relier").count() > 0
             if attendu == "calendrier":
                 verifier(grille and eleve_pseudo in app, f"{nom} : le calendrier de la session accordée")
@@ -391,7 +391,7 @@ def main():
                 pg.locator("#garder2").check()
             pg.get_by_role("button", name="Entrer").click()
             pg.get_by_text("Ce code du Calendrier est relié à une planque").wait_for(timeout=15000)
-            verifier(W.stockage(pg) == [None, None] and not pg.locator("#app .grille").count(),
+            verifier(W.stockage(pg) == [None, None] and not pg.locator("#app .grille, #app #carte").count(),
                      f"I1 : un code relié tapé dans le Calendrier ({'avec' if garder else 'sans'} « C'est mon téléphone ») n'ouvre pas de session : « entre par ta planque, avec le code de ta planque ou avec ce code »")
             ctx.close()
         i5_entree(m, code_cal)

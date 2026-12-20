@@ -251,12 +251,18 @@
     function haut(i, k) { var y = yCarrefour(i), x = xDe(k), yb = yBranche(i, k); return "M" + r1(cx) + " " + r1(y + 7) + "C" + r1(cx) + " " + r1(y + BAL * 0.55) + " " + r1(x) + " " + r1(yb - BAL * 0.5) + " " + r1(x) + " " + r1(yb - 22); }
     function bas(i, k) { var x = xDe(k), yb = yBranche(i, k), yn = yCarrefour(i + 1); return "M" + r1(x) + " " + r1(yb + 22) + "C" + r1(x) + " " + r1(yb + 50) + " " + r1(cx) + " " + r1(yn - 50) + " " + r1(cx) + " " + r1(yn - 7); }
     var N = m.jours.length, lis = [], route = { pris: "", detour: "", laisse: "" }, dernier = null;
+    // le carrefour où se tient l'avatar quand il n'est sur aucune branche : sans compte, celui du jour ; sans chemin
+    // encore, le premier
+    var iCarrefour = null;
+    if (m.sansCompte) { iCarrefour = 1; m.jours.forEach(function (d) { if (d.jour <= m.aujourdhui) iCarrefour = d.i; }); }
+    else if (!m.jours.some(function (d) { return d.chemin !== null; })) iCarrefour = 1;
     m.jours.forEach(function (d) {
       var i = d.i, y = yCarrefour(i), av = d.jour > m.aujourdhui, auj = d.jour === m.aujourdhui, ch = d.chemin;
       lis.push('<li class="route-carrefour' + (av ? " vide" : "") + '" style="top:' + r1(y) + 'px"><span class="route-noeud" style="left:' + r1(cx) + 'px"></span>' +
         '<span class="route-date" aria-hidden="true">' + (auj ? "<b>Aujourd'hui</b>" : d.rate ? "<b>À rallumer</b>" : "") + "<span>" + esc(jourCourt(d.jour)) + "</span></span>" +
         '<span class="sr">' + esc(long(d.jour)) + (av ? " : à venir." : ch !== null ? " : ton chemin passe par " + esc(d.cases[ch].titre) + "." : m.sansCompte ? "." :
-          auj ? " : ton chemin du jour sera la première branche que tu rallumes." : d.rate ? " : aucun chemin pris ce jour-là ; une branche se rattrape." : " : pas encore de chemin.") + "</span></li>");
+          auj ? " : ton chemin du jour sera la première branche que tu rallumes." : d.rate ? " : aucun chemin pris ce jour-là ; une branche se rattrape." : " : pas encore de chemin.") +
+          (iCarrefour === i ? " Tu es ici." : "") + "</span></li>");
       d.cases.forEach(function (c) {
         var e = c.vu, k = c.k, pris = ch === k, x = xDe(k), yb = yBranche(i, k), h = haut(i, k), b = i < N ? bas(i, k) : "";
         if (pris) route.pris += h + b; else if (c.allumee) route.detour += h + b; else route.laisse += h + b;
@@ -272,7 +278,7 @@
     // où est l'avatar : sur la balise de son chemin la plus loin ; sans chemin, au premier carrefour ;
     // sans compte, au carrefour du jour (rien n'est gardé)
     var pos;
-    if (m.sansCompte) { var ia = 1; m.jours.forEach(function (d) { if (d.jour <= m.aujourdhui) ia = d.i; }); pos = { cle: 0, x: cx, y: yCarrefour(ia), dy: 0 }; }
+    if (m.sansCompte) pos = { cle: 0, x: cx, y: yCarrefour(iCarrefour), dy: 0 };
     else if (dernier) pos = { cle: dernier.i, i: dernier.i, k: dernier.k, x: xDe(dernier.k), y: yBranche(dernier.i, dernier.k), dy: 22 };
     else pos = { cle: 0, x: cx, y: yCarrefour(1), dy: 0 };
     var H = Math.max(y0 + 60, y0 + N * DAY - 40);

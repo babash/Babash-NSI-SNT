@@ -75,7 +75,7 @@ class Eleve:
         self.pg.get_by_role("button", name="Entrer avec mon code du Calendrier" if branche else "J'ai déjà un code").click()
         self.pg.locator("#code").fill(self.code)
         self.pg.get_by_role("button", name="Entrer").click()
-        self.pg.locator(".grille").first.wait_for(timeout=15000)
+        W.calendrier_vu(self.pg, 15000)
         self.branche = branche
 
     def session(self):
@@ -149,7 +149,7 @@ def main():
         capture(e, "v1-apres")
         verifier(not e.code_visible() and not e.pg.locator(".grand-code").count(),
                  f"V1 : relié ailleurs, « Mon compte » ouvert sans geste : le code a quitté l'écran en {PERIODE + 6} s au plus")
-        verifier(W.stockage(e.pg) == [None, None] and not T.anon("cv_reprise", p_jeton=jeton)["ok"] and not e.pg.locator("#app .grille").count(),
+        verifier(W.stockage(e.pg) == [None, None] and not T.anon("cv_reprise", p_jeton=jeton)["ok"] and not e.pg.locator("#app .grille, #app #carte").count(),
                  "V1 : la session est abandonnée, en base et sur l'appareil (I1)")
         e.fermer()
 
@@ -316,11 +316,11 @@ def main():
         e.pg.locator("#code-relier").wait_for(timeout=15000)
         e.pg.locator("#code-relier").fill(e.code)
         e.pg.get_by_role("button", name="Relier les deux").click()
-        attendre(e.pg.locator(".grille").first)
+        attendre(e.pg.locator("#app .grille, #app #carte").first)
         e.pg.wait_for_timeout(500)
         capture(e, "v14-relie-depuis-voici-ton-code")
         corps = W.texte(e.pg)
-        verifier("Voici ton code" not in corps and e.pg.locator("#app .grille").count() > 0 and not e.code_visible() and e.session()["relie"] is True,
+        verifier("Voici ton code" not in corps and e.pg.locator("#app .grille, #app #carte").count() > 0 and not e.code_visible() and e.session()["relie"] is True,
                  "V14 : relié à sa planque depuis « Voici ton code » : le calendrier, sans code (I2), jamais « Voici ton code » vide")
         e.fermer()
 
