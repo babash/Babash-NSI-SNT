@@ -277,6 +277,56 @@ class Preambule(unittest.TestCase):
         self.assertTrue(any("n'est pas une valeur du compteur" in x for x in e))
         self.assertTrue(any("s'écrit comme la bonne réponse" in x for x in e))
 
+    def test_formes(self):
+        """T425 : les écritures justes autrement (« formes »), leurs clés et la limite de 12."""
+        d = banque_preambule(["sortie"])
+        q = d["exercices"][0]["niveaux"][0]["items"][0]
+        q["retours_par_reponse"] = {"1 et 5": "Tes deux valeurs sont les bonnes. Mais print écrit-il le mot et ?", "5 1": "x x x"}
+        q["formes"] = ["1 et 5"]
+        self.assertEqual(erreurs(d), [])
+        q["formes"] = ["1 et 5", "1, 5"]
+        self.assertTrue(any("« 1, 5 » n'est pas une clé" in x for x in erreurs(d)))
+        # une clé de forme égale à la réponse : refusée (la page l'accepte, ce n'est pas une autre écriture)
+        q["retours_par_reponse"]["1  5"] = "x x x"
+        q["formes"] = ["1  5"]
+        e = erreurs(d)
+        self.assertTrue(any("formes : « 1  5 » s'écrit comme la bonne réponse" in x for x in e))
+        self.assertTrue(any("retours_par_reponse : « 1  5 » s'écrit comme la bonne réponse" in x for x in e))
+        # deux clés que la page confond (sans la casse ni les espaces autour de « = »)
+        d = banque_preambule(["sortie"])
+        q = d["exercices"][0]["niveaux"][0]["items"][0]
+        q["retours_par_reponse"] = {"x = 1, y = 5": "x x x", "X=1, y=5": "x x x"}
+        self.assertTrue(any("sont la même clé pour la page" in x for x in erreurs(d)))
+        # 12 clés au plus
+        q["retours_par_reponse"] = {str(k) + " 0": "x x x" for k in range(13)}
+        self.assertTrue(any("13 clés, 12 au plus" in x for x in erreurs(d)))
+        q["retours_par_reponse"] = {str(k) + " 0": "x x x" for k in range(12)}
+        self.assertEqual(erreurs(d), [])
+        # « formes » : une sortie à taper seulement ; un compteur garde 6 clés
+        d = banque_preambule(["combien"])
+        q = d["exercices"][0]["niveaux"][0]["items"][0]
+        q["formes"] = ["3"]
+        self.assertTrue(any("« formes » ne sert qu'à une sortie à taper" in x for x in erreurs(d)))
+        q.pop("formes")
+        q["retours_par_reponse"] = {str(k): "x x x" for k in range(5, 12)}
+        self.assertTrue(any("6 au plus" in x for x in erreurs(d)))
+
+    def test_cle_retour_comme_la_page(self):
+        for a, b in (("x=3, y=6", "x = 3, y = 6"), ("Vide", "vide"), ("a==b", "a == b"), ("a != b", "a!=b"), ("NONE", "none")):
+            self.assertEqual(ce.cle_retour(a), ce.cle_retour(b))
+        self.assertNotEqual(ce.cle_retour("3 6"), ce.cle_retour("3, 6"))
+        self.assertNotEqual(ce.cle_retour("x = 3"), ce.cle_retour("x = 36"))
+
+    def test_ligne_fausse_toujours_au_milieu(self):
+        d = banque_preambule(["erreur"])
+        ex = d["exercices"][0]
+        q = ex["niveaux"][0]["items"][0]
+        q["lignes"] = ["a = Noeud(2, None, Noeud(9))", "print(a.gauche.valeur)", "print('fin')"]
+        q["affiche"] = "9\nfin"
+        for niv in ex["niveaux"]:
+            niv["items"] = [copy.deepcopy(q), copy.deepcopy(q)]
+        self.assertTrue(any("la ligne fausse est au milieu du programme" in x for x in avertissements(d)))
+
     def test_retour_qui_donne_la_reponse(self):
         d = banque_preambule(["combien"])
         d["exercices"][0]["niveaux"][0]["items"][0]["retour"] = "Il y en a 4."

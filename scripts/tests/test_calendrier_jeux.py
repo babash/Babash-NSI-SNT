@@ -8,8 +8,9 @@ Le test sert le dépôt en local et joue, avec le vrai moteur (calendrier/commun
 chaque niveau de chaque exercice des deux banques d'exemple :
   scripts/tests/calendrier/exemple-boucles.json        (les six premiers types)
   scripts/tests/calendrier/exemple-nouveaux-types.json (trace, combien, paniers, intrus, memo, bits)
-Pour chaque type : une erreur volontaire d'abord (le retour doit être annoncé dans la zone aria-live),
-puis la bonne réponse, au doigt (clic) et au clavier (Entrée, flèches, Espace) ; la partie doit se
+Pour chaque type : une erreur volontaire d'abord (le retour doit être annoncé dans la zone aria-live et, T425,
+entier à l'écran à 320 × 568 : défilement doux, ou dans la carte pour les paniers), puis la bonne réponse (son
+retour aussi entier à l'écran), au doigt (clic) et au clavier (Entrée, flèches, Espace) ; la partie doit se
 terminer avec son résultat. Puis le corrigé de chaque exercice, la reprise d'une partie gardée,
 l'absence de défilement horizontal à 320 px (clair et obscur), et l'animation coupée quand
 l'appareil demande moins de mouvement. Aucune requête ne sort de la machine.
@@ -33,6 +34,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ligatures import _STYLES, SEQUENCES, controler, ligature_active  # noqa: E402
+import calendrier_reseau as R  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANQUES = [os.path.join(RACINE, "scripts", "tests", "calendrier", f) for f in ("exemple-boucles.json", "exemple-nouveaux-types.json")]
@@ -74,8 +76,32 @@ def etat(page):
     return page.evaluate("document.getElementById('jeu').cvEtat()")
 
 
+ZONE_ANNONCE = "#jeu > [role=status][aria-live]"
+# T425 (H1, règle R-C7 de la Critique T422) : le retour qu'on doit lire est entier à l'écran (ou, s'il est plus haut
+# que l'écran, son début est en haut), après le défilement doux de la page ; aux paniers, dans la carte touchée
+RETOUR_VU = """() => { const c = document.querySelector('#jeu .retour-carte') || document.querySelector('#jeu .retour-jeu');
+  if (!c || !c.textContent.trim()) return null;
+  const r = c.getBoundingClientRect(), h = window.innerHeight;
+  return { haut: Math.round(r.top), bas: Math.round(r.bottom), h: h, entier: r.top >= -0.5 && (r.bottom <= h + 0.5 || r.top <= 0.5) }; }"""
+
+
 def annonce(page):
-    return page.inner_text(".retour-jeu[aria-live]")
+    """Ce que le lecteur d'écran entend : la zone d'annonce du jeu (T425 : elle ne se redessine pas ; vidée au geste,
+    remplie 60 ms après)."""
+    try:
+        page.wait_for_function(f"() => {{ const z = document.querySelector('{ZONE_ANNONCE}'); return !!z && z.textContent.trim() !== ''; }}", timeout=2000)
+    except Exception:  # noqa: BLE001 (la vérification qui suit le dit)
+        pass
+    return page.text_content(ZONE_ANNONCE) or ""
+
+
+def retour_vu(page):
+    """Où est le retour, une fois le défilement fini (1,5 s au plus)."""
+    try:
+        page.wait_for_function(f"() => {{ const v = ({RETOUR_VU})(); return !!v && v.entier; }}", timeout=1500)
+    except Exception:  # noqa: BLE001
+        pass
+    return page.evaluate(f"({RETOUR_VU})()")
 
 
 def faute(page, t, it, s):
@@ -225,8 +251,13 @@ def jouer(page, ex, niveau, nom):
             erreur_faite = True
             if faute(page, t, it, s):
                 verifier(annonce(page).strip() != "", f"{nom} : l'erreur volontaire n'est pas annoncée (aria-live)")
+                v = retour_vu(page)
+                verifier(bool(v and v["entier"]), f"{nom} : le retour de l'erreur volontaire n'est pas entier à l'écran à 320 × 568 ({v})")
                 continue
         juste(page, t, it, s)
+        if page.evaluate("!window.FIN && document.getElementById('jeu').cvEtat().fini"):
+            v = retour_vu(page)
+            verifier(bool(v and v["entier"]), f"{nom} : le retour de la bonne réponse n'est pas entier à l'écran à 320 × 568 ({v})")
         if not page.evaluate("window.FIN"):
             # le focus reste dans le jeu après un geste (jamais renvoyé au début de la page)
             verifier(page.evaluate("!!document.activeElement && document.getElementById('jeu').contains(document.activeElement)"), f"{nom} : focus perdu après un geste ({t})")
@@ -403,11 +434,11 @@ def preambule(page):
     for _ in range(3):
         page.click("[data-j=plus][data-v='1']")
     page.click("[data-j=verifier]")
-    verifier(annonce(page).startswith("Ce n'est pas 3. As-tu compté la racine ?"), f"combien, retour par réponse : {annonce(page)!r}")
+    verifier(annonce(page).startswith("À revoir : Ce n'est pas 3. As-tu compté la racine ?"), f"combien, retour par réponse : {annonce(page)!r}")
     page.click("[data-j=plus][data-v='1']")
     page.click("[data-j=plus][data-v='1']")
     page.click("[data-j=verifier]")
-    verifier(annonce(page).startswith("Ce n'est pas 5. Compte chaque Noeud( du code."), f"combien, retour de la question : {annonce(page)!r}")
+    verifier(annonce(page).startswith("À revoir : Ce n'est pas 5. Compte chaque Noeud( du code."), f"combien, retour de la question : {annonce(page)!r}")
     # combien sans code, avec un arbre : plus jamais « à chaque tour »
     sans = json.loads(json.dumps(par_type["combien"]))
     sans.pop("preambule")
@@ -418,7 +449,7 @@ def preambule(page):
         q["arbre"] = {"v": "A", "g": {"v": "B"}, "d": {"v": "C", "g": {"v": "D"}}}
     page.evaluate("([ex, n]) => lancer(ex, n)", [sans, 1])
     page.click("[data-j=verifier]")
-    verifier(annonce(page).startswith("Ce n'est pas 0. Recompte sur le dessin, pas à pas."), f"combien sur un dessin : {annonce(page)!r}")
+    verifier(annonce(page).startswith("À revoir : Ce n'est pas 0. Recompte sur le dessin, pas à pas."), f"combien sur un dessin : {annonce(page)!r}")
     # sortie à taper : retour par réponse (écrit autrement), puis retour de la question
     page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["sortie"], 1])
     page.fill("#rep", " 5   1 ")
@@ -426,7 +457,24 @@ def preambule(page):
     verifier("Lequel des deux s'affiche en premier ?" in annonce(page), f"sortie, retour par réponse : {annonce(page)!r}")
     page.fill("#rep", "1, 5")
     page.press("#rep", "Enter")
-    verifier("Ce n'est pas 1, 5. Suis chaque flèche depuis la racine." in annonce(page), f"sortie, retour de la question : {annonce(page)!r}")
+    # T425 (M9) : la réponse tapée est citée entre guillemets, avec ses espaces insécables
+    o, f = chr(0xAB) + chr(0xA0), chr(0xA0) + chr(0xBB)
+    verifier(f"Ce n'est pas {o}1, 5{f}. Suis chaque flèche depuis la racine." in annonce(page), f"sortie, retour de la question : {annonce(page)!r}")
+    # T425 : une écriture juste autrement (« formes ») : son retour seul, sans « Ce n'est pas » ; clés sans la casse
+    # ni les espaces autour de « = » ; une longue réponse sans espace se replie dans le retour, sans défilement
+    ex = json.loads(json.dumps(par_type["sortie"]))
+    q = ex["niveaux"][0]["items"][0]
+    q["retours_par_reponse"] = {"1 et 5": "Tes deux valeurs sont les bonnes. Mais print écrit-il le mot et ?", "g = 1, d = 5": "Que fait print des noms des variables ?"}
+    q["formes"] = ["1 et 5", "g = 1, d = 5"]
+    page.evaluate("([ex, n]) => lancer(ex, n)", [ex, 1])
+    for tape in ("1 ET 5", "G=1,d=5"):
+        page.fill("#rep", tape)
+        page.press("#rep", "Enter")
+        a = annonce(page)
+        verifier(a.startswith("À revoir : ") and "Ce n'est pas" not in a and ("le mot et" in a or "noms des variables" in a), f"sortie, forme « {tape} » : {a!r}")
+    page.fill("#rep", "x" * 60)
+    page.press("#rep", "Enter")
+    verifier(o + "x" * 60 + f in annonce(page) and page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "sortie : une longue réponse citée, sans défilement horizontal")
     # associer : les en-têtes de la question, dans la consigne et au-dessus des listes
     page.evaluate("([ex, n]) => lancer(ex, n)", [par_type["associer"], 1])
     verifier(page.locator(".colonnes h3").all_text_contents() == ["Les programmes", "Ce qu'ils affichent"] and "Touche un élément de « Les programmes »" in page.inner_text("#zone"),
@@ -454,9 +502,10 @@ def main():
     exercices = [ex for f in BANQUES for ex in json.load(open(f, encoding="utf-8"))["exercices"]]
     types_vus = set()
     with sync_playwright() as p:
-        nav = p.chromium.launch()
+        nav = R.lancer(p)  # derrière le mandataire témoin : rien ne sort (T425)
         for mode in ("light", "dark"):
-            ctx = nav.new_context(viewport={"width": 320, "height": 760}, color_scheme=mode, reduced_motion="reduce" if mode == "dark" else "no-preference")
+            # T425 : 320 × 568, le plus petit téléphone (avant : 760 de haut), pour que le retour sous l'écran se voie
+            ctx = R.surveiller(nav.new_context(viewport={"width": 320, "height": 568}, color_scheme=mode, reduced_motion="reduce" if mode == "dark" else "no-preference"))
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
             ctx.route(url + "/calendrier/__essai__.html", lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=HARNAIS))
             page = ctx.new_page()
@@ -509,6 +558,7 @@ def main():
             verifier(not erreurs, f"{mode} : erreurs dans la console : {erreurs[:3]}")
             ctx.close()
         nav.close()
+    R.bilan(verifier)
     manquants = {"associer", "erreur", "vraifaux", "sortie", "ordre", "completer", "trace", "combien", "paniers", "intrus", "memo", "bits"} - types_vus
     verifier(not manquants, f"types jamais joués : {sorted(manquants)}")
     for e in ECHECS:

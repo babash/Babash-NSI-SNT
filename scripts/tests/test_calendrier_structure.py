@@ -7,9 +7,9 @@ Vérifie :
 - une seule porte de la page : seul afficher() remplace tout le contenu de #app (racine.innerHTML), et il demande la
   décision du portier (sessionAccordee) avant d'écrire ; une seule porte de la fenêtre : seul ouvrirFeuille() crée la fenêtre
   (.voile) et l'ajoute à la page, avec la même décision ;
-- toute autre écriture dans la page (innerHTML, outerHTML, textContent, ajout ou retrait d'un élément, un avatar
-  dessiné, le jeu lancé ; depuis T419, aussi la valeur d'un champ, un attribut, une classe, un style, écrits par leur
-  nom : une écriture par un nom calculé, el[nom] = …, ne se voit pas) est dans fermer() (qui retire la fenêtre) ou
+- toute autre écriture dans la page, parmi les plus courantes (innerHTML, outerHTML, textContent, ajout ou retrait
+  d'un élément, un avatar dessiné, le jeu lancé ; depuis T419, aussi la valeur d'un champ, les attributs, la classe et
+  le style courants, écrits par leur nom), est dans fermer() (qui retire la fenêtre) ou
   dans l'une des quatre mises à jour partielles nommées : lancerDirect (la jauge), dessinerMonAvatar (l'avatar),
   relierOui (les messages de la question « Relier … ? »), jouer (CV.jouer, dans #jeu) ; dans ces fonctions, chaque réponse attendue (.then) commence par vérifier
   que la session est celle qui l'a demandée (session === s0 ou !==), et, pour la jauge, le même calendrier ; elles
@@ -22,6 +22,10 @@ Vérifie :
 - la veille d'un code affiché (T410) : elle ne démarre que s'il y a un code à l'écran, et afficher() et fermer(), seules
   à retirer un code de l'écran, l'arrêtent quand il n'y en a plus ;
 - le portier est chargé avant la page, et ne lit ni n'écrit rien d'autre que ses paramètres.
+Ce que cet essai ne voit pas (relevé du Gardien T421, docs/VERIFICATION.md) : une écriture par un nom calculé ou
+entre crochets (el[nom] = …, el["textContent"] = …), et une quinzaine d'écritures moins courantes par leur nom (a.text,
+new Option + select.add, valueAsNumber, role, type, maxLength, readOnly, srcset, label, Text.data, appendData,
+Object.assign(el, …), setHTMLUnsafe, Range.insertNode, showModal) ; aucune n'est employée dans eleve.js au 15/12.
 
 Usage (depuis la racine du dépôt) :  python3 -I -B scripts/tests/test_calendrier_structure.py [DOSSIER_DU_DEPOT]
 Code de retour : 0 si tout passe, 1 sinon.

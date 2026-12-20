@@ -41,6 +41,7 @@ from playwright.sync_api import sync_playwright
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 sys.path.insert(0, ICI)
+import calendrier_reseau as R  # noqa: E402
 import test_calendrier_compte_commun as T  # noqa: E402
 from test_calendrier_jeux import juste, etat  # noqa: E402
 
@@ -78,7 +79,7 @@ class Monde:
         self.reglages = re.sub(r"COMPTE_COMMUN_CODE_DANS:\s*\[[^\]]*\]", "COMPTE_COMMUN_CODE_DANS: " + json.dumps(code_dans), r)
 
     def contexte(self, largeur=390, theme="light"):
-        ctx = self.nav.new_context(viewport={"width": largeur, "height": 860}, color_scheme=theme)
+        ctx = R.surveiller(self.nav.new_context(viewport={"width": largeur, "height": 860}, color_scheme=theme))
 
         def site(route):
             chemin = urllib.parse.urlsplit(route.request.url).path[len("/Babash-NSI-SNT/"):]
@@ -615,7 +616,7 @@ def main():
     api_avant = serveur_api(psql, BASE_AVANT)
 
     with sync_playwright() as pw:
-        nav = pw.chromium.launch()
+        nav = R.lancer(pw)  # derrière le mandataire témoin : rien ne sort (T425)
 
         # ── Avant le collage (réglage vide) : la page d'avant ──
         m0 = Monde(nav, api, ["quizz_nsi"])
@@ -807,6 +808,7 @@ def main():
     verifier(not sales, f"aucun code, jeton ni pseudo dans une adresse ({sales[:2]})")
     T.sql(f"drop database {BASE};", "postgres")
     T.sql(f"drop database {BASE_AVANT};", "postgres")
+    R.bilan(verifier)  # T425 : aucune demande vers la vraie base ni le vrai site
     print(f"\n{'Tout passe' if not ECHECS else str(len(ECHECS)) + ' échec(s)'}.")
     sys.exit(1 if ECHECS else 0)
 

@@ -296,7 +296,9 @@ def noeuds(a):
 
 def etiquette(v):
     """L'étiquette telle que la page l'écrit (String(v) en JavaScript) : un nombre entier écrit 10.0 dans la
-    banque s'affiche 10, en 2 caractères (str(10.0) en donnerait 4)."""
+    banque s'affiche 10, en 2 caractères (str(10.0) en donnerait 4). Vrai pour toute étiquette réaliste (entiers,
+    décimaux, lettres ; relevé du Gardien T418 sur 20 024 valeurs) ; seules diffèrent les écritures en exposant
+    (1e-07 ici, 1e-7 dans la page) et des valeurs absurdes pour une étiquette (true, null, un entier au-delà de 2**53)."""
     if isinstance(v, float) and v.is_integer() and abs(v) < 1e21:
         return str(int(v))
     return str(v)
@@ -349,6 +351,12 @@ def norm_reponse(v):
         out += c
         i += 1
     return out
+
+
+def cle_retour(v):
+    """Une clé de « retours_par_reponse » d'une sortie à taper, comparée comme la page (CV.cleRetour, jeux.js, T425) :
+    comme la réponse (norm_reponse), sans la casse, ni les espaces autour de « = », « == », « != », « <= », « >= »."""
+    return re.sub(r" ?([!<>=]?=) ?", r"\1", norm_reponse(v).lower())
 
 
 def opt_sortie(o):
@@ -505,9 +513,24 @@ def forme(chap, ex, ou, rp):
                         elif int(k) == it.get("reponse"):
                             rp.erreur(o2, f"retours_par_reponse : « {k} » est la bonne réponse")
                 elif "reponse" in it:
+                    vues = {}
                     for k in rpr:
                         if norm_reponse(k) == norm_reponse(it["reponse"]):
                             rp.erreur(o2, f"retours_par_reponse : « {k} » s'écrit comme la bonne réponse : la page l'accepte, ce retour ne serait jamais montré")
+                        elif cle_retour(k) in vues:
+                            rp.erreur(o2, f"retours_par_reponse : « {k} » et « {vues[cle_retour(k)]} » sont la même clé pour la page (sans la casse ni les espaces autour de « = ») : seul le premier retour serait montré")
+                        vues.setdefault(cle_retour(k), k)
+                    if len(rpr) > 12:
+                        rp.erreur(o2, f"retours_par_reponse : {len(rpr)} clés, 12 au plus")
+                    for k in it.get("formes") or []:
+                        if k not in rpr:
+                            rp.erreur(o2, f"formes : « {k} » n'est pas une clé de « retours_par_reponse »")
+                        elif norm_reponse(k) == norm_reponse(it["reponse"]):
+                            rp.erreur(o2, f"formes : « {k} » s'écrit comme la bonne réponse : ce n'est pas une autre écriture")
+                if t == "combien" and len(rpr) > 6:
+                    rp.erreur(o2, f"retours_par_reponse : {len(rpr)} clés, 6 au plus pour un compteur")
+                if it.get("formes") is not None and not (t == "sortie" and "reponse" in it):
+                    rp.erreur(o2, "« formes » ne sert qu'à une sortie à taper (un compteur n'a qu'une écriture de chaque nombre)")
                 juste_txt = str(it.get("reponse", ""))
                 for txt in [it.get("retour", "")] + list(rpr.values()):
                     if txt and juste_txt and (re.search(r"(?<![\w.])" + re.escape(juste_txt) + r"(?![\w])", txt) if t == "combien" else (len(juste_txt) >= 2 and juste_txt in txt)):
@@ -703,7 +726,7 @@ def places(cid, exercices, rp):
             for it in niv.get("items", []):
                 t = ex.get("type")
                 if t == "erreur" and it.get("lignes"):
-                    lignes_fautives.append("dernière" if it.get("ligne") == len(it["lignes"]) - 1 else "première" if it.get("ligne") == 0 else "milieu")
+                    lignes_fautives.append("la dernière" if it.get("ligne") == len(it["lignes"]) - 1 else "la première" if it.get("ligne") == 0 else "au milieu du programme")
                 if t in ("sortie", "erreur") and "bonne" in it:
                     bonnes[t].append(it["bonne"])
                 if t == "intrus":
@@ -711,7 +734,7 @@ def places(cid, exercices, rp):
                 if t == "completer":
                     bonnes[t].extend(tr.get("bonne") for tr in it.get("trous", []))
     if len(lignes_fautives) >= 6 and len(set(lignes_fautives)) == 1:
-        rp.avert(cid, f"dans toutes les « erreur », la ligne fausse est la {lignes_fautives[0]} : varier sa place")
+        rp.avert(cid, f"dans toutes les « erreur », la ligne fausse est {lignes_fautives[0]} : varier sa place")
     for t, l in bonnes.items():
         if len(l) >= 6 and len(set(l)) == 1:
             rp.avert(cid, f"dans les « {t} », la bonne proposition est toujours la n° {l[0] + 1} du fichier (la page les mélange, mais le corrigé imprimé les montre dans l'ordre)")

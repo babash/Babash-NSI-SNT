@@ -37,6 +37,7 @@ from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
+import calendrier_reseau as R  # noqa: E402
 import test_calendrier_compte_commun as T  # noqa: E402
 import test_calendrier_planque as W  # noqa: E402
 
@@ -274,7 +275,7 @@ def main():
         return f"{x}{n[0]}"
 
     with sync_playwright() as pw:
-        nav = pw.chromium.launch()
+        nav = R.lancer(pw)  # derrière le mandataire témoin : rien ne sort (T425)
         m = W.Monde(nav, api, ["quizz_nsi", "vacances"])
         combos = [(pl, se, it, ar) for pl, se, it, ar in itertools.product(PLANQUES, SESSIONS, (False, True), ARRIVEES)
                   if not (it and se in ("aucune", "planque-A"))]
@@ -400,6 +401,7 @@ def main():
         verifier(not m.erreurs, f"aucune erreur JavaScript ({m.erreurs[:3]})")
     print(f"\n{len(combos)} combinaisons parcourues.")
     T.sql(f"drop database {BASE};", "postgres")
+    R.bilan(verifier)  # T425 : aucune demande vers la vraie base ni le vrai site
     print(f"\n{'Tout passe' if not ECHECS else str(len(ECHECS)) + ' échec(s)'}.")
     sys.exit(1 if ECHECS else 0)
 
