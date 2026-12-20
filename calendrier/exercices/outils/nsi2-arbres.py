@@ -1747,7 +1747,7 @@ def ex11():
                    "petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min "
                    "compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
                    ["Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
-                    "Chaque appel doit recevoir un arbre plus petit que a : lequel, à cette ligne ?"],
+                    f"À la ligne {num(PRE_NOEUD, 4)}, l'appel doit recevoir un arbre plus petit que a : lequel ?"],
                    t=tc, ou="ex11 C")]
     return exercice(11, "completer", "La fonction récursive à compléter",
                     "Compléter une fonction récursive sur un arbre : ce que renvoie l'arbre vide, les appels, ce qu'on en fait.",
@@ -1805,20 +1805,20 @@ def ex12():
     pa, pb, pc, pd, pe, pf = (possibles(x) for x in (ca, cb, cc, cd, ce, cf))
     exiger(pa == list(range(13, 20)) and pb == [7] and pc == list(range(41, 50)) and pd == [] and
            pe == list(range(28, 41)) and pf == list(range(17, 22)), f"ex12 C : valeurs possibles {pa} {pb} {pc} {pd} {pe} {pf}")
-    PEUT = "Pour que cet arbre soit un ABR, la clé ? peut valoir {}."
+    PEUT = "Pour que cet arbre soit un ABR, la clé « ? » peut valoir {}."
     C = [
         vf(ca, PEUT.format(17), lambda t: 17 in possibles(t), True,
-           "La clé ? est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient."),
+           "La clé « ? » est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient."),
         vf(cb, PEUT.format(9), lambda t: 9 in possibles(t), False,
-           "La clé ? est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas."),
-        vf(cc, "Pour que cet arbre soit un ABR, la clé ? doit être plus grande que 40.", lambda t: all(v > 40 for v in possibles(t)), True,
-           "La clé ? est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent."),
-        vf(cd, "Aucune valeur de la clé ? ne fait de cet arbre un ABR.", lambda t: possibles(t) == [], True,
-           "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la clé ?."),
+           "La clé « ? » est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas."),
+        vf(cc, "Pour que cet arbre soit un ABR, la clé « ? » doit être plus grande que 40.", lambda t: all(v > 40 for v in possibles(t)), True,
+           "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent."),
+        vf(cd, "Aucune valeur de la clé « ? » ne fait de cet arbre un ABR.", lambda t: possibles(t) == [], True,
+           "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? »."),
         vf(ce, PEUT.format(26), lambda t: 26 in possibles(t), False,
-           "La clé ? est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41."),
-        vf(cf, "Pour que cet arbre soit un ABR, la clé ? doit être plus petite que la racine 14.", lambda t: all(v < 14 for v in possibles(t)), False,
-           "La clé ? est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22."),
+           "La clé « ? » est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41."),
+        vf(cf, "Pour que cet arbre soit un ABR, la clé « ? » doit être plus petite que la racine 14.", lambda t: all(v < 14 for v in possibles(t)), False,
+           "La clé « ? » est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22."),
     ]
     return exercice(12, "vraifaux", "Est-ce un ABR ?",
                     "Dire si un arbre binaire est un arbre binaire de recherche, en comparant chaque clé à tous ses ancêtres.",
@@ -1859,7 +1859,7 @@ def ex13():
         c("32 nœuds, hauteur 4", possible(32, 4), "Combien de nœuds tiennent au plus aux profondeurs 0 à 4 ?"),
         c("20 nœuds, hauteur 4", possible(20, 4), "Jusqu'à la profondeur 3, combien de nœuds tiennent au plus ? Et jusqu'à 4 ?")],
         ["Pour être le plus bas possible, un arbre remplit chaque niveau avant de descendre : combien de nœuds par niveau ?"],
-        "Le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. "
+        "Pour l'arbre le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. "
         "Une hauteur 2 tient au plus 7 nœuds, une hauteur 3 au plus 15, une hauteur 4 au plus 31.", reflexion=10)]
     # le coût d'une recherche : au plus hauteur + 1 comparaisons ; « toute recherche » : la hauteur la plus petite
     # possible ; « peut demander » : une hauteur possible assez grande
@@ -1962,7 +1962,7 @@ def ex15():
     F = [
         sortie(fonc + "\nc = Noeud(9, Noeud(3))\nb = Noeud(4, c)\na = Noeud(6, b, Noeud(2))\nprint(hauteur(a))",
                ("4", f"Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, {et(chemin_long(t1))}."),
-               [("3", f"3 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {l0} ? Et donc une feuille ?"),
+               [("3", f"3, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ? Et donc une feuille ?"),
                 ("5", "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?"),
                 ("2", "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine.")],
                ["Que renvoie hauteur sur une feuille, avec ce cas de base ?"], t=t1, consigne=SUJET + " Qu'affiche ce programme ?",
@@ -1991,8 +1991,8 @@ def ex15():
         sortie(fonc + "\np = Noeud(12, Noeud(11))\nq = Noeud(14, p, Noeud(18))\nb = Noeud(5, Noeud(3))\na = Noeud(10, b, q)"
                "\nprint(hauteur(a.droit))",
                ("3", f"a.droit est le nœud 14 : le plus long chemin depuis lui, {et(chemin_long(t4.d))}, a 3 nœuds."),
-               [("2", f"2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
-                ("4", "As-tu compté depuis la racine, ou compté tous les nœuds sous 14 ? Que mesure hauteur, depuis quel nœud ?"),
+               [("2", f"2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
+                ("4", "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 14 ? Que mesure hauteur, depuis quel nœud ?"),
                 ("7", "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?")],
                ["a.droit est le nœud 14 : quel est le plus long chemin qui part de lui ?"], t=t4, consigne=SUJET + " Qu'affiche ce programme ?",
                ou="ex15 M2"),
@@ -2021,8 +2021,8 @@ def ex15():
                      f"a.fd est le nœud 5. Avec ce cas de base, on compte les nœuds du plus long chemin depuis lui : {et(chemin_long(t6.d))}.",
                      ["fd veut dire fils droit : depuis quel nœud compte-t-on ? Que renvoie une feuille ?"],
                      "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
-                     {"2": f"2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne {num(PRE_SUJET, 2)} ?",
-                      "4": "As-tu compté depuis la racine, ou compté tous les nœuds sous 5 ? Que mesure hauteur, depuis quel nœud ?",
+                     {"2": f"2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne {num(PRE_SUJET, 2)} ?",
+                      "4": "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 5 ? Que mesure hauteur, depuis quel nœud ?",
                       "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
                       "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"},
                      pre=PRE_SUJET, consigne="Classe Arbre du sujet : fg et fd sont les fils. Hauteur en nœuds : un nœud seul "
@@ -2129,8 +2129,8 @@ def ex17():
                 "a.droit = Noeud(15)", ["a.droit = 15", "b.droit = Noeud(15)"],
                 "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. "
                 "Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
-                ["Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?",
-                 "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?"], t=tc1, ou="ex17 C1"),
+                ["Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?",
+                 "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?"], t=tc1, ou="ex17 C1"),
          erreur("Construire la branche 12, 20, 30, 40, chaque clé à droite de la précédente (l'arbre dessiné), puis afficher 30.",
                 ["a = Noeud(12)", "fin = a", "for v in [20, 30, 40]:", "    fin.droit = Noeud(v)", "    fin = fin.gauche",
                  "print(a.droit.droit.valeur)"], 4,

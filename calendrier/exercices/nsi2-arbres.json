@@ -3309,7 +3309,7 @@
        "explication": "Une note ne dépasse jamais 20 : l'arbre vide renvoie 20, que min ne garde jamais à la place d'une note plus petite. 0 serait toujours la plus petite. Chaque appel reçoit un sous-arbre, a.gauche puis a.droit, et min compare la note du nœud aux plus petites notes de ses deux sous-arbres.",
        "aides": [
         "Que doit renvoyer l'arbre vide pour que min ne le choisisse jamais à la place d'une vraie note ?",
-        "Chaque appel doit recevoir un arbre plus petit que a : lequel, à cette ligne ?"
+        "À la ligne 10, l'appel doit recevoir un arbre plus petit que a : lequel ?"
        ],
        "arbre": {
         "v": 12,
@@ -3550,9 +3550,9 @@
      "duree": 6,
      "items": [
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 17.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » peut valoir 17.",
        "reponse": true,
-       "explication": "La clé ? est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient.",
+       "explication": "La clé « ? » est à droite de 12 et dans le sous-arbre gauche de 20 : elle doit être plus grande que 12 et plus petite que 20. 17 convient.",
        "arbre": {
         "v": 20,
         "g": {
@@ -3573,9 +3573,9 @@
        }
       },
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 9.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » peut valoir 9.",
        "reponse": false,
-       "explication": "La clé ? est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas.",
+       "explication": "La clé « ? » est à droite de 6 : plus grande que 6. Mais elle est aussi dans le sous-arbre gauche de 8 : plus petite que 8. 9 ne convient pas.",
        "arbre": {
         "v": 8,
         "g": {
@@ -3599,9 +3599,9 @@
        }
       },
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé ? doit être plus grande que 40.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » doit être plus grande que 40.",
        "reponse": true,
-       "explication": "La clé ? est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent.",
+       "explication": "La clé « ? » est dans le sous-arbre droit de la racine 40 : elle doit être plus grande que 40, et plus petite que 50, son parent.",
        "arbre": {
         "v": 40,
         "g": {
@@ -3625,9 +3625,9 @@
        }
       },
       {
-       "texte": "Aucune valeur de la clé ? ne fait de cet arbre un ABR.",
+       "texte": "Aucune valeur de la clé « ? » ne fait de cet arbre un ABR.",
        "reponse": true,
-       "explication": "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la clé ?.",
+       "explication": "33 est à droite de 5, mais dans le sous-arbre gauche de 12 et de 30 alors qu'il est plus grand : l'arbre n'est pas un ABR, quelle que soit la valeur de « ? ».",
        "arbre": {
         "v": 30,
         "g": {
@@ -3648,9 +3648,9 @@
        }
       },
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé ? peut valoir 26.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » peut valoir 26.",
        "reponse": false,
-       "explication": "La clé ? est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41.",
+       "explication": "La clé « ? » est dans le sous-arbre droit de 27 : elle doit être plus grande que 27. Elle est aussi à gauche de 41 : plus petite que 41.",
        "arbre": {
         "v": 60,
         "g": {
@@ -3674,9 +3674,9 @@
        }
       },
       {
-       "texte": "Pour que cet arbre soit un ABR, la clé ? doit être plus petite que la racine 14.",
+       "texte": "Pour que cet arbre soit un ABR, la clé « ? » doit être plus petite que la racine 14.",
        "reponse": false,
-       "explication": "La clé ? est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22.",
+       "explication": "La clé « ? » est dans le sous-arbre droit de 14 : elle doit être plus grande que 14. Elle doit aussi dépasser 16, son enfant gauche, et rester sous 22.",
        "arbre": {
         "v": 14,
         "g": {
@@ -3806,7 +3806,7 @@
        "aides": [
         "Pour être le plus bas possible, un arbre remplit chaque niveau avant de descendre : combien de nœuds par niveau ?"
        ],
-       "explication": "Le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. Une hauteur 2 tient au plus 7 nœuds, une hauteur 3 au plus 15, une hauteur 4 au plus 31."
+       "explication": "Pour l'arbre le plus bas, on remplit chaque niveau avant de descendre : 1 nœud, puis 2, puis 4, puis 8, puis 16. Une hauteur 2 tient au plus 7 nœuds, une hauteur 3 au plus 15, une hauteur 4 au plus 31."
       }
      ]
     },
@@ -4114,7 +4114,7 @@
        "bonne": 0,
        "retours": [
         "Une feuille renvoie 1 + max(0, 0) = 1 : on compte les nœuds du plus long chemin, 6, 4, 9 et 3.",
-        "3 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ? Et donc une feuille ?",
+        "3, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ? Et donc une feuille ?",
         "5 est le nombre de nœuds de l'arbre. La hauteur les compte-t-elle tous, ou seulement ceux du plus long chemin ?",
         "Que renvoie une feuille avec ce programme ? Remonte ensuite, nœud par nœud, jusqu'à la racine."
        ],
@@ -4225,8 +4225,8 @@
        ],
        "bonne": 3,
        "retours": [
-        "2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ?",
-        "As-tu compté depuis la racine, ou compté tous les nœuds sous 14 ? Que mesure hauteur, depuis quel nœud ?",
+        "2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 14 ? Que mesure hauteur, depuis quel nœud ?",
         "7 est la taille de tout l'arbre. Que mesure hauteur, et sur quel sous-arbre ?",
         "a.droit est le nœud 14 : le plus long chemin depuis lui, 14, 12 et 11, a 3 nœuds."
        ],
@@ -4309,8 +4309,8 @@
        ],
        "retour": "Repère d'abord a.fd sur le dessin, puis compte avec la convention de ce sujet.",
        "retours_par_reponse": {
-        "2": "2 compte les arêtes, comme le cours. Que renvoie ici l'arbre vide, à la ligne 8 ?",
-        "4": "As-tu compté depuis la racine, ou compté tous les nœuds sous 5 ? Que mesure hauteur, depuis quel nœud ?",
+        "2": "2, c'est la hauteur du cours, en arêtes. Que renvoie ici l'arbre vide, à la ligne 8 ?",
+        "4": "As-tu compté depuis la racine, ou compté tous les nœuds du sous-arbre de 5 ? Que mesure hauteur, depuis quel nœud ?",
         "trois": "C'est bien la hauteur. Mais print écrit-il un nombre en chiffres, ou en lettres ?",
         "3 noeuds": "C'est bien la hauteur. Mais print écrit-il aussi le mot « nœuds » ?"
        },
@@ -4611,8 +4611,8 @@
        "affiche": "4\n15",
        "explication": "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
        "aides": [
-        "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?",
-        "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?"
+        "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?",
+        "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?"
        ],
        "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
        "arbre": {
