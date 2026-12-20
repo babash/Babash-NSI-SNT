@@ -304,7 +304,7 @@ SUJETS = {
                     "fonctions": []},
     # bac 2022, La Réunion et Mayotte, jour 2, exercice 4 (TD type bac des ABR, feuille 1) : billet, filsgauche, filsdroit
     "22-NSIJ2LR1": {"page": "td-bac-abr/index.html", "lieu": "bac 2022, La Réunion et Mayotte",
-                    "ecritures": ["billet(a)", "filsgauche(a)", "filsdroit(a)"],
+                    "ecritures": ["billet(a)", "filsgauche(a)", "filsdroit(a)", "si a est null"],
                     "fonctions": ["billet", "filsgauche", "filsdroit"]},
     # bac 2022, Métropole, jour 1, exercice 4 (TD type bac des arbres, feuille 1) : est_vide, valeur_racine, arbre_gauche…
     "22-NSIJ1ME1": {"page": "td-bac-arbres/index.html", "lieu": "bac 2022, Métropole",
@@ -315,15 +315,20 @@ SUJETS = {
 PRE_ME1 = {"titre": "la classe Noeud du sujet 22-NSIJ2ME1",
            "code": "\n".join(["class Noeud:", "    def __init__(self, g, v, d):", "        self.gauche = g",
                               "        self.valeur = v", "        self.droit = d"])}
+# Les fonctions du sujet 22-NSIJ1ME1 (« valeur_racine(arbre) : renvoie la valeur numérique de la racine de arbre ;
+# arbre_gauche(arbre) : renvoie le sous arbre gauche de arbre ; arbre_droit(arbre)… »), écrites comme le TD type bac
+# des arbres les écrit pour la machine (la classe du cours, l'arbre vide None) : ex. 15 Moyen 1.
+PRE_NSIJ1ME1 = {"titre": "la classe Noeud et l'interface du sujet",
+                "code": NOEUD + "\n" + "\n".join(["def valeur_racine(arbre):", "    return arbre.valeur",
+                                                   "def arbre_gauche(arbre):", "    return arbre.gauche",
+                                                   "def arbre_droit(arbre):", "    return arbre.droit"])}
 # Les fonctions du sujet 22-NSIJ2LR1 (« La fonction filsgauche(a) retourne le sous arbre gauche du nœud a et null si le
 # nœud a n'a pas de fils gauche… billet(a) retourne la première valeur du nœud a (c'est-à-dire le numéro du billet) ») :
-# ici, un nœud n'a qu'une valeur, le numéro du billet ; null s'écrit None.
-PRE_LR1 = {"titre": "la classe Noeud et l'interface du sujet",
-           "code": NOEUD + "\n" + "\n".join(["def billet(a):", "    return a.valeur", "def filsgauche(a):",
-                                              "    return a.gauche", "def filsdroit(a):", "    return a.droit"])}
-# Les fonctions du sujet 22-NSIJ1ME1, pour vérifier les paires du mémo de l'ex. 18 par exécution (pas un préambule affiché).
-ESSAI_NSIJ1ME1 = ("def est_vide(arbre):\n    return arbre is None\ndef valeur_racine(arbre):\n    return arbre.valeur\n"
-                  "def arbre_gauche(arbre):\n    return arbre.gauche\ndef arbre_droit(arbre):\n    return arbre.droit\n")
+# un nœud n'a ici qu'une valeur, le numéro du billet ; null s'écrit None. Pour vérifier les paires du mémo de l'ex. 18
+# par exécution (pas un préambule affiché). Ses noms sont courts : une carte de mémo fait le tiers de 320 px, et
+# « valeur_racine(a) » s'y coupait au milieu du mot (vu à l'écran, T432).
+ESSAI_LR1 = ("def billet(a):\n    return a.valeur\ndef filsgauche(a):\n    return a.gauche\n"
+             "def filsdroit(a):\n    return a.droit\n")
 
 
 def ref_sujet(ref):
@@ -831,7 +836,7 @@ def memo(consigne, paires, explication, pre=PRE_NOEUD, ou="", equivalentes=False
     exiger(len(set(textes)) == len(textes), f"{ou} : deux cartes pareilles")
     if equivalentes:
         codes = [p for p in paires if re.match(r"^\w+\(.*\)$", p[1])]
-        essai = (ESSAI_NSIJ1ME1 +
+        essai = (ESSAI_LR1 +
                  "a = Noeud(1, Noeud(2, Noeud(4), Noeud(5)), Noeud(3, Noeud(6), Noeud(7)))\n"
                  "g = [" + ", ".join(p[0] for p in codes) + "]\nd = [" + ", ".join(p[1] for p in codes) + "]\n"
                  "print([[x is y or (type(x) is bool and x == y) for y in d] for x in g])")
@@ -2099,15 +2104,15 @@ def ex15():
     #    nœud a une hauteur 1, l'arbre vide 0 » ») : F1, M2, C1 ;
     #  - l'ordre des paramètres de la classe du même sujet, Noeud(g, v, d), écrit dans la consigne (D2 : le TD apprend à ne
     #    pas le supposer) : F2, et C2 avec sa convention de hauteur, lue dans le code ;
-    #  - des fonctions à la place des attributs, celles du sujet 22-NSIJ2LR1 (La Réunion et Mayotte, le TD type bac des
-    #    ABR) : billet, filsgauche, filsdroit (M1). L'ex. 18 prend celles d'un autre sujet.
+    #  - des fonctions à la place des attributs, celles du sujet 22-NSIJ1ME1 (le TD type bac des arbres) : valeur_racine,
+    #    arbre_gauche, arbre_droit (M1). L'ex. 18 prend celles d'un autre sujet (22-NSIJ2LR1).
     # T432 : « Dans ce sujet » sans sujet à l'écran (D1) devient « Un sujet dit » ; le Facile est allégé (I1 : 4 nœuds en F1,
     # durée recalculée avec les appels de hauteur et toute écriture d'un côté) ; les écritures justes autrement ont leur
     # clé (I3, D11, R-C26). Chaque arbre a son plus long chemin d'un seul côté (C23) : les distracteurs viennent de la
     # convention du cours (arêtes) et de la taille.
     SUJET = "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 »."
     CLASSE = "Un sujet écrit la classe Noeud(g, v, d) : la valeur est au milieu."
-    ME1, LR1 = ref_sujet("22-NSIJ2ME1"), ref_sujet("22-NSIJ2LR1")
+    ME1, J1ME1 = ref_sujet("22-NSIJ2ME1"), ref_sujet("22-NSIJ1ME1")
     fonc = "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)"
     l0 = num(PRE_NOEUD, 2)
     t1 = arbre("f15a", T(6, T(5), T(7, None, T(9))))
@@ -2131,22 +2136,24 @@ def ex15():
                [("1", f"As-tu compté les arêtes, comme dans le cours ? Que renvoie ici l'arbre vide, à la ligne {l0} ?"),
                 ("3", "3 est la hauteur de tout l'arbre. Depuis quel nœud la dernière ligne compte-t-elle ?"),
                 ("7", "7 est la valeur du nœud b. Que renvoie hauteur : une valeur de l'arbre, ou une hauteur ?")],
-               ["b est le nœud 7 : quel est le plus long chemin qui part de lui ?"], t=t1, consigne=SUJET + " Qu'affiche ce programme ?",
+               # une consigne plus courte (même convention, dite autrement) : le Facile tient aussi au barème de T405 seul
+               ["b est le nœud 7 : quel est le plus long chemin qui part de lui ?"], t=t1,
+               consigne="Un sujet compte la hauteur en nœuds : une feuille a une hauteur 1. Qu'affiche ce programme ?",
                ou="ex15 F2"),
     ]
     t2 = arbre("m15b", T(5, T(8, None, T(1)), T(3)))
     t3 = arbre("m15a", T(40, T(25), T(61, T(52), T(70, None, T(83)))))
     M = [
         sortie("n = Noeud(83)\ne = Noeud(70, None, n)\nc = Noeud(61, Noeud(52), e)\na = Noeud(40, Noeud(25), c)"
-               "\nx = filsdroit(a)\ny = filsgauche(x)\nprint(billet(y))",
-               ("52", f"x est le fils droit de 40, le nœud 61 ; y est son fils gauche, 52 ; billet(y) donne sa valeur. "
-                      f"Ce sont les fonctions du {LR1[3:]}."),
-               [("61", "61 est billet(x) : y descend encore d'un côté. Lequel ?"),
-                ("25", "25 est le fils gauche de la racine. x part-il de ce côté ?"),
-                ("70", f"70 est un fils de 61. Relis la ligne {num(PRE_LR1, 5)} : quelle fonction donne y ?")],
-               ["filsdroit(a) donne a.droit, et billet(a) donne a.valeur : que désignent x, puis y ?"], t=t3, pre=PRE_LR1,
-               consigne="Un sujet écrit billet(a) pour la valeur de a, filsgauche(a) et filsdroit(a) pour ses fils. "
-               "Qu'affiche ce programme ?", ou="ex15 M1"),
+               "\nx = arbre_droit(a)\ny = arbre_gauche(x)\nprint(valeur_racine(y))",
+               ("52", f"x est le sous-arbre droit de 40, de racine 61 ; y est son sous-arbre gauche, de racine 52 ; "
+                      f"valeur_racine(y) donne sa valeur. Ce sont les fonctions du {J1ME1[3:]}."),
+               [("61", "61 est la racine de x : y descend encore d'un côté. Lequel ?"),
+                ("25", "25 est la racine du sous-arbre gauche de a. x part-il de ce côté ?"),
+                ("70", f"70 est un enfant de 61. Relis la ligne {num(PRE_NSIJ1ME1, 5)} : quelle fonction donne y ?")],
+               ["arbre_droit(a) donne a.droit, et valeur_racine(a) donne a.valeur : que désignent x, puis y ?"], t=t3,
+               pre=PRE_NSIJ1ME1, consigne="Un sujet donne valeur_racine(a), arbre_gauche(a) et arbre_droit(a) : valeur et "
+               "sous-arbres. Qu'affiche ce programme ?", ou="ex15 M1"),
         sortie("f = Noeud(None, 1, None)\nb = Noeud(None, 8, f)\nc = Noeud(None, 3, None)\na = Noeud(b, 5, c)"
                "\nprint(a.gauche.droit.valeur)",
                ("1", f"Noeud(g, v, d) : le premier paramètre est le sous-arbre gauche. a.gauche est le nœud 8 ; son fils droit "
@@ -2318,8 +2325,8 @@ def ex18():
     # Critique T405, H5), 4 ou 6 paires (D12), des cartes de code de 9 caractères au plus (une carte fait le tiers de
     # 320 px). Il porte maintenant sur les écritures des sujets de bac (le TD les cite dans son rappel, « fils », « SAG »,
     # « étiquette », sans les faire travailler) : le mot du sujet et l'écriture Python du cours. Au Costaud, l'interface
-    # d'un sujet réel (T432 : celle de 22-NSIJ1ME1, est_vide, valeur_racine, arbre_gauche, arbre_droit) : ces paires-là
-    # sont vérifiées par exécution.
+    # d'un sujet réel (T432 : celle de 22-NSIJ2LR1, billet, filsgauche, filsdroit, « a est null ») : les paires de
+    # fonctions sont vérifiées par exécution.
     F = [memo("Retrouve les paires : une écriture Python, et le mot qu'emploient les sujets de bac (a est un arbre non vide).",
               [("None", "l'arbre vide"), ("a.valeur", "l'étiquette"), ("a.gauche", "le fils gauche"), ("a.droit", "le fils droit")],
               "Les sujets disent « fils » pour enfant et « étiquette » pour valeur. En Python, l'arbre vide est None.", ou="ex18 F")]
@@ -2329,14 +2336,16 @@ def ex18():
               [("a is None", "a est vide"), ("Noeud(7)", "une feuille"), ("a.gauche", "le SAG"), ("a.droit", "le SAD")],
               "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est "
               "vide ; une feuille peut s'écrire Noeud(7) : une étiquette, sans fils.", ou="ex18 M")]
-    # T432 (I4, R-C23, D10) : l'interface d'un sujet réel, 22-NSIJ1ME1 (le TD type bac des arbres), à la lettre ; une autre
-    # que celle de l'ex. 15 (22-NSIJ2LR1). Quatre paires, toutes « cours ↔ sujet », comme le promet la consigne (les deux
-    # paires de mots, « None ↔ l'arbre vide » et « Noeud(5) ↔ une feuille », sont retirées).
+    # T432 (I4, R-C23, D10) : l'interface d'un sujet réel, 22-NSIJ2LR1 (le TD type bac des ABR), à la lettre, et la
+    # correspondance que donne déjà la feuille 2 des ABR (« a est null se dit a is None ; billet(a) se dit a.valeur ;
+    # filsgauche(a) et filsdroit(a) se disent a.gauche et a.droit ») ; une autre que celle de l'ex. 15 (22-NSIJ1ME1).
+    # Quatre paires, toutes « cours ↔ sujet », comme le promet la consigne (les deux paires de mots, « None ↔ l'arbre
+    # vide » et « Noeud(5) ↔ une feuille », sont retirées).
     C = [memo("Un sujet cache les attributs derrière des fonctions. Retrouve les paires : l'écriture du cours et celle du sujet.",
-              [("a.valeur", "valeur_racine(a)"), ("a.gauche", "arbre_gauche(a)"), ("a.droit", "arbre_droit(a)"),
-               ("a is None", "est_vide(a)")],
-              f"Dans {ref_sujet('22-NSIJ1ME1')}, valeur_racine(arbre) donne la valeur de la racine, arbre_gauche(arbre) et "
-              "arbre_droit(arbre) ses deux sous-arbres, est_vide(arbre) dit s'il est vide. Un sujet qui les donne n'a pas besoin "
+              [("a.valeur", "billet(a)"), ("a.gauche", "filsgauche(a)"), ("a.droit", "filsdroit(a)"),
+               ("a is None", "a est null")],
+              f"Dans {ref_sujet('22-NSIJ2LR1')}, chaque nœud est un billet : billet(a) donne son numéro, filsgauche(a) et "
+              "filsdroit(a) ses deux fils, et « a est null » veut dire que a est vide. Un sujet qui les donne n'a pas besoin "
               "de montrer sa classe.", ou="ex18 C", equivalentes=True)]
     return exercice(18, "memo", "Les mots et les fonctions des sujets",
                     "Passer de l'écriture Python du cours aux mots et aux fonctions d'un sujet de bac.",

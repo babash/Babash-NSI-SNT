@@ -4135,7 +4135,7 @@
        }
       },
       {
-       "consigne": "Un sujet dit : « un arbre réduit à un nœud a une hauteur 1, l'arbre vide 0 ». Qu'affiche ce programme ?",
+       "consigne": "Un sujet compte la hauteur en nœuds : une feuille a une hauteur 1. Qu'affiche ce programme ?",
        "code": "def hauteur(a):\n    if a is None:\n        return 0\n    g = hauteur(a.gauche)\n    d = hauteur(a.droit)\n    return 1 + max(g, d)\nb = Noeud(7, None, Noeud(9))\na = Noeud(6, Noeud(5), b)\nprint(hauteur(b))",
        "options": [
         "1",
@@ -4174,10 +4174,10 @@
       {
        "preambule": {
         "titre": "la classe Noeud et l'interface du sujet",
-        "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ndef billet(a):\n    return a.valeur\ndef filsgauche(a):\n    return a.gauche\ndef filsdroit(a):\n    return a.droit"
+        "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d\ndef valeur_racine(arbre):\n    return arbre.valeur\ndef arbre_gauche(arbre):\n    return arbre.gauche\ndef arbre_droit(arbre):\n    return arbre.droit"
        },
-       "consigne": "Un sujet écrit billet(a) pour la valeur de a, filsgauche(a) et filsdroit(a) pour ses fils. Qu'affiche ce programme ?",
-       "code": "n = Noeud(83)\ne = Noeud(70, None, n)\nc = Noeud(61, Noeud(52), e)\na = Noeud(40, Noeud(25), c)\nx = filsdroit(a)\ny = filsgauche(x)\nprint(billet(y))",
+       "consigne": "Un sujet donne valeur_racine(a), arbre_gauche(a) et arbre_droit(a) : valeur et sous-arbres. Qu'affiche ce programme ?",
+       "code": "n = Noeud(83)\ne = Noeud(70, None, n)\nc = Noeud(61, Noeud(52), e)\na = Noeud(40, Noeud(25), c)\nx = arbre_droit(a)\ny = arbre_gauche(x)\nprint(valeur_racine(y))",
        "options": [
         "61",
         "52",
@@ -4186,13 +4186,13 @@
        ],
        "bonne": 1,
        "retours": [
-        "61 est billet(x) : y descend encore d'un côté. Lequel ?",
-        "x est le fils droit de 40, le nœud 61 ; y est son fils gauche, 52 ; billet(y) donne sa valeur. Ce sont les fonctions du sujet 22-NSIJ2LR1 (bac 2022, La Réunion et Mayotte).",
-        "25 est le fils gauche de la racine. x part-il de ce côté ?",
-        "70 est un fils de 61. Relis la ligne 17 : quelle fonction donne y ?"
+        "61 est la racine de x : y descend encore d'un côté. Lequel ?",
+        "x est le sous-arbre droit de 40, de racine 61 ; y est son sous-arbre gauche, de racine 52 ; valeur_racine(y) donne sa valeur. Ce sont les fonctions du sujet 22-NSIJ1ME1 (bac 2022, Métropole).",
+        "25 est la racine du sous-arbre gauche de a. x part-il de ce côté ?",
+        "70 est un enfant de 61. Relis la ligne 17 : quelle fonction donne y ?"
        ],
        "aides": [
-        "filsdroit(a) donne a.droit, et billet(a) donne a.valeur : que désignent x, puis y ?"
+        "arbre_droit(a) donne a.droit, et valeur_racine(a) donne a.valeur : que désignent x, puis y ?"
        ],
        "arbre": {
         "v": 40,
@@ -4740,22 +4740,22 @@
        "paires": [
         [
          "a.valeur",
-         "valeur_racine(a)"
+         "billet(a)"
         ],
         [
          "a.gauche",
-         "arbre_gauche(a)"
+         "filsgauche(a)"
         ],
         [
          "a.droit",
-         "arbre_droit(a)"
+         "filsdroit(a)"
         ],
         [
          "a is None",
-         "est_vide(a)"
+         "a est null"
         ]
        ],
-       "explication": "Dans le sujet 22-NSIJ1ME1 (bac 2022, Métropole), valeur_racine(arbre) donne la valeur de la racine, arbre_gauche(arbre) et arbre_droit(arbre) ses deux sous-arbres, est_vide(arbre) dit s'il est vide. Un sujet qui les donne n'a pas besoin de montrer sa classe."
+       "explication": "Dans le sujet 22-NSIJ2LR1 (bac 2022, La Réunion et Mayotte), chaque nœud est un billet : billet(a) donne son numéro, filsgauche(a) et filsdroit(a) ses deux fils, et « a est null » veut dire que a est vide. Un sujet qui les donne n'a pas besoin de montrer sa classe."
       }
      ]
     }
