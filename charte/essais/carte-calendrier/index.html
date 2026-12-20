@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="fr" data-appli="calendrier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte du Calendrier : maquette</title>
+<meta name="description" content="Maquette T300 (v2, T401) : la carte du Calendrier des vacances, où l'avatar rallume les balises de la Flottille ; les embranchements des calendriers à plusieurs thèmes. Données inventées ; rien n'est branché.">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/signal-commun.css">
+<link rel="stylesheet" href="../../../assets/carte-calendrier.css">
+<style>
+/* ─────────────────────────────────────────────
+   Maquette T300, v2 (Designer) : la carte du Calendrier des vacances.
+   Aucune couleur nouvelle : tout vient de signal-commun.css (--td-*).
+   Les néons sont du décor (ombres décalées) ; l'état d'une balise se lit
+   par sa forme, son trait et un mot, jamais par la couleur seule.
+   ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--td-fond); color: var(--td-encre); font: 400 var(--td-taille)/1.5 var(--td-texte); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--td-focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1, h2 { font-family: var(--td-titres); font-weight: 400; letter-spacing: .01em; }
+p { margin: 0 0 8px; }
+a { color: var(--td-accent); text-underline-offset: 2px; }
+
+/* la barre de la maquette (pas un élément du design) */
+.maquette { border-bottom: 1px dashed var(--td-trait); background: var(--td-panneau-2); padding: 8px 16px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.maquette b { font-family: var(--td-mono); font-size: .85rem; }
+.maquette select { font: inherit; min-height: 36px; border: 1px solid var(--td-encre); background: var(--td-panneau); color: var(--td-encre); border-radius: 2px; }
+.nu .maquette { display: none; }
+
+/* ── la page ── */
+.page { max-width: 76rem; margin: 0 auto; padding: 10px 16px 0; }
+.haut { display: flex; align-items: center; gap: 8px; padding: 6px 0 10px; border-bottom: var(--td-trait-ep) solid var(--td-encre); box-shadow: 0 3px 0 var(--td-neon-2); margin-bottom: 10px; }
+.haut .titre { flex: 1; min-width: 0; }
+.haut h1 { font-size: 1.4rem; text-transform: uppercase; }
+.haut small { display: block; color: var(--td-encre-douce); font: 400 .84rem/1.4 var(--td-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icone { width: 44px; height: 44px; flex: none; border: var(--td-trait-ep) solid var(--td-encre); border-radius: 2px; background: var(--td-panneau); display: grid; place-items: center; }
+.icone svg { width: 20px; height: 20px; }
+@media (max-width: 420px) { .haut h1 { font-size: 1.2rem; } }
+
+/* l'habillage de la page (dans le Calendrier réel : calendrier/calendrier.css, qui a déjà .btn, .jauge, .voile, .feuille…) */
+.bloc { position: relative; background: var(--td-panneau); border: var(--td-trait-ep) solid var(--td-encre); border-radius: 2px; padding: 12px; margin-bottom: 12px; box-shadow: var(--td-ombre) var(--td-ombre) 0 var(--td-neon-1); }
+.bloc h2 { font-size: 1.1rem; margin-bottom: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 2px; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); color: var(--td-encre); font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.plein { background: var(--td-principal-fond); color: var(--td-principal-encre); border-color: var(--td-principal-fond); box-shadow: 3px 3px 0 var(--td-neon-2); }
+.btn.large { width: 100%; }
+.pile { display: grid; gap: 8px; margin-top: 10px; }
+.jauge { height: 14px; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); overflow: hidden; margin: 6px 0 4px; }
+.jauge i { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--td-encre) 0 4px, var(--td-accent) 4px 8px); }
+.petit { font-size: .84rem; color: var(--td-encre-douce); }
+.message { padding: 8px 10px; border: 1px solid var(--td-trait); border-left: 5px solid var(--td-juste); background: var(--td-juste-fond); font-size: .95rem; margin-top: 8px; }
+/* la fenêtre d'une case (comme aujourd'hui dans le Calendrier) */
+.voile { position: fixed; inset: 0; z-index: 30; background: rgba(18, 16, 22, .45); display: grid; place-items: end center; }
+.feuille { width: 100%; max-width: 34rem; max-height: 92vh; overflow: auto; background: var(--td-panneau); border: var(--td-trait-ep) solid var(--td-encre); border-bottom: 0; padding: 16px; box-shadow: 0 -3px 0 var(--td-neon-2); }
+@media (min-width: 600px) { .voile { place-items: center; } .feuille { border-bottom: var(--td-trait-ep) solid var(--td-encre); box-shadow: 4px 4px 0 var(--td-neon-2); } }
+.feuille h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.niveau { display: flex; justify-content: space-between; width: 100%; text-align: left; min-height: 52px; padding: 8px 12px; border: var(--td-trait-ep) solid var(--td-encre); background: var(--td-panneau); border-radius: 2px; cursor: pointer; }
+.niveau small { display: block; color: var(--td-encre-douce); font-size: .84rem; }
+/* la carte elle-même : assets/carte-calendrier.css (classes route-…) */
+</style>
+</head>
+<body>
+<div class="maquette" id="maquette">
+  <b>Maquette T300 v2 (T401) · données inventées</b>
+  <label>Scène <select id="m-scene">
+    <optgroup label="Noël : une case par jour (11 déc. au 11 janv.)">
+      <option value="jour1">jour 1, l'arrivée</option>
+      <option value="mi">mi-parcours (25 déc.)</option>
+      <option value="valide">la case vient d'être validée</option>
+      <option value="fin">la fin</option>
+      <option value="sans">sans compte</option>
+    </optgroup>
+    <optgroup label="Février : 5 thèmes par jour (embranchements)">
+      <option value="choix">le choix du chemin</option>
+      <option value="chemin">le chemin pris</option>
+      <option value="rattrape">une branche rattrapée</option>
+      <option value="sans5">sans compte</option>
+    </optgroup>
+  </select></label>
+  <label>Chemin gardé en base <select id="m-repli"><option value="">oui</option><option value="1">non (repli)</option></select></label>
+  <label>Affichage <select id="m-theme"><option value="">Auto</option><option value="light">Clair</option><option value="dark">Obscur</option></select></label>
+</div>
+<main class="page route-avec-barre" id="app"></main>
+<div class="route-barre" id="barre-bas" hidden></div>
+
+<!-- la trame des paysages (points fins), une fois pour toute la page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="trame-p" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".55" style="fill:var(--td-encre)"/></pattern>
+</defs></svg>
+
+<script src="../../../assets/equipage.js"></script>
+<script>
+(function () {
+  "use strict";
+  var E = window.Equipage, app = document.getElementById("app");
+  var q = new URLSearchParams(location.search);
+  var SCENE = q.get("scene") || "mi", THEME = q.get("theme") || "", REPLI = q.get("repli") === "1";
+  if (q.get("nu")) document.body.classList.add("nu");
+  if (THEME) document.documentElement.setAttribute("data-theme", THEME);
+  document.getElementById("m-scene").value = SCENE; document.getElementById("m-theme").value = THEME; document.getElementById("m-repli").value = REPLI ? "1" : "";
+  ["m-scene", "m-theme", "m-repli"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () {
+      var p = new URLSearchParams(location.search);
+      p.set("scene", document.getElementById("m-scene").value);
+      [["theme", "m-theme"], ["repli", "m-repli"]].forEach(function (c) { var v = document.getElementById(c[1]).value; if (v) p.set(c[0], v); else p.delete(c[0]); });
+      location.search = p.toString();
+    });
+  });
+  var CALME = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MARCHE = E.ETATS.some(function (e) { return e.id === "marche"; }) ? "marche" : "content"; // la pose de marche : moteur 2.4 (T300b)
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // ───────────── les thèmes (titres du catalogue du Calendrier) et leur mot de Python : se lit sans couleur
+  var THEMES = {
+    "py-variables-types": { titre: "Variables, calculs et types", court: "Variables", cle: "=" },
+    "py-conditions": { titre: "Les conditions", court: "Conditions", cle: "if" },
+    "py-boucles": { titre: "Les boucles", court: "Boucles", cle: "for" },
+    "py-fonctions": { titre: "Les fonctions", court: "Fonctions", cle: "def" },
+    "binaire": { titre: "Le binaire", court: "Binaire", cle: "01" }
+  };
+  var ORDRE = ["py-variables-types", "py-conditions", "py-boucles", "py-fonctions", "binaire"];
+  var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  var MOIS_L = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function date(debut, j) { var d = new Date(debut + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + j - 1); return d; }
+  function court(d) { return d.getUTCDate() + " " + MOIS[d.getUTCMonth()]; }
+  function long(d) { return JOURS[d.getUTCDay()].replace(".", "").replace(/^./, function (c) { return c.toUpperCase(); }) + " " + d.getUTCDate() + " " + MOIS_L[d.getUTCMonth()]; }
+  function jourCourt(d) { return JOURS[d.getUTCDay()]; }
+
+  // ───────────── les données inventées : ce que rend déjà vacances.etat, plus (embranchements) le chemin gardé
+  var FOURCHES = ["choix", "chemin", "rattrape", "sans5"].indexOf(SCENE) >= 0;
+  function scene() {
+    // Noël à Mayotte : du vendredi 11 décembre au lundi 11 janvier, 32 jours (une case par jour)
+    var debut = FOURCHES ? "2027-02-20" : "2026-12-11", N = FOURCHES ? 16 : Math.max(4, Math.min(35, +q.get("jours") || 32)); // ?jours= : de 4 à 35 cases (T401)
+    var auj = { jour1: 1, mi: 15, valide: 15, fin: 35, sans: 15 }[SCENE] || (FOURCHES ? 7 : 15);
+    var allumees = {};
+    function de(a, b) { for (var i = a; i <= b; i++) allumees[i] = 3 - (i % 3); }
+    if (SCENE === "mi") { de(1, 10); de(12, 13); }
+    if (SCENE === "valide") { de(1, 10); de(12, 14); }
+    if (SCENE === "fin") { de(1, 10); de(12, 22); de(24, 32); }
+    // embranchements : les cases rallumées de chaque jour (indices des thèmes), dans l'ordre où elles l'ont été
+    var lit5 = SCENE === "sans5" ? {} : { 1: [0, 1, 2], 2: [2, 1], 3: [1], 5: [3, 0], 6: [4] };
+    var chemins = SCENE === "sans5" ? {} : { 1: 0, 2: 2, 3: 1, 5: 3, 6: 4 };
+    if (SCENE === "chemin" || SCENE === "rattrape") chemins[7] = 2; // pris, pas encore rallumé
+    var cases = [], num = 0;
+    for (var j = 1; j <= N; j++) {
+      (FOURCHES ? ORDRE : [ORDRE[(j - 1) % 5]]).forEach(function (t, k) {
+        num++;
+        var lit = FOURCHES ? (lit5[j] || []).indexOf(k) >= 0 : !!allumees[j];
+        var etat = j > auj ? "a_venir" : auj >= j + 3 ? "corrigee" : lit ? "faite" : "ouverte";
+        cases.push({ numero: num, jour: j, k: k, theme: t, etat: etat, allumee: lit, ordre: lit && FOURCHES ? (lit5[j] || []).indexOf(k) : 0, niveau: lit ? 1 + ((j + k) % 3) : 0 });
+      });
+    }
+    // au-delà des 3 plus anciennes ouvertes : « attend son tour » (ouvertes_max = 3, comme la base)
+    var o = 0;
+    if (!FOURCHES) cases.forEach(function (c) { if (c.etat === "ouverte") { o++; if (o > 3) c.etat = "en_attente"; } });
+    else {
+      // avec des embranchements, la règle se compte en jours (proposition, affichage seul) : au plus 3 jours ouverts sans chemin rallumé ;
+      // les branches des jours suivants « attendent leur tour » (toujours jouables)
+      for (var jo = 1; jo <= N; jo++) {
+        var lj = cases.filter(function (c) { return c.jour === jo; }), ouvert = lj.some(function (c) { return c.etat === "ouverte"; }), fait = lj.some(function (c) { return c.allumee; });
+        if (ouvert && !fait) { o++; if (o > 3) lj.forEach(function (c) { if (c.etat === "ouverte") c.etat = "en_attente"; }); }
+      }
+    }
+    return { mode: FOURCHES ? "chaque_theme" : "alternance", debut: debut, N: N, aujourdhui: auj, cases: cases, cheminsGardes: chemins,
+      nom: FOURCHES ? "Février : Python et binaire" : "Noël : Python et binaire", sansCompte: SCENE === "sans" || SCENE === "sans5" };
+  }
+  var S = scene();
+
+  // l'avatar de l'élève (inventé) : la case-surprise en main, gagnée à sa première case ; le kishali, libre
+  var MOI = E.normaliser({ lignee: "humain", teint: 6, coiffure: "tresses", cheveux: "noirs", haut: "sweat", bas: "cargo", chaussures: "baskets",
+    objets: { epaule: "kishali", main: "case_surprise" }, couleurs: { haut: "canard", bas: "anthracite", accent: "rose" } });
+  var PSEUDO = "Naïa", AVATAR = S.sansCompte ? E.neutre() : MOI;
+
+  // ───────────── ce qu'on déduit
+  function etatVu(c) {
+    if (c.allumee) return "allumee";
+    if (c.etat === "a_venir") return "avenir";
+    if (S.sansCompte) return c.jour === S.aujourdhui ? "ouverte" : "libre"; // sans compte, rien n'est su du passé : ni « à faire » ni « à rallumer »
+    if (c.etat === "corrigee") return "rallumer";
+    if (c.etat === "en_attente") return "attente";
+    return "ouverte";
+  }
+  // le chemin d'un jour : celui gardé en base ; sinon (repli, ou cases d'avant la carte) la première case réussie ce jour-là
+  function chemin(j) {
+    var l = S.cases.filter(function (c) { return c.jour === j; });
+    if (!REPLI && S.cheminsGardes[j] !== undefined) return S.cheminsGardes[j];
+    var lit = l.filter(function (c) { return c.allumee; }).sort(function (a, b) { return a.ordre - b.ordre; })[0];
+    return lit ? lit.k : null;
+  }
+  var allumees = S.cases.filter(function (c) { return c.allumee; });
+  var aRallumer = S.cases.filter(function (c) { return etatVu(c) === "rallumer"; });
+  var duJour = S.cases.filter(function (c) { return c.jour === S.aujourdhui && !c.allumee; });
+  var joursDiff = { jour1: 0, mi: 10, valide: 11, fin: 23, choix: 5, chemin: 5, rattrape: 6 }[SCENE] || 0;
+  var fini = S.aujourdhui > S.N;
+  var joursRates = []; if (FOURCHES) for (var jj = 1; jj < S.aujourdhui; jj++) if (chemin(jj) === null && !S.sansCompte && S.aujourdhui >= jj + 3) joursRates.push(jj);
+
+  // ───────────── la page
+  var enListe = false;
+  function rendre() {
+    var html = '<header class="haut"><div class="titre"><h1>Calendrier des vacances</h1><small>' + esc((S.sansCompte ? "sans compte" : PSEUDO) + " · " + S.nom) + "</small></div>" +
+      (S.sansCompte ? "" : '<button class="icone" aria-label="Mon code et mon compte"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>') +
+      '<button class="icone" aria-label="Changer l\'affichage clair ou obscur"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></header>';
+    html += '<div class="route-mise"><div>' + ligneMoi() +
+      '<section class="route-boite" aria-labelledby="t-carte"><div class="route-tete"><h2 id="t-carte">Ta route</h2>' +
+      '<button class="route-lien" id="retrouver">Me retrouver</button><button class="route-lien" id="vue-bt" aria-pressed="' + enListe + '">' + (enListe ? "Voir la carte" : "Voir en liste") + "</button></div>" +
+      '<div class="route-defile" id="defile">' + (enListe ? listeHTML() : '<ol class="route-carte" id="carte" data-eq-bord></ol>') + "</div></section></div>" +
+      '<aside class="route-cote">' + cote() + "</aside></div>";
+    app.innerHTML = html;
+    barreBas();
+    if (!enListe) { if (S.mode === "alternance") carteA(); else carteFourches(); }
+    document.getElementById("vue-bt").addEventListener("click", function () { enListe = !enListe; rendre(); document.getElementById("vue-bt").focus(); });
+    document.getElementById("retrouver").addEventListener("click", function () { if (enListe) { enListe = false; rendre(); } centrer(geo && geo.ici, true); });
+  }
+
+  function ligneMoi() {
+    if (S.sansCompte) return '<p class="route-recit">Tu joues sans compte : l\'Esprit en capuche fait la route avec toi, mais rien n\'est gardé, ni ici ni en ligne. <a href="#">Entrer avec le code de ma planque</a></p>';
+    var n = allumees.length, t = n === 0 ? "Aucune balise rallumée pour l'instant." : n + " balise" + (n > 1 ? "s rallumées" : " rallumée") + " · " + joursDiff + " jour" + (joursDiff > 1 ? "s différents" : " joué");
+    var recit = SCENE === "jour1" ? '<p class="route-recit">Les balises de la Flottille se sont éteintes pour les vacances. Chaque case réussie en rallume une sur ta route.</p>' : "";
+    return '<div class="route-eleve"><b>' + esc(PSEUDO) + '</b><span class="route-doux">' + esc(t) + '</span><a href="#">Mon avatar et ma planque</a></div>' + recit;
+  }
+
+  function cote() {
+    var h = '<section class="bloc route-aujourd" aria-labelledby="t-auj"><h2 id="t-auj">' + (fini ? "Les vacances sont finies" : "Aujourd'hui") + "</h2>" + texteAujourdhui() + "</section>";
+    if (SCENE === "valide" || SCENE === "rattrape") h += '<section class="bloc" id="gains-bloc" aria-live="polite" hidden></section>';
+    if (SCENE === "fin") h += '<section class="bloc"><h2>La route est faite</h2><p>Tu as rallumé ' + allumees.length + ' balises sur ' + S.cases.length + ', en ' + joursDiff + ' jours différents.</p>' +
+      (S.cases.length > allumees.length ? '<p class="petit">' + (S.cases.length - allumees.length === 1 ? "L'autre se rallume" : "Les " + (S.cases.length - allumees.length) + " autres se rallument") + ' quand tu veux : les cases se rejouent, avec leur corrigé.</p>' : "") + '</section>';
+    if (FOURCHES) h += '<section class="bloc" aria-labelledby="t-leg"><h2 id="t-leg">Les chemins</h2><ul class="route-legende">' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-pris"/></svg>ton chemin, rallumé</li>' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-pris-att"/></svg>ton chemin, à rallumer</li>' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-detour"/></svg>un détour rallumé</li>' +
+      '<li><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h36" class="l-laisse"/></svg>une branche laissée, toujours ouverte</li></ul>' +
+      '<p class="petit" style="margin-top:6px">Chaque branche rallumée rapporte 5 crédits, celle du chemin comme les autres.</p></section>';
+    if (!S.sansCompte) h += '<section class="bloc" aria-labelledby="t-classe"><h2 id="t-classe">Le signal de la classe</h2><div class="jauge" role="img" aria-label="34 % du défi de la classe"><i style="width:34%"></i></div>' +
+      '<p class="petit">214 cases faites sur 640, dont 12 aujourd\'hui. Chaque case faite fait avancer tout le monde. Aucun nom, aucun classement.</p></section>';
+    return h;
+  }
+  function texteAujourdhui() {
+    if (fini) return "<p>Toutes les cases restent ouvertes : tu peux rallumer les balises qui manquent, et revoir les corrigés.</p>";
+    var c = duJour[0], d = date(S.debut, S.aujourdhui);
+    if (!c) return "<p>La case du jour est faite. La prochaine s'ouvre demain.</p>";
+    var t = S.mode === "alternance" ? THEMES[c.theme].titre : (chemin(S.aujourdhui) === null ? (S.sansCompte ? "Choisis une branche : la première que tu réussis devient ton chemin, le temps de ta visite." : "Choisis ton chemin : une branche par thème. Les autres restent ouvertes.") : "Ton chemin : " + THEMES[ORDRE[chemin(S.aujourdhui)]].titre + ".");
+    return "<p><b>" + esc(long(d)) + "</b><br>" + esc(t) + "</p>" +
+      '<div class="pile"><button class="btn plein large" data-case="' + (S.mode === "alternance" ? c.numero : caseDe(S.aujourdhui, chemin(S.aujourdhui) === null ? 2 : chemin(S.aujourdhui)).numero) + '">' + (S.mode === "alternance" || chemin(S.aujourdhui) !== null ? "Jouer la case du jour" : "Choisir mon chemin") + "</button></div>" + rappelRallumer();
+  }
+  function rappelRallumer() {
+    var n = S.mode === "alternance" ? aRallumer.length : joursRates.length;
+    if (!n) return "";
+    return '<p class="petit" style="margin-top:8px">' + (S.mode === "alternance" ? n + " balise" + (n > 1 ? "s" : "") + " à rallumer derrière toi" : n + " jour" + (n > 1 ? "s" : "") + " sans chemin derrière toi") + " : rien n'est perdu, une case se rattrape.</p>";
+  }
+  function barreBas() {
+    var b = document.getElementById("barre-bas"), c = duJour[0];
+    if (fini) { b.hidden = false; var r0 = S.cases.filter(function (x) { return !x.allumee; })[0];
+      b.innerHTML = '<div class="route-quoi"><b>La route est faite</b>' + allumees.length + " balises sur " + S.cases.length + "</div>" + (r0 ? '<button class="btn" data-case="' + r0.numero + '">Rallumer</button>' : ""); return; }
+    if (!c) { b.hidden = true; return; }
+    var d = date(S.debut, S.aujourdhui), ch = FOURCHES ? chemin(S.aujourdhui) : null, n = S.mode === "alternance" ? aRallumer.length : joursRates.length;
+    b.hidden = false;
+    b.innerHTML = '<div class="route-quoi"><b>Aujourd\'hui</b>' + esc(jourCourt(d) + " " + court(d) + " · ") + esc(S.mode === "alternance" ? THEMES[c.theme].titre : ch === null ? "Choisis ton chemin" : "Chemin : " + THEMES[ORDRE[ch]].court) +
+      (n && !FOURCHES ? " · " + n + " à rallumer" : "") + '</div><button class="btn plein" data-case="' + (S.mode === "alternance" ? c.numero : caseDe(S.aujourdhui, ch === null ? 2 : ch).numero) + '">' + (FOURCHES && ch === null ? "Choisir" : "Jouer") + "</button>";
+  }
+  function caseDe(j, k) { return S.cases.filter(function (c) { return c.jour === j && c.k === k; })[0]; }
+
+  // ───────────── les paysages des tronçons : dessins au trait, originaux (Mayotte 2046), cohérents avec les bandeaux des TD
+  var NEON = function (d, n) { return '<path d="' + d + '" style="stroke:var(--td-neon-' + n + ')" transform="translate(1.6 1.6)"/>'; };
+  var EAU = function (y) { return '<path d="M2 ' + y + 'h16M26 ' + y + 'h8M42 ' + y + 'h20M70 ' + y + 'h10M88 ' + y + 'h22M8 ' + (y + 5) + 'h12M34 ' + (y + 5) + 'h24M74 ' + (y + 5) + 'h18M100 ' + (y + 5) + 'h10" stroke-width=".9"/>'; };
+  var PAYSAGES = [
+    { nom: "La baie du cône", sous: "départ, sous le téléphérique de pirogues",
+      svg: function () { var flanc = "M80 9C86 20 92 34 104 42";
+        return NEON(flanc, 1) + '<path d="M58 42C66 34 72 20 77 10Q79 6 81 9' + flanc.slice(5) + 'Z" fill="url(#trame-p)"/><path d="M58 42C66 34 72 20 77 10Q79 6 81 9' + flanc.slice(5) + '"/>' +
+          '<path d="M0 42H120"/><path d="M0 42Q10 38 22 41T44 41" stroke-width=".9"/>' + EAU(47) +
+          '<path d="M24 40 79 7" stroke-width=".9"/><path d="M26 42 79 10" stroke-width=".8" stroke-dasharray="2 2"/>' +
+          '<path d="M43 29v4M38 33h11l-2 3h-7zM39 33l-3-2M48 33l3-2"/><path d="M60 19v4M55 23h11l-2 3h-7zM56 23l-3-2M65 23l3-2"/>' + NEON("M38 36h9", 2) +
+          '<path d="M12 48h12l-2 3h-8zM18 48v-8l5 6z" stroke-width="1"/>'; } },
+    { nom: "L'îlot de sable", sous: "et le feu rouge dans le lagon",
+      svg: function () {
+        return '<path d="M0 40H120"/>' + EAU(46) +
+          '<path d="M62 40C72 38 76 30 80 25Q82 22 84 26C88 32 98 37 116 40Z" fill="url(#trame-p)"/><path d="M62 40C72 38 76 30 80 25Q82 22 84 26C88 32 98 37 116 40"/>' +
+          '<ellipse cx="88" cy="48" rx="24" ry="3" fill="url(#trame-p)"/><ellipse cx="88" cy="48" rx="24" ry="3"/>' +
+          NEON("M37 14v22", 2) + '<rect x="27" y="14" width="10" height="22" fill="var(--td-panneau)"/><circle cx="32" cy="19" r="2.6" style="fill:var(--td-encre)"/><circle cx="32" cy="25.5" r="2.6"/><circle cx="32" cy="32" r="2.6"/>' +
+          '<path d="M32 36v17M28 53h8l-1 3h-6zM25 11l-2-2M39 11l2-2"/>' +
+          '<path d="M4 50h12l-2 3h-8zM10 50v-9l5 7z" stroke-width="1"/>'; } },
+    { nom: "La ville et le mont", sous: "sous la barge-drone",
+      svg: function () {
+        return '<path d="M40 46C50 38 56 26 63 21Q65 19 67 22C75 30 86 40 100 46Z" fill="url(#trame-p)"/><path d="M40 46C50 38 56 26 63 21Q65 19 67 22C75 30 86 40 100 46"/>' +
+          '<path d="M2 46V36h12v10M14 46V31h10v15M24 46V38h11v8M98 46V34h10v12M108 46V38h11v8"/><path d="M5 39h3M17 34h3M17 39h3M27 41h3M101 37h3M111 41h3" stroke-width="1.6"/>' +
+          '<path d="M0 46H120"/>' + EAU(51) +
+          '<path d="M42 16h38l-4 5H46z" fill="url(#trame-p)"/><path d="M42 16h38l-4 5H46zM52 16v-5h16v5M60 11V5M46 6h14M66 6h14M53 6v5M73 6v5"/>' + NEON("M46 6h14M66 6h14", 1) + NEON("M46 21h30", 2); } },
+    { nom: "Le baobab aux paraboles", sous: "arrivée, sous les lampions",
+      svg: function () {
+        return '<path d="M0 50H120"/>' + EAU(55).replace(/h(\d+)/g, function (m, n) { return "h" + Math.round(n * 0.8); }) +
+          '<path d="M50 50C53 40 53 30 54 23H66C67 30 67 40 70 50Z" fill="url(#trame-p)"/><path d="M50 50C53 40 53 30 54 23H66C67 30 67 40 70 50"/>' +
+          '<path d="M55 23C50 16 44 14 38 11M58 23C58 16 56 10 56 5M62 23C64 16 68 12 74 9M65 23C72 18 80 18 86 14"/>' +
+          '<path d="M33 4a7 7 0 0 0 10 10zM38 9l-4-4M84 7a7 7 0 0 1 8 11zM88 12l3-3"/>' +
+          '<path d="M6 50V24M114 50V24"/><path d="M6 26Q28 38 53 30M67 30Q90 38 114 26" stroke-width=".9"/>' + NEON("M6 26Q28 38 53 30M67 30Q90 38 114 26", 2) +
+          '<path d="M16 31h4v5h-4zM28 34h4v5h-4zM40 33h4v5h-4zM78 33h4v5h-4zM90 34h4v5h-4zM102 31h4v5h-4z" fill="var(--td-panneau)"/>'; } }
+  ];
+  function paysageSVG(i) { return '<svg class="route-paysage" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + PAYSAGES[i].svg() + "</svg>"; }
+
+  // ───────────── parti A : la route des balises (une case par jour)
+  var geo = null;
+  function tailleAvatar(W) { return W >= 700 ? 112 : 56; }
+  function carteA() {
+    var ol = document.getElementById("carte"), W = ol.clientWidth, AV = tailleAvatar(W);
+    // T401 : des rangs pleins, sauf le dernier de la route. La route serpente : elle passe d'un rang à l'autre par le bord,
+    // jamais par le milieu, et le titre du paysage se pose du côté opposé. Les rangs se répartissent entre les quatre
+    // paysages ; une route trop courte pour quatre en montre moins (toujours la baie du départ, puis le baobab de l'arrivée).
+    var n = S.cases.length, T = n + 2, maxC = Math.max(3, Math.min(9, Math.floor(W / 84)));
+    var C = Math.min(maxC, Math.max(3, Math.ceil(T / 4))), R = Math.ceil(T / C), pas = W / C, ROW = 132 + (AV - 56), STRIP = 72;
+    var rangs = [0, 0, 0, 0], base = Math.floor(R / 4), ordre = base ? [0, 1, 2, 3] : [0, 3, 1, 2];
+    for (var u = 0; u < 4; u++) rangs[u] = base;
+    for (var v = 0; v < R % 4; v++) rangs[ordre[v]]++;
+    var items = [{ repere: "depart" }].concat(S.cases.map(function (c) { return { c: c }; }), [{ repere: "arrivee" }]);
+    var noeuds = [], y = 0, ligne = 0, pris = 0, dernier = -1;
+    for (var t = 0; t < 4; t++) if (rangs[t]) dernier = t;
+    for (t = 0; t < 4; t++) {
+      if (!rangs[t]) continue;
+      var tr = { troncon: t, y: y + 4 }; noeuds.push(tr); y += STRIP;
+      var liste = t === dernier ? items.slice(pris) : items.slice(pris, pris + rangs[t] * C);
+      pris += liste.length;
+      for (var i = 0; i < liste.length; i += C) {
+        var rang = liste.slice(i, i + C), sens = ligne % 2 === 0;
+        if (SCENE === "jour1" && t === 0 && i === 0) y += 48; // la place de la bulle, au départ
+        rang.forEach(function (o, k) { o.x = pas * ((sens ? k : C - 1 - k) + 0.5); o.y = y + 66 + (AV - 56); noeuds.push(o); });
+        y += ROW; ligne++;
+      }
+    }
+    var H = y + 10; ol.style.height = H + "px"; geoA = { W: W, pas: pas };
+    var etapes = noeuds.filter(function (o) { return !("troncon" in o); });
+    function seg(a, b) {
+      if (a.y === b.y) return "L" + b.x + " " + b.y;
+      if (Math.abs(a.x - b.x) < 1) { /* d'un rang à l'autre : une boucle sur le côté, qui ne passe pas sur la date */ var s = a.x > W / 2 ? 1 : -1, bo = Math.min(pas * 0.62, 60); return "C" + (a.x + s * bo) + " " + a.y + " " + (b.x + s * bo) + " " + b.y + " " + b.x + " " + b.y; }
+      // (ne sert plus avec des rangs pleins) : la route part de côté, vers b, puis descend sur b ; elle ne traverse pas la date sous a
+      var dir = b.x < a.x ? -1 : 1; return "C" + (a.x + dir * Math.min(Math.abs(b.x - a.x), 60)) + " " + a.y + " " + b.x + " " + (b.y - (b.y - a.y) * 0.55) + " " + b.x + " " + b.y;
+    }
+    // où est l'avatar : sur la balise rallumée la plus loin (rien d'autre à garder) ; à l'arrivée si la dernière l'est
+    var ici = 0;
+    etapes.forEach(function (o, i) { if (o.c && o.c.allumee) ici = i; });
+    if (etapes[etapes.length - 2].c.allumee) ici = etapes.length - 1;
+    // sans compte : rien n'est gardé, donc aucune route derrière ; l'Esprit attend juste avant la case du jour
+    if (S.sansCompte) ici = Math.max(0, etapes.findIndex(function (o) { return o.c && o.c.jour === S.aujourdhui; }) - 1);
+    var dFait = "M" + etapes[0].x + " " + etapes[0].y, dReste = "";
+    for (var k = 1; k < etapes.length; k++) { var s = seg(etapes[k - 1], etapes[k]); if (k <= ici && !S.sansCompte) dFait += s; else dReste += "M" + etapes[k - 1].x + " " + etapes[k - 1].y + s; }
+    var lis = ['<svg class="route-trace" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="reste" d="' + dReste + '"/><path class="fait-neon" d="' + dFait + '"/><path class="fait" id="fait" d="' + dFait + '"/></svg>'];
+    noeuds.forEach(function (o, idx) {
+      if ("troncon" in o) {
+        var droite = o.troncon > 0 && noeuds[idx - 1].x < W / 2, p = PAYSAGES[o.troncon];
+        lis.push('<li class="route-troncon' + (droite ? " droite" : "") + '" style="top:' + o.y + 'px">' + paysageSVG(o.troncon) + "<h3><span>" + esc(p.nom) + "</span><small>" + esc(p.sous) + "</small></h3></li>");
+      } else lis.push(etapeHTML(o, etapes.indexOf(o) === ici));
+    });
+    ol.innerHTML = lis.join("");
+    geo = { etapes: etapes, seg: seg, W: W, AV: AV, ici: etapes[ici] };
+    poserAvatar(etapes[ici], ici === etapes.length - 1 ? "tres_content" : "repos", AV);
+    if (SCENE === "valide") valider(etapes, ici);
+    if (SCENE === "jour1") setTimeout(function () { if (monAv) monAv.bulle(4, null, { duree: 8000 }); }, 300);
+    centrer(etapes[ici]);
+  }
+  function badgeSVG(type) {
+    if (type === "rallumer") return '<span class="route-badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7a4 4 0 1 0 1.3-3M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    // le sablier : « après », une case qui attend son tour derrière les 3 plus anciennes
+    if (type === "attente") return '<span class="route-badge" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2h6M4 12h6M4.5 2c0 3 5 3.5 5 5s-5 2-5 5M9.5 2c0 3-5 3.5-5 5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>';
+    return "";
+  }
+  var MOTS = { libre: "", allumee: "", ouverte: "À faire", attente: "Après", rallumer: "À rallumer", avenir: "" };
+  var DIT = { libre: "case ouverte", allumee: "balise rallumée", ouverte: "à faire", attente: "à faire après les 3 plus anciennes", rallumer: "à rallumer, le corrigé est ouvert" };
+  // T401 : sur la première et la dernière colonne, l'étiquette s'aligne vers l'intérieur : elle ne sort pas de la carte,
+  // et la boucle de la route, qui passe à l'extérieur, ne la croise pas
+  function bord(o) { var g = geoA; if (!g) return ""; return o.x < g.pas * 0.75 ? " bord-g" : o.x > g.W - g.pas * 0.75 ? " bord-d" : ""; }
+  var geoA = null;
+  function etapeHTML(o, ici) {
+    if (o.repere) {
+      var dep = o.repere === "depart", atteint = dep || ici;
+      return '<li class="route-etape repere ' + (atteint ? "atteint" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px"><span class="route-balise" aria-hidden="true"><span>' + (dep ? "&#9873;" : "&#9733;") + "</span></span>" +
+        '<span class="route-etiq' + bord(o) + '" aria-hidden="true"><b>' + (dep ? "Départ" : "Arrivée") + "</b><br><span>" + (dep ? "la baie du cône" : "le baobab") + "</span></span>" +
+        '<span class="sr">' + (dep ? "Départ de la route" : "Arrivée de la route") + (ici ? " : ton avatar est ici." : ".") + "</span></li>";
+    }
+    var c = o.c, e = etatVu(c), d = date(S.debut, c.jour), auj = c.jour === S.aujourdhui, reste = c.jour - S.aujourdhui;
+    var mot = auj && e === "ouverte" ? "Aujourd'hui" : MOTS[e];
+    var lab = long(d) + ", " + (e === "avenir" ? "à venir : s'ouvre dans " + reste + " jour" + (reste > 1 ? "s" : "") : THEMES[c.theme].titre + " : " + (auj && e === "ouverte" ? "la case du jour, à faire" : DIT[e])) + (ici ? ". Ton avatar est ici." : ".");
+    return '<li class="route-etape ' + e + (auj ? " aujourdhui" : "") + '" style="left:' + o.x + "px;top:" + o.y + 'px" data-n="' + c.numero + '">' +
+      '<button class="route-balise" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' + (e === "allumee" ? rayons() : "") + '<span class="route-num">' + d.getUTCDate() + "</span>" + badgeSVG(e) + "</button>" +
+      '<span class="route-etiq' + bord(o) + '" aria-hidden="true">' + (mot ? "<b>" + mot + "</b><br>" : "") + "<span>" + esc(e === "avenir" ? jourCourt(d) + " " + court(d) : court(d)) + "</span></span></li>";
+  }
+  function rayons() {
+    var r = "";
+    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); r += "M" + (34 + 27 * c).toFixed(1) + " " + (34 + 27 * s).toFixed(1) + "L" + (34 + 32 * c).toFixed(1) + " " + (34 + 32 * s).toFixed(1); }
+    return '<svg class="route-rayons" viewBox="0 0 68 68" aria-hidden="true"><path d="' + r + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--td-encre)"/></svg>';
+  }
+
+  // ───────────── l'avatar : le vrai moteur, cadre entier, le margouillat à ses pieds
+  var monAv = null, monEl = null;
+  function poserAvatar(o, etat, AV) {
+    var ol = document.getElementById("carte");
+    monEl = document.createElement("li"); monEl.className = "route-avatar"; monEl.setAttribute("aria-hidden", "true");
+    var z = document.createElement("span"); monEl.appendChild(z); ol.appendChild(monEl);
+    monAv = E.creer(z, AVATAR, { taille: AV, cadre: "entier", etat: etat, alt: "", net: true });
+    monEl.dataset.av = AV; placer(o.x, o.y, o.surBalise === false ? 0 : 24);
+  }
+  // les pieds sur le haut de la balise (dy : sa demi-hauteur), le corps (et non le compagnon) centré sur elle
+  function placer(x, y, dy) { var AV = +monEl.dataset.av, k = AV / 56, W = geo ? geo.W : 1e4; /* le compagnon reste dans la carte */ monEl.style.left = Math.max(0, Math.min(x - 26 * k, W - 76 * k)) + "px"; monEl.style.top = (y - (dy === undefined ? 24 : dy) - AV + 6 * k) + "px"; }
+  function centrer(o, doux) {
+    var box = document.getElementById("defile"); if (!o || !box) return;
+    var cible = Math.max(0, o.y - box.clientHeight * 0.48);
+    if (doux && !CALME) box.scrollTo({ top: cible, behavior: "smooth" }); else box.scrollTop = cible;
+  }
+  function marcher(d, fin) {
+    var ol = document.getElementById("carte"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "none"); ol.querySelector("svg.route-trace").appendChild(p); // un tracé invisible : seulement pour la mesure
+    var L = p.getTotalLength(), t0 = null, DUREE = Math.max(800, L * 8);
+    if (CALME) { p.remove(); return fin(); }
+    monAv.etat(MARCHE);
+    requestAnimationFrame(function pas(t) {
+      if (!t0) t0 = t; var u = Math.min(1, (t - t0) / DUREE), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, pt = p.getPointAtLength(e * L);
+      placer(pt.x, pt.y); if (u < 1) requestAnimationFrame(pas); else { p.remove(); fin(); }
+    });
+  }
+
+  // ───────────── l'instant où la case est validée : la balise s'allume, l'avatar y marche, les gains
+  function valider(etapes, ici) {
+    var cible = etapes.filter(function (o) { return o.c && o.c.jour === 15; })[0], a = etapes[ici], ib = etapes.indexOf(cible);
+    setTimeout(function () {
+      var c = cible.c; c.allumee = true; c.etat = "faite";
+      document.querySelector('.route-etape[data-n="' + c.numero + '"]').outerHTML = etapeHTML(cible, false);
+      var ol = document.getElementById("carte");
+      if (!CALME) { var ec = document.createElement("span"); ec.className = "route-eclat"; ec.style.left = cible.x + "px"; ec.style.top = cible.y + "px"; ol.appendChild(ec); }
+      var s = ""; for (var k = ici + 1; k <= ib; k++) s += geo.seg(etapes[k - 1], etapes[k]);
+      var f = document.getElementById("fait"), dd = f.getAttribute("d") + s; f.setAttribute("d", dd); ol.querySelector(".fait-neon").setAttribute("d", dd);
+      var r = ""; for (var k2 = ib + 1; k2 < etapes.length; k2++) r += "M" + etapes[k2 - 1].x + " " + etapes[k2 - 1].y + geo.seg(etapes[k2 - 1], etapes[k2]); ol.querySelector(".reste").setAttribute("d", r);
+      marcher("M" + a.x + " " + a.y + s, function () {
+        placer(cible.x, cible.y); monAv.etat("repos"); monAv.geste("saute", { duree: 1800 });
+        // T401 : la ligne de l'élève et « Aujourd'hui » disent la vérité après la case (la case du jour est faite)
+        allumees = S.cases.filter(function (x) { return x.allumee; }); duJour = []; joursDiff += 1;
+        var le = document.querySelector(".route-eleve"); if (le) le.outerHTML = ligneMoi();
+        var au = document.querySelector(".route-aujourd"); if (au) au.innerHTML = '<h2 id="t-auj">Aujourd\'hui</h2>' + texteAujourdhui();
+        gains(cible, "Le binaire, niveau Costaud. Tu as corrigé 1 erreur en route : c'est en se trompant qu'on apprend.", "Haut fait : Costaud (+20 crédits).", "bob_fanion", "Le bob à fanion : à toi, à porter dans ta planque.");
+      });
+    }, q.get("vite") ? 50 : 900);
+  }
+  function gains(o, texte, hautFait, objet, phraseObjet) {
+    var ol = document.getElementById("carte");
+    if (!CALME) { var g = document.createElement("span"); g.className = "route-gain"; g.textContent = "+5"; g.style.left = (o.x > geo.W - 90 ? o.x - 80 : o.x + 30) + "px"; g.style.top = (o.y - 70) + "px"; ol.appendChild(g); }
+    var b = document.getElementById("gains-bloc"); b.hidden = false;
+    b.innerHTML = "<h2>Balise rallumée</h2><p>" + esc(texte) + '</p><div class="message" role="status">+5 crédits pour ta case.' + (hautFait ? "<br>" + esc(hautFait) : "") + "</div>" +
+      (objet ? '<div class="route-gains-ligne" style="margin-top:8px"><span class="route-apercu" id="apercu-objet"></span><p class="petit" style="margin:0">' + esc(phraseObjet) + "</p></div>" : "") +
+      '<div class="pile"><a class="btn large" href="#">Mon avatar et ma planque</a></div>';
+    if (objet) { var av = JSON.parse(JSON.stringify(MOI)); av.objets.tete = objet; E.creer(document.getElementById("apercu-objet"), av, { taille: 48, cadre: "buste", etat: "tres_content", alt: "" }); }
+    var bb = document.getElementById("barre-bas"); bb.hidden = false;
+    bb.innerHTML = '<div class="route-quoi"><b>Balise rallumée · +5 crédits</b>' + esc(hautFait ? hautFait.replace(/ \(.*\)\.$/, "") : "Rattrapage : la case compte comme faite.") + '</div><button class="btn" id="voir-gains">Voir</button>';
+    document.getElementById("voir-gains").addEventListener("click", function () { b.scrollIntoView(); });
+  }
+
+  // ───────────── embranchements (plusieurs thèmes par jour) : un carrefour par jour, une branche par thème, qui se rejoignent
+  var choixOuvert = false, rattrapeVu = false;
+  function carteFourches() {
+    var ol = document.getElementById("carte"), W = ol.clientWidth, AV = tailleAvatar(W), large = W >= 600;
+    var DAY = 150 + (AV - 56), BAL = 84 + (AV - 56), cx = W / 2, pas = W / 5, y0 = 36;
+    var xs = ORDRE.map(function (t, k) { return pas * (k + 0.5); });
+    var lis = [], svgL = [], fait = [], route = { pris: "", attente: "", detour: "", laisse: "" };
+    var dernier = null; // { x, y, enRoute }
+    for (var j = 1; j <= S.N; j++) {
+      var y = y0 + (j - 1) * DAY, yb = y + BAL, yn = y + DAY, d = date(S.debut, j), auj = j === S.aujourdhui, av = j > S.aujourdhui;
+      var ch = S.sansCompte ? sansCompteChemin(j) : chemin(j), l = S.cases.filter(function (c) { return c.jour === j; });
+      var rate = !S.sansCompte && !av && ch === null && S.aujourdhui >= j + 3;
+      lis.push('<li class="route-carrefour' + (av ? " vide" : "") + '" style="top:' + y + 'px"><span class="route-noeud" style="left:' + cx + 'px"></span>' +
+        '<span class="route-date" aria-hidden="true">' + (auj ? "<b>Aujourd'hui</b>" : rate ? "<b>À rallumer</b>" : "") + "<span>" + esc(jourCourt(d) + " " + court(d)) + "</span></span>" +
+        '<span class="sr">' + esc(long(d)) + (av ? " : à venir." : ch !== null ? " : ton chemin passe par " + THEMES[ORDRE[ch]].titre + "." : auj ? " : choisis ton chemin." : rate ? " : aucun chemin pris ce jour-là ; une branche se rattrape." : ".") + "</span></li>");
+      l.forEach(function (c) {
+        // une branche laissée d'un jour qui a son chemin : ni « à faire » ni « à rallumer », seulement ouverte (un détour possible)
+        var e = etatVu(c), x = xs[c.k], pris = ch === c.k;
+        if (ch !== null && !pris && !c.allumee && e !== "avenir") e = "libre";
+        var haut = "M" + cx + " " + (y + 7) + "C" + cx + " " + (y + BAL * 0.55) + " " + x + " " + (yb - BAL * 0.5) + " " + x + " " + (yb - 22);
+        var bas = j < S.N ? "M" + x + " " + (yb + 22) + "C" + x + " " + (yb + 50) + " " + cx + " " + (yn - 50) + " " + cx + " " + (yn - 7) : "";
+        if (pris && c.allumee) { route.pris += haut + bas; }
+        else if (pris) { route.attente += haut; route.laisse += bas; }
+        else if (c.allumee) route.detour += haut + bas;
+        else route.laisse += haut + bas;
+        var lab = THEMES[c.theme].titre + ", " + long(d) + " : " + (e === "avenir" ? "à venir" : (pris ? "ton chemin" + (c.allumee ? ", balise rallumée" : ", à rallumer") : c.allumee ? "détour, balise rallumée" : (e === "libre" && ch !== null ? "branche laissée, toujours ouverte" : DIT[e]))) + ".";
+        lis.push('<li class="route-branche' + (auj ? " du-jour" : "") + '" style="left:' + x + "px;top:" + yb + 'px"><button class="route-balise ' + e + '" data-case="' + c.numero + '" aria-label="' + esc(lab) + '">' +
+          (e === "avenir" ? "·" : esc(large ? THEMES[c.theme].court : THEMES[c.theme].cle)) + badgeSVG(e) + "</button></li>");
+        if (pris) dernier = { x: x, y: c.allumee ? yb : (y + yb) / 2, enRoute: !c.allumee, j: j, k: c.k };
+      });
+    }
+    var H = y0 + S.N * DAY - 40; ol.style.height = H + "px";
+    svgL.push('<svg class="route-trace" width="' + W + '" height="' + H + '" aria-hidden="true"><path class="laisse" d="' + route.laisse + '"/><path class="detour" d="' + route.detour + '"/>' +
+      '<path class="pris-attente" d="' + route.attente + '"/><path class="pris-neon" d="' + route.pris + '"/><path class="pris" d="' + route.pris + '"/></svg>');
+    ol.innerHTML = svgL.join("") + lis.join("");
+    // l'avatar : sur la balise de son chemin la plus loin ; en route vers elle si elle n'est pas encore rallumée ; sans chemin, au carrefour du jour
+    var pos = dernier || { x: cx, y: y0 + (S.aujourdhui - 1) * DAY + BAL * 0.5, enRoute: true }; // sans chemin : sur le tronc, au milieu des branches du jour
+    geo = { W: W, AV: AV, ici: pos, cx: cx, xs: xs, DAY: DAY, BAL: BAL, y0: y0 };
+    poserAvatar({ x: pos.x, y: pos.y, surBalise: !pos.enRoute }, "repos", AV);
+    if (pos.enRoute) placer(pos.x, pos.y, 0);
+    centrer(pos);
+    if (SCENE === "choix" && !q.get("ferme") && !choixOuvert) { choixOuvert = true; setTimeout(function () { ouvrirCase(caseDe(S.aujourdhui, 2)); }, 200); } // une fois, à l'arrivée
+    if (SCENE === "rattrape" && !rattrapeVu) { rattrapeVu = true; setTimeout(function () { // une fois : le dessin qui suit ne la rejoue pas
+      var c = caseDe(4, 1); c.allumee = true; c.etat = "corrigee"; joursRates = joursRates.filter(function (x) { return x !== 4; });
+      allumees = S.cases.filter(function (x) { return x.allumee; }); joursDiff += 1; // T401 : la ligne de l'élève suit
+      var le = document.querySelector(".route-eleve"); if (le) le.outerHTML = ligneMoi();
+      var garde = geo; carteFourchesRedessiner(); var yb = garde.y0 + 3 * garde.DAY + garde.BAL, x = garde.xs[1];
+      centrer({ y: yb }); // la branche rattrapée, à l'écran ; « Me retrouver » ramène à l'avatar
+      if (!CALME) { var ec = document.createElement("span"); ec.className = "route-eclat"; ec.style.left = x + "px"; ec.style.top = yb + "px"; document.getElementById("carte").appendChild(ec); }
+      gains({ x: x, y: yb }, "Les conditions, en rattrapage : la case compte comme faite, et le chemin du mardi 23 février passe désormais par elle.", "Haut fait : Jamais trop tard (+20 crédits).", null, "");
+    }, q.get("vite") ? 50 : 900); }
+  }
+  function carteFourchesRedessiner() { var box = document.getElementById("defile"), top = box.scrollTop; document.getElementById("carte").innerHTML = ""; carteFourches(); box.scrollTop = top; }
+  // sans compte : rien n'est gardé ; le chemin se déduit des cases réussies dans la session (aucune dans cette scène)
+  function sansCompteChemin() { return null; }
+
+  // ───────────── la vue en liste : le même contenu, en texte
+  function listeHTML() {
+    var h = '<div class="route-liste">';
+    if (S.mode === "alternance") {
+      h += "<ol>" + S.cases.map(function (c) {
+        var e = etatVu(c), d = date(S.debut, c.jour);
+        return '<li class="route-liste-l"><button class="route-balise ' + e + '" data-case="' + c.numero + '" aria-hidden="true" tabindex="-1">' + d.getUTCDate() + badgeSVG(e) + "</button><span>" + esc(long(d)) + " · " +
+          esc(e === "avenir" ? "à venir" : THEMES[c.theme].titre + " : " + (c.jour === S.aujourdhui && e === "ouverte" ? "la case du jour" : DIT[e])) + ' <button class="route-lien" data-case="' + c.numero + '">Ouvrir</button></span></li>';
+      }).join("") + "</ol>";
+    } else {
+      for (var j = 1; j <= S.N; j++) {
+        var d = date(S.debut, j), ch = chemin(j), av = j > S.aujourdhui;
+        h += '<p class="route-liste-jour">' + esc(long(d)) + (av ? " : à venir" : ch !== null ? " : chemin par " + THEMES[ORDRE[ch]].titre.toLowerCase() : j === S.aujourdhui ? " : choisis ton chemin" : " : aucun chemin") + "</p><ul>" +
+          S.cases.filter(function (c) { return c.jour === j; }).map(function (c) {
+            var e = etatVu(c);
+            return '<li class="route-liste-l"><span>' + esc(THEMES[c.theme].titre) + " : " + esc(e === "avenir" ? "à venir" : ch === c.k ? "ton chemin" + (c.allumee ? ", rallumée" : ", à rallumer") : c.allumee ? "détour rallumé" : ch !== null ? "branche laissée, toujours ouverte" : DIT[e]) +
+              (e === "avenir" ? "" : ' <button class="route-lien" data-case="' + c.numero + '">Ouvrir</button>') + "</span></li>";
+          }).join("") + "</ul>";
+      }
+    }
+    return h + "</div>";
+  }
+
+  // ───────────── la fenêtre d'une case
+  function ouvrirCase(c) {
+    var e = etatVu(c), d = date(S.debut, c.jour), h, ch = FOURCHES ? chemin(c.jour) : null, peutChoisir = FOURCHES && !S.sansCompte && !REPLI && e !== "avenir" && (ch === null || (ch !== c.k && !caseDe(c.jour, ch).allumee));
+    if (e === "avenir") h = "<h2>" + esc(long(d)) + "</h2><p>Cette balise s'allume dans " + (c.jour - S.aujourdhui) + " jours : sa case n'est pas encore ouverte.</p>";
+    else {
+      h = "<h2>" + esc(THEMES[c.theme].titre) + '</h2><p class="petit">' + esc(long(d)) + " · Mini-jeu" + (e === "rallumer" ? " · le corrigé est ouvert" : "") + "</p>";
+      if (FOURCHES && ch === null && peutChoisir) h += "<p>Ce sera ton chemin du jour : ton avatar le prend. Tu peux en changer tant que sa balise n'est pas rallumée. Les autres branches restent ouvertes : tu peux toutes les jouer.</p>";
+      else if (FOURCHES && ch === null && REPLI) h += "<p>Ton chemin du jour sera la première branche que tu rallumes. Les autres restent ouvertes.</p>";
+      else if (FOURCHES && ch !== null && ch !== c.k) h += "<p>Ton chemin du jour passe par « " + esc(THEMES[ORDRE[ch]].titre) + " ». Cette branche reste ouverte : un détour, 5 crédits comme les autres.</p>";
+      else if (e === "rallumer") h += "<p>Cette balise attend encore. Rallume-la : c'est un rattrapage, il compte comme case faite.</p>";
+      else if (e === "attente") h += "<p>Cette case attend son tour : fais d'abord les plus anciennes. Tu peux quand même la jouer.</p>";
+      else if (e === "allumee") h += "<p>Balise rallumée au niveau " + ["", "Facile", "Moyen", "Costaud"][c.niveau] + ". Tu peux rejouer un autre niveau, en bonus.</p>";
+      else h += "<p>Choisis ton niveau. Un niveau suffit ; les autres sont des bonus.</p>";
+      h += '<div class="pile">' + (peutChoisir ? '<button class="btn plein large" data-prendre="' + c.numero + '">' + (ch === null ? "Prendre ce chemin" : "Prendre plutôt ce chemin") + "</button>" : "") +
+        ["Facile", "Moyen", "Costaud"].map(function (nv, i) { return '<button class="niveau"><span><b>' + nv + "</b><small>" + (4 + i * 2) + " questions, environ " + (4 + i * 3) + " min</small></span></button>"; }).join("") + "</div>";
+    }
+    var v = document.createElement("div"); v.className = "voile";
+    v.innerHTML = '<div class="feuille" role="dialog" aria-modal="true" aria-label="' + esc("Case du " + long(d)) + '">' + h + '<div class="pile"><button class="btn large" data-fermer>Fermer</button></div></div>';
+    document.body.appendChild(v); var f = v.querySelector("button"); if (f) f.focus();
+  }
+  // « Prendre ce chemin » : le chemin est gardé (donnée nouvelle, en base) ; l'avatar quitte sa balise et s'engage sur la branche
+  function prendre(c) {
+    fermer();
+    var g = geo, depart = g.ici;
+    S.cheminsGardes[c.jour] = c.k; duJour = S.cases.filter(function (x) { return x.jour === S.aujourdhui && !x.allumee; });
+    var y = g.y0 + (c.jour - 1) * g.DAY, yb = y + g.BAL, x = g.xs[c.k], cible = { x: x, y: (y + yb) / 2 };
+    var d = "M" + depart.x + " " + depart.y + "C" + depart.x + " " + (depart.y + 50) + " " + g.cx + " " + (y - 50) + " " + g.cx + " " + y +
+      "C" + g.cx + " " + (y + g.BAL * 0.3) + " " + x + " " + (cible.y - 20) + " " + x + " " + cible.y;
+    marcher(d, function () {
+      var box = document.getElementById("defile"), top = box.scrollTop;
+      rendre(); document.getElementById("defile").scrollTop = top;
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var p = ev.target.closest("[data-prendre]");
+    if (p) { var cp = S.cases.filter(function (x) { return x.numero === +p.getAttribute("data-prendre"); })[0]; return prendre(cp); }
+    var b = ev.target.closest("[data-case]"); if (!b) { if (ev.target.classList.contains("voile") || ev.target.closest("[data-fermer]")) fermer(); return; }
+    var c = S.cases.filter(function (x) { return x.numero === +b.getAttribute("data-case"); })[0]; if (c) ouvrirCase(c);
+  });
+  function fermer() { var v = document.querySelector(".voile"); if (v) v.remove(); }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+
+  // ───────────── contrôle des contrastes (maquette : ?audit=1), sur le rendu réel
+  function lum(c) { var m = c.match(/[\d.]+/g).map(Number); var f = function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function fondDe(el) { while (el) { var c = getComputedStyle(el).backgroundColor; if (c && !/rgba\(.*,\s*0\)$/.test(c) && c !== "transparent") return c; el = el.parentElement; } return getComputedStyle(document.body).backgroundColor; }
+  window.auditer = function () {
+    var res = [], vus = {};
+    document.querySelectorAll(".page *, .route-barre *").forEach(function (el) {
+      var t = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!t || el.closest(".sr") || !el.getClientRects().length) return;
+      var s = getComputedStyle(el), px = parseFloat(s.fontSize), r = ratio(s.color, fondDe(el)), seuil = px < 15 ? 4.5 : 7, cle = el.className + "|" + px + "|" + s.color;
+      if (vus[cle]) return; vus[cle] = 1;
+      res.push({ quoi: (el.tagName + "." + el.className).slice(0, 40), texte: el.textContent.trim().slice(0, 24), px: px, ratio: +r.toFixed(2), seuil: seuil, ok: r >= seuil });
+    });
+    // les traits utiles : la route à venir, les branches laissées, les balises à venir (≥ 3:1 sur le panneau)
+    var pan = fondDe(document.querySelector(".route-defile"));
+    [".route-trace .reste", ".route-trace .laisse", ".route-trace .detour", ".route-trace .pris", ".avenir .route-balise, .route-balise.avenir", ".route-balise.ouverte, .ouverte .route-balise"].forEach(function (sel) {
+      var el = document.querySelector(sel); if (!el) return;
+      var s = getComputedStyle(el), c = el.tagName === "path" ? s.stroke : s.borderTopColor, r = ratio(c, pan);
+      res.push({ quoi: "trait " + sel, texte: "", px: 0, ratio: +r.toFixed(2), seuil: 3, ok: r >= 3 });
+    });
+    return res;
+  };
+
+  rendre();
+  var largeur = window.innerWidth, tl = null;
+  window.addEventListener("resize", function () { clearTimeout(tl); tl = setTimeout(function () { if (window.innerWidth !== largeur) { largeur = window.innerWidth; rendre(); } }, 200); });
+  window.CARTE_PRETE = true;
+})();
+</script>
+</body>
+</html>
