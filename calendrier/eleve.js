@@ -780,7 +780,7 @@
     var auj = m.aujourdhui, c = m.duJour, fourches = m.mode === "chaque_theme", d = m.jours.filter(function (x) { return x.jour === auj; })[0], quoi, bouton = "";
     if (m.fini) {
       var r0 = m.sansCompte ? null : m.cases.filter(function (x) { return !x.allumee; })[0];
-      quoi = "<b>Les vacances sont finies</b>" + (m.sansCompte ? "Toutes les cases restent ouvertes." : esc(m.allumees + " balise" + (m.allumees > 1 ? "s rallumées" : " rallumée") + " sur " + m.cases.length));
+      quoi = "<b>Vacances finies</b>" + (m.sansCompte ? "Toutes les cases restent ouvertes." : esc(m.allumees + " balise" + (m.allumees > 1 ? "s rallumées" : " rallumée") + " sur " + m.cases.length));
       if (r0) bouton = '<button class="btn" data-act="case" data-n="' + r0.numero + '">Rallumer</button>';
     } else if (!c.length) return "";
     else if (!fourches) {
