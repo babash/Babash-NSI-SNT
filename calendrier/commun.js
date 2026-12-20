@@ -85,12 +85,32 @@
     }
     return out + CV.esc(texte.slice(i));
   }
+  // T425 : dans un long mot sans espace (15 caractères au moins : « print(a.gauche.valeur) »), une possibilité de
+  // coupure (<wbr>) après chaque « . », « , » et « ( » qui n'est pas le dernier caractère du mot : une ligne trop
+  // longue pour l'écran s'y coupe, au lieu de couper un nom (« vale↳ur »). Jamais dans une chaîne, un commentaire ou
+  // un nombre (3.5). Sans effet sur une ligne qui tient. Mesuré à 320 px sur les 9 banques publiées et le pilote
+  // « Arbres » (22 578 lignes rendues, jeu et corrigé) : en Python et en SQL, 57 coupures dans un nom avant, 11 après ;
+  // aucune ligne qui tenait ne se replie ; une seule ligne prend une rangée de plus (corrigé de nsi2-structures-donnees-030).
+  CV.MOT_COUPABLE = 15;
+  function coupures(texte) {
+    var ici = {}, re = /\S+/g, m;
+    while ((m = re.exec(texte))) {
+      if (m[0].length < CV.MOT_COUPABLE) continue;
+      for (var k = 0; k < m[0].length - 1; k++) if (".,(".indexOf(m[0].charAt(k)) >= 0) ici[m.index + k] = true;
+    }
+    return ici;
+  }
   CV.colorer = function (texte, langage) {
     if ((langage || CV.langage) === "aucun") return colorerHtml(texte);
     var sql = (langage || CV.langage) === "sql";
     var re = /("[^"]*"|'[^']*')|(#.*$|--.*$)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, out = "", i = 0, m;
+    var ici = coupures(texte), brut = function (a, b) {
+      var t = "";
+      for (var k = a; k < b; k++) t += CV.esc(texte.charAt(k)) + (ici[k] ? "<wbr>" : "");
+      return t;
+    };
     while ((m = re.exec(texte))) {
-      out += CV.esc(texte.slice(i, m.index));
+      out += brut(i, m.index);
       // une chaîne courte ne se coupe jamais en fin de ligne (une date '2026-02-01' reste entière)
       if (m[1]) out += '<span class="str' + (m[1].length <= 14 ? " entier" : "") + '">' + CV.esc(m[1]) + "</span>";
       else if (m[2] && (sql ? m[2][0] === "-" : m[2][0] === "#")) out += '<span class="com">' + CV.esc(m[2]) + "</span>";
@@ -102,7 +122,7 @@
       else out += CV.esc(m[4]);
       i = re.lastIndex;
     }
-    return out + CV.esc(texte.slice(i));
+    return out + brut(i, texte.length);
   };
   // une ligne de code, avec un guide par niveau d'indentation (4 espaces) : une bande grise et un filet
   // de tracé différent par niveau (plein, tirets, points, fin), comme dans les TD (règle 20).

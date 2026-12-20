@@ -233,7 +233,11 @@ input[type="text"], input[type="date"] { width: 100%; min-width: 0; max-width: 1
 /* une ligne à trous : chaque ligne (et chaque ligne de suite) a la hauteur d'un trou, pour que les flèches restent en face */
 .lc.a-trou { --lh: 40px; }
 .code .ligne.a-trou .num { line-height: 40px; }
+/* T425 (M10 de la Critique T424) : dans une ligne à trous, le trou choisi garde son ombre sous lui seulement (2 px,
+   dans l'interligne de 40 px) : décalée vers la droite, elle mordait sur le caractère suivant (« Noeud(15, [?]) » : la
+   parenthèse). Une marge de 2 px à droite aurait fait passer à la ligne la fin de 7 lignes publiées (mesuré à 320 px). */
 .lc.a-trou .trou { vertical-align: middle; margin: 0; min-height: 36px; line-height: 1.2; }
+.lc.a-trou .trou.sel { box-shadow: 0 2px 0 var(--td-neon-2); }
 .memo-carte .lc, .paires .lc, .carte-texte .lc { --lh: 1.35em; }
 /* un petit écran : le code un peu plus petit (14 px), la colonne des numéros plus étroite */
 @media (max-width: 420px) {

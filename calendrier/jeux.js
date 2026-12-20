@@ -377,7 +377,10 @@
       if (q.base === "16" || q.base === "rvb") return (q.base === "rvb" ? "#" : "") + ("00000000" + v.toString(16).toUpperCase()).slice(-Math.ceil(q.reponse.length / 4)) + " en hexadécimal";
       return v + " en décimal";
     }
-    function juste(msg) { G.fini = true; G.essais++; G.msg = "Juste. " + esc(msg || ""); G.cls = "ok"; aMontrer = 2; dessiner(); sauver(); }
+    // T425 : un texte qui commence déjà par « Juste » (« Juste : 11 = 2 + 1 = 3. ») ne le redit pas après « Juste. » ;
+    // \s compte aussi l'espace insécable et l'espace fine insécable de la typographie française (« Juste : … »)
+    function sansJuste(t) { return String(t == null ? "" : t).replace(/^Juste\b[\s.:!,]*/, ""); }
+    function juste(msg) { G.fini = true; G.essais++; G.msg = "Juste. " + esc(sansJuste(msg)); G.cls = "ok"; aMontrer = 2; dessiner(); sauver(); }
     function rate(msg) {
       G.essais++; G.ratees++; G.s.rates = rates() + 1;
       var q = it();
@@ -424,7 +427,7 @@
       }
       if (a === "opt") {
         var k = +el.getAttribute("data-k");
-        if (k === q.bonne) return juste(String(q.retours[k]).replace(/^Juste[ .:]*/, ""));
+        if (k === q.bonne) return juste(q.retours[k]);
         s.desactives[k] = true; return rate(esc(q.retours[k]) + " Essaie encore.");
       }
       if (a === "ag") { s.g = +el.getAttribute("data-i"); G.msg = ""; return dessiner(); }
@@ -441,7 +444,8 @@
       if (a === "ligne") {
         var l = +el.getAttribute("data-i");
         if (l === q.ligne) { s.phase = 2; s.fausse = null; G.essais++; G.msg = "Oui, l'erreur est à la ligne " + (decDe(q) + l + 1) + ". Comment la corriger ?"; G.cls = "ok"; aMontrer = 1; dessiner(); return sauver(); }
-        s.fausse = l; return rate("La ligne " + (decDe(q) + l + 1) + " est correcte. Relis le but : " + esc(q.but));
+        // T425 : le but est écrit juste au-dessus du programme (« But : … ») ; le retour y renvoie sans le recopier
+        s.fausse = l; return rate("La ligne " + (decDe(q) + l + 1) + " est correcte. Relis le but.");
       }
       if (a === "corr") {
         var c = +el.getAttribute("data-k");
@@ -475,7 +479,7 @@
       }
       if (a === "pourquoi") {
         var kp = +el.getAttribute("data-k");
-        if (kp === q.pourquoi.bonne) return juste(String(q.pourquoi.retours[kp]).replace(/^Juste[ .:]*/, "") + " " + (q.explication || ""));
+        if (kp === q.pourquoi.bonne) return juste(sansJuste(q.pourquoi.retours[kp]) + " " + (q.explication || ""));
         s.pdes = s.pdes || {}; s.pdes[kp] = true; return rate(esc(q.pourquoi.retours[kp]) + " Essaie encore.");
       }
       if (a === "memo") {

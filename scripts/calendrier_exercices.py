@@ -703,7 +703,7 @@ def places(cid, exercices, rp):
             for it in niv.get("items", []):
                 t = ex.get("type")
                 if t == "erreur" and it.get("lignes"):
-                    lignes_fautives.append("dernière" if it.get("ligne") == len(it["lignes"]) - 1 else "première" if it.get("ligne") == 0 else "milieu")
+                    lignes_fautives.append("la dernière" if it.get("ligne") == len(it["lignes"]) - 1 else "la première" if it.get("ligne") == 0 else "au milieu du programme")
                 if t in ("sortie", "erreur") and "bonne" in it:
                     bonnes[t].append(it["bonne"])
                 if t == "intrus":
@@ -711,7 +711,7 @@ def places(cid, exercices, rp):
                 if t == "completer":
                     bonnes[t].extend(tr.get("bonne") for tr in it.get("trous", []))
     if len(lignes_fautives) >= 6 and len(set(lignes_fautives)) == 1:
-        rp.avert(cid, f"dans toutes les « erreur », la ligne fausse est la {lignes_fautives[0]} : varier sa place")
+        rp.avert(cid, f"dans toutes les « erreur », la ligne fausse est {lignes_fautives[0]} : varier sa place")
     for t, l in bonnes.items():
         if len(l) >= 6 and len(set(l)) == 1:
             rp.avert(cid, f"dans les « {t} », la bonne proposition est toujours la n° {l[0] + 1} du fichier (la page les mélange, mais le corrigé imprimé les montre dans l'ordre)")

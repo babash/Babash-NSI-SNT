@@ -277,6 +277,16 @@ class Preambule(unittest.TestCase):
         self.assertTrue(any("n'est pas une valeur du compteur" in x for x in e))
         self.assertTrue(any("s'écrit comme la bonne réponse" in x for x in e))
 
+    def test_ligne_fausse_toujours_au_milieu(self):
+        d = banque_preambule(["erreur"])
+        ex = d["exercices"][0]
+        q = ex["niveaux"][0]["items"][0]
+        q["lignes"] = ["a = Noeud(2, None, Noeud(9))", "print(a.gauche.valeur)", "print('fin')"]
+        q["affiche"] = "9\nfin"
+        for niv in ex["niveaux"]:
+            niv["items"] = [copy.deepcopy(q), copy.deepcopy(q)]
+        self.assertTrue(any("la ligne fausse est au milieu du programme" in x for x in avertissements(d)))
+
     def test_retour_qui_donne_la_reponse(self):
         d = banque_preambule(["combien"])
         d["exercices"][0]["niveaux"][0]["items"][0]["retour"] = "Il y en a 4."
