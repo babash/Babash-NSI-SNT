@@ -112,6 +112,10 @@
       ecoule: 0, aides: 0, fini: false, repasse: false, s: null, msg: "", cls: ""
     };
     var depuis = Date.now();
+    // T425 (H1) : l'écran du jeu, redessiné à chaque geste, et à côté, dans le même conteneur, une zone d'annonce pour
+    // le lecteur d'écran, qui ne se redessine pas (un retour y est annoncé à coup sûr, même identique au précédent)
+    racine.innerHTML = '<div class="jeu-ecran"></div><div class="sr" role="status" aria-live="polite" aria-atomic="true"></div>';
+    var ecran = racine.firstChild, zoneAnnonce = racine.lastChild;
     if (!G.s) nouvelleQuestion(); else dessiner();
 
     function sauver() { G.ecoule += Date.now() - depuis; depuis = Date.now(); if (o.surSauver) o.surSauver(JSON.parse(JSON.stringify(G))); }
@@ -143,12 +147,14 @@
       var q = it(), total = items.length, pts = "";
       for (var i = 0; i < total; i++) pts += '<i class="' + (i < G.faits ? "fait" : i === G.faits ? "cour" : "") + '"></i>';
       var aides = q.aides || [];
-      racine.innerHTML = '<div class="jeu-haut"><button class="btn" data-j="quitter">&#8592; Calendrier</button><span class="ou">' + esc(o.titreCase || "") + " · " + CV.etoiles(o.niveau, 3) + "</span></div>" +
+      ecran.innerHTML = '<div class="jeu-haut"><button class="btn" data-j="quitter">&#8592; Calendrier</button><span class="ou">' + esc(o.titreCase || "") + " · " + CV.etoiles(o.niveau, 3) + "</span></div>" +
         '<h1 tabindex="-1">' + esc(ex.titre) + '</h1><p class="objectif">Objectif : ' + esc(ex.objectif) + "</p>" +
         '<div class="points" role="img" aria-label="Question ' + Math.min(G.faits + 1, total) + " sur " + total + '">' + pts + "</div>" +
         CV.tablesSql(o.tables) + (q.arbre ? CV.arbre(q.arbre) : "") +
         '<div id="zone">' + zone(q) + "</div>" +
-        '<div class="message retour-jeu ' + (G.cls || "") + '" role="status" aria-live="polite">' + (G.msg || "") + "</div>" +
+        // T425 (H1) : le retour d'une carte mal rangée s'écrit dans la carte (zonePaniers), pas ici ; l'annonce au lecteur
+        // d'écran passe par une zone qui ne se redessine pas (annoncer), d'où l'absence de role ici
+        '<div class="message retour-jeu ' + (G.cls || "") + '">' + (dansLaCarte() ? "" : G.msg || "") + "</div>" +
         aides.slice(0, G.aides).map(function (a) { return '<div class="aide">Coup de pouce : ' + esc(a) + "</div>"; }).join("") +
         '<div class="actions">' + (aides.length && !G.fini && (G.aides || rates() >= CV.ECHELLE.indice) ? '<button class="btn" data-j="aide"' + (G.aides >= aides.length ? " disabled" : "") + ">Coup de pouce (" + G.aides + "/" + aides.length + ")</button>" : "") +
         (devoilable() ? '<button class="btn" data-j="devoiler">Voir la réponse</button>' : "") +
@@ -173,7 +179,7 @@
       G.fini = true; G.coups++;
       G.msg = "Voici la réponse" + (type === "sortie" ? " : " + esc(q.reponse) : "") + ". " + esc(q.explication || "") +
         (revient ? " Cette question reviendra à la fin : tu la referas seul·e." : "");
-      G.cls = "info"; dessiner(); sauver();
+      G.cls = "info"; aMontrer = 2; dessiner(); sauver();
     }
     function bouton(q) {
       if (G.fini) return '<button class="btn plein" data-j="suivant">' + (G.file.length > 1 ? "Question suivante" : "Terminer") + "</button>";
@@ -312,7 +318,7 @@
           var c = q.cartes[i];
           return '<div class="carte-jeu' + (s.faux === i ? " ko" : "") + '"><div class="carte-texte">' + texteOuCode(c.texte, q.code_cartes) + '</div><div class="vers">' +
             [0, 1].map(function (p) { return '<button class="btn" data-j="panier" data-i="' + i + '" data-p="' + p + '" aria-label="' + esc("Ranger « " + c.texte + " » dans " + q.paniers[p]) + '">' + esc(q.paniers[p]) + "</button>"; }).join("") +
-            "</div></div>";
+            "</div>" + (s.faux === i && dansLaCarte() ? '<div class="message retour-jeu ko retour-carte">' + G.msg + "</div>" : "") + "</div>";
         }).join("") + "</div>" : "") +
         '<div class="paniers">' + panier(0) + panier(1) + "</div>";
     }
@@ -371,16 +377,16 @@
       if (q.base === "16" || q.base === "rvb") return (q.base === "rvb" ? "#" : "") + ("00000000" + v.toString(16).toUpperCase()).slice(-Math.ceil(q.reponse.length / 4)) + " en hexadécimal";
       return v + " en décimal";
     }
-    function juste(msg) { G.fini = true; G.essais++; G.msg = "Juste. " + esc(msg || ""); G.cls = "ok"; dessiner(); sauver(); }
+    function juste(msg) { G.fini = true; G.essais++; G.msg = "Juste. " + esc(msg || ""); G.cls = "ok"; aMontrer = 2; dessiner(); sauver(); }
     function rate(msg) {
       G.essais++; G.ratees++; G.s.rates = rates() + 1;
       var q = it();
       if (G.s.rates === CV.ECHELLE.indice && (q.aides || []).length && !G.aides) msg += " Un coup de pouce est disponible.";
       if (G.s.rates === CV.ECHELLE.reponse && devoilable()) msg += " Si tu bloques, tu peux voir la réponse : elle reviendra à la fin.";
-      G.msg = msg; G.cls = "ko"; dessiner(); sauver();
+      G.msg = msg; G.cls = "ko"; aMontrer = 2; dessiner(); sauver();
       var z = racine.querySelector("#zone"); if (z) z.classList.add("secoue");
     }
-    function info(msg) { G.msg = msg; G.cls = "info"; dessiner(); }
+    function info(msg) { G.msg = msg; G.cls = "info"; aMontrer = 2; dessiner(); }
     // T408 : le retour d'une réponse fausse à « combien » ou à la sortie à taper. D'abord celui que la question
     // prévoit pour cette réponse précise (« retours_par_reponse », clés comparées comme la réponse) ; pour la sortie,
     // sinon, un « Presque : … » écrit seul (CV.presque) ; puis celui de la question (« retour ») ; sinon une phrase
@@ -401,7 +407,7 @@
     function action(a, el) {
       var q = it(), s = G.s;
       if (a === "quitter") { sauver(); return o.surQuitter && o.surQuitter(); }
-      if (a === "aide") { G.aides++; G.coups++; dessiner(); return sauver(); }
+      if (a === "aide") { G.aides++; G.coups++; aMontrer = 3; dessiner(); return sauver(); }
       if (a === "suivant") {
         G.file.shift();
         if (!G.repasse) G.faits++;
@@ -414,7 +420,7 @@
       if (a === "vf") {
         if ((el.getAttribute("data-v") === "1") === q.reponse) return juste(q.explication);
         G.file.push(G.file[0]); G.fini = true; G.essais++; G.ratees++; G.repasse = true;
-        G.msg = "Pas tout à fait. " + esc(q.explication) + " Cette question reviendra à la fin."; G.cls = "ko"; dessiner(); return sauver();
+        G.msg = "Pas tout à fait. " + esc(q.explication) + " Cette question reviendra à la fin."; G.cls = "ko"; aMontrer = 2; dessiner(); return sauver();
       }
       if (a === "opt") {
         var k = +el.getAttribute("data-k");
@@ -428,13 +434,13 @@
         if (d === s.g) {
           s.trouves[d] = true; s.g = null;
           if (Object.keys(s.trouves).length === q.paires.length) return juste(q.explication);
-          G.essais++; G.msg = "Bien vu."; G.cls = "ok"; dessiner(); return sauver();
+          G.essais++; G.msg = "Bien vu."; G.cls = "ok"; aMontrer = 1; dessiner(); return sauver();
         }
         s.g = null; return rate("Ces deux-là ne vont pas ensemble. Essaie encore.");
       }
       if (a === "ligne") {
         var l = +el.getAttribute("data-i");
-        if (l === q.ligne) { s.phase = 2; s.fausse = null; G.essais++; G.msg = "Oui, l'erreur est à la ligne " + (decDe(q) + l + 1) + ". Comment la corriger ?"; G.cls = "ok"; dessiner(); return sauver(); }
+        if (l === q.ligne) { s.phase = 2; s.fausse = null; G.essais++; G.msg = "Oui, l'erreur est à la ligne " + (decDe(q) + l + 1) + ". Comment la corriger ?"; G.cls = "ok"; aMontrer = 1; dessiner(); return sauver(); }
         s.fausse = l; return rate("La ligne " + (decDe(q) + l + 1) + " est correcte. Relis le but : " + esc(q.but));
       }
       if (a === "corr") {
@@ -460,11 +466,11 @@
         if (pc !== carte.panier) { s.faux = ic; return rate(esc(carte.retour || ("« " + carte.texte + " » ne va pas dans « " + q.paniers[pc] + " ». Relis la consigne.")) + " Essaie l'autre panier."); }
         s.places[ic] = pc; s.faux = null; G.essais++;
         if (Object.keys(s.places).length === q.cartes.length) return juste(q.explication);
-        G.msg = "Bien rangé : « " + esc(carte.texte) + " » va dans « " + esc(q.paniers[pc]) + " »."; G.cls = "ok"; dessiner(); focusPremier("[data-j=panier]"); return sauver();
+        G.msg = "Bien rangé : « " + esc(carte.texte) + " » va dans « " + esc(q.paniers[pc]) + " »."; G.cls = "ok"; aMontrer = 1; dessiner(); focusPremier("[data-j=panier]"); return sauver();
       }
       if (a === "intrus") {
         var ki = +el.getAttribute("data-k");
-        if (ki === q.intrus) { s.phase = 2; G.essais++; G.msg = "Oui, c'est l'intrus. Maintenant, dis pourquoi."; G.cls = "ok"; dessiner(); focusPremier("[data-j=pourquoi]"); return sauver(); }
+        if (ki === q.intrus) { s.phase = 2; G.essais++; G.msg = "Oui, c'est l'intrus. Maintenant, dis pourquoi."; G.cls = "ok"; aMontrer = 1; dessiner(); focusPremier("[data-j=pourquoi]"); return sauver(); }
         s.desactives[ki] = true; return rate(esc((q.retours && q.retours[ki]) || "Celui-ci va avec les autres. Cherche ce qu'ils ont en commun.") + " Essaie encore.");
       }
       if (a === "pourquoi") {
@@ -485,7 +491,7 @@
             G.msg = "Paire trouvée : « " + esc(q.paires[c1[0]][0]) + " » et « " + esc(q.paires[c1[0]][1]) + " »."; G.cls = "ok";
           } else { G.msg = "Ce n'est pas une paire : « " + esc(q.paires[c1[0]][c1[1]]) + " » et « " + esc(q.paires[c2[0]][c2[1]]) + " ». Retiens-les, puis touche une autre carte."; G.cls = "info"; }
         } else { G.msg = "Carte " + (km + 1) + " : « " + esc(q.paires[s.cartes[km][0]][s.cartes[km][1]]) + " »."; G.cls = "info"; }
-        dessiner(); focusPremier(".memo-carte:not([disabled])"); return sauver();
+        aMontrer = 1; dessiner(); focusPremier(".memo-carte:not([disabled])"); return sauver();
       }
       if (a === "signe") {
         lireTrace();
@@ -551,6 +557,38 @@
       o.surFin(r);
     }
     function focusPremier(sel) { var x = racine.querySelector(sel); if (x) x.focus({ preventScroll: true }); }
+    // T425 (H1) : un retour que l'élève doit lire n'est jamais laissé sous l'écran (mesuré à 320 × 568 par la Critique
+    // T422 : 13 retours sur 76 entièrement dessous). Aux paniers, le retour d'une carte mal rangée s'écrit dans la carte,
+    // sous les deux boutons qu'on vient de toucher. Ailleurs, après un geste qui écrit un retour (réponse fausse, juste,
+    // « Voir la réponse », un message de « Vérifier ») ou un coup de pouce, la page défile juste assez pour le montrer
+    // en entier (doucement, sauf si l'appareil demande moins de mouvement), sans toucher au focus, qui reste sur la
+    // commande touchée pour réessayer au clavier. Les retours d'étape (« Bien vu. », « Bien rangé », une carte du mémo,
+    // « Oui, c'est l'intrus ») ne font pas défiler : la suite du jeu est au-dessus. Tout retour est annoncé au lecteur
+    // d'écran par la zone d'annonce, qui ne se redessine pas, une fois par geste, même s'il est identique au précédent.
+    // aMontrer : 0 rien, 1 annoncer, 2 annoncer et montrer le retour, 3 montrer le dernier coup de pouce.
+    var aMontrer = 0;
+    function dansLaCarte() { return type === "paniers" && G.cls === "ko" && G.s && G.s.faux != null && !G.fini; }
+    var minuterieAnnonce = null;
+    function annoncer(texte) {
+      // vidée, puis remplie un instant après : un retour identique au précédent est redit ; une annonce pas encore faite
+      // est remplacée par la nouvelle (deux gestes rapides : seul le dernier retour est dit)
+      clearTimeout(minuterieAnnonce);
+      zoneAnnonce.textContent = "";
+      minuterieAnnonce = setTimeout(function () { zoneAnnonce.textContent = texte; }, 60);
+    }
+    function montrer() {
+      var m = aMontrer; aMontrer = 0;
+      if (!m || !racine.isConnected) return;
+      var aides = racine.querySelectorAll(".aide");
+      var cible = m === 3 ? aides[aides.length - 1] : racine.querySelector(".retour-carte") || racine.querySelector(".retour-jeu");
+      if (!cible || !cible.textContent) return;
+      if (m !== 3) annoncer((G.cls === "ko" ? "À revoir : " : "") + cible.textContent);
+      if (m === 1 || !cible.getBoundingClientRect) return;
+      var r = cible.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+      if (r.top >= 0 && r.bottom <= h) return;
+      var doux = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      cible.scrollIntoView({ block: "nearest", behavior: doux ? "smooth" : "auto" });
+    }
     // les cases d'un tableau de trace : gardées à chaque frappe (reprise de la partie)
     function lireTrace() { Array.prototype.forEach.call(racine.querySelectorAll("input.cellule"), function (i) { G.s.vals[i.getAttribute("data-cle")] = i.value; }); }
     function saisie(ev) { if (type === "trace" && ev.target.classList.contains("cellule")) { lireTrace(); if (G.s.faux) delete G.s.faux[ev.target.getAttribute("data-cle")]; ev.target.classList.remove("ko"); ev.target.removeAttribute("aria-invalid"); sauver(); } }
@@ -568,12 +606,12 @@
     function clic(ev) {
       var el = ev.target.closest("[data-j]"); if (!el || !racine.contains(el)) return;
       var a = el.getAttribute("data-j"); action(a, el);
-      if (a !== "quitter" && racine.isConnected && !G.termine) refocus(el);
+      if (a !== "quitter" && racine.isConnected && !G.termine) { refocus(el); montrer(); }
     }
     function touche(ev) {
       if (ev.key === "Enter" && (ev.target.id === "rep" || ev.target.classList.contains("cellule"))) {
         ev.preventDefault(); var cle = ev.target.getAttribute("data-cle"); action("verifier");
-        if (!G.termine) { var x = cle ? racine.querySelector('input.cellule[data-cle="' + cle + '"]:not([disabled])') : racine.querySelector("#rep:not([disabled])"); if (x) x.focus(); else refocus(ev.target); }
+        if (!G.termine) { var x = cle ? racine.querySelector('input.cellule[data-cle="' + cle + '"]:not([disabled])') : racine.querySelector("#rep:not([disabled])"); if (x) x.focus(); else refocus(ev.target); montrer(); }
       }
       if (type === "combien" && ev.target.id === "valeur" && !G.fini && /^(ArrowUp|ArrowDown|ArrowRight|ArrowLeft|PageUp|PageDown)$/.test(ev.key)) {
         ev.preventDefault();
