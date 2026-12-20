@@ -66,8 +66,8 @@
    la grille), « Voir ma route » y revient, sans rien redemander à la base. Le calcul est dans calendrier/carte.js
    (fonctions pures). Tout se déduit de ce que la base rend déjà (cv_calendrier, ou cv_calendrier_sans_compte) : rien de
    nouveau en base, rien de gardé sur l'appareil (la vue choisie et la place de l'avatar restent en mémoire, le temps
-   que la page est ouverte). L'avatar : celui de la planque (entrée par la planque, avec le réglage ; lu par
-   commun_reprise, comme avant) ; sinon l'Esprit en capuche et le margouillat, le compagnon de départ de tout le
+   que la page est ouverte). L'avatar : celui de la planque (avec le réglage, entrée par la planque ou code relié, dont
+   la planque est alors ouverte ici, I1 ; lu par commun_reprise, comme la vignette d'avant) ; sinon l'Esprit en capuche et le margouillat, le compagnon de départ de tout le
    monde, qui ne sont l'avatar de personne. Avec plusieurs thèmes par jour, le chemin d'un jour est sa première
    branche réussie (le fait_le que la base rend déjà).
    Essais : scripts/tests/test_calendrier_invariants.py (toutes les combinaisons), test_calendrier_portier.js (les
@@ -724,7 +724,7 @@
         (horsLigne ? '<div class="message info" role="status">Pas de réseau : voici ton calendrier tel qu\'il était quand cette page l\'a chargé.</div>' : "") +
         ligneEleve(m) + messageAttente();
     var recit = !m.fini && m.allumees === 0 ? '<p class="route-recit">Les balises de la Flottille se sont éteintes pour les vacances. Chaque case réussie en rallume une sur ta route.' +
-      (credits ? " Chaque case validée rapporte aussi 5 crédits à ton avatar, une fois par case ; chaque haut fait en rapporte aussi." : "") + "</p>" : "";
+      (credits ? " Avec ta planque, chaque case validée rapporte 5 crédits à ton avatar, une fois par case, et chaque haut fait en rapporte aussi." : "") + "</p>" : "";
     var html = tete + recit + '<div class="route-mise"><div><section class="route-boite" aria-labelledby="t-carte"><div class="route-tete"><h2 id="t-carte">Ta route</h2>' +
       '<button class="route-lien" data-act="retrouver">Me retrouver</button><button class="route-lien" data-act="vue-cases">Voir les cases</button></div>' +
       '<div class="route-defile" id="defile"><ol class="route-carte" id="carte"></ol></div></section></div>' +
@@ -809,7 +809,7 @@
     var poignee = null, raf = 0, minuteurs = [], g = null, largeur = -1, posee = null;
     var calme = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var m = modeleCarte(), cle = (s0 ? s0.proprio : "sans-compte") + "|" + (sansCompte ? sansCompte.calendrier.id || "" : c0);
-    var avant = routeVue && routeVue.cle === cle ? routeVue : null, perso = !!(BRANCHE && s0 && s0.planque && !sansCompte);
+    var avant = routeVue && routeVue.cle === cle ? routeVue : null, perso = !!(BRANCHE && s0 && (s0.planque || s0.relie) && !sansCompte); // relié : la même planque, ouverte ici (I1)
     function encore() { return session === s0 && calId === c0 && etatCal === e0 && vue === v0 && actif === moi; }
     function arreter() {
       cancelAnimationFrame(raf); minuteurs.forEach(clearTimeout); minuteurs = [];

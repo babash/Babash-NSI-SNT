@@ -34,10 +34,14 @@ def preparer_base(etape):
     jours = 35 if "0004" in etape else 30
     p = T.anon("cv_prof_creer_espace", p_nom="Mme Essai")
     jour = T.sql("select vacances.jour();")
-    r = T.sql(f"set role anon; select public.cv_prof_creer_calendrier('{p['code_affiche']}', 'Essai carte', ('{jour}'::date - 4), ('{jour}'::date + {jours - 5}), "
+    r = T.sql(f"set role anon; select public.cv_prof_creer_calendrier('{p['code_affiche']}', 'Essai carte', '{jour}', ('{jour}'::date + {jours - 1}), "
               "'{py-boucles,binaire,py-conditions}', 'alternance', 'jauge')::text;")
     rep = json.loads(r.splitlines()[-1])
     assert rep.get("ok"), rep
+    # la base locale seulement : le calendrier avancé de 4 jours (il a commencé il y a 4 jours ; la cinquième case est
+    # celle du jour), ce que la page de l'enseignant·e ne permet pas (« aujourd'hui au plus tôt »)
+    T.sql("update vacances.cases set jour = jour - 4 where calendrier_id = (select id from vacances.calendriers where nom = 'Essai carte');"
+          "update vacances.calendriers set debut = debut - 4, fin = fin - 4 where nom = 'Essai carte';")
     code_cal = T.sql("select code from vacances.calendriers where nom = 'Essai carte';")
     return code_cal, jours
 

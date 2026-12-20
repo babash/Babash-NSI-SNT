@@ -16,6 +16,9 @@ Partie A, sur une base SIMULÉE (scripts/tests/calendrier_simule.py : ni base r�
   balise a un nom (jour, thème, état en mots) ; la vue « Voir les cases » est celle d'avant, et revient ;
 - A5. la capacité : pour dessiner la carte, la page ne demande rien de plus à la base que la page d'avant (les mêmes
   appels, dans le même ordre) ;
+- A6. les autres écrans (l'accueil du lien, « J'ai déjà un code », « Je suis nouveau ou nouvelle », la fenêtre d'une
+  case ouverte depuis la grille, « Mon compte ») sont ceux de la page d'avant (6b78d2c), au caractère près, avec et
+  sans le réglage ;
 - partout : aucune erreur JavaScript, aucune demande vers un autre hôte que le serveur local.
 Partie B (--psql), sur une base Postgres LOCALE construite comme la réelle (scripts/tests/test_calendrier_compte_commun.py,
 données inventées) : avant vacances_0003, après 0003, après 0004, après les deux : un·e élève entre (code du
@@ -448,19 +451,74 @@ def a5_capacite(nav):
     verifier(suites["avant"] == suites["carte"], f"la carte : les mêmes appels à la base que la page d'avant, dans le même ordre ({suites['carte']})")
 
 
+# ──────────────────────────────────────────────────────────── A6 : les autres écrans, ceux d'avant
+def a6_autres_ecrans(nav):
+    print("\n── A6. Les écrans autres que le calendrier : ceux de la page d'avant (6b78d2c), au caractère près")
+    main_js = subprocess.run(["git", "-C", RACINE, "show", "6b78d2c:calendrier/eleve.js"], capture_output=True).stdout
+    main_html = subprocess.run(["git", "-C", RACINE, "show", "6b78d2c:calendrier/index.html"], capture_output=True).stdout
+    if not main_js:
+        return verifier(False, "A6 : la page d'avant (6b78d2c) n'a pas pu être lue dans Git")
+    etat = S.etat_invente(jours=12, aujourdhui=6, reussites=reussites_alternance(12, 6))
+    lien = {"ok": True, "nom": "Noël en essai", "enseignant": "Mme Essai", "debut": etat["calendrier"]["debut"], "fin": etat["calendrier"]["fin"], "inscriptions_ouvertes": True}
+    for code_dans in (["quizz_nsi"], ["quizz_nsi", "vacances"]):
+        regle = "avec le réglage" if "vacances" in code_dans else "sans le réglage"
+        vus = {}
+        for nom, rempl in (("avant", {"calendrier/eleve.js": main_js, "calendrier/index.html": main_html}), ("carte", {})):
+            ecrans = {}
+            # le lien d'un calendrier, sans session : l'accueil, puis « J'ai déjà un code » ou l'entrée du Calendrier
+            sim = S.Simulation(code_dans=code_dans, remplacements=rempl)
+            sim.reponses = {"cv_calendrier_par_code": lambda p: lien}
+            ctx = sim.contexte(nav, largeur=390)
+            pg = sim.page(ctx, "calendrier/?c=ABCD")
+            pg.locator("#app .carte h2").first.wait_for(timeout=15000)
+            # (l'adresse du serveur local, dont le port change d'un essai à l'autre, est remplacée par « @BASE@ »)
+            ecrans["accueil"] = pg.evaluate("document.getElementById('app').innerHTML").replace(sim.base, "@BASE@")
+            pg.locator("[data-act=connexion]").first.click()
+            pg.locator("#code").wait_for(timeout=5000)
+            ecrans["connexion"] = pg.evaluate("document.getElementById('app').innerHTML").replace(sim.base, "@BASE@")
+            if "vacances" not in code_dans:
+                pg.locator("[data-act=demarrer]").first.click()
+                pg.locator("[data-act=nouveau]").first.click()
+                pg.locator("#pseudo").wait_for(timeout=5000)
+                ecrans["nouveau"] = pg.evaluate("document.getElementById('app').innerHTML").replace(sim.base, "@BASE@")
+            ctx.close()
+            sim.fermer()
+            # une session : « Mon compte » (la fenêtre), et la fenêtre d'une case, ouverte depuis la grille des cases
+            sim, init = simulation_code(etat, code_dans=code_dans, rempl=rempl)
+            ctx = sim.contexte(nav, largeur=390, init=init)
+            pg = sim.page(ctx)
+            pg.locator("#carte button.route-balise, .grille").first.wait_for(timeout=15000)
+            if pg.locator("[data-act=vue-cases]").count():
+                pg.locator("[data-act=vue-cases]").click()
+            pg.locator(".grille").wait_for(timeout=5000)
+            pg.locator('.grille [data-act=case][data-n="6"]').click()
+            pg.locator(".voile").wait_for(timeout=5000)
+            ecrans["fenetre d'une case"] = pg.evaluate("document.querySelector('.voile').outerHTML").replace(sim.base, "@BASE@")
+            pg.keyboard.press("Escape")
+            pg.locator("[data-act=compte]").click()
+            pg.locator(".voile").wait_for(timeout=5000)
+            pg.wait_for_timeout(300)
+            ecrans["mon compte"] = pg.evaluate("document.querySelector('.voile').outerHTML").replace(sim.base, "@BASE@")
+            ctx.close()
+            sim.fermer()
+            vus[nom] = ecrans
+        for e in vus["avant"]:
+            verifier(vus["avant"][e] == vus["carte"][e], f"{regle} : l'écran « {e} » est celui d'avant, au caractère près")
+
+
 def main():
     global CAP
     ap = argparse.ArgumentParser()
     ap.add_argument("--captures")
     ap.add_argument("--psql")
-    ap.add_argument("--seulement", help="A1, A2, A3, A4, A5 ou B")
+    ap.add_argument("--seulement", help="A1, A2, A3, A4, A5, A6 ou B")
     a = ap.parse_args()
     CAP = a.captures
     if CAP:
         os.makedirs(CAP, exist_ok=True)
     with sync_playwright() as pw:
         nav = pw.chromium.launch(args=S.ARGS_CHROMIUM)
-        for nom, f in (("A1", a1_dessin), ("A2", a2_avatar), ("A3", a3_marche), ("A4", a4_clavier), ("A5", a5_capacite)):
+        for nom, f in (("A1", a1_dessin), ("A2", a2_avatar), ("A3", a3_marche), ("A4", a4_clavier), ("A5", a5_capacite), ("A6", a6_autres_ecrans)):
             if not a.seulement or a.seulement == nom:
                 f(nav)
         if a.psql and (not a.seulement or a.seulement == "B"):
