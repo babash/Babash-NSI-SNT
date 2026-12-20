@@ -510,6 +510,53 @@ def sortie_tapee(code, reponse, explication, aides, retour, par_reponse=None, pr
     return item(q, pre)
 
 
+def variantes(l, prog=()):
+    """T428 (R-C5 renforcé, proposé en T427) : les corrections plausibles d'une ligne, essayées systématiquement sur toutes
+    les AUTRES lignes d'une « trouve l'erreur » : gauche et droit échangés (un à un, puis tous) ; un maillon .gauche ou
+    .droit retiré, ou ajouté après un autre ou avant .valeur ; un None retiré, ou ajouté après la valeur d'un Noeud ; un
+    cas de base changé (0, 1, −1) ; max et min échangés ; une somme et un max échangés ; dans une fonction, une variable
+    locale passée à la fonction (« g » devient « taille(g) », le cas manqué en T427)."""
+    out = set()
+    fonctions = re.findall(r"^def (\w+)\(", "\n".join(prog), re.M)
+    locales = set(re.findall(r"^\s+(\w+) = ", "\n".join(prog), re.M))
+    if fonctions and l.startswith(" "):
+        for v in locales:
+            for m in re.finditer(rf"(?<![\w.])\b{v}\b(?!\s*=[^=])", l):
+                out.add(l[:m.start()] + f"{fonctions[0]}({v})" + l[m.end():])
+    occ = list(re.finditer(r"\b(gauche|droit)\b", l))
+    for m in occ:
+        out.add(l[:m.start()] + ("droit" if m.group(1) == "gauche" else "gauche") + l[m.end():])
+    if len(occ) > 1:
+        out.add(l.replace("gauche", "\0").replace("droit", "gauche").replace("\0", "droit"))
+    for m in re.finditer(r"\.(gauche|droit)\b", l):
+        out.add(l[:m.start()] + l[m.end():])
+        for c in ("gauche", "droit"):
+            out.add(l[:m.end()] + "." + c + l[m.end():])
+    for m in re.finditer(r"\b([A-Za-z_]\w*)(?=\.(?:valeur|etiquette|gauche|droit)\b)", l):
+        if m.group(1) not in ("self",):
+            for c in ("gauche", "droit"):
+                out.add(l[:m.end()] + "." + c + l[m.end():])
+    for m in re.finditer(r"None, ", l):
+        out.add(l[:m.start()] + l[m.end():])
+    for m in re.finditer(r"\b(?:Noeud|ArbreBinaire|Arbre)\((?:-?\w+|\"\w+\"), ", l):
+        out.add(l[:m.end()] + "None, " + l[m.end():])
+    for x, y in (("return 0", "return 1"), ("return 0", "return -1"), ("return -1", "return 0"), ("return 1", "return 0"),
+                 ("max(", "min("), ("min(", "max(")):
+        if x in l:
+            out.add(l.replace(x, y))
+    m = re.search(r"\b(\w+) \+ (\w+)$", l)
+    if m:
+        out.add(l[:m.start()] + f"max({m.group(1)}, {m.group(2)})")
+    m = re.search(r"max\((\w+), (\w+)\)$", l)
+    if m:
+        out.add(l[:m.start()] + f"{m.group(1)} + {m.group(2)}")
+    out.discard(l)
+    return sorted(out)
+
+
+VARIANTES_ESSAYEES = [0]
+
+
 def erreur(but, lignes, ligne, juste, fausses, explication, aides, t=None, var="a", pre=PRE_NOEUD, ou="",
            autres_lignes=()):
     """lignes : le programme fautif ; juste : la bonne correction de la ligne d'indice « ligne ».
@@ -533,6 +580,16 @@ def erreur(but, lignes, ligne, juste, fausses, explication, aides, t=None, var="
         o, e = executer("\n".join(c), pre)
         exiger(e is not None or o != affiche, f"{ou} : corriger la ligne {num(pre, i)} (« {alt} ») suffit aussi")
     exiger(err_f is not None or fautif != affiche, f"{ou} : le programme fautif donne déjà le bon résultat")
+    # R-C5 renforcé : chaque autre ligne, remplacée par chacune de ses variantes plausibles
+    for i, l in enumerate(lignes):
+        if i == ligne:
+            continue
+        for alt in variantes(l, lignes):
+            c = list(lignes)
+            c[i] = alt
+            o, e = executer("\n".join(c), pre)
+            VARIANTES_ESSAYEES[0] += 1
+            exiger(e is not None or o != affiche, f"{ou} : corriger la ligne {num(pre, i)} en « {alt.strip()} » suffit aussi (R-C5)")
     if t is not None:
         construit("\n".join(corrige), t, var, pre)
     corrs, k = ranger(juste, list(fausses), place() % 3)
@@ -2006,6 +2063,60 @@ def ex16():
                     "Lire un arbre écrit avec Noeud : la racine, les côtés, le chemin vers un nœud, les feuilles.",
                     ["donnees.arbre", "prog.poo"], [F, M, C], pre=PRE_NOEUD)
 
+
+def ex17():
+    # Repris du premier pilote (T403, ex. 9 « Le nœud qui manque »), corrigé : plus d'erreur reprise de « Structures de
+    # données » (le chemin faux à l'affichage, Noeud() sans valeur, .valeur()) ni du TD (I.gauche.droit.valeur) ; plus de
+    # message qui compte self (Critique T405, D6) ; la ligne fausse n'est plus toujours au milieu (la première au Moyen 1).
+    # Une seule famille : l'arbre construit ou modifié du mauvais côté, ou au mauvais étage. Le message vient souvent
+    # d'une ligne juste, plus bas : il faut remonter jusqu'à la ligne qui a mal construit l'arbre. Les valeurs des nœuds
+    # sont hors des numéros de lignes du programme (R-C10 : la page dit « La ligne N est correcte »).
+    tf = arbre("f17", T(5, T(3, T(1))))
+    F = [erreur("Ajouter 1 comme enfant gauche de 3 (l'arbre dessiné), puis afficher 3, puis 1.",
+                ["a = Noeud(5, Noeud(3))", "a.gauche = Noeud(1)", "n = a.gauche", "print(n.valeur)", "print(n.gauche.valeur)"], 1,
+                "a.gauche.gauche = Noeud(1)", ["a.gauche.droit = Noeud(1)", "a.gauche.valeur = 1"],
+                "a.gauche = Noeud(1) remplaçait le nœud 3 par 1 : 3 était perdu. Pour ajouter 1 sous 3, on descend d'abord "
+                "jusqu'à 3, puis à sa gauche : a.gauche.gauche.",
+                ["À la fin du programme, quel nœud est l'enfant gauche de 5 ? Où est passé 3 ?"], t=tf, ou="ex17 F")]
+    tm1 = arbre("m17a", T(4, T(5, None, T(3, None, T(12))), T(2, T(1))))
+    tm2 = arbre("m17b", T(20, T(13, T(11)), T(25)))
+    M = [erreur("Construire l'arbre dessiné, puis afficher 12.",
+                ["c = Noeud(5, Noeud(3))", "b = Noeud(2, Noeud(1))", "a = Noeud(4, c, b)", "c.droit.droit = Noeud(12)",
+                 "print(c.droit.droit.valeur)"], 0,
+                "c = Noeud(5, None, Noeud(3))", ["c = Noeud(5, Noeud(3), None)", "c = Noeud(5, None, 3)"],
+                f"Noeud(5, Noeud(3)) mettait 3 à gauche de 5 : le deuxième argument est le sous-arbre gauche. Pour un enfant "
+                f"droit seul, None garde la place de gauche. Le message venait de la ligne {num(PRE_NOEUD, 3)}, mais l'erreur était plus haut. "
+                f"Sa fin dit qu'on ne peut pas donner d'attribut à None.",
+                ["Sur le dessin, de quel côté de 5 est 3 ? Et dans le programme ?",
+                 "Le message dit que c.droit vaut None : quelle ligne a donné ses enfants au nœud 5 ?"], t=tm1, ou="ex17 M1"),
+         erreur("Ajouter 25 dans l'arbre, pour obtenir l'arbre dessiné, puis afficher 13, puis 25.",
+                ["x = Noeud(13, Noeud(11))", "a = Noeud(20, x)", "a.gauche = Noeud(25)", "print(a.gauche.valeur)",
+                 "print(a.droit.valeur)"], 2,
+                "a.droit = Noeud(25)", ["x.droit = Noeud(25)", "a.gauche.droit = Noeud(25)"],
+                "a.gauche = Noeud(25) remplaçait 13, et tout son sous-arbre : le côté gauche de 20 était déjà pris. "
+                "Sur le dessin, 25 est du côté libre, à droite : a.droit.",
+                ["Sur le dessin, de quel côté de 20 est 25 ? Et 13 ?"], t=tm2, ou="ex17 M2")]
+    tc1 = arbre("c17a", T(4, T(2, T(1)), T(15)))
+    tc2 = arbre("c17b", T(12, None, T(20, None, T(30, None, T(40)))))
+    C = [erreur("Remplacer l'enfant droit de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
+                ["b = Noeud(2, Noeud(1))", "a = Noeud(4, b, Noeud(5))", "a = Noeud(15)", "print(a.valeur)", "print(a.droit.valeur)"], 2,
+                "a.droit = Noeud(15)", ["a.droit = 15", "b.droit = Noeud(15)"],
+                "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. "
+                "Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
+                ["Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?",
+                 "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?"], t=tc1, ou="ex17 C1"),
+         erreur("Construire la branche 12, 20, 30, 40, chaque clé à droite de la précédente (l'arbre dessiné), puis afficher 30.",
+                ["a = Noeud(12)", "fin = a", "for v in [20, 30, 40]:", "    fin.droit = Noeud(v)", "    fin = fin.gauche",
+                 "print(a.droit.droit.valeur)"], 4,
+                "    fin = fin.droit", ["    fin = a.droit", "    fin = Noeud(v)"],
+                "fin, le bout de la branche, doit avancer sur le nœud qu'on vient d'ajouter, à droite : fin = fin.droit. Avec "
+                "fin.gauche, fin valait None dès le premier tour, et le tour suivant plantait : on ne peut pas donner d'attribut à None.",
+                ["Le message dit qu'un None n'a pas d'attribut droit. Au deuxième tour, que vaut fin ?",
+                 "Quel nœud fin doit-il désigner au début de chaque tour ?"], t=tc2, ou="ex17 C2")]
+    return exercice(17, "erreur", "L'arbre mal construit",
+                    "Trouver la ligne qui construit ou modifie mal un arbre, même quand le message vient d'une ligne plus bas.",
+                    ["donnees.arbre", "prog.poo.attribut", "prog.debogage"], [F, M, C], pre=PRE_NOEUD)
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -2269,7 +2380,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12(), ex13(), ex14(), ex15(), ex16())],
+                                              ex11(), ex12(), ex13(), ex14(), ex15(), ex16(), ex17())],
     }
 
 
@@ -2291,7 +2402,8 @@ def main():
     for e in ECHECS:
         print("ÉCHEC", e)
     n = sum(len(nv["items"]) for ex in b["exercices"] for nv in ex["niveaux"])
-    print(f"{len(b['exercices'])} exercices, {n} questions, {len(FORMES)} formes d'arbres différentes, {len(ECHECS)} échec(s)")
+    print(f"{len(b['exercices'])} exercices, {n} questions, {len(FORMES)} formes d'arbres différentes, "
+          f"{VARIANTES_ESSAYEES[0]} variantes d'autres lignes essayées (R-C5), {len(ECHECS)} échec(s)")
     for ex in b["exercices"]:
         print(f"  {ex['id']} {ex['type']:9s} {ex['titre']} : " + ", ".join(f"{len(nv['items'])} q. {nv['duree']} min" for nv in ex["niveaux"]))
     if "--ecrire" in sys.argv and not ECHECS:

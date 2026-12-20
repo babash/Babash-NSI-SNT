@@ -4453,6 +4453,221 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-017",
+   "type": "erreur",
+   "titre": "L'arbre mal construit",
+   "objectif": "Trouver la ligne qui construit ou modifie mal un arbre, même quand le message vient d'une ligne plus bas.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo.attribut",
+    "prog.debogage"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 2,
+     "items": [
+      {
+       "but": "Ajouter 1 comme enfant gauche de 3 (l'arbre dessiné), puis afficher 3, puis 1.",
+       "lignes": [
+        "a = Noeud(5, Noeud(3))",
+        "a.gauche = Noeud(1)",
+        "n = a.gauche",
+        "print(n.valeur)",
+        "print(n.gauche.valeur)"
+       ],
+       "ligne": 1,
+       "corrections": [
+        "a.gauche.droit = Noeud(1)",
+        "a.gauche.gauche = Noeud(1)",
+        "a.gauche.valeur = 1"
+       ],
+       "bonne": 1,
+       "affiche": "3\n1",
+       "explication": "a.gauche = Noeud(1) remplaçait le nœud 3 par 1 : 3 était perdu. Pour ajouter 1 sous 3, on descend d'abord jusqu'à 3, puis à sa gauche : a.gauche.gauche.",
+       "aides": [
+        "À la fin du programme, quel nœud est l'enfant gauche de 5 ? Où est passé 3 ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
+       "arbre": {
+        "v": 5,
+        "g": {
+         "v": 3,
+         "g": {
+          "v": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "but": "Construire l'arbre dessiné, puis afficher 12.",
+       "lignes": [
+        "c = Noeud(5, Noeud(3))",
+        "b = Noeud(2, Noeud(1))",
+        "a = Noeud(4, c, b)",
+        "c.droit.droit = Noeud(12)",
+        "print(c.droit.droit.valeur)"
+       ],
+       "ligne": 0,
+       "corrections": [
+        "c = Noeud(5, None, Noeud(3))",
+        "c = Noeud(5, Noeud(3), None)",
+        "c = Noeud(5, None, 3)"
+       ],
+       "bonne": 0,
+       "affiche": "12",
+       "explication": "Noeud(5, Noeud(3)) mettait 3 à gauche de 5 : le deuxième argument est le sous-arbre gauche. Pour un enfant droit seul, None garde la place de gauche. Le message venait de la ligne 9, mais l'erreur était plus haut. Sa fin dit qu'on ne peut pas donner d'attribut à None.",
+       "aides": [
+        "Sur le dessin, de quel côté de 5 est 3 ? Et dans le programme ?",
+        "Le message dit que c.droit vaut None : quelle ligne a donné ses enfants au nœud 5 ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'droit' and no __dict__ for setting new attributes",
+       "arbre": {
+        "v": 4,
+        "g": {
+         "v": 5,
+         "d": {
+          "v": 3,
+          "d": {
+           "v": 12
+          }
+         }
+        },
+        "d": {
+         "v": 2,
+         "g": {
+          "v": 1
+         }
+        }
+       }
+      },
+      {
+       "but": "Ajouter 25 dans l'arbre, pour obtenir l'arbre dessiné, puis afficher 13, puis 25.",
+       "lignes": [
+        "x = Noeud(13, Noeud(11))",
+        "a = Noeud(20, x)",
+        "a.gauche = Noeud(25)",
+        "print(a.gauche.valeur)",
+        "print(a.droit.valeur)"
+       ],
+       "ligne": 2,
+       "corrections": [
+        "a.droit = Noeud(25)",
+        "x.droit = Noeud(25)",
+        "a.gauche.droit = Noeud(25)"
+       ],
+       "bonne": 0,
+       "affiche": "13\n25",
+       "explication": "a.gauche = Noeud(25) remplaçait 13, et tout son sous-arbre : le côté gauche de 20 était déjà pris. Sur le dessin, 25 est du côté libre, à droite : a.droit.",
+       "aides": [
+        "Sur le dessin, de quel côté de 20 est 25 ? Et 13 ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
+       "arbre": {
+        "v": 20,
+        "g": {
+         "v": 13,
+         "g": {
+          "v": 11
+         }
+        },
+        "d": {
+         "v": 25
+        }
+       }
+      }
+     ]
+    },
+    {
+     "duree": 5,
+     "items": [
+      {
+       "but": "Remplacer l'enfant droit de 4 par une feuille 15 (l'arbre dessiné), puis afficher 4, puis 15.",
+       "lignes": [
+        "b = Noeud(2, Noeud(1))",
+        "a = Noeud(4, b, Noeud(5))",
+        "a = Noeud(15)",
+        "print(a.valeur)",
+        "print(a.droit.valeur)"
+       ],
+       "ligne": 2,
+       "corrections": [
+        "a.droit = 15",
+        "b.droit = Noeud(15)",
+        "a.droit = Noeud(15)"
+       ],
+       "bonne": 2,
+       "affiche": "4\n15",
+       "explication": "a = Noeud(15) faisait de a un nouvel arbre, réduit à 15 : la racine 4 et ses enfants étaient perdus. Pour changer un enfant, on modifie l'attribut du parent : a.droit.",
+       "aides": [
+        "Après la ligne qui crée 15, que désigne a ? Que sont devenus 4 et 2 ?",
+        "Que fait a = … : modifier l'arbre, ou donner à a un autre arbre ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'valeur'",
+       "arbre": {
+        "v": 4,
+        "g": {
+         "v": 2,
+         "g": {
+          "v": 1
+         }
+        },
+        "d": {
+         "v": 15
+        }
+       }
+      },
+      {
+       "but": "Construire la branche 12, 20, 30, 40, chaque clé à droite de la précédente (l'arbre dessiné), puis afficher 30.",
+       "lignes": [
+        "a = Noeud(12)",
+        "fin = a",
+        "for v in [20, 30, 40]:",
+        "    fin.droit = Noeud(v)",
+        "    fin = fin.gauche",
+        "print(a.droit.droit.valeur)"
+       ],
+       "ligne": 4,
+       "corrections": [
+        "    fin = a.droit",
+        "    fin = Noeud(v)",
+        "    fin = fin.droit"
+       ],
+       "bonne": 2,
+       "affiche": "30",
+       "explication": "fin, le bout de la branche, doit avancer sur le nœud qu'on vient d'ajouter, à droite : fin = fin.droit. Avec fin.gauche, fin valait None dès le premier tour, et le tour suivant plantait : on ne peut pas donner d'attribut à None.",
+       "aides": [
+        "Le message dit qu'un None n'a pas d'attribut droit. Au deuxième tour, que vaut fin ?",
+        "Quel nœud fin doit-il désigner au début de chaque tour ?"
+       ],
+       "message": "AttributeError: 'NoneType' object has no attribute 'droit' and no __dict__ for setting new attributes",
+       "arbre": {
+        "v": 12,
+        "d": {
+         "v": 20,
+         "d": {
+          "v": 30,
+          "d": {
+           "v": 40
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
