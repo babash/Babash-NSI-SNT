@@ -206,7 +206,8 @@ aussi ses comptes, ses espaces enseignant·e et ses classes communes (voir plus 
   envoyées. Un compte est effacé au premier usage de l'application après 12 mois sans visite ;
   un calendrier et ses résultats, au premier usage après 12 mois suivant sa fin.
 - **Sur l'appareil de l'élève** (le stockage du navigateur) : la session, la partie en cours et
-  les résultats pas encore reçus par la base (quand le réseau manque), rattachés à l'élève par
+  les résultats pas encore reçus par la base (quand le réseau manque, ou, depuis le 20 décembre 2026,
+  quand le service répond par une erreur au lieu de la base, comme un 503), rattachés à l'élève par
   une empreinte de son code. Un résultat n'est envoyé qu'avec la session de l'élève qui l'a
   produit. Ces données ne sont plus lues après 1 jour, ou 30 jours si l'élève a coché « C'est mon
   téléphone », et elles sont effacées à l'ouverture suivante de la page sur cet appareil.

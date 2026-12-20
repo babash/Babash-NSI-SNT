@@ -113,8 +113,17 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   demande `cv_reprise` sans réponse, et Playwright envoie alors cette demande au réseau, vers l'hôte
   de la vraie base (5 tentatives par passage) ; le 15 décembre 2026, l'essai des invariants en a fait
   14 (12 vers `babash.github.io`, 2 vers l'hôte de la base), celui de la planque une (vers
-  `babash.github.io`). D'ici leur correction, on ne les lance que sans accès au réseau, ou derrière
-  un mandataire qui refuse ces hôtes, comme celui des sessions des agents.
+  `babash.github.io`) ; le 20 décembre 2026 (Gardien T429, même faux mandataire), la veille 6 (vers
+  l'hôte de la base), les invariants 10 (9 vers `babash.github.io`, 1 vers l'hôte de la base) et la
+  planque 2 (vers `babash.github.io`). D'ici leur correction, on ne les lance que sans accès au réseau, ou derrière
+  un mandataire qui refuse ces hôtes, comme celui des sessions des agents. Depuis le 20 décembre 2026
+  (T426), l'essai de l'envoi différé d'un résultat (`scripts/tests/test_calendrier_envoi.py`) joue la
+  page sur une base simulée (`scripts/tests/calendrier_simule.py` : un serveur local répond aux
+  fonctions de la base, avec des données inventées) ; il vérifie qu'aucune demande ne part vers un
+  autre hôte et qu'aucune n'échoue (aucune tentative de sortie le 20 décembre 2026). Chromium y est
+  lancé avec une règle de résolution qui ne connaît aucun nom sauf 127.0.0.1 ; elle ne retient pas
+  une demande quand un mandataire est déclaré dans l'environnement, comme dans les sessions des
+  agents : la demande part alors au mandataire (essayé par le Gardien T429).
 - **Moteur d'avatars**, depuis le 24 novembre 2026 (T133b), à chaque modification, sur toutes les
   branches, et à la demande : `node charte/tester-equipage.js`, sans navigateur (une demi-minute
   environ). L'existant doit se dessiner au caractère près comme avec le moteur de référence (celui
