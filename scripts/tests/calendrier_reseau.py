@@ -14,7 +14,8 @@ Remède, à trois étages :
    exemptées : le serveur local d'un essai reste joignable.
 2. `surveiller(ctx)` note, en plus, chaque demande qui échoue faute de mandataire (`requestfailed`), avec son adresse
    complète (le témoin ne voit que l'hôte d'une demande chiffrée) ; et, avant de fermer une page ou le contexte, il
-   laisse les routes répondre aux demandes encore en route (5 secondes au plus).
+   laisse les routes répondre aux demandes encore en route (5 secondes au plus) ; un contexte resté ouvert à la
+   fermeture du navigateur est d'abord fermé ainsi.
 3. `Muette` tient les demandes sans réponse et les **coupe** avant de retirer la route.
 
 `bilan(verifier)` fait échouer l'essai dès qu'une demande a visé un autre hôte que le serveur local. L'essai à l'envers
@@ -64,7 +65,7 @@ class Temoin:
             ligne = d.split(b"\r\n", 1)[0].decode("latin-1").strip()
             if ligne:
                 with self._verrou:
-                    self.demandes.append(ligne)
+                    self.demandes.append(ligne + "  (à " + time.strftime("%H:%M:%S") + ")")
             c.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
         except OSError:
             pass
@@ -88,7 +89,20 @@ def lancer(pw, **options):
     if TEMOIN is None:
         TEMOIN = Temoin()
     # Playwright fait passer par le mandataire même les adresses locales (règle « <-loopback> ») : on les en exempte
-    return pw.chromium.launch(proxy={"server": TEMOIN.adresse, "bypass": "127.0.0.1,localhost,[::1]"}, **options)
+    nav = pw.chromium.launch(proxy={"server": TEMOIN.adresse, "bypass": "127.0.0.1,localhost,[::1]"}, **options)
+    fermer_nav = nav.close
+
+    def fermer(*a, **k):
+        # un contexte resté ouvert est fermé par le navigateur : on le ferme d'abord nous-mêmes, réseau calmé
+        for ctx in list(nav.contexts):
+            if getattr(ctx, "_cv_surveille", False):
+                try:
+                    ctx.close()
+                except Exception:  # noqa: BLE001 (déjà fermé)
+                    pass
+        return fermer_nav(*a, **k)
+    nav.close = fermer
+    return nav
 
 
 def _echec(q):
@@ -152,6 +166,7 @@ def surveiller(ctx):
     ctx.new_page = lambda *a, **k: envelopper(nouvelle(*a, **k))
     ctx.on("page", envelopper)
     ctx.close = fermer_contexte
+    ctx._cv_surveille = True
     return ctx
 
 

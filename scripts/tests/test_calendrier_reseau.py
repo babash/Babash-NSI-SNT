@@ -83,7 +83,7 @@ def main():
         demander(pg, SITE)
         attendre_fin(pg, 1)
         pg.wait_for_timeout(500)
-        verifier(nombre() > n0 and "CONNECT babash.github.io:443 HTTP/1.1" in R.TEMOIN.demandes,
+        verifier(nombre() > n0 and any(d.startswith("CONNECT babash.github.io:443 ") for d in R.TEMOIN.demandes),
                  f"R2 : une demande vers un hôte non imité est vue ({R.sorties()})")
 
         n0 = nombre()
