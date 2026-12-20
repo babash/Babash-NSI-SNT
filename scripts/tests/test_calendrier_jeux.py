@@ -33,6 +33,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ligatures import _STYLES, SEQUENCES, controler, ligature_active  # noqa: E402
+import calendrier_reseau as R  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANQUES = [os.path.join(RACINE, "scripts", "tests", "calendrier", f) for f in ("exemple-boucles.json", "exemple-nouveaux-types.json")]
@@ -454,9 +455,9 @@ def main():
     exercices = [ex for f in BANQUES for ex in json.load(open(f, encoding="utf-8"))["exercices"]]
     types_vus = set()
     with sync_playwright() as p:
-        nav = p.chromium.launch()
+        nav = R.lancer(p)  # derrière le mandataire témoin : rien ne sort (T425)
         for mode in ("light", "dark"):
-            ctx = nav.new_context(viewport={"width": 320, "height": 760}, color_scheme=mode, reduced_motion="reduce" if mode == "dark" else "no-preference")
+            ctx = R.surveiller(nav.new_context(viewport={"width": 320, "height": 760}, color_scheme=mode, reduced_motion="reduce" if mode == "dark" else "no-preference"))
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
             ctx.route(url + "/calendrier/__essai__.html", lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=HARNAIS))
             page = ctx.new_page()
@@ -509,6 +510,7 @@ def main():
             verifier(not erreurs, f"{mode} : erreurs dans la console : {erreurs[:3]}")
             ctx.close()
         nav.close()
+    R.bilan(verifier)
     manquants = {"associer", "erreur", "vraifaux", "sortie", "ordre", "completer", "trace", "combien", "paniers", "intrus", "memo", "bits"} - types_vus
     verifier(not manquants, f"types jamais joués : {sorted(manquants)}")
     for e in ECHECS:
