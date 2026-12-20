@@ -725,6 +725,32 @@ def associer(consigne, paires, entetes, explication, calcul, pre=PRE_NOEUD, ou="
                  "explication": explication}, pre)
 
 
+def memo(consigne, paires, explication, pre=PRE_NOEUD, ou="", equivalentes=False):
+    """T428 : un mémo dont la première carte de chaque paire est du code (code_gauche), 4 ou 6 paires (aucune carte seule
+    sur sa ligne à 320 px : Critique T405, D12). equivalentes : la seconde carte est aussi une expression (l'écriture
+    d'un sujet) ; le script vérifie alors, sur un arbre d'essai de 7 nœuds, que chaque paire désigne le même objet, et
+    qu'aucune carte de gauche ne désigne le même objet qu'une autre carte de droite (une seule façon de tout apparier)."""
+    exiger(len(paires) in (4, 6), f"{ou} : {len(paires)} paires (4 ou 6)")
+    textes = [x for p in paires for x in p]
+    exiger(len(set(textes)) == len(textes), f"{ou} : deux cartes pareilles")
+    if equivalentes:
+        codes = [p for p in paires if re.match(r"^\w+\(.*\)$", p[1])]
+        essai = ("def est_vide(a):\n    return a is None\n"
+                 "a = Noeud(1, Noeud(2, Noeud(4), Noeud(5)), Noeud(3, Noeud(6), Noeud(7)))\n"
+                 "g = [" + ", ".join(p[0] for p in codes) + "]\nd = [" + ", ".join(p[1] for p in codes) + "]\n"
+                 "print([[x is y or (type(x) is bool and x == y) for y in d] for x in g])")
+        out, err = executer(essai, PRE_INTERFACE)
+        exiger(err is None, f"{ou} : {err}")
+        if err is None:
+            m = json.loads(out.lower())
+            exiger(all(m[i][i] for i in range(len(codes))), f"{ou} : une paire ne désigne pas le même objet : {m}")
+            exiger(sum(map(sum, m)) == len(codes), f"{ou} : une carte va avec deux autres : {m}")
+    # une carte fait le tiers de 320 px : au-delà de 9 caractères, le code se coupe au milieu d'un mot (vu en T428)
+    for g, _ in paires:
+        exiger(len(g) <= 9, f"{ou} : carte de code de {len(g)} caractères (9 au plus dans un mémo) : {g}")
+    return item({"consigne": consigne, "code_gauche": True, "paires": [list(p) for p in paires], "explication": explication}, pre)
+
+
 def carte(texte, panier, retour):
     return {"texte": texte, "panier": panier, "retour": retour}
 
@@ -2117,6 +2143,29 @@ def ex17():
                     "Trouver la ligne qui construit ou modifie mal un arbre, même quand le message vient d'une ligne plus bas.",
                     ["donnees.arbre", "prog.poo.attribut", "prog.debogage"], [F, M, C], pre=PRE_NOEUD)
 
+
+def ex18():
+    # Repris du premier pilote (T403, ex. 6 « Du Python au dessin »), corrigé : le code en police de code (code_gauche,
+    # Critique T405, H5), 4 ou 6 paires (D12), des cartes de code de 9 caractères au plus (une carte fait le tiers de
+    # 320 px). Il porte maintenant sur les écritures des sujets de bac (le TD les cite dans son rappel, « fils », « SAG »,
+    # « étiquette », sans les faire travailler) : le mot du sujet et l'écriture Python du cours. Au Costaud, l'interface
+    # d'un sujet (racine, fils_gauche, fils_droit, est_vide) : ces paires-là sont vérifiées par exécution.
+    F = [memo("Retrouve les paires : une écriture Python, et le mot qu'emploient les sujets de bac (a est un arbre non vide).",
+              [("None", "l'arbre vide"), ("a.valeur", "l'étiquette"), ("a.gauche", "le fils gauche"), ("a.droit", "le fils droit")],
+              "Les sujets disent « fils » pour enfant et « étiquette » pour valeur. En Python, l'arbre vide est None.", ou="ex18 F")]
+    M = [memo("Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet (a est un arbre non vide).",
+              [("a is None", "a est vide"), ("Noeud(7)", "une feuille"), ("a.gauche", "le SAG"), ("a.droit", "le SAD")],
+              "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est "
+              "vide ; une feuille s'écrit Noeud(7) : une étiquette, sans fils.", ou="ex18 M")]
+    C = [memo("Un sujet cache les attributs derrière des fonctions. Retrouve les paires : l'écriture du cours et celle du sujet.",
+              [("a.valeur", "racine(a)"), ("a.gauche", "fils_gauche(a)"), ("a.droit", "fils_droit(a)"),
+               ("a is None", "est_vide(a)"), ("None", "l'arbre vide"), ("Noeud(5)", "une feuille")],
+              "racine(a) donne a.valeur, fils_gauche(a) et fils_droit(a) donnent a.gauche et a.droit, est_vide(a) teste "
+              "a is None. Un sujet qui les donne n'a pas besoin de montrer sa classe.", ou="ex18 C", equivalentes=True)]
+    return exercice(18, "memo", "Les mots des sujets",
+                    "Passer de l'écriture Python du cours aux mots et aux fonctions d'un sujet de bac.",
+                    ["donnees.arbre", "prog.poo.attribut"], [F, M, C], pre=PRE_NOEUD)
+
 # ------------------------------------------------------------------ typographie
 
 TEXTES = {"titre", "objectif", "texte", "consigne", "explication", "aides", "retours", "but", "retour", "options", "entetes"}
@@ -2380,7 +2429,7 @@ def banque():
                   "programme": ["nsi-tle-2019.structures-de-donnees.arbres", "nsi-tle-2019.algorithmique.arbres-binaires"],
                   "notions": ["donnees.arbre", "donnees.arbre.abr", "algo.arbre"]},
         "exercices": [insecables(e) for e in (ex01(), ex02(), ex03(), ex04(), ex05(), ex06(), ex07(), ex08(), ex09(), ex10(),
-                                              ex11(), ex12(), ex13(), ex14(), ex15(), ex16(), ex17())],
+                                              ex11(), ex12(), ex13(), ex14(), ex15(), ex16(), ex17(), ex18())],
     }
 
 

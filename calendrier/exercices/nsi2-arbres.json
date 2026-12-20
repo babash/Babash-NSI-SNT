@@ -4668,6 +4668,115 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nsi2-arbres-018",
+   "type": "memo",
+   "titre": "Les mots des sujets",
+   "objectif": "Passer de l'écriture Python du cours aux mots et aux fonctions d'un sujet de bac.",
+   "notions": [
+    "donnees.arbre",
+    "prog.poo.attribut"
+   ],
+   "relu": false,
+   "preambule": {
+    "titre": "la classe Noeud",
+    "code": "class Noeud:\n    def __init__(self, valeur, g=None, d=None):\n        self.valeur = valeur\n        self.gauche = g\n        self.droit = d"
+   },
+   "niveaux": [
+    {
+     "duree": 2,
+     "items": [
+      {
+       "consigne": "Retrouve les paires : une écriture Python, et le mot qu'emploient les sujets de bac (a est un arbre non vide).",
+       "code_gauche": true,
+       "paires": [
+        [
+         "None",
+         "l'arbre vide"
+        ],
+        [
+         "a.valeur",
+         "l'étiquette"
+        ],
+        [
+         "a.gauche",
+         "le fils gauche"
+        ],
+        [
+         "a.droit",
+         "le fils droit"
+        ]
+       ],
+       "explication": "Les sujets disent « fils » pour enfant et « étiquette » pour valeur. En Python, l'arbre vide est None."
+      }
+     ]
+    },
+    {
+     "duree": 2,
+     "items": [
+      {
+       "consigne": "Retrouve les paires : une écriture Python, et ce qu'elle veut dire dans un sujet (a est un arbre non vide).",
+       "code_gauche": true,
+       "paires": [
+        [
+         "a is None",
+         "a est vide"
+        ],
+        [
+         "Noeud(7)",
+         "une feuille"
+        ],
+        [
+         "a.gauche",
+         "le SAG"
+        ],
+        [
+         "a.droit",
+         "le SAD"
+        ]
+       ],
+       "explication": "SAG et SAD veulent dire sous-arbre gauche et sous-arbre droit. Tester « is None », c'est demander si un arbre est vide ; une feuille s'écrit Noeud(7) : une étiquette, sans fils."
+      }
+     ]
+    },
+    {
+     "duree": 3,
+     "items": [
+      {
+       "consigne": "Un sujet cache les attributs derrière des fonctions. Retrouve les paires : l'écriture du cours et celle du sujet.",
+       "code_gauche": true,
+       "paires": [
+        [
+         "a.valeur",
+         "racine(a)"
+        ],
+        [
+         "a.gauche",
+         "fils_gauche(a)"
+        ],
+        [
+         "a.droit",
+         "fils_droit(a)"
+        ],
+        [
+         "a is None",
+         "est_vide(a)"
+        ],
+        [
+         "None",
+         "l'arbre vide"
+        ],
+        [
+         "Noeud(5)",
+         "une feuille"
+        ]
+       ],
+       "explication": "racine(a) donne a.valeur, fils_gauche(a) et fils_droit(a) donnent a.gauche et a.droit, est_vide(a) teste a is None. Un sujet qui les donne n'a pas besoin de montrer sa classe."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
