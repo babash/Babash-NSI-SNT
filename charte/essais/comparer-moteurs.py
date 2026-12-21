@@ -17,7 +17,8 @@ la copie. On ne compare donc que le moteur.
   ligne pleine, réponse modèle, espaces insécables, code resserré ou réduit à l'écran). C'est une liste de ce qui est
   présent, pas une preuve : on regarde les pages qui changent.
 - Le PDF publié de chaque feuille : parmi les PDF des fiches qui citent la page (donnees/ressources/*.json) et ceux
-  que donne le nom du dossier, celui qui imprime les consignes de ses deux premières questions (T459).
+  que donne le nom du dossier, celui qui imprime les consignes de ses deux premières questions (T459) ; s'il y en a
+  plusieurs, ceux qui impriment le plus de ses consignes (T462 : le sien et le recueil).
 Le résultat (une ligne JSON par page) est repris là où il s'était arrêté si on relance avec la même --sortie
 (le conteneur redémarre). Le résumé final : les feuilles qui changent de nombre de pages (à corriger dans la page,
 dans la même publication que le moteur), puis les PDF publiés touchés.
@@ -158,10 +159,11 @@ def texte_pdf(pdf):
     return re.sub(r'\s+', '', t).casefold()
 
 
-def empreinte(pg):
-    """Ce que la feuille imprime à coup sûr et qu'aucune autre n'imprime : les consignes de ses deux premières
-    questions imprimées (data-consigne-papier si elle existe), sinon ses deux premiers titres de partie ; sans espaces,
-    en minuscules (30 caractères chacune)."""
+def empreinte(pg, tout=False):
+    """Ce que la feuille imprime à coup sûr : les consignes de ses deux premières questions imprimées
+    (data-consigne-papier si elle existe), sinon ses deux premiers titres de partie ; sans espaces, en minuscules
+    (30 caractères chacune). Avec tout=True : les consignes de toutes ses questions imprimées (T462 : deux feuilles
+    peuvent commencer par les mêmes questions, les automatismes des arbres)."""
     import html as H
     src = open(os.path.join(RACINE, pg), encoding='utf-8').read()
     out = []
@@ -177,7 +179,7 @@ def empreinte(pg):
         t = re.sub(r'\s+', '', t).casefold()[:30]
         if len(t) >= 12:
             out.append(t)
-        if len(out) == 2:
+        if len(out) == 2 and not tout:
             break
     if not out:         # une feuille sans question en section (un tableau de conversions) : ses deux premiers titres
         for m in re.finditer(r'<h2\b([^>]*)>(.*?)</h2>', src, re.S):
@@ -212,7 +214,13 @@ def pdf_publie(pg):
     emp = empreinte(pg)
     if not emp:
         return []
-    return sorted(c for c in cands if os.path.exists(os.path.join(RACINE, c)) and all(e in texte_pdf(c) for e in emp))
+    cands = [c for c in cands if os.path.exists(os.path.join(RACINE, c)) and all(e in texte_pdf(c) for e in emp)]
+    # T462 : deux feuilles qui commencent par les mêmes questions (arbres, feuilles 2 et 3 : des automatismes) sont
+    # toutes deux dans le PDF de l'autre. On ne garde que les PDF qui impriment le plus de consignes de la feuille :
+    # le sien et le recueil, qui les impriment toutes.
+    tout = empreinte(pg, tout=True)
+    score = {c: sum(e in texte_pdf(c) for e in tout) for c in cands}
+    return sorted(c for c in cands if score[c] == max(score.values()))
 
 
 def main():

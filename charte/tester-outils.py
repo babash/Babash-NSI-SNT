@@ -56,6 +56,9 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
 12. T368 : les liens du PDF sont cliquables et publics (un lien relatif récrit en adresse publique, la licence liée dans
    le pied de chaque page, « Code source sur GitHub » cliquable) ; un lien local est refusé (PDF effacé) ; dans un
    recueil, une feuille data-nouvelle-page imprime son encadré d'objectifs et « Nom et prénom ».
+13. T462 : comparer-moteurs.py relie chaque feuille à son PDF publié et au recueil, et à eux seuls, même quand deux
+   feuilles commencent par les mêmes questions (arbres, feuilles 2 et 3 : des automatismes) ; td-for.html ne donne
+   pas le PDF du cours. (À l'envers : l'outil de T459 donnait arbre-2.pdf et arbre-3.pdf aux deux feuilles.)
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -396,6 +399,34 @@ def essayer_bas_sans_pied(noter, mb):
              'bornes DIFFÉRENTES : ' + '; '.join(f'{k} {v}' for k, v in list(variantes.items()) + list(faite.items()))))
 
 
+ARBRES = 'nsi-terminale/fichiers/arbres-binaires-exercices-terminale/'
+PDF_ATTENDUS = {
+    ARBRES + 'arbre/feuille-2.html': [ARBRES + 'arbre-2.pdf', ARBRES + 'arbre.pdf'],
+    ARBRES + 'arbre/feuille-3.html': [ARBRES + 'arbre-3.pdf', ARBRES + 'arbre.pdf'],
+    ARBRES + 'abr/index.html': [ARBRES + 'abr-1.pdf', ARBRES + 'abr.pdf'],
+    'nsi-premiere/fichiers/bases-python/td-for.html': ['nsi-premiere/fichiers/bases-python/td-for.pdf'],
+}
+
+
+def essayer_pdf_publie(noter):
+    """T462 : le PDF publié d'une feuille, tel que le trouve comparer-moteurs.py (sans rien rendre)."""
+    spec = importlib.util.spec_from_file_location('comparer_moteurs', os.path.join(ICI, 'essais', 'comparer-moteurs.py'))
+    cm = importlib.util.module_from_spec(spec)
+    argv = sys.argv[:]
+    sys.argv = [sys.argv[0]]        # comparer-moteurs.py lit ses arguments en se chargeant
+    try:
+        spec.loader.exec_module(cm)
+    finally:
+        sys.argv = argv
+    faux = []
+    for page, attendus in PDF_ATTENDUS.items():
+        vus = cm.pdf_publie(page)
+        if vus != attendus:
+            faux.append(f'{page} : {vus} au lieu de {attendus}')
+    noter(not faux, 'comparer-moteurs.py : chaque feuille reliée à son PDF et au recueil seulement '
+          + ('(arbres feuilles 2 et 3, ABR feuille 1, td-for)' if not faux else '— ' + ' ; '.join(faux)))
+
+
 def essayer_densite(noter, base, pdf):
     spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(ICI, 'mesurer-blancs.py'))
     mb = importlib.util.module_from_spec(spec)
@@ -687,6 +718,7 @@ def main():
     essayer_t261(noter, base, pdf)
     essayer_t265(noter, base, pdf)
     essayer_t368(noter, base, pdf)
+    essayer_pdf_publie(noter)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):
