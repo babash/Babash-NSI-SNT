@@ -85,7 +85,7 @@ def somme_produit(a,b):
     return s, p</pre>
 
   <section class="td-q" data-type="trous" id="q1">
-    <p class="td-consigne">Pour chaque fonction, écris le nom de ses paramètres, séparés par des virgules (écris <code>aucun</code> s'il n'y en a pas).</p>
+    <p class="td-consigne" data-consigne-papier="Pour chaque fonction, écrire le nom de ses paramètres, séparés par des virgules (écrire aucun s'il n'y en a pas).">Pour chaque fonction, écris le nom de ses paramètres, séparés par des virgules (écris <code>aucun</code> s'il n'y en a pas).</p>
     <pre class="td-code">
 # compteur3          paramètres : [[aucun|Aucun|AUCUN|aucune|Aucune|AUCUNE|rien|Rien|RIEN|-|0]]
 # double_compteur3   paramètres : [[aucun|Aucun|AUCUN|aucune|Aucune|AUCUNE|rien|Rien|RIEN|-|0]]
@@ -99,7 +99,7 @@ def somme_produit(a,b):
   </section>
 
   <section class="td-q" data-type="trous" id="q2">
-    <p class="td-consigne">Pour chaque fonction, écris ses variables locales (<code>aucune</code> s'il n'y en a pas), puis le nombre de valeurs qu'elle renvoie.</p>
+    <p class="td-consigne" data-consigne-papier="Pour chaque fonction, écrire ses variables locales (aucune s'il n'y en a pas), puis le nombre de valeurs qu'elle renvoie.">Pour chaque fonction, écris ses variables locales (<code>aucune</code> s'il n'y en a pas), puis le nombre de valeurs qu'elle renvoie.</p>
     <pre class="td-code">
 # compteur3          locales : [[i]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
 # double_compteur3   locales : [[aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|rien|Rien|RIEN|-|0|None]]  renvoie [[0|aucune|Aucune|AUCUNE|aucun|Aucun|AUCUN|zéro|Zéro|ZÉRO]] valeur(s)
@@ -113,7 +113,7 @@ def somme_produit(a,b):
   </section>
 
   <section class="td-q" data-type="cases" id="q3">
-    <p class="td-consigne">Coche les appels justes : chacun donne les bons arguments et garde les éventuelles valeurs renvoyées dans des variables.</p>
+    <p class="td-consigne" data-consigne-papier="Cocher les appels justes : chacun donne les bons arguments et garde les éventuelles valeurs renvoyées dans des variables.">Coche les appels justes : chacun donne les bons arguments et garde les éventuelles valeurs renvoyées dans des variables.</p>
     <ul class="td-options">
       <li data-juste><code>c = calcule_cube(3)</code></li>
       <li data-juste><code>s, p = somme_produit(2, 5)</code></li>
@@ -130,7 +130,7 @@ def somme_produit(a,b):
   </section>
 
   <h2 class="td-partie">2. Il y a un truc qui cloche</h2>
-  <p>Pour chacun des codes suivants, découvre ce qui cloche dans la définition ou dans l'appel de la fonction.</p>
+  <p><span class="td-ecran-seul">Pour chacun des codes suivants, découvre ce qui cloche dans la définition ou dans l'appel de la fonction.</span><span class="td-papier-seul">Pour chacun des codes suivants, trouver ce qui cloche dans la définition ou dans l'appel de la fonction.</span></p>
 
   <section class="td-q" data-type="erreur" id="q4" data-fichier="aire.py" data-ligne="4">
     <p class="td-consigne">Ce programme s'arrête avec une erreur. Quelle ligne faut-il corriger ?</p>
@@ -167,8 +167,8 @@ print("Le perimetre du carre est", perimetre, "m")</pre>
     <div class="td-correction"><p>La fonction <b>affiche</b> 48 mais ne <b>renvoie</b> rien : <code>perimetre</code> reçoit <code>None</code>. Il faut écrire <code>return 4*longueur</code> à la ligne 2 (sortie vérifiée en l'exécutant).</p></div>
   </section>
 
-  <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">Ce programme se lance, mais il affiche <code>48</code>, puis <code>Le perimetre du carre est None m</code>. Explique ce qui cloche dans la définition ou dans l'appel de la fonction.</p>
+  <section class="td-q" data-type="libre" id="q5-papier" data-support="papier" data-lignes="2" data-ensemble>
+    <p class="td-consigne">Ce programme se lance, mais il affiche <code>48</code>, puis <code>Le perimetre du carre est None m</code>. Expliquer ce qui cloche dans la définition ou dans l'appel de la fonction.</p>
     <pre class="td-code">
 def perimetre_carre(longueur):
     print(4*longueur)
@@ -177,8 +177,10 @@ perimetre = perimetre_carre(12)
 print("Le perimetre du carre est", perimetre, "m")</pre>
   </section>
 
-  <section class="td-q" data-type="erreur" id="q6" data-fichier="quotient.py" data-ligne="1" data-reponse="def quotient(x,y):" data-cote="oui">
-    <p class="td-consigne">Ce programme ne se lance pas. Trouve la ligne, puis écris-la corrigée.</p>
+  <div class="td-cote-a-cote" data-proportions="2/5" data-ecran="pile">
+  <div class="td-col">
+  <section class="td-q" data-type="erreur" id="q6" data-fichier="quotient.py" data-ligne="1" data-reponse="def quotient(x,y):">
+    <p class="td-consigne" data-consigne-papier="Ce programme ne se lance pas. Trouver la ligne, puis l'écrire corrigée.">Ce programme ne se lance pas. Trouve la ligne, puis écris-la corrigée.</p>
     <pre class="td-code">
 def quotient(x,y)
     return x/y
@@ -193,6 +195,8 @@ SyntaxError: expected ':'</pre>
     <div class="td-correction"><p>Ligne 1 : une ligne <code>def</code> se termine par deux-points : <code>def quotient(x,y):</code>.</p></div>
   </section>
 
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="qcu" id="q7" data-support="ecran">
     <p class="td-consigne">Ce programme se lance sans erreur, mais il n'affiche rien. Pourquoi ?</p>
     <pre class="td-code">
@@ -211,13 +215,15 @@ aire_triangle_rectangle(1.7,2.5)</pre>
   </section>
 
   <section class="td-q" data-type="libre" id="q7-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">Ce programme se lance sans erreur, mais il n'affiche rien. Explique pourquoi.</p>
+    <p class="td-consigne">Ce programme se lance sans erreur, mais il n'affiche rien. Expliquer pourquoi.</p>
     <pre class="td-code">
 def aire_triangle_rectangle(base,hauteur):
     return base*hauteur/2
 
 aire_triangle_rectangle(1.7,2.5)</pre>
   </section>
+  </div>
+  </div>
 
   <section class="td-q" data-type="erreur" id="q8" data-fichier="distance.py" data-ligne="4">
     <p class="td-consigne">Ce programme s'arrête avec une erreur. Quelle ligne provoque l'erreur ?</p>
@@ -257,7 +263,7 @@ NameError: name 'math' is not defined. Did you forget to import 'math'?</pre>
   </section>
 
   <section class="td-q" data-type="libre" id="q9-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">On ajoute <code>import math</code> au début du programme précédent. Il affiche alors : <code>La distance euclidienne entre (1, 2) et (5, 7) est None m</code>. Explique ce qui cloche encore.</p>
+    <p class="td-consigne">On ajoute <code>import math</code> au début du programme précédent. Il affiche alors : <code>La distance euclidienne entre (1, 2) et (5, 7) est None m</code>. Expliquer ce qui cloche encore.</p>
   </section>
 
   <p class="td-ecran-seul"><b>La suite :</b> <a href="feuille-2.html">feuille 2 sur 3</a> (encore trois trucs qui clochent, puis prévoir la sortie), et <a href="feuille-3.html">feuille 3 sur 3</a> (compléter puis écrire des fonctions).</p>
