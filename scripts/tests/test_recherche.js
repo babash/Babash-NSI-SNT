@@ -248,7 +248,8 @@ console.log('Vraies fiches : « quiz », « QCM » et « questionnaire » (T315)
     const res = ixV.chercher(q).resultats;
     const max = Math.max(0, ...res.map(r => r.score));
     const cle = {};
-    res.forEach(r => { cle[r.id] = PV.cle(parV[r.id], {}, { couverture: r.couverture, score: r.score, max }, notreV(parV[r.id]) ? 1.25 : 1); });
+    const demande = R.typesDemandes(q, refsV);   // T384, comme la page
+    res.forEach(r => { cle[r.id] = PV.cle(parV[r.id], {}, { couverture: r.couverture, score: r.score, max }, notreV(parV[r.id]) ? 1.25 : 1, demande); });
     return res.map(r => r.id).sort((a, b) => R.comparerCles(cle[a], cle[b]) || (notreV(parV[b]) ? 1 : 0) - (notreV(parV[a]) ? 1 : 0)
       || R.normaliser(parV[a].titre).localeCompare(R.normaliser(parV[b].titre)));
   };
@@ -260,11 +261,52 @@ console.log('Vraies fiches : « quiz », « QCM » et « questionnaire » (T315)
     cas('« ' + q + ' » : le questionnaire Parcoursup n\'est pas dans les dix premiers', !l.slice(0, 10).includes(QUESTIONNAIRE),
       'rang : ' + (l.indexOf(QUESTIONNAIRE) + 1));
     cas('« ' + q + ' » : les cinq premiers sont des quizz ou des QCM Pronote', tete.length === 5 && tete.every(estQuiz), 'tête : ' + tete.join(', '));
-    /* « quiz » : le quiz de lyceum.fr (ressource d'ailleurs, « Quiz » dans son titre et ses mots-clés) peut passer
-       devant, comme le veut le bonus léger de T218 ; les quatre suivants au moins sont de l'enseignant. */
-    cas('« ' + q + ' » : au moins quatre des cinq premiers sont de l\'enseignant',
-      tete.filter(id => notreV(parV[id])).length >= 4, 'tête : ' + tete.map(id => id + ' (' + parV[id].origine + ')').join(', '));
+    /* T384 : le quiz de lyceum.fr (ressource d'ailleurs, obsolète) ne passe plus en tête de « quiz » */
+    cas('« ' + q + ' » : les cinq premiers sont de l\'enseignant',
+      tete.every(id => notreV(parV[id])), 'tête : ' + tete.map(id => id + ' (' + parV[id].origine + ')').join(', '));
   });
+  /* T384 : une ressource obsolète ne passe pas en tête ; le type que nomme la requête d'abord */
+  const LYCEUM = 'quiz-piles-files-lyceum';
+  const estCoursQuizz = id => ['cours', 'quizz'].every(t => (parV[id].types || []).includes(t));
+  const estRevision = id => (parV[id].types || []).includes('quizz') && !(parV[id].types || []).includes('cours');
+  const nonObs = id => parV[id].statut !== 'obsolete';
+  cas('le quiz de Lyceum existe, obsolète, de type Quizz', !!parV[LYCEUM] && parV[LYCEUM].statut === 'obsolete' &&
+    parV[LYCEUM].types.includes('quizz'));
+  ['quiz', 'quizz', 'Quiz'].forEach(q => {
+    const l = classe(q), iL = l.indexOf(LYCEUM);
+    cas('« ' + q + ' » trouve le quiz de Lyceum, après toutes les ressources non obsolètes', iL >= 0 &&
+      l.slice(iL + 1).every(id => !nonObs(id)), 'rang : ' + (iL + 1) + ' sur ' + l.length);
+    const quizz = l.filter(id => nonObs(id) && parV[id].types.includes('quizz'));
+    cas('« ' + q + ' » : les quizz d\'abord (' + quizz.length + '), avant les QCM Pronote', quizz.length > 20 &&
+      l.slice(0, quizz.length).every(id => quizz.includes(id)), 'tête : ' + l.slice(0, 5).join(', '));
+  });
+  ['cours-quizz', 'cours-quiz', 'cours quiz', 'Cours-Quizz'].forEach(q => {
+    const l = classe(q), nb = Object.keys(parV).filter(id => estCoursQuizz(id) && nonObs(id)).length;
+    cas('« ' + q + ' » : les ' + nb + ' cours-quizz d\'abord, avant les quizz de révision', nb > 20 &&
+      l.slice(0, nb).every(estCoursQuizz), 'tête : ' + l.slice(0, 5).join(', '));
+  });
+  ['quizz de révision', 'quiz de révision', 'révision-quizz'].forEach(q => {
+    const l = classe(q), nb = Object.keys(parV).filter(id => estRevision(id) && nonObs(id)).length;
+    cas('« ' + q + ' » : les ' + nb + ' quizz de révision d\'abord', nb >= 3 && l.slice(0, nb).every(estRevision),
+      'tête : ' + l.slice(0, 5).join(', '));
+  });
+  cas('« QCM » : quizz et QCM Pronote d\'abord (« QCM » est un libellé des deux)',
+    classe('QCM').slice(0, 20).every(estQuiz), 'tête : ' + classe('QCM').slice(0, 5).join(', '));
+  cas('« contrôle arbres » ne nomme pas qu\'un type : la pertinence seule', R.typesDemandes('contrôle arbres', refsV) === null);
+  cas('« le TD » nomme le type TD', (R.typesDemandes('le TD', refsV) || {}).noms + '' === 'TD');
+  cas('« jeu de rôle » : la plus longue expression (Activité débranchée), pas Jeu',
+    (R.typesDemandes('jeu de rôle', refsV) || {}).noms + '' === 'Activité débranchée');
+  cas('« cours-quizz » : la forme précise, pas le libellé alternatif de Quizz',
+    (R.typesDemandes('cours-quizz', refsV) || {}).noms + '' === 'cours-quizz');
+  cas('aucun type nommé : null', R.typesDemandes('arbres', refsV) === null && R.typesDemandes('', refsV) === null);
+  {
+    const PO = new R.Pertinence([{ id: 'a' }, { id: 'b', statut: 'obsolete' }], []);
+    const a = PO.cle({ id: 'a' }, {}, { couverture: 1, score: 1, max: 4 });
+    const b = PO.cle({ id: 'b', statut: 'obsolete' }, {}, { couverture: 1, score: 4, max: 4 });
+    const b2 = PO.cle({ id: 'b', statut: 'obsolete' }, {}, { couverture: 2, score: 4, max: 4 });
+    cas('une fiche obsolète passe après, à nombre égal de critères', R.comparerCles(a, b) < 0);
+    cas('le nombre de critères satisfaits reste premier, même obsolète', R.comparerCles(b2, a) < 0);
+  }
   cas('« questionnaire » trouve toujours le questionnaire Parcoursup, en tête', classe('questionnaire')[0] === QUESTIONNAIRE,
     'trouvées : ' + classe('questionnaire').slice(0, 5).join(', '));
   cas('« questionnaire » n\'est plus un synonyme de « Quizz »',

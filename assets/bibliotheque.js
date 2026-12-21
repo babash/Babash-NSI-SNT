@@ -198,7 +198,7 @@
   function deriver(f) {
     var prog = [];
     (f.programme || []).forEach(function (id) { prog = prog.concat(ascendanceProgramme(id)); });
-    /* Le filtre « Notions travaillées » porte sur la liste des notions travaillées et leurs notions plus larges ;
+    /* Le filtre « Toutes les notions (thésaurus) » porte sur la liste des notions travaillées et leurs notions plus larges ;
        une notion prérequise est seulement citée (elle compte un peu dans la recherche, et dans « classée sous ») */
     var notions = [], cites = {};
     ['travaillees', 'prerequises'].forEach(function (role) {
@@ -325,7 +325,8 @@
     var brut = index.chercher(texte);
     var par = {};
     brut.resultats.forEach(function (r, i) { r.rang = i; par[r.id] = r; });
-    resultat = { brut: brut, parId: par };
+    /* T384 : la requête ne nomme qu'un type (« quizz », « cours-quizz ») : ce type d'abord, dans le tri par pertinence */
+    resultat = { brut: brut, parId: par, demande: R.typesDemandes(texte, refs) };
     if (textes.etat === 'absent') chargerTextes();
   }
 
@@ -369,6 +370,8 @@
      y être seulement au second plan (« Ailleurs sur le web », « Sites ressources ») ; ZType, sans programme, n'est
      pas dans la vitrine. */
   var BONUS = 1.25;
+  /* T384 : mots-clés de recherche jamais affichés (formes normalisées ; voir la fiche complète) */
+  var MOTS_NON_AFFICHES = ['quiz', 'cours quiz'];
   var NOTRES = ['ma-creation', 'collegue'];
   var MISES_EN_AVANT = {
     terminale: ['terminus-jeu-commandes', 'cybercase'],
@@ -394,17 +397,18 @@
     var tri = triEffectif();
     var cles = {};
     if (tri === 'pertinence') {
-      var max = 0;
+      var max = 0, demande = resultat ? resultat.demande : null;
       if (resultat) resultat.brut.resultats.forEach(function (r) { max = Math.max(max, r.score); });
       liste.forEach(function (f) {
         var r = resultat && resultat.parId[f.id];
         cles[f.id] = pertinence.cle(f, etat.filtres, r ? { couverture: r.couverture, score: r.score, max: max } : null,
-                                    notre(f) ? BONUS : 1);
+                                    notre(f) ? BONUS : 1, demande);
       });
     }
     var cmp = {
-      /* T218 : critères satisfaits, puis poids (R.Pertinence, avec le bonus), puis l'enseignant et ses collègues
-         d'abord, puis le titre */
+      /* T218 : critères satisfaits, puis (T384) une ressource obsolète après les autres et le type que nomme la
+         requête d'abord, puis poids (R.Pertinence, avec le bonus), puis l'enseignant et ses collègues d'abord,
+         puis le titre */
       pertinence: function (a, b) {
         return R.comparerCles(cles[a.id], cles[b.id]) || (notre(b) ? 1 : 0) - (notre(a) ? 1 : 0) || cmp.titre(a, b);
       },
@@ -671,7 +675,7 @@
     ui.filtres.appendChild(el('p', { class: 'filtres-aide', id: 'filtres-aide' }, [
       'Dans les listes (Type, Niveau, Origine…), sur une valeur ronde : ', el('b', null, 'un appui'), ' l\'inclut (' + String.fromCharCode(0x2713) + '), ',
       el('b', null, 'deux'), ' l\'excluent (« sans »), ', el('b', null, 'trois'), ' la remettent à rien ; au clavier, Espace ou Entrée, et Suppr remet à rien. ',
-      'Programme officiel et Notions travaillées gardent leurs cases carrées, à cocher.'
+      'Programme officiel et Toutes les notions (thésaurus) gardent leurs cases carrées, à cocher.'
     ]));
     var actifs = 0;
     FILTRES.forEach(function (F) {
@@ -812,6 +816,12 @@
   }
 
   /* La recherche nomme une notion clé : une carte vers sa page, en tête des résultats */
+  /* T384 (suite A6 de T366) : le chiffre d'une notion clé compte les ressources de son niveau ; « aucune ressource »
+     le dit, car la recherche montre parfois juste en dessous une ressource d'un autre niveau */
+  function deNiveau(niveau) {
+    return { terminale: 'de terminale', premiere: 'de première', seconde: 'de SNT' }[niveau] || 'de ce niveau';
+  }
+
   function carteRecherche() {
     if (!NC || !etat.lu || (!etat.lu.cles.length && !etat.nivLu.length)) return null;
     var out = el('div', { class: 'nc-cartes' });
@@ -826,7 +836,7 @@
       var lignes = [el('p', { class: 'nc-carte-titre' }, ['Notion clé : ', a])];
       var detail = n ? O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, '
         + (k.liste.niveau === 'terminale' ? 'TD type bac, ' : '') + 'réviser, contrôle.'
-        : 'Aucune ressource de la bibliothèque sur cette notion pour l\'instant.';
+        : 'Aucune ressource ' + deNiveau(k.liste.niveau) + ' sur cette notion pour l\'instant.';
       lignes.push(el('p', null, detail));
       if (k.bac && k.annales_requete) {
         lignes.push(el('p', null, [lienAnnales(k, O.pluriel(k.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'),
@@ -860,7 +870,7 @@
       el('h2', null, k.libelle),
       el('p', null, NC.nomNiveau(L.niveau) + ' · ' + O.pluriel(liste.length, 'ressource', 'ressources') +
         (liste.length < NC.nombre(k.cle) ? ' avec ces filtres (' + NC.nombre(k.cle) + ' sans eux)' : '') +
-        ', rangées par étape de séquence (proposition déduite du type de chaque ressource).'),
+        ', rangées par étape de séquence (proposition déduite du type, des mots-clés, du titre et de l\'origine de chaque ressource).'),
       fines.length ? el('p', { class: 'nc-fines' }, 'Notions du thésaurus réunies : ' + fines.join(', ') + '.') : null
     ]));
     if (k.bac && k.annales_requete) {
@@ -1033,8 +1043,8 @@
     /* T404 : une notion clé sans ressource (sa pastille est en pointillés) : on le dit, et on garde les sujets du bac */
     var kv = cleUnique();
     if (kv && !etat.q && !NC.nombre(kv.cle) && nbFiltresActifs() === 1) {
-      out.appendChild(el('p', { class: 'vide' }, 'Aucune ressource de la bibliothèque sur « ' + kv.libelle + ' » (' +
-        NC.nomNiveau(kv.liste.niveau) + ') pour l\'instant.'));
+      out.appendChild(el('p', { class: 'vide' }, 'Aucune ressource ' + deNiveau(kv.liste.niveau) + ' sur « ' + kv.libelle +
+        ' » pour l\'instant.'));
       if (kv.bac && kv.annales_requete) {
         out.appendChild(el('p', null, [lienAnnales(kv, O.pluriel(kv.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'), '.']));
       }
@@ -1341,8 +1351,11 @@
       })));
     }
     if (f.credits) { art.appendChild(el('h3', null, 'Crédits')); art.appendChild(el('p', null, f.credits)); }
-    if ((f.mots_cles || []).length) {
-      art.appendChild(el('p', { class: 'tags' }, f.mots_cles.map(function (m) { return el('span', null, m); })));
+    /* T384 : « Quizz avec deux z partout » (décision de l'enseignant du 7/12) : les mots-clés techniques « quiz » et
+       « cours-quiz », gardés dans les fiches pour la recherche, ne sont pas affichés */
+    var motsAffiches = (f.mots_cles || []).filter(function (m) { return MOTS_NON_AFFICHES.indexOf(R.normaliser(m)) < 0; });
+    if (motsAffiches.length) {
+      art.appendChild(el('p', { class: 'tags' }, motsAffiches.map(function (m) { return el('span', null, m); })));
     }
     main.appendChild(art);
   }
