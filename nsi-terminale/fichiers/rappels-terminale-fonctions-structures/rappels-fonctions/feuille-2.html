@@ -52,7 +52,7 @@
   </header>
 
   <h2 class="td-partie">3. Comprendre un algorithme</h2>
-  <p>Pour chaque fonction : déroule l'exécution pas à pas, puis dis ce qu'elle fait.</p>
+  <p><span class="td-ecran-seul">Pour chaque fonction : déroule l'exécution pas à pas, puis dis ce qu'elle fait.</span><span class="td-papier-seul">Pour chaque fonction : dérouler l'exécution pas à pas, puis dire ce qu'elle fait.</span></p>
 
   <pre class="td-code">
 def mystere(n):
@@ -64,7 +64,7 @@ def mystere(n):
 mystere(5)</pre>
 
   <section class="td-q" data-type="trous" id="q9">
-    <p class="td-consigne">Complète le déroulé de <code>mystere(5)</code> : les valeurs de <code>i</code> et de <code>a</code> à la fin de chaque tour.</p>
+    <p class="td-consigne"><span class="td-ecran-seul">Complète</span><span class="td-papier-seul">Compléter</span> le déroulé de <code>mystere(5)</code> : les valeurs de <code>i</code> et de <code>a</code> à la fin de chaque tour.</p>
     <pre class="td-code">
 #        (i, a)
 avant  = (None, 1)
@@ -95,6 +95,8 @@ renvoie = [[120]]</pre>
     <div class="td-correction"><p>Elle renvoie le produit 1 × 2 × … × n, la factorielle de n.</p></div>
   </section>
 
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col" data-largeur-papier="contenu">
   <section class="td-q" data-type="sortie" id="q11" data-cote="oui">
     <p class="td-consigne">Qu'affiche ce programme ?</p>
     <pre class="td-code">
@@ -112,6 +114,8 @@ print(mystere(46, 12))</pre>
     <div class="td-correction"><p><code>temp</code> = 46, puis <code>a</code> = 12, puis <code>b</code> = 46 : le programme affiche <code>(12, 46)</code>.</p></div>
   </section>
 
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="qcu" data-support="ecran" id="q12">
     <p class="td-consigne">Que fait cette fonction <code>mystere(a, b)</code> ?</p>
     <ul class="td-options">
@@ -128,6 +132,7 @@ print(mystere(46, 12))</pre>
     <div class="td-correction"><p>Elle renvoie les deux nombres dans l'ordre croissant : si <code>a &gt; b</code>, elle les échange.</p></div>
   </section>
 
+
   <section class="td-q" data-type="sortie" id="q13" data-cote="oui">
     <p class="td-consigne">Qu'affiche ce programme ?</p>
     <pre class="td-code">
@@ -142,7 +147,11 @@ print(mystere([3, 6, 10, 1, 0], 5))</pre>
     <p class="td-aide">Chaque case du tableau est multipliée par 5.</p>
     <div class="td-correction"><p>La fonction multiplie chaque élément du tableau par <code>n</code> (et modifie le tableau lui-même) : <code>[15, 30, 50, 5, 0]</code>.</p></div>
   </section>
+  </div>
+  </div>
 
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col" data-largeur-papier="contenu">
   <section class="td-q" data-type="sortie" id="q14">
     <p class="td-consigne">Qu'affiche ce programme ?</p>
     <pre class="td-code">
@@ -159,6 +168,8 @@ False</pre>
     <div class="td-correction"><p>3 = 3, 6 = 6, 10 = 10, puis pour i = 4 : <code>tab[3]</code> vaut 1 et <code>tab[-4]</code> vaut 4. Ils sont différents : la fonction renvoie <code>False</code>.</p></div>
   </section>
 
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="qcu" data-support="ecran" id="q15">
     <p class="td-consigne">Que fait cette fonction <code>mystere(tab)</code> ?</p>
     <ul class="td-options">
@@ -174,6 +185,8 @@ False</pre>
     <p class="td-consigne">Que fait cette fonction <code>mystere(tab)</code> ?</p>
     <div class="td-correction"><p>Elle renvoie <code>True</code> si le tableau se lit pareil dans les deux sens (un palindrome), <code>False</code> sinon.</p></div>
   </section>
+  </div>
+  </div>
 
   <section class="td-q" data-type="sortie" id="q16">
     <p class="td-consigne">Qu'affiche ce programme ?</p>
