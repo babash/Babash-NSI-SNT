@@ -91,10 +91,22 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   plus ancien (`dm-premiers-pas`, `exercices-boucles`, `exercices-variables`, `tp-boucles-sapin-juste-prix-des`,
   `td-bac-graphes-2`) ; T373 en a refait 6 avec `charte/imprimer-td.py` de la branche, identiques en texte, en pixels et
   en liens. Trois PDF sont
-  restés tels qu'avant, sans ces liens, à remettre en page puis à refaire : `tp-pygame-attrape-objets.pdf` (question 29),
+  restés tels qu'avant, sans la licence liée au pied de chaque page, à remettre en page puis à refaire : `tp-pygame-attrape-objets.pdf` (question 29),
   `seance-revision-eleves.pdf` (l'encadré de la feuille 2, imprimé dans un recueil depuis T368, sépare la question 7 de
   sa place pour répondre) et `dm-conversion-binaire-liste.pdf` (le code de départ de la question 3 s'imprimerait deux
-  fois) ; les 7 témoins du Designer (`charte/essais/`, `charte/td-pilote/`) ne sont pas refaits. Le 14 décembre 2026
+  fois ; fait le 21 novembre 2026, il a la licence liée sur sa dernière page seulement, et le lien « Code source ») ; les 7 témoins du Designer (`charte/essais/`, `charte/td-pilote/`) ne sont pas refaits. Le
+  21 décembre 2026 (moteur T393 : « Ta réponse : » n'est plus imprimé, le pied d'une feuille à deux noms passe en
+  police du texte), le Gardien T396 a refait les 58 PDF que ce moteur change (sur 59 visés,
+  `arbre-phylogenetique-corrige.pdf` reste identique ; les 7 PDF repris par l'Atelier T394 sont laissés à sa
+  branche) : chaque recette (pages et ordre, `--corrige`, recueil par `pdfunite`, d'après les fiches) est d'abord
+  validée en refaisant le PDF publié avec le moteur de `main`, qui le redonne à l'identique en texte et en pixels
+  (59 sur 59) ; avec le nouveau moteur, seuls changent le pied (199 pages) et la place de « Ta réponse : »
+  (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. La mesure des blancs d'`imprimer-td.py` lit le
+  pied : le bas compte 1 mm de plus, et cinq alertes naissent sans que la page change (densité de 80 à 79 % en
+  page 1 de `dm-premiers-pas` ; de 15 à 16 mm de bas en page 4 de Golden Sac, 3 de l'Odyssée, 1 de la feuille 3
+  des arbres et 3 du TD 2 de POO). La correction se rejoue aussi dans la page elle-même (la saisie et
+  « Vérifier » en JavaScript, le moteur de `main` servi à la place de celui de la branche) : 131 pages,
+  1 341 questions, 8 268 saisies, aucun verdict ni retour différent. Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
@@ -229,7 +241,8 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   est imprimée telle quelle, si chaque lien vers le site vise un fichier du dépôt, et s'il reste un lien local ou
   relatif, ou une ancienne adresse de dépôt (`scripts/depots-renommes/`) ; il ne vérifie pas les autres adresses
   (`babash.github.io` est injoignable depuis les sessions : « Vérifier le site » les contrôle en ligne). Le
-  15 décembre 2026 : 89 PDF, 338 pages liées, 0 défaut. Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  15 décembre 2026 : 89 PDF, 338 pages liées, 0 défaut ; le 21 décembre 2026, les 58 PDF refaits avec le moteur
+  T393 : 215 pages liées, 0 défaut. Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
