@@ -73,7 +73,7 @@ else:
     <div class="td-correction"><p>Si le stock vaut 0, on affiche « Rupture » ; sinon, s&#x27;il est inférieur à 5, on affiche « Bientôt vide » ; sinon, on affiche « En stock ».</p></div>
   </section>
   <section class="td-q" data-type="libre" id="m1-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">a) Que veut dire ce code ? Dis-le en français.</p>
+    <p class="td-consigne">a) Que veut dire ce code ? <span class="td-ecran-seul">Dis-le</span><span class="td-papier-seul">Le dire</span> en français.</p>
 <pre class="td-code">
 if stock == 0:
     print(&quot;Rupture&quot;)
@@ -99,16 +99,16 @@ est()</pre>
     <div class="td-correction"><p>On répète 3 fois : le robot avance d&#x27;une case vers le nord. Ensuite, il avance une seule fois d&#x27;une case vers l&#x27;est.</p></div>
   </section>
   <section class="td-q" data-type="libre" id="m2-papier" data-support="papier" data-lignes="2">
-    <p class="td-consigne">b) Robot. Que veut dire ce code ? Dis-le en français.</p>
+    <p class="td-consigne">b) Robot. Que veut dire ce code ? <span class="td-ecran-seul">Dis-le</span><span class="td-papier-seul">Le dire</span> en français.</p>
 <pre class="td-code">
 for i in range(3):
     nord()
 est()</pre>
     <div class="td-correction"><p>On répète 3 fois : le robot avance d&#x27;une case vers le nord. Ensuite, il avance une seule fois d&#x27;une case vers l&#x27;est.</p></div>
   </section>
-  <h2 class="td-partie">2. Trouve l'erreur (3 points)</h2>
+  <h2 class="td-partie">2. <span class="td-ecran-seul">Trouve</span><span class="td-papier-seul">Trouver</span> l'erreur (3 points)</h2>
   <section class="td-q" data-type="erreur" id="m3" data-fichier="majeur.py" data-ligne="2" data-reponse="    print(&quot;Majeur&quot;)">
-    <p class="td-consigne">a) Ce programme ne se lance pas. Trouve la ligne fautive et corrige-la.</p>
+    <p class="td-consigne">a) Ce programme ne se lance pas. <span class="td-ecran-seul">Trouve la ligne fautive et corrige-la.</span><span class="td-papier-seul">Trouver la ligne fautive et la corriger.</span></p>
     <script type="text/x-python" class="td-preambule">
 age = 20
 </script>
@@ -124,7 +124,7 @@ IndentationError: expected an indented block after &#x27;if&#x27; statement on l
     <div class="td-correction"><p>Ligne 2 : <code>print(&quot;Majeur&quot;)</code>, décalée de 4 espaces. La ligne sous le if doit être indentée (4 espaces).</p></div>
   </section>
   <section class="td-q" data-type="courte" id="m4" data-comparer="code" data-reponse="for i in range(1, 6):|for i in range(1,6):|for i in range(1, 5+1):|for i in range(1,5+1):">
-    <p class="td-consigne">b) Il doit afficher les nombres de 1 à 5, mais 5 n&#x27;apparaît pas. Réécris la ligne fautive, corrigée.</p>
+    <p class="td-consigne">b) Il doit afficher les nombres de 1 à 5, mais 5 n&#x27;apparaît pas. <span class="td-ecran-seul">Réécris</span><span class="td-papier-seul">Réécrire</span> la ligne fautive, corrigée.</p>
 <pre class="td-code">
 for i in range(1, 5):
     print(i)</pre>
@@ -133,8 +133,8 @@ for i in range(1, 5):
     <p class="td-aide">range(a, b) s'arrête juste avant b.</p>
     <div class="td-correction"><p><code>for i in range(1, 6):</code> : range s&#x27;arrête juste avant sa fin : pour aller jusqu&#x27;à 5, on écrit 6.</p></div>
   </section>
-  <section class="td-q" data-type="erreur" id="m5" data-fichier="taille.py" data-ligne="3" data-reponse="elif x &gt; 5:">
-    <p class="td-consigne">c) Ce programme ne se lance pas. Trouve la ligne fautive et corrige-la.</p>
+  <section class="td-q" data-type="erreur" id="m5" data-fichier="taille.py" data-ligne="3" data-reponse="elif x &gt; 5:" data-cote="oui" data-cote-reponse="dessous">
+    <p class="td-consigne">c) Ce programme ne se lance pas. <span class="td-ecran-seul">Trouve la ligne fautive et corrige-la.</span><span class="td-papier-seul">Trouver la ligne fautive et la corriger.</span></p>
     <script type="text/x-python" class="td-preambule">
 x = 7
 </script>
@@ -151,8 +151,10 @@ SyntaxError: expected &#x27;:&#x27;</pre>
     <p class="td-aide"><code>expected ':'</code> : Python attendait les deux-points juste après <code>else</code>.</p>
     <div class="td-correction"><p>Ligne 3 : <code>elif x &gt; 5:</code>. else ne prend jamais de condition. Pour tester une autre condition, on écrit elif.</p></div>
   </section>
-  <h2 class="td-partie">3. Complète le code (2 points)</h2>
-  <section class="td-q" data-type="trous" id="m6">
+  <h2 class="td-partie">3. <span class="td-ecran-seul">Complète</span><span class="td-papier-seul">Compléter</span> le code (2 points)</h2>
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col">
+  <section class="td-q" data-type="trous" id="m6" data-trous-papier="reponse">
     <p class="td-consigne">a) <b>Somme.</b> Le programme calcule et affiche 1 + 2 + 3 + … + 50.</p>
     <pre class="td-code">
 total = [[0]]
@@ -168,7 +170,9 @@ for i in range(1, 51):
     total = total + i
 print(total)</pre><p>Le programme affiche 1275.</p></div>
   </section>
-  <section class="td-q" data-type="trous" id="m7">
+  </div>
+  <div class="td-col">
+  <section class="td-q" data-type="trous" id="m7" data-trous-papier="reponse">
     <p class="td-consigne">b) <b>Tirelire.</b> Elle contient 20 €. On ajoute 15 € par semaine. Le programme affiche le nombre de semaines pour atteindre 100 €.</p>
     <pre class="td-code">
 argent = 20
@@ -188,8 +192,10 @@ while argent &lt; 100:
     semaines = semaines + 1
 print(semaines)</pre><p>Le programme affiche 6.</p></div>
   </section>
+  </div>
+  </div>
   <h2 class="td-partie">4. Où se trouve le robot ? (3 points)</h2>
-  <p>Le robot part de A5. Trace le trajet et note la case d'arrivée. <code>nord()</code>, <code>sud()</code>, <code>est()</code>, <code>ouest()</code> le déplacent d'une case ; <code>obstacleNord()</code>… renvoient <code>True</code> si la case voisine est un obstacle ou le bord. Le nord est en haut.</p>
+  <p>Le robot part de A5. <span class="td-ecran-seul">Trace le trajet et note la case d'arrivée.</span><span class="td-papier-seul">Tracer le trajet et noter la case d'arrivée.</span> <code>nord()</code>, <code>sud()</code>, <code>est()</code>, <code>ouest()</code> le déplacent d'une case ; <code>obstacleNord()</code>… renvoient <code>True</code> si la case voisine est un obstacle ou le bord. Le nord est en haut.</p>
   <section class="td-q" data-type="courte" id="m8" data-reponse="D4" data-etiquette="Arrivée :">
     <p class="td-consigne">a) Où arrive le robot ?</p>
 <pre class="td-code">
