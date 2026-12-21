@@ -801,6 +801,20 @@ def main():
           const e = [...document.querySelectorAll('.td-q .td-ligne-champ > label:not(.td-etiquette-defaut)')];
           return { defaut: d.length, imprimees: d.filter(v).length, etiquettes: e.length, etiquettes_imprimees: e.filter(v).length }; }""")
         ok(r['defaut'] > 0 and r['imprimees'] == 0 and r['etiquettes_imprimees'] == r['etiquettes'], f'papier : « Ta réponse : » jamais imprimé, une data-etiquette toujours ({r})')
+        # T459 (R15, 15/12) : « Trouve l'erreur » imprime « Ligne corrigée : » (l'écran garde « Écris cette ligne corrigée : ») ;
+        # l'étiquette « ERREUR » ne descend pas sur l'encre de la première ligne du message : sa boîte mord de 3 px au plus
+        # sur la boîte de la ligne (l'interligne, au-dessus de l'encre) ; avec le moteur d'avant, 6 px
+        r = p.evaluate("""() => { const lab = [...document.querySelectorAll('.td-q[data-type="erreur"] .td-ligne-champ > label')];
+          const chev = []; document.querySelectorAll('.td-erreur-bloc').forEach(b => { const e = b.querySelector('.td-etiquette-console'), l = b.querySelector('pre.td-erreur .td-l');
+            if (!e || !l || !e.getClientRects().length) return; const rg = document.createRange(); rg.selectNodeContents(l); const t = rg.getClientRects()[0], re = e.getBoundingClientRect();
+            if (t) chev.push(Math.round((re.bottom - t.top) * 10) / 10); });
+          return { papier: [...new Set(lab.map(l => l.innerText.replace(/\\s+/g, ' ').trim()))], n: lab.length, chevauchement_px: chev }; }""")
+        ok(r['n'] > 0 and r['papier'] == ['Ligne corrigée :'] and r['chevauchement_px'] and all(c <= 3 for c in r['chevauchement_px']),
+           f'papier : « Ligne corrigée : » ; l\'étiquette « ERREUR » au-dessus de la 1re ligne du message ({r})')
+        p.emulate_media(media='screen'); p.goto(pages['essais']); p.wait_for_timeout(300)
+        r = p.evaluate("""() => [...new Set([...document.querySelectorAll('.td-q[data-type="erreur"] .td-ligne-champ > label')].map(l => l.innerText.replace(/\\s+/g, ' ').trim()))]""")
+        ok(r and all(x in ('Écris cette ligne corrigée :', 'Écris cette ligne corrigée, avec ses espaces de début de ligne :') for x in r), f'écran : « Écris cette ligne corrigée : » inchangé ({r})')
+        p.emulate_media(media='print')
         # T393 : le pied de deux noms (37 à 46 caractères) en police du texte, à 10 mm au moins des bords
         p.goto(base + '/nsi-premiere/fichiers/dm-flash-premiere/dm-premiers-pas/index.html'); p.wait_for_timeout(300)
         r = p.evaluate("() => { const s = document.getElementById('td-pied-auteurs'); return { n: document.querySelector('main').getAttribute('data-auteurs').length, police: !!s && /Atkinson/.test(s.textContent) }; }")
