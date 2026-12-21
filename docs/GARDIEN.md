@@ -155,7 +155,15 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   d'un nom), 1 mm de plus sur une ; six alertes « blanc en bas » disparaissent et une alerte de trou revient (page 1
   des rappels sur les fonctions, qui l'avait avec l'ancien pied en police du code) ; sur un PDF fait par LaTeX dont
   le pied est tout entier au-dessus de la marge de 12 mm, ce pied reste mesuré avec la page, et la zone descend de
-  2 mm (de 285 à 287 mm). Le 14 décembre 2026
+  2 mm (de 285 à 287 mm). Au second tour (T463, après les corrections du Designer T462), les 14 PDF refaits avec la
+  fusion sont identiques à ceux du premier tour (texte, pixels à 100 ppp, liens), et les mesures se refont à
+  l'identique ; le nombre de noms du pied, lu page par page et non sur la seule page 1 de chaque PDF, montre que la
+  page qui gagne 1 mm a un pied d'un nom (121 pages à pied d'un nom, dont 120 inchangées) : c'est la page 1 de
+  `td-bac-processus-3`, dont le code coupé en bas de page descend dans la marge, si près du pied que celui-ci n'est
+  reconnu ni par l'ancien outil ni par le nouveau. Un outil qui relie une feuille à son PDF se contrôle sur toutes
+  les feuilles, avec l'ancienne et la nouvelle version : `comparer-moteurs.py` de T462 ne relie plus une feuille qu'à
+  son PDF et au recueil (5 rattachements changent sur 131 pages, tous justes ; la liste des 14 PDF touchés ne change
+  pas), et l'essai 13 de `tester-outils.py` échoue avec la version d'avant. Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
