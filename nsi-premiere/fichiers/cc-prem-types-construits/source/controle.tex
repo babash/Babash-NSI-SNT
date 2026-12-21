@@ -63,7 +63,7 @@
 \fbox{\parbox{\linewidth}{
 \begin{center}
 Le devoir est à rédiger sur feuille libre.\\
-La clarté de la rédaction et les explications font partie intégrante de la notation. Pour les questions demandant du code, respectez la syntaxe Python et soyez attentifs aux détails.
+La clarté de la rédaction et les explications font partie intégrante de la notation. Pour les questions demandant du code, respecter la syntaxe Python et faire attention aux détails.
 \end{center}
 
 
@@ -109,16 +109,16 @@ La clarté de la rédaction et les explications font partie intégrante de la no
 
 \question[1] L’entreprise MayPy Express, spécialisée dans le transport routier de marchandises, souhaite développer un logiciel pour mieux gérer ses opérations : chauffeurs, trajets, véhicules, livraisons...
 Vous faites partie de l’équipe en charge du développement.
-Pour chaque situation, choisis la structure de données la plus adaptée : str, tuple, list, ou dict.
+Pour chaque situation, choisir la structure de données la plus adaptée : str, tuple, list, ou dict.
 \begin{parts}
     \part Chaque matin, la secrétaire doit enregistrer les chauffeurs disponibles pour affecter des trajets. Des chauffeurs peuvent être ajoutés ou retirés au cours de la journée (ajouts ou retraits).\\
-    Quelle structure de données est la plus adaptée ? Justifie brièvement.
+    Quelle structure de données est la plus adaptée ? Justifier brièvement.
     \part Pour optimiser les trajets, le logiciel stocke les coordonnées GPS fixes de chaque entrepôt sous forme (latitude, longitude).\\
-    Quelle structure de données est la plus adaptée ? Justifie brièvement.
+    Quelle structure de données est la plus adaptée ? Justifier brièvement.
     \part Chaque camion a un identifiant unique (plaque d'immatriculation), et on souhaite enregistrer le nombre de livraisons effectuées par chacun des camions.\\
-    Quelle structure de données est la plus adaptée ? Justifie brièvement.
+    Quelle structure de données est la plus adaptée ? Justifier brièvement.
     \part Chaque colis a un code de suivi unique (ex. : "XP2025AB12"). Le logiciel doit pouvoir analyser ce code caractère par caractère (par exemple, pour vérifier la structure du code).\\
-    Quelle structure de données est la plus adaptée ? Justifie brièvement.
+    Quelle structure de données est la plus adaptée ? Justifier brièvement.
 \end{parts}
 
 \section{Identifier le type d'une variable}
@@ -140,7 +140,7 @@ for temp in temperatures.values():
 
 \end{lstlisting}
 \begin{parts}
-    \part Donner le type de chaucne des  variable :
+    \part Donner le type de chaque variable :
     \begin{itemize}
         \item message :
         \item distances :
@@ -149,8 +149,8 @@ for temp in temperatures.values():
         \item i :
         \item temp :
     \end{itemize}
-    \part Quel type de parcours est utilise à la ligne 9 ?
-    \part Quel type de parcours est utilise à la ligne 11 ?
+    \part Quel type de parcours est utilisé à la ligne 9 ?
+    \part Quel type de parcours est utilisé à la ligne 11 ?
     
 \end{parts}
 
@@ -174,7 +174,7 @@ camions = {
     \begin{lstlisting}[language=Python]
 print(camions["ZZ-999-ZZ"])\end{lstlisting}
     \part On veut afficher toutes les plaques d’immatriculation des camions.
-    Écrire le code à utiliser pour cela ?
+    Écrire le code à utiliser pour cela.
     \part Quel est le code à utiliser pour afficher chaque plaque et sa capacité, une par ligne ?
     (Exemple attendu : Camion AB-123-CD : 12 tonnes)
     \part Que va afficher ce code ?
@@ -201,12 +201,12 @@ carre4 = [[ 4,  5, 11, 14],
           [ 6,  8, 13, 12],
           [ 9, 16,  2,  7]]\end{lstlisting}
           
-\question[4] Essayons de comprendre la notion de carré magique.
+\question[4] On cherche à comprendre la notion de carré magique.
 \begin{parts}
     \item Que vaut $carre4[2][1]$ ?
-    \item Prouvez que $carre3$ est magique pour cela vérifie que chaque ligne, colonne et diagonale a la même somme.
+    \item Montrer que $carre3$ est magique ; pour cela, vérifier que chaque ligne, colonne et diagonale a la même somme.
     \item Pourquoi $carre4$ n'est-il pas magique ?
-    \item Donnez un carré magique de cote 4.
+    \item Donner un carré magique de côté 4.
 \end{parts}
 
 On propose le code suivant :
@@ -221,16 +221,16 @@ def somme_ligne(carre: list, n: int) -> int:
         somme = somme + nombre
     return somme
 \end{lstlisting}
-\question[3] Nous cherchons maintenant à automatiser la détection d'un carré magique.
+\question[3] On cherche maintenant à automatiser la détection d'un carré magique.
 \begin{parts}
     \part Que vaut somme\_ligne(carre4, 2) ? À quoi sert cette fonction ?
     \part Écrire le code d’une fonction qui prend un carré en paramètre et qui vérifie que les sommes de nombres de chaque ligne sont égales.
-    Vous pourrez utiliser la fonction somme\_ligne.
+    On pourra utiliser la fonction somme\_ligne.
     \part Proposer le code d’une fonction somme\_colonne(carre, n) qui prend un carré en paramètre ainsi que le numéro d’une colonne, et qui renvoie la somme des nombres de cette colonne.
 \end{parts}
 
 
-\question[2] [Bonus] Écrivez une fonction est\_magique qui prend un carré en paramètre et renvoie True si le carré est magique et False sinon.
+\question[2] [Bonus] Écrire une fonction est\_magique qui prend un carré en paramètre et renvoie True si le carré est magique et False sinon.
 
 \end{questions}
 
