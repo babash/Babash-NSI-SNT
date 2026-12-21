@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <quiz>
-	<!--Pour l'enseignant·e. QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16. Première NSI. Notions : Écriture binaire et hexadécimale ; Codage des couleurs. Programme (2019) : Écriture d'un entier positif dans une base b ⩾ 2. Objectif : Lire l'écriture hexadécimale ; la convertir à la main en décimal et en binaire, et passer du décimal à l'hexadécimal. Moment conseillé : après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur. 12 questions (8 choix uniques, 2 choix multiples, 1 association, 1 nombre à saisir), 20 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote). Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d'ouverture. Régler le devoir pour afficher la correction et les retours après chaque réponse : l'ouverture dit à l'élève de lire le retour (réglage à essayer dans Pronote). Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16. Version 2.0, 15/12/2026. Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : Binaire, hexadécimal : où en es-tu ? Ce QCM t'entraîne à lire et à écrire un entier en hexadécimal. Tu vérifies que tu sais convertir un nombre ou une couleur d'une base à l'autre. 12 questions, 20 minutes environ : tu cliques, coches, tapes ou relies. Garde un brouillon. Une erreur t'aide : lis le retour.-->
+	<!--Pour l'enseignant·e. QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16. Première NSI. Notions : Écriture binaire et hexadécimale ; Codage des couleurs. Programme (2019) : Écriture d'un entier positif dans une base b ⩾ 2. Objectif : Lire l'écriture hexadécimale ; la convertir à la main en décimal et en binaire, et passer du décimal à l'hexadécimal. Moment conseillé : après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur. 12 questions (8 choix uniques, 2 choix multiples, 1 association, 1 nombre à saisir), 20 minutes environ (calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise). 1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer) ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote). Tout se corrige seul, sans intervention. Ne pas mélanger les questions : la question 1 porte le texte d'ouverture. Régler le devoir pour afficher la correction et les retours après chaque réponse : l'ouverture dit à l'élève de lire le retour (réglage à essayer dans Pronote). Auteur : Babash - NSI Tani Malandi. Licence CC BY-SA 4.0. Conçu avec l'aide de l'IA. Fiche : https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16. Version 2.1, 21/12/2026. Consigne du devoir, à coller dans Pronote (en tête de la question 1, en plus court) : Binaire, hexadécimal : où en es-tu ? Ce QCM t'entraîne à lire et à écrire un entier en hexadécimal. Tu vérifies que tu sais convertir un nombre ou une couleur d'une base à l'autre. 12 questions, 20 minutes environ : tu cliques, coches, tapes ou relies. Garde un brouillon. Une erreur t'aide : lis le retour.-->
 	<question type="category">
 		<category>
 			<text><![CDATA[<infos><name>QCM Pronote : NSI 1re · Écrire un entier en base 2 et en base 16</name><answernumbering>123</answernumbering><niveau>1ERE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
@@ -254,7 +254,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[9G]]></text>
 			<feedback>
-				<text><![CDATA[G n'est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue.]]></text>
+				<text><![CDATA[G n'est pas un chiffre hexadécimal : les seize chiffres vont de 0 à F, et il n'y en a pas après F. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29 + 1 ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="100" format="plain_text">
@@ -266,7 +266,7 @@
 		<answer fraction="0" format="plain_text">
 			<text><![CDATA[910]]></text>
 			<feedback>
-				<text><![CDATA[F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part.]]></text>
+				<text><![CDATA[910 a un chiffre de trop : comme 9F, le nombre suivant s'écrit avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16.]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -301,9 +301,9 @@
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
-			<text><![CDATA[128]]></text>
+			<text><![CDATA[65 536]]></text>
 			<feedback>
-				<text><![CDATA[128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?]]></text>
+				<text><![CDATA[65 536 = 2¹⁶ : c'est le nombre de valeurs qu'on écrit avec 16 bits. Ici, combien de valeurs a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?]]></text>
 			</feedback>
 		</answer>
 	</question>
@@ -326,21 +326,21 @@
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
-			<text><![CDATA[8829]]></text>
+			<text><![CDATA[3243]]></text>
 			<feedback>
-				<text><![CDATA[8829 n'est pas la valeur de 0xBAC. Le chiffre de gauche a le plus grand poids : quel est le poids de B, de A, de C ? Écris la valeur de chaque chiffre, puis fais la somme des produits.]]></text>
+				<text><![CDATA[Pour 3243, les poids ont été lus à l'envers : le plus grand poids est allé au chiffre de droite. En base 16 comme en base 10, quel chiffre a le poids 1 : celui de gauche ou celui de droite ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
-			<text><![CDATA[8892]]></text>
+			<text><![CDATA[111012]]></text>
 			<feedback>
-				<text><![CDATA[Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme.]]></text>
+				<text><![CDATA[111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : aucun chiffre n'a été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?]]></text>
 			</feedback>
 		</answer>
 		<answer fraction="0" format="plain_text">
-			<text><![CDATA[2898]]></text>
+			<text><![CDATA[1212]]></text>
 			<feedback>
-				<text><![CDATA[2898 n'est pas la somme exacte. Écris au brouillon B × 256, A × 16 et C, puis pose l'addition en colonnes.]]></text>
+				<text><![CDATA[1212, c'est B × 100 + A × 10 + C : ce sont les poids de la base 10. En base 16, par combien multiplie-t-on le poids à chaque rang vers la gauche ?]]></text>
 			</feedback>
 		</answer>
 	</question>

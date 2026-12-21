@@ -178,7 +178,8 @@ def calcul_bases(avant, apres):
 for nom, avant, apres in (
         ('T375 : un nombre faux dans un retour (2817)', '2816 + 160 + 12 = 2988', '2817 + 160 + 12 = 2988'),
         ('T375 : un nombre non calculé ajouté à un retour', 'quel est le poids de 6 ?', 'quel est le poids de 6 (il vaut 7) ?'),
-        ('T375 : le retour d\'une option fausse donne la bonne réponse', "Vérifie d'abord", "Le bon résultat est 2988. Vérifie d'abord"),
+        ('T375 : le retour d\'une option fausse donne la bonne réponse', '"feedback": "Pour 3243,',
+         '"feedback": "Le bon résultat est 2988. Pour 3243,'),
         ('T375 : une bonne option fausse', '"texte": "(0, 56, 1B)"', '"texte": "(0, 57, 1B)"'),
         ('T375 : une option fausse qui n\'est plus l\'erreur programmée', '"texte": "(0, 134, 39)"', '"texte": "(0, 134, 38)"'),
         ('T379 : un objectif qui donne la réponse (N6, q10)', '"objectif": "Savoir combien de bits il faut pour écrire un chiffre hexadécimal."',
@@ -187,9 +188,43 @@ for nom, avant, apres in (
          '"objectif": "Compter en base 16 avec une retenue."'),
         ('T379 : un retour qui désigne la case (q15, deux composantes justes)', 'Le rouge (0) est juste. Mais 134',
          'Le rouge (0) et le bleu (1B) sont justes. Mais 134'),
-        ('T379 : un retour qui désigne la case (q07, « proche »)', "2898 n'est pas la somme exacte.",
-         "2898 est proche, mais ce n'est pas la somme exacte."),
-        ('T379 : l\'ancienne option 9F1, qui n\'est pas l\'erreur programmée', '"texte": "AF"', '"texte": "9F1"')):
+        ('T379 : un retour qui désigne la case (q07, « proche »)', '"feedback": "Pour 3243,',
+         '"feedback": "3243 est proche. Pour 3243,'),
+        ('T379 : l\'ancienne option 9F1, qui n\'est pas l\'erreur programmée', '"texte": "AF"', '"texte": "9F1"'),
+        # T383 (Gardien T381, suites 1 et 10) : les formes acceptées à tort par le script de T379, et l'ancien retour de 910
+        ('T383 : l\'ancien retour de « 910 » (dit ce qui est juste, fin du raisonnement)',
+         '"feedback": "910 a un chiffre de trop : comme 9F, le nombre suivant s\'écrit avec deux chiffres. Pense à la base 10 : '
+         '19 + 1 s\'écrit-il 110 ? Fais le même raisonnement en base 16."',
+         '"feedback": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s\'ajoute au 9, il ne s\'écrit pas à part."'),
+        ('T383 : « 9 + 1 = A » ajouté au retour de 9G (un calcul du retour juste)', 'comment s\'écrit 29 + 1 ?"',
+         'comment s\'écrit 29 + 1 ? Ici, 9 + 1 = A."'),
+        ('T383 : « a0 » en minuscules dans un retour faux (q12)', 'Fais le même raisonnement en base 16."',
+         'Fais le même raisonnement en base 16 : a0."'),
+        ('T383 : « C\'est la base 16. » dans le retour de « Base 8 » (majuscules)', '"feedback": "La base 8 a les chiffres 0 à 7',
+         '"feedback": "C\'est la base 16. La base 8 a les chiffres 0 à 7'),
+        ('T383 : « Le bleu est faux aussi. », phrase non déclarée (q15)', 'Le rouge (0) est juste. Mais 39',
+         'Le rouge (0) est juste. Le bleu est faux aussi. Mais 39'),
+        ('T383 : l\'ancienne option 128, qui n\'est pas l\'erreur programmée', '"texte": "65 536"', '"texte": "128"'),
+        ('T383 : une ancienne option de q07 (8829), qui ne vient d\'aucune erreur', '"texte": "3243"', '"texte": "8829"'),
+        # T388 (Critique T385, I1) : la forme du Gardien T381 encore acceptée, puis les formes 2 à 4 de la Critique T385
+        # (la bonne réponse sans le reste de l'option ; une égalité réduite à ses deux membres ; un segment sans « = »)
+        ('T388 : « ce sont les puissances de 16 » dans un retour faux de q11 (Gardien T381)',
+         'En base 16, combien vaut 10 ? Et 100 ?"', 'En base 16, ce sont les puissances de 16."'),
+        ('T388 : « Ce sont les puissances de 16. » dans le retour des puissances de 10',
+         'Et en base 16, combien de fois ?"', 'Et en base 16, combien de fois ? Ce sont les puissances de 16."'),
+        ('T388 : « Ici, F + 1 = 10. » dans le retour de 9G (égalité sans « en base 16 »)',
+         'comment s\'écrit 29 + 1 ?"', 'comment s\'écrit 29 + 1 ? Ici, F + 1 = 10."'),
+        ('T388 : « F+1=10 », la même égalité sans espaces, dans le retour de 9G',
+         'comment s\'écrit 29 + 1 ?"', 'comment s\'écrit 29 + 1 ? Ici, F+1=10."'),
+        ('T388 : « Ici, F + 1 = 10 : le 1 est une retenue, il s\'ajoute au 9. » (retour de 910)',
+         'Fais le même raisonnement en base 16."',
+         'Fais le même raisonnement en base 16. Ici, F + 1 = 10 : le 1 est une retenue, il s\'ajoute au 9."'),
+        ('T388 : « On écrit 0 et on retient 1. », segment sans « = » (retour de 910)',
+         'Fais le même raisonnement en base 16."', 'Fais le même raisonnement en base 16. On écrit 0 et on retient 1."'),
+        ('T388 : « un octet » dans le retour de 65 536 (le mot qui distingue 256)',
+         'Et deux chiffres ensemble ?"', 'Et deux chiffres ensemble ? Pense à un octet."'),
+        ('T388 : « 16 × 16 = 256 » écrit « 16×16=256 » dans le retour de 32',
+         'combien de paires cela fait-il ?"', 'combien de paires cela fait-il ? 16×16=256."')):
     r = calcul_bases(avant, apres)
     print(f'{"ok " if r else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')
     if not r:
