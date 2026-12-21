@@ -64,6 +64,8 @@
 
   <h2 class="td-partie">1. Se repérer dans la fenêtre</h2>
   <p>Pour placer le joueur et l'objet, le jeu utilise des coordonnées (x, y). La fenêtre mesure <code>LARGEUR</code> × <code>HAUTEUR</code>, soit 800 × 600. Le schéma montre le jeu à un instant où <code>joueur_x</code> vaut 400, <code>objet_x</code> vaut 300 et <code>objet_y</code> vaut 100.</p>
+  <div class="td-cote-a-cote" data-ecran="pile">
+  <div class="td-col" data-largeur-papier="contenu">
   <figure class="td-schema">
     <svg viewBox="0 0 820 640" width="256" height="200" role="img" aria-label="La fenêtre du jeu, un grand rectangle. Le petit carré de l'objet est vers le haut, un peu à gauche du milieu ; le carré du joueur est collé au bas de la fenêtre, au milieu.">
       <rect x="10" y="10" width="800" height="600" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -74,7 +76,8 @@
     </svg>
     <figcaption>La fenêtre du jeu (le schéma n'est pas à l'échelle pour les carrés).</figcaption>
   </figure>
-
+  </div>
+  <div class="td-col">
   <section class="td-q" data-type="qcu" id="q1" data-support="ecran">
     <p class="td-consigne">Où se trouve le point (0, 0) de la fenêtre ?</p>
     <ul class="td-options">
@@ -102,6 +105,8 @@ bas_droit = ([[320]], [[120]])</pre>
     <p class="td-aide"><code>TAILLE_OBJET</code> vaut 20 : le coin de droite est 20 pixels plus loin en x, le coin du bas 20 pixels plus bas en y.</p>
     <div class="td-correction"><p>Le coin en haut à gauche est (<code>objet_x</code>, <code>objet_y</code>) = (300, 100). On ajoute 20 vers la droite et 20 vers le bas : (320, 100), (300, 120) et (320, 120).</p></div>
   </section>
+  </div>
+  </div>
 
   <section class="td-q" data-type="trous" id="q3">
     <p class="td-consigne">Donne les coordonnées des quatre coins du joueur.</p>
