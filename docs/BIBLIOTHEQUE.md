@@ -290,8 +290,20 @@ insécable). Ces titres sont ceux des fiches du site (bibliothèque et onglets) 
 pas ces préfixes à ses titres, l'étiquette de sa carte suffisant (décision du 15 décembre 2026), et
 le site des fiches de révision affiche les siens sans « Fiche : ». L'ancien titre se retrouve toujours par
 la recherche : « QuizzNSI » est un mot-clé des 25 fiches de QuizzNSI, et « fiche de révision » un
-mot-clé des 22 fiches de révision. Les autres titres (TD, TP, contrôles…) n'ont pas encore été
-repris.
+mot-clé des 22 fiches de révision. Le 21 décembre 2026 (troisième lot de l'homogénéisation),
+d'autres titres ont suivi : l'espace avant les deux-points est devenue insécable dans les 106 titres
+qui avaient encore une espace ordinaire (dont les 12 TD type bac et les 24 contrôles et
+évaluations), si bien que les 165 titres à deux-points l'ont tous ; « TD : » commence le titre de
+6 TD de l'enseignant et « TP : » celui de 5 de ses TP, qui ne nommaient pas leur type (« TD : Arbres
+binaires : exercices de Terminale », « TP : Découverte des listes : notebook d'exercices ») ; et le
+titre de l'activité de SNT s'écrit « Alien Python en SNT : … », sans tiret (ses crédits gardent
+Alien-Python, le nom du projet d'origine, de Mathieu Degrange). Aucun mot n'a été retiré ni changé,
+sauf ce tiret : la recherche de la bibliothèque retrouve par son ancien titre chacune des 107 fiches
+retouchées qu'elle montre (la 108e est un contrôle caché de l'extérieur). Restent sans préfixe pour
+le moment, leur forme étant à trancher par l'enseignant : les contrôles (« Contrôle de Terminale :
+… »), les devoirs maison, les titres qui nomment déjà leur type autrement (« POO, TD 1 : … »), les
+ressources à plusieurs types (« La boucle for : cours et TD »), les jeux et les applications, et les
+ressources externes.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec
@@ -391,7 +403,7 @@ l'enseignant, au statut « à revoir » : les cours et TD des bases de Python, e
 systèmes d'exploitation de terminale (`nsi-terminale/fichiers/architecture-os/`), la fiche action
 contre le cyberharcèlement, le questionnaire d'orientation pour Parcoursup (sur papier : sa fiche
 le signale dans `donnees_eleves`) et trois séances de SNT faites avec Johanne Bakalara
-(Alien-Python, le binaire et le contrôle sur le système d'exploitation).
+(Alien Python, le binaire et le contrôle sur le système d'exploitation).
 
 Pour valider les données, depuis le dossier du site : `python3 scripts/valider_donnees.py`
 (Python 3 seul, rien à installer ; avec `--strict`, les avertissements bloquent aussi). Chaque
