@@ -49,7 +49,7 @@ def page_route():
          '<div class="ident"><span>Nom&nbsp;:</span><span>Prénom&nbsp;:</span><span class="small">Classe&nbsp;:</span></div>',
          '<p class="chapo">Cette feuille te suit pendant toute la séance, puis <b>tu la gardes</b> : c\'est ton plan de révision pour le contrôle. Tu rends seulement le coupon du bas.</p>']
     # 1. quiz
-    s.append('<h2><span class="exo-num">1</span> Le quiz : où j\'en suis<span class="pts">après chaque question : ✓ si j\'ai juste, ✗ sinon</span></h2>')
+    s.append('<h2><span class="exo-num">1</span> Le quizz : où j\'en suis<span class="pts">après chaque question : ✓ si j\'ai juste, ✗ sinon</span></h2>')
     s.append('<table class="rq"><tr><th>Bloc</th>' + "".join(f"<th>Question {k}</th>" for k in range(1, 6)) + "<th>Score</th><th>Mon bilan (j'entoure)</th></tr>")
     n = 0
     for b, (nomb, comp, _) in enumerate(BLOCS, 1):
@@ -81,7 +81,7 @@ def page_route():
     # coupon
     s.append('<div class="coupon"><div class="ct">✂ &nbsp; Coupon à rendre en fin de séance</div>'
              '<div class="cl"><span>Nom, prénom&nbsp;: <i class="l"></i></span>'
-             '<span>Quiz&nbsp;: conditions <i></i>/5 · for <i></i>/5 · while <i></i>/5 · fonctions <i></i>/5</span></div>'
+             '<span>Quizz&nbsp;: conditions <i></i>/5 · for <i></i>/5 · while <i></i>/5 · fonctions <i></i>/5</span></div>'
              '<div class="cl"><span>Mini-contrôle&nbsp;: <i></i>/10</span><span>Défis réussis&nbsp;: 1 · 2 · 3 · 4</span>'
              '<span>Ma priorité&nbsp;: <i class="l"></i></span><span>Je me sens prêt·e&nbsp;: 1 · 2 · 3 · 4 · 5</span></div></div>')
     s.append(pied("Séance de révision — feuille de route") + "</div>")
