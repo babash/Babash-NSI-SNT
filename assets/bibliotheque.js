@@ -818,6 +818,12 @@
   /* La recherche nomme une notion clé : une carte vers sa page, en tête des résultats */
   /* T384 (suite A6 de T366) : le chiffre d'une notion clé compte les ressources de son niveau ; « aucune ressource »
      le dit, car la recherche montre parfois juste en dessous une ressource d'un autre niveau */
+  /* T384 : des guillemets qui ne se séparent pas de leur mot en fin de ligne (espaces insécables) */
+  function guillemets(t) {
+    var e = String.fromCharCode(0xA0);
+    return String.fromCharCode(0xAB) + e + t + e + String.fromCharCode(0xBB);
+  }
+
   function deNiveau(niveau) {
     return { terminale: 'de terminale', premiere: 'de première', seconde: 'de SNT' }[niveau] || 'de ce niveau';
   }
@@ -1043,8 +1049,8 @@
     /* T404 : une notion clé sans ressource (sa pastille est en pointillés) : on le dit, et on garde les sujets du bac */
     var kv = cleUnique();
     if (kv && !etat.q && !NC.nombre(kv.cle) && nbFiltresActifs() === 1) {
-      out.appendChild(el('p', { class: 'vide' }, 'Aucune ressource ' + deNiveau(kv.liste.niveau) + ' sur « ' + kv.libelle +
-        ' » pour l\'instant.'));
+      out.appendChild(el('p', { class: 'vide' }, 'Aucune ressource ' + deNiveau(kv.liste.niveau) + ' sur ' + guillemets(kv.libelle) +
+        ' pour l\'instant.'));
       if (kv.bac && kv.annales_requete) {
         out.appendChild(el('p', null, [lienAnnales(kv, O.pluriel(kv.bac, 'exercice du bac', 'exercices du bac') + ' sur cette notion'), '.']));
       }
@@ -1401,7 +1407,7 @@
     ui.nbBandeau.textContent = O.pluriel(fiches.length, 'ressource', 'ressources');
     ui.nbBandeau.hidden = false;
     ui.chapo.textContent = O.pluriel(fiches.length, 'ressource', 'ressources') + ' de SNT, de NSI et pour la classe, avec leurs documents. '
-      + 'Cherchez un mot ou une notion (« boucle » trouve aussi for et while), puis affinez avec les filtres. ';
+      + 'Cherchez un mot ou une notion (' + guillemets('boucle') + ' trouve aussi for et while), puis affinez avec les filtres. ';
     /* T116 : les exercices du bac NSI par chapitre, sur leur propre page */
     ui.chapo.appendChild(el('a', { href: O.racine + 'bibliotheque/annales/' + (O.surDisque ? 'index.html' : '') }, 'Annales du bac NSI par notion'));
     ui.chapo.appendChild(document.createTextNode('.'));
