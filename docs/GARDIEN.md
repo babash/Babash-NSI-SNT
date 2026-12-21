@@ -85,13 +85,13 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   (« taille 5 », « 3 appels », « le 8 » : voulu par T368) ; « 4 8kg » reste accepté pour « 48 » avec `data-unite`,
   par les deux moteurs, car un nombre peut s'écrire avec des espaces) ;
   le 15 décembre 2026 (moteur et outils T368, PDF refaits par T369, publiés par T373), **89 PDF figés de TD
-  ont été faits avec le moteur publié ce jour-là** (86 le sont avec celui du 21 décembre : plus bas), avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
+  ont été faits avec le moteur publié ce jour-là** (les 92 PDF figés de TD le sont avec celui du 21 décembre : plus bas), avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
   `main` (`pdftotext`, et `pdftoppm` à 100 ppp), 83 sont identiques en texte et en pixels (seuls des liens
   s'ajoutent) ; 6 changent d'image, au même nombre de pages : Golden Sac, recomposé, et 5 PDF faits avec un moteur
   plus ancien (`dm-premiers-pas`, `exercices-boucles`, `exercices-variables`, `tp-boucles-sapin-juste-prix-des`,
   `td-bac-graphes-2`) ; T373 en a refait 6 avec `charte/imprimer-td.py` de la branche, identiques en texte, en pixels et
-  en liens. Trois PDF sont
-  restés tels qu'avant, sans la licence liée au pied de chaque page, à remettre en page puis à refaire : `tp-pygame-attrape-objets.pdf` (question 29),
+  en liens. Trois PDF étaient
+  restés tels qu'avant, sans la licence liée au pied de chaque page, à remettre en page puis à refaire (c'est fait le 21 décembre 2026, T457 : plus bas) : `tp-pygame-attrape-objets.pdf` (question 29),
   `seance-revision-eleves.pdf` (l'encadré de la feuille 2, imprimé dans un recueil depuis T368, sépare la question 7 de
   sa place pour répondre) et `dm-conversion-binaire-liste.pdf` (le code de départ de la question 3 s'imprimerait deux
   fois ; fait le 21 novembre 2026, il a la licence liée sur sa dernière page seulement, et le lien « Code source ») ; les 7 témoins du Designer (`charte/essais/`, `charte/td-pilote/`) ne sont pas refaits. Le
@@ -107,7 +107,23 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. Au second tour (T451), puis au troisième (T453), sur la
   fusion, les 59 recettes redonnent ces PDF à l'identique (texte, pixels à 100 ppp, liens), et les 27 autres PDF de
   TD faits par le moteur et qu'il ne change pas (recettes tirées des fiches) sont identiques à ce qu'il imprime :
-  86 PDF figés de TD sont ainsi ce que donne le moteur publié. La mesure des blancs d'`imprimer-td.py` lit le
+  86 PDF figés de TD sont ainsi ce que donne le moteur publié. Le même jour, T457 publie la remise en page de l'Atelier
+  T394 (sept feuilles, pour qu'aucune question ne soit séparée de sa place pour répondre ; consignes imprimées à
+  l'infinitif ; l'écran ne change pas), puis les 83 PDF que l'Atelier T454 a refaits pour l'étiquette « COURS-QUIZZ » du
+  QR code (les 7 compris) : le Gardien refait lui-même les 92 PDF des recettes (les 59 de T396, les 7 de T394 et les
+  26 autres ; les deux recueils par `pdfunite`) avec `charte/imprimer-td.py` de la branche, et l'outil de comparaison
+  du Gardien T453 (joint à son rapport, hors du dépôt) les trouve identiques aux PDF de la branche, en texte, en
+  pixels à 100 ppp et en liens : **les 92 PDF figés de TD de la bibliothèque sont ce que donne le moteur publié** (les
+  7 témoins de `charte/` ne sont pas refaits ; 5 d'entre eux impriment encore « COURS-QUIZ »). Pour une branche qui ne change que la forme, trois
+  contrôles s'y ajoutent (outils au rapport T457) : les sources comparées avant et après, balises et mots un à un, en
+  version écran (éléments `td-papier-seul` et questions `data-support="papier"` retirés) et en version papier
+  (l'inverse, `data-consigne-papier` à la place de sa consigne), la mise en page retirée (`td-cote-a-cote`, `td-col`,
+  `data-ensemble`, `data-avec-suivant`, `data-cote`…) : l'écran doit être identique, et le papier ne différer que par
+  ce que la branche annonce (ici, les verbes à l'infinitif) ; un remplacement mécanique (« quiz » → « quizz »), relu
+  ligne à ligne par une marche simultanée de l'ancienne et de la nouvelle ligne, chaque insertion située (texte
+  affiché ou `aria-label` ; une adresse, une classe, un identifiant, une ancre, un `data-*` ou un commentaire est
+  refusé), essayé à l'envers sur un témoin faux ; les saisies rejouées sur la même page servie par `main` et par la
+  branche, avec le même moteur (T457 : 8 pages, 312 saisies, verdicts et retours identiques). La mesure des blancs d'`imprimer-td.py` lit le
   pied : la zone mesurée s'arrête au haut du pied (ou au haut de la marge de 12 mm, quand l'encre de la page touche
   presque le pied), et le nouveau pied commence un peu plus bas ; dans la grille de 1 mm de la mesure, le bas de la
   zone descend de 1 mm sur 177 pages et de 3 mm sur 2 (`arbre-1` p. 1, `dm-poo-pile` p. 1, dont la zone s'arrêtait
@@ -124,9 +140,9 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
   `--corrige`), tous identiques en texte et en pixels, page par page, puis a rendu publics leurs liens locaux (voir
-  plus bas) ; `tp-pygame-attrape-objets.pdf` est resté tel qu'avant, sa question 29 se séparant de sa ligne de réponse
-  avec ce moteur (à corriger dans la page, puis à refaire). Pour les PDF de TD qui n'ont pas été refaits, ce
-  qui suit reste vrai. Du 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la
+  plus bas) ; `tp-pygame-attrape-objets.pdf` était resté tel qu'avant, sa question 29 se séparant de sa ligne de réponse
+  avec ce moteur (corrigé dans la page et refait le 21 décembre 2026, T457). Ce qui suit dit comment on comparait un
+  PDF de TD qui n'avait pas encore été refait (depuis le 21 décembre 2026, ils le sont tous). Du 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la
   réponse, codes coupables, robot à côté de sa grille) au 14 décembre, aucun PDF de TD publié n'était fait avec le
   moteur publié : la feuille régénérée par `charte/imprimer-td.py` en différait. Pour un PDF pas encore refait, on compare un PDF publié au PDF régénéré avec le
   moteur de `0b44455` (`assets/td-en-ligne.js` et `.css` de ce commit ; `charte/imprimer-td.py` de `main` imprime de même) : au 24 novembre, 77 PDF sur 85 lui
@@ -255,7 +271,11 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   relatif, ou une ancienne adresse de dépôt (`scripts/depots-renommes/`) ; il ne vérifie pas les autres adresses
   (`babash.github.io` est injoignable depuis les sessions : « Vérifier le site » les contrôle en ligne). Le
   15 décembre 2026 : 89 PDF, 338 pages liées, 0 défaut ; le 21 décembre 2026, les 58 PDF refaits avec le moteur
-  T393 : 215 pages liées, 0 défaut. Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  T393 : 215 pages liées, 0 défaut ; le même jour (T457), les 83 PDF refaits pour « COURS-QUIZZ » : 320 pages liées,
+  0 défaut. `ordonnancement.pdf`, le cours (imprimé par Chromium, sans le moteur des TD), gardait un lien vers
+  l'adresse locale de son impression (127.0.0.1) : le Bibliothécaire T398 l'a réécrit vers l'adresse publique, texte
+  et pixels inchangés ; l'outil y relève encore l'adresse du code source, qui n'est pas imprimée telle quelle (défaut
+  antérieur, à reprendre avec l'impression des cours). Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
