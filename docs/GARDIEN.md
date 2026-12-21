@@ -84,8 +84,8 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   « 8bits »…) ; 1 102 saisies, sur 87 questions, reçoivent le retour ciblé prévu pour leur valeur seule
   (« taille 5 », « 3 appels », « le 8 » : voulu par T368) ; « 4 8kg » reste accepté pour « 48 » avec `data-unite`,
   par les deux moteurs, car un nombre peut s'écrire avec des espaces) ;
-  depuis le 15 décembre 2026 (moteur et outils T368, PDF refaits par T369, publiés par T373), **89 PDF figés de TD
-  sont faits avec le moteur publié**, avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
+  le 15 décembre 2026 (moteur et outils T368, PDF refaits par T369, publiés par T373), **89 PDF figés de TD
+  ont été faits avec le moteur publié ce jour-là** (86 le sont avec celui du 21 décembre : plus bas), avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
   `main` (`pdftotext`, et `pdftoppm` à 100 ppp), 83 sont identiques en texte et en pixels (seuls des liens
   s'ajoutent) ; 6 changent d'image, au même nombre de pages : Golden Sac, recomposé, et 5 PDF faits avec un moteur
   plus ancien (`dm-premiers-pas`, `exercices-boucles`, `exercices-variables`, `tp-boucles-sapin-juste-prix-des`,
@@ -96,17 +96,26 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   sa place pour répondre) et `dm-conversion-binaire-liste.pdf` (le code de départ de la question 3 s'imprimerait deux
   fois ; fait le 21 novembre 2026, il a la licence liée sur sa dernière page seulement, et le lien « Code source ») ; les 7 témoins du Designer (`charte/essais/`, `charte/td-pilote/`) ne sont pas refaits. Le
   21 décembre 2026 (moteur T393 : « Ta réponse : » n'est plus imprimé, le pied d'une feuille à deux noms passe en
-  police du texte), le Gardien T396 a refait les 58 PDF que ce moteur change (sur 59 visés,
-  `arbre-phylogenetique-corrige.pdf` reste identique ; les 7 PDF repris par l'Atelier T394 sont laissés à sa
-  branche) : chaque recette (pages et ordre, `--corrige`, recueil par `pdfunite`, d'après les fiches) est d'abord
+  police du texte), le Gardien T396 a refait 58 des 64 PDF publiés que ce moteur change (sur 59 visés,
+  `arbre-phylogenetique-corrige.pdf` reste identique) ; les 6 autres sont parmi les 7 PDF que reprend l'Atelier T394,
+  laissés à sa branche : `dm-boucles-while-pyramide.pdf`, `exercices-fonctions.pdf` et `rappels-fonctions.pdf`,
+  identiques au moteur de `main`, ne changent que par le pied, et les trois PDF gardés diffèrent déjà de l'un et de
+  l'autre moteur (`td-bac-piles-files-2.pdf`, le septième, ne change pas). Chaque recette (pages et ordre,
+  `--corrige`, recueil par `pdfunite`, d'après les fiches) est d'abord
   validée en refaisant le PDF publié avec le moteur de `main`, qui le redonne à l'identique en texte et en pixels
   (59 sur 59) ; avec le nouveau moteur, seuls changent le pied (199 pages) et la place de « Ta réponse : »
-  (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. La mesure des blancs d'`imprimer-td.py` lit le
-  pied : le bas compte 1 mm de plus, et cinq alertes naissent sans que la page change (densité de 80 à 79 % en
+  (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. Au second tour (T451), sur la
+  fusion, les 59 recettes redonnent ces PDF à l'identique (texte, pixels à 100 ppp, liens), et les 27 autres PDF de
+  TD faits par le moteur et qu'il ne change pas (recettes tirées des fiches) sont identiques à ce qu'il imprime :
+  86 PDF figés de TD sont ainsi ce que donne le moteur publié. La mesure des blancs d'`imprimer-td.py` lit le
+  pied : le haut du pied borne la zone mesurée, et il descend de 1 mm (la largeur de la zone ne change sur aucun des
+  57 PDF mesurés) ; le bas compte donc 1 mm de plus, et cinq alertes naissent sans que la page change (densité de 80 à 79 % en
   page 1 de `dm-premiers-pas` ; de 15 à 16 mm de bas en page 4 de Golden Sac, 3 de l'Odyssée, 1 de la feuille 3
-  des arbres et 3 du TD 2 de POO). La correction se rejoue aussi dans la page elle-même (la saisie et
+  des arbres et 3 du TD 2 de POO). Pour séparer deux effets d'un même moteur, on refait les PDF avec un moteur
+  hybride, celui de `main` plus la seule règle à isoler (T451) : le trou de la page 3 de la feuille 1 des arbres
+  disparaît parce que « Ta réponse : » n'y est plus imprimé, et non par le pied. La correction se rejoue aussi dans la page elle-même (la saisie et
   « Vérifier » en JavaScript, le moteur de `main` servi à la place de celui de la branche) : 131 pages,
-  1 341 questions, 8 268 saisies, aucun verdict ni retour différent. Le 14 décembre 2026
+  1 341 questions, 8 268 saisies, aucun verdict ni retour différent (rejoué au second tour : de même). Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
