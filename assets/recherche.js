@@ -678,7 +678,8 @@
        (le « 1 + » le garde toujours positif : un critère porté par toutes les fiches compte encore un peu) ;
      - tf : un critère pèse plus dans une fiche qui porte peu de valeurs du même filtre, 1 / racine(n), n ses
        valeurs propres de ce filtre (sans les notions plus larges qu'elle hérite : « arbres » et « ABR » font 1) ;
-     - la clé de tri : d'abord le nombre de critères satisfaits (mots trouvés compris), puis le poids, ramené
+     - la clé de tri : d'abord le nombre de critères satisfaits (mots trouvés compris), puis (T384) une ressource
+       obsolète après les autres, puis celles du type que nomme la requête (typesDemandes), puis le poids, ramené
        entre 0 et 1 pour les filtres comme pour le texte et multiplié par le bonus que donne la page, puis le
        départage de la page (jamais un score affiché).
      Pur calcul : la page donne les filtres (id, valeurs d'une fiche, valeurs propres) ; une autre entrée de
@@ -724,17 +725,76 @@
   /* La clé de tri d'une fiche : texte = { couverture, score, max } (le résultat de chercher) ou null ;
      bonus multiplie le poids seulement (décision du 1/12 : 1,25 pour les ressources de l'enseignant et de ses
      collègues), jamais le nombre de critères satisfaits */
-  Pertinence.prototype.cle = function (f, choisis, texte, bonus) {
+  Pertinence.prototype.cle = function (f, choisis, texte, bonus, demande) {
     var n = this.noter(f, choisis);
     var valeur = (n.maximum ? n.poids / n.maximum : 0) + (texte && texte.max > 0 ? texte.score / texte.max : 0);
-    return { nombre: n.nombre + (texte ? texte.couverture : 0), valeur: valeur * (bonus || 1) };
+    return { nombre: n.nombre + (texte ? texte.couverture : 0), valeur: valeur * (bonus || 1),
+             obsolete: f.statut === 'obsolete', demande: !!(demande && demande.passe(f)) };
   };
 
-  /* Comparer deux clés : plus de critères, puis plus de poids ; 0 à égalité (à 1e-9 près), pour le départage */
+  /* Comparer deux clés : plus de critères, puis pas obsolète, puis du type demandé, puis plus de poids ;
+     0 à égalité (à 1e-9 près), pour le départage */
   function comparerCles(a, b) {
     if (a.nombre !== b.nombre) return b.nombre - a.nombre;
+    if (!a.obsolete !== !b.obsolete) return a.obsolete ? 1 : -1;
+    if (!a.demande !== !b.demande) return a.demande ? -1 : 1;
     if (Math.abs(a.valeur - b.valeur) > 1e-9) return b.valeur - a.valeur;
     return 0;
+  }
+
+  /* ── Le type que nomme une requête (T384) ───────────────────────
+     « quizz », « TD », « contrôle », « cours-quizz »… : la requête ne dit qu'un type (ou plusieurs), par son
+     libellé ou un de ses libellés alternatifs (référentiel des types) ; un autre mot (« contrôle arbres ») et
+     la pertinence seule décide, sinon un contrôle d'un autre chapitre passerait devant un TD sur les arbres.
+     La page retire d'abord les mots de niveau (« quizz terminale » → « quizz »). Les ressources de ce type passent
+     d'abord, à nombre égal de critères satisfaits : les synonymes réunissent « quiz », « quizz », « QCM » et
+     « cours-quizz » pour trouver, mais « cours-quizz » demande un cours-quizz (Cours et Quizz), et « quizz de
+     révision » un quizz sans le type Cours. La plus longue expression l'emporte, et une forme précise devant un
+     libellé alternatif de même longueur ; à longueur égale (« QCM » : Quizz et QCM Pronote), chacun compte. Rend null si la requête ne nomme aucun type. */
+  var FORMES_PRECISES = [
+    { nom: 'cours-quizz', textes: ['cours-quizz', 'cours-quiz', 'cours quizz', 'cours quiz'],
+      passe: function (t) { return t.indexOf('cours') >= 0 && t.indexOf('quizz') >= 0; } },
+    { nom: 'quizz de révision', textes: ['quizz de révision', 'quiz de révision', 'révision-quizz', 'révision-quiz'],
+      passe: function (t) { return t.indexOf('quizz') >= 0 && t.indexOf('cours') < 0; } }
+  ];
+
+  function typesDemandes(requete, refs) {
+    var formes = [];
+    FORMES_PRECISES.forEach(function (F) {
+      F.textes.forEach(function (x) { formes.push({ suite: decouper(x).map(function (m) { return m.racine; }), nom: F.nom, passe: F.passe, precise: true }); });
+    });
+    var types = (refs && refs.valeurs && refs.valeurs.types) || {};
+    Object.keys(types).forEach(function (id) {
+      var v = types[id];
+      [v.libelle].concat(v.alternatifs || []).forEach(function (x) {
+        formes.push({ suite: decouper(x).map(function (m) { return m.racine; }), nom: v.libelle,
+                      passe: function (t) { return t.indexOf(id) >= 0; } });
+      });
+    });
+    var mots = decouper(requete), q = mots.map(function (m) { return m.racine; });
+    var pris = [], i = 0;
+    while (i < q.length) {
+      var long = 0, ici = [];
+      formes.forEach(function (F) {
+        var L = F.suite.length;
+        if (!L || L < long || i + L > q.length) return;
+        for (var j = 0; j < L; j++) if (q[i + j] !== F.suite[j]) return;
+        if (L > long) { long = L; ici = []; }
+        ici.push(F);
+      });
+      // « cours-quizz » est aussi un libellé alternatif de Quizz : la forme précise l'emporte
+      if (ici.some(function (F) { return F.precise; })) ici = ici.filter(function (F) { return F.precise; });
+      if (long) { pris = pris.concat(ici); i += long; }
+      else if (utile(mots[i])) return null;   // un autre mot (« contrôle arbres ») : la pertinence seule décide
+      else i += 1;
+    }
+    if (!pris.length) return null;
+    var noms = [];
+    pris.forEach(function (F) { if (noms.indexOf(F.nom) < 0) noms.push(F.nom); });
+    return { noms: noms, passe: function (f) {
+      var t = f.types || [];
+      return pris.some(function (F) { return F.passe(t); });
+    } };
   }
 
   /* Les valeurs propres d'une liste d'identifiants rangés en arbre : sans celles qui sont plus larges qu'une autre
@@ -750,7 +810,7 @@
   var Recherche = {
     references: references, groupesSynonymes: groupesSynonymes, champsFiche: champsFiche,
     Index: Index, Thesaurus: Thesaurus, CHAMPS: CHAMPS,
-    Pertinence: Pertinence, comparerCles: comparerCles, feuilles: feuilles,
+    Pertinence: Pertinence, comparerCles: comparerCles, feuilles: feuilles, typesDemandes: typesDemandes,
     normaliser: normaliser, racine: racine, decouper: decouper, distance: distance,
     surligner: surligner, extrait: extrait
   };

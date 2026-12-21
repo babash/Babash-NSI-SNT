@@ -363,7 +363,7 @@
       el('h2', { class: 'nc-titre', id: idTitre }, L.titre + (o.avecNiveau ? ' · ' + o.nomNiveau : '')),
       /* T325 : le chiffre d'une pastille compte toute la bibliothèque, pas seulement la vitrine de la page de niveau */
       el('p', { class: 'nc-aide' }, (L.aide ? L.aide + ' ' : '') + 'Le chiffre compte les ressources de la bibliothèque' +
-        (aVide ? ' ; en pointillés, une notion sans ressource pour l\'instant.' : '.'))
+        (aVide ? String.fromCharCode(0xA0) + '; en pointillés, une notion sans ressource pour l\'instant.' : '.'))
     ]);
     if (o.choixNiveaux) tete.appendChild(o.choixNiveaux);
     nav.appendChild(tete);
@@ -372,7 +372,9 @@
       ks.forEach(function (k) {
         var n = self.nombre(k.cle);
         var actif = o.active === k.cle;
-        var titre = k.libelle + ' : ' + (n ? n + ' ressource' + (n > 1 ? 's' : '') : 'aucune ressource pour l\'instant') +
+        /* T384 (WCAG 2.5.3, suite A3 de T366) : le nom accessible commence par le texte visible de la pastille */
+        var nom = normaliser(k.libelle).indexOf(normaliser(k.court)) === 0 ? k.libelle : k.court + ' (' + k.libelle + ')';
+        var titre = nom + ' : ' + (n ? n + ' ressource' + (n > 1 ? 's' : '') : 'aucune ressource pour l\'instant') +
           (k.bac ? ', ' + k.bac + ' exercice' + (k.bac > 1 ? 's' : '') + ' du bac' : '');
         var a = el('a', {
           class: 'nc-pastille' + (n ? '' : ' nc-vide'), href: o.lien(k), title: titre,
