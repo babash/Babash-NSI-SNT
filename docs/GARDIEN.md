@@ -119,7 +119,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   hybride, celui de `main` plus la seule règle à isoler (T451) : le trou de la page 3 de la feuille 1 des arbres
   disparaît parce que « Ta réponse : » n'y est plus imprimé, et non par le pied. La correction se rejoue aussi dans la page elle-même (la saisie et
   « Vérifier » en JavaScript, le moteur de `main` servi à la place de celui de la branche) : 131 pages,
-  1 341 questions, 8 268 saisies, aucun verdict ni retour différent (rejoué au second tour : de même). Le 14 décembre 2026
+  1 341 questions, 8 268 saisies, aucun verdict ni retour différent (rejoué au second et au troisième tour : de même). Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
