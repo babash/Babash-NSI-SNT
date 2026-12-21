@@ -114,7 +114,8 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   26 autres ; les deux recueils par `pdfunite`) avec `charte/imprimer-td.py` de la branche, et l'outil de comparaison
   du Gardien T453 (joint à son rapport, hors du dépôt) les trouve identiques aux PDF de la branche, en texte, en
   pixels à 100 ppp et en liens : **les 92 PDF figés de TD de la bibliothèque sont ce que donne le moteur publié** (les
-  7 témoins de `charte/` ne sont pas refaits ; 5 d'entre eux impriment encore « COURS-QUIZ »). Pour une branche qui ne change que la forme, trois
+  7 témoins de `charte/` ne sont pas refaits avec eux ; avec le moteur T459, le PDF du TD pilote l'est, et les quatre
+  extraits d'essai qui imprimaient « COURS-QUIZ », des pages figées, sont corrigés au mot près, mesures identiques). Pour une branche qui ne change que la forme, trois
   contrôles s'y ajoutent (outils au rapport T457) : les sources comparées avant et après, balises et mots un à un, en
   version écran (éléments `td-papier-seul` et questions `data-support="papier"` retirés) et en version papier
   (l'inverse, `data-consigne-papier` à la place de sa consigne), la mise en page retirée (`td-cote-a-cote`, `td-col`,
@@ -123,7 +124,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   ligne à ligne par une marche simultanée de l'ancienne et de la nouvelle ligne, chaque insertion située (texte
   affiché ou `aria-label` ; une adresse, une classe, un identifiant, une ancre, un `data-*` ou un commentaire est
   refusé), essayé à l'envers sur un témoin faux ; les saisies rejouées sur la même page servie par `main` et par la
-  branche, avec le même moteur (T457 : 8 pages, 312 saisies, verdicts et retours identiques). La mesure des blancs d'`imprimer-td.py` lit le
+  branche, avec le même moteur (T457 : 8 pages, 312 saisies, verdicts et retours identiques). Avec le moteur T393, et jusqu'à `mesurer-blancs.py` de T459, la mesure des blancs d'`imprimer-td.py` lit le
   pied : la zone mesurée s'arrête au haut du pied (ou au haut de la marge de 12 mm, quand l'encre de la page touche
   presque le pied), et le nouveau pied commence un peu plus bas ; dans la grille de 1 mm de la mesure, le bas de la
   zone descend de 1 mm sur 177 pages et de 3 mm sur 2 (`arbre-1` p. 1, `dm-poo-pile` p. 1, dont la zone s'arrêtait
@@ -135,7 +136,26 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   hybride, celui de `main` plus la seule règle à isoler (T451) : le trou de la page 3 de la feuille 1 des arbres
   disparaît parce que « Ta réponse : » n'y est plus imprimé, et non par le pied. La correction se rejoue aussi dans la page elle-même (la saisie et
   « Vérifier » en JavaScript, le moteur de `main` servi à la place de celui de la branche) : 131 pages,
-  1 341 questions, 8 268 saisies, aucun verdict ni retour différent (rejoué au second et au troisième tour : de même). Le 14 décembre 2026
+  1 341 questions, 8 268 saisies, aucun verdict ni retour différent (rejoué au second et au troisième tour : de même). Le moteur T459 (21 décembre
+  2026 : « Ligne corrigée : » imprimé au lieu de « Écris cette ligne corrigée : », l'étiquette « ERREUR » remontée de
+  1,1 mm sur papier, `mesurer-blancs.py` qui ne lit plus le pied d'un TD) a été contrôlé ainsi par T460 : les 92 PDF
+  figés de TD refaits avec lui d'après les recettes de T457 (`charte/imprimer-td.py` de la fusion), puis comparés à
+  ceux de `main` : 78 identiques en texte, en pixels à 100 ppp et en liens, 14 différents, au même nombre de pages et
+  aux mêmes liens, dont le texte ne change que par l'étiquette (27 fois) ; les 14 recettes, rejouées avec le moteur
+  de `main`, redonnent les PDF publiés à l'identique (la différence vient du moteur seul) ; `comparer-moteurs.py` :
+  13 feuilles publiées changent, aucune de nombre de pages ; 8 268 saisies identiques ; 90 captures d'écran de
+  15 feuilles (320, 768 et 1440 px, clair et obscur), identiques d'un moteur à l'autre (deux,
+  instables, redonnent la même image à la seconde prise). Les deux essais s'essaient à
+  l'envers : `tester-outils.py` avec le `mesurer-blancs.py` d'avant (« le bas de la zone mesurée ne dépend pas du
+  pied » échoue) et `tester-moteur.py` avec la feuille de style d'avant (l'étiquette « ERREUR » mord de 6 px sur la
+  première ligne du message, contre 1,9 px). Un changement d'outil de mesure se mesure aussi sur les PDF publiés à ce
+  moment-là, avec l'ancien et le nouvel outil : sur ceux de `main` `8fa47595` (352 pages), le pied en police du texte
+  commence 0,17 mm plus bas que celui en police du code (à 300 ppp), une rangée de plus dans la grille de 1 mm ; le
+  nouvel outil compte 1 mm de blanc de moins en bas sur 231 pages (pied de deux noms ou plus), autant sur 120 (pied
+  d'un nom), 1 mm de plus sur une ; six alertes « blanc en bas » disparaissent et une alerte de trou revient (page 1
+  des rappels sur les fonctions, qui l'avait avec l'ancien pied en police du code) ; sur un PDF fait par LaTeX dont
+  le pied est tout entier au-dessus de la marge de 12 mm, ce pied reste mesuré avec la page, et la zone descend de
+  2 mm (de 285 à 287 mm). Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
