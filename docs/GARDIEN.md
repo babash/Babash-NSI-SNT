@@ -361,9 +361,12 @@ Un QCM Pronote (`qcm/`, depuis le 8 décembre 2026, T293) se contrôle d'abord a
 - `qcm/outils/construire_qcm.py` : la reconstruction ne change aucun fichier, et les QCM déjà publiés restent identiques à l'octet près, sauf un changement voulu de leurs pages, comparé ligne à ligne ;
 - `qcm/outils/verifier_qcm.py` : 0 erreur ;
 - le script de calcul du QCM (`qcm/sources/<niveau>/<id>-calculs.py --source …`) : « Tout est cohérent » ;
-- `qcm/outils/essais_a_l_envers.py` : 0 essai raté.
+- `qcm/outils/essais_a_l_envers.py` : 0 essai raté ;
+- depuis le 21 décembre 2026 (T383), `qcm/outils/controler_changements.py --tache <Txxx>` : la source déclare les changements de la tâche, avant et après mot pour mot (champ `changements_<tâche>`) ; l'outil les applique au XML de `main` et exige l'égalité à l'octet, et tout autre XML doit être identique à `main`.
 
 Le Gardien recalcule ensuite, par son propre code, chaque réponse et chaque fait des retours (chemins, côtés, comptes), et reconstruit les dessins depuis la géométrie des SVG.
+
+Il rejoue les essais à l'envers en regardant où tombe chaque remplacement (le texte visé peut aussi se trouver dans un champ `changements_<tâche>` de la source) et pour quelle raison le script refuse. Le script de calcul du QCM « Bases 2 et 16 » refuse, dans le retour d'une option fausse, la bonne réponse, une forme courte de celle-ci, un segment de 4 mots ou plus du retour juste et une égalité de ce retour (T388) ; il ne voit pas, essayé par T395 le 21 décembre 2026, un membre d'égalité seul (« Calcule 16 × 16 », « 11 × 256 », « 2816 + 160 + 12 »), la valeur décimale d'une réponse hexadécimale (« 160 » pour A0), ni une phrase qui désigne la case sans dire « juste », « faux » ou « bien » : chaque retour faux se relit donc à la main.
 
 Il relit chaque retour d'une valeur fausse qui a plusieurs causes. La règle R1 veut qu'il ne dise « c'est juste » que si c'est vrai pour toutes ces causes. Il énumère lui-même ces causes, car le script ne voit que celles qu'on lui a données : la marque `retour_toutes_causes`, l'empreinte du texte relu, est une attestation, pas une preuve.
 

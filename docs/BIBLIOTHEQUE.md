@@ -61,7 +61,7 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   révision » un quizz sans le type Cours, et « QCM », libellé des deux, un quizz ou un QCM Pronote ;
   une recherche qui a un autre mot (« contrôle arbres ») garde l'ordre de la pertinence seule.
   Tests : `scripts/tests/test_recherche.js` (101 cas le 21 décembre 2026) et
-  `scripts/tests/test_bibliotheque.py` (84 cas) ; `scripts/pilote_pertinence.py` donne les premiers
+  `scripts/tests/test_bibliotheque.py` (89 cas le 21 décembre 2026) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
 - la **recherche par notions** (critique C16 de l'enseignant ; T171, T325 et T404 ; liste validée mot pour
   mot par l'enseignant le 14 décembre 2026, confirmée le 15, et publiée le 15 décembre 2026 par T366 ;
@@ -97,7 +97,17 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   chapitre des fiches de révision : `?notion=secu.chiffrement`). Une notion sans ressource le dit
   pour son niveau, car la recherche peut montrer juste en dessous une ressource d'un autre niveau
   (« Aucune ressource de terminale sur … pour l'instant », de même « de première » et « de SNT »,
-  depuis le 21 décembre 2026), et garde ce lien. Une recherche qui
+  depuis le 21 décembre 2026), et garde ce lien. L'en-tête de la page et la carte de la recherche
+  accordent le nombre (« 1 ressource, rangée par étape… », depuis le 21 décembre 2026). Depuis le
+  même jour (T390), une adresse qui nomme une notion clé, une notion du thésaurus ou une partie du
+  programme que la bibliothèque ne connaît pas (`?cle=`, `?notion=`, `?prog=`, par exemple une adresse
+  mal recopiée) le dit, avec la valeur entre guillemets et un lien vers toute la bibliothèque
+  (« L'adresse que tu as suivie nomme une notion clé inconnue (« … ») : voir toute la bibliothèque. »),
+  au lieu de « Aucune ressource ne correspond à ces filtres » ; si une autre valeur de l'adresse donne
+  des résultats, la même phrase vient en note au-dessus de la liste. Une notion clé n'est dite inconnue
+  que si la liste des notions clés a pu être lue. Essayé le 21 décembre 2026 : aucune des 177 notions
+  du thésaurus, des 129 nœuds des programmes (programmes, thèmes et contenus) et des 51 notions clés
+  n'est dite inconnue. Une recherche qui
   nomme une notion clé (« arbre binaire de recherche », « chiffrement ») montre d'abord la carte de
   sa page ; un mot de niveau (« terminale », « 1re ») est lu comme le niveau. Les pages SNT, NSI
   première et NSI terminale montrent la rangée de leur niveau. Les textes courts des pastilles sont
