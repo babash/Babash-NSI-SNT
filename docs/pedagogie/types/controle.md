@@ -36,7 +36,7 @@ Le contrôle de notions sert d'abord à l'élève et à l'enseignant·e : il dit
 | **Des questions de base d'abord, des questions plus difficiles ensuite** | Tout le monde réussit quelque chose |
 | **En terminale, le format et le vocabulaire du bac** ; un exercice repris d'un sujet officiel cite ce sujet | [Les exercices de bac](exercices-de-bac.md) |
 | **Les réponses du corrigé sont vérifiées**, le code est exécuté | [Vérifié](../regles-universelles.md#41-vérifié--le-code-exécuté-les-faits-contrôlés-les-liens-testés) |
-| **Des consignes impersonnelles** | Comme au bac |
+| **Des consignes impersonnelles** | Comme au bac (confirmé par l'auteur le 15 décembre 2026) |
 | **Une question = une seule chose demandée**, une seule réponse attendue, notée d'un bloc ; sinon on découpe (a, b, c), chacune avec ses points | La correction reste simple, et une erreur ne pénalise qu'une fois (l'auteur, 25 novembre 2026) |
 | **Un sujet court** : faisable dans le temps annoncé par un·e élève moyen·ne, avec peu de fonctions entières à écrire (2 ou 3 courtes au plus pour 2 h) | Le reste se complète, se corrige, se prévoit, se déroule ou se justifie en une phrase |
 | **Le style LaTeX des contrôles de l'auteur** | Les contrôles ne prennent pas le style « Signal pirate » des TD (24 novembre 2026) |
@@ -50,8 +50,10 @@ Le contrôle de notions sert d'abord à l'élève et à l'enseignant·e : il dit
 - **En première** : le [contrôle sur les conditions et les boucles](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=cc-prem-conditions-boucles) (1 h), avec son rattrapage.
 - **Un contrôle blanc qui se corrige seul** : [les types construits](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=nsi-types-construits-controle), dans un notebook.
 
-La plupart des contrôles de NSI du site sont de Babash - NSI Tani Malandi et Johanne Bakalara ; celui de novembre 2026 sur la POO, les piles et les files est de l'auteur seul. Tu les trouves tous dans la bibliothèque, avec le filtre [« Évaluation »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/).
+La plupart des contrôles de NSI du site sont de Babash - NSI Tani Malandi et Johanne Bakalara ; les autres, dont les trois contrôles de notions en ligne et celui de novembre 2026 sur la POO, les piles et les files, sont de l'auteur seul. Tu les trouves tous dans la bibliothèque, avec le filtre [« Évaluation »](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?type=evaluation).
 
 ## Où on en est
 
-L'auteur a demandé, en novembre 2026, **un contrôle de notions pour chaque cours** : en ligne, formatif, simple à corriger, et corrigé automatiquement **du côté de l'enseignant·e seulement**. Ils sont en projet. Ce qu'ils enregistreront sera décidé par l'enseignant avant leur mise en ligne.
+L'auteur a demandé, en novembre 2026, **un contrôle de notions pour chaque cours** : en ligne, formatif, simple à corriger, et corrigé automatiquement **du côté de l'enseignant·e seulement**. Trois sont en ligne, en terminale : [les arbres binaires](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=controle-notions-arbres), [les piles et les files](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=controle-notions-piles-files) et [la programmation orientée objet](https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=controle-notions-poo). Chacun dure 20 minutes, en deux sujets de 12 questions, sur téléphone ou sur papier. En ligne, l'élève ne voit pas sa correction : la page fabrique un code de copie et son QR code, que la page enseignant·e lit pour corriger, noter et exporter les copies. Rien n'est envoyé sur Internet ; ce que ces pages gardent sur l'appareil, et combien de temps, est dit dans la fiche de chaque contrôle. Les autres cours n'en ont pas encore.
+
+Le 15 décembre 2026, l'auteur a tranché : « Le Calendrier tutoie ; les contrôles restent impersonnels ». Ce jour-là, 24 des 26 sujets publiés des contrôles `cc-*` vouvoyaient encore au moins une fois.

@@ -26,8 +26,8 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   valeurs incluses d'un même filtre s'ajoutent ; une valeur exclue retire toujours. L'adresse note
   une exclusion par `sans-<filtre>=…` (`?sans-type=evaluation`), et les anciens liens restent
   valides. « Programme officiel » et « Toutes les notions (thésaurus) » gardent leurs cases à cocher et se
-  déplient par un chevron (l'aide écrite au-dessus des filtres dit encore « Notions travaillées » le
-  15 décembre 2026) ; depuis T207, ces cases carrées sont dessinées par la feuille de style :
+  déplient par un chevron (l'aide écrite au-dessus des filtres les nomme ainsi depuis le 21 décembre
+  2026) ; depuis T207, ces cases carrées sont dessinées par la feuille de style :
   vide, un cadre seul, en clair comme en obscur ; cochée, un carré plein dans le cadre, et le nom
   en gras souligné. Le style des filtres et de l'histogramme des annales est dans
   `assets/style.css` (§ 8 et 8 bis), et non plus injecté par les scripts ;
@@ -52,8 +52,16 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   Aucun score n'est montré. Sans recherche ni filtre, l'ordre reste celui des titres. Un tri choisi
   dans le menu s'écrit dans l'adresse (`tri=`), et un ancien lien qui en porte un le garde. Le même
   jour, un mot de trois lettres au plus déjà connu de la bibliothèque n'est plus pris pour un début
-  de mot : « bac » ne trouve plus « backup ». Tests : `scripts/tests/test_recherche.js` (79 cas le
-  14 décembre 2026) et `scripts/tests/test_bibliotheque.py` (83 cas) ; `scripts/pilote_pertinence.py` donne les premiers
+  de mot : « bac » ne trouve plus « backup ». Depuis le 21 décembre 2026 (T384), à nombre égal de
+  critères satisfaits et avant le poids, une ressource obsolète passe après les autres (le « Quiz
+  piles et files » de lyceum.fr est le dernier des 89 résultats de « quiz », et non plus le premier),
+  puis, quand la recherche ne nomme qu'un type (son libellé ou un libellé alternatif du référentiel :
+  « quizz », « TD », « contrôle »… ; un mot de niveau en plus ne compte pas), les ressources de ce type
+  passent d'abord : « cours-quizz » demande un cours-quizz (types Cours et Quizz), « quizz de
+  révision » un quizz sans le type Cours, et « QCM », libellé des deux, un quizz ou un QCM Pronote ;
+  une recherche qui a un autre mot (« contrôle arbres ») garde l'ordre de la pertinence seule.
+  Tests : `scripts/tests/test_recherche.js` (101 cas le 21 décembre 2026) et
+  `scripts/tests/test_bibliotheque.py` (84 cas) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
 - la **recherche par notions** (critique C16 de l'enseignant ; T171, T325 et T404 ; liste validée mot pour
   mot par l'enseignant le 14 décembre 2026, confirmée le 15, et publiée le 15 décembre 2026 par T366 ;
@@ -70,18 +78,26 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   niveau de la liste et dont une notion travaillée entre dans la notion clé (avec ses notions plus
   étroites ; en SNT, le programme suffit) : sur la page de niveau aussi, c'est toute la bibliothèque,
   pas seulement la rubrique. Une notion sans ressource garde sa pastille, en pointillés, avec 0, et la
-  légende le dit en mots (choix de l'enseignant du 14 décembre 2026, confirmé le 15) ; le 15 décembre
-  2026, cinq pastilles de rangée sont dans ce cas : Chiffrement, Programmation dynamique et Recherche
-  textuelle en terminale, k plus proches voisins en première, Objets connectés en SNT. Une pastille
+  légende le dit en mots (choix de l'enseignant du 14 décembre 2026, confirmé le 15) ; le 21 décembre
+  2026, quatre pastilles de rangée sont dans ce cas (Programmation dynamique et Recherche textuelle
+  en terminale, k plus proches voisins en première, Objets connectés en SNT), ainsi que trois notions
+  repliées de terminale (Modularité, Paradigmes, Calculabilité). Chiffrement en était une cinquième jusqu'au
+  21 décembre 2026 : ce jour-là, le TD type bac des dictionnaires, dont la feuille 1 fait chiffrer et
+  déchiffrer par substitution, a reçu cette notion (1 ressource). Pour un lecteur d'écran, le nom de
+  chaque pastille commence par le texte court qu'elle affiche (« POO (Programmation orientée objet) :
+  20 ressources, 90 exercices du bac » ; depuis le 21 décembre 2026). Une pastille
   ouvre **la page de la notion**
   (`?cle=<niveau>:<notion>`, par exemple `?cle=terminale:arbres`) : ses ressources rangées par étape
   de séquence (cours-quizz, fiches, TD, TP et activités, TD type bac en terminale, réviser, contrôle,
-  puis pour l'enseignant·e et ailleurs sur le web ; une proposition déduite du type de chaque
-  ressource, en attendant les séquences), les étapes vides dites en une ligne, et le nombre
+  puis pour l'enseignant·e et ailleurs sur le web ; une proposition déduite du type, des mots-clés,
+  du titre et de l'origine de chaque ressource, en attendant les séquences), les étapes vides dites en
+  une ligne, et le nombre
   d'exercices du bac qui portent sur la notion, avec un lien vers la page des annales
   (`bibliotheque/annales/?chapitre=…`, ou `?notion=<identifiant du thésaurus>` pour une notion sans
   chapitre des fiches de révision : `?notion=secu.chiffrement`). Une notion sans ressource le dit
-  (« Aucune ressource de la bibliothèque sur … pour l'instant ») et garde ce lien. Une recherche qui
+  pour son niveau, car la recherche peut montrer juste en dessous une ressource d'un autre niveau
+  (« Aucune ressource de terminale sur … pour l'instant », de même « de première » et « de SNT »,
+  depuis le 21 décembre 2026), et garde ce lien. Une recherche qui
   nomme une notion clé (« arbre binaire de recherche », « chiffrement ») montre d'abord la carte de
   sa page ; un mot de niveau (« terminale », « 1re ») est lu comme le niveau. Les pages SNT, NSI
   première et NSI terminale montrent la rangée de leur niveau. Les textes courts des pastilles sont
@@ -297,7 +313,9 @@ historique dit ce que chaque version a ajouté ou modifié. Il sert à la recher
 de l'onglet Bibliothèque. Proposé par l'Architecte, publié le 12 novembre 2026 et complété le
 même jour, il a été validé le 13 novembre 2026 par l'enseignant, qui peut toujours revenir sur
 une notion. Un identifiant de notion publié ne disparaît jamais : une notion abandonnée
-reste, marquée obsolète. Les mots-clés libres (`mots_cles`) restent.
+reste, marquée obsolète. Les mots-clés libres (`mots_cles`) restent ; la fiche complète d'une
+ressource les affiche, sauf « quiz » et « cours-quiz », que la recherche trouve toujours (« Quizz
+avec deux z partout », décision de l'enseignant du 7 décembre 2026 ; depuis le 21 décembre 2026).
 
 Quand c'est utile, la fiche note aussi :
 
