@@ -627,6 +627,10 @@ textarea.td-libre { width: 100%; resize: vertical; }
      35 : « … object has no » / « attribute 'valeur' » se lisait comme deux lignes du message) ; la 1re rangée ne bouge pas */
   .td pre.td-erreur .td-l { padding-left: 2ch; text-indent: -2ch; }
   .td-etiquette-console { font-size: 13pt; margin: 1.2mm 2mm -2.2mm auto !important; }
+  /* T459 : l'étiquette « ERREUR », posée sur le filet du haut, descendait sur la première ligne du message et cachait
+     le haut d'un message presque aussi large que son cadre (T394 : fonctions, question 6, « line 1 »). Elle remonte de
+     1,1 mm, à cheval sur le filet ; par « top », rien d'autre ne bouge (aucune hauteur ne change) */
+  .td-erreur-bloc > .td-etiquette-console { top: -1.1mm; }
   .td-num { width: 2.4em; padding-right: .55em; margin-right: .5em; }
 
   /* les champs deviennent des lignes à remplir au stylo (vidés par le moteur avant l'impression) */

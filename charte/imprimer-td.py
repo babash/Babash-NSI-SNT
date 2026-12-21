@@ -20,6 +20,10 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   python3 -I charte/imprimer-td.py --corrige http://…/arbre/index.html http://…/arbre/feuille-2.html arbre-corrige.pdf
   (le nom du PDF doit finir par « -corrige.pdf » : une feuille vierge n'est jamais écrasée)
 
+  Une page faite SANS le moteur des TD (un cours, une fiche) : --document, une adresse, puis le PDF (T459). Elle est
+  imprimée telle quelle (média print, A4), ses liens relatifs récrits en adresse publique, sans les contrôles d'un TD :
+  python3 -I charte/imprimer-td.py --document http://…/architecture-os/ordonnancement.html ordonnancement.pdf
+
 Les polices sont hébergées sur le site (assets/fonts/) : aucune option n'est nécessaire.
 (L'ancienne option --polices, pour Google Fonts, est acceptée et ignorée.)
 
@@ -391,7 +395,47 @@ def corriger(b, urls, sortie):
     return erreurs
 
 
+def imprimer_document(b, url, sortie):
+    """T459 : une page faite sans le moteur des TD (un cours, une fiche : ordonnancement.html), imprimée comme le fait
+    Chromium (média print, A4, taille de page de la feuille de style). Ses liens relatifs, résolus sur le serveur local,
+    deviendraient http://127.0.0.1:PORT/… dans le PDF (Bibliothécaire T398 : ordonnancement.pdf, page 4, corrigé à la
+    main) : ils sont récrits en adresse publique avant l'impression (N1 : dans un PDF, tout lien est une adresse
+    complète), et un PDF qui garde un lien local est effacé. Aucune autre vérification : ce n'est pas une feuille de TD.
+    Renvoie la liste des erreurs."""
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900})
+    p = ctx.new_page()
+    p.goto(url, wait_until='load')
+    p.evaluate('document.fonts.ready')
+    liens, _ = liens_publics(p)
+    for x in liens:
+        print(f"  lien récrit : {x['avant']} -> {x['apres']}")
+    p.emulate_media(media='print')
+    p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
+    ctx.close()
+    adresses = liens_du_pdf(sortie)
+    locaux = sorted({u for u in adresses if LOCAL.match(u)})
+    if locaux:
+        os.remove(sortie)
+        return [f'lien local dans le PDF ({len(locaux)}) : ' + ', '.join(locaux[:3]) + ' : PDF effacé (adresse publique attendue)']
+    pages = int(next(l for l in subprocess.run(['pdfinfo', sortie], capture_output=True, text=True).stdout.splitlines()
+                     if l.startswith('Pages:')).split()[1])
+    print(f'{sortie} : {pages} page(s) A4 ; liens : {len(adresses)} lien(s) cliquable(s), tous publics '
+          f'({len(liens)} lien(s) de la page récrit(s) en adresse publique)')
+    return []
+
+
 def main():
+    if '--document' in sys.argv:
+        args = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if len(args) != 2 or not args[-1].endswith('.pdf'):
+            sys.exit(__doc__)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            err = imprimer_document(b, args[0], args[1])
+            b.close()
+        for e in err:
+            print('  -', e)
+        sys.exit(1 if err else 0)
     if '--corrige' in sys.argv or '--corrige-feuille' in sys.argv:
         args = [a for a in sys.argv[1:] if not a.startswith('--')]
         if len(args) < 2 or not args[-1].endswith('.pdf'):

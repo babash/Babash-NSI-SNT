@@ -363,6 +363,39 @@ def temoin_page(contenu):
     return (source[:debut] + contenu + source[fin:]).replace('data-pages-cible="2"', '')
 
 
+def essayer_bas_sans_pied(noter, mb):
+    """T459 : le bas de la zone mesurée (et donc « bas » et la densité) ne dépend pas du pied de page. La même page
+    (une vraie page, commandes Linux, puis une page faite à la main) sans pied, avec son pied, et avec son pied monté
+    ou descendu de 1 ou 2 mm (il reste dans la marge du bas) : les bornes doivent être les mêmes. (À l'envers : l'outil d'avant T459 les déplaçait.)"""
+    g, W, H = mb.grille(os.path.join(ICI, 'essais', 'blancs-dense.pdf'), 1)
+    mb.GRIS.clear()
+    pied = [y for y in range(H - mb.PIED_MM, H) if any(g[y])]
+    variantes = {}
+    for nom, dy in (('sans pied', None), ('pied publié', 0), ('pied 1 mm plus haut', -1), ('pied 2 mm plus haut', -2), ('pied 1 mm plus bas', 1)):
+        v = [bytearray(r) for r in g]
+        for y in pied:
+            v[y] = bytearray(W)
+        if dy is not None:
+            for y in pied:
+                if 0 <= y + dy < H:
+                    v[y + dy] = bytearray(g[y])
+        variantes[nom] = mb.bornes(v, W, H)
+    faite = {}
+    for nom, (a, b) in (('sans pied', (None, None)), ('pied à 289 mm', (289, 292)), ('pied à 287 mm', (287, 291)), ('pied à 290 mm', (290, 293))):
+        v = [bytearray(210) for _ in range(297)]
+        for y in range(20, 251):
+            v[y][20:190] = b'\x01' * 170
+        if a:
+            for y in range(a, b + 1):
+                v[y][40:170] = b'\x01' * 130
+        faite[nom] = mb.bornes(v, 210, 297)
+    ok = len(set(variantes.values())) == 1 and len(set(faite.values())) == 1 and next(iter(faite.values())) == (20, 297 - getattr(mb, 'ZONE_BAS_MM', mb.PIED_MM), 250)
+    noter(ok, 'le bas de la zone mesurée ne dépend pas du pied : '
+          + ('mêmes bornes sans pied et avec un pied plus haut ou plus bas (vraie page : haut, bas, dernière encre = '
+             + ', '.join(map(str, next(iter(variantes.values())))) + ' mm)' if ok else
+             'bornes DIFFÉRENTES : ' + '; '.join(f'{k} {v}' for k, v in list(variantes.items()) + list(faite.items()))))
+
+
 def essayer_densite(noter, base, pdf):
     spec = importlib.util.spec_from_file_location('mesurer_blancs', os.path.join(ICI, 'mesurer-blancs.py'))
     mb = importlib.util.module_from_spec(spec)
@@ -375,6 +408,7 @@ def essayer_densite(noter, base, pdf):
           f'page trouée (arbres, feuille 1, page 1) : {len(trous)} trous signalés, avec position et taille, densité {m[0]["densite"]} %')
     m = mb.mesurer(os.path.join(ICI, 'essais', 'blancs-dense.pdf'))
     al = mb.alertes(m)
+    essayer_bas_sans_pied(noter, mb)
     noter(not al and m[0]['densite'] >= 80, f'page dense (commandes Linux) : aucune alerte, densité {m[0]["densite"]} %'
           + (f' ({al[0][:90]})' if al else ''))
     # de la prose n'est pas un trou (Gardien T255, tour 2) ; l'étiquette d'un nœud, dans la boîte de son dessin, n'en est pas
@@ -585,6 +619,21 @@ def essayer_t368(noter, base, pdf):
                                                            '<a href="http://127.0.0.1:9/ailleurs.html">ailleurs</a>.</p>'))
         rc, out = lancer('charte/imprimer-td.py', u, pdf)
         noter(rc != 0 and 'lien local dans le PDF' in out and not os.path.exists(pdf), 'lien local : PDF refusé et effacé')
+        # 2 bis. (T459) une page faite sans le moteur (un cours : ordonnancement.html) : --document récrit son lien
+        # relatif en adresse publique ; la même page imprimée par Chromium sans récriture garde l'adresse locale (à l'envers)
+        doc = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cours témoin</title></head><body>'
+               '<p>Les exercices sont dans le <a href="../td-pilote/index.html">TD pilote</a>.</p></body></html>')
+        u = ecrire('.temoin-t459-document.html', doc)
+        rc, out = lancer('charte/imprimer-td.py', '--document', u, pdf)
+        adresses = [a for _, a in urls_du_pdf()] if os.path.exists(pdf) else []
+        noter(rc == 0 and adresses == ['https://babash.github.io/Babash-NSI-SNT/charte/td-pilote/index.html'],
+              f'--document (un cours hors moteur) : lien relatif en adresse publique dans le PDF ({adresses})')
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(); pg = b.new_page(); pg.goto(u); pg.emulate_media(media='print')
+            pg.pdf(path=pdf, format='A4'); b.close()
+        brut = [a for _, a in urls_du_pdf()]
+        noter(len(brut) == 1 and brut[0].startswith(base), f'à l\'envers : sans --document, Chromium écrit l\'adresse locale ({brut})')
         # 3. recueil : la feuille 2, data-nouvelle-page, imprime son encadré d'objectifs (et « Nom et prénom »)
         page2 = temoin_page('<h2 class="td-partie">Feuille 2</h2>').replace('<main class="td"', '<main class="td" data-nouvelle-page data-feuille="2"', 1)
         page2 = page2.replace("voir chaque nouveauté du moteur", "OBJECTIF DE LA FEUILLE DEUX")
