@@ -840,7 +840,7 @@
         choisirCle(k);
       });
       var lignes = [el('p', { class: 'nc-carte-titre' }, ['Notion clé : ', a])];
-      var detail = n ? O.pluriel(n, 'ressource', 'ressources') + ', rangées par étape : cours-quizz, fiches, TD, TP et activités, '
+      var detail = n ? O.pluriel(n, 'ressource', 'ressources') + (n > 1 ? ', rangées' : ', rangée') + ' par étape : cours-quizz, fiches, TD, TP et activités, '
         + (k.liste.niveau === 'terminale' ? 'TD type bac, ' : '') + 'réviser, contrôle.'
         : 'Aucune ressource ' + deNiveau(k.liste.niveau) + ' sur cette notion pour l\'instant.';
       lignes.push(el('p', null, detail));
@@ -876,7 +876,7 @@
       el('h2', null, k.libelle),
       el('p', null, NC.nomNiveau(L.niveau) + ' · ' + O.pluriel(liste.length, 'ressource', 'ressources') +
         (liste.length < NC.nombre(k.cle) ? ' avec ces filtres (' + NC.nombre(k.cle) + ' sans eux)' : '') +
-        ', rangées par étape de séquence (proposition déduite du type, des mots-clés, du titre et de l\'origine de chaque ressource).'),
+        (liste.length > 1 ? ', rangées' : ', rangée') + ' par étape de séquence (proposition déduite du type, des mots-clés, du titre et de l\'origine de chaque ressource).'),
       fines.length ? el('p', { class: 'nc-fines' }, 'Notions du thésaurus réunies : ' + fines.join(', ') + '.') : null
     ]));
     if (k.bac && k.annales_requete) {
@@ -1042,9 +1042,42 @@
     return a;
   }
 
+  /* T390 : les valeurs de l'adresse que la bibliothèque ne connaît pas (notion clé, notion du thésaurus, partie du
+     programme), d'une adresse ancienne ou mal recopiée : on le dit au lieu de « Aucune ressource ne correspond ».
+     Une notion clé n'est dite inconnue que si la liste des notions clés est lue (un échec de lecture n'est pas
+     une notion inconnue). */
+  var NOMS_INCONNUS = { cle: ['une notion clé inconnue', 'des notions clés inconnues'],
+    notion: ['une notion inconnue', 'des notions inconnues'],
+    prog: ['une partie du programme inconnue', 'des parties du programme inconnues'] };
+  function valeursInconnues() {
+    var out = [];
+    FILTRES.forEach(function (F) {
+      if (!NOMS_INCONNUS[F.id]) return;
+      var connue = F.id === 'cle' ? (NC ? function (v) { return !!NC.cle(v); } : null)
+        : F.id === 'notion' ? function (v) { return !!refs.notions[v]; } : function (v) { return !!refs.noeuds[v]; };
+      if (!connue) return;
+      var inc = (etat.filtres[F.id] || []).concat(exclus(F.id)).filter(function (v) { return !connue(v); });
+      if (inc.length) out.push({ F: F, valeurs: inc });
+    });
+    return out;
+  }
+
+  function avisInconnues(inconnues, classe) {
+    var parts = inconnues.map(function (x) {
+      return NOMS_INCONNUS[x.F.id][x.valeurs.length > 1 ? 1 : 0] + ' (' + x.valeurs.map(guillemets).join(', ') + ')';
+    });
+    return el('p', { class: classe }, ['L\'adresse que tu as suivie nomme ' + parts.join(' et ') + ' : ',
+      el('a', { href: location.pathname }, 'voir toute la bibliothèque'), '.']);
+  }
+
   /* Rien trouvé : correction, notion connue sans ressource, suggestions, filtres à retirer */
   function blocVide(sansFiltres) {
     var out = el('div', { class: 'vide-bloc' });
+    var inconnues = valeursInconnues();
+    if (inconnues.length) {
+      out.appendChild(avisInconnues(inconnues, 'vide'));
+      return out;
+    }
     var brut = resultat && resultat.brut;
     /* T404 : une notion clé sans ressource (sa pastille est en pointillés) : on le dit, et on garde les sujets du bac */
     var kv = cleUnique();
@@ -1109,6 +1142,10 @@
     }
     if (brut && brut.partiel && liste.length) {
       main.appendChild(el('p', { class: 'note' }, 'Aucune ressource ne contient tous les mots : voici celles qui en contiennent une partie.'));
+    }
+    if (liste.length) {
+      var inconnues = valeursInconnues();
+      if (inconnues.length) main.appendChild(avisInconnues(inconnues, 'note'));
     }
     if (etat.q && textes.etat === 'erreur') {
       main.appendChild(el('p', { class: 'note' }, 'La recherche dans le texte des documents n\'est pas disponible pour le moment (' + textes.erreur + ').'));

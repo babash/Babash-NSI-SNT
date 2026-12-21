@@ -32,7 +32,7 @@ besoin des critères de réussite), pour qui (enseignement, niveau, thème ou co
 elle s'utilise (un ou plusieurs types, usages dont « utilisable sur téléphone » et « éditeur de code », prérequis,
 langages, et en SNT les compétences Pix), ce que respectent son éditeur de code et la page en ligne d'un TD
 (règles 20 et 19), d'où elle vient (origine, auteurs, licence, crédits), si elle **collecte des données d'élèves**,
-et son état (brouillon, prête, à revoir, obsolète). Tes ressources sont signées « Babash - NSI Tani
+et son état (brouillon, prête, à revoir, obsolète ; dans le tri par pertinence, à nombre égal de critères satisfaits, une ressource obsolète passe après les autres, T384). Tes ressources sont signées « Babash - NSI Tani
 Malandi », sous licence CC BY-SA 4.0 pour les documents et MIT pour le code des applications ; une ressource
 externe est créditée à son site d'origine, et une ressource reprise et modifiée à toute la chaîne de ses auteurs
 et autrices.
@@ -107,7 +107,8 @@ fait apprendre, travailler ou évaluer) et les notions **prérequises** (ce qu'i
 ressource évalue se lit à son type pédagogique (évaluation, QCM Pronote, quizz, exerciseur) et à ses usages (auto-correctif), pas
 à ses notions. Les deux listes correspondent aux propriétés que schema.org a reprises de LRMI pour les
 ressources pédagogiques : `teaches` et `assesses` réunies, puis `competencyRequired` ; un export vers d'autres
-plateformes restera possible. Les `mots_cles` libres restent.
+plateformes restera possible. Les `mots_cles` libres restent ; la bibliothèque les affiche sur la fiche complète, sauf
+« quiz » et « cours-quiz », gardés pour la recherche mais pas affichés (« Quizz avec deux z partout », 7/12/2026 ; T384).
 
 **Les notions clés** (`notions-cles.json`, T171 puis T325 et T404 ; principe validé par l'enseignant le 1/12/2026,
 liste validée mot pour mot le 14/12/2026) mettent en avant, par niveau, une liste courte : en terminale, les notions des sujets du bac
