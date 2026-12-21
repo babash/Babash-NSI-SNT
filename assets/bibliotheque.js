@@ -1045,18 +1045,45 @@
   /* T390 : les valeurs de l'adresse que la bibliothèque ne connaît pas (notion clé, notion du thésaurus, partie du
      programme), d'une adresse ancienne ou mal recopiée : on le dit au lieu de « Aucune ressource ne correspond ».
      Une notion clé n'est dite inconnue que si la liste des notions clés est lue (un échec de lecture n'est pas
-     une notion inconnue). */
-  var NOMS_INCONNUS = { cle: ['une notion clé inconnue', 'des notions clés inconnues'],
-    notion: ['une notion inconnue', 'des notions inconnues'],
-    prog: ['une partie du programme inconnue', 'des parties du programme inconnues'] };
+     une notion inconnue).
+     T466 : de même pour les autres filtres, dont les valeurs viennent des référentiels (valeurs.json, compétences Pix)
+     ou de la page (durées, données d'élèves, « aucun » prérequis). Un référentiel absent : rien n'est dit inconnu.
+     Les autrices et auteurs ne sont pas une liste fermée : un nom absent n'est pas signalé. */
+  function dansListe(liste, famille_) {
+    return function (v) {
+      var r = refs.valeurs[liste];
+      if (!r || !Object.keys(r).length) return null;
+      return !!r[v] && (!famille_ || r[v].famille === famille_);
+    };
+  }
+  var INCONNUS = {
+    ens: { noms: ['un enseignement inconnu', 'des enseignements inconnus'], connue: dansListe('enseignements') },
+    niv: { noms: ['un niveau inconnu', 'des niveaux inconnus'], connue: dansListe('niveaux') },
+    cle: { noms: ['une notion clé inconnue', 'des notions clés inconnues'], connue: function (v) { return NC ? !!NC.cle(v) : null; } },
+    prog: { noms: ['une partie du programme inconnue', 'des parties du programme inconnues'], connue: function (v) { return !!refs.noeuds[v]; } },
+    notion: { noms: ['une notion inconnue', 'des notions inconnues'], connue: function (v) { return !!refs.notions[v]; } },
+    type: { noms: ['un type inconnu', 'des types inconnus'], connue: dansListe('types') },
+    usage: { noms: ['une modalité inconnue', 'des modalités inconnues'], connue: dansListe('usages', 'modalite') },
+    prerequis: { noms: ['un prérequis inconnu', 'des prérequis inconnus'],
+      connue: function (v) { return v === 'aucun' || dansListe('usages', 'prerequis')(v); } },
+    duree: { noms: ['une durée inconnue', 'des durées inconnues'],
+      connue: function (v) { return DUREES.some(function (d) { return d.id === v; }); } },
+    doc: { noms: ['un rôle de document inconnu', 'des rôles de document inconnus'], connue: dansListe('roles') },
+    format: { noms: ['un format inconnu', 'des formats inconnus'], connue: dansListe('formats') },
+    lang: { noms: ['un langage inconnu', 'des langages inconnus'], connue: dansListe('langages') },
+    donnees: { noms: ['un choix de données d\'élèves inconnu', 'des choix de données d\'élèves inconnus'],
+      connue: function (v) { return ['aucune', 'facultative', 'collecte'].indexOf(v) >= 0; } },
+    orig: { noms: ['une origine inconnue', 'des origines inconnues'], connue: dansListe('origines') },
+    pix: { noms: ['une compétence Pix inconnue', 'des compétences Pix inconnues'],
+      connue: function (v) { return Object.keys(refs.pix).length ? !!refs.pix[v] : null; } },
+    statut: { noms: ['un statut inconnu', 'des statuts inconnus'], connue: dansListe('statuts') }
+  };
   function valeursInconnues() {
     var out = [];
     FILTRES.forEach(function (F) {
-      if (!NOMS_INCONNUS[F.id]) return;
-      var connue = F.id === 'cle' ? (NC ? function (v) { return !!NC.cle(v); } : null)
-        : F.id === 'notion' ? function (v) { return !!refs.notions[v]; } : function (v) { return !!refs.noeuds[v]; };
-      if (!connue) return;
-      var inc = (etat.filtres[F.id] || []).concat(exclus(F.id)).filter(function (v) { return !connue(v); });
+      var I = INCONNUS[F.id];
+      if (!I) return;
+      var inc = (etat.filtres[F.id] || []).concat(exclus(F.id)).filter(function (v) { return I.connue(v) === false; });
       if (inc.length) out.push({ F: F, valeurs: inc });
     });
     return out;
@@ -1064,7 +1091,7 @@
 
   function avisInconnues(inconnues, classe) {
     var parts = inconnues.map(function (x) {
-      return NOMS_INCONNUS[x.F.id][x.valeurs.length > 1 ? 1 : 0] + ' (' + x.valeurs.map(guillemets).join(', ') + ')';
+      return INCONNUS[x.F.id].noms[x.valeurs.length > 1 ? 1 : 0] + ' (' + x.valeurs.map(guillemets).join(', ') + ')';
     });
     return el('p', { class: classe }, ['L\'adresse que tu as suivie nomme ' + parts.join(' et ') + ' : ',
       el('a', { href: location.pathname }, 'voir toute la bibliothèque'), '.']);
