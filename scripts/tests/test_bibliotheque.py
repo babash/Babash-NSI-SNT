@@ -199,16 +199,52 @@ def main():
             t = page.inner_text("main")
             cas(f"adresse {suite} : « {quoi} » dite, sans « Aucune ressource ne correspond »",
                 quoi in t and "zz" in t and "Aucune ressource ne correspond" not in t, t[:300])
-        page.click("text=voir toute la bibliothèque")
-        page.wait_for_selector(".compte", timeout=15000)
+        # T466 : sans le lien, un échec compté (et non une exception qui arrête le test)
+        lien = page.locator("main a", has_text="voir toute la bibliothèque")
+        if lien.count():
+            lien.first.click()
+            page.wait_for_selector(".compte", timeout=15000)
         cas("le lien « voir toute la bibliothèque » rend toutes les ressources, sans filtre",
-            compte(page) == len(fiches) and "?" not in page.url, page.url)
+            lien.count() <= 1 and compte(page) == len(fiches) and "?" not in page.url, page.url)
         cle_connue = page.evaluate("(document.querySelector('.nc-rangee a[href*=\"cle=\"], a[href*=\"cle=\"]') || {}).href || ''")
         m = re.search(r"cle=([^&]+)", cle_connue)
         if m:
             ouvrir(page, "?cle=" + m.group(1) + ",terminale:zz-inconnue")
             cas("une notion clé connue et une inconnue : les résultats, et une note sur l'inconnue",
                 (compte(page) or 0) >= 1 and page.locator(".note", has_text="notion clé inconnue").count() == 1)
+        # T466 : de même pour les autres filtres de l'adresse (type, niveau, modalité, durée…), choisis ou exclus
+        for suite, quoi in (("?type=zz-type", "un type inconnu"), ("?niv=zz-niveau", "un niveau inconnu"),
+                            ("?usage=zz-modalite", "une modalité inconnue"), ("?sans-lang=zz-langage", "un langage inconnu"),
+                            ("?duree=zz-duree", "une durée inconnue"), ("?type=zz1,zz2", "des types inconnus")):
+            ouvrir(page, suite)
+            t = page.inner_text("main")
+            cas(f"adresse {suite} : « {quoi} » dite, avec le lien vers toute la bibliothèque",
+                quoi in t and "zz" in t and page.locator("main a", has_text="voir toute la bibliothèque").count() == 1, t[:300])
+        ouvrir(page, "?type=zz-type&niv=zz-niveau")
+        t = page.inner_text("main")
+        avis = [" ".join(l.split()) for l in t.splitlines() if "adresse que tu as suivie" in l]
+        cas("deux filtres inconnus : les deux sont dits, dans l'ordre des filtres",
+            len(avis) == 1 and "un niveau inconnu (« zz-niveau ») et un type inconnu (« zz-type ») : voir toute la bibliothèque." in avis[0], avis)
+        # Aucune valeur connue d'un filtre n'est dite inconnue : chaque valeur des référentiels, passée dans l'adresse
+        refs = json.load(open(os.path.join(racine, "donnees", "referentiels", "valeurs.json"), encoding="utf-8"))
+        pix = json.load(open(os.path.join(racine, "donnees", "referentiels", "competences-pix.json"), encoding="utf-8"))
+        ids = lambda liste, fam=None: [v["id"] for v in refs[liste] if fam is None or v.get("famille") == fam]
+        connues = {"ens": ids("enseignements"), "niv": ids("niveaux"), "type": ids("types"), "usage": ids("usages", "modalite"),
+                   "prerequis": ["aucun"] + ids("usages", "prerequis"), "doc": ids("roles"), "format": ids("formats"),
+                   "lang": ids("langages"), "orig": ids("origines"), "statut": ids("statuts"),
+                   "duree": ["courte", "seance", "longue", "plusieurs", "inconnue"],
+                   "donnees": ["aucune", "facultative", "collecte"], "pix": [c["id"] for c in pix.get("competences", [])]}
+        dites = page.evaluate("""(connues) => {
+            const dites = [];
+            for (const [filtre, valeurs] of Object.entries(connues)) for (const v of valeurs) for (const pre of ['', 'sans-']) {
+                history.pushState(null, '', '?' + pre + filtre + '=' + encodeURIComponent(v));
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                if (/adresse que tu as suivie/.test(document.querySelector('main').textContent)) dites.push(pre + filtre + '=' + v);
+            }
+            return dites;
+        }""", connues)
+        nb_connues = sum(len(v) for v in connues.values())
+        cas(f"aucune des {nb_connues} valeurs connues des filtres en liste n'est dite inconnue (choisie ou exclue)", not dites, dites[:10])
         ouvrir(page, "?cle=terminale:securisation")
         entete = page.inner_text("main")
         m1 = re.search(r"(\d+) ressources?, rangée(s?) par étape", entete)
