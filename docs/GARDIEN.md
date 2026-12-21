@@ -284,6 +284,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
 - `annexes_code_source.py` liste les fiches qui ont un dépôt sans le donner en
   « Code source » ; `chemins_readme.py` vérifie que les chemins cités dans un README existent.
 
+Un contrôle en LaTeX (la plupart des dossiers `cc-*`, dont le sous-dossier `source` garde le LaTeX)
+n'a pas de page en ligne : on le contrôle en recompilant ses sources, sur la branche et sur `main`
+(`latexmk -pdf`, comme le dit le `LISEZMOI.md` de ce sous-dossier), avec le paquet
+`texlive-lang-french`, le français de babel (`kpsewhich french.ldf` dit s'il est installé). Chaque PDF
+que change la branche doit être celui que donne sa source (pour T458 : identique octet pour octet, à
+ses dates et à son identifiant `ID` près) ; puis on compare la version de `main` et celle de la
+branche, page par page : le texte (`pdftotext -layout` : nombre de pages, lignes de chaque page,
+première et dernière ligne, lignes changées), les pixels (`pdftoppm` : seules les lignes changées
+bougent), et chaque page touchée regardée en image (T458, 21 décembre 2026 : le pilote des consignes
+impersonnelles, `cc-prem-types-construits`, sujet de 4 pages et corrigé de 8, aux mêmes coupures).
+`liens_pdf.py` est l'outil des PDF de TD : un contrôle en LaTeX n'a ni licence liée ni ligne
+« Code source sur GitHub », et l'outil y signale ces deux manques, sur `main` comme sur la branche.
+
 Depuis le 7 décembre 2026 (H01), `homogeneite.py` fait l'inventaire de la tâche hebdomadaire
 « Homogénéisation ». Dans le texte affiché du site et des dépôts `quizz-nsi` et `fiches-nsi` (jamais
 dans le code, les scripts, les attributs ni les réponses), il compte, par dépôt et par type de
