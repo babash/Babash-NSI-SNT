@@ -63,17 +63,27 @@
     <li>La méthode <code>est_vide</code> ne prend pas de paramètres et renvoie un booléen indiquant si la pile est vide.<br><code>print(jeu.est_vide()) # affiche True puisque la pile est vide</code></li>
   </ul>
   <p>Le jeu de cartes est alors modélisé par une pile appelée <code>jeu</code> de sommet 1, puis 2 en dessous, <i>et cætera</i> jusqu'au bas de la pile qui contient <code>n</code>, comme illustré sur la figure ci-dessous.</p>
+  <div class="td-cote-a-cote" data-ecran="pile" data-proportions-papier="1/3">
+  <div class="td-col">
   <svg viewBox="0 0 170 150" width="100%" style="max-width:170px" role="img" aria-label="Figure 1 : la pile jeu. Le sommet est 1, puis 2 en dessous, puis 3, et ainsi de suite jusqu'à n tout en bas."><rect x="25" y="4" width="120" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="85.0" y="20" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">1</text><rect x="25" y="26" width="120" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="85.0" y="42" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">2</text><rect x="25" y="48" width="120" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="85.0" y="64" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">3</text><text x="85.0" y="84" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">…</text><rect x="25" y="92" width="120" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="85.0" y="108" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor" font-style="italic">n</text></svg>
   <p><i>Figure 1. Pile représentant un jeu de cartes</i></p>
+  </div>
+  <div class="td-col">
   <p>Le mélange faro est réalisé ainsi :</p>
   <ul>
     <li><b>Étape 1</b> : on dépile la moitié de <code>jeu</code> et chaque élément dépilé est empilé dans une deuxième pile appelée <code>moitie1</code> ;</li>
     <li><b>Étape 2</b> : on dépile le reste de <code>jeu</code> et chaque élément dépilé est empilé dans une troisième pile appelée <code>moitie2</code> ;</li>
     <li><b>Étape 3</b> : on empile alternativement dans <code>jeu</code> et dans cet ordre un élément de <code>moitie1</code> puis un élément de <code>moitie2</code> jusqu'à vider ces 2 piles.</li>
   </ul>
-  <p>Dans l'exemple suivant les contenus initiaux de <code>jeu</code>, <code>moitie1</code> et <code>moitie2</code> sont représentés ci-dessous :</p>
+  </div>
+  </div>
+  <p data-avec-suivant>Dans l'exemple suivant les contenus initiaux de <code>jeu</code>, <code>moitie1</code> et <code>moitie2</code> sont représentés ci-dessous :</p>
+  <div class="td-cote-a-cote" data-ecran="pile" data-proportions-papier="1/2">
+  <div class="td-col">
   <svg viewBox="0 0 330 170" width="100%" style="max-width:330px" role="img" aria-label="Figure 2 : contenus initiaux des trois piles. moitie1 est vide. jeu contient de haut en bas 1, 2, 3, 4, 5, 6. moitie2 est vide."><rect x="115" y="4" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="20" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">1</text><rect x="115" y="26" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="42" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">2</text><rect x="115" y="48" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="64" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">3</text><rect x="115" y="70" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="86" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">4</text><rect x="115" y="92" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="108" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">5</text><rect x="115" y="114" width="100" height="22" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="165.0" y="130" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor">6</text><g font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="14" fill="currentColor" text-anchor="middle"><text x="50" y="104">&lt;vide&gt;</text><text x="280" y="104">&lt;vide&gt;</text></g><g font-family="JetBrains Mono, monospace" font-size="14" fill="currentColor" text-anchor="middle"><text x="50" y="160">moitie1</text><text x="165" y="160">jeu</text><text x="280" y="160">moitie2</text></g></svg>
   <p><i>Figure 2. Contenus initiaux des 3 piles</i></p>
+  </div>
+  <div class="td-col">
   <p><b>1.</b> Représenter les contenus de ces trois piles à la fin de chaque étape du mélange faro. <span class="td-ecran-seul">Ici, on vérifie une pile à chaque étape.</span></p>
 
   <section class="td-q" data-type="courte" id="q8" data-reponse="3 2 1|3, 2, 1|3,2,1|3 ; 2 ; 1|3;2;1|3 - 2 - 1" data-etiquette="moitie1, de haut en bas :">
@@ -105,7 +115,11 @@
       <p>On empile 3, 6, 2, 5, 1, 4 : de haut en bas, <code>jeu</code> contient <b>4 1 5 2 6 3</b>. <code>moitie1</code> et <code>moitie2</code> sont vides.</p>
     </div>
   </section>
+  </div>
+  </div>
 
+  <div class="td-cote-a-cote" data-ecran="pile" data-proportions-papier="1/2">
+  <div class="td-col">
   <section class="td-q" data-type="trous" id="q11" data-trous-papier="reponse">
     <p class="td-consigne"><b>2.</b> Voici le code de la fonction <code>produire_jeu</code> qui prend en paramètre un entier <code>n</code> supposé pair et qui renvoie une instance de la classe <code>Pile</code> qui représente le jeu de cartes. Compléter le code de la fonction <code>produire_jeu</code>.</p>
     <pre class="td-code">
@@ -126,8 +140,11 @@ def produire_jeu(n):
       <p><code>i</code> vaut 0, 1, …, n − 1 : on empile n, n − 1, …, 1. La dernière carte empilée, 1, est au sommet. (Autre écriture juste : <code>range(n, 0, -1)</code> et <code>empile(i)</code>.)</p>
     </div>
   </section>
-
+  </div>
+  <div class="td-col">
   <p>Ci-après figure le code de la fonction <code>scinder_jeu</code> qui prend en paramètres une instance de taille paire de la classe <code>Pile</code> qui est le jeu que l'on veut partager en 2 moitiés, un entier <code>n</code> qui est la taille de la pile et qui renvoie deux piles qui sont les deux moitiés du jeu.</p>
+  </div>
+  </div>
 
   <section class="td-q" data-type="cases" id="q12" data-support="ecran">
     <p class="td-consigne"><b>3.</b> Ce code comporte des erreurs. Indiquer les numéros de lignes à rectifier ainsi que les rectifications à apporter. <span class="td-ecran-seul">D'abord, coche les lignes à rectifier.</span></p>
@@ -211,7 +228,7 @@ IndexError: pop from empty list</pre>
   </section>
 
   <section class="td-q" data-type="courte" id="q13" data-comparer="code" data-reponse="m2 = Pile()" data-etiquette="Première ligne corrigée :">
-    <p class="td-consigne"><b>3 (suite).</b> Écris corrigée la première des lignes à rectifier (celle qui a le plus petit numéro).</p>
+    <p class="td-consigne"><b>3 (suite).</b> <span class="td-ecran-seul">Écris</span><span class="td-papier-seul">Écrire</span> corrigée la première des lignes à rectifier (celle qui a le plus petit numéro).</p>
     <p class="td-aide">Comment crée-t-on une pile vide ? Regarde la ligne 2.</p>
     <div class="td-correction">
       <p><code>m2 = Pile()</code> : les parenthèses appellent le constructeur, qui renvoie une nouvelle pile vide.</p>
@@ -219,7 +236,7 @@ IndexError: pop from empty list</pre>
   </section>
 
   <section class="td-q" data-type="courte" id="q14" data-comparer="code" data-reponse="for i in range(n // 2):|for i in range(n // 2)|for i in range(int(n / 2)):|for i in range(int(n / 2))|for _ in range(n // 2):|for _ in range(n // 2)|for _ in range(int(n / 2)):" data-etiquette="Deuxième ligne corrigée :">
-    <p class="td-consigne"><b>3 (suite).</b> Écris corrigée la deuxième des lignes à rectifier.</p>
+    <p class="td-consigne"><b>3 (suite).</b> <span class="td-ecran-seul">Écris</span><span class="td-papier-seul">Écrire</span> corrigée la deuxième des lignes à rectifier.</p>
     <p class="td-retour" data-si="for i in range(n / 2):|for i in range(n / 2)|for i in range(n/2):">Presque ! <code>n / 2</code> donne un nombre décimal (3.0) et Python répond <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Utilise la division entière <code>//</code>.</p>
     <p class="td-aide">Combien de cartes faut-il mettre dans <code>m1</code> ? La moitié de <code>n</code>.</p>
     <p class="td-aide"><code>range</code> n'accepte que des entiers : utilise la division entière <code>//</code>.</p>
