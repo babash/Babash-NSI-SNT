@@ -16,8 +16,8 @@ la copie. On ne compare donc que le moteur.
   des numéros à 14 mm, cadre de code ou colonne à la largeur du contenu, côte à côte imbriqué, figures en ligne,
   ligne pleine, réponse modèle, espaces insécables, code resserré ou réduit à l'écran). C'est une liste de ce qui est
   présent, pas une preuve : on regarde les pages qui changent.
-- Le PDF publié de chaque feuille : trouvé par les fiches (donnees/ressources/*.json : le premier PDF qui suit la page
-  dans ses documents), sinon par le nom du dossier.
+- Le PDF publié de chaque feuille : parmi les PDF des fiches qui citent la page (donnees/ressources/*.json) et ceux
+  que donne le nom du dossier, celui qui imprime les consignes de ses deux premières questions (T459).
 Le résultat (une ligne JSON par page) est repris là où il s'était arrêté si on relance avec la même --sortie
 (le conteneur redémarre). Le résumé final : les feuilles qui changent de nombre de pages (à corriger dans la page,
 dans la même publication que le moteur), puis les PDF publiés touchés.
@@ -151,28 +151,67 @@ def causes_source(chemin):
     return c
 
 
+@functools.lru_cache(maxsize=None)
+def texte_pdf(pdf):
+    """Le texte d'un PDF, sans espaces ni sauts de ligne, en minuscules (pour y chercher une feuille)."""
+    t = subprocess.run(['pdftotext', os.path.join(RACINE, pdf), '-'], capture_output=True, text=True).stdout
+    return re.sub(r'\s+', '', t).casefold()
+
+
+def empreinte(pg):
+    """Ce que la feuille imprime à coup sûr et qu'aucune autre n'imprime : les consignes de ses deux premières
+    questions imprimées (data-consigne-papier si elle existe), sinon ses deux premiers titres de partie ; sans espaces,
+    en minuscules (30 caractères chacune)."""
+    import html as H
+    src = open(os.path.join(RACINE, pg), encoding='utf-8').read()
+    out = []
+    for m in re.finditer(r'<section\b[^>]*class="[^"]*\btd-q\b[^"]*"[^>]*>(.*?)</section>', src, re.S):
+        if 'data-support="ecran"' in m.group(0)[:m.group(0).index('>')]:
+            continue
+        c = re.search(r'<p\b[^>]*class="td-consigne"([^>]*)>(.*?)</p>', m.group(1), re.S)
+        if not c:
+            continue
+        pap = re.search(r'data-consigne-papier="([^"]*)"', c.group(1))
+        t = H.unescape(pap.group(1) if pap else re.sub(r'<[^>]+>', '', c.group(2)))
+        t = re.sub(r'\s+', '', t).casefold()[:30]
+        if len(t) >= 12:
+            out.append(t)
+        if len(out) == 2:
+            break
+    if not out:         # une feuille sans question en section (un tableau de conversions) : ses deux premiers titres
+        for m in re.finditer(r'<h2\b([^>]*)>(.*?)</h2>', src, re.S):
+            t = re.sub(r'\s+', '', H.unescape(re.sub(r'<[^>]+>', '', m.group(2)))).casefold()[:30]
+            if 'ecran' not in m.group(1) and len(t) >= 6:
+                out.append(t)
+            if len(out) == 2:
+                break
+    return out
+
+
 def pdf_publie(pg):
-    """Le PDF publié qui contient la feuille : par les fiches, sinon par le nom du dossier."""
-    trouve = set()
-    for f in glob.glob(os.path.join(RACINE, 'donnees/ressources/*.json')):
+    """Le PDF publié qui contient la feuille. T459 : les PDF candidats (ceux des fiches qui citent la page, puis ceux
+    que donne le nom du dossier) sont lus, et seul celui qui imprime les consignes de la feuille est gardé. (Avant, le
+    premier PDF qui suivait la page dans la fiche était pris : td-for.html donnait cours-for.pdf, le PDF du cours.)"""
+    cands = []
+    for f in sorted(glob.glob(os.path.join(RACINE, 'donnees/ressources/*.json'))):
         try:
             docs = json.load(open(f, encoding='utf-8')).get('documents') or []
         except (ValueError, OSError):
             continue
         fic = [str(d.get('fichier', '')) for d in docs]
         if pg in fic:
-            s = next((x for x in fic[fic.index(pg) + 1:] if x.endswith('.pdf') and 'corrige' not in x), None)
-            if s:
-                trouve.add(s)
-    if not trouve:
-        d, b = os.path.split(pg)
-        base = re.sub(r'-\d+$', '', b[:-5]) if b != 'index.html' and not b.startswith('feuille') else os.path.basename(d)
-        n = '1' if b == 'index.html' else (re.findall(r'-(\d+)\.html$', b) or ['1'])[0]
-        for cand in (os.path.join(d, base + '.pdf'), os.path.join(os.path.dirname(d), base + '.pdf'),
-                     os.path.join(d, os.path.basename(d) + '-' + n + '.pdf')):
-            if os.path.exists(os.path.join(RACINE, cand)):
-                trouve.add(cand)
-    return sorted(trouve)
+            cands += [x for x in fic if x.endswith('.pdf') and 'corrige' not in x and x not in cands]
+    d, b = os.path.split(pg)
+    base = re.sub(r'-\d+$', '', b[:-5]) if b != 'index.html' and not b.startswith('feuille') else os.path.basename(d)
+    n = '1' if b == 'index.html' else (re.findall(r'-(\d+)\.html$', b) or ['1'])[0]
+    for cand in (os.path.join(d, base + '.pdf'), os.path.join(os.path.dirname(d), base + '.pdf'),
+                 os.path.join(d, os.path.basename(d) + '-' + n + '.pdf')):
+        if os.path.exists(os.path.join(RACINE, cand)) and cand not in cands:
+            cands.append(cand)
+    emp = empreinte(pg)
+    if not emp:
+        return []
+    return sorted(c for c in cands if os.path.exists(os.path.join(RACINE, c)) and all(e in texte_pdf(c) for e in emp))
 
 
 def main():
