@@ -17,8 +17,9 @@ cadre de code à sa largeur ; il donne donc une densité plus basse et des trous
 charte/essais/essai-cadre-occupe.py). Seul, il sert à un premier regard sur un PDF publié, jamais à juger une feuille.
 
 La page est lue en grille de 1 mm (encre : gris < 250), dans la zone imprimée (du bord gauche au bord droit de
-l'encre du document, de la première encre de la page à la marge du bas : 12 mm, au-dessus du pied ; T459 : le pied
-lui-même, sa police et sa hauteur ne changent aucune mesure). Pour chaque page :
+l'encre du document, de la première encre de la page au haut de la boîte du pied, à 9 mm du bord : la marge de 12 mm
+moins le retrait de 3 mm du pied, fixés par @page ; T459 : l'encre du pied, sa police et sa hauteur ne changent aucune
+mesure). Pour chaque page :
 - « bas » : la hauteur blanche sous la dernière encre de la page, en mm (alerte au-delà de 15 mm, --bas) ;
 - « densité » : la part de la zone imprimée qui est occupée, en %. Est occupé : l'encre et ce qui l'entoure de près
   (un blanc plus étroit que 10 mm dans un sens : interligne, fin de paragraphe, gouttière, marge entre deux blocs),
@@ -64,6 +65,7 @@ import sys
 
 SEUIL_ENCRE = 250                  # gris 0-255 : en dessous, c'est de l'encre (un gris très clair compte)
 PIED_MM = 12                       # @page margin-bottom des TD : le pied de page A4 est dessous
+PIED_RETRAIT_MM = 3                # @page @bottom-center padding-top : la boîte du pied commence 3 mm sous la marge
 CARRE_MM = 10                      # densité : un blanc plus étroit que 10 mm dans un sens n'est pas compté vide
 TROU_L, TROU_H = 15, 13            # un trou à côté d'un bloc : 15 mm de large et 13 mm de haut au moins
 BANDE_H, BANDE_PART = 8, 0.6       # un trou entre deux blocs : 8 mm de haut, sur 60 % de la largeur au moins
@@ -170,22 +172,32 @@ def plus_grand_vide(g, x0, x1, y0, y1, lmin, hmin):
 
 
 def bornes(g, W, H):
-    """(haut, bas, derniere) de la page : première encre, bas de la zone imprimée, dernière encre au-dessus.
-    T459 : le bas de la zone ne dépend pas du pied de page. Pour un TD, c'est la marge du bas (@page, 12 mm) ; le pied
-    est dessous, et sa police ou sa hauteur (T393 : le pied de deux noms) ne change ni « bas » ni la densité."""
+    """(haut, bas, derniere) de la page : première encre, bas de la zone mesurée, dernière encre au-dessus.
+    T459 : le bas de la zone ne dépend pas de l'encre du pied de page. Pour un TD, c'est le haut de la boîte du pied,
+    fixé par @page (marge de 12 mm, pied en retrait de 3 mm : 9 mm du bord), où commençait l'encre du pied en police du
+    code quand les seuils ont été calibrés (30/11, 2/12) ; la police ou la hauteur du texte du pied (T393 : le pied de
+    deux noms, en police du texte, commence 1 mm plus haut) ne change ni « bas » ni la densité."""
     lignes = [y for y in range(H) if any(g[y])]
+    bas = H - PIED_MM + PIED_RETRAIT_MM
     if not lignes:
-        return 0, H - PIED_MM, 0
-    bas = H - PIED_MM
-    # un pied de page plus HAUT que la marge des TD (un autre document : LaTeX…) : la dernière bande d'encre, fine,
-    # dans les 25 mm du bas, au-dessus de la marge. Un pied dans la marge (celui des TD) ne déplace jamais le bas.
+        return 0, bas, 0
+    # le pied : la dernière bande d'encre, fine, dans les 25 mm du bas, avec du blanc au-dessus. Dans la marge du bas
+    # (celui des TD), il n'est pas mesuré : ses rangées sont effacées de la grille, quelle que soit sa hauteur. Plus
+    # HAUT que la marge (un autre document : LaTeX…), la zone mesurée s'arrête au-dessus de lui.
     der = lignes[-1]
-    if der >= bas:
+    if der >= H - PIED_MM:
         debut = der
         while debut - 1 in lignes and der - debut < 8:
             debut -= 1
         if der - debut < 8 and debut >= H - 25 and not any(any(g[y]) for y in range(debut - 3, debut)):
-            bas = min(bas, debut - 1)
+            if debut >= H - PIED_MM:
+                for y in range(debut, der + 1):
+                    g[y] = bytearray(len(g[y]))
+                lignes = [y for y in lignes if y < debut]
+            else:
+                bas = debut - 1
+        if not lignes:
+            return 0, bas, 0
     haut = lignes[0]
     derniere = max([y for y in lignes if y < bas] or [haut])
     return haut, bas, derniere
