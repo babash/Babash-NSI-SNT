@@ -193,6 +193,28 @@ def main():
         ouvrir(page, "?q=xqzwvk")
         cas("aucun résultat : un message, sans erreur", "Aucune ressource ne correspond" in page.inner_text("main"))
 
+        # T390 : une valeur inconnue dans l'adresse (notion clé, notion du thésaurus) est dite, avec le lien vers tout
+        for suite, quoi in (("?cle=terminale:zz-inconnue", "notion clé inconnue"), ("?notion=zz.inconnue", "notion inconnue")):
+            ouvrir(page, suite)
+            t = page.inner_text("main")
+            cas(f"adresse {suite} : « {quoi} » dite, sans « Aucune ressource ne correspond »",
+                quoi in t and "zz" in t and "Aucune ressource ne correspond" not in t, t[:300])
+        page.click("text=voir toute la bibliothèque")
+        page.wait_for_selector(".compte", timeout=15000)
+        cas("le lien « voir toute la bibliothèque » rend toutes les ressources, sans filtre",
+            compte(page) == len(fiches) and "?" not in page.url, page.url)
+        cle_connue = page.evaluate("(document.querySelector('.nc-rangee a[href*=\"cle=\"], a[href*=\"cle=\"]') || {}).href || ''")
+        m = re.search(r"cle=([^&]+)", cle_connue)
+        if m:
+            ouvrir(page, "?cle=" + m.group(1) + ",terminale:zz-inconnue")
+            cas("une notion clé connue et une inconnue : les résultats, et une note sur l'inconnue",
+                (compte(page) or 0) >= 1 and page.locator(".note", has_text="notion clé inconnue").count() == 1)
+        ouvrir(page, "?cle=terminale:securisation")
+        entete = page.inner_text("main")
+        m1 = re.search(r"(\d+) ressources?, rangée(s?) par étape", entete)
+        cas("page d'une notion clé : « rangée » s'accorde avec le nombre de ressources",
+            not m1 or (m1.group(1) == "1") == (m1.group(2) == ""), m1.group(0) if m1 else "")
+
         print("Filtres")
         ouvrir(page)
         ens = {}
