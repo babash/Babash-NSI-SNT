@@ -124,7 +124,16 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   ligne à ligne par une marche simultanée de l'ancienne et de la nouvelle ligne, chaque insertion située (texte
   affiché ou `aria-label` ; une adresse, une classe, un identifiant, une ancre, un `data-*` ou un commentaire est
   refusé), essayé à l'envers sur un témoin faux ; les saisies rejouées sur la même page servie par `main` et par la
-  branche, avec le même moteur (T457 : 8 pages, 312 saisies, verdicts et retours identiques). Avec le moteur T393, et jusqu'à `mesurer-blancs.py` de T459, la mesure des blancs d'`imprimer-td.py` lit le
+  branche, avec le même moteur (T457 : 8 pages, 312 saisies, verdicts et retours identiques). Pour le pilote du
+  papier impersonnel (T461, publié par T463 : 13 consignes d'une feuille à l'infinitif), un second contrôle des
+  sources remplace chaque consigne par un repère et compare tout le reste à l'octet près (codes et leurs réponses
+  `[[…]]`, options et `data-juste`, retours, corrections, attributs, ordre des questions, `data-td-version`), puis
+  vérifie qu'un seul mot change dans chaque consigne papier ; l'écran est rejoué à 320, 768 et 1440 px, en clair et
+  en obscur, vierge, après de mauvaises saisies et corrigé (horloge figée, `Math.random` à graine fixe) : textes
+  identiques dans les 18 cas, captures identiques dans 16 ; les 2 autres (768 px, corrigé, en clair et en obscur)
+  diffèrent dans une même bande de 13 px de haut, que l'on retrouve en comparant la page à elle-même (768 px,
+  corrigé, en clair) : une capture instable, pas un changement ; le PDF, refait avec le moteur publié, ne change
+  que par les 13 lignes des consignes (`pdftotext -layout`, même nombre de lignes par page). Avec le moteur T393, et jusqu'à `mesurer-blancs.py` de T459, la mesure des blancs d'`imprimer-td.py` lit le
   pied : la zone mesurée s'arrête au haut du pied (ou au haut de la marge de 12 mm, quand l'encre de la page touche
   presque le pied), et le nouveau pied commence un peu plus bas ; dans la grille de 1 mm de la mesure, le bas de la
   zone descend de 1 mm sur 177 pages et de 3 mm sur 2 (`arbre-1` p. 1, `dm-poo-pile` p. 1, dont la zone s'arrêtait
