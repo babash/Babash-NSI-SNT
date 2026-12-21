@@ -104,14 +104,18 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   `--corrige`, recueil par `pdfunite`, d'après les fiches) est d'abord
   validée en refaisant le PDF publié avec le moteur de `main`, qui le redonne à l'identique en texte et en pixels
   (59 sur 59) ; avec le nouveau moteur, seuls changent le pied (199 pages) et la place de « Ta réponse : »
-  (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. Au second tour (T451), sur la
+  (26 pages, la zone de l'étiquette : 21 à 22 mm de large), au même nombre de pages. Au second tour (T451), puis au troisième (T453), sur la
   fusion, les 59 recettes redonnent ces PDF à l'identique (texte, pixels à 100 ppp, liens), et les 27 autres PDF de
   TD faits par le moteur et qu'il ne change pas (recettes tirées des fiches) sont identiques à ce qu'il imprime :
   86 PDF figés de TD sont ainsi ce que donne le moteur publié. La mesure des blancs d'`imprimer-td.py` lit le
-  pied : le haut du pied borne la zone mesurée, et il descend de 1 mm (la largeur de la zone ne change sur aucun des
-  57 PDF mesurés) ; le bas compte donc 1 mm de plus, et cinq alertes naissent sans que la page change (densité de 80 à 79 % en
-  page 1 de `dm-premiers-pas` ; de 15 à 16 mm de bas en page 4 de Golden Sac, 3 de l'Odyssée, 1 de la feuille 3
-  des arbres et 3 du TD 2 de POO). Pour séparer deux effets d'un même moteur, on refait les PDF avec un moteur
+  pied : la zone mesurée s'arrête au haut du pied (ou au haut de la marge de 12 mm, quand l'encre de la page touche
+  presque le pied), et le nouveau pied commence un peu plus bas ; dans la grille de 1 mm de la mesure, le bas de la
+  zone descend de 1 mm sur 177 pages et de 3 mm sur 2 (`arbre-1` p. 1, `dm-poo-pile` p. 1, dont la zone s'arrêtait
+  avant à la marge), et sa largeur ne change sur aucun des 57 PDF mesurés ; le blanc du bas compte donc 1 mm de plus
+  (2 mm sur ces 2 pages), et cinq alertes naissent du pied seul (densité de 80 à 79 % en page 1 de `dm-premiers-pas`,
+  qui perd aussi « Ta réponse : » à la question 8, sans changer de densité ; de 15 à 16 mm de bas en page 4 de
+  Golden Sac, 3 de l'Odyssée, 1 de la feuille 3 des arbres et 3 du TD 2 de POO, inchangées au-dessus du pied ;
+  au troisième tour, T453, mesures refaites à l'identique). Pour séparer deux effets d'un même moteur, on refait les PDF avec un moteur
   hybride, celui de `main` plus la seule règle à isoler (T451) : le trou de la page 3 de la feuille 1 des arbres
   disparaît parce que « Ta réponse : » n'y est plus imprimé, et non par le pied. La correction se rejoue aussi dans la page elle-même (la saisie et
   « Vérifier » en JavaScript, le moteur de `main` servi à la place de celui de la branche) : 131 pages,
