@@ -172,7 +172,8 @@ def empreinte(pg):
         if not c:
             continue
         pap = re.search(r'data-consigne-papier="([^"]*)"', c.group(1))
-        t = H.unescape(pap.group(1) if pap else re.sub(r'<[^>]+>', '', c.group(2)))
+        corps = re.sub(r'<(\w+)\b[^>]*class="[^"]*\btd-ecran-seul\b[^"]*"[^>]*>.*?</\1>', '', c.group(2), flags=re.S)
+        t = H.unescape(pap.group(1) if pap else re.sub(r'<[^>]+>', '', corps))
         t = re.sub(r'\s+', '', t).casefold()[:30]
         if len(t) >= 12:
             out.append(t)
