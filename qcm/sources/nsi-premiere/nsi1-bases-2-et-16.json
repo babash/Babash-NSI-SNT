@@ -415,7 +415,7 @@
     },
     {
      "texte": "910",
-     "feedback": "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
+     "feedback": "910 a un chiffre de trop : comme 9F, le nombre suivant s'écrit avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
     }
    ],
    "verifications": [
@@ -464,7 +464,7 @@
     },
     {
      "texte": "65 536",
-     "feedback": "65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits. Compte plutôt les valeurs : combien en a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
+     "feedback": "65 536 = 2¹⁶ : c'est le nombre de valeurs qu'on écrit avec 16 bits. Ici, combien de valeurs a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
     },
     {
      "texte": "256",
@@ -494,8 +494,8 @@
     },
     {
      "avant": "option « 128 » (2⁷, « ce serait avec 7 bits »)",
-     "apres": "option « 65 536 » (2¹⁶ : chaque chiffre hexadécimal compté sur 8 bits)",
-     "raison": "T383 (Gardien T381, suite 3 ; Critique T376, S3) : 256, la bonne option, était la plus grande des options (exigence de qualité, règle 11 : « ni l'extrême ») ; 65 536 vient d'une erreur typique (un chiffre hexadécimal pris pour 8 bits), et 128 (7 bits) n'en venait d'aucune."
+     "apres": "option « 65 536 » (2¹⁶ : 2 et 16 échangés, ou chaque chiffre hexadécimal compté sur 8 bits)",
+     "raison": "T383 (Gardien T381, suite 3 ; Critique T376, S3) : 256, la bonne option, était la plus grande des options (exigence de qualité, règle 11 : « ni l'extrême ») ; 65 536 vient de deux erreurs typiques (2 et 16 échangés : 2¹⁶ au lieu de 16² ; un chiffre hexadécimal pris pour 8 bits ; Critique T385, D1), et 128 (7 bits) n'en venait d'aucune."
     }
    ]
   },
@@ -515,7 +515,7 @@
     },
     {
      "texte": "111012",
-     "feedback": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : chaque chiffre n'a pas été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
+     "feedback": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : aucun chiffre n'a été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
     },
     {
      "texte": "2988",
@@ -1201,7 +1201,7 @@
    "question": "q12",
    "champ": "retour de « 910 »",
    "avant": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part.",
-   "apres": "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
+   "apres": "910 a un chiffre de trop : comme 9F, le nombre suivant s'écrit avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
   },
   {
    "question": "q12",
@@ -1219,7 +1219,7 @@
    "question": "q14",
    "champ": "retour de l'option",
    "avant": "128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?",
-   "apres": "65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits. Compte plutôt les valeurs : combien en a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
+   "apres": "65 536 = 2¹⁶ : c'est le nombre de valeurs qu'on écrit avec 16 bits. Ici, combien de valeurs a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
   },
   {
    "question": "q07",
@@ -1243,7 +1243,7 @@
    "question": "q07",
    "champ": "retour de l'option « 8892 » devenue « 111012 »",
    "avant": "Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme.",
-   "apres": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : chaque chiffre n'a pas été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
+   "apres": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : aucun chiffre n'a été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
   },
   {
    "question": "q07",

@@ -4,6 +4,10 @@
 T383 (21/12, suites du Gardien T381) : retours de « 910 » et « 9G » réécrits ; options de q14 et q07 tirées d'erreurs
 programmées (65 536 ; 3243, 111012, 1212) ; chaque phrase d'un retour qui renseigne sur la bonne option est déclarée
 à ne_designe_pas, et la recherche de la bonne réponse dans un retour faux ignore les majuscules.
+T388 (21/12, Critique T385, I1) : un retour faux est aussi refusé s'il contient une forme courte de la bonne réponse
+(FORMES_JUSTES, sans tenir compte des majuscules ni du reste de l'option : « ce sont les puissances de 16 »), un segment
+du retour juste, avec ou sans « = » (« on écrit 0 et on retient 1 »), ou une égalité du retour juste réduite à ses deux
+membres (« F + 1 = 10 », sans « en base 16 »).
 
 Pour chacune des 12 questions gardées, recalcule par exécution :
 - la bonne réponse, et la valeur de chaque option fausse quand elle vient d'une erreur programmée ;
@@ -76,7 +80,7 @@ AFFIRMATIONS = [
     ('q12', 'que donne F + 1 en base 16', True),
     ('q12', "les seize chiffres vont de 0 à F, et il n'y en a pas après F", len('0123456789ABCDEF') == 16 and h('F') == 15),
     ('q12', "il n'y a pas de chiffre après 9 : comment s'écrit 29 + 1", 29 + 1 == 30 and max(range(10)) == 9),
-    ('q12', "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres",
+    ('q12', "910 a un chiffre de trop : comme 9F, le nombre suivant s'écrit avec deux chiffres",
      len('910') == 3 and len(hex(h('9F') + 1)[2:]) == len('9F') == 2),
     ('q12', "19 + 1 s'écrit-il 110", 19 + 1 == 20 != 110 and '1' + str(9 + 1) == '110'),
     ('q05', 'a vaut 11 et b vaut 4113', 0b1011 == 11 and 0x1011 == 4113),
@@ -102,9 +106,9 @@ AFFIRMATIONS = [
     ('q12', 'Donc 9F + 1 = A0 (de 159 à 160)', h('9F') + 1 == h('A0') and h('9F') == 159 and h('A0') == 160),
     ('q14', '32 = 16 + 16', 16 + 16 == 32),
     ('q14', 'chacune des 16 valeurs du second', len('0123456789ABCDEF') == 16),
-    ('q14', '65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits',
-     2 ** 16 == 65536 and 2 * 8 == 16),
-    ('q14', 'combien en a un seul chiffre, de 0 à F', len('0123456789ABCDEF') == 16),
+    ('q14', "65 536 = 2¹⁶ : c'est le nombre de valeurs qu'on écrit avec 16 bits",
+     2 ** 16 == 65536 == len(range(2 ** 16))),
+    ('q14', 'combien de valeurs a un seul chiffre, de 0 à F', len('0123456789ABCDEF') == 16),
     ('q14', '16 × 16 = 256 nombres, de 00 à FF (0 à 255)', 16 * 16 == 256 and h('FF') == 255 and h('00') == 0),
     ('q14', "16, c'est avec un seul chiffre", len('0123456789ABCDEF') == 16),
     ('q07', "Pour 3243, les poids ont été lus à l'envers : le plus grand poids est allé au chiffre de droite",
@@ -144,7 +148,7 @@ ERREURS = {
             '(0, 56, 39)': f'(0, {hex(86)[2:]}, {h("27")})'},           # bleu à l'envers
     'q13': {'3937 (en décimal)': f'{h("F61")} (en décimal)', '111101100001 (en binaire)': f'{b(h("F61"))} (en binaire)',
             '160 (en décimal)': f'{h("A0")} (en décimal)'},
-    'q14': {'32': str(16 + 16), '65 536': f'{2 ** (2 * 8):,}'.replace(',', ' '),   # chaque chiffre compté sur 8 bits
+    'q14': {'32': str(16 + 16), '65 536': f'{2 ** (2 * 8):,}'.replace(',', ' '),   # 2¹⁶ : 2 et 16 échangés, ou un chiffre sur 8 bits
             '16': str(16)},
     'q07': {'3243': str(h('C') * 256 + h('A') * 16 + h('B')),                 # poids lus à l'envers
             '111012': ''.join(str(h(c)) for c in 'BAC'),                        # valeurs des chiffres à la suite
@@ -163,6 +167,48 @@ DISTINCTIFS = {
     'q12': ['A0', 'retenue'], 'q14': ['256', 'octet'], 'q07': ['2988'], 'q15': ['56', '1B', '00561B'],
     'q13': ['3862', '111100010110'],
 }
+
+# T388 (Critique T385, I1, a) : les formes courtes de chaque bonne réponse, cherchées sans tenir compte des majuscules
+# dans le retour de chaque option fausse (règle N7, résumé `quizz.md` règle 3). Ce sont la bonne réponse sans le reste
+# de l'option, et le mot qui la distingue (DISTINCTIFS) quand il ne figure pas dans toutes les options ; « lettre »
+# (q04) n'y est pas : « la lettre A n'y existe pas » nomme l'erreur, sans désigner une option.
+FORMES_JUSTES = {
+    'q01': [], 'q04': ['base 16'], 'q03': ['base 10', 'base 16'], 'q05': ['a en base 2', 'b en base 16'],
+    'q06': ['hex', 'hex()'], 'q10': [], 'q11': ['puissances de 16', 'puissance de 16', '256', '4096'],
+    'q12': ['A0', 'retenue'], 'q14': ['256', 'octet'], 'q07': ['2988'], 'q15': ['56', '1B', '00561B'],
+    'q13': ['3862', '111100010110', '1111 0001 0110'],
+}
+SEGMENT_MOTS_MIN = 4   # T388 (I1, b) : un segment du retour juste de 4 mots ou plus, repris dans un retour faux ;
+# en dessous, ce sont les données de la question (« en base 16 », dans les quatre retours de q11), pas un pas du calcul
+MATH = '0-9A-F×+\\-−*/^²³⁰¹⁴⁵⁶⁷⁸⁹ '
+
+
+def segments_du_retour_juste(retour):
+    """Les segments du retour de la bonne option (séparés par ; : . , ( ) et « donc »), sans « Oui »."""
+    return [e.strip() for e in re.split(r'[;:.,()]|\bdonc\b', retour, flags=re.I)
+            if e.strip() and e.strip().lower() != 'oui']
+
+
+def egalites_reduites(segment):
+    """Chaque égalité d'un segment, réduite à ses deux membres : « F + 1 = 10 en base 16 » donne « F + 1 = 10 » ;
+    une chaîne « a = b = c » donne « a = b » et « b = c »."""
+    membres = segment.split('=')
+    paires = []
+    for gauche, droite in zip(membres, membres[1:]):
+        g = re.search('[' + MATH + ']+$', gauche)
+        d = re.match('[' + MATH + ']+', droite)
+        if g and d and g.group().strip() and d.group().strip():
+            paires.append(g.group().strip() + ' = ' + d.group().strip())
+    return paires
+
+
+def compact(t):
+    return re.sub(r'\s+', '', t).lower()
+
+
+def normal(t):
+    return re.sub(r'\s+', ' ', t).strip().lower()
+
 
 # ne_designe_pas (T379) : pour chaque retour qui dit ce qui est juste ou faux, la phrase qui le dit (mot pour mot) et
 # ce qu'elle permet d'en déduire ; en plus de l'option de l'élève, au moins deux options doivent rester possibles.
@@ -184,11 +230,13 @@ PRESQUE = [
     # T383 : toute phrase qui renseigne sur la bonne option est déclarée (Gardien T381, suite 1)
     ('q12', '9G', ["G n'est pas un chiffre hexadécimal", "il n'y en a pas après F"],
      lambda o: all(c in '0123456789ABCDEF' for c in o)),
-    ('q12', '910', ['910 a un chiffre de trop', "9F + 1 s'écrit, lui aussi, avec deux chiffres"],
+    ('q12', '910', ['910 a un chiffre de trop', "comme 9F, le nombre suivant s'écrit avec deux chiffres"],
      lambda o: len(o) == 2),
-    ('q14', '65 536', ['comme si chaque chiffre hexadécimal valait 8 bits'], lambda o: o != '65 536'),
+    # T388 (Critique T385, D1) : 65 536 a deux causes (2 et 16 échangés ; un chiffre compté sur 8 bits) : le retour
+    # n'en nomme aucune (QCM-7), il dit ce qu'est 65 536
+    ('q14', '65 536', ["c'est le nombre de valeurs qu'on écrit avec 16 bits"], lambda o: o != '65 536'),
     ('q07', '3243', ["les poids ont été lus à l'envers"], lambda o: o != '3243'),
-    ('q07', '111012', ["chaque chiffre n'a pas été multiplié par son poids"], lambda o: o != '111012'),
+    ('q07', '111012', ["aucun chiffre n'a été multiplié par son poids"], lambda o: o != '111012'),
     ('q07', '1212', ['ce sont les poids de la base 10'], lambda o: o != '1212'),
 ]
 
@@ -282,17 +330,24 @@ def main():
                             not any(p in phrase for p in declarees.get((o_q['id'], o['texte']), [])):
                         erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit ce qui est juste ou faux '
                                        f'sans être déclaré à ne_designe_pas : « {phrase} »')
-    for o_q in gardees:   # T383 : un retour faux ne reprend pas un calcul (une égalité) du retour de la bonne option
-        bonnes = [o['feedback'] for o in o_q.get('options', []) if o.get('juste')]
-        if o_q.get('type', 'qcu') != 'qcu' or len(bonnes) != 1:
-            continue
-        egalites = [e.strip() for e in re.split(r'[;:.,(]|\bdonc\b|\bDonc\b', bonnes[0]) if '=' in e]
-        for o in o_q['options']:
-            if not o.get('juste'):
-                for e in egalites:
-                    if e in o['feedback']:
-                        erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » reprend « {e} », '
-                                       f'un calcul du retour de la bonne option (fin du raisonnement)')
+    for o_q in gardees:   # T383, puis T388 (Critique T385, I1) : un retour faux ne reprend rien du retour juste
+        for o in o_q.get('options', []):
+            if o.get('juste'):
+                continue
+            for forme in FORMES_JUSTES[o_q['id']]:   # (a) une forme courte de la bonne réponse, majuscules ignorées
+                if re.search(r'(?<![\w])' + re.escape(forme) + r'(?![\w])', o['feedback'], re.I):
+                    erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » contient « {forme} », '
+                                   f'une forme de la bonne réponse (N7)')
+            for juste in [x['feedback'] for x in o_q['options'] if x.get('juste')]:
+                for seg in segments_du_retour_juste(juste):   # (b) un segment, avec ou sans « = »
+                    if len(seg.split()) >= SEGMENT_MOTS_MIN and \
+                            re.search(r'(?<![\w])' + re.escape(normal(seg)) + r'(?![\w])', normal(o['feedback'])):
+                        erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » reprend « {seg} », '
+                                       f'un segment du retour de la bonne option (fin du raisonnement)')
+                    for e in egalites_reduites(seg):   # (b) une égalité réduite à ses deux membres, espaces ignorées
+                        if re.search(r'(?<![0-9a-z])' + re.escape(compact(e)) + r'(?![0-9a-z])', compact(o['feedback'])):
+                            erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » reprend « {e} », '
+                                           f'un calcul du retour de la bonne option (fin du raisonnement)')
     for e in erreurs:
         print('ERREUR', e)
     print(f'{len(gardees)} questions, {len(AFFIRMATIONS)} affirmations recalculées, {len(PRESQUE)} retours essayés '

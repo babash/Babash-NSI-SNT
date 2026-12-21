@@ -132,7 +132,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <li><span class="etiquette-faux">Distracteur : </span>AF<span class="fb">Retour : Ici, 1 a été ajouté au 9, et le F n&#x27;a pas changé. Quand on ajoute 1, c&#x27;est le chiffre de droite qui augmente : que donne F + 1 en base 16 ?</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>9G<span class="fb">Retour : G n&#x27;est pas un chiffre hexadécimal : les seize chiffres vont de 0 à F, et il n&#x27;y en a pas après F. Pense à la base 10, où il n&#x27;y a pas de chiffre après 9 : comment s&#x27;écrit 29 + 1 ?</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>A0<span class="fb">Retour : Oui : F + 1 = 10 en base 16, on écrit 0 et on retient 1 ; 9 + 1 = A. Donc 9F + 1 = A0 (de 159 à 160).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>910<span class="fb">Retour : 910 a un chiffre de trop : 9F + 1 s&#x27;écrit, lui aussi, avec deux chiffres. Pense à la base 10 : 19 + 1 s&#x27;écrit-il 110 ? Fais le même raisonnement en base 16.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>910<span class="fb">Retour : 910 a un chiffre de trop : comme 9F, le nombre suivant s&#x27;écrit avec deux chiffres. Pense à la base 10 : 19 + 1 s&#x27;écrit-il 110 ? Fais le même raisonnement en base 16.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>9. [Bases] Combien de nombres avec 2 chiffres hexadécimaux ?</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -143,7 +143,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : 16, c&#x27;est avec un seul chiffre. Avec deux, chaque valeur du premier chiffre se combine avec chaque valeur du second : faut-il additionner ou multiplier ?</span></li>
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>256<span class="fb">Retour : Oui : 16 × 16 = 256 nombres, de 00 à FF (0 à 255). C&#x27;est exactement un octet.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>32<span class="fb">Retour : 32 = 16 + 16. Mais chaque valeur du premier chiffre se combine avec chacune des 16 valeurs du second : combien de paires cela fait-il ?</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>65 536<span class="fb">Retour : 65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits. Compte plutôt les valeurs : combien en a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>65 536<span class="fb">Retour : 65 536 = 2¹⁶ : c&#x27;est le nombre de valeurs qu&#x27;on écrit avec 16 bits. Ici, combien de valeurs a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>10. [Bases] Convertir 0xBAC en décimal</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,7 +153,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li class="bonne"><span class="etiquette">Bonne réponse : </span>2988<span class="fb">Retour : Oui : B × 16² + A × 16 + C = 11 × 256 + 10 × 16 + 12 = 2816 + 160 + 12 = 2988.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>3243<span class="fb">Retour : Pour 3243, les poids ont été lus à l&#x27;envers : le plus grand poids est allé au chiffre de droite. En base 16 comme en base 10, quel chiffre a le poids 1 : celui de gauche ou celui de droite ?</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>111012<span class="fb">Retour : 111012, ce sont les valeurs 11, 10 et 12 écrites l&#x27;une après l&#x27;autre : chaque chiffre n&#x27;a pas été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>111012<span class="fb">Retour : 111012, ce sont les valeurs 11, 10 et 12 écrites l&#x27;une après l&#x27;autre : aucun chiffre n&#x27;a été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>1212<span class="fb">Retour : 1212, c&#x27;est B × 100 + A × 10 + C : ce sont les poids de la base 10. En base 16, par combien multiplie-t-on le poids à chaque rang vers la gauche ?</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>11. [Bases] Un code couleur RVB en hexadécimal</h2>
