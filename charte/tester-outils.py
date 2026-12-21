@@ -619,6 +619,21 @@ def essayer_t368(noter, base, pdf):
                                                            '<a href="http://127.0.0.1:9/ailleurs.html">ailleurs</a>.</p>'))
         rc, out = lancer('charte/imprimer-td.py', u, pdf)
         noter(rc != 0 and 'lien local dans le PDF' in out and not os.path.exists(pdf), 'lien local : PDF refusé et effacé')
+        # 2 bis. (T459) une page faite sans le moteur (un cours : ordonnancement.html) : --document récrit son lien
+        # relatif en adresse publique ; la même page imprimée par Chromium sans récriture garde l'adresse locale (à l'envers)
+        doc = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cours témoin</title></head><body>'
+               '<p>Les exercices sont dans le <a href="../td-pilote/index.html">TD pilote</a>.</p></body></html>')
+        u = ecrire('.temoin-t459-document.html', doc)
+        rc, out = lancer('charte/imprimer-td.py', '--document', u, pdf)
+        adresses = [a for _, a in urls_du_pdf()] if os.path.exists(pdf) else []
+        noter(rc == 0 and adresses == ['https://babash.github.io/Babash-NSI-SNT/charte/td-pilote/index.html'],
+              f'--document (un cours hors moteur) : lien relatif en adresse publique dans le PDF ({adresses})')
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(); pg = b.new_page(); pg.goto(u); pg.emulate_media(media='print')
+            pg.pdf(path=pdf, format='A4'); b.close()
+        brut = [a for _, a in urls_du_pdf()]
+        noter(len(brut) == 1 and brut[0].startswith(base), f'à l\'envers : sans --document, Chromium écrit l\'adresse locale ({brut})')
         # 3. recueil : la feuille 2, data-nouvelle-page, imprime son encadré d'objectifs (et « Nom et prénom »)
         page2 = temoin_page('<h2 class="td-partie">Feuille 2</h2>').replace('<main class="td"', '<main class="td" data-nouvelle-page data-feuille="2"', 1)
         page2 = page2.replace("voir chaque nouveauté du moteur", "OBJECTIF DE LA FEUILLE DEUX")
