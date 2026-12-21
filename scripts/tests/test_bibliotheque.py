@@ -229,7 +229,7 @@ def main():
                 and page.text_content(f"#f-type-{tx} .marque") == chr(0x2713), compte(page))
             cas("la légende dit la coche", chr(0x2713) in (page.text_content("#filtres-aide") or ""))
             aide = page.text_content("#filtres-aide") or ""
-            cas("la légende dit sa portée : les arbres gardent leurs cases", "Programme officiel" in aide and "Notions travaillées" in aide, aide)
+            cas("la légende dit sa portée : les arbres gardent leurs cases", "Programme officiel" in aide and "Toutes les notions (thésaurus)" in aide, aide)
             rond = page.evaluate(f"getComputedStyle(document.querySelector('#f-type-{tx} .marque')).borderRadius")
             cas("la marque d'un bouton à trois états est ronde", rond.startswith("50%") or rond.endswith("px") and float(rond[:-2]) >= 8, rond)
             if page.locator(".deplier").count():
@@ -301,7 +301,7 @@ def main():
             nid = feuilles[0]
             attendues = [f for f in fiches if nid in (f.get("notions") or {}).get("travaillees", [])]
             ouvrir(page, "?notion=" + nid)
-            cas(f"filtre « Notions travaillées » sur « {thes[nid]['libelle']} » : {len(attendues)} ressource(s)",
+            cas(f"filtre « Toutes les notions (thésaurus) » sur « {thes[nid]['libelle']} » : {len(attendues)} ressource(s)",
                 compte(page) == len(attendues), compte(page))
             ouvrir(page, "?r=" + attendues[0]["id"])
             synthese = page.text_content(".synthese")  # le texte, pas la casse affichée (T126b)
@@ -310,6 +310,16 @@ def main():
                 and "Notions enseignées" not in synthese and "Notions évaluées" not in synthese, synthese[:300])
         else:
             print("  sans objet : aucune fiche n'a encore de notions travaillées (fiches à convertir, T64)")
+
+        # T384 : « Quizz avec deux z partout » (7/12) : les mots-clés « quiz » et « cours-quiz » ne sont pas affichés
+        avec_quiz = [f for f in fiches if any(m.strip().lower() in ("quiz", "cours-quiz") for m in f.get("mots_cles") or [])]
+        if avec_quiz:
+            f = avec_quiz[0]
+            ouvrir(page, "?r=" + f["id"])
+            mots = page.evaluate("[...document.querySelectorAll('article .tags span')].map(s => s.textContent.trim())")
+            gardes = [m for m in f["mots_cles"] if m.strip().lower() not in ("quiz", "cours-quiz")]
+            cas(f"fiche « {f['id']} » : mots-clés affichés sans « quiz » ni « cours-quiz », les autres gardés",
+                mots == gardes, mots)
 
         print("Tri, vues, fiche")
         ouvrir(page, "?tri=titre")
