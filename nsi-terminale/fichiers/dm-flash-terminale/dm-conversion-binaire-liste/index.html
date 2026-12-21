@@ -76,7 +76,7 @@ octet_89 = "01011001"    # 89 = 64 + 16 + 8 + 1</pre>
   </section>
 
   <section class="td-q" data-type="libre" id="q1-papier" data-support="papier" data-lignes="6">
-    <p class="td-consigne">Donne la représentation binaire <b>sur un octet</b> des nombres suivants. Justifie tes réponses par un calcul : 2 ; 156 ; 89.</p>
+    <p class="td-consigne">Donner la représentation binaire <b>sur un octet</b> des nombres suivants. Justifier les réponses par un calcul : 2 ; 156 ; 89.</p>
     <div class="td-correction">
       <p>2 = <code>2**1</code>, donc <b>00000010</b>.</p>
       <p>156 = 128 + 16 + 8 + 4 = <code>2**7</code> + <code>2**4</code> + <code>2**3</code> + <code>2**2</code>, donc <b>10011100</b>.</p>
@@ -101,7 +101,7 @@ valeur_111111110 = [[510]]</pre>
   </section>
 
   <section class="td-q" data-type="libre" id="q2-papier" data-support="papier" data-lignes="6">
-    <p class="td-consigne">Donne la représentation décimale des nombres suivants, écrits en binaire. Justifie tes réponses par un calcul : <code>1000001</code> ; <code>101</code> ; <code>111111110</code>.</p>
+    <p class="td-consigne">Donner la représentation décimale des nombres suivants, écrits en binaire. Justifier les réponses par un calcul : <code>1000001</code> ; <code>101</code> ; <code>111111110</code>.</p>
     <div class="td-correction">
       <p><code>1000001</code> = <code>2**6</code> + <code>2**0</code> = <b>65</b> ; <code>101</code> = <code>2**2</code> + <code>2**0</code> = <b>5</b> ; <code>111111110</code> = <code>2**8</code> + <code>2**7</code> + … + <code>2**1</code> = <b>510</b>.</p>
     </div>
@@ -111,8 +111,8 @@ valeur_111111110 = [[510]]</pre>
 
   <p>On représente l'écriture binaire d'un entier positif par une <b>liste</b> de 0 et de 1. Par exemple, la liste <code>[1, 0, 1, 0, 0, 1, 1]</code> représente l'entier <code>2**6</code> + <code>2**4</code> + <code>2**1</code> + <code>2**0</code> = 83.</p>
 
-  <section class="td-q" data-type="code" data-lignes="7" id="q3" data-fichier="convertir.py" data-obligatoire>
-    <p class="td-consigne">À l'aide d'un <b>parcours par indice</b> de la liste, écris la fonction <code>convertir</code> qui répond à cette spécification. Exemples : <code>convertir([1, 0, 1, 0, 0, 1, 1])</code> renvoie 83 ; <code>convertir([1, 0, 0, 0, 0, 0, 1, 0])</code> renvoie 130. <span class="td-ecran-seul">Des tests, cachés, vérifient ta fonction quand tu cliques sur « Lancer et vérifier ».</span></p>
+  <section class="td-q" data-type="code" data-lignes="7" id="q3" data-fichier="convertir.py" data-obligatoire data-depart-papier="non">
+    <p class="td-consigne">À l'aide d'un <b>parcours par indice</b> de la liste, <span class="td-ecran-seul">écris</span><span class="td-papier-seul">écrire</span> la fonction <code>convertir</code> qui répond à cette spécification. Exemples : <code>convertir([1, 0, 1, 0, 0, 1, 1])</code> renvoie 83 ; <code>convertir([1, 0, 0, 0, 0, 0, 1, 0])</code> renvoie 130. <span class="td-ecran-seul">Des tests, cachés, vérifient ta fonction quand tu cliques sur « Lancer et vérifier ».</span></p>
     <div class="td-papier-seul"><pre class="td-code">
 def convertir(tab):
     """
