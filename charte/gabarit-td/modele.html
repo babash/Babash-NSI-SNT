@@ -59,12 +59,15 @@
         <li>À ÉCRIRE : un critère vérifiable ;</li>
         <li>À ÉCRIRE : un autre critère.</li>
       </ul>
-      <p class="td-duree">45 minutes · N questions et 1 bonus <span class="td-marque-bonus"></span> · seul·e ou en binôme</p>
+      <p class="td-duree">30 minutes · N questions et 1 bonus <span class="td-marque-bonus"></span> · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
-  <!-- PARTIES : un titre court par partie, numéroté. Le moteur numérote les questions tout seul. -->
+  <!-- PARTIES : un titre court par partie, numéroté. Le moteur numérote les questions tout seul.
+       CONSIGNES (enseignant, 15/12) : « tu » à l'écran, impersonnel (à l'infinitif) sur papier. Une consigne qui
+       tutoie porte sa version papier : data-consigne-papier="Compléter…" (du texte seulement). Une question
+       data-support="papier" s'écrit directement à l'infinitif. -->
   <h2 class="td-partie">1. Titre de la première partie</h2>
 
   <!-- ═══ EXEMPLES : un par type de question du moteur. Remplacez-les par vos questions. ═══ -->
@@ -116,7 +119,7 @@ print(x)</pre>
 
   <!-- trous : [[réponse]] ou [[réponse|autre]] dans le code -->
   <section class="td-q" data-type="trous" id="q4">
-    <p class="td-consigne">Complète pour afficher trois fois « Bonjour ».</p>
+    <p class="td-consigne" data-consigne-papier="Compléter pour afficher trois fois « Bonjour ».">Complète pour afficher trois fois « Bonjour ».</p>
     <pre class="td-code">
 for i in range([[3]]):
     print("Bonjour")</pre>
@@ -134,7 +137,7 @@ for i in range(3):
 
   <!-- cases : plusieurs bonnes réponses -->
   <section class="td-q" data-type="cases" id="q5">
-    <p class="td-consigne">Coche les noms de variables possibles en Python.</p>
+    <p class="td-consigne" data-consigne-papier="Cocher les noms de variables possibles en Python.">Coche les noms de variables possibles en Python.</p>
     <ul class="td-options">
       <li data-juste><code>age</code></li>
       <li data-juste><code>mon_age</code></li>
@@ -147,7 +150,7 @@ for i in range(3):
 
   <!-- ordre : les lignes écrites DANS L'ORDRE JUSTE ; le moteur les mélange (toujours de la même façon) -->
   <section class="td-q" data-type="ordre" id="q6">
-    <p class="td-consigne">Remets les lignes dans l'ordre pour afficher 10.</p>
+    <p class="td-consigne" data-consigne-papier="Remettre les lignes dans l'ordre pour afficher 10.">Remets les lignes dans l'ordre pour afficher 10.</p>
     <ol class="td-lignes">
       <li>a = 2</li>
       <li>b = a * 5</li>
@@ -165,7 +168,7 @@ print(b)</pre></div>
   <!-- erreur : TOUJOURS le vrai message de Python 3.13, mot pour mot.
        Pour l'obtenir : python3 -I charte/verifier-td.py --erreur accueil.py -->
   <section class="td-q" data-type="erreur" id="q7" data-fichier="accueil.py" data-ligne="2" data-reponse="print(&quot;Bonjour&quot;, prenom)">
-    <p class="td-consigne">Ce programme ne se lance pas. Trouve l'erreur.</p>
+    <p class="td-consigne" data-consigne-papier="Ce programme ne se lance pas. Trouver l'erreur.">Ce programme ne se lance pas. Trouve l'erreur.</p>
     <pre class="td-code">
 prenom = "Inaya"
 print("Bonjour", prenom</pre>
@@ -183,9 +186,9 @@ SyntaxError: '(' was never closed</pre>
        essais, chacun avec ses data-entrees (une ligne par input()) et sa data-graine (random).
        Correction vérifiée par verifier-td.py. -->
   <section class="td-q" data-type="code" id="q8" data-fichier="compter.py" data-lignes="4">
-    <p class="td-consigne">Écris un programme qui affiche 1, 2 et 3, un nombre par ligne.</p>
+    <p class="td-consigne" data-consigne-papier="Écrire un programme qui affiche 1, 2 et 3, un nombre par ligne.">Écris un programme qui affiche 1, 2 et 3, un nombre par ligne.</p>
     <pre class="td-depart">
-# Ton programme
+# Le programme
 </pre>
     <pre class="td-attendu">
 1
@@ -212,7 +215,7 @@ for i in range(3):
     <div class="td-correction"><p><code>range(3)</code> donne 0, 1 et 2 : la fin est exclue.</p></div>
   </section>
   <section class="td-q" data-type="libre" id="q9-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne">Pourquoi ce programme n'affiche-t-il pas 3 ? Explique en une ou deux phrases.</p>
+    <p class="td-consigne">Pourquoi ce programme n'affiche-t-il pas 3 ? Expliquer en une ou deux phrases.</p>
     <pre class="td-code">
 for i in range(3):
     print(i)</pre>

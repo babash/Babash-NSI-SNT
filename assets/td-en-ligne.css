@@ -721,6 +721,10 @@ textarea.td-libre { width: 100%; resize: vertical; }
   .td-q.td-cote[data-cote-reponse="gauche"] > .td-reponse { float: left; clear: left !important; width: calc(50% - 3mm); }
   /* réponse rédigée : l'étiquette par défaut n'est pas imprimée (la consigne dit quoi écrire) */
   .td-q[data-type="libre"] .td-bloc-champ > label.td-etiquette-defaut { display: none; }
+  /* T393 (R15 ; enseignant, 15/12 : « Impersonnel sur papier, "tu" en ligne ») : « Ta réponse : », l'étiquette par
+     défaut d'une réponse courte, n'est jamais imprimée, même quand la ligne est sous la consigne (avant : seulement
+     sur une rangée) ; la ligne à remplir prend sa place, sur la même rangée. Une data-etiquette reste imprimée. */
+  .td-q .td-ligne-champ > label.td-etiquette-defaut { display: none; }
   .td-memo { break-inside: avoid; border-width: 1.5px; margin: 2mm 0 1.5mm; padding: 1.6mm 3mm; box-shadow: .8mm .8mm 0 var(--td-neon-2); }
   .td-memo h2 { font-size: 13pt; }
   .td-memo .td-margouillat { --l: 9mm; }

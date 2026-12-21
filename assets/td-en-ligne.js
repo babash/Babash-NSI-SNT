@@ -2586,8 +2586,11 @@
     var txt = noms.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     var st = document.createElement('style');
     st.id = 'td-pied-auteurs';
-    // un pied long tient sur une ligne : police du texte (plus étroite que la police du code), séparateurs simples (T123c)
-    var long = noms.length > 46;
+    // un pied long tient sur une ligne : police du texte (plus étroite que la police du code), séparateurs simples (T123c).
+    // T393 : dès 37 caractères de noms (46 avant) : en police du code, deux noms (44 caractères) menaient le pied à
+    // 4,5 mm des bords de la feuille, dans la marge que beaucoup d'imprimantes n'impriment pas ; 36 caractères laissent
+    // 10 mm de chaque côté (2,117 mm par caractère, 52 caractères en plus des noms).
+    var long = noms.length > 36;
     var sep = long ? ' · ' : '  ·  ';
     st.textContent = '@page { @bottom-center { content: "' + txt + sep + 'CC BY-SA 4.0' + sep + 'conçu avec l\'aide de l\'IA' + sep + '" counter(page) " / " counter(pages);' +
       (long ? ' font-family: "Atkinson Hyperlegible", "TD Symboles", sans-serif;' : '') + ' } }';
