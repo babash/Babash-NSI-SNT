@@ -795,6 +795,16 @@ def main():
                    r3_part: b('r3', '.td-erreur-bloc').width / q('r3').width }; }""")
         ok(r['r2_trace_sous'] and r['r2_large'] > 0.95 and r['r2_rep_droite'], f'data-erreur="dessous" : le message sous le code, toute la largeur ; la réponse à droite du code ({r})')
         ok(r['r3_rep_sous'] and 0.35 < r['r3_part'] < 0.42, f'data-cote-reponse="dessous" et data-proportions="3/5" : la réponse sous tout, le message sur 2/5 ({r})')
+        # T393 (R15, 15/12) : « Ta réponse : » (étiquette par défaut) n'est imprimé nulle part ; une data-etiquette l'est
+        r = p.evaluate("""() => { const v = l => l.getBoundingClientRect().width > 0;
+          const d = [...document.querySelectorAll('.td-q .td-ligne-champ > label.td-etiquette-defaut')];
+          const e = [...document.querySelectorAll('.td-q .td-ligne-champ > label:not(.td-etiquette-defaut)')];
+          return { defaut: d.length, imprimees: d.filter(v).length, etiquettes: e.length, etiquettes_imprimees: e.filter(v).length }; }""")
+        ok(r['defaut'] > 0 and r['imprimees'] == 0 and r['etiquettes_imprimees'] == r['etiquettes'], f'papier : « Ta réponse : » jamais imprimé, une data-etiquette toujours ({r})')
+        # T393 : le pied de deux noms (37 à 46 caractères) en police du texte, à 10 mm au moins des bords
+        p.goto(base + '/nsi-premiere/fichiers/dm-flash-premiere/dm-premiers-pas/index.html'); p.wait_for_timeout(300)
+        r = p.evaluate("() => { const s = document.getElementById('td-pied-auteurs'); return { n: document.querySelector('main').getAttribute('data-auteurs').length, police: !!s && /Atkinson/.test(s.textContent) }; }")
+        ok(36 < r['n'] <= 46 and r['police'], f'pied de deux noms : police du texte ({r})')
         p.emulate_media(media='screen'); p.set_viewport_size({'width': 320, 'height': 800}); p.goto(pages['demo']); p.wait_for_timeout(300)
         r = p.evaluate("""() => { const out = []; document.querySelectorAll('pre.td-code .td-trou').forEach(i => { const c = i.closest('.td-colle'), f = i.closest('.td-colle-fin');
             const t = f && [...f.childNodes].find(n => n !== i && n.textContent.trim()); const ri = i.getBoundingClientRect();

@@ -33,6 +33,16 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
+## Nouveautés du 21/12 (T393) : papier impersonnel, pied de deux noms, « Cours-quizz »
+
+Rien à écrire dans les pages pour les deux premiers points.
+- **« Ta réponse : » n'est plus imprimé** (R15 : aucune phrase d'écran sur papier ; enseignant, 15/12 : « Impersonnel sur papier, "tu" en ligne »). L'étiquette par défaut d'une réponse courte n'était cachée sur papier que sur une rangée ; elle restait devant une ligne sous la consigne ou à côté d'un code (43 questions sur 25 pages, dont `dm-premiers-pas`, question 8). La ligne à remplir prend sa place, sur la même rangée. Une `data-etiquette` reste imprimée telle quelle : sur une feuille nouvelle ou recomposée, l'écrire sans « tu » (« Requête : », pas « Ta requête : »).
+- **Le pied de deux noms** (`data-auteurs` de 37 à 46 caractères) passe en police du texte, comme un pied long : en police du code, il allait à 4,5 mm des bords de la feuille, dans la marge que beaucoup d'imprimantes n'impriment pas ; il est maintenant à 32 mm des bords. Le seuil d'un pied long passe de 46 à 36 caractères (10 mm de chaque côté au moins).
+- **« Cours-quizz » sous le QR code** : `nouveau-td.py` l'écrit avec deux z depuis le 14/12 ; une page faite avant écrit encore « Cours-quiz » (le texte est dans la page, pas dans le moteur). La correction d'une page (par l'Atelier ou le Bibliothécaire qui en a la charge), puis la régénération de son PDF :
+  `sed -i -e 's#<span>Cours-quiz</span>#<span>Cours-quizz</span>#' -e 's#aria-label="Le cours-quiz du chapitre (QR code)"#aria-label="Le cours-quizz du chapitre (QR code)"#' page.html`
+  Essai (21/12, sur les 109 pages concernées) : `bandeau_td.py` ne signale rien (16 largeurs d'écran et papier) ; la boîte du QR code s'élargit de 1 mm vers la gauche, rien d'autre ne bouge.
+- **Ce qui change pour les TD existants** (mesuré le 21/12 contre `main` f63910a) : à l'écran, rien ; les réponses courtes de toutes les pages, saisies avec chaque moteur, reçoivent la même réponse. Sur papier (`comparer-moteurs.py`, 131 pages), aucune feuille ne change de nombre de pages : 25 feuilles perdent « Ta réponse : » (seule la zone de l'étiquette change), 79 feuilles à deux noms changent de pied (rien au-dessus du pied). `mesurer-blancs.py` lit le pied : sur ces feuilles, sur 216 pages, la densité mesurée ne change pas sur 160, baisse d'un point sur 47, de 2 à 4 points sur 6, monte de 1 à 4 sur 3 (l'ancien pied, presque de bord à bord, élargissait la zone mesurée) ; le blanc du bas compte 1 mm de plus ; aucune page ne passe sous 80 %, deux pages perdent un trou signalé. PDF à refaire après la fusion, en une passe avec ceux du QR code : voir le rapport T393.
+
 ## Nouveautés du 15/12 (T368) : des liens cliquables dans le PDF, le recueil, les retours en phrase
 
 Rien à écrire dans les pages. Essais : `charte/tester-outils.py` (essai 12) et `charte/tester-moteur.py` (questions `e-unite`, `e-unite2`, `e-phrase` de `charte/essais/moteur.html`).
