@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Script de calcul du QCM « Bases 2 et 16 », version condensée (T375, 15/12/2026 ; corrigée en T379).
 
+T383 (21/12, suites du Gardien T381) : retours de « 910 » et « 9G » réécrits ; options de q14 et q07 tirées d'erreurs
+programmées (65 536 ; 3243, 111012, 1212) ; chaque phrase d'un retour qui renseigne sur la bonne option est déclarée
+à ne_designe_pas, et la recherche de la bonne réponse dans un retour faux ignore les majuscules.
+
 Pour chacune des 12 questions gardées, recalcule par exécution :
 - la bonne réponse, et la valeur de chaque option fausse quand elle vient d'une erreur programmée ;
 - chaque nombre écrit dans un énoncé, une option ou un retour (AFFIRMATIONS : le fragment de texte, mot pour mot,
@@ -70,7 +74,11 @@ AFFIRMATIONS = [
     ('q12', 'on écrit 0 et on retient 1', hex(h('F') + 1) == '0x10'),
     ('q12', "Ici, 1 a été ajouté au 9, et le F n'a pas changé", hex(h('9F') + 16)[2:].upper() == 'AF'),
     ('q12', 'que donne F + 1 en base 16', True),
-    ('q12', 'on revient à 0 et on ajoute une retenue', (h('F') + 1) % 16 == 0),
+    ('q12', "les seize chiffres vont de 0 à F, et il n'y en a pas après F", len('0123456789ABCDEF') == 16 and h('F') == 15),
+    ('q12', "il n'y a pas de chiffre après 9 : comment s'écrit 29 + 1", 29 + 1 == 30 and max(range(10)) == 9),
+    ('q12', "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres",
+     len('910') == 3 and len(hex(h('9F') + 1)[2:]) == len('9F') == 2),
+    ('q12', "19 + 1 s'écrit-il 110", 19 + 1 == 20 != 110 and '1' + str(9 + 1) == '110'),
     ('q05', 'a vaut 11 et b vaut 4113', 0b1011 == 11 and 0x1011 == 4113),
     ('q06', "int('ff', 16) lit un texte hexadécimal et donne l'entier 255", int('ff', 16) == 255),
     ('q06', "bin(255) vaut '0b11111111'", bin(255) == '0b11111111'),
@@ -89,22 +97,26 @@ AFFIRMATIONS = [
     ('q11', 'les puissances de 16 (1, 16, 256, 4096…)', [h(s) for s in ('1', '10', '100', '1000')] == [16 ** k for k in range(4)]),
     ('q11', '1 = 16⁰, 10 = 16¹ = 16, 100 = 16² = 256, 1000 = 16³ = 4096',
      [h(s) for s in ('1', '10', '100', '1000')] == [16 ** 0, 16, 256, 4096] == [1, 16, 16 ** 2, 16 ** 3]),
-    ('q12', 'après F (15)', h('F') == 15),
     ('q12', 'F + 1 = 10 en base 16', hex(h('F') + 1) == '0x10'),
-    ('q12', 'F + 1 donne bien « 10 »', hex(h('F') + 1) == '0x10'),
     ('q12', '9 + 1 = A', hex(9 + 1) == '0xa'),
     ('q12', 'Donc 9F + 1 = A0 (de 159 à 160)', h('9F') + 1 == h('A0') and h('9F') == 159 and h('A0') == 160),
     ('q14', '32 = 16 + 16', 16 + 16 == 32),
     ('q14', 'chacune des 16 valeurs du second', len('0123456789ABCDEF') == 16),
-    ('q14', '128 = 2⁷, ce serait avec 7 bits', 2 ** 7 == 128),
+    ('q14', '65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits',
+     2 ** 16 == 65536 and 2 * 8 == 16),
+    ('q14', 'combien en a un seul chiffre, de 0 à F', len('0123456789ABCDEF') == 16),
     ('q14', '16 × 16 = 256 nombres, de 00 à FF (0 à 255)', 16 * 16 == 256 and h('FF') == 255 and h('00') == 0),
     ('q14', "16, c'est avec un seul chiffre", len('0123456789ABCDEF') == 16),
-    ('q07', '(B = 11, A = 10, C = 12)', (h('B'), h('A'), h('C')) == (11, 10, 12)),
-    ('q07', 'de droite à gauche : 1, 16, 256', [16 ** k for k in range(3)] == [1, 16, 256]),
+    ('q07', "Pour 3243, les poids ont été lus à l'envers : le plus grand poids est allé au chiffre de droite",
+     h('C') * 256 + h('A') * 16 + h('B') == 3243),
+    ('q07', 'quel chiffre a le poids 1', 16 ** 0 == 1),
+    ('q07', "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre",
+     ''.join(str(h(c)) for c in 'BAC') == '111012' and (h('B'), h('A'), h('C')) == (11, 10, 12)),
+    ('q07', "1212, c'est B × 100 + A × 10 + C : ce sont les poids de la base 10",
+     h('B') * 100 + h('A') * 10 + h('C') == 1212 and [10 ** k for k in (2, 1, 0)] == [100, 10, 1]),
+    ('q07', 'En base 16, par combien multiplie-t-on le poids', True),
     ('q07', 'B × 16² + A × 16 + C = 11 × 256 + 10 × 16 + 12 = 2816 + 160 + 12 = 2988',
      11 * 256 == 2816 and 10 * 16 == 160 and 2816 + 160 + 12 == 2988 == h('BAC')),
-    ('q07', "2898 n'est pas la somme exacte", 2898 != h('BAC')),
-    ('q07', "8829 n'est pas la valeur de 0xBAC", 8829 != h('BAC')),
     ('q15', 'codé (0, 86, 27) en décimal', True),
     ('q15', "Le rouge (0) est juste. Mais 134 est l'écriture décimale de 0x86", hex(0)[2:] == '0' and h('86') == 134 != 86),
     ('q15', "Le rouge (0) est juste. Mais 39 est l'écriture décimale de 0x27", hex(0)[2:] == '0' and h('27') == 39 != 27),
@@ -132,8 +144,11 @@ ERREURS = {
             '(0, 56, 39)': f'(0, {hex(86)[2:]}, {h("27")})'},           # bleu à l'envers
     'q13': {'3937 (en décimal)': f'{h("F61")} (en décimal)', '111101100001 (en binaire)': f'{b(h("F61"))} (en binaire)',
             '160 (en décimal)': f'{h("A0")} (en décimal)'},
-    'q14': {'32': str(16 + 16), '128': str(2 ** 7), '16': str(16)},
-    'q07': {'8892': '2988'[::-1]},
+    'q14': {'32': str(16 + 16), '65 536': f'{2 ** (2 * 8):,}'.replace(',', ' '),   # chaque chiffre compté sur 8 bits
+            '16': str(16)},
+    'q07': {'3243': str(h('C') * 256 + h('A') * 16 + h('B')),                 # poids lus à l'envers
+            '111012': ''.join(str(h(c)) for c in 'BAC'),                        # valeurs des chiffres à la suite
+            '1212': str(h('B') * 100 + h('A') * 10 + h('C'))},                  # poids de la base 10
     'q12': {'AF': hex(h('9F') + 16)[2:].upper(),        # le 1 ajouté au chiffre de gauche (T379, à la place de 9F1)
             '9G': '9' + chr(ord('F') + 1),               # F + 1 écrit comme une lettre de plus
             '910': '9' + hex(h('F') + 1)[2:]},           # la retenue écrite à part
@@ -166,9 +181,15 @@ PRESQUE = [
     ('q15', '(0, 56, 39)', ['Le rouge (0) est juste', 'pour le bleu, tu as converti dans le mauvais sens'],
      lambda o: composantes(o)[0] == '0' and composantes(o)[2] != '39'),
     ('q12', 'AF', ["le F n'a pas changé", "c'est le chiffre de droite qui augmente"], lambda o: o[-1] != 'F'),
-    ('q12', '9G', ['on revient à 0'], lambda o: o.endswith('0')),
-    ('q12', '910', ["il s'ajoute au 9"], lambda o: o[0] == 'A'),
-    ('q07', '2898', ["n'est pas la somme exacte"], lambda o: True),
+    # T383 : toute phrase qui renseigne sur la bonne option est déclarée (Gardien T381, suite 1)
+    ('q12', '9G', ["G n'est pas un chiffre hexadécimal", "il n'y en a pas après F"],
+     lambda o: all(c in '0123456789ABCDEF' for c in o)),
+    ('q12', '910', ['910 a un chiffre de trop', "9F + 1 s'écrit, lui aussi, avec deux chiffres"],
+     lambda o: len(o) == 2),
+    ('q14', '65 536', ['comme si chaque chiffre hexadécimal valait 8 bits'], lambda o: o != '65 536'),
+    ('q07', '3243', ["les poids ont été lus à l'envers"], lambda o: o != '3243'),
+    ('q07', '111012', ["chaque chiffre n'a pas été multiplié par son poids"], lambda o: o != '111012'),
+    ('q07', '1212', ['ce sont les poids de la base 10'], lambda o: o != '1212'),
 ]
 
 NOMBRE = re.compile(r'(?<![\w])(?:0[box][0-9a-fA-F]+|[0-9][0-9A-Fa-f]*|[A-F][0-9A-F]+)(?![\w])')
@@ -209,7 +230,7 @@ def main():
                 # 3. règle N7 : le retour d'une option fausse ne contient aucune bonne réponse
                 if not o.get('juste'):
                     for j in JUSTES[qid]:
-                        if re.search(r'(?<![\w])' + re.escape(j) + r'(?![\w])', o['feedback']):
+                        if re.search(r'(?<![\w])' + re.escape(j) + r'(?![\w])', o['feedback'], re.I):
                             erreurs.append(f'{qid} : le retour de « {o["texte"]} » donne la bonne réponse « {j} »')
         # 2. chaque affirmation est écrite mot pour mot, et chaque nombre écrit est couvert
         frags = [f for x, f, _ in AFFIRMATIONS if x == qid]
@@ -248,12 +269,30 @@ def main():
             for mot in INDICES:
                 if not o.get('juste') and mot in o['feedback'].lower():
                     erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit « {mot} » (désigne la bonne case)')
-    for o_q in gardees:   # tout retour d'option fausse d'un choix unique qui dit « juste » est déclaré dans PRESQUE
-        if o_q.get('type', 'qcu') == 'qcu':
+    declarees = {}
+    for x, e, phrases, _ in PRESQUE:
+        declarees.setdefault((x, e), []).extend(phrases)
+    for o_q in gardees:   # chaque phrase d'un retour d'option fausse qui dit « juste », « faux » ou « bien » est déclarée
+        if o_q.get('type', 'qcu') == 'qcu':   # dans PRESQUE (T383 : phrase par phrase, et plus seulement le retour)
             for o in o_q['options']:
-                if not o.get('juste') and re.search(r'\bjustes?\b|\bbien\b', o['feedback']) and \
-                        (o_q['id'], o['texte']) not in {(x, e) for x, e, _, _ in PRESQUE}:
-                    erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit ce qui est juste sans être déclaré à ne_designe_pas')
+                if o.get('juste'):
+                    continue
+                for phrase in re.split(r'(?<=[.?!])\s+', o['feedback']):
+                    if re.search(r'\bjustes?\b|\bbien\b|\bfau(?:x|sses?)\b', phrase, re.I) and \
+                            not any(p in phrase for p in declarees.get((o_q['id'], o['texte']), [])):
+                        erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » dit ce qui est juste ou faux '
+                                       f'sans être déclaré à ne_designe_pas : « {phrase} »')
+    for o_q in gardees:   # T383 : un retour faux ne reprend pas un calcul (une égalité) du retour de la bonne option
+        bonnes = [o['feedback'] for o in o_q.get('options', []) if o.get('juste')]
+        if o_q.get('type', 'qcu') != 'qcu' or len(bonnes) != 1:
+            continue
+        egalites = [e.strip() for e in re.split(r'[;:.,(]|\bdonc\b|\bDonc\b', bonnes[0]) if '=' in e]
+        for o in o_q['options']:
+            if not o.get('juste'):
+                for e in egalites:
+                    if e in o['feedback']:
+                        erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » reprend « {e} », '
+                                       f'un calcul du retour de la bonne option (fin du raisonnement)')
     for e in erreurs:
         print('ERREUR', e)
     print(f'{len(gardees)} questions, {len(AFFIRMATIONS)} affirmations recalculées, {len(PRESQUE)} retours essayés '

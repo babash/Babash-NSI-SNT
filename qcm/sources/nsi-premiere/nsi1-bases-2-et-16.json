@@ -16,7 +16,7 @@
  "sources": [
   "Type base - 2 - Hexadécimale (export `d3c2200c`, 25 questions)"
  ],
- "contexte": "Des nombres, des codes de couleurs RVB, deux petites fonctions Python de conversion.",
+ "contexte": "Des nombres et un code de couleur RVB.",
  "prelude_python": [],
  "objectifs": [
   "Reconnaître dans quelles bases un nombre écrit peut être lu, et les préfixes 0b et 0x de Python.",
@@ -35,7 +35,8 @@
   "q17 : les lignes à numéroter sont mélangées (elles étaient dans l'ordre de la solution).",
   "T375 (15/12, décision de l'enseignant « Le condenser ») : 12 questions gardées sur 21, remises dans un ordre progressif ; chaque question gardée est inchangée (texte, options, retours, lettre de la bonne réponse : réglage positions) ; la question 1 porte l'ouverture à jour (12 questions, 20 minutes). Note de cadrage : note-de-cadrage-bases-2-et-16.md.",
   "T375 : 17 retours d'options fausses réécrits (q04, q05, q07, q11, q13, q14, q15), qui donnaient la bonne réponse ou la fin du calcul (règle N7 ; tâche T375 : un retour ne donne pas la réponse) : ils nomment l'erreur et posent une question. Liste exacte, avant et après : champ retours_t375 ; preuve : qcm/outils/controler_condense.py.",
-  "T379 (15/12, Critique T376) : objectifs de q10, q11 et q12 sans la réponse ni un indice qui l'isole (règle N6) ; 12 retours d'options fausses réécrits ou repris (q04, q05, q07, q11, q12, q13, q14, q15) pour qu'aucun ne désigne la bonne case (contrôle ne_designe_pas du script de calcul) ; « et seulement elles » dans les deux choix multiples, comme le modèle des arbres ; ouverture et bloc pour l'enseignant·e : ne disent que ce que le QCM vérifie. Changements de fond (accord du chef d'orchestre) : champ « fond » de q03, q11, q12, q13. Liste exacte : champs retours_t375 (tache T379) et changements_t379 ; preuve : controler_condense.py."
+  "T379 (15/12, Critique T376) : objectifs de q10, q11 et q12 sans la réponse ni un indice qui l'isole (règle N6) ; 12 retours d'options fausses réécrits ou repris (q04, q05, q07, q11, q12, q13, q14, q15) pour qu'aucun ne désigne la bonne case (contrôle ne_designe_pas du script de calcul) ; « et seulement elles » dans les deux choix multiples, comme le modèle des arbres ; ouverture et bloc pour l'enseignant·e : ne disent que ce que le QCM vérifie. Changements de fond (accord du chef d'orchestre) : champ « fond » de q03, q11, q12, q13. Liste exacte : champs retours_t375 (tache T379) et changements_t379 ; preuve : controler_condense.py.",
+  "T383 (21/12, suites du Gardien T381) : q12, retours de « 910 » (qui disait ce qui est juste et la fin du raisonnement) et de « 9G » (qui donnait la règle de la retenue) réécrits : l'erreur nommée, puis une question ; barème : « tout ou rien : à essayer » ; contexte à jour (plus de fonction Python). Changements de fond (accord du chef d'orchestre) : champ « fond » de q14 et q07. Liste exacte : champ changements_t383 ; preuve : qcm/outils/controler_changements.py --tache T383."
  ],
  "retirees": [
   {
@@ -115,10 +116,10 @@
   "objectif": "Lire l'écriture hexadécimale ; la convertir à la main en décimal et en binaire, et passer du décimal à l'hexadécimal.",
   "moment": "après le cours et le TD sur l'écriture des entiers, ou avant un contrôle ; à la maison ou en classe, sur téléphone ou ordinateur.",
   "duree": "calculée question par question avec qcm/outils/duree_qcm.py, barème calé sur le QCM des arbres, temps de calcul compris, puis multipliée par 1,5, lecture des retours comprise",
-  "bareme": "1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote).",
+  "bareme": "1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer) ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote).",
   "fiche": "https://babash.github.io/Babash-NSI-SNT/bibliotheque/?r=qcm-nsi1-bases-2-et-16",
-  "version": "2.0",
-  "date": "15/12/2026"
+  "version": "2.1",
+  "date": "21/12/2026"
  },
  "questions": [
   {
@@ -405,7 +406,7 @@
     },
     {
      "texte": "9G",
-     "feedback": "G n'est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue."
+     "feedback": "G n'est pas un chiffre hexadécimal : les seize chiffres vont de 0 à F, et il n'y en a pas après F. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29 + 1 ?"
     },
     {
      "texte": "A0",
@@ -414,7 +415,7 @@
     },
     {
      "texte": "910",
-     "feedback": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part."
+     "feedback": "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
     }
    ],
    "verifications": [
@@ -423,6 +424,12 @@
       "print(hex(0x9F + 1), 0x9F, 0xA0)"
      ],
      "sortie": "0xa0 159 160"
+    },
+    {
+     "code": [
+      "print(19 + 1, len(hex(0x9F + 1)) - 2)"
+     ],
+     "sortie": "20 2"
     }
    ],
    "fond": [
@@ -456,8 +463,8 @@
      "feedback": "32 = 16 + 16. Mais chaque valeur du premier chiffre se combine avec chacune des 16 valeurs du second : combien de paires cela fait-il ?"
     },
     {
-     "texte": "128",
-     "feedback": "128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?"
+     "texte": "65 536",
+     "feedback": "65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits. Compte plutôt les valeurs : combien en a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
     },
     {
      "texte": "256",
@@ -471,13 +478,26 @@
       "print(16 * 16, 0xFF + 1)"
      ],
      "sortie": "256 256"
+    },
+    {
+     "code": [
+      "print(2 ** 16, 2 ** (2 * 8))"
+     ],
+     "sortie": "65536 65536"
     }
    ],
-   "fond": {
-    "avant": "6 options (2, 16, 32, 128, 256, 1024)",
-    "apres": "4 options (16, 32, 128, 256)",
-    "raison": "règle des 4 options ; 2 et 1024, les moins plausibles, sont retirées."
-   }
+   "fond": [
+    {
+     "avant": "6 options (2, 16, 32, 128, 256, 1024)",
+     "apres": "4 options (16, 32, 128, 256)",
+     "raison": "règle des 4 options ; 2 et 1024, les moins plausibles, sont retirées."
+    },
+    {
+     "avant": "option « 128 » (2⁷, « ce serait avec 7 bits »)",
+     "apres": "option « 65 536 » (2¹⁶ : chaque chiffre hexadécimal compté sur 8 bits)",
+     "raison": "T383 (Gardien T381, suite 3 ; Critique T376, S3) : 256, la bonne option, était la plus grande des options (exigence de qualité, règle 11 : « ni l'extrême ») ; 65 536 vient d'une erreur typique (un chiffre hexadécimal pris pour 8 bits), et 128 (7 bits) n'en venait d'aucune."
+    }
+   ]
   },
   {
    "id": "q07",
@@ -490,12 +510,12 @@
    ],
    "options": [
     {
-     "texte": "8829",
-     "feedback": "8829 n'est pas la valeur de 0xBAC. Le chiffre de gauche a le plus grand poids : quel est le poids de B, de A, de C ? Écris la valeur de chaque chiffre, puis fais la somme des produits."
+     "texte": "3243",
+     "feedback": "Pour 3243, les poids ont été lus à l'envers : le plus grand poids est allé au chiffre de droite. En base 16 comme en base 10, quel chiffre a le poids 1 : celui de gauche ou celui de droite ?"
     },
     {
-     "texte": "8892",
-     "feedback": "Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme."
+     "texte": "111012",
+     "feedback": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : chaque chiffre n'a pas été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
     },
     {
      "texte": "2988",
@@ -503,8 +523,8 @@
      "feedback": "Oui : B × 16² + A × 16 + C = 11 × 256 + 10 × 16 + 12 = 2816 + 160 + 12 = 2988."
     },
     {
-     "texte": "2898",
-     "feedback": "2898 n'est pas la somme exacte. Écris au brouillon B × 256, A × 16 et C, puis pose l'addition en colonnes."
+     "texte": "1212",
+     "feedback": "1212, c'est B × 100 + A × 10 + C : ce sont les poids de la base 10. En base 16, par combien multiplie-t-on le poids à chaque rang vers la gauche ?"
     }
    ],
    "verifications": [
@@ -513,6 +533,19 @@
       "print(0xBAC, 11 * 256 + 10 * 16 + 12)"
      ],
      "sortie": "2988 2988"
+    },
+    {
+     "code": [
+      "print(0xC * 256 + 0xA * 16 + 0xB, ''.join(str(int(c, 16)) for c in 'BAC'), 0xB * 100 + 0xA * 10 + 0xC)"
+     ],
+     "sortie": "3243 111012 1212"
+    }
+   ],
+   "fond": [
+    {
+     "avant": "options « 8829 », « 8892 », « 2898 » (des permutations des chiffres de 2988)",
+     "apres": "options « 3243 » (poids lus à l'envers), « 111012 » (valeurs des chiffres écrites à la suite), « 1212 » (poids de la base 10)",
+     "raison": "T383 (Gardien T381, suite 4 ; Critique T376, S2) : aucune erreur typique ne donnait les trois anciennes options (règle 22, QCM-3) ; leurs retours restaient flous. Chaque nouvelle option vient d'une erreur programmée dans le script de calcul."
     }
    ]
   },
@@ -1161,6 +1194,86 @@
    "champ": "fractions des cases fausses",
    "avant": "0",
    "apres": "-50"
+  }
+ ],
+ "changements_t383": [
+  {
+   "question": "q12",
+   "champ": "retour de « 910 »",
+   "avant": "F + 1 donne bien « 10 », mais le 1 est une retenue : il s'ajoute au 9, il ne s'écrit pas à part.",
+   "apres": "910 a un chiffre de trop : 9F + 1 s'écrit, lui aussi, avec deux chiffres. Pense à la base 10 : 19 + 1 s'écrit-il 110 ? Fais le même raisonnement en base 16."
+  },
+  {
+   "question": "q12",
+   "champ": "retour de « 9G »",
+   "avant": "G n'est pas un chiffre hexadécimal : après F (15), on revient à 0 et on ajoute une retenue.",
+   "apres": "G n'est pas un chiffre hexadécimal : les seize chiffres vont de 0 à F, et il n'y en a pas après F. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29 + 1 ?"
+  },
+  {
+   "question": "q14",
+   "champ": "option",
+   "avant": "128",
+   "apres": "65 536"
+  },
+  {
+   "question": "q14",
+   "champ": "retour de l'option",
+   "avant": "128 = 2⁷, ce serait avec 7 bits. Combien de bits font deux chiffres hexadécimaux ?",
+   "apres": "65 536 = 2¹⁶ : ce serait avec 16 bits, comme si chaque chiffre hexadécimal valait 8 bits. Compte plutôt les valeurs : combien en a un seul chiffre, de 0 à F ? Et deux chiffres ensemble ?"
+  },
+  {
+   "question": "q07",
+   "champ": "option",
+   "avant": "8829",
+   "apres": "3243"
+  },
+  {
+   "question": "q07",
+   "champ": "retour de l'option « 8829 » devenue « 3243 »",
+   "avant": "8829 n'est pas la valeur de 0xBAC. Le chiffre de gauche a le plus grand poids : quel est le poids de B, de A, de C ? Écris la valeur de chaque chiffre, puis fais la somme des produits.",
+   "apres": "Pour 3243, les poids ont été lus à l'envers : le plus grand poids est allé au chiffre de droite. En base 16 comme en base 10, quel chiffre a le poids 1 : celui de gauche ou celui de droite ?"
+  },
+  {
+   "question": "q07",
+   "champ": "option",
+   "avant": "8892",
+   "apres": "111012"
+  },
+  {
+   "question": "q07",
+   "champ": "retour de l'option « 8892 » devenue « 111012 »",
+   "avant": "Vérifie d'abord la valeur de chaque chiffre (B = 11, A = 10, C = 12), puis les poids, de droite à gauche : 1, 16, 256. Calcule chaque produit au brouillon, puis la somme.",
+   "apres": "111012, ce sont les valeurs 11, 10 et 12 écrites l'une après l'autre : chaque chiffre n'a pas été multiplié par son poids. Quel est le poids de chaque rang en base 16 ?"
+  },
+  {
+   "question": "q07",
+   "champ": "option",
+   "avant": "2898",
+   "apres": "1212"
+  },
+  {
+   "question": "q07",
+   "champ": "retour de l'option « 2898 » devenue « 1212 »",
+   "avant": "2898 n'est pas la somme exacte. Écris au brouillon B × 256, A × 16 et C, puis pose l'addition en colonnes.",
+   "apres": "1212, c'est B × 100 + A × 10 + C : ce sont les poids de la base 10. En base 16, par combien multiplie-t-on le poids à chaque rang vers la gauche ?"
+  },
+  {
+   "question": "enseignant",
+   "champ": "barème",
+   "avant": "1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés en tout ou rien, sauf réglage de Pronote ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote).",
+   "apres": "1 point par question, 12 points (notation de l'association : à essayer dans Pronote) ; les choix multiples sont notés selon le réglage de Pronote (tout ou rien : à essayer) ; dans le fichier, une case fausse retire autant qu'une case juste rapporte (à essayer dans Pronote)."
+  },
+  {
+   "question": "enseignant",
+   "champ": "version",
+   "avant": "Version 2.0, 15/12/2026",
+   "apres": "Version 2.1, 21/12/2026"
+  },
+  {
+   "question": "source",
+   "champ": "contexte (non affiché)",
+   "avant": "Des nombres, des codes de couleurs RVB, deux petites fonctions Python de conversion.",
+   "apres": "Des nombres et un code de couleur RVB."
   }
  ]
 }
