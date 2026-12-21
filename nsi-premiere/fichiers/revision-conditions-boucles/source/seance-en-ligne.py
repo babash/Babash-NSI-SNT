@@ -149,7 +149,7 @@ def route():
       <p class="td-duree">Feuille 1 sur 3 · toute la séance · ensuite : <a href="seance-revision-eleves-2.html">feuille 2</a>, <a href="seance-revision-eleves-3.html">feuille 3</a></p>
     </div>''', '@@CORPS']
     o.append("  <p>Cette feuille te suit pendant toute la séance, puis <b>tu la gardes</b> : c'est ton plan de révision pour le contrôle. Tu rends seulement le coupon du bas.</p>")
-    o.append('  <h2 class="td-partie">1. Le quiz : où j\'en suis</h2>\n  <p>Après chaque question : ✓ si j\'ai juste, ✗ sinon.</p>')
+    o.append('  <h2 class="td-partie">1. Le quizz : où j\'en suis</h2>\n  <p>Après chaque question : ✓ si j\'ai juste, ✗ sinon.</p>')
     t = ['  <div class="td-table"><table>', '    <thead><tr><th>Bloc</th><th>Questions 1 à 5</th><th>Score</th><th>Mon bilan (j\'entoure)</th></tr></thead>', '    <tbody>']
     n = 0
     for b, (nomb, comp, _) in enumerate(R.BLOCS, 1):
@@ -186,7 +186,7 @@ def route():
   <div class="td-table"><table>
     <tbody>
       <tr><th>Nom, prénom</th><td colspan="3"></td></tr>
-      <tr><th>Quiz</th><td colspan="3">conditions … /5 · for … /5 · while … /5 · fonctions … /5</td></tr>
+      <tr><th>Quizz</th><td colspan="3">conditions … /5 · for … /5 · while … /5 · fonctions … /5</td></tr>
       <tr><th>Mini-contrôle</th><td>… /10</td><th>Défis réussis</th><td>1 · 2 · 3 · 4</td></tr>
       <tr><th>Ma priorité</th><td></td><th>Je me sens prêt·e</th><td>1 · 2 · 3 · 4 · 5</td></tr>
     </tbody>
