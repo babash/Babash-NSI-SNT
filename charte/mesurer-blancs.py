@@ -17,9 +17,8 @@ cadre de code à sa largeur ; il donne donc une densité plus basse et des trous
 charte/essais/essai-cadre-occupe.py). Seul, il sert à un premier regard sur un PDF publié, jamais à juger une feuille.
 
 La page est lue en grille de 1 mm (encre : gris < 250), dans la zone imprimée (du bord gauche au bord droit de
-l'encre du document, de la première encre de la page au haut de la boîte du pied, à 9 mm du bord : la marge de 12 mm
-moins le retrait de 3 mm du pied, fixés par @page ; T459 : l'encre du pied, sa police et sa hauteur ne changent aucune
-mesure). Pour chaque page :
+l'encre du document, de la première encre de la page à 10 mm du bord du bas, juste au-dessus du pied ; T459 : l'encre
+du pied, sa police et sa hauteur ne changent aucune mesure). Pour chaque page :
 - « bas » : la hauteur blanche sous la dernière encre de la page, en mm (alerte au-delà de 15 mm, --bas) ;
 - « densité » : la part de la zone imprimée qui est occupée, en %. Est occupé : l'encre et ce qui l'entoure de près
   (un blanc plus étroit que 10 mm dans un sens : interligne, fin de paragraphe, gouttière, marge entre deux blocs),
@@ -65,7 +64,7 @@ import sys
 
 SEUIL_ENCRE = 250                  # gris 0-255 : en dessous, c'est de l'encre (un gris très clair compte)
 PIED_MM = 12                       # @page margin-bottom des TD : le pied de page A4 est dessous
-PIED_RETRAIT_MM = 3                # @page @bottom-center padding-top : la boîte du pied commence 3 mm sous la marge
+ZONE_BAS_MM = 10                   # T459 : la zone mesurée s'arrête à 10 mm du bord du bas, quel que soit le pied
 CARRE_MM = 10                      # densité : un blanc plus étroit que 10 mm dans un sens n'est pas compté vide
 TROU_L, TROU_H = 15, 13            # un trou à côté d'un bloc : 15 mm de large et 13 mm de haut au moins
 BANDE_H, BANDE_PART = 8, 0.6       # un trou entre deux blocs : 8 mm de haut, sur 60 % de la largeur au moins
@@ -173,12 +172,12 @@ def plus_grand_vide(g, x0, x1, y0, y1, lmin, hmin):
 
 def bornes(g, W, H):
     """(haut, bas, derniere) de la page : première encre, bas de la zone mesurée, dernière encre au-dessus.
-    T459 : le bas de la zone ne dépend pas de l'encre du pied de page. Pour un TD, c'est le haut de la boîte du pied,
-    fixé par @page (marge de 12 mm, pied en retrait de 3 mm : 9 mm du bord), où commençait l'encre du pied en police du
-    code quand les seuils ont été calibrés (30/11, 2/12) ; la police ou la hauteur du texte du pied (T393 : le pied de
-    deux noms, en police du texte, commence 1 mm plus haut) ne change ni « bas » ni la densité."""
+    T459 : le bas de la zone ne dépend pas de l'encre du pied de page. Pour un TD, la zone s'arrête à 10 mm du bord :
+    c'est là qu'elle s'arrêtait avec le pied en police du code (son encre commence à 288 mm du haut), quand les seuils
+    ont été calibrés (30/11, 2/12). Avant T459, elle s'arrêtait au haut de l'encre du pied : le pied de deux noms en
+    police du texte (T393), qui commence 1 mm plus bas, donnait 1 mm de blanc en plus sans que la page change."""
     lignes = [y for y in range(H) if any(g[y])]
-    bas = H - PIED_MM + PIED_RETRAIT_MM
+    bas = H - ZONE_BAS_MM
     if not lignes:
         return 0, bas, 0
     # le pied : la dernière bande d'encre, fine, dans les 25 mm du bas, avec du blanc au-dessus. Dans la marge du bas

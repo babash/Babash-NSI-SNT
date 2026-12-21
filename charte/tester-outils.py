@@ -389,7 +389,7 @@ def essayer_bas_sans_pied(noter, mb):
             for y in range(a, b + 1):
                 v[y][40:170] = b'\x01' * 130
         faite[nom] = mb.bornes(v, 210, 297)
-    ok = len(set(variantes.values())) == 1 and len(set(faite.values())) == 1 and next(iter(faite.values())) == (20, 297 - mb.PIED_MM + getattr(mb, 'PIED_RETRAIT_MM', 0), 250)
+    ok = len(set(variantes.values())) == 1 and len(set(faite.values())) == 1 and next(iter(faite.values())) == (20, 297 - getattr(mb, 'ZONE_BAS_MM', mb.PIED_MM), 250)
     noter(ok, 'le bas de la zone mesurée ne dépend pas du pied : '
           + ('mêmes bornes sans pied et avec un pied plus haut ou plus bas (vraie page : haut, bas, dernière encre = '
              + ', '.join(map(str, next(iter(variantes.values())))) + ' mm)' if ok else
