@@ -175,7 +175,9 @@ def bornes(g, W, H):
     T459 : le bas de la zone ne dépend pas de l'encre du pied de page. Pour un TD, la zone s'arrête à 10 mm du bord :
     c'est là qu'elle s'arrêtait avec le pied en police du code (son encre commence à 288 mm du haut), quand les seuils
     ont été calibrés (30/11, 2/12). Avant T459, elle s'arrêtait au haut de l'encre du pied : le pied de deux noms en
-    police du texte (T393), qui commence 1 mm plus bas, donnait 1 mm de blanc en plus sans que la page change."""
+    police du texte (T393), qui commence 0,17 mm plus bas (une rangée de la grille de 1 mm), donnait 1 mm de blanc en
+    plus sans que la page change. Un pied plus haut que la marge (LaTeX) : s'il descend dans la marge (un sujet), la zone
+    s'arrête au-dessus de lui ; tout entier au-dessus (un cours), il n'est pas reconnu et il est mesuré avec la page."""
     lignes = [y for y in range(H) if any(g[y])]
     bas = H - ZONE_BAS_MM
     if not lignes:
