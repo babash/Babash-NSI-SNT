@@ -187,6 +187,9 @@ CAS = [
     ('essais', 'e-cmd-cd', ['cd ../Projets', 'cd ../Projets/', 'cd ..;cd Projets', 'cd ../; cd Projets/', 'cd .. ;cd Projets/'], ['cd/ ../Projets', 'cd ../projets/', 'cd ..;/ cd Projets', 'cd .. cd Projets', 'cd .. & cd Projets']),
     ('essais', 'e-cmd-rm', ['rm notes', 'rm -r archives', 'rm -r archives/'], ['rm notes/', 'rm archives/', 'rm archives', 'rm/ notes']),
     ('essais', 'e-cmd-chmod', ['chmod 755 cours', 'chmod 755 cours/', 'chown prof cours/', 'kill 450', 'pwd'], ['chmod 755/ cours', 'chown prof/ cours', 'kill 450/', 'pwd/']),
+    # T514 : bash ne lit pas une option de kill écrite après le numéro ; ls, ou le programme kill lancé par sudo, si
+    ('essais', 'e-cmd-chmod', ['kill -KILL 450', 'kill -s KILL 450', 'sudo kill -KILL 450', 'sudo kill 450 -KILL', 'cd TP1 ; kill -KILL 450', 'ls -l TP1', 'ls TP1 -l'],
+     ['kill 450 -KILL', 'kill 450 -s KILL', 'kill -s 450 KILL', 'cd TP1 ; kill 450 -KILL', 'kill -kill 450', 'kill KILL 450']),
     ('essais', 'e-cmd-fichiers', ['mv Makefile ../TP1', 'mv Makefile ../TP1/', 'ls conf.d', 'ls conf.d/'], ['mv Makefile/ ../TP1', 'mv Makefile/ ../TP1/']),
     ('essais', 'e-cmd-chemin', ['/home/eleve/nsi', '/home/eleve/nsi/', '/home/eleve/L.txt'], ['/home/eleve/L.txt/', 'home/eleve/nsi', '/home/eleve/Nsi']),
     ('essais', 'e-phrase', ['7', 'il y en a 7', 'renvoie 7', '7 jours', 'il y en a 7 jours'], ['5', 'il y en a 5', 'renvoie 6', '75', 'il y en a 77']),

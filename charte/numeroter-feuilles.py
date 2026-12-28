@@ -16,7 +16,11 @@ de la feuille 1, et ainsi de suite. Un TD mal rangé est signalé sans arrêter 
 
 Le compte suit le moteur : une suite de numéros pour l'écran et une pour le papier. Une question
 data-support="ecran" ne compte qu'à l'écran, une data-support="papier" que sur papier, les autres partout.
-Le script écrit sur <main> de chaque feuille (sauf la première) :
+Un tableau papier numéroté à la main (<div class="td-table" data-support="papier">, hors d'une question, avec
+<th scope="row">12</th> en tête de ligne) compte autant de questions sur papier que de lignes numérotées (T514). Il
+vient avant les questions que le moteur numérote sur papier ; si ses numéros ne suivent pas, le script le dit, sort en
+erreur et n'écrit rien dans ce TD : ils se corrigent à la main.
+Le script écrit sur <main> de chaque feuille (la première seulement si elle a un tel tableau) :
   data-premiere-question="13"           le premier numéro de la feuille ;
   data-premiere-question-papier="11"    seulement si le premier numéro sur papier est différent.
 Il ne touche à rien d'autre ; une feuille déjà juste n'est pas réécrite. On le relance après chaque ajout
@@ -33,25 +37,51 @@ ATTRS = ('data-premiere-question', 'data-premiere-question-papier')
 
 
 class Compte(html.parser.HTMLParser):
-    """Compte les questions (section.td-q[data-type]) par support, et lit <main>."""
+    """Compte les questions (section.td-q[data-type]) par support, lit <main> et les numéros écrits à la main dans les
+    tableaux papier (a_la_main : ceux d'avant la première question sur papier ; apres : les autres)."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ecran = self.papier = 0
         self.feuille = None
         self.td = None
+        self.a_la_main, self.apres = [], []
+        self.question = 0          # profondeur de <section> dans la question en cours (0 : hors d'une question)
+        self.tableau = False       # dans un tableau papier hors d'une question
+        self.tete = None           # le texte de l'en-tête de ligne en cours
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'main' and 'data-td' in a and self.td is None:
             self.td = a['data-td']
             self.feuille = a.get('data-feuille')
+        classes = (a.get('class') or '').split()
+        if tag == 'section' and (self.question or 'td-q' in classes):
+            self.question += 1
+        if tag == 'div' and 'td-table' in classes and a.get('data-support') == 'papier' and not self.question:
+            self.tableau = True
+        if tag == 'th' and self.tableau and a.get('scope') == 'row':
+            self.tete = ''
         if 'td-q' in (a.get('class') or '').split() and 'data-type' in a:
             sup = a.get('data-support') or ''
             if sup != 'papier':
                 self.ecran += 1
             if sup != 'ecran':
                 self.papier += 1
+
+    def handle_data(self, data):
+        if self.tete is not None:
+            self.tete += data
+
+    def handle_endtag(self, tag):
+        if tag == 'section' and self.question:
+            self.question -= 1
+        elif tag == 'table':
+            self.tableau = False
+        elif tag == 'th' and self.tete is not None:
+            if re.fullmatch(r'[0-9]+', self.tete.strip()):
+                (self.apres if self.papier else self.a_la_main).append(int(self.tete))
+            self.tete = None
 
 
 def lire(chemin):
@@ -127,31 +157,44 @@ def poser(main_tag, attrs):
 
 
 def numeroter(fichiers, verifier):
-    """Renvoie le nombre de feuilles à changer (ou changées)."""
-    e, p, changes = 1, 1, 0
+    """Renvoie (nombre de feuilles à changer ou changées, problèmes). Un problème dans un tableau numéroté à la main :
+    rien n'est écrit dans ce TD, car le compte des feuilles suivantes en dépend."""
+    e, p, changes, problemes = 1, 1, 0, []
+    for ch in fichiers:
+        c = lire(ch)[1]
+        rel, n = os.path.relpath(ch, RACINE), len(c.a_la_main)
+        if c.apres:
+            problemes.append(f'{rel} : lignes numérotées à la main {c.apres} après une question que le moteur numérote sur papier')
+        if c.a_la_main != list(range(p, p + n)):
+            problemes.append(f'{rel} : lignes numérotées à la main {c.a_la_main}, attendu de {p} à {p + n - 1}')
+        p += n + c.papier
+    p = 1
+    verifier = verifier or bool(problemes)
     for k, ch in enumerate(fichiers):
         t, c = lire(ch)
-        attrs = []
-        if k > 0:
+        attrs, debut = [], p           # debut : le premier numéro sur papier ; p : celui que pose le moteur, après les tableaux
+        p += len(c.a_la_main)
+        if k > 0 or c.a_la_main:
             attrs.append(('data-premiere-question', e))
             if p != e:
                 attrs.append(('data-premiere-question-papier', p))
         m = re.search(r'<main\b[^>]*>', t)
-        neuf = poser(m.group(0), attrs)
+        attrs = [(a, str(v)) for a, v in attrs]
+        ecrits = [(a, v) for a in ATTRS for v in re.findall(r'\s' + a + r'="([^"]*)"', m.group(0))]
         rel = os.path.relpath(ch, RACINE)
         plage = f'questions {e} à {e + c.ecran - 1}' if c.ecran else 'aucune question à l\'écran'
-        if c.papier != c.ecran or p != e:
-            plage += f' (papier : {p} à {p + c.papier - 1})' if c.papier else ' (aucune sur papier)'
+        if p + c.papier - debut != c.ecran or debut != e:
+            plage += f' (papier : {debut} à {p + c.papier - 1})' if p + c.papier > debut else ' (aucune sur papier)'
         etat = ''
-        if neuf != m.group(0):
+        if ecrits != attrs:
             changes += 1
             etat = ' : à renuméroter' if verifier else ' : écrit'
             if not verifier:
-                open(ch, 'w', encoding='utf-8').write(t[:m.start()] + neuf + t[m.end():])
+                open(ch, 'w', encoding='utf-8').write(t[:m.start()] + poser(m.group(0), attrs) + t[m.end():])
         print(f'{rel} : {plage}{etat}')
         e += c.ecran
         p += c.papier
-    return changes
+    return changes, problemes
 
 
 def main():
@@ -183,10 +226,12 @@ def main():
         sys.exit(__doc__)
     total = 0
     for g in groupes:
-        total += numeroter(g, verifier)
+        n, pb = numeroter(g, verifier)
+        total += n
+        problemes += pb
     for x in problemes:
         print('Problème :', x)
-    print((f'{total} feuille(s) ' + ('à renuméroter' if verifier else 'renumérotée(s)')) if total else 'Numéros à jour.')
+    print((f'{total} feuille(s) ' + ('à renuméroter' if verifier else 'renumérotée(s)')) if total else 'Des numéros sont à corriger.' if problemes else 'Numéros à jour.')
     sys.exit(1 if (verifier and total) or problemes else 0)
 
 

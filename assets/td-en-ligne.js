@@ -161,10 +161,16 @@
   function lireCommande(s, fichiers) {
     return String(s).replace(/[\u00a0\u202f\t]/g, ' ').trim().replace(/^\$\s*/, '').split('|').map(function (seg) {
       var mots = seg.match(/\d*[<>]+|;|&+|(?:"[^"]*"|'[^']*'|\\.|[^\s<>;&])+/g) || [], opts = [], args = [];
+      // T514 : bash lit les options de « kill » avant le premier numéro seulement (« kill 450 -KILL » n'envoie pas KILL) ; ls, rm,
+      // cp, chmod… les lisent partout. Un « /bin/kill » ou un « sudo kill » n'est pas celui de bash : il les lit partout.
+      var kill = false, vus = 0;
       var simple = function (m) { return { mot: m, barre: false, dossier: false }; };
       mots.forEach(function (m, i) {
-        if (i > 0 && /^-[A-Za-z]+$/.test(m)) m.slice(1).split('').forEach(function (c) { opts.push('-' + c); });
-        else if (i > 0 && /^--?[A-Za-z]/.test(m)) opts.push(m);
+        var option = i > 0 && !(kill && vus > 0);
+        if (i === 0 || /^[;&]/.test(mots[i - 1])) { kill = m === 'kill'; vus = 0; }
+        else if (!/^-/.test(m) && !/^(-s|-n)$/.test(mots[i - 1])) vus++;       // un numéro, pas le signal de « -s KILL »
+        if (option && /^-[A-Za-z]+$/.test(m)) m.slice(1).split('').forEach(function (c) { opts.push('-' + c); });
+        else if (option && /^--?[A-Za-z]/.test(m)) opts.push(m);
         else if (/^\/+$/.test(m)) args.push(simple('/'));                       // la racine, même écrite « // »
         else if (/\/$/.test(m)) args.push({ mot: m.slice(0, -1), barre: true, dossier: peutEtreDossier(mots, i, fichiers) });
         else args.push(simple(m));
