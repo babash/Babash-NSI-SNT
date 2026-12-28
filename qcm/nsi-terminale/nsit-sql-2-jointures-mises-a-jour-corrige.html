@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>ON ELEVE.id_e = CLASSE.id_classe<span class="fb">Retour : id_e identifie l&#x27;élève, pas sa classe : l&#x27;élève n° 2 serait relié à la classe n° 2 par hasard. On relie la clé étrangère à la clé primaire.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>WHERE ELEVE.nom = CLASSE.nom_c<span class="fb">Retour : Un nom d&#x27;élève n&#x27;est jamais égal à un nom de classe : on n&#x27;obtiendrait rien. La jointure se fait sur les identifiants.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>JOIN ON ELEVE = CLASSE<span class="fb">Retour : On ne compare pas deux tables entières : il faut dire quels attributs doivent être égaux, ici les id_classe.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>ON ELEVE.id_classe = CLASSE.id_classe<span class="fb">Retour : Oui : la clé étrangère #id_classe de ELEVE est égale à la clé primaire id_classe de CLASSE. Chaque élève est relié à sa classe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>ON ELEVE.id_e = CLASSE.id_classe<span class="fb">Retour : id_e identifie l&#x27;élève, pas sa <span class="ins">classe :</span> l&#x27;élève n° 2 serait relié à la classe n° 2 par hasard. On relie la clé étrangère à la clé primaire.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE ELEVE.nom = CLASSE.nom_c<span class="fb">Retour : Un nom d&#x27;élève n&#x27;est jamais égal à un nom de <span class="ins">classe :</span> on n&#x27;obtiendrait rien. La jointure se fait sur les identifiants.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>JOIN ON ELEVE = CLASSE<span class="fb">Retour : On ne compare pas deux tables <span class="ins">entières :</span> il faut dire quels attributs doivent être égaux, ici les id_classe.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>ON ELEVE.id_classe = CLASSE.id_classe<span class="fb">Retour : <span class="ins">Oui :</span> la clé étrangère #id_classe de ELEVE est égale à la clé primaire id_classe de CLASSE. Chaque élève est relié à sa classe.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Jointures] Afficher des colonnes de deux tables</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT ELEVE.nom, CLASSE.nom_c FROM ELEVE, CLASSE;<span class="fb">Retour : Sans condition, on obtient un produit cartésien : chaque élève associé à toutes les classes. 3 élèves et 2 classes donnent 6 lignes.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom, nom_c FROM ELEVE JOIN CLASSE;<span class="fb">Retour : SQLite accepte un JOIN sans ON, mais il fait alors un produit cartésien, comme une virgule : chaque élève avec chaque classe. La condition ON est indispensable.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom, nom_c WHERE ELEVE JOIN CLASSE ON ELEVE.id_classe = CLASSE.id_classe;<span class="fb">Retour : L&#x27;ordre des clauses est fixe : SELECT, FROM (avec les tables et le JOIN), puis WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom, nom_c FROM ELEVE JOIN CLASSE ON ELEVE.id_classe = CLASSE.id_classe;<span class="fb">Retour : Oui : JOIN … ON garde seulement les paires où la classe de l&#x27;élève est bien cette classe. On obtient une ligne par élève.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT ELEVE.nom, CLASSE.nom_c FROM ELEVE, CLASSE;<span class="fb">Retour : Sans condition, on obtient un produit <span class="ins">cartésien :</span> chaque élève associé à toutes les classes. 3 élèves et 2 classes donnent 6 lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom, nom_c FROM ELEVE JOIN CLASSE;<span class="fb">Retour : SQLite accepte un JOIN sans ON, mais il fait alors un produit cartésien, comme une <span class="ins">virgule :</span> chaque élève avec chaque classe. La condition ON est indispensable.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom, nom_c WHERE ELEVE JOIN CLASSE ON ELEVE.id_classe = CLASSE.id_classe;<span class="fb">Retour : L&#x27;ordre des clauses est <span class="ins">fixe :</span> SELECT, FROM (avec les tables et le JOIN), puis WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom, nom_c FROM ELEVE JOIN CLASSE ON ELEVE.id_classe = CLASSE.id_classe;<span class="fb">Retour : <span class="ins">Oui :</span> JOIN … ON garde seulement les paires où la classe de l&#x27;élève est bien cette classe. On obtient une ligne par élève.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Jointures] Une jointure suivie d&#x27;un filtre</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -87,10 +88,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : nom_v n&#x27;est pas un attribut de PIROGUE : SQLite répond « no such column: nom_v ». Il faut d&#x27;abord joindre VILLAGE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE JOIN VILLAGE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : Sans ON, SQLite associe chaque pirogue à chaque village : toutes les pirogues ressortent avec le village de Bouéni, même celles de Sada.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom_p FROM PIROGUE JOIN VILLAGE ON PIROGUE.id_v = VILLAGE.id_v WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : Oui : la jointure relie chaque pirogue à son village, puis WHERE garde celles de Bouéni.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE, VILLAGE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : C&#x27;est un produit cartésien : la condition de jointure manque. Toutes les pirogues seraient affichées, pas seulement celles de Bouéni.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : nom_v n&#x27;est pas un attribut de <span class="ins">PIROGUE :</span> SQLite répond <span class="ins">« no</span> such column: <span class="ins">nom_v ».</span> Il faut d&#x27;abord joindre VILLAGE.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE JOIN VILLAGE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : Sans ON, SQLite associe chaque pirogue à chaque <span class="ins">village :</span> toutes les pirogues ressortent avec le village de Bouéni, même celles de Sada.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom_p FROM PIROGUE JOIN VILLAGE ON PIROGUE.id_v = VILLAGE.id_v WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : <span class="ins">Oui :</span> la jointure relie chaque pirogue à son village, puis WHERE garde celles de Bouéni.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_p FROM PIROGUE, VILLAGE WHERE nom_v = &#x27;Bouéni&#x27;;<span class="fb">Retour : C&#x27;est un produit <span class="ins">cartésien :</span> la condition de jointure manque. Toutes les pirogues seraient affichées, pas seulement celles de Bouéni.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Jointures] Joindre trois tables</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE JOIN MESURE ON ZONE.id_z = MESURE.id_r<span class="fb">Retour : MESURE n&#x27;a pas de lien direct avec ZONE : comparer un identifiant de zone à un identifiant de récif relie des lignes au hasard. Il faut passer par RECIF.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>FROM ZONE JOIN RECIF ON ZONE.id_z = RECIF.id_z JOIN MESURE ON RECIF.id_r = MESURE.id_r<span class="fb">Retour : Oui : on suit les clés étrangères, de MESURE vers RECIF, puis de RECIF vers ZONE. Une condition ON pour chaque JOIN.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE, RECIF, MESURE<span class="fb">Retour : Sans condition, c&#x27;est un produit cartésien de trois tables : chaque zone avec chaque récif et chaque mesure. Le résultat est faux et très long.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE JOIN RECIF JOIN MESURE ON id_z = id_r<span class="fb">Retour : id_z existe dans ZONE et dans RECIF : SQLite répond « ambiguous column name ». Chaque jointure a besoin de sa propre condition, avec le nom de la table devant.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE JOIN MESURE ON ZONE.id_z = MESURE.id_r<span class="fb">Retour : MESURE n&#x27;a pas de lien direct avec <span class="ins">ZONE :</span> comparer un identifiant de zone à un identifiant de récif relie des lignes au hasard. Il faut passer par RECIF.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>FROM ZONE JOIN RECIF ON ZONE.id_z = RECIF.id_z JOIN MESURE ON RECIF.id_r = MESURE.id_r<span class="fb">Retour : <span class="ins">Oui :</span> on suit les clés étrangères, de MESURE vers RECIF, puis de RECIF vers ZONE. Une condition ON pour chaque JOIN.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE, RECIF, MESURE<span class="fb">Retour : Sans condition, c&#x27;est un produit cartésien de trois <span class="ins">tables :</span> chaque zone avec chaque récif et chaque mesure. Le résultat est faux et très long.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>FROM ZONE JOIN RECIF JOIN MESURE ON id_z = id_r<span class="fb">Retour : id_z existe dans ZONE et dans <span class="ins">RECIF :</span> SQLite répond <span class="ins">« ambiguous</span> column <span class="ins">name ».</span> Chaque jointure a besoin de sa propre condition, avec le nom de la table devant.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [SQL] La profondeur maximale : MAX</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,9 +110,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT MAX(*) FROM PLONGEE;<span class="fb">Retour : MAX s&#x27;applique à une colonne précise, celle dont on veut la plus grande valeur : SQLite refuse MAX(*).</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT MAX(profondeur) FROM PLONGEE;<span class="fb">Retour : Oui : MAX renvoie la plus grande valeur de la colonne (25 m ici). Pas besoin de jointure : on ne demande que la valeur. MIN donnerait la plus petite.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT profondeur FROM PLONGEE ORDER BY profondeur;<span class="fb">Retour : Ce tri est croissant : la première ligne est la profondeur la plus faible, et toutes les plongées sont affichées. Il faudrait DESC, ou plus simplement MAX.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT MAX(*) FROM PLONGEE;<span class="fb">Retour : MAX s&#x27;applique à une colonne précise, celle dont on veut la plus grande <span class="ins">valeur :</span> SQLite refuse MAX(*).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT MAX(profondeur) FROM PLONGEE;<span class="fb">Retour : <span class="ins">Oui :</span> MAX renvoie la plus grande valeur de la colonne (25 m ici). Pas besoin de <span class="ins">jointure :</span> on ne demande que la valeur. MIN donnerait la plus petite.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT profondeur FROM PLONGEE ORDER BY profondeur;<span class="fb">Retour : Ce tri est <span class="ins">croissant :</span> la première ligne est la profondeur la plus faible, et toutes les plongées sont affichées. Il faudrait DESC, ou plus simplement MAX.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT AVG(profondeur) FROM PLONGEE;<span class="fb">Retour : AVG calcule la moyenne des profondeurs, pas la plus grande.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Jointures] Deux colonnes de même nom</h2>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>PLONGEUR.nom<span class="fb">Retour : Oui : table.attribut lève l&#x27;ambiguïté. Sans préfixe, SQLite répondrait « ambiguous column name: nom ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>nom.PLONGEUR<span class="fb">Retour : L&#x27;ordre est inversé : on écrit d&#x27;abord la table, puis l&#x27;attribut. Ici, SQLite répond « no such column: nom.PLONGEUR ».</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>PLONGEUR.nom<span class="fb">Retour : <span class="ins">Oui :</span> table.attribut lève l&#x27;ambiguïté. Sans préfixe, SQLite répondrait <span class="ins">« ambiguous</span> column name: <span class="ins">nom ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>nom.PLONGEUR<span class="fb">Retour : L&#x27;ordre est <span class="ins">inversé :</span> on écrit d&#x27;abord la table, puis l&#x27;attribut. Ici, SQLite répond <span class="ins">« no</span> such column: <span class="ins">nom.PLONGEUR ».</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>PLONGEUR-&gt;nom<span class="fb">Retour : La flèche n&#x27;est pas la notation d&#x27;un attribut de table en SQL. On écrit la table, un point, puis l&#x27;attribut.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>PLONGEUR(nom)<span class="fb">Retour : Les parenthèses servent aux fonctions. Ici, SQLite lit d&#x27;abord nom, qu&#x27;il trouve dans les deux tables, et répond « ambiguous column name ». On écrit PLONGEUR.nom.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>PLONGEUR(nom)<span class="fb">Retour : Les parenthèses servent aux fonctions. Ici, SQLite lit d&#x27;abord nom, qu&#x27;il trouve dans les deux tables, et répond <span class="ins">« ambiguous</span> column <span class="ins">name ».</span> On écrit PLONGEUR.nom.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Jointures] Oublier la condition de liaison</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Le SGBD trouve tout seul la clé étrangère et fait la liaison<span class="fb">Retour : Le SGBD ne devine jamais la liaison : sans condition, il associe tout avec tout. C&#x27;est à la requête de dire quelles colonnes doivent être égales.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>La requête provoque une erreur, car la condition de jointure manque<span class="fb">Retour : La requête est valide : elle s&#x27;exécute. Mais elle donne toutes les combinaisons, ce qui n&#x27;est en général pas le résultat voulu.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>On obtient les 12 combinaisons : c&#x27;est un produit cartésien<span class="fb">Retour : Oui : chaque pirogue est associée à chaque village, 4 × 3 = 12 lignes. Il faut une condition de jointure pour ne garder que les bonnes paires.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>La requête ne renvoie aucune ligne, faute de condition<span class="fb">Retour : C&#x27;est l&#x27;inverse : sans condition, aucune ligne n&#x27;est écartée. On obtient 4 × 3 = 12 lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le SGBD trouve tout seul la clé étrangère et fait la liaison<span class="fb">Retour : Le SGBD ne devine jamais la <span class="ins">liaison :</span> sans condition, il associe tout avec tout. C&#x27;est à la requête de dire quelles colonnes doivent être égales.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La requête provoque une erreur, car la condition de jointure manque<span class="fb">Retour : La requête est <span class="ins">valide :</span> elle s&#x27;exécute. Mais elle donne toutes les combinaisons, ce qui n&#x27;est en général pas le résultat voulu.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>On obtient les 12 combinaisons : c&#x27;est un produit cartésien<span class="fb">Retour : <span class="ins">Oui :</span> chaque pirogue est associée à chaque village, <span class="ins">4 × 3 = 12</span> lignes. Il faut une condition de jointure pour ne garder que les bonnes paires.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La requête ne renvoie aucune ligne, faute de condition<span class="fb">Retour : C&#x27;est <span class="ins">l&#x27;inverse :</span> sans condition, aucune ligne n&#x27;est écartée. On obtient <span class="ins">4 × 3 = 12</span> lignes.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Jointures] L&#x27;ordre des tables dans une jointure</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Oui, les données obtenues sont différentes<span class="fb">Retour : La condition est la même dans les deux cas : les mêmes paires de lignes sont gardées. Seul l&#x27;ordre des colonnes avec SELECT * peut changer.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Oui, SQL refuse l&#x27;un des deux sens<span class="fb">Retour : Les deux sens sont acceptés : une jointure peut s&#x27;écrire à partir de n&#x27;importe laquelle des deux tables.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Seulement si les tables ont plus de 100 lignes<span class="fb">Retour : La taille des tables ne change pas le résultat d&#x27;une jointure : les paires gardées sont les mêmes dans les deux sens.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Non, les lignes obtenues sont les mêmes<span class="fb">Retour : Oui : la jointure garde les paires où la condition est vraie, dans un sens comme dans l&#x27;autre. Avec SELECT *, seules les colonnes changent de place.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Oui, les données obtenues sont différentes<span class="fb">Retour : La condition est la même dans les deux <span class="ins">cas :</span> les mêmes paires de lignes sont gardées. Seul l&#x27;ordre des colonnes avec <span class="ins">SELECT * peut</span> changer.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Oui, SQL refuse l&#x27;un des deux sens<span class="fb">Retour : Les deux sens sont <span class="ins">acceptés :</span> une jointure peut s&#x27;écrire à partir de n&#x27;importe laquelle des deux tables.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Seulement si les tables ont plus de 100 lignes<span class="fb">Retour : La taille des tables ne change pas le résultat d&#x27;une <span class="ins">jointure :</span> les paires gardées sont les mêmes dans les deux sens.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Non, les lignes obtenues sont les mêmes<span class="fb">Retour : <span class="ins">Oui :</span> la jointure garde les paires où la condition est vraie, dans un sens comme dans l&#x27;autre. Avec SELECT *, seules les colonnes changent de place.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Jointures] Un alias de table avec AS</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -154,8 +155,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>À trier les lignes des deux tables avant la jointure<span class="fb">Retour : Le tri s&#x27;écrit ORDER BY, à la fin de la requête. AS donne un autre nom, plus court, à une table.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>À créer une copie de chaque table, le temps de la requête<span class="fb">Retour : Aucune table n&#x27;est copiée : P et V sont d&#x27;autres noms pour PIROGUE et VILLAGE, le temps de la requête.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>À donner un nom court à chaque table, dans la requête<span class="fb">Retour : Oui : P et V sont des alias. On écrit P.id_v au lieu de PIROGUE.id_v ; ils n&#x27;existent que dans cette requête.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>À créer une copie de chaque table, le temps de la requête<span class="fb">Retour : Aucune table n&#x27;est <span class="ins">copiée :</span> P et V sont d&#x27;autres noms pour PIROGUE et VILLAGE, le temps de la requête.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>À donner un nom court à chaque table, dans la requête<span class="fb">Retour : <span class="ins">Oui :</span> P et V sont des alias. On écrit P.id_v au lieu de <span class="ins">PIROGUE.id_v ;</span> ils n&#x27;existent que dans cette requête.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>À protéger l&#x27;accès aux données des deux tables<span class="fb">Retour : Les droits d&#x27;accès se gèrent ailleurs, dans le SGBD. AS ne fait que renommer une table dans la requête.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [SQL] Renommer une colonne du résultat</h2>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom_v AS village FROM VILLAGE;<span class="fb">Retour : Oui : AS donne un alias à la colonne, le temps de la requête. La table, elle, n&#x27;est pas modifiée.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom_v AS village FROM VILLAGE;<span class="fb">Retour : <span class="ins">Oui :</span> AS donne un alias à la colonne, le temps de la requête. La table, elle, n&#x27;est pas modifiée.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT nom_v RENAME village FROM VILLAGE;<span class="fb">Retour : RENAME sert à modifier la structure d&#x27;une table (ALTER TABLE … RENAME). Dans un SELECT, SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_v IS village FROM VILLAGE;<span class="fb">Retour : IS compare deux valeurs : SQLite cherche une colonne village pour la comparer à nom_v, et répond « no such column: village ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_v -&gt; village FROM VILLAGE;<span class="fb">Retour : La flèche ne renomme pas une colonne (dans SQLite, elle sert à lire du JSON) : SQLite cherche une colonne village et ne la trouve pas.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_v IS village FROM VILLAGE;<span class="fb">Retour : IS compare deux <span class="ins">valeurs :</span> SQLite cherche une colonne village pour la comparer à nom_v, et répond <span class="ins">« no</span> such column: <span class="ins">village ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom_v -&gt; village FROM VILLAGE;<span class="fb">Retour : La flèche ne renomme pas une colonne (dans SQLite, elle sert à lire du <span class="ins">JSON) :</span> SQLite cherche une colonne village et ne la trouve pas.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [SQL] Compter avec deux conditions</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT COUNT(*) FROM TORTUE WHERE espece = &#x27;verte&#x27; OR poids &gt; 100;<span class="fb">Retour : OR compte aussi les tortues vertes légères et les grosses tortues d&#x27;autres espèces : le nombre est trop grand.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT COUNT(*) FROM TORTUE WHERE espece = &#x27;verte&#x27; AND poids &gt; 100;<span class="fb">Retour : Oui : WHERE garde les tortues vertes de plus de 100 kg, puis COUNT(*) compte ces lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT COUNT(*) FROM TORTUE WHERE espece = &#x27;verte&#x27; OR poids &gt; 100;<span class="fb">Retour : OR compte aussi les tortues vertes légères et les grosses tortues d&#x27;autres <span class="ins">espèces :</span> le nombre est trop grand.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT COUNT(*) FROM TORTUE WHERE espece = &#x27;verte&#x27; AND poids &gt; 100;<span class="fb">Retour : <span class="ins">Oui :</span> WHERE garde les tortues vertes de plus de 100 kg, puis COUNT(*) compte ces lignes.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT SUM(*) FROM TORTUE WHERE espece = &#x27;verte&#x27; AND poids &gt; 100;<span class="fb">Retour : SUM additionne des valeurs, il ne compte pas des lignes, et SQLite refuse SUM(*).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT espece, poids FROM TORTUE WHERE espece = &#x27;verte&#x27; AND poids &gt; 100;<span class="fb">Retour : Le filtre est bon, mais cette requête affiche les tortues une à une ; elle ne donne pas leur nombre. Il faut COUNT(*).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT espece, poids FROM TORTUE WHERE espece = &#x27;verte&#x27; AND poids &gt; 100;<span class="fb">Retour : Le filtre est bon, mais cette requête affiche les tortues une à <span class="ins">une ;</span> elle ne donne pas leur nombre. Il faut COUNT(*).</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [SQL] Deux conditions sur les plongées</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = &#x27;Bandrélé&#x27; OR profondeur &lt; 20<span class="fb">Retour : OR garderait aussi les plongées profondes de Bandrélé et les plongées peu profondes ailleurs. Les deux conditions doivent être vraies : AND.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = &#x27;Bandrélé&#x27;, profondeur &lt; 20<span class="fb">Retour : Les conditions ne se séparent pas par une virgule : SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = Bandrélé AND profondeur &lt; 20<span class="fb">Retour : Sans apostrophes, Bandrélé est lu comme un nom de colonne : SQLite répond « no such column: Bandrélé ». Un texte s&#x27;écrit entre apostrophes.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>WHERE lieu = &#x27;Bandrélé&#x27; AND profondeur &lt; 20<span class="fb">Retour : Oui : AND garde les plongées qui remplissent les deux conditions à la fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = &#x27;Bandrélé&#x27; OR profondeur &lt; 20<span class="fb">Retour : OR garderait aussi les plongées profondes de Bandrélé et les plongées peu profondes ailleurs. Les deux conditions doivent être <span class="ins">vraies :</span> AND.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = &#x27;Bandrélé&#x27;, profondeur &lt; 20<span class="fb">Retour : Les conditions ne se séparent pas par une <span class="ins">virgule :</span> SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE lieu = Bandrélé AND profondeur &lt; 20<span class="fb">Retour : Sans apostrophes, Bandrélé est lu comme un nom de <span class="ins">colonne :</span> SQLite répond <span class="ins">« no</span> such column: <span class="ins">Bandrélé ».</span> Un texte s&#x27;écrit entre apostrophes.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>WHERE lieu = &#x27;Bandrélé&#x27; AND profondeur &lt; 20<span class="fb">Retour : <span class="ins">Oui :</span> AND garde les plongées qui remplissent les deux conditions à la fois.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [SQL] Trouver l&#x27;erreur dans une requête</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,8 +198,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Le nom Mamoudzou doit être écrit en majuscules<span class="fb">Retour : Les majuscules ne changent rien ici : MAMOUDZOU serait aussi lu comme un nom de colonne. Ce qui manque, ce sont les apostrophes.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Il manque des apostrophes autour de Mamoudzou<span class="fb">Retour : Oui : sans apostrophes, SQLite cherche une colonne nommée Mamoudzou et répond « no such column: Mamoudzou ». On écrit ville = &#x27;Mamoudzou&#x27;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le nom Mamoudzou doit être écrit en majuscules<span class="fb">Retour : Les majuscules ne changent rien <span class="ins">ici :</span> MAMOUDZOU serait aussi lu comme un nom de colonne. Ce qui manque, ce sont les apostrophes.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Il manque des apostrophes autour de Mamoudzou<span class="fb">Retour : <span class="ins">Oui :</span> sans apostrophes, SQLite cherche une colonne nommée Mamoudzou et répond <span class="ins">« no</span> such column: <span class="ins">Mamoudzou ».</span> On écrit <span class="ins">ville = &#x27;Mamoudzou&#x27;.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>On ne peut pas filtrer sur une ville<span class="fb">Retour : On peut filtrer sur n&#x27;importe quel attribut. Le problème est l&#x27;écriture de la valeur.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Il manque un point-virgule après SELECT nom<span class="fb">Retour : Le point-virgule ne se met qu&#x27;à la fin de la requête complète, et il y est déjà.</span></li>
 </ol>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PLONGEE LIMIT 3;<span class="fb">Retour : Oui : LIMIT, à la fin de la requête, garde les 3 premières lignes. Avec ORDER BY avant, on choisit lesquelles.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PLONGEE LIMIT 3;<span class="fb">Retour : <span class="ins">Oui :</span> LIMIT, à la fin de la requête, garde les 3 premières lignes. Avec ORDER BY avant, on choisit lesquelles.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT TOP 3 * FROM PLONGEE;<span class="fb">Retour : TOP existe dans certains SGBD, mais pas dans SQLite, qui signale une erreur. SQLite (comme MySQL) utilise LIMIT.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLONGEE STOP 3;<span class="fb">Retour : STOP n&#x27;est pas un mot-clé SQL : SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLONGEE WHERE row &lt; 3;<span class="fb">Retour : row n&#x27;est pas une colonne de la table : SQLite répond « no such column: row ». Le nombre de lignes se limite avec LIMIT.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLONGEE STOP 3;<span class="fb">Retour : STOP n&#x27;est pas un mot-clé <span class="ins">SQL :</span> SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLONGEE WHERE row &lt; 3;<span class="fb">Retour : row n&#x27;est pas une colonne de la <span class="ins">table :</span> SQLite répond <span class="ins">« no</span> such column: <span class="ins">row ».</span> Le nombre de lignes se limite avec LIMIT.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Mises à jour] Supprimer une ligne encore référencée</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -221,8 +222,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Le village est supprimé, et toutes ses pirogues sont effacées avec lui<span class="fb">Retour : Cela n&#x27;arrive que si la clé étrangère est déclarée avec ON DELETE CASCADE. Sans cette option, la suppression est refusée.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le village est supprimé, et la clé étrangère des pirogues passe à 0<span class="fb">Retour : Le SGBD ne choisit jamais une valeur de remplacement tout seul. Sans option particulière, il refuse la suppression.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>La suppression est refusée, pour préserver l&#x27;intégrité référentielle<span class="fb">Retour : Oui : supprimer le village laisserait des pirogues qui pointent vers un village inexistant. SQLite répond « FOREIGN KEY constraint failed ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Rien de spécial : la contrainte est ignorée<span class="fb">Retour : Le contrôle est activé : la contrainte est vérifiée à chaque modification. C&#x27;est son rôle.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>La suppression est refusée, pour préserver l&#x27;intégrité référentielle<span class="fb">Retour : <span class="ins">Oui :</span> supprimer le village laisserait des pirogues qui pointent vers un village inexistant. SQLite répond <span class="ins">« FOREIGN</span> KEY constraint <span class="ins">failed ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Rien de spécial : la contrainte est ignorée<span class="fb">Retour : Le contrôle est <span class="ins">activé :</span> la contrainte est vérifiée à chaque modification. C&#x27;est son rôle.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [Mises à jour] Ajouter une ligne : INSERT</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>INSERT INTO NAVIRE (nom, tonnage) VALUES (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : Oui : INSERT INTO table (colonnes) VALUES (valeurs) ajoute une ligne. Le port, non donné, reste vide (NULL).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>ADD INTO NAVIRE VALUES (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : Le mot-clé de l&#x27;ajout est INSERT INTO, pas ADD : SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>UPDATE NAVIRE SET nom = &#x27;Mamoudzou Express&#x27;;<span class="fb">Retour : UPDATE modifie des lignes qui existent déjà : ici, il renommerait tous les navires ! Pour ajouter une ligne, on utilise INSERT.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>INSERT INTO NAVIRE (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : Il manque le mot-clé VALUES devant les valeurs : SQLite signale une erreur de syntaxe. On écrit INSERT INTO table (colonnes) VALUES (valeurs).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>INSERT INTO NAVIRE (nom, tonnage) VALUES (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : <span class="ins">Oui :</span> INSERT INTO table (colonnes) VALUES (valeurs) ajoute une ligne. Le port, non donné, reste vide (NULL).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>ADD INTO NAVIRE VALUES (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : Le mot-clé de l&#x27;ajout est INSERT INTO, pas <span class="ins">ADD :</span> SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>UPDATE NAVIRE SET nom = &#x27;Mamoudzou Express&#x27;;<span class="fb">Retour : UPDATE modifie des lignes qui existent <span class="ins">déjà :</span> ici, il renommerait tous les <span class="ins">navires !</span> Pour ajouter une ligne, on utilise INSERT.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>INSERT INTO NAVIRE (&#x27;Mamoudzou Express&#x27;, 400);<span class="fb">Retour : Il manque le mot-clé VALUES devant les <span class="ins">valeurs :</span> SQLite signale une erreur de syntaxe. On écrit INSERT INTO table (colonnes) VALUES (valeurs).</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [Mises à jour] Modifier une ligne : UPDATE</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,10 +242,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>UPDATE ECOLE WHERE id_e = 42 SET ville = &#x27;Mtsapéré&#x27;;<span class="fb">Retour : L&#x27;ordre est fixe : SET vient avant WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>UPDATE ECOLE SET ville = &#x27;Mtsapéré&#x27; WHERE id_e = 42;<span class="fb">Retour : Oui : UPDATE table SET colonne = valeur WHERE condition. Seule la ligne n° 42 est modifiée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>MODIFY ECOLE SET ville = &#x27;Mtsapéré&#x27; WHERE id_e = 42;<span class="fb">Retour : MODIFY n&#x27;est pas un mot-clé SQL : une modification de lignes s&#x27;écrit avec UPDATE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>UPDATE ECOLE SET ville = &#x27;Mtsapéré&#x27;;<span class="fb">Retour : Attention : sans WHERE, toutes les écoles de la table seraient placées à Mtsapéré. Le WHERE choisit les lignes à modifier.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>UPDATE ECOLE WHERE id_e = 42 SET ville = &#x27;Mtsapéré&#x27;;<span class="fb">Retour : L&#x27;ordre est <span class="ins">fixe :</span> SET vient avant WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>UPDATE ECOLE SET ville = &#x27;Mtsapéré&#x27; WHERE id_e = 42;<span class="fb">Retour : <span class="ins">Oui :</span> UPDATE table SET <span class="ins">colonne = valeur</span> WHERE condition. Seule la ligne n° 42 est modifiée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>MODIFY ECOLE SET ville = &#x27;Mtsapéré&#x27; WHERE id_e = 42;<span class="fb">Retour : MODIFY n&#x27;est pas un mot-clé <span class="ins">SQL :</span> une modification de lignes s&#x27;écrit avec UPDATE.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>UPDATE ECOLE SET ville = &#x27;Mtsapéré&#x27;;<span class="fb">Retour : <span class="ins">Attention :</span> sans WHERE, toutes les écoles de la table seraient placées à Mtsapéré. Le WHERE choisit les lignes à modifier.</span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [Mises à jour] Un UPDATE qui calcule</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -252,10 +253,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>UPDATE RESERVOIR SET volume = volume + 10;<span class="fb">Retour : Oui : pour chaque ligne, la nouvelle valeur est calculée à partir de l&#x27;ancienne. Sans WHERE, toutes les lignes sont concernées, comme demandé.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SET volume = volume + 10 FROM RESERVOIR;<span class="fb">Retour : Une requête de modification commence par UPDATE : ici, SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>UPDATE RESERVOIR volume + 10;<span class="fb">Retour : Il manque SET et le signe = : on doit dire quelle colonne reçoit quelle valeur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT volume + 10 FROM RESERVOIR;<span class="fb">Retour : SELECT affiche les volumes augmentés, mais n&#x27;enregistre rien : la table n&#x27;est pas modifiée.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>UPDATE RESERVOIR SET volume = volume + 10;<span class="fb">Retour : <span class="ins">Oui :</span> pour chaque ligne, la nouvelle valeur est calculée à partir de l&#x27;ancienne. Sans WHERE, toutes les lignes sont concernées, comme demandé.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SET volume = volume + 10 FROM RESERVOIR;<span class="fb">Retour : Une requête de modification commence par <span class="ins">UPDATE :</span> ici, SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>UPDATE RESERVOIR volume + 10;<span class="fb">Retour : Il manque SET et le <span class="ins">signe = :</span> on doit dire quelle colonne reçoit quelle valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT volume + 10 FROM RESERVOIR;<span class="fb">Retour : SELECT affiche les volumes augmentés, mais n&#x27;enregistre <span class="ins">rien :</span> la table n&#x27;est pas modifiée.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [Mises à jour] Supprimer une ligne : DELETE</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -263,9 +264,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>REMOVE FROM NAVIRE WHERE nom = &#x27;Vieux Port&#x27;;<span class="fb">Retour : REMOVE n&#x27;est pas un mot-clé SQL : la suppression de lignes s&#x27;écrit DELETE FROM.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>DELETE nom = &#x27;Vieux Port&#x27; FROM NAVIRE;<span class="fb">Retour : La condition se place après FROM, dans un WHERE : DELETE FROM table WHERE condition. Ici, SQLite signale une erreur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>DELETE FROM NAVIRE WHERE nom = &#x27;Vieux Port&#x27;;<span class="fb">Retour : Oui : DELETE FROM, suivi d&#x27;un WHERE, supprime seulement les lignes qui vérifient la condition.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>REMOVE FROM NAVIRE WHERE nom = &#x27;Vieux Port&#x27;;<span class="fb">Retour : REMOVE n&#x27;est pas un mot-clé <span class="ins">SQL :</span> la suppression de lignes s&#x27;écrit DELETE FROM.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>DELETE nom = &#x27;Vieux Port&#x27; FROM NAVIRE;<span class="fb">Retour : La condition se place après FROM, dans un <span class="ins">WHERE :</span> DELETE FROM table WHERE condition. Ici, SQLite signale une erreur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>DELETE FROM NAVIRE WHERE nom = &#x27;Vieux Port&#x27;;<span class="fb">Retour : <span class="ins">Oui :</span> DELETE FROM, suivi d&#x27;un WHERE, supprime seulement les lignes qui vérifient la condition.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>DROP FROM NAVIRE WHERE nom = &#x27;Vieux Port&#x27;;<span class="fb">Retour : DROP supprime une table entière (DROP TABLE), pas une ligne. Il ne s&#x27;écrit pas avec FROM et WHERE.</span></li>
 </ol>
 </section><section class="q" id="q20"><h2>20. [Mises à jour] Supprimer une table entière</h2>
@@ -274,10 +275,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>DELETE TABLE NAVIRE;<span class="fb">Retour : SQLite signale une erreur de syntaxe : DELETE s&#x27;écrit DELETE FROM et supprime des lignes, jamais la table elle-même.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>DELETE TABLE NAVIRE;<span class="fb">Retour : SQLite signale une erreur de <span class="ins">syntaxe :</span> DELETE s&#x27;écrit DELETE FROM et supprime des lignes, jamais la table elle-même.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>REMOVE TABLE NAVIRE;<span class="fb">Retour : REMOVE n&#x27;est pas un mot-clé SQL. La suppression d&#x27;une table s&#x27;écrit DROP TABLE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>DELETE * FROM NAVIRE;<span class="fb">Retour : L&#x27;étoile n&#x27;a pas sa place dans un DELETE : SQLite signale une erreur. DELETE FROM NAVIRE; viderait la table, mais la garderait.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>DROP TABLE NAVIRE;<span class="fb">Retour : Oui : DROP TABLE détruit la table, sa structure et son contenu. Après, toute requête sur NAVIRE échoue : « no such table ».</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>DELETE * FROM NAVIRE;<span class="fb">Retour : L&#x27;étoile n&#x27;a pas sa place dans un <span class="ins">DELETE :</span> SQLite signale une erreur. DELETE FROM NAVIRE; viderait la table, mais la garderait.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>DROP TABLE NAVIRE;<span class="fb">Retour : <span class="ins">Oui :</span> DROP TABLE détruit la table, sa structure et son contenu. Après, toute requête sur NAVIRE <span class="ins">échoue :</span> <span class="ins">« no</span> such <span class="ins">table ».</span></span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -285,7 +286,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -346,6 +347,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -366,7 +375,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

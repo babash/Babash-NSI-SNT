@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>26<span class="fb">Retour : Oui. 10 &gt; 5 : a devient 5. 5 &lt; 1 est faux : b devient 20. Puis a = a + 1 : a vaut 6. Le print affiche 6 + 20 = 26.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>101<span class="fb">Retour : 101 ne correspond à aucun chemin du programme. Quand on teste a &lt; b, a vaut 5 et b vaut 1 : 5 &lt; 1 est faux, c&#x27;est le else intérieur qui donne b = 20.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>25<span class="fb">Retour : Tu as oublié a = a + 1. Cette ligne est indentée au niveau du premier if : elle s&#x27;exécute après le if … else intérieur. a vaut 6.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : b change bien : le if intérieur est faux, donc son else s&#x27;exécute et b reçoit 20. Puis 6 + 20 = 26.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>26<span class="fb">Retour : Oui. <span class="ins">10 &gt; 5 :</span> a devient 5. <span class="ins">5 &lt; 1</span> est <span class="ins">faux :</span> b devient 20. Puis <span class="ins">a = a + 1 :</span> a vaut 6. Le print affiche <span class="ins">6 + 20 = 26.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>101<span class="fb">Retour : 101 ne correspond à aucun chemin du programme. Quand on teste <span class="ins">a &lt; b,</span> a vaut 5 et b vaut <span class="ins">1 :</span> <span class="ins">5 &lt; 1</span> est faux, c&#x27;est le else intérieur qui donne <span class="ins">b = 20.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>25<span class="fb">Retour : Tu as oublié <span class="ins">a = a + 1.</span> Cette ligne est indentée au niveau du premier <span class="ins">if :</span> elle s&#x27;exécute après le if … else intérieur. a vaut 6.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : b change <span class="ins">bien :</span> le if intérieur est faux, donc son else s&#x27;exécute et b reçoit 20. Puis <span class="ins">6 + 20 = 26.</span></span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Conditions] Le test in sur un texte</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Après x = 1, le bloc intérieur s&#x27;exécute encore : c == &quot;rouge&quot; est vrai, et x = x * 2 change x.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>101<span class="fb">Retour : Le else intérieur n&#x27;est pas atteint : le elif c == &quot;rouge&quot; est vrai, la suite est ignorée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>5<span class="fb">Retour : &quot;r&quot; in c ne demande pas si c vaut &quot;r&quot; : il demande si la lettre r apparaît dans le texte. Elle y est : on n&#x27;entre pas dans le else.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>2<span class="fb">Retour : Oui. &quot;r&quot; est dans &quot;rouge&quot; : x devient 1. Puis c == &quot;vert&quot; est faux, c == &quot;rouge&quot; est vrai : x = 1 × 2 = 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Après <span class="ins">x = 1,</span> le bloc intérieur s&#x27;exécute <span class="ins">encore :</span> <span class="ins">c == &quot;rouge&quot;</span> est vrai, et <span class="ins">x = x * 2</span> change x.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>101<span class="fb">Retour : Le else intérieur n&#x27;est pas <span class="ins">atteint :</span> le elif <span class="ins">c == &quot;rouge&quot;</span> est vrai, la suite est ignorée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>5<span class="fb">Retour : &quot;r&quot; in c ne demande pas si c vaut <span class="ins">&quot;r&quot; :</span> il demande si la lettre r apparaît dans le texte. Elle y <span class="ins">est :</span> on n&#x27;entre pas dans le else.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>2<span class="fb">Retour : Oui. &quot;r&quot; est dans <span class="ins">&quot;rouge&quot; :</span> x devient 1. Puis <span class="ins">c == &quot;vert&quot;</span> est faux, <span class="ins">c == &quot;rouge&quot;</span> est <span class="ins">vrai :</span> <span class="ins">x = 1 × 2 = 2.</span></span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Conditions] Un print dans le bloc, un autre après</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -87,10 +88,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>15 / 30<span class="fb">Retour : s vaut 15, et 15 &gt; 15 est faux : c&#x27;est le else intérieur qui s&#x27;exécute. Il affiche s - 10, soit 5.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>30<span class="fb">Retour : Le bloc intérieur affiche déjà une ligne avant le dernier print : 5, puis 30.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>5 / 30<span class="fb">Retour : Oui. s devient 15 ; 15 &gt; 15 est faux : le else affiche 15 - 10 = 5. Puis s = s * 2 (hors du bloc) : 30 s&#x27;affiche.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>5 / 10<span class="fb">Retour : print(s - 10) affiche un calcul mais ne change pas s : s vaut toujours 15. Puis s * 2 donne 30.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>15 / 30<span class="fb">Retour : s vaut 15, et <span class="ins">15 &gt; 15</span> est <span class="ins">faux :</span> c&#x27;est le else intérieur qui s&#x27;exécute. Il affiche <span class="ins">s - 10,</span> soit 5.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>30<span class="fb">Retour : Le bloc intérieur affiche déjà une ligne avant le dernier <span class="ins">print :</span> 5, puis 30.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>5 / 30<span class="fb">Retour : Oui. s devient <span class="ins">15 ;</span> <span class="ins">15 &gt; 15</span> est <span class="ins">faux :</span> le else affiche <span class="ins">15 - 10 = 5.</span> Puis <span class="ins">s = s * 2</span> (hors du <span class="ins">bloc) :</span> 30 s&#x27;affiche.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>5 / 10<span class="fb">Retour : <span class="ins">print(s - 10)</span> affiche un calcul mais ne change pas <span class="ins">s :</span> s vaut toujours 15. Puis <span class="ins">s * 2</span> donne 30.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Conditions] Un if … else dans un elif</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Jour / Fin<span class="fb">Retour : 14 &gt; 15 est faux : le if intérieur est sauté et son else affiche Milieu.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Soir<span class="fb">Retour : Le else extérieur n&#x27;est pas atteint : le elif (14 &lt; 18) est vrai.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Milieu<span class="fb">Retour : Dans le bloc du elif, print(&quot;Jour&quot;) vient avant le if intérieur : il s&#x27;affiche d&#x27;abord.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Jour / Milieu<span class="fb">Retour : Oui. 14 &lt; 10 est faux, 14 &lt; 18 est vrai : Jour s&#x27;affiche. Puis 14 &gt; 15 est faux : le else intérieur affiche Milieu.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Jour / Fin<span class="fb">Retour : <span class="ins">14 &gt; 15</span> est <span class="ins">faux :</span> le if intérieur est sauté et son else affiche Milieu.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Soir<span class="fb">Retour : Le else extérieur n&#x27;est pas <span class="ins">atteint :</span> le elif <span class="ins">(14 &lt; 18)</span> est vrai.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Milieu<span class="fb">Retour : Dans le bloc du elif, print(&quot;Jour&quot;) vient avant le if <span class="ins">intérieur :</span> il s&#x27;affiche d&#x27;abord.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Jour / Milieu<span class="fb">Retour : Oui. <span class="ins">14 &lt; 10</span> est faux, <span class="ins">14 &lt; 18</span> est <span class="ins">vrai :</span> Jour s&#x27;affiche. Puis <span class="ins">14 &gt; 15</span> est <span class="ins">faux :</span> le else intérieur affiche Milieu.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Conditions] Des conditions avec and et or</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : 15 % 2 vaut 1 et 5 &gt; 10 est faux : faux or faux donne faux. Le premier bloc est sauté.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>9<span class="fb">Retour : Le else n&#x27;est pas atteint : 15 &gt; 10 et 5 &lt; 10 sont vrais tous les deux, donc le elif s&#x27;exécute.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2<span class="fb">Retour : Le programme affiche a * b, le produit, pas a seul. a et b valent 2 : 2 × 2 = 4.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>4<span class="fb">Retour : Oui. Le if est faux (faux or faux). Le elif est vrai : 15 &gt; 10 et 5 &lt; 10. a et b valent 2 : 2 × 2 = 4.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : <span class="ins">15 % 2</span> vaut 1 et <span class="ins">5 &gt; 10</span> est <span class="ins">faux :</span> faux or faux donne faux. Le premier bloc est sauté.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>9<span class="fb">Retour : Le else n&#x27;est pas <span class="ins">atteint :</span> <span class="ins">15 &gt; 10</span> et <span class="ins">5 &lt; 10</span> sont vrais tous les deux, donc le elif s&#x27;exécute.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2<span class="fb">Retour : Le programme affiche <span class="ins">a * b,</span> le produit, pas a seul. a et b valent <span class="ins">2 :</span> <span class="ins">2 × 2 = 4.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>4<span class="fb">Retour : Oui. Le if est faux (faux or faux). Le elif est <span class="ins">vrai :</span> <span class="ins">15 &gt; 10</span> et <span class="ins">5 &lt; 10.</span> a et b valent <span class="ins">2 :</span> <span class="ins">2 × 2 = 4.</span></span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Conditions] Construire un texte morceau par morceau</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>BDE<span class="fb">Retour : 10 &gt; 5 est vrai : c&#x27;est &quot;C&quot; qui est ajouté, pas &quot;D&quot;.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>BCE<span class="fb">Retour : Oui. 10 &gt; 20 est faux : resultat vaut &quot;B&quot;. 10 &gt; 5 est vrai : &quot;BC&quot;. La ligne suivante, hors des blocs, ajoute &quot;E&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>A<span class="fb">Retour : 10 &gt; 20 est faux : on passe dans le else, où resultat reçoit &quot;B&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>BC<span class="fb">Retour : resultat = resultat + &quot;E&quot; n&#x27;est pas indentée : elle s&#x27;exécute après les blocs, dans tous les cas.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>BDE<span class="fb">Retour : <span class="ins">10 &gt; 5</span> est <span class="ins">vrai :</span> c&#x27;est &quot;C&quot; qui est ajouté, pas &quot;D&quot;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>BCE<span class="fb">Retour : Oui. <span class="ins">10 &gt; 20</span> est <span class="ins">faux :</span> resultat vaut &quot;B&quot;. <span class="ins">10 &gt; 5</span> est <span class="ins">vrai :</span> &quot;BC&quot;. La ligne suivante, hors des blocs, ajoute &quot;E&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>A<span class="fb">Retour : <span class="ins">10 &gt; 20</span> est <span class="ins">faux :</span> on passe dans le else, où resultat reçoit &quot;B&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>BC<span class="fb">Retour : resultat <span class="ins">= resultat + &quot;E&quot;</span> n&#x27;est pas <span class="ins">indentée :</span> elle s&#x27;exécute après les blocs, dans tous les cas.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Conditions] Un test de divisibilité dans un if</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>3<span class="fb">Retour : Oui. 15 &lt; 20 : res vaut 1. 15 % 3 vaut 0 (15 = 3 × 5) : res = 1 + 2 = 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : Le elif n&#x27;est pas testé : le premier if (15 &lt; 20) est vrai.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : 15 est divisible par 3 : 15 % 3 vaut 0, la condition est vraie. C&#x27;est + 2, pas + 5.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Après res = 1, le if intérieur s&#x27;exécute aussi : 15 % 3 == 0 est vrai, et res devient 3.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>3<span class="fb">Retour : Oui. <span class="ins">15 &lt; 20 :</span> res vaut 1. <span class="ins">15 % 3</span> vaut 0 <span class="ins">(15 = 3 × 5) :</span> <span class="ins">res = 1 + 2 = 3.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : Le elif n&#x27;est pas <span class="ins">testé :</span> le premier if <span class="ins">(15 &lt; 20)</span> est vrai.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : 15 est divisible par <span class="ins">3 :</span> <span class="ins">15 % 3</span> vaut 0, la condition est vraie. <span class="ins">C&#x27;est + 2,</span> <span class="ins">pas + 5.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Après <span class="ins">res = 1,</span> le if intérieur s&#x27;exécute <span class="ins">aussi :</span> <span class="ins">15 % 3 == 0</span> est vrai, et res devient 3.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Conditions] Une condition est une valeur</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>False<span class="fb">Retour : Les deux comparaisons sont vraies pour heure = 7 : avec and, le résultat est True.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une erreur : il manque if<span class="fb">Retour : Une comparaison peut s&#x27;écrire sans if : elle donne True ou False, qu&#x27;on range dans une variable.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : bouchon ne reçoit pas heure : il reçoit le résultat de la condition, True ou False.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>True<span class="fb">Retour : Oui. 7 &gt;= 6 est vrai, 7 &lt;= 9 est vrai : vrai and vrai donne True. Une comparaison donne une valeur, rangée ici dans bouchon.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>False<span class="fb">Retour : Les deux comparaisons sont vraies pour <span class="ins">heure = 7 :</span> avec and, le résultat est True.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une erreur : il manque if<span class="fb">Retour : Une comparaison peut s&#x27;écrire sans <span class="ins">if :</span> elle donne True ou False, qu&#x27;on range dans une variable.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>7<span class="fb">Retour : bouchon ne reçoit pas <span class="ins">heure :</span> il reçoit le résultat de la condition, True ou False.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>True<span class="fb">Retour : Oui. <span class="ins">7 &gt;= 6</span> est vrai, <span class="ins">7 &lt;= 9</span> est <span class="ins">vrai :</span> vrai and vrai donne True. Une comparaison donne une valeur, rangée ici dans bouchon.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Conditions] L&#x27;ordre des tests</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>grosse<span class="fb">Retour : C&#x27;est ce qu&#x27;on voudrait, mais Python teste dans l&#x27;ordre : 450 &gt; 200 est vrai d&#x27;abord, il affiche moyenne et s&#x27;arrête.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>moyenne<span class="fb">Retour : Oui, et c&#x27;est une erreur du programme : 450 &gt; 200 est vrai, le elif n&#x27;est jamais testé. Il faut tester poids &gt; 400 en premier.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>moyenne / grosse<span class="fb">Retour : Une seule branche s&#x27;exécute : la première vraie. Python ne teste pas le elif après le if vrai.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>petite<span class="fb">Retour : Le else ne s&#x27;exécute que si toutes les conditions sont fausses. Ici, 450 &gt; 200 est vrai.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>grosse<span class="fb">Retour : C&#x27;est ce qu&#x27;on voudrait, mais Python teste dans <span class="ins">l&#x27;ordre :</span> <span class="ins">450 &gt; 200</span> est vrai d&#x27;abord, il affiche moyenne et s&#x27;arrête.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>moyenne<span class="fb">Retour : Oui, et c&#x27;est une erreur du <span class="ins">programme :</span> <span class="ins">450 &gt; 200</span> est vrai, le elif n&#x27;est jamais testé. Il faut tester <span class="ins">poids &gt; 400</span> en premier.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>moyenne / grosse<span class="fb">Retour : Une seule branche <span class="ins">s&#x27;exécute :</span> la première vraie. Python ne teste pas le elif après le if vrai.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>petite<span class="fb">Retour : Le else ne s&#x27;exécute que si toutes les conditions sont fausses. Ici, <span class="ins">450 &gt; 200</span> est vrai.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Conditions] Un if sans else</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,9 +165,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Fin<span class="fb">Retour : Oui. &quot;basse&quot; == &quot;haute&quot; est faux : le bloc est sauté. print(&quot;Fin&quot;) n&#x27;est pas indenté : il s&#x27;exécute toujours.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Rien ne s&#x27;affiche<span class="fb">Retour : Une condition fausse n&#x27;arrête pas le programme : Python saute le bloc et continue à la ligne suivante.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Départ en pirogue / Fin<span class="fb">Retour : La condition est fausse : maree vaut &quot;basse&quot;. Le print indenté sous le if est sauté.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Fin<span class="fb">Retour : Oui. <span class="ins">&quot;basse&quot; == &quot;haute&quot;</span> est <span class="ins">faux :</span> le bloc est sauté. print(&quot;Fin&quot;) n&#x27;est pas <span class="ins">indenté :</span> il s&#x27;exécute toujours.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Rien ne s&#x27;affiche<span class="fb">Retour : Une condition fausse n&#x27;arrête pas le <span class="ins">programme :</span> Python saute le bloc et continue à la ligne suivante.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Départ en pirogue / Fin<span class="fb">Retour : La condition est <span class="ins">fausse :</span> maree vaut &quot;basse&quot;. Le print indenté sous le if est sauté.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Une erreur : il manque else<span class="fb">Retour : Le else n&#x27;est pas obligatoire. Sans else, si la condition est fausse, Python ne fait rien de plus et continue.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Conditions] or au lieu de and</h2>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>tarif de nuit<span class="fb">Retour : C&#x27;est le bon tarif, mais pas ce qu&#x27;affiche ce programme : avec or, 22 &gt;= 6 suffit à rendre la condition vraie.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>tarif de jour / tarif de nuit<span class="fb">Retour : Une seule branche s&#x27;exécute. Ici, la condition est vraie : c&#x27;est le if.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>tarif de jour<span class="fb">Retour : Oui, et c&#x27;est une erreur : avec or, 22 &gt;= 6 suffit, la condition est toujours vraie. Il faut and : heure &gt;= 6 and heure &lt; 20.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Rien ne s&#x27;affiche<span class="fb">Retour : Chaque branche a un print : le programme affiche forcément un tarif.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>tarif de nuit<span class="fb">Retour : C&#x27;est le bon tarif, mais pas ce qu&#x27;affiche ce <span class="ins">programme :</span> avec or, <span class="ins">22 &gt;= 6</span> suffit à rendre la condition vraie.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>tarif de jour / tarif de nuit<span class="fb">Retour : Une seule branche s&#x27;exécute. Ici, la condition est <span class="ins">vraie :</span> c&#x27;est le if.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>tarif de jour<span class="fb">Retour : Oui, et c&#x27;est une <span class="ins">erreur :</span> avec or, <span class="ins">22 &gt;= 6</span> suffit, la condition est toujours vraie. Il faut <span class="ins">and :</span> <span class="ins">heure &gt;= 6</span> and <span class="ins">heure &lt; 20.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Rien ne s&#x27;affiche<span class="fb">Retour : Chaque branche a un <span class="ins">print :</span> le programme affiche forcément un tarif.</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [Conditions] Majuscules et minuscules</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>On attend<span class="fb">Retour : Oui. &quot;Oui&quot; == &quot;oui&quot; est faux : Python distingue les majuscules. Le else affiche On attend.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>On y va<span class="fb">Retour : Pour Python, &quot;Oui&quot; et &quot;oui&quot; sont deux textes différents : le O majuscule n&#x27;est pas le o minuscule. Le test est faux.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une erreur<span class="fb">Retour : Le programme est bien écrit. Comparer deux textes avec == est permis ; le résultat est simplement faux ici.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Oui<span class="fb">Retour : Le programme n&#x27;affiche pas reponse : il affiche On y va ou On attend.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>On attend<span class="fb">Retour : Oui. <span class="ins">&quot;Oui&quot; == &quot;oui&quot;</span> est <span class="ins">faux :</span> Python distingue les majuscules. Le else affiche On attend.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>On y va<span class="fb">Retour : Pour Python, &quot;Oui&quot; et &quot;oui&quot; sont deux textes <span class="ins">différents :</span> le O majuscule n&#x27;est pas le o minuscule. Le test est faux.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une erreur<span class="fb">Retour : Le programme est bien écrit. Comparer deux textes <span class="ins">avec == est</span> <span class="ins">permis ;</span> le résultat est simplement faux ici.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Oui<span class="fb">Retour : Le programme n&#x27;affiche pas <span class="ins">reponse :</span> il affiche On y va ou On attend.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [Erreurs] Corriger la condition d&#x27;un if</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,10 +198,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Mettre la condition entre parenthèses<span class="fb">Retour : Les parenthèses ne changent rien : Python affiche la même erreur. Le problème est le signe =, qui n&#x27;est pas une comparaison.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Retirer les guillemets autour de haute<span class="fb">Retour : Sans guillemets, haute serait un nom de variable inconnu. Les guillemets sont justes : &quot;haute&quot; est un texte.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire == au lieu de = dans la condition<span class="fb">Retour : Oui. = range une valeur dans une variable (affectation) ; == compare deux valeurs. Le message le propose : « Maybe you meant &#x27;==&#x27; » (« voulais-tu dire == ? »).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Ajouter un else à la fin<span class="fb">Retour : Le else n&#x27;est pas obligatoire. Le message « invalid syntax » (« syntaxe invalide ») vise le signe = de la ligne 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Mettre la condition entre parenthèses<span class="fb">Retour : Les parenthèses ne changent <span class="ins">rien :</span> Python affiche la même erreur. Le problème est le signe =, qui n&#x27;est pas une comparaison.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Retirer les guillemets autour de haute<span class="fb">Retour : Sans guillemets, haute serait un nom de variable inconnu. Les guillemets sont <span class="ins">justes :</span> &quot;haute&quot; est un texte.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire == au lieu de = dans la condition<span class="fb">Retour : <span class="ins">Oui. = range</span> une valeur dans une variable <span class="ins">(affectation) ;</span> <span class="ins">== compare</span> deux valeurs. Le message le <span class="ins">propose :</span> <span class="ins">« Maybe</span> you meant <span class="ins">&#x27;==&#x27; »</span> <span class="ins">(« voulais-tu</span> <span class="ins">dire == ? »).</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Ajouter un else à la fin<span class="fb">Retour : Le else n&#x27;est pas obligatoire. Le message <span class="ins">« invalid</span> <span class="ins">syntax »</span> <span class="ins">(« syntaxe</span> <span class="ins">invalide »)</span> vise le <span class="ins">signe = de</span> la ligne 2.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [Erreurs] Les deux-points oubliés</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Écrire =&gt; au lieu de &gt;=<span class="fb">Retour : =&gt; n&#x27;existe pas en Python : « supérieur ou égal » s&#x27;écrit bien &gt;=. Le message parle d&#x27;autre chose.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Ajouter : à la fin de la ligne if<span class="fb">Retour : Oui. « expected &#x27;:&#x27; » veut dire « deux-points attendus ». Une ligne if se termine toujours par deux-points, avant le bloc indenté.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Ajouter un else après le print<span class="fb">Retour : Le else n&#x27;est pas obligatoire, et il lui faudrait aussi ses deux-points. Lis le message : il manque « : ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Retirer l&#x27;indentation du print<span class="fb">Retour : Le print sortirait du bloc du if, et Python afficherait la même erreur, « expected &#x27;:&#x27; » : les deux-points manquent toujours.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire =&gt; au lieu de &gt;=<span class="fb">Retour : =&gt; n&#x27;existe pas en <span class="ins">Python :</span> <span class="ins">« supérieur</span> ou <span class="ins">égal »</span> s&#x27;écrit bien &gt;=. Le message parle d&#x27;autre chose.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Ajouter : à la fin de la ligne if<span class="fb">Retour : Oui. <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; »</span> veut dire <span class="ins">« deux-points</span> <span class="ins">attendus ».</span> Une ligne if se termine toujours par deux-points, avant le bloc indenté.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Ajouter un else après le print<span class="fb">Retour : Le else n&#x27;est pas obligatoire, et il lui faudrait aussi ses deux-points. Lis le <span class="ins">message :</span> il manque <span class="ins">« : ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Retirer l&#x27;indentation du print<span class="fb">Retour : Le print sortirait du bloc du if, et Python afficherait la même erreur, <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; » :</span> les deux-points manquent toujours.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Erreurs] Le bloc non indenté</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -219,10 +220,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Retirer les deux-points de la ligne 2<span class="fb">Retour : Les deux-points sont obligatoires après un if : sans eux, Python signalerait « expected &#x27;:&#x27; ».</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Décaler le print de 4 espaces vers la droite<span class="fb">Retour : Oui. Le message dit « bloc indenté attendu après le if de la ligne 2 ». Le bloc d&#x27;un if se décale de 4 espaces.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Ajouter ; à la fin de la ligne 2<span class="fb">Retour : Python n&#x27;utilise pas de point-virgule pour finir une ligne if : il afficherait une autre erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire Print avec une majuscule<span class="fb">Retour : Python distingue les majuscules : Print n&#x27;existe pas. La fonction s&#x27;écrit print ; le problème est l&#x27;indentation.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Retirer les deux-points de la ligne 2<span class="fb">Retour : Les deux-points sont obligatoires après un <span class="ins">if :</span> sans eux, Python signalerait <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; ».</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Décaler le print de 4 espaces vers la droite<span class="fb">Retour : Oui. Le message dit <span class="ins">« bloc</span> indenté attendu après le if de la ligne <span class="ins">2 ».</span> Le bloc d&#x27;un if se décale de 4 espaces.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Ajouter ; à la fin de la ligne 2<span class="fb">Retour : Python n&#x27;utilise pas de point-virgule pour finir une ligne <span class="ins">if :</span> il afficherait une autre erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire Print avec une majuscule<span class="fb">Retour : Python distingue les <span class="ins">majuscules :</span> Print n&#x27;existe pas. La fonction s&#x27;écrit <span class="ins">print ;</span> le problème est l&#x27;indentation.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [Erreurs] Un else avec une condition</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Écrire else if x &lt; 0:<span class="fb">Retour : else if existe dans d&#x27;autres langages, pas en Python : Python affiche la même erreur. Il attend « : » juste après else.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Retirer les deux-points après x &lt; 0<span class="fb">Retour : Python affiche la même erreur, « expected &#x27;:&#x27; » : il attend « : » juste après else. Le problème n&#x27;est pas la fin de la ligne : un else ne porte pas de condition.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire elif x &lt; 0:<span class="fb">Retour : Oui. Un else ne porte jamais de condition : Python attend « : » juste après else. Pour une deuxième condition, on écrit elif.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire else (x &lt; 0):<span class="fb">Retour : Les parenthèses ne changent rien : un else n&#x27;a pas de condition. Il faut un elif.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire else if x &lt; 0:<span class="fb">Retour : else if existe dans d&#x27;autres langages, pas en <span class="ins">Python :</span> Python affiche la même erreur. Il attend <span class="ins">« : »</span> juste après else.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Retirer les deux-points après x &lt; 0<span class="fb">Retour : Python affiche la même erreur, <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; » :</span> il attend <span class="ins">« : »</span> juste après else. Le problème n&#x27;est pas la fin de la <span class="ins">ligne :</span> un else ne porte pas de condition.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire elif x &lt; 0:<span class="fb">Retour : Oui. Un else ne porte jamais de <span class="ins">condition :</span> Python attend <span class="ins">« : »</span> juste après else. Pour une deuxième condition, on écrit elif.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire else (x &lt; 0):<span class="fb">Retour : Les parenthèses ne changent <span class="ins">rien :</span> un else n&#x27;a pas de condition. Il faut un elif.</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [Erreurs] Comparer un texte et un nombre</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,10 +242,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire if int(age) &gt;= 18:<span class="fb">Retour : Oui. Le message dit « &gt;= impossible entre un str (texte) et un int (entier) ». int(age) transforme &quot;16&quot; en 16 : la comparaison marche.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire elif au lieu de else<span class="fb">Retour : Le else est bien écrit. Le message parle de types : &gt;= ne compare pas un texte (str) et un nombre entier (int).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire &quot;18&quot; entre guillemets<span class="fb">Retour : Le programme ne s&#x27;arrêterait plus, mais il comparerait deux textes, lettre par lettre : &quot;9&quot; &gt;= &quot;18&quot; serait vrai ! Il faut comparer des nombres.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire =&gt; au lieu de &gt;=<span class="fb">Retour : =&gt; n&#x27;existe pas en Python. Le message vise les types : &quot;16&quot; est un texte, 18 est un nombre.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire if int(age) &gt;= 18:<span class="fb">Retour : Oui. Le message dit <span class="ins">« &gt;= impossible</span> entre un str (texte) et un int <span class="ins">(entier) ».</span> int(age) transforme &quot;16&quot; en <span class="ins">16 :</span> la comparaison marche.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire elif au lieu de else<span class="fb">Retour : Le else est bien écrit. Le message parle de <span class="ins">types : &gt;= ne</span> compare pas un texte (str) et un nombre entier (int).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire &quot;18&quot; entre guillemets<span class="fb">Retour : Le programme ne s&#x27;arrêterait plus, mais il comparerait deux textes, lettre par <span class="ins">lettre :</span> <span class="ins">&quot;9&quot; &gt;= &quot;18&quot;</span> serait <span class="ins">vrai !</span> Il faut comparer des nombres.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire =&gt; au lieu de &gt;=<span class="fb">Retour : =&gt; n&#x27;existe pas en Python. Le message vise les <span class="ins">types :</span> &quot;16&quot; est un texte, 18 est un nombre.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -252,7 +253,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -313,6 +314,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -333,7 +342,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

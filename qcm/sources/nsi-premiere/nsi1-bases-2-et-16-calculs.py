@@ -8,6 +8,9 @@ T388 (21/12, Critique T385, I1) : un retour faux est aussi refusé s'il contient
 (FORMES_JUSTES, sans tenir compte des majuscules ni du reste de l'option : « ce sont les puissances de 16 »), un segment
 du retour juste, avec ou sans « = » (« on écrit 0 et on retient 1 »), ou une égalité du retour juste réduite à ses deux
 membres (« F + 1 = 10 », sans « en base 16 »).
+T468 (28/12, Gardien T395) : un retour faux est aussi refusé d'après la VALEUR de ce qu'il écrit : un calcul qui donne la
+bonne réponse ou une étape du calcul juste (« 16 × 16 », « 16² », « 256 × 11 », « 2816 + 160 + 12 », « 16 fois 16 »), ou
+un nombre seul qui vaut la bonne réponse ou une étape, en chiffres (« 160 » pour A0) ou en lettres.
 
 Pour chacune des 12 questions gardées, recalcule par exécution :
 - la bonne réponse, et la valeur de chaque option fausse quand elle vient d'une erreur programmée ;
@@ -210,6 +213,124 @@ def normal(t):
     return re.sub(r'\s+', ' ', t).strip().lower()
 
 
+# T468 (Gardien T395) : les calculs d'un retour, lus par leur valeur. Le contrôle de T388 comparait des égalités
+# entières : un membre seul (« Calcule 16 × 16 ») passait. Ici, chaque calcul écrit dans un retour faux est évalué.
+EXPOSANTS = {chr(0x2070): 0, chr(0xB9): 1, chr(0xB2): 2, chr(0xB3): 3, **{chr(0x2070 + n): n for n in range(4, 10)}}
+SUP = ''.join(EXPOSANTS)
+ATOME = r'(?:(?<![\w,])(?:[0-9]{1,3}(?: [0-9]{3})+|[0-9]+|[A-F])(?![0-9A-Za-zÀ-ÿ_]))(?:[' + SUP + r']+)?'
+CALCUL = re.compile(ATOME + r'(?: ?[×+−] ?' + ATOME + r')*')
+# la valeur décimale de la bonne réponse, quand elle est un nombre
+VALEURS_JUSTES = {'q12': [h('9F') + 1], 'q14': [16 * 16], 'q07': [h('BAC')], 'q13': [h('F16')]}
+# un calcul que le retour pose en question, sans son résultat : la phrase entière, mot pour mot
+CALCULS_POSES = {('q12', 'AF'): ['que donne F + 1 en base 16 ?']}
+
+
+def signes(t):
+    """Les écritures d'un même calcul ramenées à une seule : « 16*16 », « 16 x 16 », « 16 fois 16 », « 16^2 »."""
+    t = re.sub('[' + chr(0xA0) + chr(0x202F) + ']', ' ', t)
+    t = re.sub(r' ?(?:\*\*|\^) ?([0-9])(?![0-9])', lambda m: next(k for k, v in EXPOSANTS.items() if v == int(m.group(1))), t)
+    t = re.sub(r' au carré\b', chr(0xB2), t)
+    t = re.sub(r'(?<=[\w' + SUP + r']) ?(?:[*·x]|\bfois\b|\bmultipliée?s? par\b) ?(?=[0-9A-F])', ' × ', t)
+    t = re.sub(r'(?<=[\w' + SUP + r']) plus (?=[0-9A-F])', ' + ', t)
+    return re.sub(r'(?<=[0-9A-F' + SUP + r']) ?- ?(?=[0-9A-F])', ' − ', t)
+
+
+def valeur_atome(a):
+    base = a.rstrip(SUP)
+    n = int(base, 16) if base in 'ABCDEF' else int(base.replace(' ', ''))
+    exposant = ''.join(str(EXPOSANTS[c]) for c in a[len(base):])
+    return n ** int(exposant) if exposant and int(exposant) < 100 else n
+
+
+def valeurs_des_calculs(texte):
+    """[(calcul, valeur)] : chaque calcul d'un texte, et chacun de ses morceaux (une puissance, des facteurs voisins,
+    des termes voisins) ; puis {nombres seuls}, ceux qui ne sont pas dans un calcul."""
+    calculs, seuls = [], set()
+    for m in CALCUL.finditer(signes(texte)):
+        brut = m.group()
+        if not re.search('[×+−' + SUP + ']', brut):
+            if brut not in 'ABCDEF':
+                seuls.add(valeur_atome(brut))
+            continue
+        termes = []
+        for signe, terme in re.findall(r'(^|[+−])([^+−]+)', brut):
+            facteurs = [f.strip() for f in terme.split('×')]
+            vals = [valeur_atome(f) for f in facteurs]
+            calculs += [(f, v) for f, v in zip(facteurs, vals) if f[-1] in SUP]
+            for i in range(len(vals)):
+                for j in range(i + 2, len(vals) + 1):
+                    p = 1
+                    for v in vals[i:j]:
+                        p *= v
+                    calculs.append((' × '.join(facteurs[i:j]), p))
+            p = 1
+            for v in vals:
+                p *= v
+            termes.append((signe, terme.strip(), p))
+        for i in range(len(termes)):
+            for j in range(i + 2, len(termes) + 1):
+                calculs.append((' '.join((s + ' ' if k else '') + t for k, (s, t, _) in enumerate(termes[i:j])),
+                                termes[i][2] + sum(-v if s == '−' else v for s, _, v in termes[i + 1:j])))
+    return calculs, seuls
+
+
+def en_lettres(n):
+    """Un entier de 0 à 9999 en lettres, sans trait d'union, sans « et », sans « s » (voir lettres_normales)."""
+    u = ('zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize '
+         'dix_sept dix_huit dix_neuf').replace('_', ' ')
+    u = u.split(' ')[:17] + ['dix sept', 'dix huit', 'dix neuf']
+    if n < 20:
+        return u[n]
+    if n < 100:
+        d, r = divmod(n, 10)
+        if d in (7, 9):
+            d, r = d - 1, r + 10
+        nom = {2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante', 8: 'quatre vingt'}[d]
+        return nom + (' ' + u[r] if r else '')
+    for k, nom in ((1000, 'mille'), (100, 'cent')):
+        if n >= k:
+            q, r = divmod(n, k)
+            return (en_lettres(q) + ' ' if q > 1 else '') + nom + (' ' + en_lettres(r) if r else '')
+
+
+def lettres_normales(t):
+    t = re.sub(r'[-\s]+', ' ', t.lower())
+    return re.sub(r'\b(cent|vingt)s\b', r'\1', re.sub(r' et (?=une?\b|onze\b)', ' ', t))
+
+
+def erreurs_de_valeur(q):
+    """Les retours faux d'une question qui écrivent la bonne réponse, ou une étape de son calcul, par leur valeur."""
+    retour_juste = ' ; '.join(o['feedback'] for o in q['options'] if o.get('juste'))
+    justes = set(VALEURS_JUSTES.get(q['id'], []))
+    etapes = {v for _, v in valeurs_des_calculs(retour_juste)[0]} | justes
+    # un nombre seul : ni une donnée de la question ou de ses options, ni une base ou un chiffre (0 à 16)
+    donnees = set()
+    for t in q.get('enonce', []) + q['question'] + [o['texte'] for o in q['options'] if not o.get('juste')]:
+        donnees |= {int(n) for n in re.findall(r'[0-9]+', t)}
+    seuls_interdits = {v for v in etapes if v > 16 and v not in donnees} | justes
+    ecritures = {e: v for v in justes for e in (b(v), bin(v), oct(v), hex(v))
+                 if e.lower()[2:] not in ' '.join(q['question']).lower()}
+    sortie = []
+    for o in q['options']:
+        if o.get('juste'):
+            continue
+        texte = o['feedback']
+        for phrase in CALCULS_POSES.get((q['id'], o['texte']), []):
+            if phrase not in texte:
+                sortie.append(f'{q["id"]} : « {phrase} », calcul posé, absent du retour de « {o["texte"]} »')
+            texte = texte.replace(phrase, '', 1)
+        calculs, seuls = valeurs_des_calculs(texte)
+        sortie += [f'{q["id"]} : le retour de « {o["texte"]} » écrit « {c} », qui vaut {v} : la bonne réponse ou une étape '
+                   f'de son calcul (fin du raisonnement)' for c, v in calculs if v in etapes]
+        sortie += [f'{q["id"]} : le retour de « {o["texte"]} » écrit {v}, la valeur de la bonne réponse ou d\'une étape '
+                   f'de son calcul (N7)' for v in sorted(seuls & seuls_interdits)]
+        sortie += [f'{q["id"]} : le retour de « {o["texte"]} » écrit {v} en lettres (N7)' for v in sorted(seuls_interdits)
+                   if re.search(r'\b' + en_lettres(v) + r'\b', lettres_normales(texte))]
+        sortie += [f'{q["id"]} : le retour de « {o["texte"]} » écrit « {e} », la bonne réponse dans une autre base (N7)'
+                   for e in ecritures if re.search(r'(?<!\w)' + e + r'(?!\w)', texte, re.I)]
+    return sortie
+
+
 # ne_designe_pas (T379) : pour chaque retour qui dit ce qui est juste ou faux, la phrase qui le dit (mot pour mot) et
 # ce qu'elle permet d'en déduire ; en plus de l'option de l'élève, au moins deux options doivent rester possibles.
 INDICES = ['proche', 'presque', 'sur trois sont justes', 'dans le mauvais ordre']
@@ -348,6 +469,9 @@ def main():
                         if re.search(r'(?<![0-9a-z])' + re.escape(compact(e)) + r'(?![0-9a-z])', compact(o['feedback'])):
                             erreurs.append(f'{o_q["id"]} : le retour de « {o["texte"]} » reprend « {e} », '
                                            f'un calcul du retour de la bonne option (fin du raisonnement)')
+    for o_q in gardees:   # T468 (Gardien T395) : un calcul ou un nombre d'un retour faux, jugé sur sa valeur
+        if o_q.get('options'):
+            erreurs += erreurs_de_valeur(o_q)
     for e in erreurs:
         print('ERREUR', e)
     print(f'{len(gardees)} questions, {len(AFFIRMATIONS)} affirmations recalculées, {len(PRESQUE)} retours essayés '

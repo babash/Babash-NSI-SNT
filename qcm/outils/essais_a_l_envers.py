@@ -168,11 +168,19 @@ texte_bases = open(bases_c['_chemin'], encoding='utf-8').read()
 
 
 def calcul_bases(avant, apres):
+    """(code, sortie) du script de calcul sur la source modifiée. Le texte visé est souvent écrit deux fois (dans une
+    question, puis dans « changements_… ») : le remplacement doit tomber dans les questions gardées (Gardien T395)."""
     assert texte_bases.count(avant) >= 1, avant
+    if avant != apres:
+        a, b = json.loads(texte_bases), json.loads(texte_bases.replace(avant, apres, 1))
+        touchees = [x['id'] for x, y in zip(a['questions'], b['questions']) if x != y]
+        assert len(touchees) == 1 and touchees[0] not in a['reglages']['questions_retirees'], (touchees, avant)
+        assert all(a[k] == b[k] for k in a if k != 'questions'), avant
     with tempfile.TemporaryDirectory() as d:
         chemin = os.path.join(d, 's.json')
         open(chemin, 'w', encoding='utf-8').write(texte_bases.replace(avant, apres, 1))
-        return subprocess.run([sys.executable, '-I', script_bases, '--source', chemin], capture_output=True).returncode
+        r = subprocess.run([sys.executable, '-I', script_bases, '--source', chemin], capture_output=True, text=True)
+        return r.returncode, r.stdout
 
 
 for nom, avant, apres in (
@@ -225,14 +233,46 @@ for nom, avant, apres in (
          'Et deux chiffres ensemble ?"', 'Et deux chiffres ensemble ? Pense à un octet."'),
         ('T388 : « 16 × 16 = 256 » écrit « 16×16=256 » dans le retour de 32',
          'combien de paires cela fait-il ?"', 'combien de paires cela fait-il ? 16×16=256."')):
-    r = calcul_bases(avant, apres)
+    r = calcul_bases(avant, apres)[0]
     print(f'{"ok " if r else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')
     if not r:
         RATES.append(nom)
-r = calcul_bases('"', '"')
+r = calcul_bases('"', '"')[0]
 print(f'{"ok " if r == 0 else "RATÉ"}  {"témoin : la source des bases":72s} {"refusé" if r else "accepté"}')
 if r:
     RATES.append('témoin des bases')
+
+# T468 (Gardien T395) : les six formes acceptées à tort le 21/12 (un membre d'égalité seul, la valeur décimale d'une
+# réponse hexadécimale, un nombre en lettres), puis leurs voisines. Chaque essai ajoute une phrase à la fin d'un retour
+# faux et doit être refusé POUR LA RAISON VISÉE (un message du contrôle par la valeur) ; les derniers doivent passer.
+FINS = {'AF': 'que donne F + 1 en base 16 ?"', '9G': 'comment s\'écrit 29 + 1 ?"', '3243': 'celui de gauche ou celui de droite ?"',
+        '111012': 'Quel est le poids de chaque rang en base 16 ?"', '1212': 'à chaque rang vers la gauche ?"',
+        '16': 'faut-il additionner ou multiplier ?"', '32': 'combien de paires cela fait-il ?"',
+        '65 536': 'Et deux chiffres ensemble ?"', '3937': 'quel est le poids de 6 ? de 1 ? de F ?"',
+        '(0, 134, 39)': 'en décimal : combien de fois 16, et quel reste ?"', 'base 8': 'En base 16, combien vaut 10 ? Et 100 ?"'}
+for option, ajout, raison in (
+        ('AF', 'Le résultat vaut 160.', 'écrit 160'), ('3243', 'Commence par 11 × 256.', 'écrit « 11 × 256 »'),
+        ('65 536', 'Calcule 16 × 16.', 'écrit « 16 × 16 »'), ('16', 'Calcule 16².', 'écrit « 16² »'),
+        ('111012', 'Calcule 2816 + 160 + 12.', 'écrit « 2816 + 160 + 12 »'),
+        ('32', 'Il y en a deux cent cinquante-six.', 'écrit 256 en lettres'),
+        # les voisines : l'ordre des facteurs, un autre signe, un morceau, une étape seule, une autre base
+        ('3243', 'Commence par 256 × 11.', 'écrit « 256 × 11 »'), ('1212', 'Commence par B × 16².', 'écrit « B × 16² »'),
+        ('16', 'Calcule 16*16.', 'écrit « 16 × 16 »'), ('16', 'Calcule 16x16.', 'écrit « 16 × 16 »'),
+        ('32', 'Fais 16 fois 16.', 'écrit « 16 × 16 »'), ('32', 'Fais 16 multiplié par 16.', 'écrit « 16 × 16 »'),
+        ('65 536', 'Pense à 2⁸.', 'écrit « 2⁸ »'), ('65 536', 'Pense à 2**8.', 'écrit « 2⁸ »'),
+        ('1212', 'Ajoute 160 + 12.', 'écrit « 160 + 12 »'), ('111012', 'Le premier produit vaut 2816.', 'écrit 2816'),
+        ('9G', 'Après 159 vient 159 + 1.', 'écrit « 159 + 1 »'), ('9G', 'En binaire : 10100000.', 'écrit « 10100000 »'),
+        ('AF', 'Et F + 1, c\'est la suite.', 'écrit « F + 1 »'), ('3937', 'Le premier produit vaut 3840.', 'écrit 3840'),
+        ('(0, 134, 39)', 'Pense à 5 × 16 + 6.', 'écrit « 5 × 16 + 6 »'), ('base 8', 'Pense à 16².', 'écrit « 16² »'),
+        # des phrases sans défaut, qui doivent passer
+        ('16', 'Fais un tableau de 16 lignes.', None), ('65 536', 'On a 16 + 16 = 32.', None),
+        ('1212', 'En base 10, 10 × 10 = 100.', None), ('AF', 'En base 10, 9 + 10 = 19.', None)):
+    r, sortie = calcul_bases(FINS[option], FINS[option][:-1] + ' ' + ajout + '"')
+    ok = any(raison in l for l in sortie.splitlines()) if raison else r == 0
+    nom = f'T468 : « {ajout} » (retour de {option})'
+    print(f'{"ok " if ok else "RATÉ"}  {nom:72s} {"refusé" if r else "accepté"}')
+    if not ok:
+        RATES.append(nom)
 
 # Règles 3 et R1 : le script de calcul du QCM des arbres
 script = os.path.join(racine, 'qcm', 'sources', 'nsi-terminale', 'nsit-arbres-revision-calculs.py')

@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,9 +66,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Python ne permet pas de mesurer le temps<span class="fb">Retour : Python sait mesurer le temps (module time). Le problème est ailleurs : ce temps change d&#x27;une machine à l&#x27;autre.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Python ne permet pas de mesurer le temps<span class="fb">Retour : Python sait mesurer le temps (module time). Le problème est <span class="ins">ailleurs :</span> ce temps change d&#x27;une machine à l&#x27;autre.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Une opération dure toujours plus d&#x27;une seconde<span class="fb">Retour : Un ordinateur fait des millions d&#x27;opérations par seconde. On compte les opérations parce que ce nombre ne dépend pas de la machine.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le temps dépend de la machine, pas seulement de l&#x27;algorithme<span class="fb">Retour : Oui : le même programme est plus rapide sur un ordinateur récent. Le nombre d&#x27;opérations, lui, ne dépend que de l&#x27;algorithme et de la taille des données.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le temps dépend de la machine, pas seulement de l&#x27;algorithme<span class="fb">Retour : <span class="ins">Oui :</span> le même programme est plus rapide sur un ordinateur récent. Le nombre d&#x27;opérations, lui, ne dépend que de l&#x27;algorithme et de la taille des données.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Un nombre d&#x27;opérations est toujours entier<span class="fb">Retour : C&#x27;est vrai, mais ce n&#x27;est pas la raison. On compte les opérations car ce nombre caractérise l&#x27;algorithme, quelle que soit la machine.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Coût] Compter les opérations de deux lignes</h2>
@@ -77,9 +78,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>2<span class="fb">Retour : 2, ce sont les deux affectations. Avec la convention de l&#x27;énoncé, il faut aussi compter la multiplication et l&#x27;addition de la deuxième ligne.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>4<span class="fb">Retour : Oui : l&#x27;affectation de a (1), puis dans la ligne 2 une multiplication, une addition et une affectation (3). Total : 4.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Chaque ligne contient au moins une opération : ici, deux affectations, plus deux calculs dans la ligne 2.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>5<span class="fb">Retour : Il y a une opération de trop. Avec la convention de l&#x27;énoncé : l&#x27;affectation de a (1), puis, ligne 2, une multiplication, une addition et une affectation (3). Total : 4.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>4<span class="fb">Retour : <span class="ins">Oui :</span> l&#x27;affectation de a (1), puis dans la ligne 2 une multiplication, une addition et une affectation (3). <span class="ins">Total :</span> 4.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Chaque ligne contient au moins une <span class="ins">opération :</span> ici, deux affectations, plus deux calculs dans la ligne 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>5<span class="fb">Retour : Il y a une opération de trop. Avec la convention de <span class="ins">l&#x27;énoncé :</span> l&#x27;affectation de a (1), puis, ligne 2, une multiplication, une addition et une affectation (3). <span class="ins">Total :</span> 4.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Coût] Compter les tours d&#x27;une boucle for</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -88,9 +89,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>1 fois<span class="fb">Retour : Le corps de la boucle est répété à chaque tour, pas une seule fois. range(100) donne 100 valeurs de i, donc 100 tours.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>n × n fois<span class="fb">Retour : n × n, c&#x27;est pour deux boucles imbriquées. Ici, une seule boucle : 100 tours.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>101 fois<span class="fb">Retour : range(100) s&#x27;arrête avant 100 : il donne 0, 1, …, 99. Cela fait 100 valeurs, pas 101.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>100 fois<span class="fb">Retour : Oui : range(n) donne les valeurs 0 à n - 1, soit n valeurs. Le corps est exécuté une fois pour chacune : 100 fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n × n fois<span class="fb">Retour : <span class="ins">n × n,</span> c&#x27;est pour deux boucles imbriquées. Ici, une seule <span class="ins">boucle :</span> 100 tours.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>101 fois<span class="fb">Retour : range(100) s&#x27;arrête avant <span class="ins">100 :</span> il donne 0, 1, …, 99. Cela fait 100 valeurs, pas 101.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>100 fois<span class="fb">Retour : <span class="ins">Oui :</span> range(n) donne les valeurs 0 à <span class="ins">n - 1,</span> soit n valeurs. Le corps est exécuté une fois pour <span class="ins">chacune :</span> 100 fois.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Coût] Deux boucles l&#x27;une après l&#x27;autre</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,9 +99,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 2n<span class="fb">Retour : Oui : la première boucle fait n affectations, la seconde aussi. Deux boucles à la suite s&#x27;additionnent : n + n = 2n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = n²<span class="fb">Retour : n², c&#x27;est quand une boucle est dans l&#x27;autre. Ici, la seconde boucle commence après la première : on additionne n + n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 2<span class="fb">Retour : Chaque boucle répète son affectation n fois : on compte n + n, pas n + 2.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 2n<span class="fb">Retour : <span class="ins">Oui :</span> la première boucle fait n affectations, la seconde aussi. Deux boucles à la suite <span class="ins">s&#x27;additionnent :</span> <span class="ins">n + n = 2n.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = n²<span class="fb">Retour : n², c&#x27;est quand une boucle est dans l&#x27;autre. Ici, la seconde boucle commence après la <span class="ins">première :</span> on additionne <span class="ins">n + n.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 2<span class="fb">Retour : Chaque boucle répète son affectation n <span class="ins">fois :</span> on compte <span class="ins">n + n,</span> pas <span class="ins">n + 2.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>T(n) = 2<span class="fb">Retour : 2, c&#x27;est le nombre de lignes d&#x27;affectation écrites. Mais chacune est répétée n fois par sa boucle.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Coût] Une fonction appelée dans une boucle</h2>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3<span class="fb">Retour : 3, c&#x27;est le coût d&#x27;un seul appel. La boucle appelle f n fois : 3 opérations à chaque fois.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 3<span class="fb">Retour : On n&#x27;ajoute pas 3 une seule fois : les 3 opérations reviennent à chaque tour. On multiplie : 3 × n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3ⁿ<span class="fb">Retour : 3ⁿ voudrait dire que le coût triple à chaque tour. Ici, chaque tour coûte toujours 3 : le total est 3n.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 3n<span class="fb">Retour : Oui : n tours, et 3 opérations par tour. Le coût d&#x27;un corps de boucle se multiplie par le nombre de tours.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3<span class="fb">Retour : 3, c&#x27;est le coût d&#x27;un seul appel. La boucle appelle f n <span class="ins">fois :</span> 3 opérations à chaque fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 3<span class="fb">Retour : On n&#x27;ajoute pas 3 une seule <span class="ins">fois :</span> les 3 opérations reviennent à chaque tour. On <span class="ins">multiplie :</span> <span class="ins">3 × n.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3ⁿ<span class="fb">Retour : 3ⁿ voudrait dire que le coût triple à chaque tour. Ici, chaque tour coûte toujours <span class="ins">3 :</span> le total est 3n.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 3n<span class="fb">Retour : <span class="ins">Oui :</span> n tours, et 3 opérations par tour. Le coût d&#x27;un corps de boucle se multiplie par le nombre de tours.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Coût] Deux boucles imbriquées</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>2n fois<span class="fb">Retour : 2n, ce serait deux boucles l&#x27;une après l&#x27;autre. Ici, la boucle sur j est dans la boucle sur i : elle repart à zéro à chaque tour de i.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2n fois<span class="fb">Retour : 2n, ce serait deux boucles l&#x27;une après l&#x27;autre. Ici, la boucle sur j est dans la boucle sur <span class="ins">i :</span> elle repart à zéro à chaque tour de i.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>n fois<span class="fb">Retour : n, c&#x27;est le nombre de tours d&#x27;une seule boucle. La boucle intérieure se répète entièrement pour chaque valeur de i.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>n × n fois<span class="fb">Retour : Oui : pour chacun des n tours de i, la boucle sur j fait n tours. Total : n × n = n².</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>n + 1 fois<span class="fb">Retour : Les boucles imbriquées se multiplient : n tours de i, et n tours de j à chaque fois, soit n² additions.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>n × n fois<span class="fb">Retour : <span class="ins">Oui :</span> pour chacun des n tours de i, la boucle sur j fait n tours. <span class="ins">Total :</span> <span class="ins">n × n = n².</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n + 1 fois<span class="fb">Retour : Les boucles imbriquées se <span class="ins">multiplient :</span> n tours de i, et n tours de j à chaque fois, soit n² additions.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Coût] Appliquer n² pour n = 10</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>100<span class="fb">Retour : Oui : 10 tours de i, et pour chacun 10 tours de j : 10 × 10 = 100 additions.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : 10 est le nombre de tours d&#x27;une seule boucle. Les deux boucles sont imbriquées : 10 × 10.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>20<span class="fb">Retour : 20 = 10 + 10 : c&#x27;est le calcul pour deux boucles à la suite. Imbriquées, elles se multiplient.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1000<span class="fb">Retour : 1000 = 10³, c&#x27;est le cas de trois boucles imbriquées. Ici, il y en a deux : 10² = 100.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>100<span class="fb">Retour : <span class="ins">Oui :</span> 10 tours de i, et pour chacun 10 tours de <span class="ins">j :</span> <span class="ins">10 × 10 = 100</span> additions.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : 10 est le nombre de tours d&#x27;une seule boucle. Les deux boucles sont <span class="ins">imbriquées :</span> <span class="ins">10 × 10.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>20<span class="fb">Retour : <span class="ins">20 = 10 + 10 :</span> c&#x27;est le calcul pour deux boucles à la suite. Imbriquées, elles se multiplient.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1000<span class="fb">Retour : <span class="ins">1000 = 10³,</span> c&#x27;est le cas de trois boucles imbriquées. Ici, il y en a <span class="ins">deux :</span> <span class="ins">10² = 100.</span></span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Coût] Une affectation dans chaque boucle imbriquée</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>2n<span class="fb">Retour : x = 1 est bien exécutée n fois, mais y = 2 est dans la boucle intérieure : elle l&#x27;est n fois par tour de i, soit n².</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>n + n²<span class="fb">Retour : Oui : x = 1 est exécutée une fois par tour de i (n fois), y = 2 une fois par tour de j, pour chaque i (n² fois). Total : n + n².</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : n², ce sont les affectations y = 2 seulement. Il faut ajouter les n affectations x = 1 de la boucle extérieure.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2n²<span class="fb">Retour : x = 1 n&#x27;est pas dans la boucle sur j : elle n&#x27;est pas répétée n² fois, mais n fois seulement.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2n<span class="fb">Retour : <span class="ins">x = 1</span> est bien exécutée n fois, mais <span class="ins">y = 2</span> est dans la boucle <span class="ins">intérieure :</span> elle l&#x27;est n fois par tour de i, soit n².</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>n + n²<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">x = 1</span> est exécutée une fois par tour de i (n fois), <span class="ins">y = 2</span> une fois par tour de j, pour chaque i (n² fois). <span class="ins">Total :</span> <span class="ins">n + n².</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : n², ce sont les affectations <span class="ins">y = 2</span> seulement. Il faut ajouter les n affectations <span class="ins">x = 1</span> de la boucle extérieure.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2n²<span class="fb">Retour : <span class="ins">x = 1</span> n&#x27;est pas dans la boucle sur <span class="ins">j :</span> elle n&#x27;est pas répétée n² fois, mais n fois seulement.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Coût] Calculer T(n) pour une valeur de n</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>1007<span class="fb">Retour : 1007 = 1000 + 5 + 2 : tu as additionné 5 au lieu de le multiplier. 5n veut dire 5 × n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>5000<span class="fb">Retour : 5000 est bien 5 × 1000, mais il reste le + 2 : T(1000) = 5002.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>5002<span class="fb">Retour : Oui : 5 × 1000 + 2 = 5000 + 2 = 5002. On fait d&#x27;abord la multiplication, puis l&#x27;addition.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>7000<span class="fb">Retour : 7000 = (5 + 2) × 1000 : le 2 n&#x27;est pas multiplié par n. On calcule 5 × 1000, puis on ajoute 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1007<span class="fb">Retour : <span class="ins">1007 = 1000 + 5 + 2 :</span> tu as additionné 5 au lieu de le multiplier. 5n veut dire <span class="ins">5 × n.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>5000<span class="fb">Retour : 5000 est bien <span class="ins">5 × 1000,</span> mais il reste <span class="ins">le + 2 :</span> <span class="ins">T(1000) = 5002.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>5002<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">5 × 1000 + 2</span> <span class="ins">= 5000 + 2</span> <span class="ins">= 5002.</span> On fait d&#x27;abord la multiplication, puis l&#x27;addition.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>7000<span class="fb">Retour : 7000 <span class="ins">= (5 + 2) × 1000 :</span> le 2 n&#x27;est pas multiplié par n. On calcule <span class="ins">5 × 1000,</span> puis on ajoute 2.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Coût] Appeler une fonction linéaire dans une boucle</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Linéaire (en n)<span class="fb">Retour : Un seul appel est linéaire. Mais il est répété n fois : n appels de coût n, soit n × n.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Quadratique (en n²)<span class="fb">Retour : Oui : n tours, et à chaque tour un appel de coût n. Total : n × n = n². Un appel de fonction n&#x27;est pas forcément une opération élémentaire.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Constant<span class="fb">Retour : Le coût dépend de n deux fois : par le nombre de tours et par le coût de somme. Il ne peut pas être constant.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Cubique (en n³)<span class="fb">Retour : n³ demanderait trois facteurs n. Ici, il y en a deux : les tours de boucle et le coût de somme.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Linéaire (en n)<span class="fb">Retour : Un seul appel est linéaire. Mais il est répété n <span class="ins">fois :</span> n appels de coût n, soit <span class="ins">n × n.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Quadratique (en n²)<span class="fb">Retour : <span class="ins">Oui :</span> n tours, et à chaque tour un appel de coût n. <span class="ins">Total :</span> <span class="ins">n × n = n².</span> Un appel de fonction n&#x27;est pas forcément une opération élémentaire.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Constant<span class="fb">Retour : Le coût dépend de n deux <span class="ins">fois :</span> par le nombre de tours et par le coût de somme. Il ne peut pas être constant.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Cubique (en n³)<span class="fb">Retour : n³ demanderait trois facteurs n. Ici, il y en a <span class="ins">deux :</span> les tours de boucle et le coût de somme.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Coût] Une boucle de taille fixe et une boucle de taille n</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : La boucle extérieure ne dépend pas de n : elle fait toujours 10 tours. Le total est 10 × n, pas n × n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10 + n<span class="fb">Retour : Les boucles sont imbriquées : on multiplie les nombres de tours, 10 × n, on ne les additionne pas.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : La boucle extérieure ne dépend pas de <span class="ins">n :</span> elle fait toujours 10 tours. Le total est <span class="ins">10 × n,</span> pas <span class="ins">n × n.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10 + n<span class="fb">Retour : Les boucles sont <span class="ins">imbriquées :</span> on multiplie les nombres de tours, <span class="ins">10 × n,</span> on ne les additionne pas.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : 10 est le nombre de tours de la boucle sur i. Pour chacun, la boucle sur j en fait n.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>10n<span class="fb">Retour : Oui : 10 tours de i, et pour chacun n tours de j. Total : 10 × n. Le coût reste linéaire en n.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>10n<span class="fb">Retour : <span class="ins">Oui :</span> 10 tours de i, et pour chacun n tours de j. <span class="ins">Total :</span> <span class="ins">10 × n.</span> Le coût reste linéaire en n.</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [Coût] Accéder à un élément par son indice</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -189,7 +190,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <li><span class="etiquette-faux">Distracteur : </span>est proportionnel à la taille de la liste<span class="fb">Retour : C&#x27;est le coût d&#x27;un parcours (chercher une valeur, faire une somme). Un accès par indice va directement à la case.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>est quadratique<span class="fb">Retour : Un coût quadratique vient de deux boucles imbriquées. Lire une case par son indice ne demande aucune boucle.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>double quand la liste double<span class="fb">Retour : Ce serait un coût linéaire. Pour lire liste[0], Python n&#x27;a pas besoin de regarder les autres éléments.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>ne dépend pas de la taille de la liste<span class="fb">Retour : Oui : Python va directement à la case demandée, sans parcourir la liste. Le coût est constant, que la liste ait 10 ou 10 millions d&#x27;éléments.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>ne dépend pas de la taille de la liste<span class="fb">Retour : <span class="ins">Oui :</span> Python va directement à la case demandée, sans parcourir la liste. Le coût est constant, que la liste ait 10 ou 10 millions d&#x27;éléments.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [Coût] Les tours d&#x27;une boucle while qui avance de 2</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,10 +198,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>n / 2 tours<span class="fb">Retour : Oui : i prend les valeurs 0, 2, 4, …, n - 2, soit n / 2 valeurs. Pour n = 6 : 3 tours. Le coût reste linéaire.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>n tours<span class="fb">Retour : i n&#x27;avance pas de 1 mais de 2 à chaque tour : il atteint n deux fois plus vite. Essaie avec n = 6 : i vaut 0, 2, 4, puis 6.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2n tours<span class="fb">Retour : Avancer de 2 fait moins de tours, pas plus : il faut n / 2 pas de 2 pour aller de 0 à n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>n² tours<span class="fb">Retour : Il n&#x27;y a qu&#x27;une boucle, sans boucle intérieure : le nombre de tours ne peut pas être n².</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>n / 2 tours<span class="fb">Retour : <span class="ins">Oui :</span> i prend les valeurs 0, 2, 4, …, <span class="ins">n - 2,</span> soit <span class="ins">n / 2</span> valeurs. Pour <span class="ins">n = 6 :</span> 3 tours. Le coût reste linéaire.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n tours<span class="fb">Retour : i n&#x27;avance pas de 1 mais de 2 à chaque <span class="ins">tour :</span> il atteint n deux fois plus vite. Essaie avec <span class="ins">n = 6 :</span> i vaut 0, 2, 4, puis 6.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2n tours<span class="fb">Retour : Avancer de 2 fait moins de tours, pas <span class="ins">plus :</span> il faut <span class="ins">n / 2</span> pas de 2 pour aller de 0 à n.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n² tours<span class="fb">Retour : Il n&#x27;y a qu&#x27;une boucle, sans boucle <span class="ins">intérieure :</span> le nombre de tours ne peut pas être n².</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [Coût] Écrire T(n) avec une instruction avant la boucle</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 3n + 1<span class="fb">Retour : Oui : 3 opérations par tour, n tours, donc 3n, plus l&#x27;opération faite une seule fois avant la boucle : 3n + 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 3<span class="fb">Retour : Les 3 opérations reviennent à chaque tour : on les multiplie par n. L&#x27;opération d&#x27;avant la boucle s&#x27;ajoute une fois.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3(n + 1)<span class="fb">Retour : 3(n + 1) = 3n + 3 : cela compterait 3 opérations avant la boucle. Il n&#x27;y en a qu&#x27;une : 3n + 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 4n<span class="fb">Retour : L&#x27;opération d&#x27;avant la boucle n&#x27;est faite qu&#x27;une fois, pas à chaque tour : on l&#x27;ajoute, on ne la multiplie pas par n.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = 3n + 1<span class="fb">Retour : <span class="ins">Oui :</span> 3 opérations par tour, n tours, donc 3n, plus l&#x27;opération faite une seule fois avant la <span class="ins">boucle :</span> <span class="ins">3n + 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = n + 3<span class="fb">Retour : Les 3 opérations reviennent à chaque <span class="ins">tour :</span> on les multiplie par n. L&#x27;opération d&#x27;avant la boucle s&#x27;ajoute une fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 3(n + 1)<span class="fb">Retour : <span class="ins">3(n + 1) = 3n + 3 :</span> cela compterait 3 opérations avant la boucle. Il n&#x27;y en a <span class="ins">qu&#x27;une :</span> <span class="ins">3n + 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 4n<span class="fb">Retour : L&#x27;opération d&#x27;avant la boucle n&#x27;est faite qu&#x27;une fois, pas à chaque <span class="ins">tour :</span> on l&#x27;ajoute, on ne la multiplie pas par n.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Coût] Trois boucles imbriquées</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -219,10 +220,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>3n<span class="fb">Retour : 3n, ce serait trois boucles à la suite. Imbriquées, elles se multiplient : n × n × n.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3n<span class="fb">Retour : 3n, ce serait trois boucles à la suite. Imbriquées, elles se <span class="ins">multiplient :</span> <span class="ins">n × n × n.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : n², c&#x27;est pour deux boucles imbriquées. Avec une troisième à l&#x27;intérieur, on multiplie encore par n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>3ⁿ<span class="fb">Retour : 3ⁿ est une croissance exponentielle, bien plus rapide. Trois boucles imbriquées donnent n × n × n = n³.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>n³<span class="fb">Retour : Oui : n × n × n = n³. Pour n = 100, cela fait déjà un million de tours : ce coût cubique grandit très vite.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3ⁿ<span class="fb">Retour : 3ⁿ est une croissance exponentielle, bien plus rapide. Trois boucles imbriquées donnent <span class="ins">n × n × n = n³.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>n³<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">n × n × n = n³.</span> Pour <span class="ins">n = 100,</span> cela fait déjà un million de <span class="ins">tours :</span> ce coût cubique grandit très vite.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [Coût] Un coût linéaire quand n grandit</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>multiplié par 2<span class="fb">Retour : n est multiplié par 10, pas par 2. Pour un coût linéaire, les opérations sont multipliées comme n : par 10.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>multiplié par 2<span class="fb">Retour : n est multiplié par 10, pas par 2. Pour un coût linéaire, les opérations sont multipliées comme <span class="ins">n :</span> par 10.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>multiplié par 100<span class="fb">Retour : Multiplier par 100 quand n est multiplié par 10, c&#x27;est le comportement d&#x27;un coût quadratique (10²). Ici, le coût est linéaire.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>multiplié par 10<span class="fb">Retour : Oui : T(100) = 1000 et T(1000) = 10 000. Un coût linéaire est multiplié par le même facteur que n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>inchangé<span class="fb">Retour : Un coût constant ne changerait pas. T(n) = 10n dépend de n : il grandit avec lui.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>multiplié par 10<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">T(100) = 1000</span> et <span class="ins">T(1000) = 10</span> 000. Un coût linéaire est multiplié par le même facteur que n.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>inchangé<span class="fb">Retour : Un coût constant ne changerait pas. <span class="ins">T(n) = 10n</span> dépend de <span class="ins">n :</span> il grandit avec lui.</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [Coût] Un coût quadratique quand n double</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,10 +242,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>doublé<span class="fb">Retour : Doublé, c&#x27;est le cas d&#x27;un coût linéaire. Ici, (2n)² = 4n² : le coût est multiplié par 4.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>quadruplé<span class="fb">Retour : Oui : (2n)² = 4n². Doubler n multiplie un coût quadratique par 4 : c&#x27;est pourquoi ces algorithmes ralentissent vite.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>triplé<span class="fb">Retour : Aucun calcul ne donne 3 ici : (2n)² = 2² × n² = 4n².</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>multiplié par 8<span class="fb">Retour : 8 = 2³ correspondrait à un coût cubique (n³). Pour n², c&#x27;est 2² = 4.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>doublé<span class="fb">Retour : Doublé, c&#x27;est le cas d&#x27;un coût linéaire. Ici, <span class="ins">(2n)² = 4n² :</span> le coût est multiplié par 4.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>quadruplé<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">(2n)² = 4n².</span> Doubler n multiplie un coût quadratique par <span class="ins">4 :</span> c&#x27;est pourquoi ces algorithmes ralentissent vite.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>triplé<span class="fb">Retour : Aucun calcul ne donne 3 <span class="ins">ici :</span> <span class="ins">(2n)² = 2² × n² = 4n².</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>multiplié par 8<span class="fb">Retour : <span class="ins">8 = 2³</span> correspondrait à un coût cubique (n³). Pour n², c&#x27;est <span class="ins">2² = 4.</span></span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [Coût] Le coût qui grandit le plus vite</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -252,10 +253,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 1000n<span class="fb">Retour : 1000n est grand pour de petits n, mais il reste linéaire. Dès n = 1000, n² le rattrape, puis le dépasse toujours.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = n²<span class="fb">Retour : Oui : pour n = 1 000 000, n² vaut mille milliards, quand 1000n vaut un milliard. C&#x27;est le terme de plus haut degré qui décide.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 10n + 500<span class="fb">Retour : 10n + 500 est linéaire : les constantes 10 et 500 comptent peu quand n devient très grand.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>T(n) = 50<span class="fb">Retour : 50 est un coût constant : il ne change pas quand n augmente. C&#x27;est le meilleur cas possible.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 1000n<span class="fb">Retour : 1000n est grand pour de petits n, mais il reste linéaire. Dès <span class="ins">n = 1000,</span> n² le rattrape, puis le dépasse toujours.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>T(n) = n²<span class="fb">Retour : <span class="ins">Oui :</span> pour <span class="ins">n = 1</span> 000 000, n² vaut mille milliards, quand 1000n vaut un milliard. C&#x27;est le terme de plus haut degré qui décide.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 10n + 500<span class="fb">Retour : <span class="ins">10n + 500</span> est <span class="ins">linéaire :</span> les constantes 10 et 500 comptent peu quand n devient très grand.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>T(n) = 50<span class="fb">Retour : 50 est un coût <span class="ins">constant :</span> il ne change pas quand n augmente. C&#x27;est le meilleur cas possible.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [Coût] Un test dans une boucle</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -263,9 +264,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : Il n&#x27;y a qu&#x27;une boucle : le if n&#x27;est pas une boucle, il ne répète rien. Le coût reste de l&#x27;ordre de n.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Le test est refait à chaque tour de boucle : le nombre d&#x27;opérations grandit avec n.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>n<span class="fb">Retour : Oui : n tests, plus une affectation un tour sur deux (n / 2). Total : environ 1,5 × n, donc de l&#x27;ordre de n.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>n²<span class="fb">Retour : Il n&#x27;y a qu&#x27;une <span class="ins">boucle :</span> le if n&#x27;est pas une boucle, il ne répète rien. Le coût reste de l&#x27;ordre de n.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Le test est refait à chaque tour de <span class="ins">boucle :</span> le nombre d&#x27;opérations grandit avec n.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>n<span class="fb">Retour : <span class="ins">Oui :</span> n tests, plus une affectation un tour sur deux <span class="ins">(n / 2).</span> <span class="ins">Total :</span> environ <span class="ins">1,5 × n,</span> donc de l&#x27;ordre de n.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>log(n)<span class="fb">Retour : Un coût logarithmique vient d&#x27;une taille divisée par 2 à chaque étape (dichotomie). Ici, i avance de 1 en 1.</span></li>
 </ol>
 </section><section class="q" id="q20"><h2>20. [Coût] Prévoir une durée pour un coût quadratique</h2>
@@ -274,10 +275,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>200 ms<span class="fb">Retour : Oui : n est multiplié par 10, donc le temps par 10² = 100 : 2 ms × 100 = 200 ms.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>20 ms<span class="fb">Retour : 20 ms, c&#x27;est multiplier par 10 comme n : ce serait un coût linéaire. Quadratique, le temps est multiplié par 10² = 100.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>4 ms<span class="fb">Retour : 4 ms, c&#x27;est doubler le temps. Mais n est multiplié par 10, et le temps d&#x27;un coût quadratique par 10² = 100.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2 secondes<span class="fb">Retour : 2 s = 2000 ms, soit un facteur 1000 = 10³ : ce serait un coût cubique. Pour n², le facteur est 100.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>200 ms<span class="fb">Retour : <span class="ins">Oui :</span> n est multiplié par 10, donc le temps par <span class="ins">10² = 100 :</span> 2 <span class="ins">ms × 100 = 200</span> ms.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>20 ms<span class="fb">Retour : 20 ms, c&#x27;est multiplier par 10 comme <span class="ins">n :</span> ce serait un coût linéaire. Quadratique, le temps est multiplié par <span class="ins">10² = 100.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>4 ms<span class="fb">Retour : 4 ms, c&#x27;est doubler le temps. Mais n est multiplié par 10, et le temps d&#x27;un coût quadratique par <span class="ins">10² = 100.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2 secondes<span class="fb">Retour : 2 <span class="ins">s = 2000</span> ms, soit un facteur <span class="ins">1000 = 10³ :</span> ce serait un coût cubique. Pour n², le facteur est 100.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -285,7 +286,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -346,6 +347,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -366,7 +375,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

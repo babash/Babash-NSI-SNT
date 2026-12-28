@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,9 +66,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Un point de l&#x27;image enregistrée, avec sa couleur<span class="fb">Retour : Ça, c&#x27;est un pixel : un élément de l&#x27;image enregistrée. Le photosite est sur le capteur, avant le calcul de l&#x27;image.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Un point d&#x27;encre sur une photo imprimée<span class="fb">Retour : Le photosite est dans l&#x27;appareil photo, pas sur le papier : c&#x27;est lui qui capte la lumière.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une minuscule cellule qui mesure la lumière reçue<span class="fb">Retour : Oui : le capteur est couvert de photosites. Chacun mesure la quantité de lumière qu&#x27;il reçoit ; des algorithmes en tirent ensuite les pixels de l&#x27;image.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Un point de l&#x27;image enregistrée, avec sa couleur<span class="fb">Retour : Ça, c&#x27;est un <span class="ins">pixel :</span> un élément de l&#x27;image enregistrée. Le photosite est sur le capteur, avant le calcul de l&#x27;image.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Un point d&#x27;encre sur une photo imprimée<span class="fb">Retour : Le photosite est dans l&#x27;appareil photo, pas sur le <span class="ins">papier :</span> c&#x27;est lui qui capte la lumière.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une minuscule cellule qui mesure la lumière reçue<span class="fb">Retour : <span class="ins">Oui :</span> le capteur est couvert de photosites. Chacun mesure la quantité de lumière qu&#x27;il <span class="ins">reçoit ;</span> des algorithmes en tirent ensuite les pixels de l&#x27;image.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Un petit fichier qui décrit la photo<span class="fb">Retour : Les informations sur la photo (date, réglages, lieu) sont les métadonnées EXIF. Un photosite est une cellule du capteur.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Pixels] La définition d&#x27;une image</h2>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>12 millions de pixels<span class="fb">Retour : Oui : 4 000 × 3 000 = 12 000 000 pixels, soit 12 mégapixels (12 Mpx).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>7 000 pixels<span class="fb">Retour : Tu as additionné la largeur et la hauteur. L&#x27;image est un tableau : on multiplie, 4 000 × 3 000.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>12 millions de pixels<span class="fb">Retour : <span class="ins">Oui :</span> 4 <span class="ins">000 × 3</span> <span class="ins">000 = 12</span> 000 000 pixels, soit 12 mégapixels (12 Mpx).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>7 000 pixels<span class="fb">Retour : Tu as additionné la largeur et la hauteur. L&#x27;image est un <span class="ins">tableau :</span> on multiplie, 4 <span class="ins">000 × 3</span> 000.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>36 millions de pixels<span class="fb">Retour : Tu as multiplié aussi par 3, le nombre de couleurs R, V, B. Ce calcul donne la taille en octets, pas le nombre de pixels.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1,2 million de pixels<span class="fb">Retour : Vérifie les zéros : 4 000 × 3 000 = 12 000 000, soit 12 millions.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1,2 million de pixels<span class="fb">Retour : Vérifie les <span class="ins">zéros :</span> 4 <span class="ins">000 × 3</span> <span class="ins">000 = 12</span> 000 000, soit 12 millions.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Couleurs] Les lettres R, V, B</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -89,8 +90,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Résolution, Vitesse, Bande passante<span class="fb">Retour : Ces mots parlent de qualité d&#x27;image et de réseau. RVB désigne trois couleurs de lumière.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Rapport, Volume, Binaire<span class="fb">Retour : Ces mots ne désignent pas des couleurs. Chaque lettre de RVB est une couleur de lumière.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Rouge, Vert, Bleu<span class="fb">Retour : Oui : chaque pixel d&#x27;un écran mélange ces trois lumières. En anglais : Red, Green, Blue.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Rotation, Valeur, Brillance<span class="fb">Retour : Ce ne sont pas des termes du codage des couleurs. RVB : rouge, vert, bleu.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Rouge, Vert, Bleu<span class="fb">Retour : <span class="ins">Oui :</span> chaque pixel d&#x27;un écran mélange ces trois lumières. En <span class="ins">anglais :</span> Red, Green, Blue.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Rotation, Valeur, Brillance<span class="fb">Retour : Ce ne sont pas des termes du codage des couleurs. <span class="ins">RVB :</span> rouge, vert, bleu.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Couleurs] Mélanger le rouge et le bleu</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Jaune<span class="fb">Retour : Le jaune mélange le rouge et le vert : (255, 255, 0). Ici, c&#x27;est le vert qui vaut 0.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Vert<span class="fb">Retour : Le vert seul serait (0, 255, 0). Ici, la composante verte vaut 0 : il n&#x27;y a pas de vert du tout.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Cyan<span class="fb">Retour : Le cyan mélange le vert et le bleu : (0, 255, 255). Ici, c&#x27;est le rouge qui est à fond.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Magenta<span class="fb">Retour : Oui : rouge à fond et bleu à fond, sans vert. Sur un écran, la lumière rouge et la lumière bleue donnent le magenta (un rose violacé).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Jaune<span class="fb">Retour : Le jaune mélange le rouge et le <span class="ins">vert :</span> (255, 255, 0). Ici, c&#x27;est le vert qui vaut 0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Vert<span class="fb">Retour : Le vert seul serait (0, 255, 0). Ici, la composante verte vaut <span class="ins">0 :</span> il n&#x27;y a pas de vert du tout.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Cyan<span class="fb">Retour : Le cyan mélange le vert et le <span class="ins">bleu :</span> (0, 255, 255). Ici, c&#x27;est le rouge qui est à fond.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Magenta<span class="fb">Retour : <span class="ins">Oui :</span> rouge à fond et bleu à fond, sans vert. Sur un écran, la lumière rouge et la lumière bleue donnent le magenta (un rose violacé).</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Couleurs] Le code du blanc</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>(0, 0, 0)<span class="fb">Retour : Toutes les lumières éteintes : c&#x27;est le noir. Sur un écran, on ajoute de la lumière pour éclaircir.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>(1, 1, 1)<span class="fb">Retour : 1 est une lumière presque éteinte : (1, 1, 1) est un noir. Chaque composante va de 0 à 255.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>(255, 255, 255)<span class="fb">Retour : Oui : rouge, vert et bleu à fond donnent le blanc. Sur un écran, la lumière s&#x27;ajoute.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>(128, 128, 128)<span class="fb">Retour : Trois composantes égales donnent bien un gris ; à 128, c&#x27;est un gris moyen. Le blanc demande le maximum, 255.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>(0, 0, 0)<span class="fb">Retour : Toutes les lumières <span class="ins">éteintes :</span> c&#x27;est le noir. Sur un écran, on ajoute de la lumière pour éclaircir.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>(1, 1, 1)<span class="fb">Retour : 1 est une lumière presque <span class="ins">éteinte :</span> (1, 1, 1) est un noir. Chaque composante va de 0 à 255.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>(255, 255, 255)<span class="fb">Retour : <span class="ins">Oui :</span> rouge, vert et bleu à fond donnent le blanc. Sur un écran, la lumière s&#x27;ajoute.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>(128, 128, 128)<span class="fb">Retour : Trois composantes égales donnent bien un <span class="ins">gris ;</span> à 128, c&#x27;est un gris moyen. Le blanc demande le maximum, 255.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Couleurs] Synthèse additive et soustractive</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Écran : synthèse soustractive ; imprimante : synthèse additive<span class="fb">Retour : C&#x27;est l&#x27;inverse : l&#x27;écran part du noir et ajoute des lumières ; l&#x27;encre part du papier blanc et absorbe de la lumière.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écran et imprimante utilisent les mêmes couleurs primaires<span class="fb">Retour : Les primaires sont différentes : rouge, vert, bleu pour l&#x27;écran ; cyan, magenta, jaune pour l&#x27;encre.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écran : couleurs en binaire ; imprimante : en décimal<span class="fb">Retour : La façon d&#x27;écrire les nombres ne change rien aux couleurs. La différence est physique : ajouter ou retirer de la lumière.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écran : synthèse additive ; imprimante : synthèse soustractive<span class="fb">Retour : Oui : sur l&#x27;écran, on part du noir et on ajoute des lumières (tout à fond : blanc). L&#x27;encre retire de la lumière au papier blanc.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écran : synthèse soustractive ; imprimante : synthèse additive<span class="fb">Retour : C&#x27;est <span class="ins">l&#x27;inverse :</span> l&#x27;écran part du noir et ajoute des <span class="ins">lumières ;</span> l&#x27;encre part du papier blanc et absorbe de la lumière.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écran et imprimante utilisent les mêmes couleurs primaires<span class="fb">Retour : Les primaires sont <span class="ins">différentes :</span> rouge, vert, bleu pour <span class="ins">l&#x27;écran ;</span> cyan, magenta, jaune pour l&#x27;encre.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écran : couleurs en binaire ; imprimante : en décimal<span class="fb">Retour : La façon d&#x27;écrire les nombres ne change rien aux couleurs. La différence est <span class="ins">physique :</span> ajouter ou retirer de la lumière.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écran : synthèse additive ; imprimante : synthèse soustractive<span class="fb">Retour : <span class="ins">Oui :</span> sur l&#x27;écran, on part du noir et on ajoute des lumières (tout à <span class="ins">fond :</span> blanc). L&#x27;encre retire de la lumière au papier blanc.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Couleurs] La plus grande valeur d&#x27;un octet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,9 +132,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>255<span class="fb">Retour : Oui : 2⁸ - 1 = 255. C&#x27;est pourquoi chaque composante va de 0 à 255 : 256 valeurs sur un octet.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>128<span class="fb">Retour : 128 est le poids du seul bit de gauche (10000000). Ici, les huit bits sont à 1 : 128 + 64 + … + 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>155<span class="fb">Retour : Huit bits à 1 donnent la plus grande valeur d&#x27;un octet : 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>255<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">2⁸ - 1 = 255.</span> C&#x27;est pourquoi chaque composante va de 0 à <span class="ins">255 :</span> 256 valeurs sur un octet.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>128<span class="fb">Retour : 128 est le poids du seul bit de gauche (10000000). Ici, les huit bits sont à <span class="ins">1 :</span> <span class="ins">128 + 64 + … + 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>155<span class="fb">Retour : Huit bits à 1 donnent la plus grande valeur d&#x27;un <span class="ins">octet :</span> 128 <span class="ins">+ 64</span> <span class="ins">+ 32</span> <span class="ins">+ 16</span> <span class="ins">+ 8</span> <span class="ins">+ 4</span> <span class="ins">+ 2</span> <span class="ins">+ 1</span> <span class="ins">= 255.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>256<span class="fb">Retour : 256 est le nombre de valeurs possibles, de 0 à 255. La plus grande est 255.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Données] La plus petite unité</h2>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>L&#x27;octet<span class="fb">Retour : Un octet regroupe 8 bits : ce n&#x27;est pas la plus petite unité.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le bit<span class="fb">Retour : Oui : un bit (de l&#x27;anglais binary digit, « chiffre binaire ») vaut 0 ou 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>L&#x27;octet<span class="fb">Retour : Un octet regroupe 8 <span class="ins">bits :</span> ce n&#x27;est pas la plus petite unité.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le bit<span class="fb">Retour : <span class="ins">Oui :</span> un bit (de l&#x27;anglais binary digit, <span class="ins">« chiffre</span> <span class="ins">binaire »)</span> vaut 0 ou 1.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le hertz<span class="fb">Retour : Le hertz mesure une fréquence (par exemple la vitesse d&#x27;un processeur), pas une quantité d&#x27;information.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Le kilooctet (ko)<span class="fb">Retour : Un kilooctet vaut 1 000 octets : c&#x27;est une grande unité.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le kilooctet (ko)<span class="fb">Retour : Un kilooctet vaut 1 000 <span class="ins">octets :</span> c&#x27;est une grande unité.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Données] L&#x27;octet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 octet = 8 bits<span class="fb">Retour : Oui : un octet, c&#x27;est 8 bits. Il code 2⁸ = 256 valeurs, de 0 à 255 : exactement une composante R, V ou B.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 octet = 8 bits<span class="fb">Retour : <span class="ins">Oui :</span> un octet, c&#x27;est 8 bits. Il code <span class="ins">2⁸ = 256</span> valeurs, de 0 à <span class="ins">255 :</span> exactement une composante R, V ou B.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>1 octet = 4 bits<span class="fb">Retour : 4 bits forment un quartet, la moitié d&#x27;un octet.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>1 octet = 10 bits<span class="fb">Retour : On pense souvent à 10 comme en décimal, mais un octet regroupe 8 bits.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1 bit = 8 octets<span class="fb">Retour : C&#x27;est l&#x27;inverse : le bit est la plus petite unité, et l&#x27;octet en contient 8.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1 bit = 8 octets<span class="fb">Retour : C&#x27;est <span class="ins">l&#x27;inverse :</span> le bit est la plus petite unité, et l&#x27;octet en contient 8.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Pixels] Un pixel en niveaux de gris</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,9 +165,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 octet<span class="fb">Retour : Oui : 256 valeurs, de 0 à 255, tiennent dans un octet (8 bits). Un pixel en couleur RVB en demande 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2 octets<span class="fb">Retour : Un octet code déjà 256 valeurs, de 0 à 255 : c&#x27;est assez pour une seule composante.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>3 octets<span class="fb">Retour : 3 octets, c&#x27;est un pixel en couleur : un pour R, un pour V, un pour B. En gris, il n&#x27;y a qu&#x27;une composante.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 octet<span class="fb">Retour : <span class="ins">Oui :</span> 256 valeurs, de 0 à 255, tiennent dans un octet (8 bits). Un pixel en couleur RVB en demande 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2 octets<span class="fb">Retour : Un octet code déjà 256 valeurs, de 0 à <span class="ins">255 :</span> c&#x27;est assez pour une seule composante.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3 octets<span class="fb">Retour : 3 octets, c&#x27;est un pixel en <span class="ins">couleur :</span> un pour R, un pour V, un pour B. En gris, il n&#x27;y a qu&#x27;une composante.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>8 octets<span class="fb">Retour : Tu confonds peut-être avec les 8 bits d&#x27;un octet. Une valeur de 0 à 255 tient dans 1 octet.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Pixels] La taille d&#x27;une image sans compression</h2>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>500 000 octets<span class="fb">Retour : C&#x27;est le nombre de pixels. Chaque pixel prend 3 octets (R, V, B) : il faut multiplier par 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>3 octets<span class="fb">Retour : C&#x27;est la taille d&#x27;un seul pixel. L&#x27;image en a 1 000 × 500 = 500 000.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>12 000 000 octets<span class="fb">Retour : Tu as multiplié par 8 en plus : c&#x27;est le nombre de bits. 1 500 000 octets = 12 000 000 bits.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 500 000 octets<span class="fb">Retour : Oui : 1 000 × 500 = 500 000 pixels, × 3 octets = 1 500 000 octets, soit 1,5 Mo environ.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>500 000 octets<span class="fb">Retour : C&#x27;est le nombre de pixels. Chaque pixel prend 3 octets (R, V, <span class="ins">B) :</span> il faut multiplier par 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3 octets<span class="fb">Retour : C&#x27;est la taille d&#x27;un seul pixel. L&#x27;image en a 1 <span class="ins">000 × 500 = 500</span> 000.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>12 000 000 octets<span class="fb">Retour : Tu as multiplié par 8 en <span class="ins">plus :</span> c&#x27;est le nombre de bits. 1 500 000 <span class="ins">octets = 12</span> 000 000 bits.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>1 500 000 octets<span class="fb">Retour : <span class="ins">Oui :</span> 1 <span class="ins">000 × 500 = 500</span> 000 <span class="ins">pixels, × 3</span> <span class="ins">octets = 1</span> 500 000 octets, soit 1,5 Mo environ.</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [Pixels] La profondeur de couleur</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>768<span class="fb">Retour : Tu as additionné (256 × 3). Mais chaque valeur de R se combine avec chaque valeur de V et de B : on multiplie, 256 × 256 × 256.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>16 777 216<span class="fb">Retour : Oui : 256 × 256 × 256 = 2²⁴ = 16 777 216 couleurs, plus de 16 millions.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>768<span class="fb">Retour : Tu as additionné <span class="ins">(256 × 3).</span> Mais chaque valeur de R se combine avec chaque valeur de V et de <span class="ins">B :</span> on multiplie, <span class="ins">256 × 256 × 256.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>16 777 216<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">256 × 256 × 256</span> <span class="ins">= 2²⁴</span> <span class="ins">= 16</span> 777 216 couleurs, plus de 16 millions.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>24<span class="fb">Retour : 24 est le nombre de bits. Avec 24 bits, on a 2²⁴ combinaisons possibles.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>765<span class="fb">Retour : 765 = 255 × 3 : c&#x27;est la somme des trois valeurs maximales, pas le nombre de couleurs.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>765<span class="fb">Retour : <span class="ins">765 = 255 × 3 :</span> c&#x27;est la somme des trois valeurs maximales, pas le nombre de couleurs.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [Pixels] La résolution</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -198,7 +199,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>L&#x27;image contient 300 pixels en tout<span class="fb">Retour : Le nombre total de pixels, c&#x27;est la définition. La résolution les rapporte à une longueur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>On aligne 300 pixels sur 2,54 cm<span class="fb">Retour : Oui : la résolution compte les pixels par unité de longueur. Plus elle est grande, plus l&#x27;image imprimée est fine.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>On aligne 300 pixels sur 2,54 cm<span class="fb">Retour : <span class="ins">Oui :</span> la résolution compte les pixels par unité de longueur. Plus elle est grande, plus l&#x27;image imprimée est fine.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Chaque pixel peut prendre 300 couleurs<span class="fb">Retour : Le nombre de couleurs dépend de la profondeur de couleur (en bits), pas de la résolution.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le fichier pèse 300 octets<span class="fb">Retour : La taille du fichier dépend de la définition et du codage, pas directement de la résolution.</span></li>
 </ol>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>grille[3][10] = (255, 0, 0)<span class="fb">Retour : Deux erreurs : (255, 0, 0) est le rouge, et les indices 3 et 10 visent la 4ᵉ ligne, 11ᵉ colonne.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>grille[3][10] = (0, 0, 255)<span class="fb">Retour : La couleur est juste, mais les indices commencent à 0 : la 3ᵉ ligne est la ligne 2.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>grille[2][9] = (0, 0, 255)<span class="fb">Retour : Oui : la 3ᵉ ligne a l&#x27;indice 2, la 10ᵉ colonne l&#x27;indice 9, et (0, 0, 255) est le bleu pur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>grille[2][9] = (0, 255, 0)<span class="fb">Retour : La position est juste, mais (0, 255, 0) est le vert : le bleu est la troisième composante.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>grille[3][10] = (255, 0, 0)<span class="fb">Retour : Deux <span class="ins">erreurs :</span> (255, 0, 0) est le rouge, et les indices 3 et 10 visent la 4ᵉ ligne, 11ᵉ colonne.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>grille[3][10] = (0, 0, 255)<span class="fb">Retour : La couleur est juste, mais les indices commencent à <span class="ins">0 :</span> la 3ᵉ ligne est la ligne 2.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>grille[2][9] = (0, 0, 255)<span class="fb">Retour : <span class="ins">Oui :</span> la 3ᵉ ligne a l&#x27;indice 2, la 10ᵉ colonne l&#x27;indice 9, et (0, 0, 255) est le bleu pur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>grille[2][9] = (0, 255, 0)<span class="fb">Retour : La position est juste, mais (0, 255, 0) est le <span class="ins">vert :</span> le bleu est la troisième composante.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Traitement] Une boucle qui dessine</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -222,7 +223,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <li><span class="etiquette-faux">Distracteur : </span>Une ligne horizontale noire<span class="fb">Retour : Une ligne horizontale garde le même indice de ligne, par exemple grille[5][i]. Ici, la ligne change à chaque tour.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Une colonne noire<span class="fb">Retour : Une colonne garde le même indice de colonne, par exemple grille[i][5]. Ici, la colonne change aussi.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le bord de l&#x27;image en noir<span class="fb">Retour : Pour le bord, il faudrait noircir la première et la dernière ligne, et la première et la dernière colonne.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une diagonale noire<span class="fb">Retour : Oui : la ligne et la colonne valent toutes deux i : (0, 0), (1, 1), (2, 2)… On noircit la diagonale.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une diagonale noire<span class="fb">Retour : <span class="ins">Oui :</span> la ligne et la colonne valent toutes deux <span class="ins">i :</span> (0, 0), (1, 1), (2, 2)… On noircit la diagonale.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [Traitement] Le négatif d&#x27;un pixel</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>-200 -150 0<span class="fb">Retour : Le programme ne change pas seulement le signe : il calcule 255 moins chaque valeur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>0 150 200<span class="fb">Retour : Le négatif n&#x27;inverse pas l&#x27;ordre des composantes : il calcule 255 - r, 255 - v, 255 - b.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>55 105 255<span class="fb">Retour : Oui : 255 - 200 = 55, 255 - 150 = 105, 255 - 0 = 255. L&#x27;orange devient un bleu : c&#x27;est le négatif.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>55 105 0<span class="fb">Retour : Attention à la dernière composante : 255 - 0 vaut 255, pas 0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>-200 -150 0<span class="fb">Retour : Le programme ne change pas seulement le <span class="ins">signe :</span> il calcule 255 moins chaque valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>0 150 200<span class="fb">Retour : Le négatif n&#x27;inverse pas l&#x27;ordre des <span class="ins">composantes :</span> il calcule <span class="ins">255 - r,</span> <span class="ins">255 - v,</span> <span class="ins">255 - b.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>55 105 255<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">255 - 200 = 55,</span> <span class="ins">255 - 150 = 105,</span> <span class="ins">255 - 0 = 255.</span> L&#x27;orange devient un <span class="ins">bleu :</span> c&#x27;est le négatif.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>55 105 0<span class="fb">Retour : Attention à la dernière <span class="ins">composante :</span> <span class="ins">255 - 0</span> vaut 255, pas 0.</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [Traitement] Passer en niveaux de gris</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,10 +242,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>300<span class="fb">Retour : 300 est la somme. Le programme la divise ensuite par 3 : c&#x27;est une moyenne.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>100<span class="fb">Retour : Oui : (90 + 180 + 30) // 3 = 300 // 3 = 100. Le pixel devient (100, 100, 100), un gris.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>180<span class="fb">Retour : Le programme ne garde pas la plus grande composante : il fait la moyenne des trois.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>90<span class="fb">Retour : Le programme ne garde pas la première composante : il calcule la moyenne des trois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>300<span class="fb">Retour : 300 est la somme. Le programme la divise ensuite par <span class="ins">3 :</span> c&#x27;est une moyenne.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>100<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">(90 + 180 + 30) // 3</span> <span class="ins">= 300 // 3</span> <span class="ins">= 100.</span> Le pixel devient (100, 100, 100), un gris.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>180<span class="fb">Retour : Le programme ne garde pas la plus grande <span class="ins">composante :</span> il fait la moyenne des trois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>90<span class="fb">Retour : Le programme ne garde pas la première <span class="ins">composante :</span> il calcule la moyenne des trois.</span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [Traitement] Éclaircir sans dépasser 255</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -252,10 +253,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>280<span class="fb">Retour : 230 + 50 = 280, mais min(255, 280) garde la plus petite des deux valeurs : 255. Une composante ne dépasse jamais 255.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>255<span class="fb">Retour : Oui : min garde la plus petite valeur entre 255 et 280. La composante reste dans les limites, 0 à 255.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>230<span class="fb">Retour : La ligne 2 change r : r + 50 donne 280, et min le ramène à 255.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>50<span class="fb">Retour : min compare 255 et r + 50, soit 280 : il ne renvoie pas 50.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>280<span class="fb">Retour : <span class="ins">230 + 50 = 280,</span> mais min(255, 280) garde la plus petite des deux <span class="ins">valeurs :</span> 255. Une composante ne dépasse jamais 255.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>255<span class="fb">Retour : <span class="ins">Oui :</span> min garde la plus petite valeur entre 255 et 280. La composante reste dans les limites, 0 à 255.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>230<span class="fb">Retour : La ligne 2 change <span class="ins">r :</span> <span class="ins">r + 50</span> donne 280, et min le ramène à 255.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>50<span class="fb">Retour : min compare 255 et <span class="ins">r + 50,</span> soit <span class="ins">280 :</span> il ne renvoie pas 50.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [Erreurs] Modifier un pixel rangé dans un tuple</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -263,10 +264,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Créer un nouveau triplet : pixel = (0, 0, 0)<span class="fb">Retour : Oui. Le message dit « un tuple ne permet pas de modifier un élément ». On range un nouveau triplet dans la variable.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel(0) = 0<span class="fb">Retour : Les parenthèses servent à appeler une fonction : Python affiche une SyntaxError. Le problème est le tuple.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel[0] == 0<span class="fb">Retour : Il n&#x27;y a plus d&#x27;erreur, mais == compare sans rien changer : le pixel reste (255, 0, 0).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel[1] = 0<span class="fb">Retour : On ne peut modifier aucun élément d&#x27;un tuple : Python afficherait la même erreur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Créer un nouveau triplet : pixel = (0, 0, 0)<span class="fb">Retour : Oui. Le message dit <span class="ins">« un</span> tuple ne permet pas de modifier un <span class="ins">élément ».</span> On range un nouveau triplet dans la variable.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel(0) = 0<span class="fb">Retour : Les parenthèses servent à appeler une <span class="ins">fonction :</span> Python affiche une SyntaxError. Le problème est le tuple.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel[0] == 0<span class="fb">Retour : Il n&#x27;y a plus d&#x27;erreur, <span class="ins">mais == compare</span> sans rien <span class="ins">changer :</span> le pixel reste (255, 0, 0).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire pixel[1] = 0<span class="fb">Retour : On ne peut modifier aucun élément d&#x27;un <span class="ins">tuple :</span> Python afficherait la même erreur.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -274,7 +275,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -335,6 +336,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -355,7 +364,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le constructeur<span class="fb">Retour : Oui. Au bac, on appelle __init__ le constructeur : elle s&#x27;exécute à chaque création d&#x27;objet et initialise ses attributs (en Python, c&#x27;est précisément une méthode d&#x27;initialisation).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le constructeur<span class="fb">Retour : Oui. Au bac, on appelle __init__ le <span class="ins">constructeur :</span> elle s&#x27;exécute à chaque création d&#x27;objet et initialise ses attributs (en Python, c&#x27;est précisément une méthode d&#x27;initialisation).</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Un accesseur<span class="fb">Retour : Un accesseur est une méthode qui renvoie la valeur d&#x27;un attribut (comme get_solde). __init__, elle, donne leurs premières valeurs aux attributs quand l&#x27;objet naît.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>La méthode principale<span class="fb">Retour : Le « programme principal » (ou le main d&#x27;autres langages) est autre chose : c&#x27;est la suite d&#x27;instructions qui lance le programme. __init__, elle, prépare chaque nouvel objet.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Un attribut de classe<span class="fb">Retour : Un attribut est une donnée (comme self.solde), pas une fonction. __init__ est une méthode : elle s&#x27;écrit avec def et reçoit self.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La méthode principale<span class="fb">Retour : Le <span class="ins">« programme</span> <span class="ins">principal »</span> (ou le main d&#x27;autres langages) est autre <span class="ins">chose :</span> c&#x27;est la suite d&#x27;instructions qui lance le programme. __init__, elle, prépare chaque nouvel objet.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Un attribut de classe<span class="fb">Retour : Un attribut est une donnée (comme self.solde), pas une fonction. __init__ est une <span class="ins">méthode :</span> elle s&#x27;écrit avec def et reçoit self.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [POO] Écrire l&#x27;en-tête d&#x27;une classe</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>class Domino:<span class="fb">Retour : Oui : le mot-clé class, le nom de la classe (avec une majuscule, par convention), puis les deux-points. Le corps de la classe est ensuite indenté.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Class Domino:<span class="fb">Retour : Python distingue majuscules et minuscules : le mot-clé s&#x27;écrit class, tout en minuscules. Class provoque une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>classe Domino:<span class="fb">Retour : Les mots-clés de Python sont en anglais : on écrit class, pas classe. Ici, Python signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>class Domino(self):<span class="fb">Retour : self est le premier paramètre des méthodes, pas de la classe. Entre parenthèses après le nom de la classe, Python attend une autre classe : ici, il ne connaît pas self et s&#x27;arrête (NameError).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>class Domino:<span class="fb">Retour : <span class="ins">Oui :</span> le mot-clé class, le nom de la classe (avec une majuscule, par convention), puis les deux-points. Le corps de la classe est ensuite indenté.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Class Domino:<span class="fb">Retour : Python distingue majuscules et <span class="ins">minuscules :</span> le mot-clé s&#x27;écrit class, tout en minuscules. Class provoque une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>classe Domino:<span class="fb">Retour : Les mots-clés de Python sont en <span class="ins">anglais :</span> on écrit class, pas classe. Ici, Python signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>class Domino(self):<span class="fb">Retour : self est le premier paramètre des méthodes, pas de la classe. Entre parenthèses après le nom de la classe, Python attend une autre <span class="ins">classe :</span> ici, il ne connaît pas self et s&#x27;arrête (NameError).</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [POO] Nommer les fonctions d&#x27;un objet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -89,8 +90,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>attributs<span class="fb">Retour : Les attributs sont les données d&#x27;un objet (self.solde, self.nom). Les fonctions qui agissent sur l&#x27;objet sont ses méthodes.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>classes<span class="fb">Retour : La classe est le modèle qui regroupe attributs et méthodes. Les fonctions qu&#x27;elle contient sont des méthodes.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>instances<span class="fb">Retour : Une instance est un objet fabriqué à partir de la classe, comme compte = Compte(...). Ce n&#x27;est pas une fonction.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>méthodes<span class="fb">Retour : Oui : une méthode est une fonction définie dans la classe, avec self comme premier paramètre. On l&#x27;appelle sur un objet : objet.methode().</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>instances<span class="fb">Retour : Une instance est un objet fabriqué à partir de la classe, comme <span class="ins">compte = Compte(...).</span> Ce n&#x27;est pas une fonction.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>méthodes<span class="fb">Retour : <span class="ins">Oui :</span> une méthode est une fonction définie dans la classe, avec self comme premier paramètre. On l&#x27;appelle sur un <span class="ins">objet :</span> objet.methode().</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [POO] Nommer les objets d&#x27;une classe</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -100,7 +101,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>attributs<span class="fb">Retour : Un attribut est une donnée rangée dans un objet, pas l&#x27;objet lui-même. Les objets fabriqués par une classe sont ses instances.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>fonctions<span class="fb">Retour : Une fonction est un morceau de code qu&#x27;on appelle. Les objets créés à partir d&#x27;une classe sont des instances.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>instances<span class="fb">Retour : Oui : chaque objet créé avec la classe est une instance de cette classe. On peut en créer autant qu&#x27;on veut, chacune avec ses propres valeurs d&#x27;attributs.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>instances<span class="fb">Retour : <span class="ins">Oui :</span> chaque objet créé avec la classe est une instance de cette classe. On peut en créer autant qu&#x27;on veut, chacune avec ses propres valeurs d&#x27;attributs.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>méthodes<span class="fb">Retour : Les méthodes sont les fonctions de la classe. Les objets qu&#x27;elle fabrique s&#x27;appellent des instances.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [POO] Suivre un attribut modifié par des méthodes</h2>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>100<span class="fb">Retour : 100 est la valeur donnée à la création. Mais deposer et retirer modifient self.solde : l&#x27;attribut change à chaque appel. Refais le calcul pas à pas.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>600<span class="fb">Retour : Oui : 100 au départ, puis 100 + 800 = 900, 900 - 500 = 400, 400 + 200 = 600. Chaque méthode modifie le même attribut self.solde.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>100<span class="fb">Retour : 100 est la valeur donnée à la création. Mais deposer et retirer modifient <span class="ins">self.solde :</span> l&#x27;attribut change à chaque appel. Refais le calcul pas à pas.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>600<span class="fb">Retour : <span class="ins">Oui :</span> 100 au départ, puis <span class="ins">100 + 800 = 900,</span> <span class="ins">900 - 500 = 400,</span> <span class="ins">400 + 200 = 600.</span> Chaque méthode modifie le même attribut self.solde.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>800<span class="fb">Retour : 800 est le montant du premier dépôt, pas le solde. Pars de 100, puis applique les trois appels dans l&#x27;ordre.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>200<span class="fb">Retour : 200 est le dernier montant déposé. Le solde garde la mémoire des opérations précédentes : 100, puis 900, 400 et 600.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>200<span class="fb">Retour : 200 est le dernier montant déposé. Le solde garde la mémoire des opérations <span class="ins">précédentes :</span> 100, puis 900, 400 et 600.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [POO] Paramètre ou attribut ?</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,9 +121,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>u.x<span class="fb">Retour : Oui : self.x = a range la valeur du paramètre a (ici 4) dans l&#x27;attribut x. On la lit ensuite avec u.x.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>u.a<span class="fb">Retour : a est le nom du paramètre, il n&#x27;existe que pendant l&#x27;exécution de __init__. La valeur 4 est rangée dans l&#x27;attribut x : u.a provoque une AttributeError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>u.b<span class="fb">Retour : b est un paramètre (il reçoit 5), pas un attribut de l&#x27;objet. Regarde à gauche des signes = : ce sont les attributs, self.x et self.y.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>u.x<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">self.x = a</span> range la valeur du paramètre a (ici 4) dans l&#x27;attribut x. On la lit ensuite avec u.x.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>u.a<span class="fb">Retour : a est le nom du paramètre, il n&#x27;existe que pendant l&#x27;exécution de __init__. La valeur 4 est rangée dans l&#x27;attribut <span class="ins">x :</span> u.a provoque une AttributeError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>u.b<span class="fb">Retour : b est un paramètre (il reçoit 5), pas un attribut de l&#x27;objet. Regarde à gauche des <span class="ins">signes = :</span> ce sont les attributs, self.x et self.y.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>u.y<span class="fb">Retour : self.y reçoit b, c&#x27;est-à-dire 5. Le premier argument, 4, va dans self.x.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [POO] Créer une instance</h2>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>p == Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : == compare deux valeurs, il ne range rien. Pour créer l&#x27;objet et le mettre dans p, il faut une affectation avec un seul signe =.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>p.Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : La notation p.quelque_chose sert à utiliser un objet qui existe déjà. Ici, p n&#x27;existe pas encore : on écrit p = Personne(...).</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>p = Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : Oui : on appelle la classe comme une fonction, avec les arguments de __init__ (sauf self), et on range l&#x27;objet obtenu dans p.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Personne.p(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : Personne.p chercherait une méthode p dans la classe, qui n&#x27;existe pas. On crée un objet en appelant la classe : Personne(...).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>p == Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : <span class="ins">== compare</span> deux valeurs, il ne range rien. Pour créer l&#x27;objet et le mettre dans p, il faut une affectation avec un seul signe =.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>p.Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : La notation p.quelque_chose sert à utiliser un objet qui existe déjà. Ici, p n&#x27;existe pas <span class="ins">encore :</span> on écrit <span class="ins">p = Personne(...).</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>p = Personne(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : <span class="ins">Oui :</span> on appelle la classe comme une fonction, avec les arguments de __init__ (sauf self), et on range l&#x27;objet obtenu dans p.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Personne.p(&#x27;Fatima&#x27;, 2008, &#x27;Sada&#x27;)<span class="fb">Retour : Personne.p chercherait une méthode p dans la classe, qui n&#x27;existe pas. On crée un objet en appelant la <span class="ins">classe :</span> Personne(...).</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [POO] Appeler une méthode sur la classe au lieu de l&#x27;objet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>True<span class="fb">Retour : Le triangle 3, 4, 5 est bien rectangle, et t.est_rectangle() afficherait True. Mais la dernière ligne appelle la méthode sur la classe Triangle, sans objet : self ne reçoit rien.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une erreur<span class="fb">Retour : Oui : Triangle.est_rectangle() n&#x27;a pas d&#x27;objet à mettre dans self. Python affiche « TypeError: Triangle.est_rectangle() missing 1 required positional argument: &#x27;self&#x27; ». Il fallait écrire t.est_rectangle().</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>False<span class="fb">Retour : Le calcul 9 + 16 = 25 donnerait True. Ici, le calcul n&#x27;a même pas lieu : la méthode est appelée sur la classe, sans objet pour self.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>L&#x27;adresse de l&#x27;objet, comme &lt;__main__.Triangle object at 0x…&gt;<span class="fb">Retour : Ce texte s&#x27;affiche quand on fait print(t) sans méthode __str__. Ici, on appelle une méthode, et sans objet : c&#x27;est une erreur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>True<span class="fb">Retour : Le triangle 3, 4, 5 est bien rectangle, et t.est_rectangle() afficherait True. Mais la dernière ligne appelle la méthode sur la classe Triangle, sans <span class="ins">objet :</span> self ne reçoit rien.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une erreur<span class="fb">Retour : <span class="ins">Oui :</span> Triangle.est_rectangle() n&#x27;a pas d&#x27;objet à mettre dans self. Python affiche <span class="ins">« TypeError:</span> Triangle.est_rectangle() missing 1 required positional argument: <span class="ins">&#x27;self&#x27; ».</span> Il fallait écrire t.est_rectangle().</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>False<span class="fb">Retour : Le calcul <span class="ins">9 + 16 = 25</span> donnerait True. Ici, le calcul n&#x27;a même pas <span class="ins">lieu :</span> la méthode est appelée sur la classe, sans objet pour self.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>L&#x27;adresse de l&#x27;objet, comme &lt;__main__.Triangle object at 0x…&gt;<span class="fb">Retour : Ce texte s&#x27;affiche quand on fait print(t) sans méthode __str__. Ici, on appelle une méthode, et sans <span class="ins">objet :</span> c&#x27;est une erreur.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [POO] Une méthode qui calcule à partir d&#x27;un attribut</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Ibrahim<span class="fb">Retour : Ibrahim est la valeur de l&#x27;attribut prenom. La méthode age renvoie un calcul : l&#x27;année donnée moins self.annee.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>19<span class="fb">Retour : Oui : age(2020) renvoie 2020 - self.annee, soit 2020 - 2001 = 19. Le paramètre a reçoit 2020, self reçoit l&#x27;objet ibrahim.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2001<span class="fb">Retour : 2001 est l&#x27;attribut annee. La méthode ne le renvoie pas tel quel : elle le soustrait à l&#x27;année passée en argument.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Chirongui<span class="fb">Retour : Chirongui est l&#x27;attribut village. age ne s&#x27;en sert pas : elle calcule a - self.annee.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Ibrahim<span class="fb">Retour : Ibrahim est la valeur de l&#x27;attribut prenom. La méthode age renvoie un <span class="ins">calcul :</span> l&#x27;année donnée moins self.annee.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>19<span class="fb">Retour : <span class="ins">Oui :</span> age(2020) renvoie <span class="ins">2020 - self.annee,</span> soit <span class="ins">2020 - 2001 = 19.</span> Le paramètre a reçoit 2020, self reçoit l&#x27;objet ibrahim.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2001<span class="fb">Retour : 2001 est l&#x27;attribut annee. La méthode ne le renvoie pas tel <span class="ins">quel :</span> elle le soustrait à l&#x27;année passée en argument.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Chirongui<span class="fb">Retour : Chirongui est l&#x27;attribut village. age ne s&#x27;en sert <span class="ins">pas :</span> elle calcule <span class="ins">a - self.annee.</span></span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [POO] Suivre une chaîne de maillons</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>a.suivant.valeur<span class="fb">Retour : a.suivant vaut None : a est le dernier maillon. None n&#x27;a pas d&#x27;attribut valeur, d&#x27;où une AttributeError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>a.valeur.suivant<span class="fb">Retour : a.valeur vaut 10, un entier : un entier n&#x27;a pas d&#x27;attribut suivant. Lis de gauche à droite : d&#x27;abord le maillon, puis son attribut.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>a.suivant.valeur<span class="fb">Retour : a.suivant vaut <span class="ins">None :</span> a est le dernier maillon. None n&#x27;a pas d&#x27;attribut valeur, d&#x27;où une AttributeError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>a.valeur.suivant<span class="fb">Retour : a.valeur vaut 10, un <span class="ins">entier :</span> un entier n&#x27;a pas d&#x27;attribut suivant. Lis de gauche à <span class="ins">droite :</span> d&#x27;abord le maillon, puis son attribut.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>c.valeur.suivant<span class="fb">Retour : c.valeur vaut 30, un entier, qui n&#x27;a pas d&#x27;attribut suivant. Il faut d&#x27;abord passer au maillon suivant, puis lire sa valeur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>c.suivant.valeur<span class="fb">Retour : Oui : c.suivant est le maillon b, et b.valeur vaut 20. On lit de gauche à droite, un attribut après l&#x27;autre.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>c.suivant.valeur<span class="fb">Retour : <span class="ins">Oui :</span> c.suivant est le maillon b, et b.valeur vaut 20. On lit de gauche à droite, un attribut après l&#x27;autre.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [POO] Modifier un attribut puis appeler une méthode</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>12<span class="fb">Retour : 12, c&#x27;est 5 + 3 + 4 : tu as oublié la ligne a.valeur = a.valeur + 2, qui fait passer l&#x27;attribut à 7 avant l&#x27;appel de truc.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : 3 est l&#x27;argument donné à truc. La méthode renvoie self.valeur + chose, et b est ensuite augmenté de 4.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>12<span class="fb">Retour : 12, c&#x27;est <span class="ins">5 + 3 + 4 :</span> tu as oublié la ligne a.valeur <span class="ins">= a.valeur + 2,</span> qui fait passer l&#x27;attribut à 7 avant l&#x27;appel de truc.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : 3 est l&#x27;argument donné à truc. La méthode renvoie <span class="ins">self.valeur + chose,</span> et b est ensuite augmenté de 4.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : 10 est bien la valeur renvoyée par a.truc(3). Mais la dernière ligne ajoute encore 4 à b.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>14<span class="fb">Retour : Oui : l&#x27;attribut passe de 5 à 7, truc(3) renvoie 7 + 3 = 10, puis b = 10 + 4 = 14.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>14<span class="fb">Retour : <span class="ins">Oui :</span> l&#x27;attribut passe de 5 à 7, truc(3) renvoie <span class="ins">7 + 3 = 10,</span> puis <span class="ins">b = 10 + 4 = 14.</span></span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [POO] Une méthode qui compare deux objets</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>x.mystere(x)<span class="fb">Retour : self et autre sont alors le même objet : 100 &gt; 100 est faux. Une valeur n&#x27;est jamais strictement plus grande qu&#x27;elle-même.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>y.mystere(x)<span class="fb">Retour : Ici self est y (80) et autre est x (100) : 80 &gt; 100 est faux. L&#x27;objet placé avant le point prend la place de self.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>x.mystere(y)<span class="fb">Retour : Oui : self est x (100) et autre est y (80) ; 100 &gt; 80 vaut True. L&#x27;objet avant le point devient self.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>y.mystere(y)<span class="fb">Retour : 80 &gt; 80 est faux : comparer un objet à lui-même avec &gt; donne toujours False.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>x.mystere(x)<span class="fb">Retour : self et autre sont alors le même <span class="ins">objet :</span> <span class="ins">100 &gt; 100</span> est faux. Une valeur n&#x27;est jamais strictement plus grande qu&#x27;elle-même.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>y.mystere(x)<span class="fb">Retour : Ici self est y (80) et autre est x <span class="ins">(100) :</span> <span class="ins">80 &gt; 100</span> est faux. L&#x27;objet placé avant le point prend la place de self.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>x.mystere(y)<span class="fb">Retour : <span class="ins">Oui :</span> self est x (100) et autre est y <span class="ins">(80) ;</span> <span class="ins">100 &gt; 80</span> vaut True. L&#x27;objet avant le point devient self.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>y.mystere(y)<span class="fb">Retour : <span class="ins">80 &gt; 80</span> est <span class="ins">faux :</span> comparer un objet à lui-même <span class="ins">avec &gt; donne</span> toujours False.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [POO] Passer un attribut en argument</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,10 +198,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>anli.mystere(sitti)<span class="fb">Retour : x reçoit alors l&#x27;objet sitti, pas une chaîne : &#x27;ANLI&#x27; + sitti provoque une TypeError. Il faut passer son attribut, sitti.nom.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>mystere(anli, sitti.nom)<span class="fb">Retour : mystere est une méthode : elle n&#x27;existe pas seule, hors de la classe. Python répond NameError. On l&#x27;appelle sur un objet : anli.mystere(...).</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>anli.mystere(sitti.nom)<span class="fb">Retour : Oui : self.nom vaut &#x27;ANLI&#x27; et x reçoit sitti.nom, la chaîne &#x27;SITTI&#x27;. &#x27;ANLI&#x27; + &#x27;SITTI&#x27; donne &#x27;ANLISITTI&#x27;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>mystere(anli, sitti)<span class="fb">Retour : Deux erreurs : mystere ne s&#x27;appelle pas sans objet devant (NameError), et sitti est un objet, pas une chaîne.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>anli.mystere(sitti)<span class="fb">Retour : x reçoit alors l&#x27;objet sitti, pas une <span class="ins">chaîne :</span> <span class="ins">&#x27;ANLI&#x27; + sitti</span> provoque une TypeError. Il faut passer son attribut, sitti.nom.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>mystere(anli, sitti.nom)<span class="fb">Retour : mystere est une <span class="ins">méthode :</span> elle n&#x27;existe pas seule, hors de la classe. Python répond NameError. On l&#x27;appelle sur un <span class="ins">objet :</span> anli.mystere(...).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>anli.mystere(sitti.nom)<span class="fb">Retour : <span class="ins">Oui :</span> self.nom vaut &#x27;ANLI&#x27; et x reçoit sitti.nom, la chaîne &#x27;SITTI&#x27;. <span class="ins">&#x27;ANLI&#x27; + &#x27;SITTI&#x27;</span> donne &#x27;ANLISITTI&#x27;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>mystere(anli, sitti)<span class="fb">Retour : Deux <span class="ins">erreurs :</span> mystere ne s&#x27;appelle pas sans objet devant (NameError), et sitti est un objet, pas une chaîne.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [POO] Attribut et variable de même nom</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -209,9 +210,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>&#x27;nom&#x27;<span class="fb">Retour : &#x27;nom&#x27; est la valeur de la variable nom du programme principal. bob.nom désigne l&#x27;attribut de l&#x27;objet, qui vaut &#x27;BOB&#x27;.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>&#x27;BOB&#x27;<span class="fb">Retour : Oui : bob.nom est l&#x27;attribut de l&#x27;objet bob, qui a reçu &#x27;BOB&#x27; à la création. La variable nom du programme est une autre case mémoire.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une erreur, car nom désigne deux choses<span class="fb">Retour : Python les distingue sans peine : nom seul est une variable, bob.nom est l&#x27;attribut de bob. Aucune erreur ici.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Eleve<span class="fb">Retour : Eleve est la classe. bob.nom lit un attribut de l&#x27;objet bob : la chaîne qu&#x27;on lui a donnée à la création.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>&#x27;BOB&#x27;<span class="fb">Retour : <span class="ins">Oui :</span> bob.nom est l&#x27;attribut de l&#x27;objet bob, qui a reçu &#x27;BOB&#x27; à la création. La variable nom du programme est une autre case mémoire.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une erreur, car nom désigne deux choses<span class="fb">Retour : Python les distingue sans <span class="ins">peine :</span> nom seul est une variable, bob.nom est l&#x27;attribut de bob. Aucune erreur ici.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Eleve<span class="fb">Retour : Eleve est la classe. bob.nom lit un attribut de l&#x27;objet <span class="ins">bob :</span> la chaîne qu&#x27;on lui a donnée à la création.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [POO] Ce que désigne self</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -219,10 +220,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>La classe Compte<span class="fb">Retour : La classe est le modèle commun. self désigne un objet précis : celui qui est écrit avant le point, ici compte.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La classe Compte<span class="fb">Retour : La classe est le modèle commun. self désigne un objet <span class="ins">précis :</span> celui qui est écrit avant le point, ici compte.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La valeur 50<span class="fb">Retour : 50 va dans le deuxième paramètre, montant. Le premier, self, reçoit automatiquement l&#x27;objet placé avant le point.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une copie de l&#x27;objet compte<span class="fb">Retour : Ce n&#x27;est pas une copie : self est l&#x27;objet lui-même. C&#x27;est pour cela que self.solde = ... modifie vraiment compte.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>L&#x27;objet compte<span class="fb">Retour : Oui : Python donne à self l&#x27;objet sur lequel on appelle la méthode. compte.deposer(50) revient à Compte.deposer(compte, 50).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une copie de l&#x27;objet compte<span class="fb">Retour : Ce n&#x27;est pas une <span class="ins">copie :</span> self est l&#x27;objet lui-même. C&#x27;est pour cela que <span class="ins">self.solde = ...</span> modifie vraiment compte.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>L&#x27;objet compte<span class="fb">Retour : <span class="ins">Oui :</span> Python donne à self l&#x27;objet sur lequel on appelle la méthode. compte.deposer(50) revient à Compte.deposer(compte, 50).</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [POO] Appeler une méthode depuis une autre méthode</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>self.deposer(50)<span class="fb">Retour : Oui : self.deposer(50) appelle la méthode sur l&#x27;objet courant ; Python met cet objet dans self et 50 dans montant.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>self.deposer(self, 50)<span class="fb">Retour : C&#x27;est l&#x27;erreur la plus fréquente : avec self.deposer, Python passe déjà l&#x27;objet à self. Le redonner fait un argument de trop (TypeError).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>self.deposer(50)<span class="fb">Retour : <span class="ins">Oui :</span> self.deposer(50) appelle la méthode sur l&#x27;objet <span class="ins">courant ;</span> Python met cet objet dans self et 50 dans montant.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>self.deposer(self, 50)<span class="fb">Retour : C&#x27;est l&#x27;erreur la plus <span class="ins">fréquente :</span> avec self.deposer, Python passe déjà l&#x27;objet à self. Le redonner fait un argument de trop (TypeError).</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>deposer(50)<span class="fb">Retour : Sans objet devant, Python cherche une fonction deposer hors de la classe et ne la trouve pas (NameError). Il faut écrire self.deposer(50).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Compte.deposer(50)<span class="fb">Retour : Appelée sur la classe, la méthode ne reçoit pas d&#x27;objet : 50 irait dans self et montant manquerait (TypeError).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Compte.deposer(50)<span class="fb">Retour : Appelée sur la classe, la méthode ne reçoit pas <span class="ins">d&#x27;objet :</span> 50 irait dans self et montant manquerait (TypeError).</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [POO] Le mot-clé qui définit une classe</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -243,7 +244,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>def<span class="fb">Retour : def définit une fonction ou une méthode. Pour définir un type d&#x27;objet, c&#x27;est-à-dire une classe, on utilise class.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>__init__<span class="fb">Retour : __init__ est le nom du constructeur, une méthode écrite dans la classe. Le mot-clé qui ouvre la classe est class.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>class<span class="fb">Retour : Oui : class Nom: ouvre la définition d&#x27;une classe, c&#x27;est-à-dire d&#x27;un nouveau type d&#x27;objet. Ses méthodes, dont __init__, sont définies dedans avec def.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>class<span class="fb">Retour : <span class="ins">Oui :</span> class Nom: ouvre la définition d&#x27;une classe, c&#x27;est-à-dire d&#x27;un nouveau type d&#x27;objet. Ses méthodes, dont __init__, sont définies dedans avec def.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>__str__<span class="fb">Retour : __str__ est une méthode spéciale qui donne le texte affiché par print. Elle se range dans une classe définie avec class.</span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [POO] Ce que contient x après x = Entier()</h2>
@@ -252,10 +253,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>x est la classe Entier elle-même<span class="fb">Retour : Les parenthèses appellent la classe : elles fabriquent un nouvel objet. x contient cet objet, pas la classe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>x est la classe Entier elle-même<span class="fb">Retour : Les parenthèses appellent la <span class="ins">classe :</span> elles fabriquent un nouvel objet. x contient cet objet, pas la classe.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>x contient une valeur de type int<span class="fb">Retour : Le nom Entier fait penser aux entiers, mais x a le type Entier, une classe définie par le programme, pas le type int.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>x est une méthode de la classe Entier<span class="fb">Retour : Une méthode est une fonction définie dans la classe avec def. Ici, x reçoit l&#x27;objet que fabrique l&#x27;appel Entier().</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>x est une instance de la classe Entier<span class="fb">Retour : Oui : Entier() crée un objet de la classe Entier, une instance. type(x) affiche &lt;class &#x27;__main__.Entier&#x27;&gt;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>x est une instance de la classe Entier<span class="fb">Retour : <span class="ins">Oui :</span> Entier() crée un objet de la classe Entier, une instance. type(x) affiche &lt;class &#x27;__main__.Entier&#x27;&gt;.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [POO] Appeler une méthode sans argument</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -263,10 +264,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>volume(o)<span class="fb">Retour : volume est une méthode : elle n&#x27;existe pas hors de la classe (NameError). On l&#x27;appelle sur l&#x27;objet : o.volume().</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>o.volume()<span class="fb">Retour : Oui : o.volume() appelle la méthode sur o, qui devient self. Les parenthèses restent vides, car volume n&#x27;a pas d&#x27;autre paramètre.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>o.volume(self)<span class="fb">Retour : self ne s&#x27;écrit que dans la définition. À l&#x27;appel, Python remplit self tout seul avec o ; écrire self ici provoque une NameError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>volume(self)<span class="fb">Retour : Hors de la classe, ni volume ni self n&#x27;existent. On écrit l&#x27;objet, un point, puis la méthode : o.volume().</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>volume(o)<span class="fb">Retour : volume est une <span class="ins">méthode :</span> elle n&#x27;existe pas hors de la classe (NameError). On l&#x27;appelle sur <span class="ins">l&#x27;objet :</span> o.volume().</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>o.volume()<span class="fb">Retour : <span class="ins">Oui :</span> o.volume() appelle la méthode sur o, qui devient self. Les parenthèses restent vides, car volume n&#x27;a pas d&#x27;autre paramètre.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>o.volume(self)<span class="fb">Retour : self ne s&#x27;écrit que dans la définition. À l&#x27;appel, Python remplit self tout seul avec <span class="ins">o ;</span> écrire self ici provoque une NameError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>volume(self)<span class="fb">Retour : Hors de la classe, ni volume ni self n&#x27;existent. On écrit l&#x27;objet, un point, puis la <span class="ins">méthode :</span> o.volume().</span></li>
 </ol>
 </section><section class="q" id="q20"><h2>20. [POO] Ce qu&#x27;affiche print avec __str__</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -274,10 +275,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Segment : [(4.0, 3.0), (2.0, 1.0)]<span class="fb">Retour : Oui : print(s) utilise __str__, qui place l&#x27;origine (4.0, 3.0) puis l&#x27;extrémité (2.0, 1.0). Les valeurs gardent leur type flottant.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Segment : [(4, 3), (2, 1)]<span class="fb">Retour : Les coordonnées ont été données avec une virgule décimale (4.0, 3.0…) : ce sont des flottants, et Python les affiche 4.0, 3.0.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Segment : [(2.0, 1.0), (4.0, 3.0)]<span class="fb">Retour : L&#x27;ordre est inversé : orig reçoit les deux premiers arguments (4.0 et 3.0), extrem les deux derniers.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>&lt;__main__.Segment object at 0x…&gt;<span class="fb">Retour : C&#x27;est l&#x27;affichage d&#x27;un objet sans méthode __str__. Ici, Segment en a une : print(s) affiche le texte qu&#x27;elle renvoie.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Segment : [(4.0, 3.0), (2.0, 1.0)]<span class="fb">Retour : <span class="ins">Oui :</span> print(s) utilise __str__, qui place l&#x27;origine (4.0, 3.0) puis l&#x27;extrémité (2.0, 1.0). Les valeurs gardent leur type flottant.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Segment : [(4, 3), (2, 1)]<span class="fb">Retour : Les coordonnées ont été données avec une virgule décimale (4.0, <span class="ins">3.0…) :</span> ce sont des flottants, et Python les affiche 4.0, 3.0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Segment : [(2.0, 1.0), (4.0, 3.0)]<span class="fb">Retour : L&#x27;ordre est <span class="ins">inversé :</span> orig reçoit les deux premiers arguments (4.0 et 3.0), extrem les deux derniers.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>&lt;__main__.Segment object at 0x…&gt;<span class="fb">Retour : C&#x27;est l&#x27;affichage d&#x27;un objet sans méthode __str__. Ici, Segment en a <span class="ins">une :</span> print(s) affiche le texte qu&#x27;elle renvoie.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -285,7 +286,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -346,6 +347,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -366,7 +375,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }
