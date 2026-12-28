@@ -8,7 +8,7 @@ Usage (à la racine du dépôt) :
   DOSSIER      dossier du TD, créé s'il n'existe pas (ex. nsi1/fichiers/boucles-td1) ; le script y écrit index.html
   --id         identifiant unique et stable (minuscules, chiffres, tirets), ex. nsi1-boucles-td1
   --titre      le titre ; `for` entre accents graves devient du code ; dans l'onglet (<title>), il est précédé du genre :
-               « TD : Titre » (espace insécable) ; le bandeau, dont la puce dit le genre, porte le titre seul
+               « TD : Titre » (espace insécable), « CC : Titre » avec --controle ; le bandeau, dont la puce dit le genre, porte le titre seul
   --niveau     ex. « SNT », « 1re NSI », « Tle NSI »
   --chapitre   ex. « Programmer en Python »
   --bandeau    facultatif : force le paysage (1 : le cône et la baie · 2 : l'îlot et le lagon · 3 : la ville et la barge ·
@@ -19,7 +19,7 @@ Usage (à la racine du dépôt) :
                Aucune correspondance avec le chapitre.
   --quiz       adresse du cours-quizz du chapitre (QR code fabriqué ici, hors ligne) ; sans --quiz, pas de QR code
   --accroche   une ligne sous le titre (facultatif)
-  --controle   bandeau de 20 mm et puce « Contrôle » (le margouillat va alors sur le mémo ou le pied)
+  --controle   bandeau de 20 mm, puce « Contrôle » et « CC : Titre » dans l'onglet, quel que soit --genre (le margouillat va alors sur le mémo ou le pied)
   --genre      la puce du bandeau : TD (par défaut), DM, TP, Activité, Séance
   --auteurs    tous les auteurs et autrices, séparés par « ; » : ils vont dans le pied de la page et dans
                le pied de chaque page imprimée (data-auteurs) ; par défaut « Babash - NSI Tani Malandi »
@@ -211,10 +211,12 @@ def titre_html(t):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(t, quote=False))
 
 
-def titre_page(genre, titre):
+def titre_page(genre, titre, controle=False):
     """Le <title> : « TD : Titre », espace insécable écrite par son code (enseignant, 8/12 : « tout ce qui est TD commence
-    par TD » ; « Plutôt TD : »). Un titre donné avec son préfixe ne le reçoit pas deux fois."""
-    titre = re.sub(rf"^{re.escape(genre)}\s*:\s*", "", titre)
+    par TD » ; « Plutôt TD : ») ; « CC : Titre » avec --controle. Un titre donné avec son préfixe ne le reçoit pas deux fois."""
+    prefixes = ("CC", "Contrôle") if controle else (genre,)
+    genre = prefixes[0]
+    titre = re.sub(rf"^(?:{'|'.join(map(re.escape, prefixes))})\s*:\s*", "", titre)
     return f"{html.escape(genre)}&#xa0;: {html.escape(titre)}"
 
 
@@ -263,7 +265,7 @@ def main():
               f'{qr_svg(o.quiz)}<span>Cours-quizz</span></a>')
     remplacements = {
         "ID": o.id,
-        "TITRE_PAGE": titre_page("Contrôle" if o.controle else o.genre, titre_txt),
+        "TITRE_PAGE": titre_page(o.genre, titre_txt, o.controle),
         "TITRE_HTML": titre_html(o.titre),
         "DESCRIPTION": html.escape(f"{o.genre} en ligne auto-correctif : {titre_txt} ({o.niveau}, {o.chapitre})."),
         "NIVEAU": html.escape(o.niveau),
