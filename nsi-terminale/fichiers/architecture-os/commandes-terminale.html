@@ -256,10 +256,11 @@
     <div class="td-correction"><p><code>chown</code> (<i>CHange OWNer</i>) <b>change le propriétaire</b> d'un fichier. Il faut les droits de <code>root</code>, l'administrateur·rice : d'où <code>sudo</code>. Exemple : <code>sudo&#xa0;chown&#xa0;prof&#xa0;a.py</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q18" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="passwd|sudo passwd|passwd [nom]|passwd nsi">
+  <section class="td-q" data-type="courte" id="q18" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="passwd|passwd [nom]|passwd nsi|sudo passwd nsi|sudo passwd [nom]">
     <p class="td-consigne">Quelle commande sert à modifier le mot de passe de l'utilisateur·rice ?</p>
     <p class="td-retour" data-si="password">Presque : sous Linux, ce mot est abrégé.</p>
-    <p class="td-retour" data-si="Passwd|PASSWD|Sudo passwd|SUDO passwd|SUDO PASSWD|sudo Passwd|Passwd [nom]|PASSWD [nom]|Passwd nsi|PASSWD nsi|PASSWD NSI">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="sudo passwd">Avec sudo et sans nom, c'est le mot de passe de root qui change, pas le tien.</p>
+    <p class="td-retour" data-si="Passwd|PASSWD|Sudo passwd|SUDO passwd|SUDO PASSWD|sudo Passwd|Passwd [nom]|PASSWD [nom]|Passwd nsi|PASSWD nsi|PASSWD NSI|Sudo passwd nsi|SUDO passwd nsi|SUDO PASSWD NSI|sudo Passwd nsi|Sudo passwd [nom]">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>password</i>, en abrégé : six lettres.</p>
     <div class="td-correction"><p><code>passwd</code> <b>modifie le mot de passe</b> de l'utilisateur·rice. Exemple : <code>passwd</code>.</p></div>
   </section>
