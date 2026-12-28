@@ -337,15 +337,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   Depuis T489 (28 décembre 2026, publié par T491), il relit aussi le nom des polices dans le PDF qu'il vient de faire et
   refuse celle que la page ne charge pas : le texte d'une image SVG, d'un `iframe` ou d'une zone de saisie est ainsi
   contrôlé, et le PDF déjà en place reste intact après un refus. Sans balise `<meta name="author">`, il pose les deux noms
-  d'une page écrite à deux (`controle-systeme-exploitation`, en SNT). Trois points restent à regarder à la main (aucun des
-  21 documents n'est dans ces cas au 28 décembre 2026). (1) Un texte qui n'a plus de police dans le PDF, parce que
-  Chromium l'imprime en image ou en tracés (`canvas`, filtre, motif, texte d'un masque, image SVG répétée en fond,
-  perspective) : on regarde la page. (2) Dans une image SVG ou un `iframe`, une police variable de la machine qui a le nom
+  d'une page écrite à deux (`controle-systeme-exploitation`, en SNT). Quatre points restent à regarder à la main (au
+  28 décembre 2026, aucun des 21 documents n'est dans les trois premiers cas). (1) Un texte qui n'a plus de police dans
+  le PDF, parce que Chromium l'imprime en image ou en tracés (`canvas`, filtre, motif, texte d'un masque, image SVG
+  répétée en fond, perspective) : on regarde la page. (2) Dans une image SVG ou un `iframe`, une police variable de la machine qui a le nom
   d'une police de la page (Roboto, que sept pages embarquent et que la machine des sessions a) : l'outil prend l'une pour
   l'autre, et écrit le PDF. (3) L'auteur, quand le crédit ne s'écrit pas « … et Prénom Nom » ou « …, Prénom Nom » : après
   « avec », « / » ou « et par », le second nom manque ; « …, relu par Prénom Nom » ne donne que ce nom-là ; un lieu passe
   pour un nom (« …, Mayotte ») ; une page dont le site n'héberge qu'une copie (`snt-escape-game-enigmes`) recevrait le nom
-  du site : on relit l'auteur que l'outil affiche ; la balise, elle, l'emporte toujours.
+  du site : on relit l'auteur que l'outil affiche ; la balise, elle, l'emporte toujours. (4) Une page que son propre
+  script met en pages, comme les trois corrigés `controle-notions-*` : il mesure le texte au chargement, avec les polices
+  de la machine, avant que l'outil pose les siennes. Ces corrigés sortent bien sur la machine des sessions, qui a Inter ;
+  sur la machine réduite à une seule police, l'outil écrit, sans le dire, trois PDF sans pied sur deux pages, dont deux
+  coupent une explication en bas de page.
   Quatre documents du même dossier n'écrivent pas encore l'adresse de leur code source (`architecture-materielle`,
   `os-fiche`, `os-fiche-corrige`, `commandes-terminale-corrige` : un défaut chacun).
   Un TD nouveau, lui, se contrôle avec les outils de `main`,
