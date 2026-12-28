@@ -2,11 +2,14 @@
 """Contrôle la feuille « Commandes Linux » (1re NSI) : une seule numérotation, aucune réponse donnée ailleurs.
 
 Usage : python3 -I verifier-feuille.py [page.html [corrige.html]]
-1. Écran, papier et corrigé ont les mêmes numéros, et deux jumelles la même consigne (1 à 14).
+1. Écran, papier et corrigé ont les mêmes numéros ; chaque ligne des trois tableaux papier (1 à 14) porte la commande et
+   l'exemple de la question d'écran de même numéro ; aucune commande n'y a d'espace qui permette de la couper.
 2. Aucun texte ne cite un numéro de question.
 3. La réponse d'une question à réponse courte (toutes les variantes acceptées) n'est écrite nulle part hors de sa
    propre question (corrections exclues : elles ne se voient qu'après la réponse), ni dans ses coups de pouce.
 4. Un retour d'une question 1 à 14 ne nomme pas la commande d'une question suivante.
+5. Un énoncé des questions 15 à 23 ne dit pas ce que fait une commande des tableaux tout en la citant (15 : « pwd » ;
+   16 : « cp » ; 17 : « créer » avec « touch »).
 Code de sortie : 0 si tout est juste, 1 sinon.
 """
 import html, os, re, sys
@@ -29,11 +32,24 @@ ecran = [q for q in sections if 'data-support="papier"' not in q.split('>')[0]]
 papier = [q for q in sections if 'data-support="ecran"' not in q.split('>')[0]]
 
 # 1. numérotation
-if len(ecran) != len(papier):
-    erreurs.append(f'{len(ecran)} questions à l\'écran, {len(papier)} sur papier')
-for n, (e, p) in enumerate(zip(ecran, papier), 1):
-    if n <= 14 and consigne(e) != consigne(p):
-        erreurs.append(f'question {n} : consignes différentes : {consigne(e)} / {consigne(p)}')
+lignes = re.findall(r'<tr><th scope="row">(\d+)</th><td>(.*?)</td><td></td><td>(.*?)</td></tr>', s)
+depart = re.search(r'data-premiere-question-papier="(\d+)"', open(page, encoding='utf-8').read())
+if [int(l[0]) for l in lignes] != list(range(1, 15)):
+    erreurs.append(f'tableaux papier : lignes {[l[0] for l in lignes]}, attendu 1 à 14')
+if not depart or int(depart[1]) != len(lignes) + 1:
+    erreurs.append('data-premiere-question-papier ne suit pas les tableaux')
+if len(ecran) != len(lignes) + len(papier):
+    erreurs.append(f'{len(ecran)} questions à l\'écran, {len(lignes) + len(papier)} sur papier')
+for (n, commande, exemple), e in zip(lignes, ecran):
+    c = consigne(e)
+    if f'Que fait la commande {texte(commande)} ?' not in c:
+        erreurs.append(f'question {n} : le papier dit « {texte(commande)} », l\'écran « {c} »')
+    for x in re.findall(r'<code>(.*?)</code>', exemple):
+        if texte(x) not in c:
+            erreurs.append(f'question {n} : exemple papier absent de l\'écran : {texte(x)}')
+    for x in re.findall(r'<code>(.*?)</code>', commande + exemple):
+        if ' ' in x:
+            erreurs.append(f'question {n} : « {x} » peut se couper en fin de ligne (espace insécable attendue)')
 nums = [int(x) for x in re.findall(r'<strong>(\d+)\.</strong>', open(corrige, encoding='utf-8').read())]
 if nums != list(range(1, len(ecran) + 1)):
     erreurs.append(f'numéros du corrigé : {nums}')
@@ -58,7 +74,7 @@ for q in ecran:
     for r in dict.fromkeys(x.rstrip('/') for x in html.unescape(m[1]).split('|')):
         morceaux = [r] + ([x for x in r.split() if x.count('/') >= 3])      # une moitié de réponse (un chemin long)
         for x in dict.fromkeys(morceaux):
-            if len(x) < 6:
+            if len(x) < 6 or '(D)' in x:      # « nsi/ (D) » : le nom tel que l'arborescence le montre
                 continue
             if x in dehors:
                 erreurs.append(f'{nom} : « {x} » est écrit ailleurs sur la feuille')
@@ -75,7 +91,15 @@ for i, q in enumerate(ecran[:14]):
         if i < 2 and re.search(r"c'est cd\.", html.unescape(ret)):
             erreurs.append(f'q{i + 1} : son retour donne la réponse de q3 : {html.unescape(ret)}')
 
+# 5. les énoncés 15 à 17
+for nom, interdit in (('q15', r'\bpwd\b'), ('q16', r'\$ cp|\bcp\b'), ('q17', r'(?i)\bcré')):
+    q = next(x for x in ecran if f'id="{nom}"' in x.split('\n')[0])
+    etiquette = re.search(r'data-etiquette="([^"]*)"', q)
+    enonce = consigne(q) + ' ' + (etiquette[1] if etiquette else '') + ' ' + ' '.join(texte(a) for a in re.findall(r'<p class="td-aide">(.*?)</p>', q, re.S))
+    if re.search(interdit, enonce):
+        erreurs.append(f'{nom} : son énoncé donne la réponse d\'une question 1 à 14 : {enonce}')
+
 for e in erreurs:
     print('FAUX  :', e)
-print(f'{len(ecran)} questions à l\'écran, {len(papier)} sur papier, {len(nums)} au corrigé : ' + (f'{len(erreurs)} erreur(s)' if erreurs else 'tout est juste'))
+print(f'{len(ecran)} questions à l\'écran, {len(lignes) + len(papier)} sur papier, {len(nums)} au corrigé : ' + (f'{len(erreurs)} erreur(s)' if erreurs else 'tout est juste'))
 sys.exit(1 if erreurs else 0)
