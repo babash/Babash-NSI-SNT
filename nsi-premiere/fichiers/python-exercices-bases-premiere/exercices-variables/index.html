@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les variables : TD en ligne</title>
+  <title>TD&#xa0;: Les variables</title>
   <meta name="description" content="TD en ligne auto-correctif : Les variables (1re NSI, Variables, affectations).">
   <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
@@ -16,7 +16,7 @@
 <body class="td-page">
 <!-- data-td : identifiant UNIQUE et STABLE de la feuille (stockage sur l'appareil, futur compte commun).
      data-td-version : à augmenter si les questions changent (l'avancement gardé est alors ignoré). -->
-<main class="td" data-td="nsi1-exercices-variables" data-td-version="1" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
+<main class="td" data-td="nsi1-exercices-variables" data-td-version="3" data-pages-cible="2" data-trous-papier="reponse" data-ordre="melange" data-code="obligatoire" data-auteurs="Babash - NSI Tani Malandi ; Johanne Bakalara">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -40,79 +40,88 @@
       <p><b>Je sais :</b></p>
       <ul class="td-criteres">
         <li>repérer les variables d'un programme et leurs identifiants ;</li>
+        <li>dire ce que fait un programme ;</li>
         <li>donner la valeur de chaque variable après chaque ligne ;</li>
-        <li>calculer avec <code>//</code>, <code>%</code>, <code>**</code> et les comparaisons ;</li>
-        <li>dire ce que fait un programme.</li>
+        <li>calculer avec <code>//</code>, <code>%</code>, <code>**</code> et les comparaisons.</li>
       </ul>
-      <p class="td-duree">55 minutes · 18 questions · seul·e ou en binôme</p>
+      <p class="td-duree td-ecran-seul">30 minutes · 8 questions et 11 bonus <span class="td-marque-bonus"></span> · seul·e ou en binôme</p>
+      <p class="td-papier-seul">30 minutes · 8 questions et 11 bonus · seul·e ou en binôme. <span class="td-legende-bonus"></span></p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
-  <h2 class="td-partie">1. Exemple : le périmètre</h2>
+  <!-- À RETENIR : d'après la fiche de révision « Les variables et les opérateurs en Python » ; une phrase au moins pour chaque « Je sais… » du tronc
+       (identifiant, valeur qui change, opérateurs, comparaisons). Ses exemples sont exécutés par source/corrige-exercices-variables.py. -->
+  <div class="td-encadre" data-genre="retenir">
+    <p>Une variable a un <b>identifiant</b> (son nom) et une valeur. <code>x = expression</code> : on calcule à droite, puis on range à gauche. Elle ne garde que sa dernière valeur : après <code>n = 5</code>, puis <code>n = n + 2</code>, <code>n</code> vaut <code>7</code>.</p>
+    <p><span class="td-insecable"><code>/</code> donne</span> un <code>float</code> (un flottant : un nombre à virgule) ; <code>//</code> le quotient entier ; <code>%</code> le reste ; puissance : <code>2**3</code> donne <code>8</code>. Une comparaison <span class="td-insecable">(<code>7 &lt;= 5</code>)</span> vaut <code>True</code> ou <code>False</code>.</p>
+  </div>
 
-  <pre class="td-code">
+  <h2 class="td-partie">1. Exercice périmètre</h2>
+
+  <div class="td-cote-a-cote" data-proportions="2/3">
+    <div class="td-col" data-largeur-papier="contenu">
+  <pre class="td-code" data-compact>
 PI = 3.1415
 rayon = float(input("Saisissez le rayon :"))
 perimetre = 2 * PI * rayon
 print("Le perimetre du cercle est", perimetre, "m")</pre>
-
   <section class="td-q" data-type="cases" id="q1">
-    <p class="td-consigne" data-consigne-papier="Combien y a-t-il de variables dans ce programme ? Cocher tous leurs identifiants.">Combien y a-t-il de variables dans ce programme ? Coche tous leurs identifiants.</p>
+    <p class="td-consigne" data-consigne-papier="Cocher les identifiants (les noms) des variables de ce programme.">Coche les identifiants (les noms) des variables de ce programme.</p>
     <ul class="td-options">
       <li data-juste><code>PI</code></li>
       <li data-juste><code>rayon</code></li>
       <li data-juste><code>perimetre</code></li>
-      <li data-retour="float est une fonction : elle transforme un texte en nombre décimal."><code>float</code></li>
+      <li data-retour="float est une fonction : elle transforme un texte en nombre à virgule."><code>float</code></li>
       <li data-retour="input est une fonction : elle lit ce que tape l'utilisateur·rice."><code>input</code></li>
       <li data-retour="&quot;m&quot; est un texte affiché (entre guillemets), pas une variable."><code>"m"</code></li>
     </ul>
     <p class="td-aide">Une variable reçoit une valeur avec <code>=</code> : regarde ce qui est à gauche du signe égal.</p>
     <div class="td-correction"><p>Trois variables : <code>PI</code>, <code>rayon</code> et <code>perimetre</code>. <code>float</code>, <code>input</code> et <code>print</code> sont des fonctions ; <code>"m"</code> est un texte.</p></div>
   </section>
-
-  <section class="td-q" data-type="trous" id="q2">
-    <p class="td-consigne" data-consigne-papier="L'utilisateur·rice saisit un rayon de 2 m. Donner la valeur de chaque variable, ligne par ligne.">L'utilisateur·rice saisit un rayon de 2 m. Donne la valeur de chaque variable, ligne par ligne.</p>
-    <pre class="td-code">
-PI = [[3.1415|3,1415]]                   # après la ligne 1
-rayon = [[2.0|2|2,0]]                    # après la ligne 2
-perimetre = [[12.566|12,566]]            # après la ligne 3</pre>
-    <p class="td-aide">À la ligne 2, <code>float("2")</code> donne le nombre décimal <code>2.0</code>.</p>
-    <p class="td-aide">Ligne 3 : 2 × 3,1415 × 2.</p>
+    </div>
+    <div class="td-col">
+  <section class="td-q" data-type="trous" id="q2" data-largeur="6">
+    <p class="td-consigne" data-consigne-papier="L'utilisateur·rice saisit un rayon de 3 m. Donner la valeur que chaque ligne range dans sa variable.">L'utilisateur·rice saisit un rayon de 3 m. Donne la valeur que chaque ligne range dans sa variable.</p>
+    <pre class="td-code" data-numeros="non" data-langage="texte">
+ligne 1 : [[3.1415|3,1415|PI = 3.1415|PI = 3,1415|PI : 3.1415|PI : 3,1415|PI vaut 3.1415|PI vaut 3,1415]]
+ligne 2 : [[3.0|3|3,0|3.00|3,00|rayon = 3.0|rayon = 3|rayon = 3,0|rayon = 3.00|rayon = 3,00|rayon : 3.0|rayon : 3|rayon : 3,0|rayon : 3.00|rayon : 3,00|rayon vaut 3.0|rayon vaut 3|rayon vaut 3,0|rayon vaut 3.00|rayon vaut 3,00]]
+ligne 3 : [[18.849|18,849|perimetre = 18.849|perimetre = 18,849|perimetre : 18.849|perimetre : 18,849|perimetre vaut 18.849|perimetre vaut 18,849]]</pre>
+    <p class="td-aide">Ligne 2 : que devient le texte saisi avec <code>float</code>, un entier ou un nombre à virgule ?</p>
+    <p class="td-aide">Ligne 3 : remplace chaque nom par sa valeur, puis calcule.</p>
     <div class="td-correction">
-      <p><code>PI</code> vaut 3.1415 ; <code>rayon</code> vaut 2.0 (un décimal, grâce à <code>float</code>) ; <code>perimetre</code> vaut 2 × 3.1415 × 2.0 = 12.566. Le programme affiche (vérifié en l'exécutant) :</p>
-      <pre class="td-sortie-exemple">
-Le perimetre du cercle est 12.566 m</pre>
+      <p><code>PI</code> vaut 3.1415 ; <code>rayon</code> vaut 3.0 (un nombre à virgule, grâce à <code>float</code>) ; <code>perimetre</code> vaut 2 × 3.1415 × 3.0 = 18.849. Le programme affiche : <code>Le perimetre du cercle est 18.849 m</code></p>
     </div>
   </section>
+    </div>
+  </div>
 
   <section class="td-q" data-type="qcu" id="q3" data-support="ecran">
     <p class="td-consigne">Quelle phrase explique ce que fait le programme ?</p>
     <ul class="td-options">
       <li data-juste>Il demande le rayon, puis calcule et affiche le périmètre du cercle.</li>
-      <li data-retour="L'aire serait PI × rayon². Ici, on calcule 2 × PI × rayon : le périmètre.">Il demande le rayon d'un cercle, calcule son aire et l'affiche.</li>
-      <li data-retour="Le rayon n'est pas fixé : il est demandé à l'utilisateur·rice avec input.">Il calcule le périmètre d'un cercle de rayon 3,1415.</li>
-      <li data-retour="Le programme affiche le périmètre calculé, pas le rayon saisi.">Il demande un rayon et l'affiche en mètres.</li>
+      <li data-retour="Relis la ligne 3 : est-ce la formule de l'aire ?">Il demande le rayon d'un cercle, calcule son aire et l'affiche.</li>
+      <li data-retour="Relis les lignes 1 et 2 : 3,1415 est-il la valeur du rayon ?">Il calcule le périmètre d'un cercle de rayon 3,1415.</li>
+      <li data-retour="Relis la ligne 4 : quelle variable est affichée ?">Il demande un rayon et l'affiche en mètres.</li>
     </ul>
     <p class="td-aide">Relis la ligne 3 : quelle formule de géométrie reconnais-tu ?</p>
-    <div class="td-correction"><p>Le programme range une valeur approchée du nombre π dans <code>PI</code>, demande le rayon (converti en décimal), calcule le <b>périmètre</b> 2 × PI × rayon, puis affiche le résultat suivi de l'unité « m ».</p></div>
+    <div class="td-correction"><p>Le programme range une valeur approchée du nombre π dans <code>PI</code>, demande le rayon (converti en nombre à virgule), calcule le <b>périmètre</b> 2 × PI × rayon, puis affiche le résultat suivi de l'unité « m ».</p></div>
   </section>
-
-  <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne">Expliquer en un paragraphe ce que fait le programme.</p>
+  <section class="td-q" data-type="libre" id="q3-papier" data-support="papier" data-lignes="2">
+    <p class="td-consigne">Expliquer en une phrase ce que fait le programme.</p>
   </section>
 
   <h2 class="td-partie">2. Exercice formulaire</h2>
 
-  <pre class="td-code">
+  <pre class="td-code" data-compact>
 nom = input("Saisissez votre nom :")
 prenom = input("Saisissez votre prenom :")
 age = int(input("Saisissez votre age :"))
 
 print("Vous vous appelez", prenom, nom, "et vous avez", age, "ans.")</pre>
 
-  <section class="td-q" data-type="cases" id="q4">
-    <p class="td-consigne" data-consigne-papier="Combien y a-t-il de variables dans ce programme ? Cocher tous leurs identifiants.">Combien y a-t-il de variables dans ce programme ? Coche tous leurs identifiants.</p>
+  <section class="td-q" data-type="cases" id="q4" data-bonus>
+    <p class="td-consigne" data-consigne-papier="Cocher les identifiants (les noms) des variables de ce programme.">Coche les identifiants (les noms) des variables de ce programme.</p>
     <ul class="td-options">
       <li data-juste><code>nom</code></li>
       <li data-juste><code>prenom</code></li>
@@ -124,48 +133,42 @@ print("Vous vous appelez", prenom, nom, "et vous avez", age, "ans.")</pre>
     <p class="td-aide">Regarde ce qui est à gauche de chaque signe <code>=</code>.</p>
     <div class="td-correction"><p>Trois variables : <code>nom</code>, <code>prenom</code> et <code>age</code>.</p></div>
   </section>
-
-  <section class="td-q" data-type="trous" id="q5">
-    <p class="td-consigne" data-consigne-papier="L'utilisateur s'appelle John Doe et a 35 ans. Donner la valeur de chaque variable, ligne par ligne (un texte s'écrit entre guillemets).">L'utilisateur s'appelle John Doe et a 35 ans. Donne la valeur de chaque variable, ligne par ligne (un texte s'écrit entre guillemets).</p>
-    <pre class="td-code">
-nom = [["Doe"|'Doe'|Doe]]                # après la ligne 1
-prenom = [["John"|'John'|John]]          # après la ligne 2
-age = [[35]]                             # après la ligne 3</pre>
-    <p class="td-aide">Attention à l'ordre : le programme demande d'abord le nom, puis le prénom.</p>
-    <p class="td-aide"><code>input</code> renvoie un texte ; <code>int(…)</code> transforme <code>"35"</code> en nombre entier 35.</p>
+  <section class="td-q" data-type="trous" id="q5" data-bonus data-largeur="6">
+    <p class="td-consigne" data-consigne-papier="L'utilisateur s'appelle John Doe et a 35 ans. Donner la valeur que chaque ligne range dans sa variable (un texte s'écrit entre guillemets).">L'utilisateur s'appelle John Doe et a 35 ans. Donne la valeur que chaque ligne range dans sa variable (un texte s'écrit entre guillemets).</p>
+    <pre class="td-code" data-numeros="non" data-langage="texte">
+ligne 1 : [["Doe"|'Doe'|Doe|nom = "Doe"|nom = Doe|nom : "Doe"|nom : Doe|nom vaut "Doe"|nom vaut Doe]]    ligne 2 : [["John"|'John'|John|prenom = "John"|prenom = John|prenom : "John"|prenom : John|prenom vaut "John"|prenom vaut John]]    ligne 3 : [[35|age = 35|age : 35|age vaut 35]]</pre>
+    <p class="td-aide">Attention à l'ordre : que demande le programme en premier ? Et ensuite ?</p>
+    <p class="td-aide">Ligne 3 : que fait <code>int</code> du texte saisi ? Faut-il encore des guillemets ?</p>
     <div class="td-correction">
-      <p><code>nom</code> vaut <code>"Doe"</code> et <code>prenom</code> vaut <code>"John"</code> (des textes) ; <code>age</code> vaut <code>35</code> (un entier, grâce à <code>int</code>). Le programme affiche (vérifié en l'exécutant) :</p>
-      <pre class="td-sortie-exemple">
-Vous vous appelez John Doe et vous avez 35 ans.</pre>
+      <p><code>nom</code> vaut <code>"Doe"</code> et <code>prenom</code> vaut <code>"John"</code> (des textes : en Python, les guillemets sont obligatoires) ; <code>age</code> vaut <code>35</code> (un entier, grâce à <code>int</code>). Le programme affiche : <code>Vous vous appelez John Doe et vous avez 35 ans.</code></p>
     </div>
   </section>
-
-  <section class="td-q" data-type="qcu" id="q6" data-support="ecran">
+  <section class="td-q" data-type="qcu" id="q6" data-bonus data-support="ecran">
     <p class="td-consigne">Quelle phrase explique ce que fait le programme ?</p>
     <ul class="td-options">
       <li data-juste>Il demande le nom, le prénom et l'âge, puis les reprend dans une phrase.</li>
-      <li data-retour="Aucun calcul n'est fait sur l'âge : il est seulement affiché.">Il demande le nom, le prénom et l'âge, puis calcule l'âge l'an prochain.</li>
-      <li data-retour="Il n'y a aucune condition (if) : le programme ne vérifie rien.">Il vérifie que l'utilisateur·rice est majeur·e.</li>
-      <li data-retour="Les réponses sont seulement affichées : rien n'est enregistré.">Il enregistre l'identité dans un fichier.</li>
+      <li data-retour="Relis les lignes 3 et 5 : y a-t-il un calcul sur l'âge ?">Il demande le nom, le prénom et l'âge, puis calcule l'âge l'an prochain.</li>
+      <li data-retour="Relis le programme : y a-t-il une condition (if) ?">Il vérifie que l'utilisateur·rice est majeur·e.</li>
+      <li data-retour="Relis le programme : quelle ligne écrirait dans un fichier ?">Il enregistre l'identité dans un fichier.</li>
     </ul>
     <p class="td-aide">Que font les trois premières lignes ? Et la dernière ?</p>
     <div class="td-correction"><p>Les lignes 1 à 3 demandent trois informations (l'âge est converti en entier) ; la dernière affiche une phrase qui les reprend.</p></div>
   </section>
-
-  <section class="td-q" data-type="libre" id="q6-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne">Expliquer en un paragraphe ce que fait le programme.</p>
+  <section class="td-q" data-type="libre" id="q6-papier" data-bonus data-support="papier" data-lignes="2">
+    <p class="td-consigne">Expliquer en une phrase ce que fait le programme.</p>
   </section>
 
   <h2 class="td-partie">3. Exercice multiplication</h2>
 
-  <pre class="td-code">
+  <div class="td-cote-a-cote" data-proportions="2/3">
+    <div class="td-col" data-largeur-papier="contenu">
+  <pre class="td-code" data-compact>
 a = int(input("Saisissez un nombre :"))
 b = int(input("Saisissez un nombre :"))
 res = a * b
 print("Le produit de", a, "et", b, "vaut", res)</pre>
-
-  <section class="td-q" data-type="cases" id="q7">
-    <p class="td-consigne" data-consigne-papier="Combien y a-t-il de variables dans ce programme ? Cocher tous leurs identifiants.">Combien y a-t-il de variables dans ce programme ? Coche tous leurs identifiants.</p>
+  <section class="td-q" data-type="cases" id="q7" data-bonus>
+    <p class="td-consigne" data-consigne-papier="Cocher les identifiants (les noms) des variables de ce programme.">Coche les identifiants (les noms) des variables de ce programme.</p>
     <ul class="td-options">
       <li data-juste><code>a</code></li>
       <li data-juste><code>b</code></li>
@@ -177,138 +180,146 @@ print("Le produit de", a, "et", b, "vaut", res)</pre>
     <p class="td-aide">Regarde ce qui est à gauche de chaque signe <code>=</code>.</p>
     <div class="td-correction"><p>Trois variables : <code>a</code>, <code>b</code> et <code>res</code>.</p></div>
   </section>
-
-  <section class="td-q" data-type="trous" id="q8">
-    <p class="td-consigne" data-consigne-papier="L'utilisateur·rice saisit les nombres 2 et 24. Donner la valeur de chaque variable, ligne par ligne.">L'utilisateur·rice saisit les nombres 2 et 24. Donne la valeur de chaque variable, ligne par ligne.</p>
-    <pre class="td-code">
-a = [[2]]                                # après la ligne 1
-b = [[24]]                               # après la ligne 2
-res = [[48]]                             # après la ligne 3</pre>
-    <p class="td-aide">La ligne 3 multiplie <code>a</code> par <code>b</code>.</p>
+    </div>
+    <div class="td-col">
+  <section class="td-q" data-type="trous" id="q8" data-bonus data-largeur="6">
+    <p class="td-consigne" data-consigne-papier="L'utilisateur·rice saisit les nombres 2 et 24. Donner la valeur que chaque ligne range dans sa variable.">L'utilisateur·rice saisit les nombres 2 et 24. Donne la valeur que chaque ligne range dans sa variable.</p>
+    <pre class="td-code" data-numeros="non" data-langage="texte">
+ligne 1 : [[2|a = 2|a : 2|a vaut 2]]
+ligne 2 : [[24|b = 24|b : 24|b vaut 24]]
+ligne 3 : [[48|res = 48|res : 48|res vaut 48]]</pre>
+    <p class="td-aide">Ligne 3 : remplace chaque nom par sa valeur. Que fait l'opérateur <code>*</code> ?</p>
     <div class="td-correction">
-      <p><code>a</code> vaut 2, <code>b</code> vaut 24, et <code>res</code> vaut 2 × 24 = 48. Le programme affiche (vérifié en l'exécutant) :</p>
-      <pre class="td-sortie-exemple">
-Le produit de 2 et 24 vaut 48</pre>
+      <p><code>a</code> vaut 2, <code>b</code> vaut 24, et <code>res</code> vaut 2 × 24 = 48. Le programme affiche : <code>Le produit de 2 et 24 vaut 48</code></p>
     </div>
   </section>
+    </div>
+  </div>
 
-  <section class="td-q" data-type="qcu" id="q9" data-support="ecran">
+  <section class="td-q" data-type="qcu" id="q9" data-bonus data-support="ecran">
     <p class="td-consigne">Quelle phrase explique ce que fait le programme ?</p>
     <ul class="td-options">
       <li data-juste>Il demande deux nombres entiers, calcule leur produit et l'affiche.</li>
-      <li data-retour="L'opérateur * est une multiplication, pas une addition.">Il demande deux nombres entiers, calcule leur somme et l'affiche.</li>
-      <li data-retour="res = a * b multiplie les deux nombres saisis entre eux.">Il demande un nombre et affiche son carré.</li>
-      <li data-retour="Le résultat est calculé (res = a * b) avant d'être affiché.">Il affiche les deux nombres saisis, sans calcul.</li>
+      <li data-retour="Relis la ligne 3 : est-ce le signe de l'addition ?">Il demande deux nombres entiers, calcule leur somme et l'affiche.</li>
+      <li data-retour="Combien de nombres le programme demande-t-il ?">Il demande un nombre et affiche son carré.</li>
+      <li data-retour="Relis la ligne 3 : n'y a-t-il aucun calcul ?">Il affiche les deux nombres saisis, sans calcul.</li>
     </ul>
     <p class="td-aide">Que fait l'opérateur <code>*</code> ?</p>
     <div class="td-correction"><p>Il demande deux entiers, range leur <b>produit</b> dans <code>res</code>, puis affiche une phrase avec les deux nombres et le résultat.</p></div>
   </section>
-
-  <section class="td-q" data-type="libre" id="q9-papier" data-support="papier" data-lignes="3">
-    <p class="td-consigne">Expliquer en un paragraphe ce que fait le programme.</p>
+  <section class="td-q" data-type="libre" id="q9-papier" data-bonus data-support="papier" data-lignes="2">
+    <p class="td-consigne">Expliquer en une phrase ce que fait le programme.</p>
   </section>
 
-  <h2 class="td-partie">4. Exercice chichoumeille : niveau 1</h2>
-
+  <div class="td-cote-a-cote">
+    <div class="td-col">
+  <h2 class="td-partie">4. Exercice chichoumeille : niveau&#xa0;1</h2>
   <section class="td-q" data-type="trous" id="q10">
-    <p class="td-consigne" data-consigne-papier="Voici le programme. Donner, ligne par ligne, la valeur de la variable qui change.">Voici le programme. Donne, ligne par ligne, la valeur de la variable qui change.</p>
+    <p class="td-consigne" data-consigne-papier="Donner la valeur que chaque ligne range dans sa variable.">Donne la valeur que chaque ligne range dans sa variable.</p>
     <pre class="td-code">
-a = 3                    # a = [[3]]
-b = a - 1                # b = [[2]]
-c = b * a                # c = [[6]]
-a = 12                   # a = [[12]]
-a = 2 * a - (c * b)      # a = [[12]]</pre>
-    <p class="td-aide">À la ligne 5, <code>a</code> vaut 12, <code>c</code> vaut 6 et <code>b</code> vaut 2 : on calcule la droite avec ces valeurs.</p>
-    <div class="td-correction"><p><code>b</code> = 3 - 1 = 2 ; <code>c</code> = 2 × 3 = 6 ; <code>a</code> = 12 ; puis <code>a</code> = 2 × 12 - (6 × 2) = 24 - 12 = <b>12</b>. À la fin : a = 12, b = 2, c = 6 (vérifié en l'exécutant).</p></div>
+a = 3                # a = [[3]]
+b = a - 1            # b = [[2]]
+c = b * a            # c = [[6]]
+a = 20               # a = [[20]]
+a = 2 * a - (c * b)  # a = [[28]]</pre>
+    <p class="td-aide">Juste avant la ligne 5, que valent <code>a</code>, <code>b</code> et <code>c</code> ?</p>
+    <div class="td-correction"><p><code>b</code> = 3 - 1 = 2 ; <code>c</code> = 2 × 3 = 6 ; <code>a</code> = 20 ; puis <code>a</code> = 2 × 20 - (6 × 2) = 40 - 12 = <b>28</b>. À la fin : a = 28, b = 2, c = 6.</p></div>
   </section>
-
-  <section class="td-q" data-type="courte" id="q11" data-reponse="3|trois">
+  <section class="td-q" data-type="courte" id="q11" data-largeur-papier="pleine" data-avant="il y a|il y en a|on a" data-unite="variables dans ce programme|variables|variable|variables : a, b et c|variables : a, b, c|variables: a, b et c|variables: a, b, c|variables (a, b et c)|variables (a, b, c)|: a, b et c|: a, b, c|(a, b et c)|(a, b, c)|variables : a,b,c|variables: a,b,c|variables (a,b,c)|: a,b,c|(a,b,c)" data-reponse="3|trois">
     <p class="td-consigne">Combien y a-t-il de variables dans ce programme ?</p>
-    <p class="td-retour" data-si="5|cinq">Il y a 5 lignes, mais certaines changent une variable qui existe déjà.</p>
-    <p class="td-aide">Une variable qui reçoit une nouvelle valeur reste la même variable.</p>
-    <div class="td-correction"><p>3 variables : <code>a</code>, <code>b</code> et <code>c</code>. <code>a</code> change de valeur trois fois, mais c'est toujours la même variable.</p></div>
+    <p class="td-retour" data-si="5|cinq">Il y a 5 lignes. Chaque ligne crée-t-elle une nouvelle variable ?</p>
+    <p class="td-aide">Quand une variable reçoit une nouvelle valeur, est-ce une autre variable ?</p>
+    <div class="td-correction"><p>3 variables : <code>a</code>, <code>b</code> et <code>c</code>. <code>a</code> reçoit une valeur trois fois, mais c'est toujours la même variable.</p></div>
   </section>
-
-  <h2 class="td-partie">5. Exercice chichoumeille : niveau 2</h2>
-
+    </div>
+    <div class="td-col">
+  <h2 class="td-partie">5. Exercice chichoumeille : niveau&#xa0;2</h2>
   <section class="td-q" data-type="trous" id="q12">
-    <p class="td-consigne" data-consigne-papier="Voici le programme. Donner, ligne par ligne, la valeur de la variable qui change.">Voici le programme. Donne, ligne par ligne, la valeur de la variable qui change.</p>
+    <p class="td-consigne" data-consigne-papier="Donner la valeur que chaque ligne range dans sa variable.">Donne la valeur que chaque ligne range dans sa variable.</p>
     <pre class="td-code">
-a = 3                    # a = [[3]]
-b = 6                    # b = [[6]]
-c = b // a               # c = [[2]]
-c = 2**c                 # c = [[4]]
-b = c % a                # b = [[1]]</pre>
+a = 5                # a = [[5]]
+b = 21               # b = [[21]]
+c = b // a           # c = [[4]]
+c = 2**c             # c = [[16]]
+b = c % a            # b = [[1]]</pre>
     <p class="td-aide"><code>//</code> est le quotient de la division entière ; <code>%</code> est son reste ; <code>**</code> est la puissance.</p>
-    <p class="td-aide">Ligne 5 : 4 divisé par 3, combien reste-t-il ?</p>
-    <div class="td-correction"><p><code>c</code> = 6 // 3 = 2 ; puis <code>c</code> = 2² = 4 ; puis <code>b</code> = 4 % 3 = 1 (4 = 1 × 3 + <b>1</b>). À la fin : a = 3, b = 1, c = 4 (vérifié en l'exécutant).</p></div>
+    <p class="td-aide">Ligne 5 : que vaut <code>c</code> à ce moment ? Que reste-t-il après la division ?</p>
+    <div class="td-correction"><p><code>c</code> = 21 // 5 = 4 (21 = 4 × 5 + 1) ; puis <code>c</code> = 2<sup>4</sup> = 16 ; puis <code>b</code> = 16 % 5 = 1 (16 = 3 × 5 + <b>1</b>). À la fin : a = 5, b = 1, c = 16.</p></div>
   </section>
-
-  <section class="td-q" data-type="courte" id="q13" data-reponse="3|trois">
+  <section class="td-q" data-type="courte" id="q13" data-bonus data-largeur-papier="pleine" data-avant="il y a|il y en a|on a" data-unite="variables dans ce programme|variables|variable|variables : a, b et c|variables : a, b, c|variables: a, b et c|variables: a, b, c|variables (a, b et c)|variables (a, b, c)|: a, b et c|: a, b, c|(a, b et c)|(a, b, c)|variables : a,b,c|variables: a,b,c|variables (a,b,c)|: a,b,c|(a,b,c)" data-reponse="3|trois">
     <p class="td-consigne">Combien y a-t-il de variables dans ce programme ?</p>
-    <p class="td-retour" data-si="5|cinq">Il y a 5 lignes, mais certaines changent une variable qui existe déjà.</p>
+    <p class="td-retour" data-si="5|cinq">Il y a 5 lignes. Chaque ligne crée-t-elle une nouvelle variable ?</p>
     <p class="td-aide">Compte les noms différents à gauche des signes <code>=</code>.</p>
     <div class="td-correction"><p>3 variables : <code>a</code>, <code>b</code> et <code>c</code>.</p></div>
   </section>
+    </div>
+  </div>
 
-  <h2 class="td-partie">6. Exercice chichoumeille : niveau 3</h2>
-
-  <section class="td-q" data-type="trous" id="q14">
-    <p class="td-consigne">Voici le programme. <span class="td-ecran-seul">Donne</span><span class="td-papier-seul">Donner</span>, ligne par ligne, la valeur de la variable qui change (<code>True</code> ou <code>False</code> pour un booléen).</p>
+  <div class="td-cote-a-cote">
+    <div class="td-col">
+  <h2 class="td-partie">6. Exercice chichoumeille : niveau&#xa0;3</h2>
+  <section class="td-q" data-type="trous" id="q14" data-trous-papier="commune" data-largeur="4">
+    <p class="td-consigne" data-consigne-papier="Donner la valeur que chaque ligne range dans sa variable.">Donne la valeur que chaque ligne range dans sa variable.</p>
     <pre class="td-code">
-a = 1                    # a = [[1]]
-b = a &gt; 0                # b = [[True|true|vrai|Vrai]]
-a = (a+1)**2             # a = [[4]]
-b = a &lt;= 4               # b = [[True|true|vrai|Vrai]]
-b = (a % 2) == 0         # b = [[True|true|vrai|Vrai]]</pre>
-    <p class="td-aide">Ligne 3 : (1 + 1)² ; ligne 4 : 4 est-il inférieur <b>ou égal</b> à 4 ?</p>
-    <p class="td-aide">Ligne 5 : <code>a % 2</code> est le reste de la division par 2. Il vaut 0 quand <code>a</code> est pair.</p>
-    <div class="td-correction"><p>1 &gt; 0 est vrai ; <code>a</code> = (1 + 1)² = 4 ; 4 &lt;= 4 est vrai ; 4 % 2 vaut 0, donc <code>(a % 2) == 0</code> est vrai. À la fin : a = 4, b = True (vérifié en l'exécutant).</p></div>
+a = 3                # a = [[3]]
+b = a &gt; 5            # b = [[False|false|FALSE|faux|Faux|FAUX]]
+a = (a+1)**2         # a = [[16]]
+b = a &lt;= 16          # b = [[True|true|TRUE|vrai|Vrai|VRAI]]
+b = (a % 2) == 0     # b = [[True|true|TRUE|vrai|Vrai|VRAI]]</pre>
+    <p class="td-aide">Ligne 3 : calcule d'abord la parenthèse. Ligne 4 : <code>&lt;=</code> veut dire « inférieur <b>ou égal</b> ».</p>
+    <p class="td-aide">Ligne 5 : quel est le reste de <code>a</code> divisé par 2 ? <code>==</code> demande : « est-ce égal ? »</p>
+    <div class="td-correction"><p>3 &gt; 5 est faux ; <code>a</code> = (3 + 1)² = 4² = 16 ; 16 &lt;= 16 est vrai ; 16 % 2 vaut 0, donc <code>(a % 2) == 0</code> est vrai. À la fin : a = 16, b = True.</p></div>
   </section>
-
-  <section class="td-q" data-type="courte" id="q15" data-reponse="2|deux">
+  <section class="td-q" data-type="courte" id="q15" data-largeur-papier="pleine" data-avant="il y a|il y en a|on a" data-unite="variables dans ce programme|variables|variable|variables : a et b|variables : a, b|variables: a et b|variables: a, b|variables (a et b)|variables (a, b)|: a et b|: a, b|(a et b)|(a, b)|variables : a,b|variables: a,b|variables (a,b)|: a,b|(a,b)" data-reponse="2|deux">
     <p class="td-consigne">Combien y a-t-il de variables dans ce programme ?</p>
     <p class="td-aide">Compte les noms différents à gauche des signes <code>=</code>.</p>
     <div class="td-correction"><p>2 variables : <code>a</code> et <code>b</code>.</p></div>
   </section>
-
-  <section class="td-q" data-type="qcu" id="q16">
+  <section class="td-q" data-type="qcu" id="q16" data-bonus>
     <p class="td-consigne">Quel est le type de la variable <code>b</code> ?</p>
     <ul class="td-options">
       <li data-juste>Un booléen (<code>bool</code>) : <code>True</code> ou <code>False</code>.</li>
-      <li data-retour="b reçoit le résultat d'une comparaison (>, &lt;=, ==) : vrai ou faux, pas un nombre.">Un entier (<code>int</code>) : 1 si c'est vrai, 0 sinon.</li>
+      <li data-retour="Relis la ligne 2 : Python calcule-t-il un nombre, ou répond-il à une question ?">Un entier (<code>int</code>) : 1 si c'est vrai, 0 sinon.</li>
       <li data-retour="Pas de guillemets : b n'est pas un texte.">Un texte (<code>str</code>) : le mot True ou False.</li>
-      <li data-retour="Une comparaison ne donne pas un nombre décimal.">Un décimal (<code>float</code>), car on compare des nombres.</li>
+      <li data-retour="On compare des nombres, mais le résultat est-il un nombre à virgule ?">Un flottant (<code>float</code>), car on compare des nombres.</li>
     </ul>
     <p class="td-aide">Que donne une comparaison comme <code>1 &gt; 0</code> ?</p>
     <div class="td-correction"><p><code>b</code> reçoit toujours le résultat d'une comparaison : c'est un <b>booléen</b>, qui vaut <code>True</code> ou <code>False</code>. <code>a</code>, lui, est un entier.</p></div>
   </section>
-
+    </div>
+    <div class="td-col">
   <h2 class="td-partie">7. Exercice chichoumeille : hardcore</h2>
-
-  <section class="td-q" data-type="trous" id="q17">
-    <p class="td-consigne" data-consigne-papier="Voici le programme. Donner, ligne par ligne, la valeur de la variable qui change.">Voici le programme. Donne, ligne par ligne, la valeur de la variable qui change.</p>
+  <section class="td-q" data-type="trous" id="q17" data-bonus data-trous-papier="commune" data-largeur="4">
+    <p class="td-consigne" data-consigne-papier="Donner la valeur que chaque ligne range dans sa variable.">Donne la valeur que chaque ligne range dans sa variable.</p>
     <pre class="td-code">
-a = 15                   # a = [[15]]
-b = (a % 3 + 1)**a       # b = [[1]]
-c = (b * 5 // 3) &gt;= 2    # c = [[False|false|faux|Faux]]
-a = a + a / 2            # a = [[22.5|22,5]]
-b = b % (b+1) - a        # b = [[-21.5|-21,5]]</pre>
-    <p class="td-aide">Ligne 2 : 15 est un multiple de 3, donc <code>15 % 3</code> vaut 0. Et 1 à n'importe quelle puissance vaut 1.</p>
-    <p class="td-aide">Ligne 4 : la division <code>/</code> donne un décimal. Ligne 5 : <code>1 % 2</code> vaut 1.</p>
-    <div class="td-correction"><p><code>b</code> = (0 + 1)<sup>15</sup> = 1 ; <code>c</code> : 1 × 5 // 3 = 1, et 1 &gt;= 2 est faux, donc <code>False</code> ; <code>a</code> = 15 + 7.5 = 22.5 ; <code>b</code> = 1 % 2 - 22.5 = 1 - 22.5 = -21.5. À la fin : a = 22.5, b = -21.5, c = False (vérifié en l'exécutant).</p></div>
+a = 15                # a = [[15]]
+b = (a % 3 + 1)**a    # b = [[1]]
+c = (b * 5 // 3) &gt;= 2 # c = [[False|false|FALSE|faux|Faux|FAUX]]
+a = a + a / 2         # a = [[22.5|22,5|22.50|22,50]]
+b = b % (b+1) - a     # b = [[-21.5|-21,5|-21.50|-21,50|- 21.5|- 21,5|&#x2212;21.5|&#x2212;21,5]]</pre>
+    <p class="td-aide">Ligne 2 : quel est le reste de 15 divisé par 3 ? Calcule la parenthèse, puis la puissance.</p>
+    <p class="td-aide">Ligne 5 : que valent <code>a</code> et <code>b</code> à ce moment ? Calcule la parenthèse, puis le reste, puis la soustraction.</p>
+    <div class="td-correction"><p><code>b</code> = (0 + 1)<sup>15</sup> = 1 ; <code>c</code> : 1 × 5 // 3 = 1, et 1 &gt;= 2 est faux, donc <code>False</code> ; <code>a</code> = 15 + 7.5 = 22.5 ; <code>b</code> = 1 % 2 - 22.5 = 1 - 22.5 = -21.5. À la fin : a = 22.5, b = -21.5, c = False.</p></div>
   </section>
-
-  <section class="td-q" data-type="courte" id="q18" data-reponse="3|trois">
+  <section class="td-q" data-type="courte" id="q18" data-largeur-papier="pleine" data-avant="il y a|il y en a|on a" data-unite="variables dans ce programme|variables|variable|variables : a, b et c|variables : a, b, c|variables: a, b et c|variables: a, b, c|variables (a, b et c)|variables (a, b, c)|: a, b et c|: a, b, c|(a, b et c)|(a, b, c)|variables : a,b,c|variables: a,b,c|variables (a,b,c)|: a,b,c|(a,b,c)" data-bonus data-reponse="3|trois">
     <p class="td-consigne">Combien y a-t-il de variables dans ce programme ?</p>
     <p class="td-aide">Compte les noms différents à gauche des signes <code>=</code>.</p>
     <div class="td-correction"><p>3 variables : <code>a</code>, <code>b</code> et <code>c</code>.</p></div>
   </section>
 
-  <section class="td-memo">
-    <h2>Mémo</h2>
-    <p>Une variable a un identifiant (son nom) et une valeur, qui peut changer. Pour suivre un programme, on calcule la partie droite du <code>=</code> avec les valeurs du moment, puis on range le résultat à gauche.</p>
+  <section class="td-q" data-type="qcu" id="q19" data-bonus>
+    <p class="td-consigne">Quel est le type de <code>a</code> à la fin du programme ?</p>
+    <ul class="td-options">
+      <li data-juste>Un flottant (<code>float</code>).</li>
+      <li data-retour="a vaut bien 15 à la ligne 1, mais une autre ligne change sa valeur.">Un entier (<code>int</code>).</li>
+      <li data-retour="Pas de guillemets : a n'est pas un texte.">Une chaîne de caractères, un texte (<code>str</code>).</li>
+      <li data-retour="Aucune comparaison n'est rangée dans a.">Un booléen (<code>bool</code>).</li>
+    </ul>
+    <p class="td-aide">Quelle ligne change <code>a</code> en dernier ? Avec quelle opération ?</p>
+    <div class="td-correction"><p>À la ligne 4, la division <code>/</code> donne un nombre à virgule : <code>15 / 2</code> vaut <code>7.5</code>, donc <code>a</code> vaut <code>22.5</code>, un <b>flottant</b> (<code>float</code>).</p></div>
   </section>
+    </div>
+  </div>
 
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->
   <footer class="td-pied">
