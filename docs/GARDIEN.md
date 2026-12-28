@@ -457,6 +457,30 @@ dit la page.
 Quand la page entière porte `data-trous-papier="reponse"`, `data-largeur` ne règle que l'écran : il faut
 `data-trous-papier="commune"` sur la question pour que ses cases aient toutes la même largeur sur papier (« True » et
 « False » ne se devinent plus à leur case).
+Une feuille dont les réponses sont des commandes (« Commandes Linux » de première, T494, T496 et T504, contrôlée par T500,
+publiée par T507 le 28 décembre 2026) se contrôle avec Linux pour arbitre. Ce que la page affirme (exemples, retours,
+corrections) s'exécute une fois, aux vrais chemins et avec de vrais comptes, dans un espace de montage privé
+(`unshare -m`, `/home` en mémoire). Les saisies, elles, ne s'exécutent pas : des milliers de commandes déformées au
+hasard, certaines avec `sudo`, n'ont rien à faire sur la machine. Un modèle en Python (l'arborescence de la feuille, les
+mots lus comme le shell, les chemins résolus un dossier après l'autre) donne leur verdict ; il se valide d'abord sur des
+verdicts réels de Linux (165, sans vrai écart). 3 318 saisies ont été jouées dans la page de `main` et dans celle de la
+branche : 270 réponses fausses que `main` acceptait, surtout pour une majuscule de trop, y sont refusées. Restent deux
+limites du mode « commande » du moteur, au 28 décembre 2026 : un `/` final après un nom de fichier (`L.txt/`) et un
+guillemet fermant collé au mot suivant (`grep "password"L.txt`) sont acceptés.
+Une espace insécable n'empêche une commande de se couper que si la colonne est assez large : sinon, avec
+`overflow-wrap: anywhere`, la coupure passe au milieu d'un mot (« cat notes.c », puis « sv » : 15 commandes du corrigé à
+390 px, contre 3 dans la version d'avant). On mesure donc les coupures dans chaque page de la ressource, corrigé compris,
+aux largeurs de téléphone, avec les polices de la session puis avec celles que la page demande (Fira Code et Roboto,
+tirées de leurs paquets npm `@fontsource`, servies par `commun.polices`). Dans le corrigé publié, sous 768 px, chaque
+ligne d'un tableau devient un cadre (la commande, son action, son exemple) : aucune commande des tableaux n'est coupée,
+de 320 à 1440 px, et le papier ne change pas.
+Un dessin se contrôle comme une phrase : dans le cours sur les processus, aucune des quatre flèches du graphe
+d'allocation ne disait ce que dit le texte, et le dessin n'avait pas de cycle, alors que sa légende en lisait un ; aucun
+outil ne le signalait (vu par T501, corrigé par T506, publié par T507 le 28 décembre 2026). On lit la place de chaque
+légende, la ressource en face et le sens de sa flèche, on en tire un graphe, et on le compare à celui que donnent les
+phrases de la page, puis à la convention des autres ressources (une demande va du processus vers la ressource ; une
+ressource allouée pointe vers son processus) : à chaque largeur d'écran, car à 320 px P2 passait sous les ressources, et
+dans le PDF (`pdftotext -bbox`).
 
 Depuis le 14 décembre 2026 (T305, T308), les consignes des agents ont deux niveaux : `CLAUDE.md`, le
 socle ; un résumé d'une page par domaine (`.claude/consignes/<domaine>.md`) ; le détail

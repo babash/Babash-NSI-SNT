@@ -333,7 +333,10 @@ arbre », « TP : Voyageur de commerce à Mayotte »), et celui des TD ne finit 
 ligne ». Le titre affiché dans la page ne change pas, ni le titre enregistré dans 22 PDF à imprimer,
 que montre l'onglet d'un lecteur de PDF (« Lire un arbre : TD en ligne ») : ils attendent le choix de
 l'enseignant sur le bandeau des feuilles. Le même jour, « Les variables », recomposée, a aussi son
-onglet « TD : Les variables » (39 pages en tout), et son PDF, refait, le même titre enregistré. Les
+onglet « TD : Les variables » (39 pages en tout), et son PDF, refait, le même titre enregistré ; puis
+« Commandes Linux » (première), reprise à son tour : « TD : Commandes Linux » pour la page et son PDF,
+« TD : Commandes Linux, corrigé » pour son corrigé (41 pages en tout) ; sa fiche garde son titre,
+« Les commandes Linux (NSI première) ». Les
 autres pages de TD gardent pour le moment leur ancien titre d'onglet.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
