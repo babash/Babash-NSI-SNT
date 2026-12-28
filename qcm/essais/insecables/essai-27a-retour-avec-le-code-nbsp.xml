@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+	<!--Essai 27a : retour avec le code nbsp (QCM d'essai, à supprimer après lecture) : Babash - NSI Tani Malandi, CC BY-SA 4.0-->
+	<question type="category">
+		<category>
+			<text><![CDATA[<infos><name>Essai 27a : retour avec le code nbsp</name><answernumbering>123</answernumbering><niveau>TERMINALE</niveau><matiere>NUMERIQUE SC.INFORM.</matiere></infos>]]></text>
+		</category>
+	</question>
+	<question type="multichoice">
+		<name>
+			<text><![CDATA[[Essai] Insécables dans un retour]]></text>
+		</name>
+		<questiontext format="html">
+			<text><![CDATA[<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p style="color: #3b3b3b;"><strong>Objectif :</strong> Compter en base 16.</p><p>Quel nombre hexadécimal suit 9F ?</p></div>]]></text>
+		</questiontext>
+		<externallink/>
+		<usecase>1</usecase>
+		<defaultgrade>1</defaultgrade>
+		<single>true</single>
+		<shuffleanswers>false</shuffleanswers>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[AF]]></text>
+			<feedback>
+				<text><![CDATA[Le F de droite doit changer. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29&nbsp;+&nbsp;1&nbsp;? Les espaces de ce calcul sont insécables.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[9G]]></text>
+			<feedback>
+				<text><![CDATA[G n'est pas un chiffre hexadécimal. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29&nbsp;+&nbsp;1&nbsp;? Les espaces de ce calcul sont insécables.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="100" format="plain_text">
+			<text><![CDATA[A0]]></text>
+			<feedback>
+				<text><![CDATA[Oui : 9F&nbsp;+&nbsp;1&nbsp;= A0.]]></text>
+			</feedback>
+		</answer>
+		<answer fraction="0" format="plain_text">
+			<text><![CDATA[910]]></text>
+			<feedback>
+				<text><![CDATA[910 a un chiffre de trop. Pense à la base 10, où il n'y a pas de chiffre après 9 : comment s'écrit 29&nbsp;+&nbsp;1&nbsp;? Les espaces de ce calcul sont insécables.]]></text>
+			</feedback>
+		</answer>
+	</question>
+</quiz>
