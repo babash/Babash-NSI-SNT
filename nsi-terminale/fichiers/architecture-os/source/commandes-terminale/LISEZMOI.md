@@ -11,4 +11,3 @@ Par Babash - NSI Tani Malandi (CC BY-SA 4.0).
 - `verifier-feuille.py` : la numérotation, aucune réponse donnée ailleurs, les commandes lues comme Linux les lit, chaque exemple de la page accepté par la page.
 - **La place pour écrire** (T505) : dans les tableaux papier, la largeur et la hauteur des cases « Action » sont réglées tableau par tableau. Aucune n'offre moins de place que 88 × 7 mm (la version d'avant T502). Un exemple plus long rétrécit sa case. La feuille 1, imprimée seule, tient tout juste sur 2 pages : ne pas dépasser 1.7 ligne dans les tableaux 3 et 4.
 - Le PDF `../../commandes-terminale.pdf` est fait depuis les deux feuilles, d'un seul tenant (`charte/imprimer-td.py`) ; celui du corrigé avec `charte/imprimer-td.py --document`.
-- Limite connue du moteur : dans le mode « commande », un nom de fichier suivi de `/` (`web.html/`) est accepté, alors que Linux le refuse.
