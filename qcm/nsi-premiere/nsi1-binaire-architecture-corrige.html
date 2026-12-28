@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : 6 s&#x27;écrit 0110 en binaire, pas 1100. Écris les poids au-dessus des bits (8, 4, 2, 1), puis additionne ceux des bits à 1 : 8 + 4.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>12<span class="fb">Retour : Oui : 1100 = 1 × 8 + 1 × 4 + 0 × 2 + 0 × 1 = 12. Chaque bit à 1 apporte son poids.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : 6 s&#x27;écrit 0110 en binaire, pas 1100. Écris les poids au-dessus des bits (8, 4, 2, 1), puis additionne ceux des bits à <span class="ins">1 :</span> <span class="ins">8 + 4.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>12<span class="fb">Retour : <span class="ins">Oui :</span> 1100 <span class="ins">= 1 × 8</span> <span class="ins">+ 1 × 4</span> <span class="ins">+ 0 × 2</span> <span class="ins">+ 0 × 1</span> <span class="ins">= 12.</span> Chaque bit à 1 apporte son poids.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>10<span class="fb">Retour : 10 s&#x27;écrit 1010. Écris les poids au-dessus des bits (8, 4, 2, 1), puis additionne ceux des bits à 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>14<span class="fb">Retour : 14 s&#x27;écrit 1110 : il a trois bits à 1. Ici, seuls les bits de poids 8 et 4 sont à 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>14<span class="fb">Retour : 14 s&#x27;écrit <span class="ins">1110 :</span> il a trois bits à 1. Ici, seuls les bits de poids 8 et 4 sont à 1.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Binaire] Écrire 7 sur 4 bits</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>1001<span class="fb">Retour : 1001 vaut 8 + 1 = 9. Pour 7, cherche les poids qui donnent 7 : 4 + 2 + 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>0011<span class="fb">Retour : 0011 vaut 2 + 1 = 3. Il manque le bit de poids 4 : 7 = 4 + 2 + 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1100<span class="fb">Retour : 1100 vaut 8 + 4 = 12, pas 7. Pour 7, cherche les poids qui donnent 7 : 4 + 2 + 1, donc 0111.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>0111<span class="fb">Retour : Oui : 7 = 4 + 2 + 1, donc les trois bits de droite sont à 1 : 0111. Le 0 de gauche complète les 4 bits.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1001<span class="fb">Retour : 1001 vaut <span class="ins">8 + 1 = 9.</span> Pour 7, cherche les poids qui donnent <span class="ins">7 :</span> <span class="ins">4 + 2 + 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>0011<span class="fb">Retour : 0011 vaut <span class="ins">2 + 1 = 3.</span> Il manque le bit de poids <span class="ins">4 :</span> <span class="ins">7 = 4 + 2 + 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1100<span class="fb">Retour : 1100 vaut <span class="ins">8 + 4 = 12,</span> pas 7. Pour 7, cherche les poids qui donnent <span class="ins">7 :</span> <span class="ins">4 + 2 + 1,</span> donc 0111.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>0111<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">7 = 4 + 2 + 1,</span> donc les trois bits de droite sont à <span class="ins">1 :</span> 0111. Le 0 de gauche complète les 4 bits.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Binaire] Un seul bit à 1 dans un octet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -87,10 +88,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : 16 s&#x27;écrit 00010000 : son bit à 1 est une case plus à gauche. Compte les poids depuis la droite : 1, 2, 4, 8.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>8<span class="fb">Retour : Oui : le seul bit à 1 a le poids 2³ = 8. Les poids, de droite à gauche : 1, 2, 4, 8, 16…</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>4<span class="fb">Retour : 4 s&#x27;écrit 00000100. Ici, le bit à 1 est en quatrième position en partant de la droite : son poids est 8.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : 1 s&#x27;écrit 00000001 : seul le bit tout à droite est à 1. Ici, c&#x27;est le quatrième bit depuis la droite.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : 16 s&#x27;écrit <span class="ins">00010000 :</span> son bit à 1 est une case plus à gauche. Compte les poids depuis la <span class="ins">droite :</span> 1, 2, 4, 8.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>8<span class="fb">Retour : <span class="ins">Oui :</span> le seul bit à 1 a le poids <span class="ins">2³ = 8.</span> Les poids, de droite à <span class="ins">gauche :</span> 1, 2, 4, 8, 16…</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>4<span class="fb">Retour : 4 s&#x27;écrit 00000100. Ici, le bit à 1 est en quatrième position en partant de la <span class="ins">droite :</span> son poids est 8.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : 1 s&#x27;écrit <span class="ins">00000001 :</span> seul le bit tout à droite est à 1. Ici, c&#x27;est le quatrième bit depuis la droite.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Binaire] Le plus grand nombre sur 5 bits</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>31<span class="fb">Retour : Oui : 11111 = 16 + 8 + 4 + 2 + 1 = 31, c&#x27;est-à-dire 2⁵ - 1. Retiens : sur n bits, de 0 à 2ⁿ - 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : 16 = 2⁴ est le nombre de valeurs sur 4 bits. Sur 5 bits, la plus grande valeur est 11111.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>32<span class="fb">Retour : 32 = 2⁵ est le nombre de valeurs possibles, de 0 à 31. Comme on commence à 0, la plus grande est 31.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>63<span class="fb">Retour : 63 = 2⁶ - 1 est la plus grande valeur sur 6 bits. Avec 5 bits, on s&#x27;arrête à 2⁵ - 1.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>31<span class="fb">Retour : <span class="ins">Oui :</span> 11111 <span class="ins">= 16 + 8 + 4 + 2 + 1</span> <span class="ins">= 31,</span> c&#x27;est-à-dire <span class="ins">2⁵ - 1.</span> <span class="ins">Retiens :</span> sur n bits, de 0 à <span class="ins">2ⁿ - 1.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>16<span class="fb">Retour : <span class="ins">16 = 2⁴</span> est le nombre de valeurs sur 4 bits. Sur 5 bits, la plus grande valeur est 11111.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>32<span class="fb">Retour : <span class="ins">32 = 2⁵</span> est le nombre de valeurs possibles, de 0 à 31. Comme on commence à 0, la plus grande est 31.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>63<span class="fb">Retour : <span class="ins">63 = 2⁶ - 1</span> est la plus grande valeur sur 6 bits. Avec 5 bits, on s&#x27;arrête à <span class="ins">2⁵ - 1.</span></span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Binaire] Lire un octet</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>129<span class="fb">Retour : 129 s&#x27;écrit 10000001 : tu as oublié le bit de poids 64, le deuxième en partant de la gauche.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>192<span class="fb">Retour : 192 s&#x27;écrit 11000000 : tu as oublié le bit de poids 1, tout à droite.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>193<span class="fb">Retour : Oui : 11000001 = 128 + 64 + 1 = 193. N&#x27;oublie aucun bit à 1, même le dernier.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>255<span class="fb">Retour : 255 s&#x27;écrit 11111111 : tous les bits seraient à 1. Ici, trois bits seulement sont à 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>129<span class="fb">Retour : 129 s&#x27;écrit <span class="ins">10000001 :</span> tu as oublié le bit de poids 64, le deuxième en partant de la gauche.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>192<span class="fb">Retour : 192 s&#x27;écrit <span class="ins">11000000 :</span> tu as oublié le bit de poids 1, tout à droite.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>193<span class="fb">Retour : <span class="ins">Oui :</span> 11000001 <span class="ins">= 128 + 64 + 1</span> <span class="ins">= 193.</span> N&#x27;oublie aucun bit à 1, même le dernier.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>255<span class="fb">Retour : 255 s&#x27;écrit <span class="ins">11111111 :</span> tous les bits seraient à 1. Ici, trois bits seulement sont à 1.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Binaire] Écrire 150 sur 8 bits</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>10101010<span class="fb">Retour : 10101010 vaut 128 + 32 + 8 + 2 = 170. Pour 150, retire les plus grands poids possibles : 150 - 128 = 22, puis 22 - 16 = 6…</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>11110000<span class="fb">Retour : 11110000 vaut 128 + 64 + 32 + 16 = 240 : c&#x27;est trop. Après 128, il reste 22, et 64 ne rentre pas dans 22.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>10010110<span class="fb">Retour : Oui : 150 = 128 + 16 + 4 + 2. On met un 1 sous chacun de ces poids : 10010110.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10011000<span class="fb">Retour : 10011000 vaut 128 + 16 + 8 = 152. Après 128 et 16, il reste 6 = 4 + 2, et non 8.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10101010<span class="fb">Retour : 10101010 vaut <span class="ins">128 + 32 + 8 + 2</span> <span class="ins">= 170.</span> Pour 150, retire les plus grands poids <span class="ins">possibles :</span> <span class="ins">150 - 128 = 22,</span> puis <span class="ins">22 - 16 = 6…</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>11110000<span class="fb">Retour : 11110000 vaut <span class="ins">128 + 64 + 32 + 16</span> <span class="ins">= 240 :</span> c&#x27;est trop. Après 128, il reste 22, et 64 ne rentre pas dans 22.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>10010110<span class="fb">Retour : <span class="ins">Oui :</span> 150 <span class="ins">= 128 + 16 + 4 + 2.</span> On met un 1 sous chacun de ces <span class="ins">poids :</span> 10010110.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10011000<span class="fb">Retour : 10011000 vaut <span class="ins">128 + 16 + 8 = 152.</span> Après 128 et 16, il reste <span class="ins">6 = 4 + 2,</span> et non 8.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Binaire] Écrire 200 sur 8 bits</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>11001000<span class="fb">Retour : Oui : 200 = 128 + 64 + 8, donc 11001000. Vérifie toujours en additionnant les poids des bits à 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10001000<span class="fb">Retour : 10001000 vaut 128 + 8 = 136 : il manque le poids 64. Après 128, il reste 72 = 64 + 8.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>11001000<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">200 = 128 + 64 + 8,</span> donc 11001000. Vérifie toujours en additionnant les poids des bits à 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10001000<span class="fb">Retour : 10001000 vaut <span class="ins">128 + 8 = 136 :</span> il manque le poids 64. Après 128, il reste <span class="ins">72 = 64 + 8.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>11111111<span class="fb">Retour : 11111111 vaut 255, le plus grand octet. Pour 200, tous les bits ne sont pas à 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>00100100<span class="fb">Retour : 00100100 vaut 32 + 4 = 36. Pour un nombre plus grand que 128, le bit de gauche est forcément à 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>00100100<span class="fb">Retour : 00100100 vaut <span class="ins">32 + 4 = 36.</span> Pour un nombre plus grand que 128, le bit de gauche est forcément à 1.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Binaire] Un octet qui alterne</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,10 +143,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>170<span class="fb">Retour : 170 s&#x27;écrit 10101010 : ce sont les bits de l&#x27;autre série. Ici, le bit de gauche, de poids 128, est à 0.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>128<span class="fb">Retour : 128 s&#x27;écrit 10000000. Ici, le bit de poids 128 est à 0 : regarde les bits à 1 un par un.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>64<span class="fb">Retour : 64 n&#x27;est que le premier bit à 1. Il faut ajouter les poids de tous les bits à 1 : 64 + 16 + 4 + 1.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>85<span class="fb">Retour : Oui : 01010101 = 64 + 16 + 4 + 1 = 85. Les bits à 1 sont un sur deux, en partant de la droite.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>170<span class="fb">Retour : 170 s&#x27;écrit <span class="ins">10101010 :</span> ce sont les bits de l&#x27;autre série. Ici, le bit de gauche, de poids 128, est à 0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>128<span class="fb">Retour : 128 s&#x27;écrit 10000000. Ici, le bit de poids 128 est à <span class="ins">0 :</span> regarde les bits à 1 un par un.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>64<span class="fb">Retour : 64 n&#x27;est que le premier bit à 1. Il faut ajouter les poids de tous les bits à <span class="ins">1 :</span> <span class="ins">64 + 16 + 4 + 1.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>85<span class="fb">Retour : <span class="ins">Oui :</span> 01010101 <span class="ins">= 64 + 16 + 4 + 1</span> <span class="ins">= 85.</span> Les bits à 1 sont un sur deux, en partant de la droite.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Binaire] Combien de bits pour 300 ?</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>7 bits<span class="fb">Retour : Avec 7 bits, on va de 0 à 2⁷ - 1 = 127 : c&#x27;est trop peu pour 300.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>7 bits<span class="fb">Retour : Avec 7 bits, on va de 0 à <span class="ins">2⁷ - 1 = 127 :</span> c&#x27;est trop peu pour 300.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>8 bits<span class="fb">Retour : Un octet va jusqu&#x27;à 255 seulement. On peut écrire en binaire des nombres plus grands que 255, avec plus de bits.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>9 bits<span class="fb">Retour : Oui : 8 bits vont jusqu&#x27;à 255, trop peu ; 9 bits vont jusqu&#x27;à 2⁹ - 1 = 511. 300 s&#x27;écrit 100101100.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>10 bits<span class="fb">Retour : 10 bits suffisent, mais on peut faire avec moins : 9 bits vont déjà jusqu&#x27;à 511.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>9 bits<span class="fb">Retour : <span class="ins">Oui :</span> 8 bits vont jusqu&#x27;à 255, trop <span class="ins">peu ;</span> 9 bits vont jusqu&#x27;à <span class="ins">2⁹ - 1 = 511.</span> 300 s&#x27;écrit 100101100.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>10 bits<span class="fb">Retour : 10 bits suffisent, mais on peut faire avec <span class="ins">moins :</span> 9 bits vont déjà jusqu&#x27;à 511.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Texte] Un mot en ASCII</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>01001100 01000101 01000001<span class="fb">Retour : Oui : 76 = 64 + 8 + 4 donne 01001100 ; 69 = 64 + 4 + 1 donne 01000101 ; 65 = 64 + 1 donne 01000001.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>01000001 01000101 01001100<span class="fb">Retour : Ce sont les bons octets, mais dans l&#x27;ordre A, E, L : le mot serait AEL. On garde l&#x27;ordre des lettres.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1001100 1000101 1000001<span class="fb">Retour : Les valeurs sont justes, mais écrites sur 7 bits. Un octet a 8 bits : on ajoute un 0 à gauche.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1101000 1000101 1000001<span class="fb">Retour : Le premier code ne vaut pas 76 : 1101000 vaut 104. Et chaque code doit avoir 8 bits.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>01001100 01000101 01000001<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">76 = 64 + 8 + 4</span> donne <span class="ins">01001100 ;</span> <span class="ins">69 = 64 + 4 + 1</span> donne <span class="ins">01000101 ;</span> <span class="ins">65 = 64 + 1</span> donne 01000001.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>01000001 01000101 01001100<span class="fb">Retour : Ce sont les bons octets, mais dans l&#x27;ordre A, E, <span class="ins">L :</span> le mot serait AEL. On garde l&#x27;ordre des lettres.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1001100 1000101 1000001<span class="fb">Retour : Les valeurs sont justes, mais écrites sur 7 bits. Un octet a 8 <span class="ins">bits :</span> on ajoute un 0 à gauche.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1101000 1000101 1000001<span class="fb">Retour : Le premier code ne vaut pas <span class="ins">76 :</span> 1101000 vaut 104. Et chaque code doit avoir 8 bits.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Architecture] Le composant de base d&#x27;un processeur</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -175,8 +176,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Le condensateur<span class="fb">Retour : Un condensateur garde un peu de charge électrique, un court moment. Il ne commute pas : il ne joue pas le rôle d&#x27;un interrupteur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le transistor<span class="fb">Retour : Oui : un transistor laisse passer le courant ou non, selon une commande : c&#x27;est un 0 ou un 1. Un processeur en contient des milliards, assemblés en portes logiques.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le condensateur<span class="fb">Retour : Un condensateur garde un peu de charge électrique, un court moment. Il ne commute <span class="ins">pas :</span> il ne joue pas le rôle d&#x27;un interrupteur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Le transistor<span class="fb">Retour : <span class="ins">Oui :</span> un transistor laisse passer le courant ou non, selon une <span class="ins">commande :</span> c&#x27;est un 0 ou un 1. Un processeur en contient des milliards, assemblés en portes logiques.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le transformateur<span class="fb">Retour : Un transformateur change la tension d&#x27;un courant alternatif, comme dans un chargeur. Il ne fait aucun calcul.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La résistance<span class="fb">Retour : Une résistance limite le courant. Elle ne peut pas passer d&#x27;un état à l&#x27;autre, comme un interrupteur.</span></li>
 </ol>
@@ -187,9 +188,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Exécuter les instructions des programmes et faire les calculs<span class="fb">Retour : C&#x27;est le rôle du processeur. Le disque garde les données, mais il ne calcule pas.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Garder un court moment les données utilisées par le processeur<span class="fb">Retour : C&#x27;est le rôle de la mémoire vive (RAM) : rapide, mais effacée quand on éteint. Le disque, lui, garde tout.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Garder un court moment les données utilisées par le processeur<span class="fb">Retour : C&#x27;est le rôle de la mémoire vive <span class="ins">(RAM) :</span> rapide, mais effacée quand on éteint. Le disque, lui, garde tout.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Calculer et afficher les images à l&#x27;écran<span class="fb">Retour : C&#x27;est le rôle de la carte graphique. Le disque peut stocker des images, mais il ne les calcule pas.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Garder les données et les programmes, même ordinateur éteint<span class="fb">Retour : Oui : c&#x27;est la mémoire de masse. Elle garde les fichiers sans courant, alors que la mémoire vive s&#x27;efface à l&#x27;arrêt.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Garder les données et les programmes, même ordinateur éteint<span class="fb">Retour : <span class="ins">Oui :</span> c&#x27;est la mémoire de masse. Elle garde les fichiers sans courant, alors que la mémoire vive s&#x27;efface à l&#x27;arrêt.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -197,7 +198,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -258,6 +259,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -278,7 +287,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

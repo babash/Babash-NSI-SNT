@@ -501,7 +501,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 PAGINER = r"""<script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -562,6 +562,14 @@ PAGINER = r"""<script>
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -582,7 +590,7 @@ PAGINER = r"""<script>
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }
@@ -606,6 +614,8 @@ PAGINER = r"""<script>
 # on y voit ce que l'élève verra (quiz écrits depuis le 8/12 seulement).
 CSS_TELEPHONE = ('@media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}'
                  'ol.opts{padding-left:1.4em}}')
+
+CSS_CORRIGE = '\n.ins{white-space:nowrap}'   # voir retour_html (T468)
 
 TYPES = {'qcu': 'QCU, une seule réponse', 'qcm': 'Choix multiple', 'appariement': 'Appariement',
          'numerique': 'Réponse numérique', 'reponse_courte': 'Réponse courte', 'trous': 'Texte à trous'}
@@ -646,6 +656,39 @@ def bloc_eleve(q, lettre, quiz=None):
 ORDINAUX = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième']
 
 
+# T468 (Critique T385, S1) : dans le corrigé, un calcul court (« 29 + 1 ? ») et un signe de ponctuation double ne se
+# coupent pas en fin de ligne. Seul l'affichage change (white-space) : le texte reste celui du fichier, au caractère près.
+OPERATEURS = {'+', '×', '−', '-', '*', '/', '//', '%', '**', '=', '==', '!=', '<', '<=', '>', '>='}
+RELATIONS = {'=', '==', '!=', '<', '<=', '>', '>='}
+INSECABLE_MAX = 22   # caractères : au-delà (320 px), on coupe avant une relation, puis avant un « + »
+
+
+def retour_html(t):
+    mots = C.texte_brut(t).split(' ')
+    groupes = [[mots[0]]]
+    for a, m in zip(mots, mots[1:]):
+        if a in OPERATEURS or m in OPERATEURS or a.endswith('«') or re.match('[?:;!»]', m):
+            groupes[-1].append(m)
+        else:
+            groupes.append([m])
+
+    def couper(g, signes):
+        parts = [[]]
+        for m in g:
+            if m in signes and parts[-1]:
+                parts.append([])
+            parts[-1].append(m)
+        return parts
+    sortie = []
+    for g in groupes:
+        for signes in (set(), RELATIONS, OPERATEURS - {'×', '*', '**'}):
+            parts = [x for y in ([g] if not signes else parts)
+                     for x in (couper(y, signes) if len(' '.join(y)) > INSECABLE_MAX else [y])]
+        sortie += parts
+    return ' '.join(f'<span class="ins">{html.escape(" ".join(g))}</span>' if len(g) > 1 else html.escape(g[0])
+                    for g in sortie)
+
+
 def bloc_corrige(q, lettre, quiz=None):
     e = html.escape
     t = q.get('type', 'qcu')
@@ -666,14 +709,14 @@ def bloc_corrige(q, lettre, quiz=None):
         for o in opts:
             if o.get('juste'):
                 # choix multiple : l'erreur de qui ne coche pas cette bonne case (T291, R3 : clé des statistiques)
-                oubli = (f'<span class="fb">Erreur visée, si la case n\'est pas cochée : {e(o["erreur_si_non_coche"])}</span>'
+                oubli = (f'<span class="fb">Erreur visée, si la case n\'est pas cochée : {retour_html(o["erreur_si_non_coche"])}</span>'
                          if o.get('erreur_si_non_coche') else '')
                 b.append(f'<li class="bonne"><span class="etiquette">Bonne réponse : </span>{texte_option(o, quiz)}{oubli}'
-                         f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
+                         f'<span class="fb">Retour : {retour_html(o["feedback"])}</span></li>')
             else:
-                vise = f'<span class="fb">Erreur visée : {e(o["erreur"])}</span>' if o.get('erreur') else ''
+                vise = f'<span class="fb">Erreur visée : {retour_html(o["erreur"])}</span>' if o.get('erreur') else ''
                 b.append(f'<li><span class="etiquette-faux">Distracteur : </span>{texte_option(o, quiz)}{vise}'
-                         f'<span class="fb">Retour : {e(C.texte_brut(o["feedback"]))}</span></li>')
+                         f'<span class="fb">Retour : {retour_html(o["feedback"])}</span></li>')
         b.append('</ol>')
     elif t == 'appariement':
         b.append('<table><tr><th>Élément</th><th>Association attendue</th></tr>' +
@@ -686,28 +729,28 @@ def bloc_corrige(q, lettre, quiz=None):
     elif t == 'trous':
         b.append('<p class="reponse"><span class="etiquette">Réponses attendues :</span> écrites dans les trous ci-dessus.</p>')
     if t == 'appariement' and q.get('feedback') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_association'):
-        b.append(f'<p class="fb">Explication (pour l\'enseignant·e, non envoyée) : {e(C.texte_brut(q["feedback"]))}</p>')
+        b.append(f'<p class="fb">Explication (pour l\'enseignant·e, non envoyée) : {retour_html(q["feedback"])}</p>')
     elif t not in ('qcu', 'qcm') and q.get('feedback'):
-        b.append(f'<p class="fb">Retour : {e(C.texte_brut(q["feedback"]))}</p>')
+        b.append(f'<p class="fb">Retour : {retour_html(q["feedback"])}</p>')
     if q.get('valeurs_fausses') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_par_valeur'):
         b.append('<p class="fb"><strong>Retours des valeurs fausses : écrits, non envoyés dans le fichier.</strong></p>')
     if q.get('valeurs_fausses'):
         b.append('<ul>' + ''.join(f'<li><span class="etiquette-faux">Réponse fausse {e(str(v["valeur"]))} : </span>'
-                                  f'<span class="fb">Retour : {e(C.texte_brut(v["feedback"]))}</span></li>'
+                                  f'<span class="fb">Retour : {retour_html(v["feedback"])}</span></li>'
                                   for v in q['valeurs_fausses']) + '</ul>')
     if q.get('feedback_autre'):
-        b.append(f'<p class="fb">Retour : toute autre réponse : {e(C.texte_brut(q["feedback_autre"]))}</p>')
+        b.append(f'<p class="fb">Retour : toute autre réponse : {retour_html(q["feedback_autre"])}</p>')
     if q.get('retours') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_association'):
         b.append('<p class="fb"><strong>Retours écrits, non envoyés dans le fichier</strong> (pas essayés à ce jour dans '
                  'Pronote) : dans Pronote, cette question n\'a aucun retour.</p>')
     for cle, lib in (('juste', 'tout juste'), ('partiel', 'en partie juste'), ('faux', 'tout faux')):
         if q.get('retours', {}).get(cle):
-            b.append(f'<p class="fb">Retour : {lib} : {e(C.texte_brut(q["retours"][cle]))}</p>')
+            b.append(f'<p class="fb">Retour : {lib} : {retour_html(q["retours"][cle])}</p>')
     if q.get('retours_trous') and quiz and quiz.get('reglages') and not reglage(quiz, 'retours_par_choix'):
         b.append('<p class="fb"><strong>Retours des choix : écrits, non envoyés dans le fichier.</strong></p>')
     for n, r in enumerate(q.get('retours_trous', []), 1):
         b.append(f'<p class="fb">Liste {n} :</p><ul>' + ''.join(
-            f'<li><code>{e(k)}</code><span class="fb">Retour : {e(C.texte_brut(v))}</span></li>' for k, v in r.items()) + '</ul>')
+            f'<li><code>{e(k)}</code><span class="fb">Retour : {retour_html(v)}</span></li>' for k, v in r.items()) + '</ul>')
     return b
 
 
@@ -753,7 +796,7 @@ def apercu_html(quiz, positions, corrige=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{e(titre)}</title>
-<style>{CSS}{CSS_TELEPHONE if quiz.get('reglages') else ''}{CSS_IMPRESSION if corrige else ''}</style>
+<style>{CSS}{CSS_TELEPHONE if quiz.get('reglages') else ''}{CSS_CORRIGE + CSS_IMPRESSION if corrige else ''}</style>
 </head>
 <body>
 <main>

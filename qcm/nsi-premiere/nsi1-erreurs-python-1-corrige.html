@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Ajouter des guillemets autour de pii<span class="fb">Retour : &#x27;pii&#x27; deviendrait un texte : Python ne pourrait plus le multiplier par un nombre pour calculer la surface. Le message montre une faute de frappe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Ajouter des guillemets autour de pii<span class="fb">Retour : &#x27;pii&#x27; deviendrait un <span class="ins">texte :</span> Python ne pourrait plus le multiplier par un nombre pour calculer la surface. Le message montre une faute de frappe.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Supprimer la ligne pi = 3.14<span class="fb">Retour : Cette ligne crée la variable qu&#x27;il faut utiliser. Sans elle, l&#x27;erreur resterait, et même pi n&#x27;existerait plus.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire pi au lieu de pii<span class="fb">Retour : Oui : le message dit « le nom &#x27;pii&#x27; n&#x27;est pas défini. Voulais-tu dire &#x27;pi&#x27; ? ». La variable créée s&#x27;appelle pi : c&#x27;est une faute de frappe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Remplacer le symbole * par +<span class="fb">Retour : Le signe * n&#x27;est pas en cause : NameError parle d&#x27;un nom inconnu, ici pii. Corrige le nom, le calcul sera bon.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire pi au lieu de pii<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« le</span> nom &#x27;pii&#x27; n&#x27;est pas défini. Voulais-tu dire <span class="ins">&#x27;pi&#x27; ? ».</span> La variable créée s&#x27;appelle <span class="ins">pi :</span> c&#x27;est une faute de frappe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Remplacer le symbole * par +<span class="fb">Retour : Le <span class="ins">signe * n&#x27;est</span> pas en <span class="ins">cause :</span> NameError parle d&#x27;un nom inconnu, ici pii. Corrige le nom, le calcul sera bon.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Erreurs] SyntaxError : les deux-points du if</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,9 +77,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Mettre des parenthèses autour de la valeur 18<span class="fb">Retour : Les parenthèses ne changent rien ici. Le message dit ce qui manque : « expected &#x27;:&#x27; », des deux-points à la fin de la ligne.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire IF en majuscules<span class="fb">Retour : Python distingue majuscules et minuscules : les mots-clés s&#x27;écrivent en minuscules, comme if. IF serait une nouvelle erreur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Ajouter « : » à la fin de la ligne du if<span class="fb">Retour : Oui : « expected &#x27;:&#x27; » veut dire « deux-points attendus ». Toute ligne qui ouvre un bloc (if, else, for, while, def) se termine par deux-points.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Mettre des parenthèses autour de la valeur 18<span class="fb">Retour : Les parenthèses ne changent rien ici. Le message dit ce qui <span class="ins">manque :</span> <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; »,</span> des deux-points à la fin de la ligne.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire IF en majuscules<span class="fb">Retour : Python distingue majuscules et <span class="ins">minuscules :</span> les mots-clés s&#x27;écrivent en minuscules, comme if. IF serait une nouvelle erreur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Ajouter « : » à la fin de la ligne du if<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« expected</span> <span class="ins">&#x27;:&#x27; »</span> veut dire <span class="ins">« deux-points</span> <span class="ins">attendus ».</span> Toute ligne qui ouvre un bloc (if, else, for, while, def) se termine par deux-points.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Retirer l&#x27;indentation devant print<span class="fb">Retour : print doit justement être indenté, car il fait partie du bloc du if. Ce qui manque, ce sont les deux-points.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Erreurs] IndentationError : le corps d&#x27;une boucle</h2>
@@ -87,8 +88,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Indenter print(i) de 4 espaces<span class="fb">Retour : Oui : le message dit « un bloc indenté était attendu après l&#x27;instruction for de la ligne 1 ». Le corps de la boucle se décale de 4 espaces.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Supprimer les deux-points après range(3)<span class="fb">Retour : Les deux-points sont obligatoires après for. Le message parle d&#x27;autre chose : « bloc indenté attendu après le for ».</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Indenter print(i) de 4 espaces<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« un</span> bloc indenté était attendu après l&#x27;instruction for de la ligne <span class="ins">1 ».</span> Le corps de la boucle se décale de 4 espaces.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Supprimer les deux-points après range(3)<span class="fb">Retour : Les deux-points sont obligatoires après for. Le message parle d&#x27;autre <span class="ins">chose :</span> <span class="ins">« bloc</span> indenté attendu après le <span class="ins">for ».</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Remplacer i par x<span class="fb">Retour : Le nom de la variable n&#x27;a pas d&#x27;importance. Le message demande un bloc indenté, c&#x27;est-à-dire décalé vers la droite.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Supprimer la boucle for<span class="fb">Retour : Le programme n&#x27;afficherait plus 0, 1 et 2. On garde la boucle et on décale print(i) pour qu&#x27;il soit dans son bloc.</span></li>
 </ol>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>On ne peut pas mettre de texte dans une liste<span class="fb">Retour : Une liste peut contenir des textes, des nombres, et même d&#x27;autres listes. Le message parle d&#x27;un indice « hors limites ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Il faut des parenthèses au lieu des crochets<span class="fb">Retour : couleurs(3) provoquerait une autre erreur : on lit un élément d&#x27;une liste avec des crochets. Le problème est la valeur 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>La liste doit d&#x27;abord être triée par ordre alphabétique<span class="fb">Retour : L&#x27;ordre des éléments ne change rien à l&#x27;accès par indice. Ce qui compte, c&#x27;est que l&#x27;indice existe : ici, il va de 0 à 2.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>L&#x27;indice 3 n&#x27;existe pas : les indices vont de 0 à 2<span class="fb">Retour : Oui : « list index out of range » veut dire « indice de liste hors limites ». Avec 3 éléments, les indices sont 0, 1 et 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>On ne peut pas mettre de texte dans une liste<span class="fb">Retour : Une liste peut contenir des textes, des nombres, et même d&#x27;autres listes. Le message parle d&#x27;un indice <span class="ins">« hors</span> <span class="ins">limites ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut des parenthèses au lieu des crochets<span class="fb">Retour : couleurs(3) provoquerait une autre <span class="ins">erreur :</span> on lit un élément d&#x27;une liste avec des crochets. Le problème est la valeur 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La liste doit d&#x27;abord être triée par ordre alphabétique<span class="fb">Retour : L&#x27;ordre des éléments ne change rien à l&#x27;accès par indice. Ce qui compte, c&#x27;est que l&#x27;indice <span class="ins">existe :</span> ici, il va de 0 à 2.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>L&#x27;indice 3 n&#x27;existe pas : les indices vont de 0 à 2<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« list</span> index out of <span class="ins">range »</span> veut dire <span class="ins">« indice</span> de liste hors <span class="ins">limites ».</span> Avec 3 éléments, les indices sont 0, 1 et 2.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Erreurs] KeyError : une clé mal écrite</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Utiliser un indice numérique : capitales[1]<span class="fb">Retour : Un dictionnaire n&#x27;a pas d&#x27;indices 0, 1, 2 : on y accède par ses clés. capitales[1] donnerait une nouvelle KeyError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Inverser les clés et les valeurs<span class="fb">Retour : Le dictionnaire est bien construit. KeyError signale seulement que la clé &#x27;italie&#x27; n&#x27;existe pas : regarde son écriture.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Utiliser un indice numérique : capitales[1]<span class="fb">Retour : Un dictionnaire n&#x27;a pas d&#x27;indices 0, 1, <span class="ins">2 :</span> on y accède par ses clés. capitales[1] donnerait une nouvelle KeyError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Inverser les clés et les valeurs<span class="fb">Retour : Le dictionnaire est bien construit. KeyError signale seulement que la clé &#x27;italie&#x27; n&#x27;existe <span class="ins">pas :</span> regarde son écriture.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Remplacer les crochets par des accolades<span class="fb">Retour : Les accolades servent à écrire le dictionnaire. Pour lire une valeur, on garde les crochets, avec la clé exacte.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire capitales[&#x27;Italie&#x27;]<span class="fb">Retour : Oui : KeyError: &#x27;italie&#x27; signifie « clé introuvable ». Python distingue majuscules et minuscules : &#x27;Italie&#x27; et &#x27;italie&#x27; sont deux clés différentes.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire capitales[&#x27;Italie&#x27;]<span class="fb">Retour : <span class="ins">Oui :</span> KeyError: &#x27;italie&#x27; signifie <span class="ins">« clé</span> <span class="ins">introuvable ».</span> Python distingue majuscules et <span class="ins">minuscules :</span> &#x27;Italie&#x27; et &#x27;italie&#x27; sont deux clés différentes.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Erreurs] TypeError : ajouter un nombre à un texte</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>bilan = f&#x27;Total : {points}&#x27;<span class="fb">Retour : Oui : le message dit « on ne peut coller (concaténer) à un str qu&#x27;un autre str, pas un int ». La f-string convertit points en texte. str(points) marcherait aussi.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>bilan = &#x27;Total : &#x27; * points<span class="fb">Retour : Multiplier un texte par 50 le répète 50 fois : « Total : Total : … ». Ce n&#x27;est pas le résultat voulu.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>bilan = int(&#x27;Total : &#x27;) + points<span class="fb">Retour : &#x27;Total : &#x27; ne contient pas de chiffres : int() ne peut pas le convertir (ValueError). C&#x27;est le nombre qu&#x27;il faut transformer en texte.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>bilan = &#x27;Total : &#x27; + &#x27;points&#x27;<span class="fb">Retour : Avec des guillemets, &#x27;points&#x27; est le mot points, pas la valeur 50 : on obtiendrait &#x27;Total : points&#x27;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>bilan = f&#x27;Total : {points}&#x27;<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« on</span> ne peut coller (concaténer) à un str qu&#x27;un autre str, pas un <span class="ins">int ».</span> La f-string convertit points en texte. str(points) marcherait aussi.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>bilan = &#x27;Total : &#x27; * points<span class="fb">Retour : Multiplier un texte par 50 le répète 50 <span class="ins">fois :</span> <span class="ins">« Total :</span> <span class="ins">Total :</span> <span class="ins">… ».</span> Ce n&#x27;est pas le résultat voulu.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>bilan = int(&#x27;Total : &#x27;) + points<span class="fb">Retour : <span class="ins">&#x27;Total :</span> &#x27; ne contient pas de <span class="ins">chiffres :</span> int() ne peut pas le convertir (ValueError). C&#x27;est le nombre qu&#x27;il faut transformer en texte.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>bilan = &#x27;Total : &#x27; + &#x27;points&#x27;<span class="fb">Retour : Avec des guillemets, &#x27;points&#x27; est le mot points, pas la valeur <span class="ins">50 :</span> on obtiendrait <span class="ins">&#x27;Total :</span> points&#x27;.</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Erreurs] TypeError : not subscriptable</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>L&#x27;entier 90 est trop grand pour Python<span class="fb">Retour : Python accepte des entiers immenses. Le message dit qu&#x27;un int « n&#x27;accepte pas les indices » (not subscriptable).</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Des crochets sont utilisés sur un entier<span class="fb">Retour : Oui : « subscriptable » veut dire « qui accepte des indices ». Seules les listes, les chaînes ou les tuples s&#x27;utilisent avec [ ].</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Il faut utiliser l&#x27;indice 1<span class="fb">Retour : Aucun indice ne convient : un entier n&#x27;est pas une suite d&#x27;éléments. vitesse[1] donnerait la même erreur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>La variable vitesse n&#x27;est pas définie<span class="fb">Retour : Ce serait une NameError. Ici, vitesse existe et vaut 90 : c&#x27;est l&#x27;usage des crochets qui pose problème.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>L&#x27;entier 90 est trop grand pour Python<span class="fb">Retour : Python accepte des entiers immenses. Le message dit qu&#x27;un int <span class="ins">« n&#x27;accepte</span> pas les <span class="ins">indices »</span> (not subscriptable).</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Des crochets sont utilisés sur un entier<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« subscriptable »</span> veut dire <span class="ins">« qui</span> accepte des <span class="ins">indices ».</span> Seules les listes, les chaînes ou les tuples s&#x27;utilisent avec [ ].</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut utiliser l&#x27;indice 1<span class="fb">Retour : Aucun indice ne <span class="ins">convient :</span> un entier n&#x27;est pas une suite d&#x27;éléments. vitesse[1] donnerait la même erreur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>La variable vitesse n&#x27;est pas définie<span class="fb">Retour : Ce serait une NameError. Ici, vitesse existe et vaut <span class="ins">90 :</span> c&#x27;est l&#x27;usage des crochets qui pose problème.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Erreurs] ValueError : une conversion impossible</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,8 +143,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>int() n&#x27;accepte pas des lettres<span class="fb">Retour : Oui : le message dit « écriture invalide pour int() en base 10 : &#x27;abc&#x27; ». int() attend une chaîne de chiffres, comme &#x27;42&#x27;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Il faut utiliser float(&#x27;abc&#x27;) à la place<span class="fb">Retour : float() refuse aussi des lettres : il donnerait une ValueError du même genre. Le problème vient du contenu de la chaîne.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>int() n&#x27;accepte pas des lettres<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« écriture</span> invalide pour int() en base <span class="ins">10 :</span> <span class="ins">&#x27;abc&#x27; ».</span> int() attend une chaîne de chiffres, comme &#x27;42&#x27;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut utiliser float(&#x27;abc&#x27;) à la place<span class="fb">Retour : float() refuse aussi des <span class="ins">lettres :</span> il donnerait une ValueError du même genre. Le problème vient du contenu de la chaîne.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La base 10 n&#x27;existe pas en Python<span class="fb">Retour : La base 10 est la base par défaut de int(). Le message cite la base pour dire que &#x27;abc&#x27; n&#x27;est pas un nombre écrit en base 10.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La variable saisie doit être une liste<span class="fb">Retour : int() attend une chaîne ou un nombre, pas une liste. Ici, c&#x27;est le contenu de la chaîne, des lettres, qui pose problème.</span></li>
 </ol>
@@ -155,7 +156,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Il manque un point-virgule à la fin de la ligne<span class="fb">Retour : En Python, on ne termine pas les lignes par un point-virgule. Le message parle d&#x27;une chaîne non terminée.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le mot message est réservé par Python<span class="fb">Retour : message est un nom de variable autorisé. L&#x27;erreur vient de la chaîne de la ligne 1, qui n&#x27;est jamais fermée.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Il manque le guillemet fermant à la fin du texte<span class="fb">Retour : Oui : « unterminated string literal » veut dire « chaîne de caractères non terminée », détectée à la ligne 1. Il faut fermer le guillemet après « tous ».</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Il manque le guillemet fermant à la fin du texte<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« unterminated</span> string <span class="ins">literal »</span> veut dire <span class="ins">« chaîne</span> de caractères non <span class="ins">terminée »,</span> détectée à la ligne 1. Il faut fermer le guillemet après <span class="ins">« tous ».</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>L&#x27;accent du « à » provoque l&#x27;erreur<span class="fb">Retour : Python accepte les accents dans les chaînes. Ce qui manque, c&#x27;est le guillemet de fin.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Erreurs] ZeroDivisionError : éviter la division par zéro</h2>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Utiliser // au lieu de /<span class="fb">Retour : La division entière par zéro est aussi impossible : Python s&#x27;arrêterait encore, avec le message « ZeroDivisionError: integer division or modulo by zero ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Multiplier par nb_personnes au lieu de diviser<span class="fb">Retour : On obtiendrait 0, un résultat faux : partager 100 entre des personnes n&#x27;est pas multiplier. Il faut éviter le cas nb_personnes = 0.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Tester avec un if que nb_personnes != 0<span class="fb">Retour : Oui : « division by zero » veut dire « division par zéro ». On ne divise que si nb_personnes != 0, et on traite l&#x27;autre cas à part.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Mettre nb_personnes entre guillemets<span class="fb">Retour : &#x27;0&#x27; serait un texte : diviser un nombre par un texte provoque une TypeError. Il faut tester la valeur avant de diviser.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Utiliser // au lieu de /<span class="fb">Retour : La division entière par zéro est aussi <span class="ins">impossible :</span> Python s&#x27;arrêterait encore, avec le message <span class="ins">« ZeroDivisionError:</span> integer division or modulo by <span class="ins">zero ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Multiplier par nb_personnes au lieu de diviser<span class="fb">Retour : On obtiendrait 0, un résultat <span class="ins">faux :</span> partager 100 entre des personnes n&#x27;est pas multiplier. Il faut éviter le cas <span class="ins">nb_personnes = 0.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Tester avec un if que nb_personnes != 0<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« division</span> by <span class="ins">zero »</span> veut dire <span class="ins">« division</span> par <span class="ins">zéro ».</span> On ne divise que si <span class="ins">nb_personnes != 0,</span> et on traite l&#x27;autre cas à part.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Mettre nb_personnes entre guillemets<span class="fb">Retour : &#x27;0&#x27; serait un <span class="ins">texte :</span> diviser un nombre par un texte provoque une TypeError. Il faut tester la valeur avant de diviser.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Erreurs] AttributeError : append sur un texte</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -176,7 +177,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Il faut écrire le nom de la méthode APPEND en majuscules<span class="fb">Retour : Les noms de méthodes sont en minuscules, et append n&#x27;existe pour les chaînes ni en minuscules ni en majuscules.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Les chaînes n&#x27;ont pas de méthode append<span class="fb">Retour : Oui : le message dit « un objet str n&#x27;a pas d&#x27;attribut append ». Pour un texte, on fabrique une nouvelle chaîne : nom = nom + &#x27; &#x27;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Les chaînes n&#x27;ont pas de méthode append<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« un</span> objet str n&#x27;a pas d&#x27;attribut <span class="ins">append ».</span> Pour un texte, on fabrique une nouvelle <span class="ins">chaîne :</span> <span class="ins">nom = nom + &#x27;</span> &#x27;.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>La variable nom est vide<span class="fb">Retour : nom vaut &#x27;Alice&#x27;, elle n&#x27;est pas vide. Le message dit que le type str n&#x27;a pas de méthode append.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Il manque une ligne import math<span class="fb">Retour : append ne vient d&#x27;aucun module. C&#x27;est une méthode des listes, que les chaînes n&#x27;ont pas.</span></li>
 </ol>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Il faut écrire valeur = &#x27;20&#x27;<span class="fb">Retour : Le type de la valeur ne change rien : à la ligne 1, valeur n&#x27;existe pas encore, quelle que soit sa future valeur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>La variable est utilisée avant d&#x27;avoir reçu une valeur<span class="fb">Retour : Oui : « name &#x27;valeur&#x27; is not defined » veut dire « le nom valeur n&#x27;est pas défini ». Python lit de haut en bas : il faut échanger les deux lignes.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Python lit le programme de bas en haut<span class="fb">Retour : C&#x27;est l&#x27;inverse : Python exécute les lignes de haut en bas. Quand il arrive à print, la ligne valeur = 20 n&#x27;a pas encore été exécutée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Python ne gère pas les entiers au début d&#x27;un programme<span class="fb">Retour : Un entier peut apparaître n&#x27;importe où. Le problème est l&#x27;ordre des lignes : la variable est utilisée avant d&#x27;être créée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut écrire valeur = &#x27;20&#x27;<span class="fb">Retour : Le type de la valeur ne change <span class="ins">rien :</span> à la ligne 1, valeur n&#x27;existe pas encore, quelle que soit sa future valeur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>La variable est utilisée avant d&#x27;avoir reçu une valeur<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« name</span> &#x27;valeur&#x27; is not <span class="ins">defined »</span> veut dire <span class="ins">« le</span> nom valeur n&#x27;est pas <span class="ins">défini ».</span> Python lit de haut en <span class="ins">bas :</span> il faut échanger les deux lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Python lit le programme de bas en haut<span class="fb">Retour : C&#x27;est <span class="ins">l&#x27;inverse :</span> Python exécute les lignes de haut en bas. Quand il arrive à print, la ligne <span class="ins">valeur = 20</span> n&#x27;a pas encore été exécutée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Python ne gère pas les entiers au début d&#x27;un programme<span class="fb">Retour : Un entier peut apparaître n&#x27;importe où. Le problème est l&#x27;ordre des <span class="ins">lignes :</span> la variable est utilisée avant d&#x27;être créée.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [Erreurs] ValueError : not enough values to unpack</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,10 +198,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>3 variables à remplir, mais 2 valeurs seulement<span class="fb">Retour : Oui : le message dit « pas assez de valeurs à répartir (3 attendues, 2 reçues) ». Il faut autant de variables que de valeurs.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>On ne peut pas nommer une variable z<span class="fb">Retour : z est un nom de variable autorisé. Le message compte : 3 variables attendent une valeur, le tuple n&#x27;en a que 2.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Il faut des crochets autour de (10, 20)<span class="fb">Retour : Une liste [10, 20] a aussi 2 valeurs : l&#x27;erreur serait la même. Le problème est le nombre de valeurs.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Les valeurs 10 et 20 doivent être écrites comme des textes<span class="fb">Retour : Le type des valeurs ne compte pas ici : Python ne trouve que 2 valeurs pour remplir 3 variables.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>3 variables à remplir, mais 2 valeurs seulement<span class="fb">Retour : <span class="ins">Oui :</span> le message dit <span class="ins">« pas</span> assez de valeurs à répartir (3 attendues, 2 <span class="ins">reçues) ».</span> Il faut autant de variables que de valeurs.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>On ne peut pas nommer une variable z<span class="fb">Retour : z est un nom de variable autorisé. Le message <span class="ins">compte :</span> 3 variables attendent une valeur, le tuple n&#x27;en a que 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut des crochets autour de (10, 20)<span class="fb">Retour : Une liste [10, 20] a aussi 2 <span class="ins">valeurs :</span> l&#x27;erreur serait la même. Le problème est le nombre de valeurs.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Les valeurs 10 et 20 doivent être écrites comme des textes<span class="fb">Retour : Le type des valeurs ne compte pas <span class="ins">ici :</span> Python ne trouve que 2 valeurs pour remplir 3 variables.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [Erreurs] TypeError : boucler sur un entier</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Écrire score = &#x27;10&#x27;<span class="fb">Retour : La boucle parcourrait la chaîne &#x27;10&#x27; : elle afficherait 1 puis 0, soit 2 tours seulement.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire for i in range(score):<span class="fb">Retour : Oui : « not iterable » veut dire « qu&#x27;on ne peut pas parcourir ». range(score) fabrique la suite 0, 1, …, 9 : 10 tours.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Retirer l&#x27;indentation de print<span class="fb">Retour : print sortirait de la boucle, et la boucle n&#x27;aurait plus de corps : Python afficherait « IndentationError: expected an indented block after &#x27;for&#x27; statement on line 2 ».</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Écrire while i in score:<span class="fb">Retour : i n&#x27;existe pas encore : Python s&#x27;arrêterait sur une NameError. Et, même avec i défini, le test in sur un entier provoque une TypeError. Pour répéter n fois, on écrit for i in range(n).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire score = &#x27;10&#x27;<span class="fb">Retour : La boucle parcourrait la chaîne <span class="ins">&#x27;10&#x27; :</span> elle afficherait 1 puis 0, soit 2 tours seulement.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Écrire for i in range(score):<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« not</span> <span class="ins">iterable »</span> veut dire <span class="ins">« qu&#x27;on</span> ne peut pas <span class="ins">parcourir ».</span> range(score) fabrique la suite 0, 1, …, <span class="ins">9 :</span> 10 tours.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Retirer l&#x27;indentation de print<span class="fb">Retour : print sortirait de la boucle, et la boucle n&#x27;aurait plus de <span class="ins">corps :</span> Python afficherait <span class="ins">« IndentationError:</span> expected an indented block after &#x27;for&#x27; statement on line <span class="ins">2 ».</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Écrire while i in score:<span class="fb">Retour : i n&#x27;existe pas <span class="ins">encore :</span> Python s&#x27;arrêterait sur une NameError. Et, même avec i défini, le test in sur un entier provoque une TypeError. Pour répéter n fois, on écrit for i in range(n).</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Erreurs] SyntaxError : &#x27;(&#x27; was never closed</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -220,9 +221,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>On ne peut pas écrire deux print l&#x27;un à la suite de l&#x27;autre<span class="fb">Retour : On peut enchaîner autant de print qu&#x27;on veut, un par ligne. Le message parle d&#x27;une parenthèse ouverte jamais fermée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Il faut écrire Début et Fin en majuscules<span class="fb">Retour : Le contenu des chaînes est libre. Le message dit « la parenthèse ( n&#x27;a jamais été fermée ».</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Il faut écrire Début et Fin en majuscules<span class="fb">Retour : Le contenu des chaînes est libre. Le message dit <span class="ins">« la</span> parenthèse ( n&#x27;a jamais été <span class="ins">fermée ».</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Il manque les deux-points à la fin<span class="fb">Retour : Les deux-points ne s&#x27;écrivent qu&#x27;après if, for, while, def… Un print n&#x27;en a pas besoin.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>La parenthèse fermante de la première ligne manque<span class="fb">Retour : Oui : « &#x27;(&#x27; was never closed » veut dire « la parenthèse ( n&#x27;a jamais été fermée ». Python montre la ligne où elle s&#x27;ouvre : la première.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>La parenthèse fermante de la première ligne manque<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">« &#x27;(&#x27;</span> was never <span class="ins">closed »</span> veut dire <span class="ins">« la</span> parenthèse ( n&#x27;a jamais été <span class="ins">fermée ».</span> Python montre la ligne où elle <span class="ins">s&#x27;ouvre :</span> la première.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -230,7 +231,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -291,6 +292,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -311,7 +320,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -67,8 +68,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Que le nom du navire est écrit en majuscules<span class="fb">Retour : Une clé primaire ne contrôle pas l&#x27;écriture des valeurs. Elle garantit que deux lignes n&#x27;ont jamais la même valeur de clé.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Que le nom du navire est lié à une autre table<span class="fb">Retour : Faire le lien avec une autre table, c&#x27;est le rôle d&#x27;une clé étrangère, comme #id_proprietaire ici.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Que le nom du navire n&#x27;est pas une chaîne de caractères<span class="fb">Retour : Une clé primaire peut être de n&#x27;importe quel type : texte, entier… Ce qui compte, c&#x27;est l&#x27;unicité de ses valeurs.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Que deux navires de la table n&#x27;ont jamais le même nom<span class="fb">Retour : Oui : la clé primaire identifie chaque ligne. Le SGBD refuse d&#x27;insérer un second navire avec un nom déjà présent.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Que le nom du navire n&#x27;est pas une chaîne de caractères<span class="fb">Retour : Une clé primaire peut être de n&#x27;importe quel <span class="ins">type :</span> texte, entier… Ce qui compte, c&#x27;est l&#x27;unicité de ses valeurs.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Que deux navires de la table n&#x27;ont jamais le même nom<span class="fb">Retour : <span class="ins">Oui :</span> la clé primaire identifie chaque ligne. Le SGBD refuse d&#x27;insérer un second navire avec un nom déjà présent.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Modèle relationnel] Nommer l&#x27;attribut #id_v</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,9 +77,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une clé étrangère<span class="fb">Retour : Oui : #id_v fait référence à la clé primaire id_v de VILLAGE. Elle relie chaque pirogue à son village.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une clé primaire<span class="fb">Retour : La clé primaire de PIROGUE est id_p. Le # devant id_v signale autre chose : une référence vers VILLAGE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Un attribut calculé<span class="fb">Retour : id_v n&#x27;est pas calculé : il contient l&#x27;identifiant d&#x27;un village existant. C&#x27;est une référence.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Une clé étrangère<span class="fb">Retour : <span class="ins">Oui :</span> #id_v fait référence à la clé primaire id_v de VILLAGE. Elle relie chaque pirogue à son village.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une clé primaire<span class="fb">Retour : La clé primaire de PIROGUE est id_p. Le # devant id_v signale autre <span class="ins">chose :</span> une référence vers VILLAGE.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Un attribut calculé<span class="fb">Retour : id_v n&#x27;est pas <span class="ins">calculé :</span> il contient l&#x27;identifiant d&#x27;un village existant. C&#x27;est une référence.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Une contrainte de domaine<span class="fb">Retour : Une contrainte de domaine fixe les valeurs permises d&#x27;un attribut (par exemple un entier positif). Le # marque une clé étrangère.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Modèle relationnel] Relation, attribut, ligne</h2>
@@ -87,9 +88,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>À une colonne de données<span class="fb">Retour : Une colonne correspond à un attribut. La relation est l&#x27;ensemble : toutes les colonnes et toutes les lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>À une colonne de données<span class="fb">Retour : Une colonne correspond à un attribut. La relation est <span class="ins">l&#x27;ensemble :</span> toutes les colonnes et toutes les lignes.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>À une ligne de données<span class="fb">Retour : Une ligne est un enregistrement, ou n-uplet. La relation regroupe toutes les lignes d&#x27;un même schéma.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>À une table de données<span class="fb">Retour : Oui : une relation se représente par une table. Ses colonnes sont les attributs, ses lignes les enregistrements.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>À une table de données<span class="fb">Retour : <span class="ins">Oui :</span> une relation se représente par une table. Ses colonnes sont les attributs, ses lignes les enregistrements.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>À un logiciel de base de données<span class="fb">Retour : Le logiciel est le SGBD (système de gestion de bases de données), comme SQLite. Une relation est une des tables qu&#x27;il gère.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Modèle relationnel] Compter les attributs d&#x27;un schéma</h2>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>1 (id_r)<span class="fb">Retour : id_r est la clé primaire, mais tous les champs sont des attributs, clés ou non : il faut compter les trois.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>3 (id_r, nom et id_zone)<span class="fb">Retour : Oui : un attribut par colonne, que ce soit une clé primaire, une clé étrangère ou un champ ordinaire.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>2 (id_r et nom)<span class="fb">Retour : #id_zone est une clé étrangère, et c&#x27;est aussi un attribut de RECIF : il compte.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Autant qu&#x27;il y a de lignes<span class="fb">Retour : Les lignes changent quand on ajoute des récifs ; le nombre d&#x27;attributs, lui, est fixé par le schéma : 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1 (id_r)<span class="fb">Retour : id_r est la clé primaire, mais tous les champs sont des attributs, clés ou <span class="ins">non :</span> il faut compter les trois.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>3 (id_r, nom et id_zone)<span class="fb">Retour : <span class="ins">Oui :</span> un attribut par colonne, que ce soit une clé primaire, une clé étrangère ou un champ ordinaire.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2 (id_r et nom)<span class="fb">Retour : #id_zone est une clé étrangère, et c&#x27;est aussi un attribut de <span class="ins">RECIF :</span> il compte.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Autant qu&#x27;il y a de lignes<span class="fb">Retour : Les lignes changent quand on ajoute des <span class="ins">récifs ;</span> le nombre d&#x27;attributs, lui, est fixé par le <span class="ins">schéma :</span> 3.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Modèle relationnel] La contrainte de domaine</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -110,7 +111,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>L&#x27;obligation d&#x27;avoir au moins 100 lignes<span class="fb">Retour : Le nombre de lignes n&#x27;est jamais imposé par le schéma. Le domaine concerne les valeurs d&#x27;un attribut.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Les valeurs permises pour un attribut<span class="fb">Retour : Oui : le domaine d&#x27;un attribut, c&#x27;est son type et ses limites. Une altitude, par exemple, est un entier positif.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Les valeurs permises pour un attribut<span class="fb">Retour : <span class="ins">Oui :</span> le domaine d&#x27;un attribut, c&#x27;est son type et ses limites. Une altitude, par exemple, est un entier positif.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le nom du serveur où la base est rangée<span class="fb">Retour : Le domaine n&#x27;a rien à voir avec un nom de domaine Internet. Il décrit les valeurs qu&#x27;un attribut peut prendre.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>L&#x27;interdiction de supprimer des données<span class="fb">Retour : Ce n&#x27;est pas une contrainte du modèle relationnel. Le domaine fixe les valeurs permises d&#x27;un attribut.</span></li>
 </ol>
@@ -120,8 +121,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Que le champ doit toujours être renseigné<span class="fb">Retour : Oui : chaque ligne doit avoir une valeur pour cet attribut. Une insertion qui le laisse vide est refusée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Que sa valeur doit être égale à zéro<span class="fb">Retour : Zéro est une valeur. NULL, c&#x27;est l&#x27;absence de valeur : NOT NULL interdit de laisser le champ vide.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Que le champ doit toujours être renseigné<span class="fb">Retour : <span class="ins">Oui :</span> chaque ligne doit avoir une valeur pour cet attribut. Une insertion qui le laisse vide est refusée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Que sa valeur doit être égale à zéro<span class="fb">Retour : Zéro est une valeur. NULL, c&#x27;est l&#x27;absence de <span class="ins">valeur :</span> NOT NULL interdit de laisser le champ vide.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Que sa valeur doit être unique<span class="fb">Retour : L&#x27;unicité, c&#x27;est la contrainte UNIQUE (ou la clé primaire). NOT NULL interdit seulement l&#x27;absence de valeur.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Que sa valeur doit être un nombre positif<span class="fb">Retour : Ce serait une contrainte de domaine, écrite avec CHECK. NOT NULL interdit seulement le vide.</span></li>
 </ol>
@@ -132,9 +133,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM MONTAGNE;<span class="fb">Retour : L&#x27;étoile garde toutes les colonnes, y compris type_roche. Pour n&#x27;en garder que deux, on les nomme.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom, altitude FROM MONTAGNE;<span class="fb">Retour : Oui : on liste après SELECT les colonnes voulues, séparées par des virgules, puis la table après FROM.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>GET nom, altitude FROM MONTAGNE;<span class="fb">Retour : GET n&#x27;est pas un mot-clé SQL : une requête d&#x27;interrogation commence toujours par SELECT.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT nom AND altitude FROM MONTAGNE;<span class="fb">Retour : SQLite accepte cette requête, mais AND calcule un « et » logique entre nom et altitude : on obtient une seule colonne, ici remplie de 0. Les colonnes se séparent par des virgules.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT nom, altitude FROM MONTAGNE;<span class="fb">Retour : <span class="ins">Oui :</span> on liste après SELECT les colonnes voulues, séparées par des virgules, puis la table après FROM.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>GET nom, altitude FROM MONTAGNE;<span class="fb">Retour : GET n&#x27;est pas un mot-clé <span class="ins">SQL :</span> une requête d&#x27;interrogation commence toujours par SELECT.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT nom AND altitude FROM MONTAGNE;<span class="fb">Retour : SQLite accepte cette requête, mais AND calcule un <span class="ins">« et »</span> logique entre nom et <span class="ins">altitude :</span> on obtient une seule colonne, ici remplie de 0. Les colonnes se séparent par des virgules.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [SQL] Filtrer les lignes avec WHERE</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -142,9 +143,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM TORTUE HAVING poids &gt; 100;<span class="fb">Retour : HAVING filtre des groupes, après un GROUP BY. SQLite refuse ici : « HAVING clause on a non-aggregate query ». Pour filtrer des lignes, on écrit WHERE.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM TORTUE WHERE poids &gt; 100;<span class="fb">Retour : Oui : SELECT … FROM … WHERE condition. Seules les lignes où la condition est vraie sont gardées.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * WHERE poids &gt; 100 FROM TORTUE;<span class="fb">Retour : L&#x27;ordre des clauses est fixe : SELECT, puis FROM, puis WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM TORTUE HAVING poids &gt; 100;<span class="fb">Retour : HAVING filtre des groupes, après un GROUP BY. SQLite refuse <span class="ins">ici :</span> <span class="ins">« HAVING</span> clause on a non-aggregate <span class="ins">query ».</span> Pour filtrer des lignes, on écrit WHERE.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM TORTUE WHERE poids &gt; 100;<span class="fb">Retour : <span class="ins">Oui :</span> SELECT … FROM … WHERE condition. Seules les lignes où la condition est vraie sont gardées.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * WHERE poids &gt; 100 FROM TORTUE;<span class="fb">Retour : L&#x27;ordre des clauses est <span class="ins">fixe :</span> SELECT, puis FROM, puis WHERE. Ici, SQLite signale une erreur de syntaxe.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM TORTUE IF poids &gt; 100;<span class="fb">Retour : IF n&#x27;est pas un mot-clé de requête SQL. Le filtre des lignes s&#x27;écrit avec WHERE.</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [SQL] Un texte qui commence par… : LIKE</h2>
@@ -153,10 +154,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM LYCEE WHERE nom = &#x27;Lycée de%&#x27;;<span class="fb">Retour : Avec =, le % est un caractère ordinaire : on cherche un nom égal à « Lycée de% », qui n&#x27;existe pas. Les jokers demandent LIKE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM LYCEE WHERE nom LIKE &#x27;%Lycée de&#x27;;<span class="fb">Retour : Le % placé au début veut dire « n&#x27;importe quoi avant » : on chercherait les noms qui finissent par « Lycée de ».</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM LYCEE WHERE nom = &#x27;Lycée de%&#x27;;<span class="fb">Retour : Avec =, <span class="ins">le % est</span> un caractère <span class="ins">ordinaire :</span> on cherche un nom égal à <span class="ins">« Lycée</span> <span class="ins">de% »,</span> qui n&#x27;existe pas. Les jokers demandent LIKE.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM LYCEE WHERE nom LIKE &#x27;%Lycée de&#x27;;<span class="fb">Retour : <span class="ins">Le % placé</span> au début veut dire <span class="ins">« n&#x27;importe</span> quoi <span class="ins">avant » :</span> on chercherait les noms qui finissent par <span class="ins">« Lycée</span> <span class="ins">de ».</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM LYCEE WHERE nom CONTAINS &#x27;Lycée de&#x27;;<span class="fb">Retour : CONTAINS n&#x27;existe pas en SQL standard ni dans SQLite. Pour chercher un morceau de texte, on utilise LIKE avec %.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM LYCEE WHERE nom LIKE &#x27;Lycée de%&#x27;;<span class="fb">Retour : Oui : avec LIKE, % remplace n&#x27;importe quelle suite de caractères. &#x27;Lycée de%&#x27; veut dire « commence par Lycée de ».</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM LYCEE WHERE nom LIKE &#x27;Lycée de%&#x27;;<span class="fb">Retour : <span class="ins">Oui :</span> avec <span class="ins">LIKE, % remplace</span> n&#x27;importe quelle suite de caractères. &#x27;Lycée de%&#x27; veut dire <span class="ins">« commence</span> par Lycée <span class="ins">de ».</span></span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [SQL] Un texte qui contient… : LIKE &#x27;%…%&#x27;</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>WHERE nom LIKE &#x27;Corail%&#x27;<span class="fb">Retour : Sans % au début, on ne garde que les noms qui commencent par Corail : « Grand Corail » serait oublié.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>WHERE nom = &#x27;%Corail%&#x27;<span class="fb">Retour : Avec =, les % sont des caractères ordinaires : aucun nom n&#x27;est égal à « %Corail% ». Il faut LIKE.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>WHERE nom MATCH &#x27;*Corail*&#x27;<span class="fb">Retour : MATCH sert à la recherche plein texte de certains SGBD ; SQLite le refuse sur une table ordinaire. La recherche simple s&#x27;écrit avec LIKE et %.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>WHERE nom LIKE &#x27;%Corail%&#x27;<span class="fb">Retour : Oui : un % de chaque côté veut dire « n&#x27;importe quoi avant, n&#x27;importe quoi après ». Le mot peut être au début, au milieu ou à la fin.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE nom LIKE &#x27;Corail%&#x27;<span class="fb">Retour : <span class="ins">Sans % au</span> début, on ne garde que les noms qui commencent par <span class="ins">Corail :</span> <span class="ins">« Grand</span> <span class="ins">Corail »</span> serait oublié.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE nom = &#x27;%Corail%&#x27;<span class="fb">Retour : Avec =, <span class="ins">les % sont</span> des caractères <span class="ins">ordinaires :</span> aucun nom n&#x27;est égal à <span class="ins">« %Corail% ».</span> Il faut LIKE.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>WHERE nom MATCH &#x27;*Corail*&#x27;<span class="fb">Retour : MATCH sert à la recherche plein texte de certains <span class="ins">SGBD ;</span> SQLite le refuse sur une table ordinaire. La recherche simple s&#x27;écrit avec LIKE et %.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>WHERE nom LIKE &#x27;%Corail%&#x27;<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">un % de</span> chaque côté veut dire <span class="ins">« n&#x27;importe</span> quoi avant, n&#x27;importe quoi <span class="ins">après ».</span> Le mot peut être au début, au milieu ou à la fin.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [SQL] Deux conditions avec AND</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -175,10 +176,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27; OR age &gt; 2;<span class="fb">Retour : OR garde une ligne dès qu&#x27;une seule condition est vraie : la cannelle de 5 ans serait aussi affichée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27;, age &gt; 2;<span class="fb">Retour : Les conditions ne se séparent pas par une virgule : SQLite signale une erreur de syntaxe. On les relie par AND ou OR.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27; AND age &gt; 2;<span class="fb">Retour : Oui : AND garde les lignes où les deux conditions sont vraies à la fois : c&#x27;est de la vanille, et elle a plus de 2 ans.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = vanille AND age &gt; 2;<span class="fb">Retour : Sans apostrophes, vanille est lu comme un nom de colonne : SQLite répond « no such column: vanille ». Un texte s&#x27;écrit entre apostrophes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27; OR age &gt; 2;<span class="fb">Retour : OR garde une ligne dès qu&#x27;une seule condition est <span class="ins">vraie :</span> la cannelle de 5 ans serait aussi affichée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27;, age &gt; 2;<span class="fb">Retour : Les conditions ne se séparent pas par une <span class="ins">virgule :</span> SQLite signale une erreur de syntaxe. On les relie par AND ou OR.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PLANTATION WHERE type = &#x27;vanille&#x27; AND age &gt; 2;<span class="fb">Retour : <span class="ins">Oui :</span> AND garde les lignes où les deux conditions sont vraies à la <span class="ins">fois :</span> c&#x27;est de la vanille, et elle a plus de 2 ans.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PLANTATION WHERE type = vanille AND age &gt; 2;<span class="fb">Retour : Sans apostrophes, vanille est lu comme un nom de <span class="ins">colonne :</span> SQLite répond <span class="ins">« no</span> such column: <span class="ins">vanille ».</span> Un texte s&#x27;écrit entre apostrophes.</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [SQL] Une valeur parmi plusieurs</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,10 +187,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM ECOLE WHERE ville IN (&#x27;Sada&#x27;, &#x27;Chiconi&#x27;);<span class="fb">Retour : Oui : IN teste si la valeur est dans la liste. C&#x27;est plus court que ville = &#x27;Sada&#x27; OR ville = &#x27;Chiconi&#x27;, et équivalent.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville = (&#x27;Sada&#x27;, &#x27;Chiconi&#x27;);<span class="fb">Retour : = compare à une seule valeur ; SQLite refuse une liste ici (« row value misused »). Pour une liste de valeurs, on utilise IN.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville = &#x27;Sada&#x27; OR &#x27;Chiconi&#x27;;<span class="fb">Retour : SQLite l&#x27;accepte, mais lit « ville = &#x27;Sada&#x27; » OR « &#x27;Chiconi&#x27; », et un texte seul vaut faux : seules les écoles de Sada sortent. Il faut répéter ville = devant chaque valeur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville BETWEEN &#x27;Sada&#x27; AND &#x27;Chiconi&#x27;;<span class="fb">Retour : BETWEEN cherche un intervalle, ici dans l&#x27;ordre alphabétique (et &#x27;Sada&#x27; vient après &#x27;Chiconi&#x27;) : aucune école ne sort. Pour une liste de valeurs, on utilise IN.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM ECOLE WHERE ville IN (&#x27;Sada&#x27;, &#x27;Chiconi&#x27;);<span class="fb">Retour : <span class="ins">Oui :</span> IN teste si la valeur est dans la liste. C&#x27;est plus court que <span class="ins">ville = &#x27;Sada&#x27;</span> OR <span class="ins">ville = &#x27;Chiconi&#x27;,</span> et équivalent.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville = (&#x27;Sada&#x27;, &#x27;Chiconi&#x27;);<span class="fb">Retour : <span class="ins">= compare</span> à une seule <span class="ins">valeur ;</span> SQLite refuse une liste ici <span class="ins">(« row</span> value <span class="ins">misused »).</span> Pour une liste de valeurs, on utilise IN.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville = &#x27;Sada&#x27; OR &#x27;Chiconi&#x27;;<span class="fb">Retour : SQLite l&#x27;accepte, mais lit <span class="ins">« ville = &#x27;Sada&#x27; »</span> OR <span class="ins">« &#x27;Chiconi&#x27; »,</span> et un texte seul vaut <span class="ins">faux :</span> seules les écoles de Sada sortent. Il faut répéter <span class="ins">ville = devant</span> chaque valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM ECOLE WHERE ville BETWEEN &#x27;Sada&#x27; AND &#x27;Chiconi&#x27;;<span class="fb">Retour : BETWEEN cherche un intervalle, ici dans l&#x27;ordre alphabétique (et &#x27;Sada&#x27; vient après <span class="ins">&#x27;Chiconi&#x27;) :</span> aucune école ne sort. Pour une liste de valeurs, on utilise IN.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [SQL] Un intervalle, bornes incluses</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -197,9 +198,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume &gt; 500 AND volume &lt; 1000;<span class="fb">Retour : Presque : les signes stricts excluent les réservoirs de 500 et de 1000 m³. Il faudrait &gt;= et &lt;=, ou BETWEEN.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume FROM 500 TO 1000;<span class="fb">Retour : FROM … TO n&#x27;existe pas dans une condition SQL : SQLite signale une erreur de syntaxe.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM RESERVOIR WHERE volume BETWEEN 500 AND 1000;<span class="fb">Retour : Oui : BETWEEN a AND b garde les valeurs de a à b, bornes comprises. C&#x27;est l&#x27;écriture courte de volume &gt;= 500 AND volume &lt;= 1000.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume &gt; 500 AND volume &lt; 1000;<span class="fb">Retour : <span class="ins">Presque :</span> les signes stricts excluent les réservoirs de 500 et de 1000 m³. Il <span class="ins">faudrait &gt;= et</span> &lt;=, ou BETWEEN.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume FROM 500 TO 1000;<span class="fb">Retour : FROM … TO n&#x27;existe pas dans une condition <span class="ins">SQL :</span> SQLite signale une erreur de syntaxe.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM RESERVOIR WHERE volume BETWEEN 500 AND 1000;<span class="fb">Retour : <span class="ins">Oui :</span> BETWEEN a AND b garde les valeurs de a à b, bornes comprises. C&#x27;est l&#x27;écriture courte de <span class="ins">volume &gt;= 500</span> AND <span class="ins">volume &lt;= 1000.</span></span></li>
 <li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume IN (500, 1000);<span class="fb">Retour : IN ne garde que les valeurs exactes 500 et 1000, pas celles qui sont entre les deux, comme 750.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [SQL] Tester l&#x27;absence de valeur</h2>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio = NULL;<span class="fb">Retour : C&#x27;est le piège classique : une comparaison avec NULL par = n&#x27;est jamais vraie, et la requête ne renvoie rien. On écrit IS NULL.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio = &#x27;&#x27;;<span class="fb">Retour : La chaîne vide &#x27;&#x27; est une valeur (un texte sans caractère), pas l&#x27;absence de valeur NULL : ce ne sont pas les mêmes lignes.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio EMPTY;<span class="fb">Retour : EMPTY n&#x27;est pas un mot-clé SQL : SQLite signale une erreur de syntaxe. L&#x27;absence de valeur se teste avec IS NULL.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PARCELLE WHERE id_proprio IS NULL;<span class="fb">Retour : Oui : IS NULL teste l&#x27;absence de valeur. C&#x27;est la seule façon fiable de trouver les cases vides au sens de SQL.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio = NULL;<span class="fb">Retour : C&#x27;est le piège <span class="ins">classique :</span> une comparaison avec NULL <span class="ins">par = n&#x27;est</span> jamais vraie, et la requête ne renvoie rien. On écrit IS NULL.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio = &#x27;&#x27;;<span class="fb">Retour : La chaîne vide &#x27;&#x27; est une valeur (un texte sans caractère), pas l&#x27;absence de valeur <span class="ins">NULL :</span> ce ne sont pas les mêmes lignes.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM PARCELLE WHERE id_proprio EMPTY;<span class="fb">Retour : EMPTY n&#x27;est pas un mot-clé <span class="ins">SQL :</span> SQLite signale une erreur de syntaxe. L&#x27;absence de valeur se teste avec IS NULL.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM PARCELLE WHERE id_proprio IS NULL;<span class="fb">Retour : <span class="ins">Oui :</span> IS NULL teste l&#x27;absence de valeur. C&#x27;est la seule façon fiable de trouver les cases vides au sens de SQL.</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [SQL] Supprimer les doublons du résultat</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -219,10 +220,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT UNIQUE espece FROM POISSON;<span class="fb">Retour : UNIQUE est une contrainte qu&#x27;on pose sur une colonne à la création d&#x27;une table. Dans un SELECT, SQLite le refuse : on écrit DISTINCT.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT DIFFERENT espece FROM POISSON;<span class="fb">Retour : DIFFERENT n&#x27;est pas un mot-clé : SQLite croit que c&#x27;est une colonne et répond « no such column: DIFFERENT ».</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT DISTINCT espece FROM POISSON;<span class="fb">Retour : Oui : DISTINCT, placé juste après SELECT, supprime les lignes en double du résultat : « perroquet » n&#x27;apparaît qu&#x27;une fois.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT espece FROM POISSON ORDER BY espece;<span class="fb">Retour : Le tri range les doublons côte à côte, mais il les garde : « perroquet » apparaîtrait deux fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT UNIQUE espece FROM POISSON;<span class="fb">Retour : UNIQUE est une contrainte qu&#x27;on pose sur une colonne à la création d&#x27;une table. Dans un SELECT, SQLite le <span class="ins">refuse :</span> on écrit DISTINCT.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT DIFFERENT espece FROM POISSON;<span class="fb">Retour : DIFFERENT n&#x27;est pas un <span class="ins">mot-clé :</span> SQLite croit que c&#x27;est une colonne et répond <span class="ins">« no</span> such column: <span class="ins">DIFFERENT ».</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT DISTINCT espece FROM POISSON;<span class="fb">Retour : <span class="ins">Oui :</span> DISTINCT, placé juste après SELECT, supprime les lignes en double du <span class="ins">résultat :</span> <span class="ins">« perroquet »</span> n&#x27;apparaît qu&#x27;une fois.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT espece FROM POISSON ORDER BY espece;<span class="fb">Retour : Le tri range les doublons côte à côte, mais il les <span class="ins">garde :</span> <span class="ins">« perroquet »</span> apparaîtrait deux fois.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [SQL] Trier dans l&#x27;ordre décroissant</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR ORDER BY volume;<span class="fb">Retour : Sans précision, le tri est croissant (ASC) : on irait du plus petit au plus grand volume.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM RESERVOIR ORDER BY volume DESC;<span class="fb">Retour : Oui : ORDER BY trie, et DESC (pour descending, « décroissant ») commence par la plus grande valeur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR SORT BY volume DESC;<span class="fb">Retour : SORT BY n&#x27;existe pas en SQL : le tri s&#x27;écrit ORDER BY. SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume DESC;<span class="fb">Retour : DESC précise le sens d&#x27;un tri : il ne s&#x27;écrit qu&#x27;après ORDER BY. Après WHERE, SQLite signale une erreur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR ORDER BY volume;<span class="fb">Retour : Sans précision, le tri est croissant <span class="ins">(ASC) :</span> on irait du plus petit au plus grand volume.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT * FROM RESERVOIR ORDER BY volume DESC;<span class="fb">Retour : <span class="ins">Oui :</span> ORDER BY trie, et DESC (pour descending, <span class="ins">« décroissant »)</span> commence par la plus grande valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR SORT BY volume DESC;<span class="fb">Retour : SORT BY n&#x27;existe pas en <span class="ins">SQL :</span> le tri s&#x27;écrit ORDER BY. SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT * FROM RESERVOIR WHERE volume DESC;<span class="fb">Retour : DESC précise le sens d&#x27;un <span class="ins">tri :</span> il ne s&#x27;écrit qu&#x27;après ORDER BY. Après WHERE, SQLite signale une erreur.</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [SQL] Trier selon deux critères</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,9 +242,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>ORDER BY commune ASC, pop DESC<span class="fb">Retour : Oui : SQL trie d&#x27;abord par commune ; pour deux villages de la même commune, il trie par population, ici décroissante.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>ORDER BY commune ASC AND pop DESC<span class="fb">Retour : Les critères de tri se séparent par une virgule, pas par AND : SQLite signale une erreur de syntaxe.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SORT BY commune, pop DESC<span class="fb">Retour : Le mot-clé est ORDER BY, pas SORT BY : SQLite signale une erreur de syntaxe.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>ORDER BY commune ASC, pop DESC<span class="fb">Retour : <span class="ins">Oui :</span> SQL trie d&#x27;abord par <span class="ins">commune ;</span> pour deux villages de la même commune, il trie par population, ici décroissante.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>ORDER BY commune ASC AND pop DESC<span class="fb">Retour : Les critères de tri se séparent par une virgule, pas par <span class="ins">AND :</span> SQLite signale une erreur de syntaxe.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SORT BY commune, pop DESC<span class="fb">Retour : Le mot-clé est ORDER BY, pas SORT <span class="ins">BY :</span> SQLite signale une erreur de syntaxe.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>ORDER BY commune, pop<span class="fb">Retour : Le premier critère est bon, mais sans DESC la population serait triée dans l&#x27;ordre croissant.</span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [SQL] Compter les lignes : COUNT</h2>
@@ -252,10 +253,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>SELECT SUM(*) FROM RECIF;<span class="fb">Retour : SUM additionne les valeurs d&#x27;une colonne de nombres ; il ne compte pas les lignes, et SQLite refuse SUM(*).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT TOTAL(*) FROM RECIF;<span class="fb">Retour : TOTAL existe dans SQLite, mais il additionne une colonne, comme SUM : il ne compte pas les lignes, et TOTAL(*) est refusé.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT COUNT(*) FROM RECIF;<span class="fb">Retour : Oui : COUNT(*) compte les lignes du résultat. Ici, il y a 3 récifs.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT COUNT(id_r) WHERE RECIF;<span class="fb">Retour : Il manque FROM : sans lui, SQLite ne sait pas quelle table lire, et répond « no such column: id_r ». On écrit SELECT COUNT(*) FROM RECIF.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT SUM(*) FROM RECIF;<span class="fb">Retour : SUM additionne les valeurs d&#x27;une colonne de <span class="ins">nombres ;</span> il ne compte pas les lignes, et SQLite refuse SUM(*).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT TOTAL(*) FROM RECIF;<span class="fb">Retour : TOTAL existe dans SQLite, mais il additionne une colonne, comme <span class="ins">SUM :</span> il ne compte pas les lignes, et TOTAL(*) est refusé.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT COUNT(*) FROM RECIF;<span class="fb">Retour : <span class="ins">Oui :</span> COUNT(*) compte les lignes du résultat. Ici, il y a 3 récifs.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT COUNT(id_r) WHERE RECIF;<span class="fb">Retour : Il manque <span class="ins">FROM :</span> sans lui, SQLite ne sait pas quelle table lire, et répond <span class="ins">« no</span> such column: <span class="ins">id_r ».</span> On écrit SELECT COUNT(*) FROM RECIF.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [SQL] Additionner une colonne</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -264,9 +265,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>SELECT COUNT(poids) FROM RECOLTE WHERE annee = 2023;<span class="fb">Retour : COUNT compte les récoltes (ici 2), il n&#x27;additionne pas leurs poids.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT ADD(poids) FROM RECOLTE WHERE annee = 2023;<span class="fb">Retour : ADD n&#x27;est pas une fonction d&#x27;agrégation : c&#x27;est un mot réservé de SQL (il sert à modifier une table), et SQLite signale une erreur de syntaxe. On additionne une colonne avec SUM.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT poids + poids FROM RECOLTE;<span class="fb">Retour : Ce calcul se fait ligne par ligne : chaque poids est doublé. Il n&#x27;y a ni total, ni filtre sur l&#x27;année.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT SUM(poids) FROM RECOLTE WHERE annee = 2023;<span class="fb">Retour : Oui : WHERE garde les récoltes de 2023, puis SUM additionne leurs poids : 12,5 + 8 = 20,5 kg.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT ADD(poids) FROM RECOLTE WHERE annee = 2023;<span class="fb">Retour : ADD n&#x27;est pas une fonction <span class="ins">d&#x27;agrégation :</span> c&#x27;est un mot réservé de SQL (il sert à modifier une table), et SQLite signale une erreur de syntaxe. On additionne une colonne avec SUM.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT poids + poids FROM RECOLTE;<span class="fb">Retour : Ce calcul se fait ligne par <span class="ins">ligne :</span> chaque poids est doublé. Il n&#x27;y a ni total, ni filtre sur l&#x27;année.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT SUM(poids) FROM RECOLTE WHERE annee = 2023;<span class="fb">Retour : <span class="ins">Oui :</span> WHERE garde les récoltes de 2023, puis SUM additionne leurs <span class="ins">poids :</span> <span class="ins">12,5 + 8 = 20,5</span> kg.</span></li>
 </ol>
 </section><section class="q" id="q20"><h2>20. [SQL] Calculer une moyenne : AVG</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -274,10 +275,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT AVG(tonnage) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : Oui : WHERE garde les navires de Longoni, puis AVG fait la moyenne de leur tonnage : (300 + 500) / 2 = 400.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT MEAN(tonnage) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : MEAN est le mot anglais pour « moyenne », mais ce n&#x27;est pas une fonction SQL. La moyenne s&#x27;écrit AVG (de average).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT AVG(tonnage) WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : Il manque FROM NAVIRE : sans lui, SQLite ne sait pas où trouver les colonnes tonnage et port.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>SELECT AVG(*) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : Une moyenne se calcule sur une colonne de nombres précise ; AVG(*) est refusé par SQLite.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>SELECT AVG(tonnage) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : <span class="ins">Oui :</span> WHERE garde les navires de Longoni, puis AVG fait la moyenne de leur <span class="ins">tonnage :</span> <span class="ins">(300 + 500) / 2 = 400.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT MEAN(tonnage) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : MEAN est le mot anglais pour <span class="ins">« moyenne »,</span> mais ce n&#x27;est pas une fonction SQL. La moyenne s&#x27;écrit AVG (de average).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT AVG(tonnage) WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : Il manque FROM <span class="ins">NAVIRE :</span> sans lui, SQLite ne sait pas où trouver les colonnes tonnage et port.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>SELECT AVG(*) FROM NAVIRE WHERE port = &#x27;Longoni&#x27;;<span class="fb">Retour : Une moyenne se calcule sur une colonne de nombres <span class="ins">précise ;</span> AVG(*) est refusé par SQLite.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -285,7 +286,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -346,6 +347,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -366,7 +375,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }

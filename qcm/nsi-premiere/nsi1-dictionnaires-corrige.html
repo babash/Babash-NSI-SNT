@@ -27,6 +27,7 @@ p.reponse{margin:.4em 0}
 section.q h2,#consigne,li,tr,p.reponse,.fb{break-inside:avoid;page-break-inside:avoid}
 .pronote>div>div[style]{break-inside:avoid;page-break-inside:avoid}}
 @media (max-width: 420px){main{padding:8px}section.q{padding:8px 8px}.pronote{padding:2px 4px}ol.opts{padding-left:1.4em}}
+.ins{white-space:nowrap}
 @page{size:A4;margin:12mm}
 html.impression body{background:#fff;color:#1b1b1b;font-size:14px;line-height:1.4}
 html.impression .pronote>div{font-size:14px!important}
@@ -65,10 +66,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>iles = [&quot;Dzaoudzi&quot;, &quot;Mamoudzou&quot;]<span class="fb">Retour : Les crochets créent une liste : des valeurs repérées par leur position (0, 1…), sans clés. Ici, il n&#x27;y a pas d&#x27;île associée.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>iles = {&quot;Dzaoudzi&quot;: &quot;Petite-Terre&quot;, &quot;Mamoudzou&quot;: &quot;Grande-Terre&quot;}<span class="fb">Retour : Oui : des accolades, et des couples clé : valeur séparés par des virgules. La clé &quot;Dzaoudzi&quot; donne la valeur &quot;Petite-Terre&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>iles = (&quot;Dzaoudzi&quot;, &quot;Mamoudzou&quot;)<span class="fb">Retour : Les parenthèses créent un tuple : une suite de valeurs qu&#x27;on ne peut pas modifier, sans clés.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>iles = {&quot;Dzaoudzi&quot;; &quot;Petite-Terre&quot;, &quot;Mamoudzou&quot;; &quot;Grande-Terre&quot;}<span class="fb">Retour : Entre une clé et sa valeur, on écrit deux-points, pas un point-virgule : Python signale une SyntaxError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>iles = [&quot;Dzaoudzi&quot;, &quot;Mamoudzou&quot;]<span class="fb">Retour : Les crochets créent une <span class="ins">liste :</span> des valeurs repérées par leur position (0, 1…), sans clés. Ici, il n&#x27;y a pas d&#x27;île associée.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>iles = {&quot;Dzaoudzi&quot;: &quot;Petite-Terre&quot;, &quot;Mamoudzou&quot;: &quot;Grande-Terre&quot;}<span class="fb">Retour : <span class="ins">Oui :</span> des accolades, et des couples <span class="ins">clé :</span> valeur séparés par des virgules. La clé &quot;Dzaoudzi&quot; donne la valeur &quot;Petite-Terre&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>iles = (&quot;Dzaoudzi&quot;, &quot;Mamoudzou&quot;)<span class="fb">Retour : Les parenthèses créent un <span class="ins">tuple :</span> une suite de valeurs qu&#x27;on ne peut pas modifier, sans clés.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>iles = {&quot;Dzaoudzi&quot;; &quot;Petite-Terre&quot;, &quot;Mamoudzou&quot;; &quot;Grande-Terre&quot;}<span class="fb">Retour : Entre une clé et sa valeur, on écrit deux-points, pas un <span class="ins">point-virgule :</span> Python signale une SyntaxError.</span></li>
 </ol>
 </section><section class="q" id="q02"><h2>2. [Dictionnaires] Lire une valeur par sa clé</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -76,10 +77,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>tarifs(Koungou)<span class="fb">Retour : Les parenthèses servent à appeler une fonction. Et sans guillemets, Koungou est un nom de variable inconnu : NameError.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>tarifs[&quot;Koungou&quot;]<span class="fb">Retour : Oui : des crochets et la clé entre guillemets. tarifs[&quot;Koungou&quot;] vaut 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>tarifs{3}<span class="fb">Retour : Les accolades servent à écrire un dictionnaire, pas à le lire : SyntaxError. Et on cherche par la clé, pas par la valeur 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>tarifs[1]<span class="fb">Retour : Un dictionnaire ne se lit pas par position : 1 n&#x27;est pas une clé, Python répond KeyError: 1. La clé est le texte &quot;Koungou&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>tarifs(Koungou)<span class="fb">Retour : Les parenthèses servent à appeler une fonction. Et sans guillemets, Koungou est un nom de variable <span class="ins">inconnu :</span> NameError.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>tarifs[&quot;Koungou&quot;]<span class="fb">Retour : <span class="ins">Oui :</span> des crochets et la clé entre guillemets. tarifs[&quot;Koungou&quot;] vaut 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>tarifs{3}<span class="fb">Retour : Les accolades servent à écrire un dictionnaire, pas à le <span class="ins">lire :</span> SyntaxError. Et on cherche par la clé, pas par la valeur 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>tarifs[1]<span class="fb">Retour : Un dictionnaire ne se lit pas par <span class="ins">position :</span> 1 n&#x27;est pas une clé, Python répond KeyError: 1. La clé est le texte &quot;Koungou&quot;.</span></li>
 </ol>
 </section><section class="q" id="q03"><h2>3. [Dictionnaires] Ajouter un couple clé : valeur</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -87,10 +88,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>club[&quot;ville&quot;] = &quot;Tsingoni&quot;<span class="fb">Retour : Oui : si la clé &quot;ville&quot; n&#x27;existe pas, cette affectation la crée, avec la valeur &quot;Tsingoni&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>club.append(&quot;ville&quot;, &quot;Tsingoni&quot;)<span class="fb">Retour : append est une méthode des listes. Un dictionnaire n&#x27;en a pas : AttributeError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>club = {&quot;ville&quot;: &quot;Tsingoni&quot;}<span class="fb">Retour : Cette instruction remplace tout le dictionnaire : le nom et l&#x27;effectif seraient perdus.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>club[&quot;Tsingoni&quot;] = &quot;ville&quot;<span class="fb">Retour : La clé et la valeur sont inversées : on aurait une clé &quot;Tsingoni&quot; de valeur &quot;ville&quot;. La clé s&#x27;écrit entre les crochets.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>club[&quot;ville&quot;] = &quot;Tsingoni&quot;<span class="fb">Retour : <span class="ins">Oui :</span> si la clé &quot;ville&quot; n&#x27;existe pas, cette affectation la crée, avec la valeur &quot;Tsingoni&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>club.append(&quot;ville&quot;, &quot;Tsingoni&quot;)<span class="fb">Retour : append est une méthode des listes. Un dictionnaire n&#x27;en a <span class="ins">pas :</span> AttributeError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>club = {&quot;ville&quot;: &quot;Tsingoni&quot;}<span class="fb">Retour : Cette instruction remplace tout le <span class="ins">dictionnaire :</span> le nom et l&#x27;effectif seraient perdus.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>club[&quot;Tsingoni&quot;] = &quot;ville&quot;<span class="fb">Retour : La clé et la valeur sont <span class="ins">inversées :</span> on aurait une clé &quot;Tsingoni&quot; de valeur &quot;ville&quot;. La clé s&#x27;écrit entre les crochets.</span></li>
 </ol>
 </section><section class="q" id="q04"><h2>4. [Dictionnaires] Compter les clés avec len</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -98,10 +99,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> B</p>
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>8<span class="fb">Retour : 8 est la somme des valeurs (2 + 5 + 1). len ne fait pas de somme : il compte les couples clé : valeur.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>3<span class="fb">Retour : Oui : le dictionnaire a 3 clés, donc 3 couples. len(p) vaut 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : len ne compte pas les clés et les valeurs séparément : un couple clé : valeur compte pour 1.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Le dictionnaire contient 3 éléments, pas un seul : chaque couple clé : valeur compte.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>8<span class="fb">Retour : 8 est la somme des valeurs <span class="ins">(2 + 5 + 1).</span> len ne fait pas de <span class="ins">somme :</span> il compte les couples <span class="ins">clé :</span> valeur.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>3<span class="fb">Retour : <span class="ins">Oui :</span> le dictionnaire a 3 clés, donc 3 couples. len(p) vaut 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>6<span class="fb">Retour : len ne compte pas les clés et les valeurs <span class="ins">séparément :</span> un couple <span class="ins">clé :</span> valeur compte pour 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : Le dictionnaire contient 3 éléments, pas un <span class="ins">seul :</span> chaque couple <span class="ins">clé :</span> valeur compte.</span></li>
 </ol>
 </section><section class="q" id="q05"><h2>5. [Dictionnaires] Tester une clé avec in</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -109,10 +110,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>12 in sites<span class="fb">Retour : in cherche parmi les clés, pas parmi les valeurs : 12 est une valeur. 12 in sites vaut False.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>&quot;Moya&quot; == sites<span class="fb">Retour : On compare ici un texte et tout le dictionnaire : ils sont différents, cela vaut False. Pour tester une clé, on écrit in.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>&quot;Boueni&quot; in sites<span class="fb">Retour : &quot;Boueni&quot; n&#x27;est pas une clé de ce dictionnaire : l&#x27;expression vaut False.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>&quot;Saziley&quot; in sites<span class="fb">Retour : Oui : &quot;Saziley&quot; est une clé du dictionnaire. in teste la présence d&#x27;une clé.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>12 in sites<span class="fb">Retour : in cherche parmi les clés, pas parmi les <span class="ins">valeurs :</span> 12 est une valeur. 12 in sites vaut False.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>&quot;Moya&quot; == sites<span class="fb">Retour : On compare ici un texte et tout le <span class="ins">dictionnaire :</span> ils sont différents, cela vaut False. Pour tester une clé, on écrit in.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>&quot;Boueni&quot; in sites<span class="fb">Retour : &quot;Boueni&quot; n&#x27;est pas une clé de ce <span class="ins">dictionnaire :</span> l&#x27;expression vaut False.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>&quot;Saziley&quot; in sites<span class="fb">Retour : <span class="ins">Oui :</span> &quot;Saziley&quot; est une clé du dictionnaire. in teste la présence d&#x27;une clé.</span></li>
 </ol>
 </section><section class="q" id="q06"><h2>6. [Dictionnaires] La méthode keys</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -120,10 +121,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Modifier les valeurs du dictionnaire<span class="fb">Retour : keys ne modifie rien : elle permet de lire les clés. Pour modifier une valeur, on écrit d[&quot;A&quot;] = 5.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Obtenir les valeurs 1 et 2<span class="fb">Retour : Les valeurs s&#x27;obtiennent avec d.values(). keys (« clés ») donne &quot;A&quot; et &quot;B&quot;.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Obtenir les clés &quot;A&quot; et &quot;B&quot;<span class="fb">Retour : Oui : print(d.keys()) affiche dict_keys([&#x27;A&#x27;, &#x27;B&#x27;]). On peut la parcourir avec for, ou en faire une liste avec list(d.keys()).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Supprimer toutes les clés<span class="fb">Retour : keys ne supprime rien. Pour vider un dictionnaire, on utilise d.clear() ; pour une seule clé, del d[&quot;A&quot;].</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Modifier les valeurs du dictionnaire<span class="fb">Retour : keys ne modifie <span class="ins">rien :</span> elle permet de lire les clés. Pour modifier une valeur, on écrit <span class="ins">d[&quot;A&quot;] = 5.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Obtenir les valeurs 1 et 2<span class="fb">Retour : Les valeurs s&#x27;obtiennent avec d.values(). keys <span class="ins">(« clés »)</span> donne &quot;A&quot; et &quot;B&quot;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Obtenir les clés &quot;A&quot; et &quot;B&quot;<span class="fb">Retour : <span class="ins">Oui :</span> print(d.keys()) affiche dict_keys([&#x27;A&#x27;, &#x27;B&#x27;]). On peut la parcourir avec for, ou en faire une liste avec list(d.keys()).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Supprimer toutes les clés<span class="fb">Retour : keys ne supprime rien. Pour vider un dictionnaire, on utilise <span class="ins">d.clear() ;</span> pour une seule clé, del d[&quot;A&quot;].</span></li>
 </ol>
 </section><section class="q" id="q07"><h2>7. [Dictionnaires] Obtenir seulement les valeurs</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -131,10 +132,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>notes.values()<span class="fb">Retour : Oui : values (« valeurs ») donne 15 et 18, sans les prénoms.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>notes.values()<span class="fb">Retour : <span class="ins">Oui :</span> values <span class="ins">(« valeurs »)</span> donne 15 et 18, sans les prénoms.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>notes.keys()<span class="fb">Retour : keys donne les clés, ici les prénoms &quot;Anli&quot; et &quot;Sitti&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>notes.items()<span class="fb">Retour : items donne les couples (clé, valeur) : (&quot;Anli&quot;, 15) et (&quot;Sitti&quot;, 18). On veut les valeurs seules.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>notes.content()<span class="fb">Retour : content n&#x27;existe pas pour un dictionnaire : Python répond AttributeError. La méthode s&#x27;appelle values.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>notes.items()<span class="fb">Retour : items donne les couples (clé, <span class="ins">valeur) :</span> (&quot;Anli&quot;, 15) et (&quot;Sitti&quot;, 18). On veut les valeurs seules.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>notes.content()<span class="fb">Retour : content n&#x27;existe pas pour un <span class="ins">dictionnaire :</span> Python répond AttributeError. La méthode s&#x27;appelle values.</span></li>
 </ol>
 </section><section class="q" id="q08"><h2>8. [Dictionnaires] La méthode items</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -144,7 +145,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>Seulement la clé<span class="fb">Retour : Seulement les clés, c&#x27;est keys. items donne la clé et la valeur ensemble.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Seulement la valeur<span class="fb">Retour : Seulement les valeurs, c&#x27;est values. items donne la clé et la valeur ensemble.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Un tuple (clé, valeur)<span class="fb">Retour : Oui : list(stock.items()) vaut [(&#x27;mangue&#x27;, 40), (&#x27;papaye&#x27;, 12)]. On l&#x27;utilise dans for cle, valeur in stock.items().</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Un tuple (clé, valeur)<span class="fb">Retour : <span class="ins">Oui :</span> list(stock.items()) vaut [(&#x27;mangue&#x27;, 40), (&#x27;papaye&#x27;, 12)]. On l&#x27;utilise dans for cle, valeur in stock.items().</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Le nombre total d&#x27;articles<span class="fb">Retour : items ne fait pas de calcul. Pour le total, il faudrait additionner les valeurs, par exemple avec sum(stock.values()).</span></li>
 </ol>
 </section><section class="q" id="q09"><h2>9. [Dictionnaires] Modifier une valeur</h2>
@@ -153,9 +154,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>m[&quot;pluie&quot;] = 20<span class="fb">Retour : Oui : on désigne la valeur par sa clé, entre crochets, et on lui donne la nouvelle valeur.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>m = 20<span class="fb">Retour : Cette instruction remplace tout le dictionnaire par le nombre 20 : la clé &quot;pluie&quot; disparaît.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>m{&quot;pluie&quot;}: 20<span class="fb">Retour : Ce n&#x27;est pas une instruction Python : SyntaxError. On lit et on modifie une valeur avec des crochets.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>m[&quot;pluie&quot;] = 20<span class="fb">Retour : <span class="ins">Oui :</span> on désigne la valeur par sa clé, entre crochets, et on lui donne la nouvelle valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>m = 20<span class="fb">Retour : Cette instruction remplace tout le dictionnaire par le nombre <span class="ins">20 :</span> la clé &quot;pluie&quot; disparaît.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>m{&quot;pluie&quot;}: 20<span class="fb">Retour : Ce n&#x27;est pas une instruction <span class="ins">Python :</span> SyntaxError. On lit et on modifie une valeur avec des crochets.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>m[20] = &quot;pluie&quot;<span class="fb">Retour : Cette instruction crée une nouvelle clé 20, de valeur &quot;pluie&quot;. La clé à modifier est &quot;pluie&quot;.</span></li>
 </ol>
 </section><section class="q" id="q10"><h2>10. [Dictionnaires] Lire une clé absente</h2>
@@ -164,10 +165,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Python s&#x27;arrête sur une erreur KeyError<span class="fb">Retour : Oui : Python affiche KeyError: &#x27;Maman&#x27;, c&#x27;est-à-dire « clé &#x27;Maman&#x27; introuvable ». Pour éviter l&#x27;erreur, on teste d&#x27;abord &quot;Maman&quot; in tel.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Le programme affiche None<span class="fb">Retour : Lire une clé absente avec des crochets ne donne pas None : c&#x27;est une erreur. tel.get(&quot;Maman&quot;) donnerait None.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Le programme affiche 0<span class="fb">Retour : Python n&#x27;invente pas de valeur : la clé &quot;Maman&quot; n&#x27;existe pas, il s&#x27;arrête sur une KeyError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Le dictionnaire crée la clé &quot;Maman&quot;, vide<span class="fb">Retour : Lire une clé ne la crée pas. Seule une affectation, tel[&quot;Maman&quot;] = …, ajoute une clé.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Python s&#x27;arrête sur une erreur KeyError<span class="fb">Retour : <span class="ins">Oui :</span> Python affiche KeyError: &#x27;Maman&#x27;, c&#x27;est-à-dire <span class="ins">« clé</span> &#x27;Maman&#x27; <span class="ins">introuvable ».</span> Pour éviter l&#x27;erreur, on teste d&#x27;abord &quot;Maman&quot; in tel.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le programme affiche None<span class="fb">Retour : Lire une clé absente avec des crochets ne donne pas <span class="ins">None :</span> c&#x27;est une erreur. tel.get(&quot;Maman&quot;) donnerait None.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le programme affiche 0<span class="fb">Retour : Python n&#x27;invente pas de <span class="ins">valeur :</span> la clé &quot;Maman&quot; n&#x27;existe pas, il s&#x27;arrête sur une KeyError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Le dictionnaire crée la clé &quot;Maman&quot;, vide<span class="fb">Retour : Lire une clé ne la crée pas. Seule une affectation, <span class="ins">tel[&quot;Maman&quot;] = …,</span> ajoute une clé.</span></li>
 </ol>
 </section><section class="q" id="q11"><h2>11. [Dictionnaires] Une liste dans un dictionnaire</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -176,9 +177,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>s[&quot;Bleus&quot;][0]<span class="fb">Retour : s[&quot;Bleus&quot;] est la liste [10, 12]. L&#x27;indice 0 donne le premier élément, 10. Le score 12 est à l&#x27;indice 1.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>s[&quot;Bleus&quot;][1]<span class="fb">Retour : Oui : s[&quot;Bleus&quot;] donne la liste [10, 12], puis [1] donne son deuxième élément, 12 (les indices commencent à 0).</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>s[0][1]<span class="fb">Retour : Un dictionnaire ne se lit pas par position : 0 n&#x27;est pas une clé, Python répond KeyError: 0.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>s[&quot;Bleus&quot;, 1]<span class="fb">Retour : Python chercherait la clé (&quot;Bleus&quot;, 1), qui n&#x27;existe pas : KeyError. On écrit deux paires de crochets, l&#x27;une après l&#x27;autre.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>s[&quot;Bleus&quot;][1]<span class="fb">Retour : <span class="ins">Oui :</span> s[&quot;Bleus&quot;] donne la liste [10, 12], puis [1] donne son deuxième élément, 12 (les indices commencent à 0).</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>s[0][1]<span class="fb">Retour : Un dictionnaire ne se lit pas par <span class="ins">position :</span> 0 n&#x27;est pas une clé, Python répond KeyError: 0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>s[&quot;Bleus&quot;, 1]<span class="fb">Retour : Python chercherait la clé (&quot;Bleus&quot;, 1), qui n&#x27;existe <span class="ins">pas :</span> KeyError. On écrit deux paires de crochets, l&#x27;une après l&#x27;autre.</span></li>
 </ol>
 </section><section class="q" id="q12"><h2>12. [Dictionnaires] Une liste de dictionnaires</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -186,9 +187,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>b[&quot;Sitti&quot;][&quot;age&quot;]<span class="fb">Retour : b est une liste : elle se lit par un indice entier, pas par un texte (TypeError). &quot;Sitti&quot; est une valeur, pas une clé.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>b[0][&quot;age&quot;]<span class="fb">Retour : b[0] est la première fiche, celle d&#x27;Anli : on obtiendrait 16.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>b[1][&quot;age&quot;]<span class="fb">Retour : Oui : b est une liste. b[1] est la deuxième fiche, celle de Sitti ; [&quot;age&quot;] lit son âge, 17.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>b[&quot;Sitti&quot;][&quot;age&quot;]<span class="fb">Retour : b est une <span class="ins">liste :</span> elle se lit par un indice entier, pas par un texte (TypeError). &quot;Sitti&quot; est une valeur, pas une clé.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>b[0][&quot;age&quot;]<span class="fb">Retour : b[0] est la première fiche, celle <span class="ins">d&#x27;Anli :</span> on obtiendrait 16.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>b[1][&quot;age&quot;]<span class="fb">Retour : <span class="ins">Oui :</span> b est une liste. b[1] est la deuxième fiche, celle de <span class="ins">Sitti ;</span> [&quot;age&quot;] lit son âge, 17.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>b[&quot;age&quot;][1]<span class="fb">Retour : On lit d&#x27;abord la liste par un indice, puis le dictionnaire par une clé. b[&quot;age&quot;] provoque une TypeError.</span></li>
 </ol>
 </section><section class="q" id="q13"><h2>13. [Dictionnaires] Un dictionnaire dans un dictionnaire</h2>
@@ -197,10 +198,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>m[&quot;stock&quot;] = 35<span class="fb">Retour : &quot;stock&quot; n&#x27;est pas une clé de m : cette instruction ajouterait une nouvelle clé &quot;stock&quot; à côté de &quot;mangue&quot;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>m[&quot;mangue&quot;] = 35<span class="fb">Retour : Le dictionnaire intérieur serait remplacé par 35 : le prix et le stock seraient perdus.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>m[0][1] = 35<span class="fb">Retour : Un dictionnaire ne se lit pas par position : 0 n&#x27;est pas une clé, Python répond KeyError: 0.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>m[&quot;mangue&quot;][&quot;stock&quot;] = 35<span class="fb">Retour : Oui : m[&quot;mangue&quot;] donne le dictionnaire intérieur, et [&quot;stock&quot;] désigne la valeur à changer.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>m[&quot;stock&quot;] = 35<span class="fb">Retour : &quot;stock&quot; n&#x27;est pas une clé de <span class="ins">m :</span> cette instruction ajouterait une nouvelle clé &quot;stock&quot; à côté de &quot;mangue&quot;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>m[&quot;mangue&quot;] = 35<span class="fb">Retour : Le dictionnaire intérieur serait remplacé par <span class="ins">35 :</span> le prix et le stock seraient perdus.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>m[0][1] = 35<span class="fb">Retour : Un dictionnaire ne se lit pas par <span class="ins">position :</span> 0 n&#x27;est pas une clé, Python répond KeyError: 0.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>m[&quot;mangue&quot;][&quot;stock&quot;] = 35<span class="fb">Retour : <span class="ins">Oui :</span> m[&quot;mangue&quot;] donne le dictionnaire intérieur, et [&quot;stock&quot;] désigne la valeur à changer.</span></li>
 </ol>
 </section><section class="q" id="q14"><h2>14. [Dictionnaires] Ajouter à une valeur</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -208,10 +209,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> A</p>
 <p class="fb">A : la première option dans l'ordre du fichier (numéro 1 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>g[0][&quot;total&quot;] = g[0][&quot;total&quot;] + 20<span class="fb">Retour : Oui : g[0] est la fiche du taxi T1. On lit son total, on ajoute 20, et on range le résultat au même endroit : 120.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>g[&quot;T1&quot;] = 120<span class="fb">Retour : g est une liste : elle se lit par un indice entier. &quot;T1&quot; est une valeur, pas une clé : TypeError.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>g[0] = 120<span class="fb">Retour : Toute la fiche du taxi T1 serait remplacée par le nombre 120 : l&#x27;identifiant serait perdu.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>g[1][&quot;total&quot;] = 120<span class="fb">Retour : g[1] est le deuxième taxi, T2. Les indices commencent à 0 : T1 est g[0].</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>g[0][&quot;total&quot;] = g[0][&quot;total&quot;] + 20<span class="fb">Retour : <span class="ins">Oui :</span> g[0] est la fiche du taxi T1. On lit son total, on ajoute 20, et on range le résultat au même <span class="ins">endroit :</span> 120.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>g[&quot;T1&quot;] = 120<span class="fb">Retour : g est une <span class="ins">liste :</span> elle se lit par un indice entier. &quot;T1&quot; est une valeur, pas une <span class="ins">clé :</span> TypeError.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>g[0] = 120<span class="fb">Retour : Toute la fiche du taxi T1 serait remplacée par le nombre <span class="ins">120 :</span> l&#x27;identifiant serait perdu.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>g[1][&quot;total&quot;] = 120<span class="fb">Retour : g[1] est le deuxième taxi, T2. Les indices commencent à <span class="ins">0 :</span> T1 est g[0].</span></li>
 </ol>
 </section><section class="q" id="q15"><h2>15. [Dictionnaires] La méthode get et sa valeur par défaut</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -220,8 +221,8 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="fb">B : la deuxième option dans l'ordre du fichier (numéro 2 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
 <li><span class="etiquette-faux">Distracteur : </span>None<span class="fb">Retour : get renvoie None quand on ne donne pas de valeur par défaut. Ici, on a donné 0.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>0<span class="fb">Retour : Oui : &quot;stylo&quot; n&#x27;est pas une clé ; get renvoie la valeur par défaut, 0.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>Une erreur KeyError<span class="fb">Retour : Justement, get évite la KeyError : si la clé manque, il renvoie la valeur par défaut.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>0<span class="fb">Retour : <span class="ins">Oui :</span> &quot;stylo&quot; n&#x27;est pas une <span class="ins">clé ;</span> get renvoie la valeur par défaut, 0.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Une erreur KeyError<span class="fb">Retour : Justement, get évite la <span class="ins">KeyError :</span> si la clé manque, il renvoie la valeur par défaut.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>5<span class="fb">Retour : 5 est la valeur de la clé &quot;livre&quot;. La clé demandée, &quot;stylo&quot;, n&#x27;existe pas.</span></li>
 </ol>
 </section><section class="q" id="q16"><h2>16. [Dictionnaires] Supprimer une clé avec del</h2>
@@ -230,10 +231,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : del d[&quot;B&quot;] retire bien le couple &quot;B&quot;: 2 : il en reste deux.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : del ne retire qu&#x27;une clé : celle qui est entre crochets, &quot;B&quot;. Il en reste deux.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>0<span class="fb">Retour : del d[&quot;B&quot;] ne vide pas le dictionnaire : il retire seulement la clé &quot;B&quot;.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>2<span class="fb">Retour : Oui : del retire la clé &quot;B&quot; et sa valeur. Il reste &quot;A&quot; et &quot;C&quot; : len(d) vaut 2.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : del d[&quot;B&quot;] retire bien le couple &quot;B&quot;: <span class="ins">2 :</span> il en reste deux.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>1<span class="fb">Retour : del ne retire qu&#x27;une <span class="ins">clé :</span> celle qui est entre crochets, &quot;B&quot;. Il en reste deux.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>0<span class="fb">Retour : del d[&quot;B&quot;] ne vide pas le <span class="ins">dictionnaire :</span> il retire seulement la clé &quot;B&quot;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>2<span class="fb">Retour : <span class="ins">Oui :</span> del retire la clé &quot;B&quot; et sa valeur. Il reste &quot;A&quot; et <span class="ins">&quot;C&quot; :</span> len(d) vaut 2.</span></li>
 </ol>
 </section><section class="q" id="q17"><h2>17. [Dictionnaires] Parcourir les clés avec for</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -241,10 +242,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>2<span class="fb">Retour : La boucle passe par toutes les clés, pas seulement la première : elle ajoute 2, puis 3.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : La boucle commence par la clé &quot;pomme&quot; et ajoute aussi sa valeur, 2 : 2 + 3 = 5.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>5<span class="fb">Retour : Oui : for k in d parcourt les clés. s reçoit d[&quot;pomme&quot;] = 2, puis d[&quot;mangue&quot;] = 3 : 0 + 2 + 3 = 5.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>0<span class="fb">Retour : s change à chaque tour de boucle : s = s + d[k] lui ajoute une valeur.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>2<span class="fb">Retour : La boucle passe par toutes les clés, pas seulement la <span class="ins">première :</span> elle ajoute 2, puis 3.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>3<span class="fb">Retour : La boucle commence par la clé &quot;pomme&quot; et ajoute aussi sa valeur, <span class="ins">2 :</span> <span class="ins">2 + 3 = 5.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>5<span class="fb">Retour : <span class="ins">Oui :</span> for k in d parcourt les clés. s reçoit <span class="ins">d[&quot;pomme&quot;] = 2,</span> puis <span class="ins">d[&quot;mangue&quot;] = 3 :</span> <span class="ins">0 + 2 + 3 = 5.</span></span></li>
+<li><span class="etiquette-faux">Distracteur : </span>0<span class="fb">Retour : s change à chaque tour de <span class="ins">boucle :</span> <span class="ins">s = s + d[k]</span> lui ajoute une valeur.</span></li>
 </ol>
 </section><section class="q" id="q18"><h2>18. [Dictionnaires] Un dictionnaire de listes</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -252,9 +253,9 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> C</p>
 <p class="fb">C : la troisième option dans l'ordre du fichier (numéro 3 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>Seulement Chiconi<span class="fb">Retour : G[&quot;Sada&quot;] contient deux villages : Chiconi et Ouangani. Tu as peut-être lu seulement le premier élément de la liste.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>Seulement Chiconi<span class="fb">Retour : G[&quot;Sada&quot;] contient deux <span class="ins">villages :</span> Chiconi et Ouangani. Tu as peut-être lu seulement le premier élément de la liste.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Seulement Ouangani<span class="fb">Retour : G[&quot;Sada&quot;] contient deux villages. Chiconi est le premier de la liste.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>Chiconi et Ouangani<span class="fb">Retour : Oui : G[&quot;Sada&quot;] est la liste [&quot;Chiconi&quot;, &quot;Ouangani&quot;] : ce sont les deux villages reliés à Sada.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>Chiconi et Ouangani<span class="fb">Retour : <span class="ins">Oui :</span> G[&quot;Sada&quot;] est la liste [&quot;Chiconi&quot;, <span class="ins">&quot;Ouangani&quot;] :</span> ce sont les deux villages reliés à Sada.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>Aucun village<span class="fb">Retour : La clé &quot;Sada&quot; existe, et sa valeur est une liste de deux villages.</span></li>
 </ol>
 </section><section class="q" id="q19"><h2>19. [Dictionnaires] Des clés qui sont des nombres</h2>
@@ -263,10 +264,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>pieces[&quot;2&quot;]<span class="fb">Retour : &quot;2&quot; est un texte, et 2 est un nombre : ce sont deux clés différentes. Python répond KeyError: &#x27;2&#x27;.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>pieces[0]<span class="fb">Retour : 0 n&#x27;est pas une position ici : c&#x27;est une clé, et elle n&#x27;existe pas (KeyError). Les clés sont 2 et 1.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>pieces[&quot;2&quot;]<span class="fb">Retour : &quot;2&quot; est un texte, et 2 est un <span class="ins">nombre :</span> ce sont deux clés différentes. Python répond KeyError: &#x27;2&#x27;.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>pieces[0]<span class="fb">Retour : 0 n&#x27;est pas une position <span class="ins">ici :</span> c&#x27;est une clé, et elle n&#x27;existe pas (KeyError). Les clés sont 2 et 1.</span></li>
 <li><span class="etiquette-faux">Distracteur : </span>pieces.value(2)<span class="fb">Retour : value n&#x27;existe pas pour un dictionnaire (AttributeError). On lit une valeur avec des crochets et la clé.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>pieces[2]<span class="fb">Retour : Oui : la clé est le nombre 2, écrit sans guillemets. pieces[2] vaut &quot;2 euros&quot;.</span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>pieces[2]<span class="fb">Retour : <span class="ins">Oui :</span> la clé est le nombre 2, écrit sans guillemets. pieces[2] vaut &quot;2 euros&quot;.</span></li>
 </ol>
 </section><section class="q" id="q20"><h2>20. [Dictionnaires] Modifier, puis ajouter</h2>
 <p class="type">QCU, une seule réponse</p>
@@ -274,10 +275,10 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <p class="reponse"><span class="etiquette">Bonne réponse :</span> D</p>
 <p class="fb">D : la quatrième option dans l'ordre du fichier (numéro 4 si Pronote numérote les options de 1 à 4).</p>
 <ol class="opts" type="A">
-<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 10, &quot;B&quot;: 20}<span class="fb">Retour : d[&quot;A&quot;] = 15 remplace la valeur de &quot;A&quot; : 10 n&#x27;existe plus.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 15}<span class="fb">Retour : d[&quot;B&quot;] = 20 ajoute une clé : dans un dictionnaire, affecter une clé absente la crée.</span></li>
-<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 25, &quot;B&quot;: 20}<span class="fb">Retour : d[&quot;A&quot;] = 15 remplace la valeur, il n&#x27;ajoute pas : &quot;A&quot; vaut 15, pas 10 + 15.</span></li>
-<li class="bonne"><span class="etiquette">Bonne réponse : </span>{&quot;A&quot;: 15, &quot;B&quot;: 20}<span class="fb">Retour : Oui : d[&quot;A&quot;] = 15 remplace 10 par 15 ; d[&quot;B&quot;] = 20 ajoute une nouvelle clé.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 10, &quot;B&quot;: 20}<span class="fb">Retour : <span class="ins">d[&quot;A&quot;] = 15</span> remplace la valeur de <span class="ins">&quot;A&quot; :</span> 10 n&#x27;existe plus.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 15}<span class="fb">Retour : <span class="ins">d[&quot;B&quot;] = 20</span> ajoute une <span class="ins">clé :</span> dans un dictionnaire, affecter une clé absente la crée.</span></li>
+<li><span class="etiquette-faux">Distracteur : </span>{&quot;A&quot;: 25, &quot;B&quot;: 20}<span class="fb">Retour : <span class="ins">d[&quot;A&quot;] = 15</span> remplace la valeur, il n&#x27;ajoute <span class="ins">pas :</span> &quot;A&quot; vaut 15, pas <span class="ins">10 + 15.</span></span></li>
+<li class="bonne"><span class="etiquette">Bonne réponse : </span>{&quot;A&quot;: 15, &quot;B&quot;: 20}<span class="fb">Retour : <span class="ins">Oui :</span> <span class="ins">d[&quot;A&quot;] = 15</span> remplace 10 par <span class="ins">15 ;</span> <span class="ins">d[&quot;B&quot;] = 20</span> ajoute une nouvelle clé.</span></li>
 </ol>
 </section>
 <footer>Babash - NSI Tani Malandi · CC BY-SA 4.0 · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT">Code source sur GitHub</a></footer>
@@ -285,7 +286,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
 <script>
 /* T342 : pleines pages A4 pour le corrigé imprimé (voir CSS_IMPRESSION dans construire_qcm.py). */
 (function () {
-  var MM = 96 / 25.4, H = 273 * MM - 5, BLANC = 10 * MM;
+  var MM = 96 / 25.4, H = 273 * MM - 5, SEULE = 200, PARTAGE = 60, BOUT = 400;
   function haut(e) { return e.getBoundingClientRect().top + window.scrollY; }
   function bas(e) { return e.getBoundingClientRect().bottom + window.scrollY; }
   var tous = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -346,6 +347,14 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
     }).filter(function (x) { return x.g >= 2; });
     /* programmation dynamique : la suite de coupures qui laisse le moins de blanc en bas des pages */
     var n = c.length, meilleur = [], choix = [], pris = [];
+    /* T468 (Critique T385, S2) : une coupure entre deux options coûte plus cher, surtout si elle laisse une option
+       seule d'un côté ; elle reste permise quand l'éviter laisserait un grand blanc (pleines pages, C14) ;
+       BOUT : une dernière page qui ne porterait que quelques lignes */
+    var separe = c.map(function (e) {
+      if (!e.matches('ol.opts>li')) return 0;
+      var l = Array.prototype.indexOf.call(e.parentNode.children, e), t = e.parentNode.children.length;
+      return l === 1 || l === t - 1 ? SEULE : PARTAGE;
+    });
     for (var i = 0; i <= n; i++) meilleur[i] = Infinity;
     meilleur[0] = 0;
     function serrer(ya, yb, besoin) {   /* les leviers de la page : le plus petit total qui fait tout tenir */
@@ -366,7 +375,7 @@ html.impression .saut{break-before:page;page-break-before:always;margin-top:0}
         var r = serrer(y[a], yb, Math.ceil(h - H / MM));
         if (!r) continue;
         var reste = H / MM - h + r.gain;
-        var cout = meilleur[a] + 40 + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
+        var cout = meilleur[a] + 40 + (b < n ? separe[b] : a && h - r.gain < 25 ? BOUT : 0) + (b < n ? Math.pow(Math.max(0, reste - 1), 2) + 30 * Math.pow(Math.max(0, reste - 4), 2) : 0);
         if (cout < meilleur[b]) { meilleur[b] = cout; choix[b] = a; pris[b] = r.l; }
       }
     }
