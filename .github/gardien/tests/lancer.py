@@ -16,7 +16,8 @@ propre processus :
   t19      12 cas   pied de page de l'accueil et de SNT selon reglages.js, dans Chrome (T19)
   t45   31/33 cas   lien « Code source sur GitHub », encadré d'erreur, verifier-site.py (T45) ; 31 cas
                     quand le site lit la vitrine (T51b), 33 avec les anciennes listes
-  outils   30 cas   outils du Gardien : caracteres (et PDF lu comme du texte, T125), qcu_forme (T125),
+  outils   33 cas   outils du Gardien : caracteres (et PDF lu comme du texte, T125), qcu_forme (T125),
+                    td_papier (T124), recopier (T353, T477),
                     chemins_readme (et N16), zones, contraste_zone (T32),
                     contrastes (onglet coupé au bord d'une bande qui défile, T51 ; plafond du parcours
                     au clavier suivant la page, T215), commun, liens et

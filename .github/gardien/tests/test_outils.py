@@ -13,6 +13,9 @@ dossier de travail :
   - td_papier.py (T124) : une balise de question cassée (un attribut inséré dans la valeur d'un autre),
     une variante papier qui recopie un code à compléter avec ses réponses, une page propre (un « > »
     dans une valeur entre guillemets n'est pas une balise cassée) ;
+  - recopier.py (T353, T477) : une consigne fautive des deux côtés, un contrôle de terminale et un coup de
+    pouce hors champ ; une consigne à deux textes (data-verbe-papier, data-consigne-papier), chaque texte jugé
+    à part : fautive sur papier seulement, à l'écran seulement, propre des deux côtés ;
   - chemins_readme.py : un petit site et son README (chemins présents, absents, relatifs à un
     dossier cité, nom seul, motif, extension seule, adresse, gabarit, bloc de code) ; puis N16 :
     adresses file://, valeurs entre guillemets, chemin qui contient des espaces, commande ;
@@ -188,6 +191,47 @@ ecrire(os.path.join(travail, "td-papier", "trous-papier.html"), page_q([TROUS_PA
 code, sortie = outil("td_papier.py", os.path.join(travail, "td-papier", "trous-papier.html"))
 attendre("td_papier.py : question papier à trous (case imprimée vide) : rien à signaler", code, sortie, 0,
          presents=[r"trous-papier\.html : 2 question\(s\), 0 point\(s\)$"], absents=[r"q5-papier : \[\["])
+
+# ── recopier.py (T353, T477) ────────────────────────────────────────────────
+def verbe(papier, ecran):
+    return '<span data-verbe-papier="%s">%s</span>' % (papier, ecran)
+
+
+def consigne(texte, attributs="", suite=""):
+    return '<section class="td-q" data-type="trous" id="q1">\n<p class="td-consigne"%s>%s</p>%s</section>\n' % (attributs, texte, suite)
+
+
+FAUTIVE = consigne("Recopie et complète la fonction.")
+ecrire(os.path.join(travail, "recopier-1", "td", "a.html"), page_q([FAUTIVE, consigne("Écris la réponse sur la copie.")]))
+ecrire(os.path.join(travail, "recopier-1", "cc-term-essai", "b.html"), page_q([FAUTIVE]))
+ecrire(os.path.join(travail, "recopier-1", "td", "c.html"), page_q([
+    consigne("Complète la fonction.", suite='<p class="td-aide">Recopie et complète la première ligne.</p>')]))
+code, sortie = outil("recopier.py", os.path.join(travail, "recopier-1"))
+attendre("recopier.py : « recopie et complète », « sur la copie » ; hors champ : cc-term-*, coup de pouce", code, sortie, 1, presents=[
+    r"^td/a\.html:2 : « recopier et compléter » : …Recopie et complète la fonction\.…$",
+    r"^td/a\.html:4 : « sur la copie » : ", r"^Bilan : 2 page\(s\) de TD, 3 bloc\(s\) lu\(s\), 2 à reprendre"],
+    absents=[r"cc-term", r"c\.html"])
+# T477 : une consigne à deux textes. Lignes 2, 4, 6 et 8 de la page : fautive sur papier seulement (l'attribut), à l'écran
+# seulement (le mot écrit), de nouveau sur papier seulement (deux verbes), puis à l'écran seulement (data-consigne-papier)
+ecrire(os.path.join(travail, "recopier-2", "p.html"), page_q([
+    consigne(verbe("Recopier et compléter", "Complète") + " la fonction <code>f</code>."),
+    consigne(verbe("Compléter", "Recopie et complète") + " la fonction."),
+    consigne(verbe("Recopier", "Lis") + " le code, puis " + verbe("compléter", "complète") + " la ligne 3."),
+    consigne("Recopie et complète la fonction.", ' data-consigne-papier="Compléter la fonction."')]))
+code, sortie = outil("recopier.py", os.path.join(travail, "recopier-2"))
+attendre("recopier.py : une consigne à deux textes, le papier et l'écran jugés à part (T477)", code, sortie, 1, presents=[
+    r"^p\.html:2 \(sur papier\) : .*Recopier et compléter la fonction f\.…$",
+    r"^p\.html:4 \(à l'écran\) : .*Recopie et complète la fonction\.…$",
+    r"^p\.html:6 \(sur papier\) : .*Recopier le code, puis compléter la ligne 3\.…$",
+    r"^p\.html:8 \(à l'écran\) : ", r"^Bilan : 1 page\(s\) de TD, 8 bloc\(s\) lu\(s\), 4 à reprendre"],
+    absents=[r"p\.html:2 \(à l'écran\)", r"p\.html:4 \(sur papier\)", r"p\.html:6 \(à l'écran\)", r"p\.html:8 \(sur papier\)"])
+# à l'inverse, rien : les bons mots des deux côtés, et le mot de l'écran jamais mêlé à celui du papier
+ecrire(os.path.join(travail, "recopier-3", "p.html"), page_q([
+    consigne(verbe("Compléter", "Complète") + " la fonction."), consigne(verbe("Compléter", "Recopie") + " la ligne 3."),
+    consigne("Complète la fonction.", ' data-consigne-papier="Compléter la fonction."')]))
+code, sortie = outil("recopier.py", os.path.join(travail, "recopier-3"))
+attendre("recopier.py : « Complète » à l'écran, « Compléter » sur papier : rien à signaler (T477)", code, sortie, 0,
+         presents=[r"^Bilan : 1 page\(s\) de TD, 6 bloc\(s\) lu\(s\), 0 à reprendre"], absents=[r"p\.html:"])
 
 # ── chemins_readme.py ───────────────────────────────────────────────────────
 site = os.path.join(travail, "site-readme")
