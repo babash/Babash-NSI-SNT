@@ -61,7 +61,9 @@ assets/                     mise en page et fonctionnement (ne pas toucher)
                             (places-margouillat.json : ses cachettes) ; refaits par
                             charte/bandeaux-td.py
   fonts/                    les polices des TD et du site, hébergées sur le site (aucun appel à un
-                            serveur de polices), avec leurs licences (LISEZMOI.md)
+                            serveur de polices), avec leurs licences (LISEZMOI.md) ; et, depuis le
+                            28/12/2026, Inter et DejaVu Sans Mono, qu'aucune page ne charge, pour les
+                            PDF que fait charte/imprimer-td.py --document
   equipage.js, equipage/    le moteur d'avatars (pixel art, sans dépendance ; version 2.4 depuis le
                             15/12/2026, avec l'interface des applications de jeu, le tee-shirt
                             noir à tête de mort, un haut à gagner (2.3), et l'état « marche » (2.4),
@@ -83,7 +85,8 @@ charte/                     les pages de démonstration du Designer, sans lien d
                             feuilles d'un TD en un seul PDF), celui qui dessine les bandeaux
                             (bandeaux-td.py), celui qui les répartit entre tous les TD
                             (reattribuer-bandeaux.py), celui qui refait la police « TD Symboles »
-                            (symboles-td.py), celui qui fait continuer les numéros des questions
+                            (symboles-td.py), celui qui refait les polices des PDF de documents
+                            (polices-documents.py), celui qui fait continuer les numéros des questions
                             d'une feuille à l'autre (numeroter-feuilles.py), celui qui essaie les
                             outils des TD sur des témoins de fuite (tester-outils.py), celui qui
                             joue le moteur des TD dans Chromium (tester-moteur.py, --tout pour

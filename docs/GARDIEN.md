@@ -325,14 +325,21 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   0 défaut. `ordonnancement.pdf`, le cours (imprimé par Chromium, sans le moteur des TD), gardait un lien vers
   l'adresse locale de son impression (127.0.0.1) : le Bibliothécaire T398 l'a réécrit vers l'adresse publique, texte
   et pixels inchangés. Depuis le 28 décembre 2026 (T474, publié par T477), la page écrit aussi l'adresse de son code
-  source, en entier, au pied de sa dernière page, sur papier seulement : 0 défaut. `imprimer-td.py --document` seul ne
-  refait pas ce PDF, il y faut deux gestes : masquer la police Roboto, que la page demande et que la machine peut avoir,
-  car le PDF publié est en Inter, plus dense (96, 89, 84 et 59 %, contre 88, 80, 83 et 55 % en Roboto), par un réglage
-  de polices donné dans `FONTCONFIG_FILE` (`<fontconfig><include>/etc/fonts/fonts.conf</include><selectfont><rejectfont><pattern><patelt name="family"><string>Roboto</string></patelt></pattern></rejectfont></selectfont></fontconfig>`) ;
-  puis remettre dans les informations du PDF l'auteur (`Author`) et la licence (`Subject`), que l'outil ne pose pas
-  (avec `pikepdf`, par exemple). Refait ainsi, le PDF est identique à celui de T474 (texte, liens, pixels à 150 ppp).
-  Quatre autres documents de `nsi-terminale/fichiers/architecture-os/`, faits de même, n'écrivent pas encore cette
-  adresse (`architecture-materielle`, `os-fiche`, `os-fiche-corrige`, `commandes-terminale-corrige` : un défaut chacun).
+  source, en entier, au pied de sa dernière page, sur papier seulement : 0 défaut. Depuis le même jour (T483, publié par
+  T485), `imprimer-td.py --document` refait ce PDF sans aucun geste à la main : il imprime le texte en Inter et le code
+  en DejaVu Sans Mono, deux polices du dépôt (`assets/fonts/`), même si la page demande Roboto et que la machine l'a, et
+  pose l'auteur et la licence dans les informations du PDF. Les cinq documents de `nsi-terminale/fichiers/architecture-os/`
+  sortent ainsi comme leur PDF publié (texte, place de chaque mot, pixels à 150 ppp, liens), et `ordonnancement.pdf` aussi
+  sur une machine réduite à une seule police (un réglage qui ne nomme qu'un dossier de polices, donné dans
+  `FONTCONFIG_FILE`), où l'outil d'avant donnait un autre PDF. L'outil refuse, sans écrire de PDF, une page dont un
+  caractère sortirait dans une police de la machine : 8 des 21 pages du site faites sans le moteur qui ont un PDF du même
+  nom (« → », « ★ » ou « ☐ » absents de la police que la page embarque, un emoji).
+  Deux limites, à regarder à la main pour l'instant : il ne voit pas le texte d'une image SVG ni d'un `iframe`, qui peut
+  sortir dans une police de la machine (`pdffonts` sur le PDF le dit), et, sans balise `<meta name="author">`, il ne pose
+  que « Babash - NSI Tani Malandi », même sur une page écrite à deux (`controle-systeme-exploitation`, en SNT) : on
+  compare `pdfinfo` au PDF d'avant.
+  Quatre documents du même dossier n'écrivent pas encore l'adresse de leur code source (`architecture-materielle`,
+  `os-fiche`, `os-fiche-corrige`, `commandes-terminale-corrige` : un défaut chacun).
   Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
