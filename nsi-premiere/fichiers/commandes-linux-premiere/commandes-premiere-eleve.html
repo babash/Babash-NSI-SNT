@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commandes Linux : TD en ligne</title>
+  <title>TD&#xa0;: Commandes Linux</title>
   <meta name="description" content="1re NSI, systèmes d'exploitation : les commandes du terminal Linux (pwd, ls, cd, cat, grep, man, touch, mkdir, cp, mv, rm, sudo), chemins absolus et relatifs. Feuille auto-corrective et imprimable.">
   <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="nsi1-commandes-linux" data-td-version="2" data-auteurs="Babash - NSI Tani Malandi" data-ordre="melange" data-code="obligatoire">
+<main class="td" data-td="nsi1-commandes-linux" data-td-version="2" data-auteurs="Babash - NSI Tani Malandi" data-ordre="melange" data-code="obligatoire" data-premiere-question="1" data-premiere-question-papier="15">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 3 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -52,45 +52,48 @@
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
-  <p>Le <b>terminal</b> (le <i>shell</i>) contrôle le système d'exploitation par des commandes écrites. Tout est rangé en <b>arborescence</b>, depuis la <b>racine</b> <code>/</code>.</p>
+  <p>Le <b>terminal</b> (le <i>shell</i>) contrôle le système d'exploitation par des commandes écrites. Tout est rangé en <b>arborescence</b>, depuis la <b>racine</b> <code>/</code>. « Répertoire » et « dossier » veulent dire la même chose.</p>
   <p>Symboles essentiels : <code>.</code> (répertoire courant) · <code>..</code> (répertoire parent) · <code>~</code> (dossier personnel de l'utilisateur·rice).</p>
 
   <h2 class="td-partie">1. Navigation dans l'arborescence</h2>
-  <p data-support="papier">Pour chaque commande, écrire ce qu'elle fait (son action) ; l'exemple montre comment elle s'écrit.</p>
+  <p data-support="papier">Pour chaque commande, compléter la colonne « Action » : ce que fait la commande. L'exemple montre comment elle s'écrit.</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="2">
+    <thead><tr><th data-case-largeur="11">N°</th><th>Commande</th><th data-case-largeur="80">Action à compléter</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td><code>pwd</code></td><td></td><td><code>pwd</code> → <code>/home/eleve/projets</code></td></tr>
+      <tr><th scope="row">2</th><td><code>ls</code></td><td></td><td><code>ls</code><br><code>ls&#xa0;..</code></td></tr>
+      <tr><th scope="row">3</th><td><code>cd&#xa0;[chemin]</code></td><td></td><td><code>cd&#xa0;Documents/</code></td></tr>
+      <tr><th scope="row">4</th><td><code>cd&#xa0;..</code></td><td></td><td><code>cd&#xa0;../../home</code></td></tr>
+      <tr><th scope="row">5</th><td><code>cd&#xa0;~</code></td><td></td><td><code>cd&#xa0;~</code></td></tr>
+    </tbody>
+  </table></div>
   <section class="td-q" data-type="qcu" id="q1" data-support="ecran">
     <p class="td-consigne">Que fait la commande <code>pwd</code> ? Exemple : <code>pwd</code> → <code>/home/eleve/projets</code></p>
     <ul class="td-options">
       <li data-juste>Afficher le chemin absolu du répertoire courant</li>
       <li data-retour="pwd ne déplace pas : après la commande, tu es toujours au même endroit.">Changer de répertoire</li>
       <li data-retour="Dans l'exemple, pwd affiche un seul chemin, pas une liste.">Lister le contenu du répertoire courant</li>
-      <li data-retour="pwd veut dire Print Working Directory (« affiche le répertoire de travail »), pas password.">Afficher le mot de passe de l'utilisateur·rice</li>
+      <li data-retour="Le p de pwd n'est pas celui de password : regarde ce que la commande affiche dans l'exemple.">Afficher le mot de passe de l'utilisateur·rice</li>
     </ul>
     <p class="td-aide">Regarde l'exemple : la commande affiche un chemin qui part de <code>/</code>.</p>
     <div class="td-correction"><p><code>pwd</code> (<i>Print Working Directory</i>) affiche le <b>chemin absolu du répertoire de travail</b> actuel.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q1-papier" data-support="papier" data-reponse="Afficher le chemin du dossier courant">
-    <p class="td-consigne">Que fait la commande <code>pwd</code> ? Exemple : <code>pwd</code> → <code>/home/eleve/projets</code></p>
-    <div class="td-correction"><p><code>pwd</code> (<i>Print Working Directory</i>) affiche le <b>chemin absolu du répertoire de travail</b> actuel.</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q2" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>ls</code> ? Exemples : <code>ls</code> · <code>ls ..</code></p>
+    <p class="td-consigne">Que fait la commande <code>ls</code> ? Exemples : <code>ls</code> · <code>ls&#xa0;..</code></p>
     <ul class="td-options">
       <li data-retour="ls n'ouvre aucun fichier : il n'en montre pas le texte.">Afficher le contenu d'un fichier texte</li>
       <li data-retour="Afficher le chemin du répertoire courant, c'est pwd.">Afficher le chemin du répertoire courant</li>
       <li data-juste>Lister le contenu d'un répertoire</li>
-      <li data-retour="ls n'efface rien : il affiche une liste.">Effacer tout l'écran du terminal</li>
+      <li data-retour="Effacer l'écran du terminal, c'est clear.">Effacer tout l'écran du terminal</li>
     </ul>
-    <p class="td-aide"><code>ls ..</code> agit sur le répertoire parent : il en montre le contenu.</p>
-    <div class="td-correction"><p><code>ls</code> (<i>list</i>) <b>liste le contenu</b> (fichiers et dossiers) du répertoire courant, ou du répertoire indiqué : <code>ls ..</code> liste le parent.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q2-papier" data-support="papier" data-reponse="Lister le contenu d'un répertoire">
-    <p class="td-consigne">Que fait la commande <code>ls</code> ? Exemples : <code>ls</code> · <code>ls ..</code></p>
+    <p class="td-aide"><code>ls</code> vient du mot anglais <i>list</i>.</p>
     <div class="td-correction"><p><code>ls</code> (<i>list</i>) <b>liste le contenu</b> (fichiers et dossiers) du répertoire courant, ou du répertoire indiqué : <code>ls ..</code> liste le parent.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q3" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>cd [chemin]</code> ? Exemple : <code>cd Documents/</code></p>
+    <p class="td-consigne">Que fait la commande <code>cd&#xa0;[chemin]</code> ? Exemple : <code>cd&#xa0;Documents/</code></p>
     <ul class="td-options">
       <li data-retour="cd ne crée rien : le répertoire indiqué doit déjà exister.">Créer le répertoire indiqué</li>
       <li data-juste>Se déplacer dans le répertoire indiqué</li>
@@ -100,40 +103,28 @@
     <p class="td-aide"><code>cd</code> vient de l'anglais <i>Change Directory</i>.</p>
     <div class="td-correction"><p><code>cd</code> (<i>Change Directory</i>) <b>change de répertoire</b> : on se déplace dans l'arborescence.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q3-papier" data-support="papier" data-reponse="Se déplacer dans un répertoire">
-    <p class="td-consigne">Que fait la commande <code>cd [chemin]</code> ? Exemple : <code>cd Documents/</code></p>
-    <div class="td-correction"><p><code>cd</code> (<i>Change Directory</i>) <b>change de répertoire</b> : on se déplace dans l'arborescence.</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q4" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>cd ..</code> ? Exemple : <code>cd ../../home</code></p>
+    <p class="td-consigne">Que fait la commande <code>cd&#xa0;..</code> ? Exemple : <code>cd&#xa0;../../home</code></p>
     <ul class="td-options">
-      <li data-retour="Le dossier personnel a son propre symbole, le tilde (~). Ici, ce sont deux points.">Revenir au dossier personnel</li>
+      <li data-retour="Le dossier personnel a son propre symbole. Ici, ce sont deux points.">Revenir au dossier personnel</li>
       <li data-retour="Pour aller à la racine, c'est cd /.">Aller à la racine du système</li>
       <li data-juste>Remonter au répertoire parent</li>
-      <li data-retour="Un seul point, c'est le répertoire courant (cd . ne bouge pas). Deux points, c'est le parent.">Rester dans le répertoire courant</li>
+      <li data-retour="Le répertoire courant, c'est un seul point : cd . ne bouge pas. Ici, il y a deux points.">Rester dans le répertoire courant</li>
     </ul>
-    <p class="td-aide">Relis les symboles essentiels en haut de la feuille : <code>..</code> désigne…</p>
-    <div class="td-correction"><p><code>cd ..</code> <b>remonte d'un niveau</b>, vers le répertoire parent. <code>cd ../../home</code> remonte de deux niveaux, puis entre dans <code>home</code>.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q4-papier" data-support="papier" data-reponse="Remonter au répertoire parent">
-    <p class="td-consigne">Que fait la commande <code>cd ..</code> ? Exemple : <code>cd ../../home</code></p>
+    <p class="td-aide">Un seul point, c'est l'endroit où tu es. Et deux points ?</p>
     <div class="td-correction"><p><code>cd ..</code> <b>remonte d'un niveau</b>, vers le répertoire parent. <code>cd ../../home</code> remonte de deux niveaux, puis entre dans <code>home</code>.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q5" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>cd ~</code> ?</p>
+    <p class="td-consigne">Que fait la commande <code>cd&#xa0;~</code> ?</p>
     <ul class="td-options">
       <li data-retour="La racine, c'est /. Le tilde ~ désigne autre chose.">Aller à la racine <code>/</code></li>
       <li data-retour="Remonter d'un niveau, c'est cd ..">Remonter d'un niveau, vers le parent</li>
       <li data-retour="Revenir au répertoire précédent, c'est cd - (avec un tiret).">Revenir au répertoire où l'on était avant</li>
       <li data-juste>Aller dans son dossier personnel</li>
     </ul>
-    <p class="td-aide">Relis les symboles essentiels en haut de la feuille : <code>~</code> désigne…</p>
-    <div class="td-correction"><p><code>cd ~</code> <b>ramène directement dans le dossier personnel</b> de l'utilisateur·rice (ici <code>/home/eleve</code>), d'où que l'on soit.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q5-papier" data-support="papier" data-reponse="Aller dans son dossier personnel">
-    <p class="td-consigne">Que fait la commande <code>cd ~</code> ?</p>
+    <p class="td-aide">Pour <code>eleve</code>, <code>~</code> vaut <code>/home/eleve</code>. Pour <code>prof</code>, <code>~</code> vaut <code>/home/prof</code>.</p>
     <div class="td-correction"><p><code>cd ~</code> <b>ramène directement dans le dossier personnel</b> de l'utilisateur·rice (ici <code>/home/eleve</code>), d'où que l'on soit.</p></div>
   </section>
 
@@ -141,26 +132,31 @@
   <b>Chemin relatif</b> : il part du répertoire courant et utilise <code>..</code> pour remonter. Exemples : <code>eleve/projets</code> depuis <code>/home</code> ; <code>../prof</code> depuis <code>/home/eleve</code>.</p>
 
   <h2 class="td-partie">2. Lecture de fichiers</h2>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="2">
+    <thead><tr><th data-case-largeur="11">N°</th><th>Commande</th><th data-case-largeur="68">Action à compléter</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">6</th><td><code>cat&#xa0;[fichier]</code></td><td></td><td><code>cat&#xa0;notes.csv</code></td></tr>
+      <tr><th scope="row">7</th><td><code>grep&#xa0;[motif]&#xa0;[fichier]</code></td><td></td><td><code>grep&#xa0;"Inaya"&#xa0;notes.csv</code></td></tr>
+      <tr><th scope="row">8</th><td><code>man&#xa0;[commande]</code></td><td></td><td><code>man&#xa0;ls</code></td></tr>
+    </tbody>
+  </table></div>
   <section class="td-q" data-type="qcu" id="q6" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>cat [fichier]</code> ? Exemple : <code>cat notes.csv</code></p>
+    <p class="td-consigne">Que fait la commande <code>cat&#xa0;[fichier]</code> ? Exemple : <code>cat&#xa0;notes.csv</code></p>
     <ul class="td-options">
       <li data-juste>Afficher tout le contenu d'un fichier</li>
       <li data-retour="cat ne crée rien : si le fichier n'existe pas, il affiche une erreur.">Créer un fichier vide</li>
       <li data-retour="Dans l'exemple, on donne seulement un nom de fichier : aucun mot à chercher.">Chercher un mot dans un fichier</li>
       <li data-retour="Lister les fichiers, c'est ls.">Lister les fichiers d'un répertoire</li>
     </ul>
-    <p class="td-aide">Avec <code>cat notes.csv</code>, on voit les notes écrites dans le fichier.</p>
-    <div class="td-correction"><p><code>cat</code> <b>affiche le contenu complet</b> d'un fichier dans le terminal.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q6-papier" data-support="papier" data-reponse="Afficher le contenu d'un fichier">
-    <p class="td-consigne">Que fait la commande <code>cat [fichier]</code> ? Exemple : <code>cat notes.csv</code></p>
+    <p class="td-aide">Avec <code>cat notes.csv</code>, on donne seulement le nom d'un fichier qui existe déjà. Que peut-on vouloir en voir ?</p>
     <div class="td-correction"><p><code>cat</code> <b>affiche le contenu complet</b> d'un fichier dans le terminal.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q7" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>grep [motif] [fichier]</code> ? Exemple : <code>grep "Inaya" notes.csv</code></p>
+    <p class="td-consigne">Que fait la commande <code>grep&#xa0;[motif]&#xa0;[fichier]</code> ? Exemple : <code>grep&#xa0;"Inaya"&#xa0;notes.csv</code></p>
     <ul class="td-options">
-      <li data-retour="Tout afficher, c'est cat. grep fait un tri.">Afficher tout le fichier, ligne par ligne</li>
+      <li data-retour="Tout afficher, c'est cat. grep reçoit en plus un motif : à quoi sert-il ?">Afficher tout le fichier, ligne par ligne</li>
       <li data-juste>Afficher les lignes qui contiennent le motif</li>
       <li data-retour="grep ne modifie jamais le fichier : il affiche seulement des lignes.">Remplacer le motif partout dans le fichier</li>
       <li data-retour="Chercher un fichier par son nom, c'est find. grep cherche dans le contenu.">Chercher un fichier par son nom</li>
@@ -168,13 +164,9 @@
     <p class="td-aide">Le motif est le mot cherché ; le fichier est l'endroit où on le cherche.</p>
     <div class="td-correction"><p><code>grep</code> <b>recherche un motif</b> (un mot-clé) et affiche les lignes du fichier qui le contiennent.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q7-papier" data-support="papier" data-reponse="Trouver les lignes contenant le motif">
-    <p class="td-consigne">Que fait la commande <code>grep [motif] [fichier]</code> ? Exemple : <code>grep "Inaya" notes.csv</code></p>
-    <div class="td-correction"><p><code>grep</code> <b>recherche un motif</b> (un mot-clé) et affiche les lignes du fichier qui le contiennent.</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q8" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>man [commande]</code> ? Exemple : <code>man ls</code></p>
+    <p class="td-consigne">Que fait la commande <code>man&#xa0;[commande]</code> ? Exemple : <code>man&#xa0;ls</code></p>
     <ul class="td-options">
       <li data-retour="man ne lance pas la commande qui le suit : man ls n'affiche pas de liste de fichiers.">Exécuter une commande en administrateur·rice</li>
       <li data-retour="Afficher le nom de l'utilisateur·rice connecté·e, c'est whoami.">Afficher l'utilisateur·rice connecté·e</li>
@@ -184,30 +176,34 @@
     <p class="td-aide"><code>man</code> est le début d'un mot anglais : <i>manual</i>.</p>
     <div class="td-correction"><p><code>man</code> <b>affiche le manuel</b> d'une commande (on en sort avec la touche <b>q</b>).</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q8-papier" data-support="papier" data-reponse="Afficher le manuel d'une commande">
-    <p class="td-consigne">Que fait la commande <code>man [commande]</code> ? Exemple : <code>man ls</code></p>
-    <div class="td-correction"><p><code>man</code> <b>affiche le manuel</b> d'une commande (on en sort avec la touche <b>q</b>).</p></div>
-  </section>
 
   <h2 class="td-partie">3. Création et manipulation de fichiers</h2>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="2">
+    <thead><tr><th data-case-largeur="11">N°</th><th>Commande</th><th data-case-largeur="64">Action à compléter</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">9</th><td><code>touch&#xa0;[fichier]</code></td><td></td><td><code>touch&#xa0;exam1.txt</code></td></tr>
+      <tr><th scope="row">10</th><td><code>mkdir&#xa0;[dossier]</code></td><td></td><td><code>mkdir&#xa0;archives</code></td></tr>
+      <tr><th scope="row">11</th><td><code>cp&#xa0;[source]&#xa0;[destination]</code></td><td></td><td><code>cp&#xa0;notes.csv&#xa0;projets/</code></td></tr>
+      <tr><th scope="row">12</th><td><code>mv&#xa0;[source]&#xa0;[destination]</code></td><td></td><td><code>mv&#xa0;nsi&#xa0;../archives/</code></td></tr>
+      <tr><th scope="row">13</th><td><code>rm&#xa0;[fichier]</code></td><td></td><td><code>rm&#xa0;temp.txt</code></td></tr>
+      <tr><th scope="row">14</th><td><code>sudo&#xa0;[commande]</code></td><td></td><td><code>sudo&#xa0;chown&#xa0;eleve&#xa0;a.txt</code></td></tr>
+    </tbody>
+  </table></div>
   <section class="td-q" data-type="qcu" id="q9" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>touch [fichier]</code> ? Exemple : <code>touch exam1.txt</code></p>
+    <p class="td-consigne">Que fait la commande <code>touch&#xa0;[fichier]</code> ? Exemple : <code>touch&#xa0;exam1.txt</code></p>
     <ul class="td-options">
       <li data-retour="Dans l'exemple, exam1.txt est le nom d'un fichier, pas d'un dossier.">Créer un dossier vide, prêt à remplir</li>
-      <li data-juste>Créer un fichier vide (ou changer sa date)</li>
-      <li data-retour="touch n'ouvre aucun éditeur : il crée le fichier, vide, et rend la main.">Ouvrir un fichier dans un éditeur pour l'écrire</li>
+      <li data-juste>Créer un fichier vide, ou changer sa date</li>
+      <li data-retour="touch n'ouvre aucun éditeur : après la commande, tu es toujours dans le terminal.">Ouvrir un fichier dans un éditeur pour l'écrire</li>
       <li data-retour="Afficher le contenu, c'est cat.">Afficher le contenu d'un fichier</li>
     </ul>
-    <p class="td-aide">Après <code>touch exam1.txt</code>, <code>ls</code> montre un nouveau fichier.</p>
-    <div class="td-correction"><p><code>touch</code> <b>crée un fichier vide</b> ; si le fichier existe déjà, il met à jour sa date de modification.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q9-papier" data-support="papier" data-reponse="Créer un fichier vide">
-    <p class="td-consigne">Que fait la commande <code>touch [fichier]</code> ? Exemple : <code>touch exam1.txt</code></p>
+    <p class="td-aide">Tu tapes <code>ls</code>, puis <code>touch exam1.txt</code>, puis encore <code>ls</code>. Qu'est-ce qui peut changer dans la liste ?</p>
     <div class="td-correction"><p><code>touch</code> <b>crée un fichier vide</b> ; si le fichier existe déjà, il met à jour sa date de modification.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q10" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>mkdir [dossier]</code> ? Exemple : <code>mkdir archives</code></p>
+    <p class="td-consigne">Que fait la commande <code>mkdir&#xa0;[dossier]</code> ? Exemple : <code>mkdir&#xa0;archives</code></p>
     <ul class="td-options">
       <li data-retour="Créer un fichier vide, c'est touch.">Créer un fichier vide</li>
       <li data-retour="Supprimer un dossier vide, c'est rmdir.">Supprimer un dossier</li>
@@ -217,79 +213,59 @@
     <p class="td-aide"><code>mkdir</code> : <i>MaKe DIRectory</i>.</p>
     <div class="td-correction"><p><code>mkdir</code> (<i>MaKe DIRectory</i>) <b>crée un nouveau dossier</b>.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q10-papier" data-support="papier" data-reponse="Créer un dossier">
-    <p class="td-consigne">Que fait la commande <code>mkdir [dossier]</code> ? Exemple : <code>mkdir archives</code></p>
-    <div class="td-correction"><p><code>mkdir</code> (<i>MaKe DIRectory</i>) <b>crée un nouveau dossier</b>.</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q11" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>cp [source] [destination]</code> ? Exemple : <code>cp notes.csv projets/</code></p>
+    <p class="td-consigne">Que fait la commande <code>cp&#xa0;[source]&#xa0;[destination]</code> ? Exemple : <code>cp&#xa0;notes.csv&#xa0;projets/</code></p>
     <ul class="td-options">
       <li data-juste>Copier vers la destination : l'original reste</li>
-      <li data-retour="cp ne fait rien disparaître : pense au mot anglais d'où vient son nom.">Déplacer vers la destination : l'original disparaît</li>
+      <li data-retour="Déplacer, c'est une autre commande. Pense au mot anglais d'où vient le nom de cp.">Déplacer vers la destination : l'original disparaît</li>
       <li data-retour="Renommer, c'est changer le nom d'un fichier : à la fin, il n'y en a toujours qu'un seul.">Renommer un fichier</li>
-      <li data-retour="cp ne compare rien : il fabrique une copie.">Comparer deux fichiers</li>
+      <li data-retour="Comparer deux fichiers, c'est diff.">Comparer deux fichiers</li>
     </ul>
     <p class="td-aide"><code>cp</code> : <i>CoPy</i>.</p>
-    <div class="td-correction"><p><code>cp</code> (<i>CoPy</i>) <b>copie</b> un fichier ou un dossier vers une destination : l'original reste à sa place.</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q11-papier" data-support="papier" data-reponse="Copier un fichier vers la destination">
-    <p class="td-consigne">Que fait la commande <code>cp [source] [destination]</code> ? Exemple : <code>cp notes.csv projets/</code></p>
-    <div class="td-correction"><p><code>cp</code> (<i>CoPy</i>) <b>copie</b> un fichier ou un dossier vers une destination : l'original reste à sa place.</p></div>
+    <div class="td-correction"><p><code>cp</code> (<i>CoPy</i>) <b>copie</b> un fichier vers une destination : l'original reste à sa place. Pour un dossier, il faut ajouter une option : <code>cp -r</code>.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q12" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>mv [source] [destination]</code> ? Exemple : <code>mv nsi ../archives/</code></p>
+    <p class="td-consigne">Que fait la commande <code>mv&#xa0;[source]&#xa0;[destination]</code> ? Exemple : <code>mv&#xa0;nsi&#xa0;../archives/</code></p>
     <ul class="td-options">
       <li data-retour="Copier en gardant l'original, c'est cp.">Copier un fichier, en gardant l'original</li>
-      <li data-retour="mv ne supprime rien : après la commande, le fichier ou le dossier existe toujours.">Supprimer un fichier ou un dossier</li>
+      <li data-retour="Après mv nsi ../archives/, le dossier nsi existe toujours.">Supprimer un fichier ou un dossier</li>
       <li data-retour="Créer un dossier, c'est mkdir.">Créer un dossier à la destination</li>
-      <li data-juste>Déplacer ou renommer (fichier, dossier)</li>
+      <li data-juste>Déplacer ou renommer un fichier, un dossier</li>
     </ul>
     <p class="td-aide"><code>mv</code> : <i>MoVe</i>. Renommer, c'est « déplacer » vers un autre nom.</p>
     <div class="td-correction"><p><code>mv</code> (<i>MoVe</i>) <b>déplace ou renomme</b> un fichier ou un dossier.</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q12-papier" data-support="papier" data-reponse="Déplacer ou renommer">
-    <p class="td-consigne">Que fait la commande <code>mv [source] [destination]</code> ? Exemple : <code>mv nsi ../archives/</code></p>
-    <div class="td-correction"><p><code>mv</code> (<i>MoVe</i>) <b>déplace ou renomme</b> un fichier ou un dossier.</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q13" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>rm [fichier]</code> ? Exemple : <code>rm temp.txt</code></p>
+    <p class="td-consigne">Que fait la commande <code>rm&#xa0;[fichier]</code> ? Exemple : <code>rm&#xa0;temp.txt</code></p>
     <ul class="td-options">
       <li data-retour="Dans le terminal, il n'y a pas de corbeille : le fichier est perdu.">Mettre le fichier à la corbeille du bureau</li>
       <li data-juste>Supprimer le fichier, pour de bon</li>
       <li data-retour="Renommer, c'est mv.">Renommer le fichier en temp.txt</li>
-      <li data-retour="rm ne garde rien : le fichier lui-même disparaît.">Vider le fichier, en le gardant</li>
+      <li data-retour="Vider se dit to empty en anglais : ce n'est pas le mot caché dans rm.">Vider le fichier, en le gardant</li>
     </ul>
     <p class="td-aide"><code>rm</code> : <i>ReMove</i>.</p>
     <div class="td-correction"><p><code>rm</code> (<i>ReMove</i>) <b>supprime définitivement</b> un fichier : c'est irréversible !</p></div>
   </section>
-  <section class="td-q" data-type="courte" id="q13-papier" data-support="papier" data-reponse="Supprimer un fichier">
-    <p class="td-consigne">Que fait la commande <code>rm [fichier]</code> ? Exemple : <code>rm temp.txt</code></p>
-    <div class="td-correction"><p><code>rm</code> (<i>ReMove</i>) <b>supprime définitivement</b> un fichier : c'est irréversible !</p></div>
-  </section>
 
   <section class="td-q" data-type="qcu" id="q14" data-support="ecran">
-    <p class="td-consigne">Que fait la commande <code>sudo [commande]</code> ? Exemple : <code>sudo chown eleve fich.</code></p>
+    <p class="td-consigne">Que fait la commande <code>sudo&#xa0;[commande]</code> ? Exemple : <code>sudo&#xa0;chown&#xa0;eleve&#xa0;a.txt</code></p>
     <ul class="td-options">
-      <li data-retour="Changer le propriétaire, c'est chown (la commande de l'exemple). sudo lui donne seulement les droits nécessaires.">Changer le propriétaire d'un fichier ou dossier</li>
+      <li data-retour="Changer le propriétaire, c'est chown, la commande écrite après sudo dans l'exemple.">Changer le propriétaire d'un fichier ou dossier</li>
       <li data-retour="Afficher le manuel, c'est man.">Afficher le manuel de la commande qui suit</li>
       <li data-juste>Exécuter une commande en administrateur·rice</li>
-      <li data-retour="sudo n'arrête rien : il lance la commande qui le suit.">Arrêter l'ordinateur proprement, en root</li>
+      <li data-retour="Dans l'exemple, rien ne s'arrête : sudo est suivi d'une autre commande.">Arrêter l'ordinateur proprement, en root</li>
     </ul>
     <p class="td-aide">Dans l'exemple, <code>sudo</code> est suivi d'une autre commande : il change la façon dont elle s'exécute.</p>
-    <div class="td-correction"><p><code>sudo</code> <b>exécute une commande avec les droits d'administrateur·rice</b> (le super-utilisateur <code>root</code>).</p></div>
-  </section>
-  <section class="td-q" data-type="courte" id="q14-papier" data-support="papier" data-reponse="Exécuter en administrateur·rice">
-    <p class="td-consigne">Que fait la commande <code>sudo [commande]</code> ? Exemple : <code>sudo chown eleve fich.</code></p>
     <div class="td-correction"><p><code>sudo</code> <b>exécute une commande avec les droits d'administrateur·rice</b> (le super-utilisateur <code>root</code>).</p></div>
   </section>
 
   <p><b>Astuces</b> : <b>Tab</b> complète les noms · <b>↑</b> rappelle la dernière commande · <b>Ctrl</b>+<b>C</b> interrompt une commande.</p>
 
   <h2 class="td-partie">4. Navigation et chemins</h2>
-  <p><b>Arborescence de référence</b> : l'utilisateur·rice connecté·e est <code>eleve</code> ; son répertoire personnel est <code>/home/eleve</code>. <code>prof</code> a donné à <code>eleve</code> le droit de lire <code>notes.csv</code> et d'écrire dans <code>examens</code>. (D) : dossier ; (F) : fichier.</p>
+  <p><b>Arborescence de référence</b> : l'utilisateur·rice connecté·e est <code>eleve</code> ; son répertoire personnel est <code>/home/eleve</code>. <code>prof</code> a donné à <code>eleve</code> le droit de lire <code>notes.csv</code> et d'écrire dans <code>examens</code>. (D) : dossier ; (F) : fichier. Linux distingue les majuscules des minuscules : <code>notes.csv</code> et <code>Notes.csv</code> sont deux noms différents.</p>
   <pre class="td-sortie-exemple">
 / (racine)
 |-- bin/ (D)
@@ -303,38 +279,42 @@
         `-- projets/ (D)</pre>
   <p>L'utilisateur·rice <code>eleve</code> se trouve dans le dossier <code>nsi</code>.</p>
 
-  <section class="td-q" data-type="courte" id="q15" data-comparer="commande" data-reponse="/home/eleve/devoirs/nsi|/home/eleve/devoirs/nsi/" data-etiquette="$ pwd →">
+  <section class="td-q" data-type="courte" id="q15" data-comparer="commande" data-reponse="/home/eleve/devoirs/nsi|/home/eleve/devoirs/nsi/" data-etiquette="Chemin :">
     <p class="td-consigne"><span data-verbe-papier="Donner">Donne</span> le <b>chemin absolu</b> du répertoire <code>nsi</code>.</p>
     <p class="td-retour" data-si="home/eleve/devoirs/nsi|~/devoirs/nsi|devoirs/nsi">Un chemin absolu part toujours de la racine : il commence par <code>/</code>.</p>
+    <p class="td-retour" data-si="/Home/Eleve/Devoirs/Nsi|/HOME/ELEVE/DEVOIRS/NSI|/home/eleve/devoirs/Nsi|/home/eleve/devoirs/NSI|/home/Eleve/devoirs/nsi|/Home/eleve/devoirs/nsi|/home/eleve/Devoirs/nsi">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Pars de la racine <code>/</code> et descends dossier par dossier jusqu'à <code>nsi</code>.</p>
     <div class="td-correction"><p><code>/home/eleve/devoirs/nsi</code></p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q16" data-comparer="commande" data-reponse="../../../prof/notes.csv ../../projets/|../../../prof/notes.csv ../../projets|../../../prof/notes.csv ../../projets/notes.csv|cp ../../../prof/notes.csv ../../projets/|cp ../../../prof/notes.csv ../../projets|cp ../../../prof/notes.csv ../../projets/notes.csv" data-etiquette="$ cp">
+  <section class="td-q" data-type="courte" id="q16" data-largeur-papier="pleine" data-comparer="commande" data-reponse="cp ../../../prof/notes.csv ../../projets/|cp ../../../prof/notes.csv ../../projets/notes.csv|cp ../../../prof/notes.csv ../../../eleve/projets/|cp ../../../prof/notes.csv ../../../eleve/projets/notes.csv|cp ../../../prof/notes.csv ../../projets/.|cp ../../../prof/notes.csv ./../../projets/" data-etiquette="$">
     <p class="td-consigne"><span data-verbe-papier="Copier">Copie</span> <code>notes.csv</code> (chez <code>prof</code>) vers <code>projets</code>, en <b>chemins relatifs</b> (on est dans <code>nsi</code>).</p>
     <p class="td-retour" data-si="../../prof/notes.csv ../../projets/|../../prof/notes.csv ../../projets|cp ../../prof/notes.csv ../../projets/|cp ../../prof/notes.csv ../../projets">Presque : <code>../..</code> depuis <code>nsi</code> mène à <code>eleve</code>, pas à <code>home</code>. Il faut remonter d'un niveau de plus pour trouver <code>prof</code>.</p>
-    <p class="td-retour" data-si="/home/prof/notes.csv /home/eleve/projets/|/home/prof/notes.csv /home/eleve/projets|cp /home/prof/notes.csv /home/eleve/projets/|cp /home/prof/notes.csv /home/eleve/projets">Ta commande marche, mais avec des chemins <b>absolus</b>. La consigne demande des chemins relatifs, qui partent de <code>nsi</code>.</p>
+    <p class="td-retour" data-si="cp /home/prof/notes.csv /home/eleve/projets|cp /home/prof/notes.csv /home/eleve/projets/notes.csv|cp /home/prof/notes.csv ~/projets|cp /home/prof/notes.csv ~/projets/notes.csv|cp /home/prof/notes.csv ../../projets|cp /home/prof/notes.csv ../../projets/notes.csv|cp ~prof/notes.csv /home/eleve/projets|cp ~prof/notes.csv /home/eleve/projets/notes.csv|cp ~prof/notes.csv ~/projets|cp ~prof/notes.csv ~/projets/notes.csv|cp ~prof/notes.csv ../../projets|cp ~prof/notes.csv ../../projets/notes.csv|cp ../../../prof/notes.csv /home/eleve/projets|cp ../../../prof/notes.csv /home/eleve/projets/notes.csv|cp ../../../prof/notes.csv ~/projets|cp ../../../prof/notes.csv ~/projets/notes.csv">Ta commande marche, mais un de ses chemins au moins ne part pas de <code>nsi</code> : il commence par <code>/</code> ou par <code>~</code>. La consigne demande deux chemins relatifs.</p>
+    <p class="td-retour" data-si="../../../prof/notes.csv ../../projets/|../../../prof/notes.csv ../../projets/notes.csv|../../../prof/notes.csv ../../../eleve/projets/|../../../prof/notes.csv ../../../eleve/projets/notes.csv|../../../prof/notes.csv ../../projets/.|../../../prof/notes.csv ./../../projets/">Tes deux chemins sont bons. Il manque la commande, au début de la ligne.</p>
+    <p class="td-retour" data-si="Cp ../../../prof/notes.csv ../../projets/|CP ../../../prof/notes.csv ../../projets/|cp ../../../Prof/Notes.csv ../../projets/|cp ../../../PROF/NOTES.CSV ../../projets/|cp ../../../prof/notes.csv ../../Projets/|cp ../../../prof/notes.csv ../../PROJETS/|CP ../../../PROF/NOTES.CSV ../../PROJETS/|Cp ../../../prof/notes.csv ../../projets/notes.csv|CP ../../../prof/notes.csv ../../projets/notes.csv|cp ../../../Prof/Notes.csv ../../projets/notes.csv|cp ../../../PROF/NOTES.CSV ../../projets/notes.csv|cp ../../../prof/notes.csv ../../PROJETS/NOTES.CSV|cp ../../../prof/notes.csv ../../Projets/Notes.csv|CP ../../../PROF/NOTES.CSV ../../PROJETS/NOTES.CSV|cp ../../../prof/Notes.csv ../../projets|cp ../../../prof/notes.csv ../../Projets|cp ../../../prof/Notes.csv ../../Projets|cp ../../../Prof/notes.csv ../../projets">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Depuis <code>nsi</code> : <code>..</code> mène à <code>devoirs</code>, <code>../..</code> à <code>eleve</code>, <code>../../..</code> à <code>home</code>.</p>
     <p class="td-aide">Pour la source, remonte jusqu'à <code>home</code>, puis descends chez <code>prof</code>. Pour la destination, remonte seulement jusqu'à <code>eleve</code>.</p>
     <div class="td-correction"><p><code>cp ../../../prof/notes.csv ../../projets/</code></p><p>Depuis <code>nsi</code> : <code>../..</code> → <code>eleve</code> ; <code>../../..</code> → <code>home</code> ; <code>../../../prof/notes.csv</code> est la source ; <code>../../projets/</code> est la destination.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q17" data-comparer="commande" data-reponse="cd ../../../prof/examens|cd ../../../prof/examens/|cd /home/prof/examens|cd /home/prof/examens/|cd ~/../prof/examens|cd ~/../prof/examens/" data-etiquette="$">
-    <p class="td-consigne"><span data-verbe-papier="On veut">Tu veux</span> créer le fichier <code>exam1.txt</code> dans <code>examens</code> (on est dans <code>nsi</code>). <span data-verbe-papier="Écrire">Écris</span> la commande qui manque avant <code>touch exam1.txt</code>.</p>
+  <section class="td-q" data-type="courte" id="q17" data-comparer="commande" data-reponse="cd ../../../prof/examens|cd /home/prof/examens|cd ~/../prof/examens|cd ~prof/examens|cd ./../../../prof/examens|cd ../../../../home/prof/examens" data-etiquette="$">
+    <p class="td-consigne"><span data-verbe-papier="On veut">Tu veux</span> lancer <code>touch&#xa0;exam1.txt</code> dans <code>examens</code> (on est dans <code>nsi</code>). <span data-verbe-papier="Écrire">Écris</span> la commande qui manque avant.</p>
     <pre class="td-sortie-exemple">
 $ ...
 $ touch exam1.txt</pre>
     <p class="td-retour" data-si="cd ../../prof/examens|cd ../../prof/examens/">Depuis <code>nsi</code>, <code>../..</code> mène à <code>eleve</code>. Pour trouver <code>prof</code>, il faut remonter jusqu'à <code>home</code>.</p>
     <p class="td-retour" data-si="cd examens|cd examens/">Le dossier <code>examens</code> n'est pas dans <code>nsi</code> : <code>cd</code> ne le trouvera pas. Donne le chemin complet, relatif ou absolu.</p>
-    <p class="td-aide"><code>touch exam1.txt</code> crée le fichier dans le répertoire courant : il faut d'abord aller dans <code>examens</code>.</p>
+    <p class="td-retour" data-si="Cd ../../../prof/examens|CD ../../../prof/examens|cd ../../../PROF/EXAMENS|cd ../../../Prof/Examens|CD ../../../PROF/EXAMENS|Cd /home/prof/examens|CD /home/prof/examens|cd /HOME/PROF/EXAMENS|cd /Home/Prof/Examens|CD /HOME/PROF/EXAMENS|Cd ~/../prof/examens|CD ~/../prof/examens|cd ~/../Prof/Examens|cd ~/../PROF/EXAMENS|CD ~/../PROF/EXAMENS|cd /Home/prof/examens|cd /home/Prof/examens|cd /home/prof/Examens|cd /home/prof/EXAMENS|cd ../../../Prof/examens|cd ../../../prof/Examens">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide"><code>touch exam1.txt</code> agit dans le répertoire courant. Où es-tu ? Où dois-tu être ?</p>
     <p class="td-aide">En chemin absolu, pars de la racine <code>/</code> et descends dossier par dossier jusqu'à <code>examens</code>.</p>
     <div class="td-correction"><p><code>cd ../../../prof/examens</code> (ou, en chemin absolu, <code>cd /home/prof/examens</code>), puis <code>touch exam1.txt</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q18" data-reponse="devoirs projets|projets devoirs|devoirs/ projets/" data-etiquette="Affichage :">
+  <section class="td-q" data-type="courte" id="q18" data-comparer="ensemble" data-avant="les dossiers|dossiers|elle affiche" data-reponse="devoirs projets|devoirs (D) projets (D)" data-etiquette="Affichage :">
     <p class="td-consigne">Depuis <code>nsi</code>, on tape la commande ci-dessous. Qu'affiche-t-elle ?</p>
     <pre class="td-sortie-exemple">
-eleve@serveur:~/devoirs/nsi$ ls ../..</pre>
+$ ls ../..</pre>
     <p class="td-retour" data-si="nsi">Ça, c'est le contenu de <code>..</code> (le dossier <code>devoirs</code>). <code>../..</code> remonte de deux niveaux.</p>
     <p class="td-retour" data-si="eleve prof|prof eleve">Ça, c'est le contenu de <code>home</code>, trois niveaux plus haut. <code>../..</code> remonte de deux niveaux seulement.</p>
     <p class="td-aide">Depuis <code>nsi</code>, <code>..</code> est <code>devoirs</code> et <code>../..</code> est <code>eleve</code>.</p>
@@ -342,15 +322,25 @@ eleve@serveur:~/devoirs/nsi$ ls ../..</pre>
   </section>
 
   <h2 class="td-partie">5. Réorganisation de l'arborescence</h2>
-  <p>On repart de l'arborescence de référence. L'administrateur·rice exécute, depuis <code>/home/eleve</code> :</p>
+  <p>On repart de l'arborescence de référence. L'administrateur·rice exécute quatre commandes, depuis <code>/home/eleve</code>.</p>
+  <div class="td-cote-a-cote" data-ecran="pile"><div class="td-col">
+  <p>Avant les commandes :</p>
+  <pre class="td-sortie-exemple">
+/home/eleve/ (D)
+|-- devoirs/ (D)
+|   `-- nsi/ (D)
+`-- projets/ (D)</pre>
+  </div><div class="td-col">
+  <p>Les commandes :</p>
   <pre class="td-sortie-exemple">
 $ mkdir archives
 $ cd devoirs
 $ mv nsi ../archives/
 $ ls ../archives</pre>
+  </div></div>
 
-  <section class="td-q" data-type="courte" id="q19" data-reponse="nsi|nsi/" data-etiquette="Affichage :">
-    <p class="td-consigne">Qu'affiche la commande <code>ls ../archives</code> ?</p>
+  <section class="td-q" data-type="courte" id="q19" data-avant="dossier|répertoire|elle affiche|il affiche" data-reponse="nsi|nsi/|nsi (D)|nsi/ (D)" data-etiquette="Affichage :">
+    <p class="td-consigne">Qu'affiche la commande <code>ls&#xa0;../archives</code> ?</p>
     <p class="td-retour" data-si="rien|vide|aucun">Le dossier <code>archives</code> n'est plus vide : la commande <code>mv</code> vient d'y mettre quelque chose.</p>
     <p class="td-retour" data-si="archives">On liste le <b>contenu</b> de <code>archives</code>, pas son nom.</p>
     <p class="td-aide">Après <code>cd devoirs</code>, <code>..</code> désigne <code>/home/eleve</code> : <code>../archives</code> est le dossier qu'on vient de créer.</p>
@@ -386,11 +376,13 @@ eleve/
 
   <h2 class="td-partie">6. Recherche et <code>sudo</code></h2>
 
-  <section class="td-q" data-type="courte" id="q21" data-comparer="commande" data-reponse="grep password L.txt|grep &quot;password&quot; L.txt|grep 'password' L.txt" data-etiquette="$">
+  <section class="td-q" data-type="courte" id="q21" data-comparer="commande" data-reponse="grep password L.txt|grep &quot;password&quot; L.txt|grep 'password' L.txt|grep password ./L.txt|grep &quot;password&quot; ./L.txt|grep 'password' ./L.txt|grep password /home/eleve/projets/L.txt|grep &quot;password&quot; /home/eleve/projets/L.txt|grep 'password' /home/eleve/projets/L.txt|grep password ~/projets/L.txt|grep &quot;password&quot; ~/projets/L.txt|grep 'password' ~/projets/L.txt|grep -n password L.txt|grep -n &quot;password&quot; L.txt|grep -n 'password' L.txt|grep -i password L.txt|grep -i &quot;password&quot; L.txt|grep -i 'password' L.txt|grep -w password L.txt|grep -w &quot;password&quot; L.txt|grep -w 'password' L.txt|grep password ../projets/L.txt|grep &quot;password&quot; ../projets/L.txt|grep 'password' ../projets/L.txt|grep password &lt; L.txt|grep &quot;password&quot; &lt; L.txt|grep 'password' &lt; L.txt" data-etiquette="$">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/eleve/projets</code>. <span data-verbe-papier="Chercher">Cherche</span> le mot <code>password</code> dans le fichier <code>L.txt</code>.</p>
     <p class="td-retour" data-si="grep L.txt password|grep L.txt &quot;password&quot;">L'ordre compte : d'abord le motif cherché, puis le fichier.</p>
     <p class="td-retour" data-si="cat L.txt|cat password L.txt"><code>cat</code> affiche tout le fichier. Pour n'avoir que les lignes qui contiennent un mot, une autre commande existe.</p>
-    <p class="td-aide">Relis l'exemple de <code>grep</code> dans la partie 2.</p>
+    <p class="td-retour" data-si="Grep password L.txt|GREP password L.txt|grep PASSWORD L.txt|grep Password L.txt|grep password L.TXT|GREP PASSWORD L.TXT|Grep &quot;password&quot; L.txt|GREP &quot;password&quot; L.txt|grep &quot;PASSWORD&quot; L.txt|grep &quot;password&quot; L.TXT|GREP &quot;PASSWORD&quot; L.TXT|Grep 'password' L.txt|GREP 'password' L.txt|grep 'PASSWORD' L.txt|grep 'password' L.TXT|GREP 'PASSWORD' L.TXT|grep &quot;Password&quot; L.txt|grep 'Password' L.txt|grep password l.txt|grep &quot;password&quot; l.txt|grep Password l.txt|Grep Password L.txt|Grep password l.txt">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="grep “password” L.txt|grep «password» L.txt|grep ‘password’ L.txt|grep ’password’ L.txt">Dans un terminal, les guillemets sont droits. Ceux que tu as tapés sont courbes : ton clavier les a peut-être changés. Ici, tu peux aussi t'en passer.</p>
+    <p class="td-aide">Quelle commande reçoit deux choses : le mot cherché, puis le fichier où le chercher ?</p>
     <div class="td-correction"><p><code>grep password L.txt</code> (les guillemets autour de <code>password</code> sont permis).</p></div>
   </section>
 
@@ -399,8 +391,8 @@ eleve/
     <ul class="td-options">
       <li data-retour="Non : la plupart des commandes (ls, cd, cat…) se lancent sans sudo.">Parce que <code>sudo</code> est obligatoire devant toutes les commandes</li>
       <li data-juste>Parce que changer le propriétaire demande les droits de <code>root</code></li>
-      <li data-retour="Le nouveau propriétaire s'écrit après chown. sudo, lui, donne les droits pour exécuter la commande.">Parce que <code>sudo</code> sert à écrire le nom du nouveau propriétaire</li>
-      <li data-retour="chown n'efface jamais un fichier : sans les droits, il refuse simplement d'agir.">Parce que, sans <code>sudo</code>, <code>chown</code> efface le fichier</li>
+      <li data-retour="Le nom du nouveau propriétaire s'écrit après chown, pas après sudo.">Parce que <code>sudo</code> sert à écrire le nom du nouveau propriétaire</li>
+      <li data-retour="chown n'efface pas le fichier : avec ou sans sudo, le fichier est toujours là.">Parce que, sans <code>sudo</code>, <code>chown</code> efface le fichier</li>
     </ul>
     <p class="td-aide">Sur un système partagé, peut-on donner ses fichiers (ou ceux des autres) à n'importe qui ?</p>
     <div class="td-correction"><p><code>sudo</code> exécute une commande avec les droits du super-utilisateur (<code>root</code>, l'administrateur·rice). Ils sont nécessaires pour les opérations du système : changer un propriétaire, modifier des fichiers du système…</p></div>
@@ -411,11 +403,14 @@ eleve/
     <div class="td-correction"><p><code>sudo</code> exécute une commande avec les droits du super-utilisateur (<code>root</code>, l'administrateur·rice). Ils sont nécessaires pour les opérations du système : changer un propriétaire, modifier des fichiers du système…</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q23" data-comparer="commande" data-reponse="chown directeur notes.csv|sudo chown directeur notes.csv|chown directeur /home/prof/notes.csv|sudo chown directeur /home/prof/notes.csv" data-etiquette="$ sudo">
+  <p><code>chown</code> (<i>CHange OWNer</i>) change le propriétaire d'un fichier. Exemple : <code>sudo&#xa0;chown&#xa0;eleve&#xa0;a.txt</code> donne le fichier <code>a.txt</code> à <code>eleve</code>.</p>
+
+  <section class="td-q" data-type="courte" id="q23" data-comparer="commande" data-reponse="chown directeur notes.csv|sudo chown directeur notes.csv|chown directeur /home/prof/notes.csv|sudo chown directeur /home/prof/notes.csv|chown directeur ./notes.csv|sudo chown directeur ./notes.csv" data-etiquette="$ sudo">
     <p class="td-consigne"><span data-verbe-papier="Écrire">Écris</span> la commande qui transfère la propriété de <code>notes.csv</code> à l'utilisateur·rice <code>directeur</code> (on est dans <code>/home/prof</code>).</p>
     <p class="td-retour" data-si="chown notes.csv directeur|sudo chown notes.csv directeur">L'ordre compte : d'abord le nouveau propriétaire, puis le fichier.</p>
     <p class="td-retour" data-si="chmod directeur notes.csv|sudo chmod directeur notes.csv">chmod change les <b>droits</b> (lecture, écriture…). Pour changer le <b>propriétaire</b>, c'est une autre commande.</p>
-    <p class="td-aide">Relis l'exemple de <code>sudo</code> dans la partie 3 : <code>sudo chown eleve fich.</code></p>
+    <p class="td-retour" data-si="CHOWN directeur notes.csv|Chown directeur notes.csv|chown Directeur notes.csv|chown DIRECTEUR notes.csv|chown directeur Notes.csv|chown directeur NOTES.CSV|CHOWN DIRECTEUR NOTES.CSV|Sudo chown directeur notes.csv|SUDO chown directeur notes.csv|sudo CHOWN directeur notes.csv|sudo Chown directeur notes.csv|sudo chown Directeur notes.csv|sudo chown DIRECTEUR notes.csv|sudo chown directeur Notes.csv|sudo chown directeur NOTES.CSV|SUDO CHOWN DIRECTEUR NOTES.CSV">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide">Dans l'exemple <code>sudo chown eleve a.txt</code>, que désigne <code>eleve</code> ? Et <code>a.txt</code> ?</p>
     <div class="td-correction"><p><code>sudo chown directeur notes.csv</code> (<code>chown</code> : <i>CHange OWNer</i>, « change le propriétaire »).</p></div>
   </section>
 
