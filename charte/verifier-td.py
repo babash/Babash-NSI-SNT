@@ -671,7 +671,7 @@ def controler_mise_en_page(lu):
     # data-verbe-papier (T472) : un span de texte simple, hors d'un code, avec le mot du papier
     for x in r.tous(lambda e: 'data-verbe-papier' in e.attrs):
         v = (x.attrs['data-verbe-papier'] or '').strip()
-        dans = [a for a in ancetres(x, None) if isinstance(a, Noeud) and (a.tag in ('pre', 'h1') or 'data-consigne-papier' in a.attrs)]
+        dans = [a for a in ancetres(x, None) if isinstance(a, Noeud) and (a.tag in ('pre', 'code', 'kbd', 'samp', 'h1') or 'data-consigne-papier' in a.attrs)]
         if x.tag != 'span' or not v or not x.texte().strip() or any(isinstance(e, Noeud) for e in x.enfants) or dans:
             err.append(f'data-verbe-papier="{v}" : à écrire sur un span autour du mot seul, sans balise dedans, hors du code, du '
                        'titre de la page et d\'une consigne qui a déjà data-consigne-papier : <span data-verbe-papier="Donner">Donne</span>')

@@ -444,7 +444,8 @@ def essais_t261(p, base, pages):
     for mauvais in ('<p class="td-consigne" data-verbe-papier="Donner">Donne <code>x</code>.</p>', '<p><span data-verbe-papier="">Donne</span></p>',
                     '<p><span data-verbe-papier="Donner">Donne <code>x</code></span></p>', '<h1><span data-verbe-papier="Trouver">Trouve</span></h1>',
                     '<p class="td-consigne" data-consigne-papier="Donner x."><span data-verbe-papier="Donner">Donne</span> x.</p>',
-                    '<pre class="td-code"><span data-verbe-papier="Donner">Donne</span></pre>'):
+                    '<pre class="td-code"><span data-verbe-papier="Donner">Donne</span></pre>',
+                    *(f'<p class="td-consigne"><{b}><span data-verbe-papier="Donner">Donne</span></{b}></p>' for b in ('code', 'kbd', 'samp'))):
         e = erreurs(mauvais)
         ok(len(e) == 1 and 'data-verbe-papier' in e[0], f'verifier-td.py : refusé : {mauvais}')
     six = ''.join(f'<p>bloc {k}</p>' for k in range(6))

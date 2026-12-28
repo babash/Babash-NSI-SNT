@@ -23,6 +23,11 @@ Usage (serveur local lancé à la racine du dépôt : python3 -m http.server 800
   Une page faite SANS le moteur des TD (un cours, une fiche) : --document, une adresse, puis le PDF (T459). Elle est
   imprimée telle quelle (média print, A4), ses liens relatifs récrits en adresse publique, sans les contrôles d'un TD :
   python3 -I charte/imprimer-td.py --document http://…/architecture-os/ordonnancement.html ordonnancement.pdf
+  Ses polices ne dépendent pas de la machine (T483) : une pile qui finit par sans-serif est imprimée en Inter, une pile
+  qui finit par monospace en DejaVu Sans Mono (assets/fonts/), même si la première police nommée est installée ; une
+  police que la page charge elle-même (@font-face, depuis le site) est gardée. Un texte qui sortirait dans une police de
+  la machine (autre famille, caractère absent) est refusé, sans écrire de PDF. L'auteur et la licence que la page écrit
+  sont posés dans les informations du PDF.
 
 Les polices sont hébergées sur le site (assets/fonts/) : aucune option n'est nécessaire.
 (L'ancienne option --polices, pour Google Fonts, est acceptée et ignorée.)
@@ -72,6 +77,7 @@ Le script :
    local (localhost, 127.x, file:) est effacé et refusé. Une ligne « liens : » dit combien de liens il porte.
 Il dit le nombre de pages (4 au plus pour un TD).
 """
+import base64
 import importlib.util
 import os
 import re
@@ -200,6 +206,7 @@ def encre_sous_le_haut(pdf, k):
 # La page est servie en local (http://127.0.0.1:PORT/ ou http://localhost:PORT/, à la racine du dépôt) : un lien relatif
 # y deviendrait une adresse locale dans le PDF (8 liens corrigés à la main par le Gardien le 14/12). imprimer-td.py
 # récrit donc chaque lien vers le site local en adresse publique avant d'imprimer, et refuse un PDF qui garde un lien local.
+AUTEUR = 'Babash - NSI Tani Malandi'
 PUBLIC = 'https://babash.github.io/Babash-NSI-SNT/'
 LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'
 LOCAL = re.compile(r'^(?:https?://(?:localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[::1\])(?::\d+)?(?:/|$)|file:)', re.I)
@@ -395,23 +402,124 @@ def corriger(b, urls, sortie):
     return erreurs
 
 
+# T483 : les polices d'une page faite sans le moteur. Sans cela, « Roboto, …, sans-serif » donnait Roboto sur une machine
+# qui l'a et Inter sur une autre : deux PDF différents. Refaire les fichiers : charte/polices-documents.py.
+POLICES_DOCUMENT = {
+    'sans-serif': (('inter-400-normal', 400, 'normal'), ('inter-400-italic', 400, 'italic'), ('inter-500-normal', 500, 'normal'),
+                   ('inter-600-normal', 600, 'normal'), ('inter-700-normal', 700, 'normal'), ('inter-700-italic', 700, 'italic')),
+    'monospace': (('dejavu-sans-mono-400-normal', 400, 'normal'), ('dejavu-sans-mono-700-normal', 700, 'normal'))}
+# Chaque pile de polices du texte : sa première famille est servie par la police hébergée de son genre. Une famille
+# nommée reçoit un @font-face (il passe devant la police installée, dans les ::before aussi) ; une pile qui commence par
+# le mot générique lui-même ne le peut pas : la famille est alors écrite sur l'élément, à la même taille.
+POLICES_JS = r"""async fichiers => {
+  const deLaPage = new Set([...document.fonts].map(f => f.family.replace(/^["']|["']$/g, '').toLowerCase()));
+  const choix = new Map(), refus = new Set(), css = [];
+  const face = (nom, genre) => fichiers[genre].forEach(([src, graisse, style]) => css.push(
+    `@font-face { font-family: ${JSON.stringify(nom)}; font-weight: ${graisse}; font-style: ${style}; src: url(${src}) format('woff2'); }`));
+  const traiter = (pile, el) => {
+    const noms = (pile.match(/"[^"]*"|[^,]+/g) || []).map(x => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+    const premier = noms[0], genre = noms[noms.length - 1];
+    if (deLaPage.has(premier.toLowerCase())) return;
+    if (!fichiers[genre]) { refus.add(pile); return; }
+    if (premier === genre) { if (el) { const t = getComputedStyle(el).fontSize;
+      el.style.setProperty('font-family', '"Document ' + genre + '"', 'important'); el.style.setProperty('font-size', t, 'important'); } return; }
+    if (!choix.has(premier)) choix.set(premier, genre); else if (choix.get(premier) !== genre) refus.add(pile);
+  };
+  const aLire = [];
+  document.querySelectorAll('body, body *').forEach(e => {
+    if (!e.getClientRects().length) return;
+    if ([...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) aLire.push([getComputedStyle(e).fontFamily, e]);
+    for (const p of ['::before', '::after', '::marker']) { const c = getComputedStyle(e, p);
+      if (p === '::marker' ? getComputedStyle(e).display === 'list-item' : !['none', 'normal', '""'].includes(c.content)) aLire.push([c.fontFamily, null]); }
+  });
+  aLire.forEach(([pile, el]) => traiter(pile, el));
+  Object.keys(fichiers).forEach(g => face('Document ' + g, g));
+  choix.forEach((genre, nom) => face(nom, genre));
+  const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.appendChild(st);
+  document.body.getBoundingClientRect(); await document.fonts.ready;
+  return { choix: Object.fromEntries(choix), refus: [...refus], echecs: [...document.fonts].filter(f => f.status === 'error').map(f => f.family) };
+}"""
+
+
+def polices_du_document(p):
+    """Donne à la page les polices hébergées, puis demande à Chromium la police qui dessine vraiment chaque texte.
+    Renvoie (noms des polices, erreurs)."""
+    def donnee(nom):
+        with open(os.path.join(RACINE, 'assets', 'fonts', nom + '.woff2'), 'rb') as f:
+            return 'data:font/woff2;base64,' + base64.b64encode(f.read()).decode()
+    r = p.evaluate(POLICES_JS, {g: [[donnee(n), w, s] for n, w, s in fs] for g, fs in POLICES_DOCUMENT.items()})
+    erreurs = [f'police « {x} » : aucune police hébergée ne lui répond (il faut une pile qui finit par sans-serif ou monospace, la même '
+               'première famille toujours du même genre, ou un @font-face de la page vers assets/fonts/)' for x in r['refus']]
+    erreurs += [f'police « {x} » : le fichier ne se charge pas' for x in r['echecs']]
+    cdp = p.context.new_cdp_session(p)
+    cdp.send('DOM.enable')
+    cdp.send('CSS.enable')
+    cdp.send('DOM.getDocument', {'depth': -1})
+    du_site, machine = set(), {}
+    p.evaluate("document.querySelectorAll('body, body *').forEach(e => e.setAttribute('data-police-lue', ''))")
+    racine = cdp.send('DOM.getDocument')['root']['nodeId']
+    for n in cdp.send('DOM.querySelectorAll', {'nodeId': racine, 'selector': '[data-police-lue]'})['nodeIds']:
+        for f in cdp.send('CSS.getPlatformFontsForNode', {'nodeId': n})['fonts']:
+            if f['isCustomFont']:
+                du_site.add(f.get('postScriptName') or f['familyName'])
+            else:
+                machine[f['familyName']] = n      # le dernier : l'élément le plus profond
+    for nom, n in machine.items():
+        texte = ' '.join(re.sub(r'<[^>]*>', ' ', cdp.send('DOM.getOuterHTML', {'nodeId': n})['outerHTML']).split())[:50]
+        if not r['refus']:
+            erreurs.append(f'police de la machine : {nom}, vers « {texte} » (un caractère absent des polices hébergées ?)')
+    p.evaluate("document.querySelectorAll('[data-police-lue]').forEach(e => e.removeAttribute('data-police-lue'))")
+    cdp.detach()
+    return sorted(du_site), erreurs
+
+
+def poser_informations(pdf, auteur, licence):
+    """L'auteur et la licence dans les informations du PDF (Author, Subject). Rien d'autre ne change."""
+    import pikepdf
+    with pikepdf.open(pdf, allow_overwriting_input=True) as d:
+        if auteur:
+            d.docinfo['/Author'] = auteur
+        if licence:
+            d.docinfo['/Subject'] = 'Licence ' + licence
+        d.save(pdf)
+
+
 def imprimer_document(b, url, sortie):
     """T459 : une page faite sans le moteur des TD (un cours, une fiche : ordonnancement.html), imprimée comme le fait
     Chromium (média print, A4, taille de page de la feuille de style). Ses liens relatifs, résolus sur le serveur local,
     deviendraient http://127.0.0.1:PORT/… dans le PDF (Bibliothécaire T398 : ordonnancement.pdf, page 4, corrigé à la
     main) : ils sont récrits en adresse publique avant l'impression (N1 : dans un PDF, tout lien est une adresse
-    complète), et un PDF qui garde un lien local est effacé. Aucune autre vérification : ce n'est pas une feuille de TD.
-    Renvoie la liste des erreurs."""
+    complète), et un PDF qui garde un lien local est effacé. T483 : ses polices sont celles du dépôt, jamais celles de la
+    machine ; son auteur (<meta name="author">, ou « Babash - NSI Tani Malandi » s'il est écrit dans la page) et sa
+    licence (le lien vers CC BY-SA 4.0 de la page) vont dans les informations du PDF. Aucune autre vérification : ce
+    n'est pas une feuille de TD. Renvoie la liste des erreurs."""
     ctx = b.new_context(viewport={'width': 1440, 'height': 900})
     p = ctx.new_page()
+    externes = set()
+    p.on('request', lambda r: externes.add(r.url) if r.resource_type in ('font', 'stylesheet')
+         and not r.url.startswith('data:') and not LOCAL.match(r.url) else None)
     p.goto(url, wait_until='load')
     p.evaluate('document.fonts.ready')
     liens, _ = liens_publics(p)
     for x in liens:
         print(f"  lien récrit : {x['avant']} -> {x['apres']}")
     p.emulate_media(media='print')
+    polices, erreurs = polices_du_document(p)
+    erreurs += [f'police ou style chargé hors du site : {u}' for u in sorted(externes)]
+    if erreurs:
+        ctx.close()
+        return [e + ' : PDF non écrit' for e in erreurs]
+    auteur, licence = p.evaluate("""nom => { const m = document.querySelector('meta[name="author"]');
+        return [m && m.content.trim() || (document.body.textContent.includes(nom) ? nom : ''),
+                document.querySelector('a[href*="creativecommons.org/licenses/by-sa/4.0"]') ? 'CC BY-SA 4.0' : '']; }""", AUTEUR)
     p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)
     ctx.close()
+    poser_informations(sortie, auteur, licence)
+    print('  polices : ' + ', '.join(polices) + ' (hébergées, aucune de la machine)')
+    print(f"  informations du PDF : auteur « {auteur or 'aucun'} », licence « {licence or 'aucune'} »")
+    if not auteur or not licence:
+        print("  Attention : la page n'écrit pas " + ' ni '.join(x for x, v in (('son auteur', auteur), ('sa licence', licence)) if not v)
+              + ' : rien n\'est posé à sa place dans le PDF')
     adresses = liens_du_pdf(sortie)
     locaux = sorted({u for u in adresses if LOCAL.match(u)})
     if locaux:
@@ -775,7 +883,7 @@ def controler(b, url, sortie, html=None, analyser=True):
             st.textContent = '[data-imprimer-td-cache]:not(#z1):not(#z2):not(#z3) { display: none !important; }'; document.head.appendChild(st);
             const t = [...document.querySelectorAll('[data-td]')].map(m => m.innerText).join(' '); st.remove(); return t; }""")
         pied_txt = p.evaluate("[...document.querySelectorAll('.td-pied')].map(e => e.innerText).join(' ')")
-        noms = p.evaluate("(document.querySelector('[data-td]').getAttribute('data-auteurs') || 'Babash - NSI Tani Malandi')")
+        noms = p.evaluate("(document.querySelector('[data-td]').getAttribute('data-auteurs') || '" + AUTEUR + "')")
         maxi = p.evaluate("Math.max(...[...document.querySelectorAll('[data-td]')].map(m => +m.getAttribute('data-pages-max') || 4))")
         nb_feuilles = p.evaluate("document.querySelectorAll('[data-td]').length")
         p.pdf(path=sortie, format='A4', print_background=True, prefer_css_page_size=True)

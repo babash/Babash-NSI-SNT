@@ -33,6 +33,13 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
+## Nouveautés du 28/12 (T483) : le titre de l'onglet, le PDF d'un document
+
+- **Le `<title>` d'une feuille commence par son genre** : « TD&#xa0;: Titre », avec l'espace insécable écrite par son code (`<title>TD&#xa0;: Lire un arbre</title>`). Enseignant, 8/12 : « tout ce qui est TD commence par TD » ; « Plutôt TD : ». `nouveau-td.py` l'écrit, avec le genre de `--genre` (« DM&#xa0;: … », « TP&#xa0;: … ») ; plus de « : TD en ligne » à la fin. **Le bandeau (`h1`) garde le titre seul** : sa puce dit déjà le genre. Donner à `--titre` le titre sans préfixe.
+- **`imprimer-td.py --document`.** Une pile de polices qui finit par `sans-serif` est imprimée en Inter, une pile qui finit par `monospace` en DejaVu Sans Mono, toutes deux hébergées dans `assets/fonts/`, même si la première police nommée (Roboto, par exemple) est installée. Une police que la page charge elle-même depuis le site est gardée. Un caractère qui manque se demande au Designer (`charte/polices-documents.py`). Le rendu peut encore changer avec la version de Chromium.
+- **`imprimer-td.py --document` pose l'auteur et la licence** dans les informations du PDF (`Author`, `Subject`), s'ils sont écrits dans la page : `<meta name="author" content="…">`, sinon « Babash - NSI Tani Malandi » ; la licence, d'après le lien vers CC BY-SA 4.0. Une page qui ne les écrit pas donne une « Attention », et rien n'est posé. Le PDF d'une feuille de TD ne les porte que dans son pied de page.
+- Essais : `tester-outils.py` (14 et 15), `tester-moteur.py` (`data-verbe-papier` dans `code`, `kbd`, `samp`).
+
 ## Nouveautés du 28/12 (T472) : le verbe du papier, `data-verbe-papier`
 
 Pour « Impersonnel sur papier, "tu" en ligne » (enseignant, 15/12).
@@ -46,7 +53,7 @@ Pour « Impersonnel sur papier, "tu" en ligne » (enseignant, 15/12).
 | La question n'existe que sur papier (`data-support="papier"`) | la consigne, directement à l'infinitif |
 | L'étiquette d'une réponse (`data-etiquette`) | elle est imprimée telle quelle : l'écrire sans « tu » (« Requête : ») |
 
-- **Où** : une consigne, un paragraphe (`p.td-intro`, « Pour chaque programme : … »), une cellule, un titre de partie ou d'exercice. **Autour du mot seul** : aucune balise dans le `span`, jamais dans un code ni dans le titre de la page (`h1`), jamais dans une consigne qui porte déjà `data-consigne-papier`. La phrase et son code ne sont écrits qu'une fois. Le guillemet droit `"` ne s'écrit pas tel quel dans un attribut (`&quot;`).
+- **Où** : une consigne, un paragraphe (`p.td-intro`, « Pour chaque programme : … »), une cellule, un titre de partie ou d'exercice. **Autour du mot seul** : aucune balise dans le `span`, jamais dans un code ni dans le titre de la page (`h1`), jamais dans une consigne qui porte déjà `data-consigne-papier` ; `verifier-td.py` refuse le reste. La phrase et son code ne sont écrits qu'une fois. Le guillemet droit `"` ne s'écrit pas tel quel dans un attribut (`&quot;`).
 - **La mise en page ne compte que le texte imprimé.** Une réponse courte tient sur une rangée, ou dans un tableau, d'après la longueur de sa consigne ; le moteur comptait les deux textes d'une consigne qui en porte deux, et une consigne courte pouvait sortir de sa rangée ou faire passer un tableau de deux colonnes à une. Il ne compte plus ce qui est réservé à l'écran, avec les trois moyens. Un infinitif est souvent plus long d'une lettre : regarder la page imprimée, une ligne pleine peut passer à la suivante.
 - **« Écrire ici les lignes à ajouter. »** : c'est ce que le moteur imprime, à la place de « Écris ici ce que tu ajoutes. », sous la consigne d'une question dont le code de départ a plus de 20 lignes (rien avec `data-depart-papier="non"` ; le code lui-même avec `"oui"`).
 - Essai : `tester-moteur.py` (page `charte/essais/moteur.html`, repères `v0` à `v5` : le verbe sur papier et à l'écran, le code gardé, quatre consignes courtes à deux textes dans un tableau de deux colonnes) ; un `span` mal écrit est refusé.
@@ -879,7 +886,7 @@ python3 -I charte/nouveau-td.py nsi1/fichiers/boucles-td1 \
 | Option | Ce qu'elle fait |
 |---|---|
 | `--id` | identifiant **unique et stable** (minuscules, chiffres, tirets). Il sert au stockage sur l'appareil, au futur compte commun et à la cachette du margouillat. Ne le changez plus ensuite. |
-| `--titre` | le titre ; un mot entre accents graves devient du code (`` `while` ``). Court : il tient sur une ligne du bandeau (26 caractères environ, en capitales). |
+| `--titre` | le titre, sans « TD : » (le script l'ajoute dans l'onglet, `<title>`) ; un mot entre accents graves devient du code (`` `while` ``). Court : il tient sur une ligne du bandeau (26 caractères environ, en capitales). |
 | `--niveau`, `--chapitre` | la ligne au-dessus du titre. Ensemble, **40 caractères au plus** (au-delà, elle passe à la ligne et le bandeau grandit, sur papier aussi). |
 | `--bandeau` | facultatif : force le paysage. Sans lui, le bandeau est **tiré de l'identifiant** (le même sur toutes les branches ; voir § 2). |
 | `--quiz` | l'adresse du cours-quizz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quizz. |

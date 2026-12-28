@@ -59,6 +59,13 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
 13. T462 : comparer-moteurs.py relie chaque feuille à son PDF publié et au recueil, et à eux seuls, même quand deux
    feuilles commencent par les mêmes questions (arbres, feuilles 2 et 3 : des automatismes) ; td-for.html ne donne
    pas le PDF du cours. (À l'envers : l'outil de T459 donnait arbre-2.pdf et arbre-3.pdf aux deux feuilles.)
+14. T483 : imprimer-td.py --document ne dépend pas des polices de la machine : ordonnancement.html donne le même PDF
+   (texte placé, pixels) avec toutes les polices installées et sans Roboto, Inter ni DejaVu Sans Mono (à l'envers :
+   Chromium seul donne deux PDF différents) ; l'auteur et la licence de la page sont dans les informations du PDF, et
+   rien n'y est posé si la page ne les écrit pas ; un caractère absent des polices hébergées et une police à
+   empattements sont refusés, sans PDF.
+15. T483 : nouveau-td.py écrit « TD : Titre » dans <title> (espace insécable), le bandeau garde le titre seul ; aucune
+   page de charte/ n'a l'ancienne forme « Titre : TD en ligne ».
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -652,7 +659,7 @@ def essayer_t368(noter, base, pdf):
         noter(rc != 0 and 'lien local dans le PDF' in out and not os.path.exists(pdf), 'lien local : PDF refusé et effacé')
         # 2 bis. (T459) une page faite sans le moteur (un cours : ordonnancement.html) : --document récrit son lien
         # relatif en adresse publique ; la même page imprimée par Chromium sans récriture garde l'adresse locale (à l'envers)
-        doc = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cours témoin</title></head><body>'
+        doc = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cours témoin</title></head><body style="font-family: sans-serif">'
                '<p>Les exercices sont dans le <a href="../td-pilote/index.html">TD pilote</a>.</p></body></html>')
         u = ecrire('.temoin-t459-document.html', doc)
         rc, out = lancer('charte/imprimer-td.py', '--document', u, pdf)
@@ -678,6 +685,76 @@ def essayer_t368(noter, base, pdf):
         for c in chemins:
             if os.path.exists(c):
                 os.remove(c)
+
+
+def essayer_t483(noter, base, pdf):
+    """Le PDF d'un document ne dépend pas de la machine (14) ; le <title> d'une nouvelle feuille (15)."""
+    from playwright.sync_api import sync_playwright
+    conf, temoin = pdf[:-4] + '.conf', os.path.join(RACINE, 'charte', '.temoin-t483.html')
+    dossier = os.path.join(RACINE, 'charte', '.temoin-t483')
+    adresse = base + 'nsi-terminale/fichiers/architecture-os/ordonnancement.html'
+
+    def empreinte():
+        mots = subprocess.run(['pdftotext', '-bbox', pdf, '-'], capture_output=True, text=True).stdout.split('</head>')[-1]
+        return mots, subprocess.run(['pdftoppm', '-r', '60', pdf], capture_output=True).stdout
+
+    def infos():
+        x = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
+        return dict((k, v.strip()) for k, _, v in (l.partition(':') for l in x.splitlines()))
+
+    def chromium_seul(env):
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(env=env)
+            p = b.new_page()
+            p.goto(adresse)
+            p.pdf(path=pdf, format='A4', print_background=True, prefer_css_page_size=True)
+            b.close()
+        return empreinte()
+
+    try:
+        with open(conf, 'w', encoding='utf-8') as f:
+            f.write('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><include>/etc/fonts/fonts.conf</include>'
+                    '<selectfont><rejectfont>' + ''.join(f'<pattern><patelt name="family"><string>{x}</string></patelt></pattern>'
+                                                         for x in ('Roboto', 'Inter', 'DejaVu Sans Mono')) + '</rejectfont></selectfont></fontconfig>')
+        sans = dict(os.environ, FONTCONFIG_FILE=conf)
+        commande = [sys.executable, '-I', 'charte/imprimer-td.py', '--document', adresse, pdf]
+        r1 = subprocess.run(commande, capture_output=True, text=True, cwd=RACINE)
+        e1, i = empreinte(), infos()
+        r2 = subprocess.run(commande, capture_output=True, text=True, cwd=RACINE, env=sans)
+        e2 = empreinte()
+        noter(r1.returncode == r2.returncode == 0 and e1 == e2 and len(e1[1]) > 1000,
+              '--document : le même PDF avec et sans les polices de la machine')
+        noter(chromium_seul(dict(os.environ)) != chromium_seul(sans), 'à l\'envers : Chromium seul donne deux PDF différents')
+        noter(i.get('Author') == 'Babash - NSI Tani Malandi' and i.get('Subject') == 'Licence CC BY-SA 4.0',
+              f"--document : auteur et licence dans les informations du PDF ({i.get('Author')}, {i.get('Subject')})")
+        for nom, corps, attendu in (('sans auteur ni licence', '<p>Texte</p>', None),
+                                    ('caractère absent', f'<p>Texte {chr(0x96E8)}</p>', 'police de la machine'),
+                                    ('empattements', '<p style="font-family: Georgia, serif">Texte</p>', 'aucune police hébergée')):
+            with open(temoin, 'w', encoding='utf-8') as f:
+                f.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Témoin</title></head>'
+                        f'<body style="font-family: sans-serif">{corps}</body></html>')
+            if os.path.exists(pdf):
+                os.remove(pdf)
+            rc, out = lancer('charte/imprimer-td.py', '--document', base + 'charte/.temoin-t483.html', pdf)
+            if attendu:
+                noter(rc != 0 and attendu in out and not os.path.exists(pdf), f'--document, {nom} : refusé, sans PDF')
+            else:
+                noter(rc == 0 and 'Author' not in infos() and 'Subject' not in infos() and "n'écrit pas son auteur" in out,
+                      f'--document, {nom} : rien n\'est posé dans le PDF, et c\'est dit')
+        os.makedirs(dossier, exist_ok=True)
+        lancer('charte/nouveau-td.py', dossier, '--id', 'temoin-t483', '--titre', 'Lire un arbre', '--niveau', 'Tle NSI', '--chapitre', 'Arbres')
+        with open(os.path.join(dossier, 'index.html'), encoding='utf-8') as f:
+            t = f.read()
+        noter('<title>TD&#xa0;: Lire un arbre</title>' in t and '<h1>Lire un arbre</h1>' in t, 'nouveau-td.py : « TD : Titre » dans l\'onglet, le titre seul dans le bandeau')
+        anciennes = [os.path.relpath(os.path.join(d, x), RACINE) for d, _, fs in os.walk(ICI) for x in fs if x.endswith('.html')
+                     and re.search(r'<title>[^<]*en ligne\b', open(os.path.join(d, x), encoding='utf-8').read())]
+        noter(not anciennes, f'charte/ : aucun <title> de l\'ancienne forme ({anciennes})')
+    finally:
+        for x in (conf, temoin, os.path.join(dossier, 'index.html')):
+            if os.path.exists(x):
+                os.remove(x)
+        if os.path.isdir(dossier):
+            os.rmdir(dossier)
 
 
 def main():
@@ -719,6 +796,7 @@ def main():
     essayer_t265(noter, base, pdf)
     essayer_t368(noter, base, pdf)
     essayer_pdf_publie(noter)
+    essayer_t483(noter, base, pdf)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):

@@ -7,7 +7,8 @@ Usage (à la racine du dépôt) :
 
   DOSSIER      dossier du TD, créé s'il n'existe pas (ex. nsi1/fichiers/boucles-td1) ; le script y écrit index.html
   --id         identifiant unique et stable (minuscules, chiffres, tirets), ex. nsi1-boucles-td1
-  --titre      le titre ; `for` entre accents graves devient du code
+  --titre      le titre ; `for` entre accents graves devient du code ; dans l'onglet (<title>), il est précédé du genre :
+               « TD : Titre » (espace insécable) ; le bandeau, dont la puce dit le genre, porte le titre seul
   --niveau     ex. « SNT », « 1re NSI », « Tle NSI »
   --chapitre   ex. « Programmer en Python »
   --bandeau    facultatif : force le paysage (1 : le cône et la baie · 2 : l'îlot et le lagon · 3 : la ville et la barge ·
@@ -210,6 +211,13 @@ def titre_html(t):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(t, quote=False))
 
 
+def titre_page(genre, titre):
+    """Le <title> : « TD : Titre », espace insécable écrite par son code (enseignant, 8/12 : « tout ce qui est TD commence
+    par TD » ; « Plutôt TD : »). Un titre donné avec son préfixe ne le reçoit pas deux fois."""
+    titre = re.sub(rf"^{re.escape(genre)}\s*:\s*", "", titre)
+    return f"{html.escape(genre)}&#xa0;: {html.escape(titre)}"
+
+
 def main():
     a = argparse.ArgumentParser(description="Crée le squelette d'un TD en ligne (style Signal pirate).")
     a.add_argument("dossier")
@@ -255,7 +263,7 @@ def main():
               f'{qr_svg(o.quiz)}<span>Cours-quizz</span></a>')
     remplacements = {
         "ID": o.id,
-        "TITRE_TEXTE": html.escape(titre_txt),
+        "TITRE_PAGE": titre_page("Contrôle" if o.controle else o.genre, titre_txt),
         "TITRE_HTML": titre_html(o.titre),
         "DESCRIPTION": html.escape(f"{o.genre} en ligne auto-correctif : {titre_txt} ({o.niveau}, {o.chapitre})."),
         "NIVEAU": html.escape(o.niveau),
@@ -263,7 +271,6 @@ def main():
         "BANDEAU": str(o.bandeau),
         "CLASSE_CONTROLE": " td-controle" if o.controle else "",
         "PUCE": "Contrôle" if o.controle else html.escape(o.genre),
-        "GENRE": html.escape("Contrôle" if o.controle else o.genre),
         "ATTR_MAIN": (f' data-auteurs="{html.escape(auteurs)}"' if o.auteurs else "")
                      + (f' data-feuille="{o.feuille}"' if o.feuille else "")
                      + (f' data-pages-max="{o.pages_max}"' if o.pages_max else ""),
