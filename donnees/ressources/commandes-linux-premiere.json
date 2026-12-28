@@ -4,7 +4,7 @@
   "titre": "Les commandes Linux (NSI première)",
   "accroche": "Un TD en ligne auto-correctif d'une heure (23 questions) et son PDF de 3 pages : les commandes de base d'un terminal Linux, puis chemins absolus et relatifs.",
   "resume": "TD de 23 questions (1 heure) : le rôle de chaque commande de base (navigation, lecture, création et déplacement de fichiers, recherche, `sudo` avec `chown`), chemins absolus et relatifs, ce qu'affiche `ls` après des déplacements. Page en ligne auto-corrective et PDF de 3 pages à imprimer ; un corrigé à part.",
-  "presentation": "Les élèves, seul·e·s ou en binôme, apprennent les commandes de base d'un terminal Linux sur une arborescence donnée : six parties (navigation dans l'arborescence, lecture de fichiers, création et manipulation de fichiers, navigation et chemins, réorganisation de l'arborescence, recherche), puis un mémo. Les commandes vont de `pwd` à `sudo chown`.\n**En ligne** : une page auto-corrective, corrigée dans le navigateur, sans compte : réponses courtes, choix et textes à compléter. Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. L'en-tête annonce 1 heure et 23 questions ; le bouton « Imprimer la feuille » imprime la feuille vierge.\n**Sur papier** : le PDF (3 pages A4) est la feuille vierge, sans réponse ; « Nom et prénom » et « Classe » sont à remplir à la main. **Deux numérotations** : en ligne, les questions vont de 1 à 23 (1 à 14 : les lignes des trois tableaux de commandes ; 15 à 23 : les exercices) ; sur la feuille imprimée, les tableaux sont les questions 1 à 3 et les exercices les questions 4 à 12 (la 4 et la 5 sont dans un tableau « N° », les suivantes en cadres). Le corrigé est un fichier à part, qui n'utilise ni l'une ni l'autre : les tableaux de commandes au recto, puis les exercices numérotés 1.1 à 3.2 (le 3.2 répond aux deux dernières questions de la feuille) ; il porte le badge « CORRIGÉ » : à garder pour l'enseignant·e. Il faut seulement un navigateur ; rien à installer.",
+  "presentation": "Les élèves, seul·e·s ou en binôme, apprennent les commandes de base d'un terminal Linux sur une arborescence donnée : six parties (navigation dans l'arborescence, lecture de fichiers, création et manipulation de fichiers, navigation et chemins, réorganisation de l'arborescence, recherche), puis un mémo. Les commandes vont de `pwd` à `sudo chown`.\n**En ligne** : une page auto-corrective, corrigée dans le navigateur, sans compte : réponses courtes et choix. Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. L'en-tête annonce 1 heure et 23 questions ; le bouton « Imprimer la feuille » imprime la feuille vierge.\n**Sur papier** : le PDF (3 pages A4) est la feuille vierge, sans réponse ; « Nom et prénom » et « Classe » sont à remplir à la main. **Une seule numérotation**, de 1 à 23, à l'écran, sur la feuille imprimée et dans le corrigé : 1 à 14, le rôle de chaque commande (un choix par question à l'écran ; sur papier, trois tableaux « Commande, Action, Exemple » à compléter) ; 15 à 23, les exercices. Les questions 20 (l'arborescence à dessiner) et 22 (le rôle de `sudo` à expliquer), écrites sur la feuille, sont des choix à l'écran. Le corrigé est un fichier à part : les tableaux de commandes au recto, les exercices au verso ; il porte le badge « CORRIGÉ » : à garder pour l'enseignant·e. Il faut seulement un navigateur ; rien à installer.",
   "objectif": "Se déplacer dans l'arborescence et manipuler des fichiers avec les commandes de base d'un terminal Linux.",
   "enseignements": [
     "nsi"
@@ -73,7 +73,7 @@
   "statut": "a-revoir",
   "dates": {
     "ajout": "2026-11-12",
-    "modification": "2026-12-14"
+    "modification": "2026-12-28"
   },
   "notes": [
     {
@@ -99,6 +99,10 @@
     {
       "date": "2026-12-14",
       "texte": "T360 : fiche reprise phrase par phrase contre la page, le PDF (3 pages) et le corrigé. Numérotations relevées : en ligne 1 à 23 ; feuille imprimée tableaux 1 à 3 et exercices 4 à 12 ; corrigé 1.1 à 3.2. Suite pour l'Atelier : la numérotation devrait être la même sur papier et à l'écran. Les mentions de Terminus et des polices, absentes de la page, sont retirées."
+    },
+    {
+      "date": "2026-12-28",
+      "texte": "T494 et T496 (fiche : T499) : une seule numérotation, de 1 à 23 ; tableaux papier numérotés ; énoncés 15 à 17 et retours repris ; `chown` expliqué. Fiche comparée à la page ouverte et au PDF de 3 pages."
     }
   ],
   "documents": [
@@ -123,7 +127,7 @@
     },
     {
       "role": "corrige",
-      "titre": "Corrigé : les tableaux de commandes (recto), puis les exercices 1.1 à 3.2",
+      "titre": "Corrigé : les tableaux de commandes (questions 1 à 14), puis les exercices (15 à 23)",
       "fichier": "nsi-premiere/fichiers/commandes-linux-premiere/commandes-premiere-corrige.html",
       "visible": {
         "exterieur": true,
