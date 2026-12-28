@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Temps du tronc de la feuille « Les variables » (T476 ; C24 : temps au barème × 1,5 ≤ durée annoncée).
+"""Temps du tronc de la feuille « Les variables » (T476, T481 ; C24 : temps au barème × 1,5 ≤ durée annoncée).
 
 Le barème est celui des TD des arbres (nsi-terminale/fichiers/arbres-binaires-exercices-terminale/source/temps-tronc.py,
 T349), en minutes d'un·e élève moyen·ne, lecture de la consigne comprise ; seuls les types utiles ici sont repris.
-Une question qui demande deux gestes compte pour les deux : « Combien… ? Cocher tous… » = un nombre et une liste ;
-trois valeurs à donner = trois nombres ; un programme de cinq lignes à dérouler = une trace.
+« Cocher les identifiants » = une liste ; trois valeurs à donner = trois nombres, mais la troisième de Q2, une
+multiplication à la main avec quatre décimales, compte pour un raisonnement (Critique T478) ; un programme de cinq lignes à dérouler = une trace.
 Le tronc d'une feuille qui annonce « 30 minutes » ne dépasse pas 20 minutes (enseignant, 15/12 : « 30 min, 20 au
 barème »). Le script lit la page : une question est dans le tronc si elle n'a pas data-bonus ; il compte les questions
 du papier (une question à deux formes, une seule fois) et vérifie que l'en-tête, à l'écran et sur papier, dit le même
@@ -12,9 +12,9 @@ nombre. Usage : python3 -I source/temps-tronc-variables.py"""
 import os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-BAREME = {'nombre': .75, 'liste': 1, 'choix': 1, 'phrase': 2, 'trace': 3, 'retenir': 1.5, 'exemple': 1}
-COCHER, VALEURS = ['nombre', 'liste'], ['nombre'] * 3
-TYPES = {'q1': COCHER, 'q2': VALEURS, 'q3-papier': ['phrase'], 'q4': COCHER, 'q5': VALEURS, 'q6-papier': ['phrase'],
+BAREME = {'nombre': .75, 'liste': 1, 'choix': 1, 'raisonner': 1.5, 'phrase': 2, 'trace': 3, 'retenir': 1.5, 'exemple': 1}
+COCHER, VALEURS = ['liste'], ['nombre'] * 3
+TYPES = {'q1': COCHER, 'q2': ['nombre', 'nombre', 'raisonner'], 'q3-papier': ['phrase'], 'q4': COCHER, 'q5': VALEURS, 'q6-papier': ['phrase'],
          'q7': COCHER, 'q8': VALEURS, 'q9-papier': ['phrase'], 'q10': ['trace'], 'q11': ['nombre'], 'q12': ['trace'],
          'q13': ['nombre'], 'q14': ['trace'], 'q15': ['nombre'], 'q16': ['choix'], 'q17': ['trace'], 'q18': ['nombre'],
          'q19': ['choix']}
