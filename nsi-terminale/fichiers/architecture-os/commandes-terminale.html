@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commandes et système Linux : TD en ligne</title>
+  <title>TD&#xa0;: Commandes Linux</title>
   <meta name="description" content="TD en ligne, auto-correctif : les commandes Linux (fiche à compléter), feuille 1 sur 2 (Tle NSI).">
   <!-- l'affichage clair ou obscur choisi sur le site, appliqué avant l'affichage -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="tle-commandes-linux" data-auteurs="Babash - NSI Tani Malandi" data-td-version="1" data-ordre="melange" data-code="obligatoire">
+<main class="td" data-td="tle-commandes-linux" data-auteurs="Babash - NSI Tani Malandi" data-td-version="3" data-ordre="melange" data-code="obligatoire" data-premiere-question="1" data-premiere-question-papier="25">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 4 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -39,274 +39,298 @@
 
     <!-- OBJECTIF ET CRITÈRES DE RÉUSSITE : une phrase d'objectif, 3 à 5 « Je sais » vérifiables -->
     <div class="td-objectifs">
-      <p class="td-objectif"><b>Objectif :</b> retrouver la commande Linux qui fait une action, pour se servir du terminal.</p>
+      <p class="td-objectif"><b>Objectif :</b> connaître les commandes Linux de base et ce qu'elles font, pour se servir du terminal.</p>
       <p><b>Je sais :</b></p>
       <ul class="td-criteres">
-        <li>me déplacer dans l'arborescence et lister son contenu ;</li>
-        <li>créer, copier, déplacer et supprimer des fichiers et des dossiers ;</li>
-        <li>lire un fichier, chercher un fichier, trouver de l'aide ;</li>
-        <li>gérer les droits, les processus et le réseau avec la bonne commande.</li>
+        <li>dire ce que fait chaque commande de base ;</li>
+        <li>expliquer <code>.</code>, <code>..</code> et <code>*</code> ;</li>
+        <li>expliquer <code>r</code>, <code>w</code>, <code>x</code> et le mode octal ;</li>
+        <li>distinguer un chemin absolu d'un chemin relatif.</li>
       </ul>
-      <p class="td-duree">45 minutes · 26 questions · fiche 1 sur 2 (la feuille 2 : les exercices) · seul·e ou en binôme</p>
+      <p class="td-duree">45 minutes · 26 questions · feuille 1 sur 2 (la feuille 2 : les exercices) · seul·e ou en binôme</p>
     </div>
     <noscript><p><b>JavaScript est désactivé :</b> la feuille se lit et s'imprime, mais ne se corrige pas.</p></noscript>
   </header>
 
-  <p data-support="papier">Pour chaque commande, complète ce qu'elle fait (son action) : l'exemple montre comment on l'écrit. Une fois corrigée, cette fiche est ton aide-mémoire.</p>
-  <p data-support="ecran">Pour chaque action, écris la commande qui la fait (sans ses options ni ses arguments, sauf s'ils font partie de la commande). Une fois corrigée, cette fiche est ton aide-mémoire.</p>
+  <p data-support="papier">Pour chaque commande, compléter la colonne « Action » : ce que fait la commande. L'exemple montre comment elle s'écrit. Les lignes sans numéro sont déjà remplies. Une fois corrigée, cette fiche sert d'aide-mémoire.</p>
+  <p data-support="ecran">Pour chaque action, écris le nom de la commande qui la fait : <code>touch</code>, et non <code>touch&#xa0;notes.txt</code>. Une fois corrigée, cette fiche est ton aide-mémoire.</p>
+  <p data-support="ecran">Linux distingue les majuscules des minuscules : <code>notes.txt</code> et <code>Notes.txt</code> sont deux noms différents. Le signe <code>$</code> est déjà écrit : c'est l'invite du terminal, la commande se tape après.</p>
 
   <h2 class="td-partie">1. Naviguer dans l'arborescence</h2>
-  <p><b>Concepts clés :</b> <code>.</code> représente le répertoire courant ; <code>..</code> représente le répertoire parent (au-dessus) ; <code>*</code> est un joker qui remplace n'importe quelle suite de caractères (<code>*.txt</code> : tous les fichiers texte).</p>
-  <section class="td-q" data-type="libre" id="t1-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">Complète la colonne « Action » : ce que fait chaque commande.</p>
-    <div class="td-table"><table data-pleine-largeur data-case-hauteur="1">
-    <thead><tr><th>Commande</th><th data-case-largeur="88">Action à compléter</th><th>Exemple</th></tr></thead>
+  <p><b>Concepts clés :</b> <code>.</code> représente le répertoire courant ; <code>..</code> représente le répertoire parent (au-dessus) ; <code>*</code> est un joker qui remplace n'importe quelle suite de caractères (<code>*.txt</code> : tous les fichiers texte). « Répertoire » et « dossier » veulent dire la même chose.</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="1.3">
+    <thead><tr><th data-case-largeur="9">N°</th><th>Commande</th><th data-case-largeur="110">Action à compléter</th><th>Exemple</th></tr></thead>
     <tbody>
-      <tr><td><code>pwd</code></td><td></td><td><code>pwd</code></td></tr>
-      <tr><td><code>ls</code></td><td></td><td><code>ls -la</code></td></tr>
-      <tr><td><code>cd [dir]</code></td><td></td><td><code>cd Documents/</code></td></tr>
-      <tr><td><code>history</code></td><td></td><td><code>history</code></td></tr>
-      <tr><td><code>clear</code></td><td></td><td><code>clear</code></td></tr>
+      <tr><th scope="row">1</th><td><code>pwd</code></td><td></td><td><code>pwd</code></td></tr>
+      <tr><th scope="row">2</th><td><code>ls</code></td><td></td><td><code>ls&#xa0;-la</code></td></tr>
+      <tr><th scope="row">3</th><td><code>cd&#xa0;[chemin]</code></td><td></td><td><code>cd&#xa0;Documents/</code></td></tr>
+      <tr><th scope="row">4</th><td><code>history</code></td><td></td><td><code>history</code></td></tr>
+      <tr><th scope="row">5</th><td><code>clear</code></td><td></td><td><code>clear</code></td></tr>
     </tbody>
   </table></div>
-    <div class="td-correction"><p><code>pwd</code> : afficher le chemin du répertoire de travail actuel. Exemple : <code>pwd</code>.</p><p><code>ls</code> : lister les fichiers et dossiers d'un répertoire. Exemple : <code>ls -la</code>.</p><p><code>cd [dir]</code> : changer de répertoire (se déplacer). Exemple : <code>cd Documents/</code>.</p><p><code>history</code> : afficher la liste des dernières commandes saisies. Exemple : <code>history</code>.</p><p><code>clear</code> : effacer le contenu de l'écran du terminal. Exemple : <code>clear</code>.</p></div>
-  </section>
 
-  <section class="td-q" data-type="courte" id="q1" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="pwd">
-    <p class="td-consigne">Quelle commande sert à afficher le chemin du répertoire de travail actuel ?</p>
-    <p class="td-retour" data-si="cd">cd change de répertoire, il n'affiche pas où tu es.</p>
+  <section class="td-q" data-type="courte" id="q1" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="pwd|pwd -P|pwd -L">
+    <p class="td-consigne">Quelle commande sert à afficher le chemin absolu du répertoire courant ?</p>
+    <p class="td-retour" data-si="cd">cd ne donne pas de réponse. On veut une commande qui répond par un chemin.</p>
+    <p class="td-retour" data-si="Pwd|PWD|Pwd -P|PWD -P|Pwd -L|PWD -L">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>print working directory</i> : « affiche le répertoire de travail ».</p>
-    <div class="td-correction"><p><code>pwd</code> : afficher le chemin du répertoire de travail actuel. Exemple : <code>pwd</code>.</p></div>
+    <div class="td-correction"><p><code>pwd</code> (<i>Print Working Directory</i>) affiche le <b>chemin absolu du répertoire de travail</b> actuel. Exemple : <code>pwd</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q2" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="ls|ls -la|ls -l">
-    <p class="td-consigne">Quelle commande sert à lister les fichiers et dossiers d'un répertoire ?</p>
-    <p class="td-retour" data-si="dir">Sous Linux, la commande s'écrit en deux lettres (dir est la commande de Windows).</p>
+  <section class="td-q" data-type="courte" id="q2" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="ls|ls -la|ls -l|ls -a|ls .|ls -lh|ls -lah|ls -1|ls -R|ls [chemin]|ls [dossier]|ls Documents|ls ..|ls /">
+    <p class="td-consigne">Quelle commande sert à lister le contenu d'un répertoire ?</p>
+    <p class="td-retour" data-si="dir">dir marche aussi sous Linux, mais on ne l'y voit presque jamais. La commande habituelle s'écrit en deux lettres.</p>
+    <p class="td-retour" data-si="Ls|LS|Ls -la|LS -la|LS -LA|Ls -l|LS -l|LS -L|Ls -a|LS -a|LS -A|Ls .|LS .|Ls -lh|LS -lh|LS -LH|Ls -lah|LS -lah|LS -LAH|Ls -1|LS -1|Ls -R|LS -R|Ls [chemin]|LS [chemin]|Ls [dossier]|LS [dossier]|Ls Documents|LS Documents|LS DOCUMENTS|Ls ..|LS ..|Ls /|LS /">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>list</i>, en deux lettres.</p>
-    <div class="td-correction"><p><code>ls</code> : lister les fichiers et dossiers d'un répertoire. Exemple : <code>ls -la</code>.</p></div>
+    <div class="td-correction"><p><code>ls</code> (<i>list</i>) <b>liste le contenu</b> (fichiers et dossiers) du répertoire courant, ou du répertoire indiqué. Exemple : <code>ls&#xa0;-la</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q3" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="cd">
+  <section class="td-q" data-type="courte" id="q3" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="cd|cd [chemin]|cd Documents/|cd [dossier]|cd dossier|cd ..|cd ~">
     <p class="td-consigne">Quelle commande sert à changer de répertoire (se déplacer) ?</p>
-    <p class="td-retour" data-si="mv">mv déplace un fichier ; toi, tu restes où tu es.</p>
+    <p class="td-retour" data-si="mv">mv ne te déplace pas : après cette commande, tu es toujours au même endroit.</p>
+    <p class="td-retour" data-si="Cd|CD|Cd [chemin]|CD [chemin]|Cd Documents/|CD Documents/|CD DOCUMENTS/|Cd [dossier]|CD [dossier]|Cd dossier|CD dossier|CD DOSSIER|Cd ..|CD ..|Cd ~|CD ~">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>change directory</i>.</p>
-    <div class="td-correction"><p><code>cd [dir]</code> : changer de répertoire (se déplacer). Exemple : <code>cd Documents/</code>.</p></div>
+    <div class="td-correction"><p><code>cd</code> (<i>Change Directory</i>) <b>change de répertoire</b> : on se déplace dans l'arborescence. Exemple : <code>cd&#xa0;Documents/</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q4" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="history">
+  <section class="td-q" data-type="courte" id="q4" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="history|history 10">
     <p class="td-consigne">Quelle commande sert à afficher la liste des dernières commandes saisies ?</p>
+    <p class="td-retour" data-si="History|HISTORY|History 10|HISTORY 10">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Le mot anglais pour « historique ».</p>
-    <div class="td-correction"><p><code>history</code> : afficher la liste des dernières commandes saisies. Exemple : <code>history</code>.</p></div>
+    <div class="td-correction"><p><code>history</code> <b>affiche la liste des dernières commandes</b> saisies. Exemple : <code>history</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q5" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="clear">
+  <section class="td-q" data-type="courte" id="q5" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="clear">
     <p class="td-consigne">Quelle commande sert à effacer le contenu de l'écran du terminal ?</p>
-    <p class="td-retour" data-si="rm">rm supprime des fichiers ! Pour vider seulement l'écran, c'est une autre commande.</p>
+    <p class="td-retour" data-si="rm">rm n'efface pas l'écran du terminal. Cherche une autre commande.</p>
+    <p class="td-retour" data-si="ctrl+l|Ctrl+L|Ctrl + L|ctrl + l|CTRL+L|Ctrl L">Ce raccourci efface bien l'écran, mais ce sont des touches. On demande la commande.</p>
+    <p class="td-retour" data-si="reset">reset efface aussi l'écran, mais elle sert à réparer un terminal qui s'affiche mal. On veut la commande de tous les jours.</p>
+    <p class="td-retour" data-si="cls">cls est la commande de Windows. Celle de Linux est un mot anglais entier.</p>
+    <p class="td-retour" data-si="Clear|CLEAR">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Le mot anglais pour « vider, dégager ».</p>
-    <div class="td-correction"><p><code>clear</code> : effacer le contenu de l'écran du terminal. Exemple : <code>clear</code>.</p></div>
+    <div class="td-correction"><p><code>clear</code> <b>efface le contenu de l'écran</b> du terminal. Exemple : <code>clear</code>.</p></div>
   </section>
 
   <h2 class="td-partie">2. Manipuler des fichiers et des dossiers</h2>
-  <p data-support="ecran"><code>touch notes.txt</code> crée un fichier vide (ou met à jour sa date).</p>
-  <section class="td-q" data-type="libre" id="t2-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">Complète la colonne « Action » : ce que fait chaque commande.</p>
-    <div class="td-table"><table data-pleine-largeur data-case-hauteur="1">
-    <thead><tr><th>Commande</th><th data-case-largeur="88">Action à compléter</th><th>Exemple</th></tr></thead>
+  <p data-support="ecran"><code>touch&#xa0;notes.txt</code> crée le fichier vide <code>notes.txt</code>. S'il existe déjà, seule sa date de modification change.</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="2">
+    <thead><tr><th data-case-largeur="9">N°</th><th>Commande</th><th data-case-largeur="76">Action à compléter</th><th>Exemple</th></tr></thead>
     <tbody>
-      <tr><td><code>touch [file]</code></td><td>Créer un objet / fichier vide</td><td><code>touch notes.txt</code></td></tr>
-      <tr><td><code>mkdir [nom]</code></td><td></td><td><code>mkdir NSI_TP</code></td></tr>
-      <tr><td><code>cp [src] [dest]</code></td><td></td><td><code>cp doc.txt /tmp/</code></td></tr>
-      <tr><td><code>mv [src] [dest]</code></td><td></td><td><code>mv ancien.txt nouveau.txt</code></td></tr>
-      <tr><td><code>rm [file]</code></td><td></td><td><code>rm fichier.temp</code></td></tr>
-      <tr><td><code>rmdir [nom]</code></td><td></td><td><code>rmdir dossier_vide</code></td></tr>
-      <tr><td><code>unzip [file]</code></td><td></td><td><code>unzip archive.zip</code></td></tr>
+      <tr><th scope="row">–</th><td><code>touch&#xa0;[fichier]</code></td><td>Créer un fichier vide, ou changer sa date</td><td><code>touch&#xa0;notes.txt</code></td></tr>
+      <tr><th scope="row">6</th><td><code>mkdir&#xa0;[dossier]</code></td><td></td><td><code>mkdir&#xa0;NSI_TP</code></td></tr>
+      <tr><th scope="row">7</th><td><code>cp&#xa0;[source]&#xa0;[destination]</code></td><td></td><td><code>cp&#xa0;doc.txt&#xa0;/tmp/</code></td></tr>
+      <tr><th scope="row">8</th><td><code>mv&#xa0;[source]&#xa0;[destination]</code></td><td></td><td><code>mv&#xa0;td.txt&#xa0;tp.txt</code></td></tr>
+      <tr><th scope="row">9</th><td><code>rm&#xa0;[fichier]</code></td><td></td><td><code>rm&#xa0;fichier.temp</code></td></tr>
+      <tr><th scope="row">10</th><td><code>rmdir&#xa0;[dossier]</code></td><td></td><td><code>rmdir&#xa0;dossier_vide</code></td></tr>
+      <tr><th scope="row">11</th><td><code>unzip&#xa0;[fichier]</code></td><td></td><td><code>unzip&#xa0;archive.zip</code></td></tr>
     </tbody>
   </table></div>
-    <div class="td-correction"><p><code>mkdir [nom]</code> : créer un nouveau répertoire (dossier). Exemple : <code>mkdir NSI_TP</code>.</p><p><code>cp [src] [dest]</code> : copier un fichier ou un répertoire. Exemple : <code>cp doc.txt /tmp/</code>.</p><p><code>mv [src] [dest]</code> : déplacer ou renommer un fichier ou un répertoire. Exemple : <code>mv ancien.txt nouveau.txt</code>.</p><p><code>rm [file]</code> : supprimer un fichier. Exemple : <code>rm fichier.temp</code>.</p><p><code>rmdir [nom]</code> : supprimer un répertoire vide. Exemple : <code>rmdir dossier_vide</code>.</p><p><code>unzip [file]</code> : extraire les fichiers d'une archive compressée .zip. Exemple : <code>unzip archive.zip</code>.</p></div>
-  </section>
 
-  <section class="td-q" data-type="courte" id="q6" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="mkdir">
-    <p class="td-consigne">Quelle commande sert à créer un nouveau répertoire (dossier) ?</p>
+  <section class="td-q" data-type="courte" id="q6" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="mkdir|mkdir -p|mkdir [dossier]|mkdir NSI_TP|mkdir [nom]|mkdir dossier">
+    <p class="td-consigne">Quelle commande sert à créer un dossier ?</p>
     <p class="td-retour" data-si="touch">touch crée un fichier, pas un dossier.</p>
+    <p class="td-retour" data-si="Mkdir|MKDIR|Mkdir -p|MKDIR -p|MKDIR -P|Mkdir [dossier]|MKDIR [dossier]|Mkdir NSI_TP|MKDIR NSI_TP|Mkdir [nom]|MKDIR [nom]|Mkdir dossier|MKDIR dossier|MKDIR DOSSIER">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>make directory</i>.</p>
-    <div class="td-correction"><p><code>mkdir [nom]</code> : créer un nouveau répertoire (dossier). Exemple : <code>mkdir NSI_TP</code>.</p></div>
+    <div class="td-correction"><p><code>mkdir</code> (<i>MaKe DIRectory</i>) <b>crée un nouveau dossier</b>. Exemple : <code>mkdir&#xa0;NSI_TP</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q7" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="cp">
-    <p class="td-consigne">Quelle commande sert à copier un fichier ou un répertoire ?</p>
-    <p class="td-retour" data-si="mv">mv déplace : l'original disparaît. Pour garder l'original, on copie.</p>
+  <section class="td-q" data-type="courte" id="q7" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="cp|cp -r|cp [source] [destination]|cp doc.txt /tmp/|cp -R|cp -i|cp -v|cp -a|cp a.txt b.txt|cp fichier copie">
+    <p class="td-consigne">Quelle commande sert à copier un fichier ?</p>
+    <p class="td-retour" data-si="mv">Après cette commande, l'original n'est plus à sa place. Ici, il doit y rester.</p>
+    <p class="td-retour" data-si="Cp|CP|Cp -r|CP -r|CP -R|Cp [source] [destination]|CP [source] [destination]|Cp doc.txt /tmp/|CP doc.txt /tmp/|CP DOC.TXT /TMP/|Cp -R|Cp -i|CP -i|CP -I|Cp -v|CP -v|CP -V|Cp -a|CP -a|CP -A|Cp a.txt b.txt|CP a.txt b.txt|CP A.TXT B.TXT|Cp fichier copie|CP fichier copie|CP FICHIER COPIE">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>copy</i>, en deux lettres.</p>
-    <div class="td-correction"><p><code>cp [src] [dest]</code> : copier un fichier ou un répertoire. Exemple : <code>cp doc.txt /tmp/</code>.</p></div>
+    <div class="td-correction"><p><code>cp</code> (<i>CoPy</i>) <b>copie</b> un fichier vers une destination : l'original reste à sa place. Pour un dossier, il faut ajouter une option : <code>cp -r</code>. Exemple : <code>cp&#xa0;doc.txt&#xa0;/tmp/</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q8" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="mv">
-    <p class="td-consigne">Quelle commande sert à déplacer ou renommer un fichier ou un répertoire ?</p>
-    <p class="td-retour" data-si="cp">cp garde l'original : ici, l'ancien nom disparaît.</p>
+  <section class="td-q" data-type="courte" id="q8" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="mv|mv [source] [destination]|mv td.txt tp.txt|mv -i|mv ancien.txt nouveau.txt|mv a.txt b.txt">
+    <p class="td-consigne">Quelle commande sert à déplacer ou renommer un fichier, un dossier ?</p>
+    <p class="td-retour" data-si="cp">Avec cp, l'original reste à sa place. Ici, il doit la quitter.</p>
+    <p class="td-retour" data-si="Mv|MV|Mv [source] [destination]|MV [source] [destination]|Mv td.txt tp.txt|MV td.txt tp.txt|MV TD.TXT TP.TXT|Mv -i|MV -i|MV -I|Mv ancien.txt nouveau.txt|MV ancien.txt nouveau.txt|MV ANCIEN.TXT NOUVEAU.TXT|Mv a.txt b.txt|MV a.txt b.txt|MV A.TXT B.TXT">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>move</i>, en deux lettres. La même commande sert à renommer.</p>
-    <div class="td-correction"><p><code>mv [src] [dest]</code> : déplacer ou renommer un fichier ou un répertoire. Exemple : <code>mv ancien.txt nouveau.txt</code>.</p></div>
+    <div class="td-correction"><p><code>mv</code> (<i>MoVe</i>) <b>déplace ou renomme</b> un fichier ou un dossier. Exemple : <code>mv&#xa0;td.txt&#xa0;tp.txt</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q9" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="rm">
+  <section class="td-q" data-type="courte" id="q9" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="rm|rm [fichier]|rm fichier.temp|rm -f|rm -i|rm -r|rm -rf|rm fichier|rm fichier.txt">
     <p class="td-consigne">Quelle commande sert à supprimer un fichier ?</p>
-    <p class="td-retour" data-si="rmdir">rmdir supprime un dossier vide, pas un fichier.</p>
+    <p class="td-retour" data-si="rmdir">rmdir refuse les fichiers : il répond « Not a directory » (ce n'est pas un dossier).</p>
+    <p class="td-retour" data-si="Rm|RM|Rm [fichier]|RM [fichier]|Rm fichier.temp|RM fichier.temp|RM FICHIER.TEMP|Rm -f|RM -f|RM -F|Rm -i|RM -i|RM -I|Rm -r|RM -r|RM -R|Rm -rf|RM -rf|RM -RF|Rm fichier|RM fichier|RM FICHIER|Rm fichier.txt|RM fichier.txt|RM FICHIER.TXT">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>remove</i>, en deux lettres. Attention : pas de corbeille.</p>
-    <div class="td-correction"><p><code>rm [file]</code> : supprimer un fichier. Exemple : <code>rm fichier.temp</code>.</p></div>
+    <div class="td-correction"><p><code>rm</code> (<i>ReMove</i>) <b>supprime définitivement</b> un fichier : c'est irréversible ! Exemple : <code>rm&#xa0;fichier.temp</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q10" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="rmdir">
-    <p class="td-consigne">Quelle commande sert à supprimer un répertoire vide ?</p>
+  <section class="td-q" data-type="courte" id="q10" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="rmdir|rm -d|rmdir [dossier]|rmdir dossier_vide|rmdir dossier">
+    <p class="td-consigne">Quelle commande sert à supprimer un dossier vide ?</p>
     <p class="td-retour" data-si="rm">rm seul refuse de supprimer un dossier : il existe une commande pour les dossiers vides.</p>
+    <p class="td-retour" data-si="rm -r|rm -rf|rm -R">Cette commande supprime aussi un dossier plein, avec tout ce qu'il contient. Il en existe une, plus prudente, pour les dossiers vides seulement.</p>
+    <p class="td-retour" data-si="Rmdir|RMDIR|Rm -d|RM -d|RM -D|Rmdir [dossier]|RMDIR [dossier]|Rmdir dossier_vide|RMDIR dossier_vide|RMDIR DOSSIER_VIDE|Rmdir dossier|RMDIR dossier|RMDIR DOSSIER">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>remove directory</i>.</p>
-    <div class="td-correction"><p><code>rmdir [nom]</code> : supprimer un répertoire vide. Exemple : <code>rmdir dossier_vide</code>.</p></div>
+    <div class="td-correction"><p><code>rmdir</code> (<i>ReMove DIRectory</i>) <b>supprime un dossier vide</b>. S'il n'est pas vide, elle refuse. Exemple : <code>rmdir&#xa0;dossier_vide</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q11" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="unzip">
+  <section class="td-q" data-type="courte" id="q11" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="unzip|unzip [fichier]|unzip archive.zip|unzip fichier.zip">
     <p class="td-consigne">Quelle commande sert à extraire les fichiers d'une archive compressée .zip ?</p>
     <p class="td-retour" data-si="zip">zip crée une archive ; on veut l'inverse.</p>
-    <p class="td-aide">Le contraire de <i>zip</i>.</p>
-    <div class="td-correction"><p><code>unzip [file]</code> : extraire les fichiers d'une archive compressée .zip. Exemple : <code>unzip archive.zip</code>.</p></div>
+    <p class="td-retour" data-si="Unzip|UNZIP|Unzip [fichier]|UNZIP [fichier]|Unzip archive.zip|UNZIP archive.zip|UNZIP ARCHIVE.ZIP|Unzip fichier.zip|UNZIP fichier.zip|UNZIP FICHIER.ZIP">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide">En anglais, le contraire de <i>do</i> (faire) est <i>undo</i> (défaire). Ici, on défait une archive .zip.</p>
+    <div class="td-correction"><p><code>unzip</code> <b>extrait les fichiers</b> d'une archive compressée <code>.zip</code>. Exemple : <code>unzip&#xa0;archive.zip</code>.</p></div>
   </section>
 
   <h2 class="td-partie">3. Lire et chercher</h2>
-  <p data-support="ecran"><code>grep "IP" logs.txt</code> trouve les lignes d'un texte qui contiennent le motif <code>IP</code>.</p>
-  <section class="td-q" data-type="libre" id="t3-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">Complète la colonne « Action » : ce que fait chaque commande.</p>
-    <div class="td-table"><table data-pleine-largeur data-case-hauteur="1">
-    <thead><tr><th>Commande</th><th data-case-largeur="88">Action à compléter</th><th>Exemple</th></tr></thead>
+  <p data-support="ecran"><code>grep&#xa0;"IP"&#xa0;logs.txt</code> affiche les lignes de <code>logs.txt</code> qui contiennent <code>IP</code> (le motif, c'est-à-dire le texte cherché).</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="1.7">
+    <thead><tr><th data-case-largeur="9">N°</th><th>Commande</th><th data-case-largeur="72">Action à compléter</th><th>Exemple</th></tr></thead>
     <tbody>
-      <tr><td><code>cat [file]</code></td><td></td><td><code>cat config.conf</code></td></tr>
-      <tr><td><code>grep [motif] [f]</code></td><td>Trouver les parties d'un texte contenant le motif</td><td><code>grep &quot;IP&quot; logs.txt</code></td></tr>
-      <tr><td><code>find [dir] -name [n]</code></td><td></td><td><code>find . -name &quot;*.py&quot;</code></td></tr>
-      <tr><td><code>man [cmd]</code></td><td></td><td><code>man grep</code></td></tr>
-      <tr><td><code>help</code></td><td></td><td><code>help cd</code></td></tr>
+      <tr><th scope="row">12</th><td><code>cat&#xa0;[fichier]</code></td><td></td><td><code>cat&#xa0;config.conf</code></td></tr>
+      <tr><th scope="row">–</th><td><code>grep&#xa0;[motif]&#xa0;[fichier]</code></td><td>Afficher les lignes qui contiennent le motif</td><td><code>grep&#xa0;"IP"&#xa0;logs.txt</code></td></tr>
+      <tr><th scope="row">13</th><td><code>find&#xa0;[dossier]&#xa0;-name&#xa0;[nom]</code></td><td></td><td><code>find&#xa0;.&#xa0;-name&#xa0;"*.py"</code></td></tr>
+      <tr><th scope="row">14</th><td><code>man&#xa0;[commande]</code></td><td></td><td><code>man&#xa0;grep</code></td></tr>
+      <tr><th scope="row">15</th><td><code>help</code></td><td></td><td><code>help&#xa0;cd</code></td></tr>
     </tbody>
   </table></div>
-    <div class="td-correction"><p><code>cat [file]</code> : afficher le contenu complet d'un fichier. Exemple : <code>cat config.conf</code>.</p><p><code>find [dir] -name [n]</code> : chercher des fichiers par leur nom dans une arborescence. Exemple : <code>find . -name &quot;*.py&quot;</code>.</p><p><code>man [cmd]</code> : afficher le manuel d'utilisation d'une commande. Exemple : <code>man grep</code>.</p><p><code>help</code> : obtenir une aide rapide sur une commande intégrée au shell. Exemple : <code>help cd</code>.</p></div>
-  </section>
 
-  <section class="td-q" data-type="courte" id="q12" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="cat">
-    <p class="td-consigne">Quelle commande sert à afficher le contenu complet d'un fichier ?</p>
+  <section class="td-q" data-type="courte" id="q12" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="cat|cat [fichier]|cat config.conf|cat fichier|cat fichier.txt|cat notes.txt">
+    <p class="td-consigne">Quelle commande sert à afficher tout le contenu d'un fichier ?</p>
     <p class="td-retour" data-si="ls">ls affiche le nom des fichiers, pas ce qu'ils contiennent.</p>
+    <p class="td-retour" data-si="less|more">Cette commande affiche un fichier page par page. Une autre affiche tout d'un coup.</p>
+    <p class="td-retour" data-si="head|tail">Cette commande affiche dix lignes au plus. On veut tout le fichier.</p>
+    <p class="td-retour" data-si="Cat|CAT|Cat [fichier]|CAT [fichier]|Cat config.conf|CAT config.conf|CAT CONFIG.CONF|Cat fichier|CAT fichier|CAT FICHIER|Cat fichier.txt|CAT fichier.txt|CAT FICHIER.TXT|Cat notes.txt|CAT notes.txt|CAT NOTES.TXT">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>concatenate</i>, en trois lettres.</p>
-    <div class="td-correction"><p><code>cat [file]</code> : afficher le contenu complet d'un fichier. Exemple : <code>cat config.conf</code>.</p></div>
+    <div class="td-correction"><p><code>cat</code> <b>affiche le contenu complet</b> d'un fichier dans le terminal. Exemple : <code>cat&#xa0;config.conf</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q13" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="find">
+  <section class="td-q" data-type="courte" id="q13" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="find|find -name|find . -name|find [dossier] -name [nom]|find . -name &quot;*.py&quot;|find . -name fichier.txt|find . -name &quot;fichier.txt&quot;|find -name &quot;*.py&quot;">
     <p class="td-consigne">Quelle commande sert à chercher des fichiers par leur nom dans une arborescence ?</p>
     <p class="td-retour" data-si="grep">grep cherche dans le contenu des fichiers, pas dans leurs noms.</p>
+    <p class="td-retour" data-si="locate">locate cherche dans une liste de noms préparée à l'avance. On veut la commande qui parcourt l'arborescence.</p>
+    <p class="td-retour" data-si="Find|FIND|Find -name|FIND -name|FIND -NAME|Find . -name|FIND . -name|FIND . -NAME|Find [dossier] -name [nom]|FIND [dossier] -name [nom]|Find . -name &quot;*.py&quot;|FIND . -name &quot;*.py&quot;|FIND . -NAME &quot;*.PY&quot;|Find . -name fichier.txt|FIND . -name fichier.txt|FIND . -NAME FICHIER.TXT|Find . -name &quot;fichier.txt&quot;|FIND . -name &quot;fichier.txt&quot;|FIND . -NAME &quot;FICHIER.TXT&quot;|Find -name &quot;*.py&quot;|FIND -name &quot;*.py&quot;|FIND -NAME &quot;*.PY&quot;">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Le mot anglais pour « trouver ».</p>
-    <div class="td-correction"><p><code>find [dir] -name [n]</code> : chercher des fichiers par leur nom dans une arborescence. Exemple : <code>find . -name &quot;*.py&quot;</code>.</p></div>
+    <div class="td-correction"><p><code>find</code> <b>cherche des fichiers par leur nom</b> dans une arborescence. Exemple : <code>find&#xa0;.&#xa0;-name&#xa0;"*.py"</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q14" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="man">
+  <section class="td-q" data-type="courte" id="q14" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="man|man [commande]|man grep|man ls|man man">
     <p class="td-consigne">Quelle commande sert à afficher le manuel d'utilisation d'une commande ?</p>
-    <p class="td-retour" data-si="help">help donne une aide courte sur les commandes intégrées au shell ; le manuel complet, c'est une autre commande.</p>
+    <p class="td-retour" data-si="help">help ls répond qu'il n'y a pas d'aide pour ls : ce n'est pas le manuel.</p>
+    <p class="td-retour" data-si="Man|MAN|Man [commande]|MAN [commande]|Man grep|MAN grep|MAN GREP|Man ls|MAN ls|MAN LS|Man man|MAN man|MAN MAN">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>manual</i>, en trois lettres.</p>
-    <div class="td-correction"><p><code>man [cmd]</code> : afficher le manuel d'utilisation d'une commande. Exemple : <code>man grep</code>.</p></div>
+    <div class="td-correction"><p><code>man</code> <b>affiche le manuel</b> d'une commande (on en sort avec la touche <b>q</b>). Exemple : <code>man&#xa0;grep</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q15" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="help">
+  <section class="td-q" data-type="courte" id="q15" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="help|help cd|help [commande]">
     <p class="td-consigne">Quelle commande sert à obtenir une aide rapide sur une commande intégrée au shell ?</p>
     <p class="td-retour" data-si="man">man ouvre le manuel complet. Pour une aide rapide sur cd, c'est une autre commande.</p>
+    <p class="td-retour" data-si="Help|HELP|Help cd|HELP cd|HELP CD|Help [commande]|HELP [commande]">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Le mot anglais pour « aide ».</p>
-    <div class="td-correction"><p><code>help</code> : obtenir une aide rapide sur une commande intégrée au shell. Exemple : <code>help cd</code>.</p></div>
+    <div class="td-correction"><p><code>help</code> donne une <b>aide rapide</b> sur une commande intégrée au shell. Exemple : <code>help&#xa0;cd</code>.</p></div>
   </section>
 
-  <h2 class="td-partie">4. Gérer les droits et les utilisateurs</h2>
-  <p><b>U</b> (<i>User</i>) : le propriétaire ; <b>G</b> (<i>Group</i>) : les membres du groupe du fichier ; <b>O</b> (<i>Others</i>) : tous les autres. <b>Mode octal</b> : on additionne r = 4, w = 2, x = 1 (7 = <code>rwx</code>, 5 = <code>r-x</code>). <b>Mode relatif</b> : <code>+</code> ou <code>-</code> ajoute ou retire un droit (<code>g+x</code> rend le fichier exécutable pour le groupe). <code>sudo [cmd]</code> lance une commande en tant que super-utilisateur (<code>sudo apt update</code>).</p>
-  <section class="td-q" data-type="libre" id="t4-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">Complète la colonne « Action » : ce que fait chaque commande.</p>
-    <div class="td-table"><table data-pleine-largeur data-case-hauteur="1">
-    <thead><tr><th>Commande</th><th data-case-largeur="88">Action à compléter</th><th>Exemple</th></tr></thead>
+  <h2 class="td-partie">4. Gérer les droits et les utilisateur·rices</h2>
+  <p><b>U</b> (<i>User</i>) : le ou la propriétaire ; <b>G</b> (<i>Group</i>) : le groupe ; <b>O</b> (<i>Others</i>) : les autres. <b>Mode octal</b> : on additionne r (lire) = 4, w (écrire) = 2, x (exécuter) = 1 (7 = <code>rwx</code>, 5 = <code>r-x</code>). <b>Mode relatif</b> : <code>+</code> ajoute, <code>-</code> retire (<code>g+x</code> : exécution pour le groupe).</p>
+  <p data-support="ecran"><code>sudo&#xa0;[commande]</code> exécute une commande en administrateur·rice (<code>sudo&#xa0;apt&#xa0;update</code>).</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="1.7">
+    <thead><tr><th data-case-largeur="9">N°</th><th>Commande</th><th data-case-largeur="74">Action à compléter</th><th>Exemple</th></tr></thead>
     <tbody>
-      <tr><td><code>chmod [mode]</code></td><td></td><td><code>chmod 755 script.sh</code></td></tr>
-      <tr><td><code>chown [user]</code></td><td></td><td><code>chown prof devoirs.py</code></td></tr>
-      <tr><td><code>sudo [cmd]</code></td><td>Lancer une commande en tant que super-utilisateur</td><td><code>sudo apt update</code></td></tr>
-      <tr><td><code>passwd</code></td><td></td><td><code>passwd</code></td></tr>
+      <tr><th scope="row">16</th><td><code>chmod&#xa0;[droits]&#xa0;[fichier]</code></td><td></td><td><code>chmod&#xa0;755&#xa0;script.sh</code></td></tr>
+      <tr><th scope="row">17</th><td><code>chown&#xa0;[nom]&#xa0;[fichier]</code></td><td></td><td><code>sudo&#xa0;chown&#xa0;prof&#xa0;a.py</code></td></tr>
+      <tr><th scope="row">–</th><td><code>sudo&#xa0;[commande]</code></td><td>Exécuter une commande en administrateur·rice</td><td><code>sudo&#xa0;apt&#xa0;update</code></td></tr>
+      <tr><th scope="row">18</th><td><code>passwd</code></td><td></td><td><code>passwd</code></td></tr>
     </tbody>
   </table></div>
-    <div class="td-correction"><p><code>chmod [mode]</code> : modifier les permissions d'accès d'un fichier. Exemple : <code>chmod 755 script.sh</code>.</p><p><code>chown [user]</code> : changer le propriétaire d'un fichier. Exemple : <code>chown prof devoirs.py</code>.</p><p><code>passwd</code> : modifier le mot de passe de l'utilisateur. Exemple : <code>passwd</code>.</p></div>
-  </section>
 
-  <section class="td-q" data-type="courte" id="q16" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="chmod">
+  <section class="td-q" data-type="courte" id="q16" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="chmod|chmod [droits] [fichier]|chmod 755 script.sh|sudo chmod|chmod 777|chmod +x|chmod u+x|chmod 777 script.sh|chmod +x script.sh">
     <p class="td-consigne">Quelle commande sert à modifier les permissions d'accès d'un fichier ?</p>
-    <p class="td-retour" data-si="chown">chown change le propriétaire, pas les droits.</p>
+    <p class="td-retour" data-si="chown">Après chown, les droits r, w et x sont les mêmes qu'avant.</p>
+    <p class="td-retour" data-si="Chmod|CHMOD|Chmod [droits] [fichier]|CHMOD [droits] [fichier]|Chmod 755 script.sh|CHMOD 755 script.sh|CHMOD 755 SCRIPT.SH|Sudo chmod|SUDO chmod|SUDO CHMOD|sudo Chmod|Chmod 777|CHMOD 777|Chmod +x|CHMOD +x|CHMOD +X|Chmod u+x|CHMOD u+x|CHMOD U+X|Chmod 777 script.sh|CHMOD 777 script.sh|CHMOD 777 SCRIPT.SH|Chmod +x script.sh|CHMOD +x script.sh|CHMOD +X SCRIPT.SH">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>change mode</i>.</p>
-    <div class="td-correction"><p><code>chmod [mode]</code> : modifier les permissions d'accès d'un fichier. Exemple : <code>chmod 755 script.sh</code>.</p></div>
+    <div class="td-correction"><p><code>chmod</code> (<i>CHange MODe</i>) <b>modifie les permissions d'accès</b> d'un fichier. Exemple : <code>chmod&#xa0;755&#xa0;script.sh</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q17" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="chown">
+  <section class="td-q" data-type="courte" id="q17" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="chown|sudo chown|chown [nom] [fichier]|sudo chown prof a.py|sudo chown [nom] [fichier]|chown prof a.py|chown prof devoirs.py|sudo chown prof devoirs.py">
     <p class="td-consigne">Quelle commande sert à changer le propriétaire d'un fichier ?</p>
     <p class="td-retour" data-si="chmod">chmod change les droits (r, w, x), pas le propriétaire.</p>
+    <p class="td-retour" data-si="Chown|CHOWN|Sudo chown|SUDO chown|SUDO CHOWN|sudo Chown|Chown [nom] [fichier]|CHOWN [nom] [fichier]|Sudo chown prof a.py|SUDO chown prof a.py|SUDO CHOWN PROF A.PY|sudo Chown prof a.py|Sudo chown [nom] [fichier]|SUDO chown [nom] [fichier]|sudo Chown [nom] [fichier]|Chown prof a.py|CHOWN prof a.py|CHOWN PROF A.PY|Chown prof devoirs.py|CHOWN prof devoirs.py|CHOWN PROF DEVOIRS.PY|Sudo chown prof devoirs.py|SUDO chown prof devoirs.py|SUDO CHOWN PROF DEVOIRS.PY|sudo Chown prof devoirs.py">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>change owner</i>.</p>
-    <div class="td-correction"><p><code>chown [user]</code> : changer le propriétaire d'un fichier. Exemple : <code>chown prof devoirs.py</code>.</p></div>
+    <div class="td-correction"><p><code>chown</code> (<i>CHange OWNer</i>) <b>change le propriétaire</b> d'un fichier. Il faut les droits de <code>root</code>, l'administrateur·rice : d'où <code>sudo</code>. Exemple : <code>sudo&#xa0;chown&#xa0;prof&#xa0;a.py</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q18" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="passwd">
-    <p class="td-consigne">Quelle commande sert à modifier le mot de passe de l'utilisateur ?</p>
-    <p class="td-retour" data-si="password">Presque : la commande est plus courte, sans « o » ni « r ».</p>
+  <section class="td-q" data-type="courte" id="q18" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="passwd|passwd [nom]|passwd nsi|sudo passwd nsi|sudo passwd [nom]">
+    <p class="td-consigne">Quelle commande sert à modifier le mot de passe de l'utilisateur·rice ?</p>
+    <p class="td-retour" data-si="password">Presque : sous Linux, ce mot est abrégé.</p>
+    <p class="td-retour" data-si="sudo passwd">Avec sudo et sans nom, c'est le mot de passe de root qui change, pas le tien.</p>
+    <p class="td-retour" data-si="Passwd|PASSWD|Sudo passwd|SUDO passwd|SUDO PASSWD|sudo Passwd|Passwd [nom]|PASSWD [nom]|Passwd nsi|PASSWD nsi|PASSWD NSI|Sudo passwd nsi|SUDO passwd nsi|SUDO PASSWD NSI|sudo Passwd nsi|Sudo passwd [nom]">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>password</i>, en abrégé : six lettres.</p>
-    <div class="td-correction"><p><code>passwd</code> : modifier le mot de passe de l'utilisateur. Exemple : <code>passwd</code>.</p></div>
+    <div class="td-correction"><p><code>passwd</code> <b>modifie le mot de passe</b> de l'utilisateur·rice. Exemple : <code>passwd</code>.</p></div>
   </section>
 
   <h2 class="td-partie">5. Gérer les processus et le système</h2>
-  <p>Un processus est un programme en cours d'exécution, identifié par son PID. <code>kill [PID]</code> demande au processus de s'arrêter ; s'il est bloqué, <code>kill -9 [PID]</code> (le signal SIGKILL) le fait arrêter tout de suite par le noyau, sans lui laisser le temps de sauvegarder.</p>
-  <section class="td-q" data-type="libre" id="t5-papier" data-support="papier" data-lignes="0">
-    <p class="td-consigne">Complète la colonne « Action » : ce que fait chaque commande.</p>
-    <div class="td-table"><table data-pleine-largeur data-case-hauteur="1">
-    <thead><tr><th>Commande</th><th data-case-largeur="88">Action à compléter</th><th>Exemple</th></tr></thead>
+  <p>Un processus est un programme en cours d'exécution ; son numéro est le PID. On lui envoie un <b>signal</b> : le 15 (SIGTERM) lui demande de s'arrêter ; le 9 (SIGKILL) l'arrête tout de suite, sans sauvegarde. Il s'écrit avant le PID : <code>-9</code>.</p>
+  <!-- papier : le tableau des commandes, numéroté à la main (mêmes numéros qu'à l'écran) -->
+  <div class="td-table" data-support="papier"><table data-pleine-largeur data-case-hauteur="1">
+    <thead><tr><th data-case-largeur="9">N°</th><th>Commande</th><th data-case-largeur="104">Action à compléter</th><th>Exemple</th></tr></thead>
     <tbody>
-      <tr><td><code>ps</code></td><td></td><td><code>ps -ef</code></td></tr>
-      <tr><td><code>top</code></td><td></td><td><code>top</code></td></tr>
-      <tr><td><code>kill [PID]</code></td><td></td><td><code>kill 1234</code></td></tr>
-      <tr><td><code>df -h</code></td><td></td><td><code>df -h</code></td></tr>
-      <tr><td><code>ip addr</code></td><td></td><td><code>ip addr</code></td></tr>
-      <tr><td><code>ping [host]</code></td><td></td><td><code>ping google.com</code></td></tr>
+      <tr><th scope="row">19</th><td><code>ps</code></td><td></td><td><code>ps&#xa0;-ef</code></td></tr>
+      <tr><th scope="row">20</th><td><code>top</code></td><td></td><td><code>top</code></td></tr>
+      <tr><th scope="row">21</th><td><code>kill&#xa0;[PID]</code></td><td></td><td><code>kill&#xa0;1234</code></td></tr>
+      <tr><th scope="row">22</th><td><code>df&#xa0;-h</code></td><td></td><td><code>df&#xa0;-h</code></td></tr>
+      <tr><th scope="row">23</th><td><code>ip&#xa0;addr</code></td><td></td><td><code>ip&#xa0;addr</code></td></tr>
+      <tr><th scope="row">24</th><td><code>ping&#xa0;[machine]</code></td><td></td><td><code>ping&#xa0;google.com</code></td></tr>
     </tbody>
   </table></div>
-    <div class="td-correction"><p><code>ps</code> : lister les processus en cours d'exécution. Exemple : <code>ps -ef</code>.</p><p><code>top</code> : afficher les processus en temps réel (comme un gestionnaire de tâches). Exemple : <code>top</code>.</p><p><code>kill [PID]</code> : envoyer un signal pour arrêter un processus. Exemple : <code>kill 1234</code>.</p><p><code>df -h</code> : afficher l'espace disque disponible, dans un format lisible. Exemple : <code>df -h</code>.</p><p><code>ip addr</code> : afficher les adresses IP et les interfaces réseau. Exemple : <code>ip addr</code>.</p><p><code>ping [host]</code> : tester la connexion réseau vers une machine. Exemple : <code>ping google.com</code>.</p></div>
-  </section>
 
-  <section class="td-q" data-type="courte" id="q19" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="ps|ps -ef|ps aux">
+  <section class="td-q" data-type="courte" id="q19" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="ps|ps -ef|ps -e|ps aux|ps -aux|ps -A|ps ax|ps -e -f|ps -eF|ps -eaf">
     <p class="td-consigne">Quelle commande sert à lister les processus en cours d'exécution ?</p>
     <p class="td-retour" data-si="ls">ls liste des fichiers, pas des processus.</p>
+    <p class="td-retour" data-si="top|htop">Cette commande affiche bien des processus, mais elle reste ouverte et son affichage change sans arrêt. On veut une simple liste.</p>
+    <p class="td-retour" data-si="Ps|PS|Ps -ef|PS -ef|PS -EF|Ps -e|PS -e|PS -E|Ps aux|PS aux|PS AUX|Ps -aux|PS -aux|PS -AUX|Ps -A|PS -A|Ps ax|PS ax|PS AX|Ps -e -f|PS -e -f|PS -E -F|Ps -eF|PS -eF|Ps -eaf|PS -eaf|PS -EAF">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><i>process status</i>, en deux lettres.</p>
-    <div class="td-correction"><p><code>ps</code> : lister les processus en cours d'exécution. Exemple : <code>ps -ef</code>.</p></div>
+    <div class="td-correction"><p><code>ps</code> (<i>Process Status</i>) <b>liste les processus</b> en cours d'exécution : seule, ceux du terminal ; avec <code>-ef</code>, tous. Exemple : <code>ps&#xa0;-ef</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q20" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="top|htop">
+  <section class="td-q" data-type="courte" id="q20" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="top|htop|btop|top -d 1">
     <p class="td-consigne">Quelle commande sert à afficher les processus en temps réel (comme un gestionnaire de tâches) ?</p>
-    <p class="td-retour" data-si="ps">ps donne une photo, à un instant : pour suivre en temps réel, c'est une autre commande.</p>
+    <p class="td-retour" data-si="ps|ps -ef|ps aux">ps donne une photo, à un instant : pour suivre en temps réel, c'est une autre commande.</p>
+    <p class="td-retour" data-si="Top|TOP|Htop|HTOP|Btop|BTOP|Top -d 1|TOP -d 1|TOP -D 1">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Elle montre en haut les processus qui consomment le plus.</p>
-    <div class="td-correction"><p><code>top</code> : afficher les processus en temps réel (comme un gestionnaire de tâches). Exemple : <code>top</code>.</p></div>
+    <div class="td-correction"><p><code>top</code> <b>affiche les processus en temps réel</b> (comme un gestionnaire de tâches). Exemple : <code>top</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q21" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="kill">
+  <section class="td-q" data-type="courte" id="q21" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="kill|kill -9|kill -15|kill [PID]|kill -9 [PID]|kill 1234|sudo kill|sudo kill -9|kill PID|kill -9 PID|kill -9 1234|kill -SIGTERM|kill -TERM|kill -KILL|kill -SIGKILL">
     <p class="td-consigne">Quelle commande sert à envoyer un signal pour arrêter un processus ?</p>
     <p class="td-retour" data-si="rm">rm supprime un fichier ; un processus s'arrête avec un signal.</p>
+    <p class="td-retour" data-si="pkill|killall">Cette commande existe aussi : elle choisit les processus par leur nom. On cherche celle qui reçoit un PID.</p>
+    <p class="td-retour" data-si="Kill|KILL|Kill -9|KILL -9|Kill -15|KILL -15|Kill [PID]|KILL [PID]|Kill -9 [PID]|KILL -9 [PID]|Kill 1234|KILL 1234|Sudo kill|SUDO kill|SUDO KILL|sudo Kill|Sudo kill -9|SUDO kill -9|SUDO KILL -9|sudo Kill -9|Kill PID|KILL PID|Kill -9 PID|KILL -9 PID|Kill -9 1234|KILL -9 1234|Kill -SIGTERM|KILL -SIGTERM|Kill -TERM|KILL -TERM|Kill -KILL|KILL -KILL|Kill -SIGKILL|KILL -SIGKILL">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Le mot anglais pour « tuer ».</p>
-    <div class="td-correction"><p><code>kill [PID]</code> : envoyer un signal pour arrêter un processus. Exemple : <code>kill 1234</code>.</p></div>
+    <div class="td-correction"><p><code>kill</code> <b>envoie un signal pour arrêter un processus</b>, désigné par son PID. Avec <code>-9</code>, l'arrêt est forcé. Exemple : <code>kill&#xa0;1234</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q22" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="df -h|df">
+  <section class="td-q" data-type="courte" id="q22" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="df -h|df|df -H|df -h /|df -Th|df -hT">
     <p class="td-consigne">Quelle commande sert à afficher l'espace disque disponible, dans un format lisible ?</p>
-    <p class="td-retour" data-si="du">du mesure la place prise par des fichiers ; l'espace libre des disques, c'est df.</p>
-    <p class="td-aide"><i>disk free</i> ; l'option <code>-h</code> : <i>human-readable</i>.</p>
-    <div class="td-correction"><p><code>df -h</code> : afficher l'espace disque disponible, dans un format lisible. Exemple : <code>df -h</code>.</p></div>
+    <p class="td-retour" data-si="du|du -h">du mesure la place prise par des fichiers, pas l'espace libre du disque.</p>
+    <p class="td-retour" data-si="Df -h|DF -h|DF -H|Df|DF|Df -H|Df -h /|DF -h /|DF -H /|Df -Th|DF -Th|DF -TH|Df -hT|DF -hT|DF -HT">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide"><i>disk free</i>, en deux lettres. Une option rend les tailles lisibles : <i>human-readable</i>.</p>
+    <div class="td-correction"><p><code>df</code> (<i>Disk Free</i>) <b>affiche l'espace disque disponible</b> ; l'option <code>-h</code> donne un format lisible (Go, Mo). Exemple : <code>df&#xa0;-h</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q23" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="ip addr|ip a|ip address">
-    <p class="td-consigne">Quelle commande sert à afficher les adresses IP et les interfaces réseau ?</p>
-    <p class="td-retour" data-si="ping">ping teste une autre machine ; on veut les adresses de son propre ordinateur.</p>
-    <p class="td-aide">La commande <code>ip</code>, suivie de <code>addr</code>.</p>
-    <div class="td-correction"><p><code>ip addr</code> : afficher les adresses IP et les interfaces réseau. Exemple : <code>ip addr</code>.</p></div>
+  <section class="td-q" data-type="courte" id="q23" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="ip addr|ip a|ip address|ip addr show|ip a show|ip address show|ip add|ip ad|ip addr list|ip -4 addr|ip -br a|ip -c a">
+    <p class="td-consigne">Quelle commande, en deux mots, sert à afficher les adresses IP et les interfaces réseau ?</p>
+    <p class="td-retour" data-si="ping">ping n'affiche pas les interfaces réseau de ton ordinateur.</p>
+    <p class="td-retour" data-si="ifconfig">ifconfig fait ce travail, mais c'est une ancienne commande, souvent absente aujourd'hui. Celle qui la remplace s'écrit en deux mots.</p>
+    <p class="td-retour" data-si="ip">ip seul affiche seulement son mode d'emploi : il manque un deuxième mot.</p>
+    <p class="td-retour" data-si="ipconfig">ipconfig est une commande de Windows. Celle de Linux s'écrit en deux mots.</p>
+    <p class="td-retour" data-si="Ip addr|IP addr|IP ADDR|Ip a|IP a|IP A|Ip address|IP address|IP ADDRESS|Ip addr show|IP addr show|IP ADDR SHOW|Ip a show|IP a show|IP A SHOW|Ip address show|IP address show|IP ADDRESS SHOW|Ip add|IP add|IP ADD|Ip ad|IP ad|IP AD|Ip addr list|IP addr list|IP ADDR LIST|Ip -4 addr|IP -4 addr|IP -4 ADDR|Ip -br a|IP -br a|IP -BR A|Ip -c a|IP -c a|IP -C A|Ip|IP|ip Addr|ip ADDR|ip Address|IP Addr|Ip Addr|ip A|Ip A|ip Addr show">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide">Deux mots : les deux lettres qui nomment ces adresses, puis le début du mot anglais <i>address</i>.</p>
+    <div class="td-correction"><p><code>ip addr</code> <b>affiche les adresses IP et les interfaces réseau</b> de l'ordinateur. Exemple : <code>ip&#xa0;addr</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q24" data-support="ecran" data-comparer="exact" data-etiquette="$" data-reponse="ping">
+  <section class="td-q" data-type="courte" id="q24" data-support="ecran" data-comparer="commande" data-etiquette="$" data-reponse="ping|ping [machine]|ping google.com|ping [adresse]|ping 8.8.8.8|ping -c 4 google.com">
     <p class="td-consigne">Quelle commande sert à tester la connexion réseau vers une machine ?</p>
-    <p class="td-retour" data-si="ip addr">ip addr affiche tes propres adresses ; elle ne teste pas une autre machine.</p>
-    <p class="td-aide">Comme une balle de ping-pong : un aller, un retour.</p>
-    <div class="td-correction"><p><code>ping [host]</code> : tester la connexion réseau vers une machine. Exemple : <code>ping google.com</code>.</p></div>
+    <p class="td-retour" data-si="ip addr|ip a">ip addr affiche tes propres adresses ; elle ne teste pas une autre machine.</p>
+    <p class="td-retour" data-si="Ping|PING|Ping [machine]|PING [machine]|Ping google.com|PING google.com|PING GOOGLE.COM|Ping [adresse]|PING [adresse]|Ping 8.8.8.8|PING 8.8.8.8|Ping -c 4 google.com|PING -c 4 google.com|PING -C 4 GOOGLE.COM">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide">Quatre lettres : son nom imite le bruit d'un sonar, qui envoie un son et écoute l'écho.</p>
+    <div class="td-correction"><p><code>ping</code> <b>teste la connexion réseau</b> vers une machine : elle envoie un message et attend la réponse. Exemple : <code>ping&#xa0;google.com</code>.</p></div>
   </section>
 
   <h2 class="td-partie">6. Chemins absolus et chemins relatifs</h2>
@@ -314,42 +338,45 @@
   <section class="td-q" data-type="qcu" id="q25" data-support="ecran">
     <p class="td-consigne">D'où part toujours un chemin absolu ?</p>
     <ul class="td-options">
-      <li data-juste>Du sommet de l'arborescence : la racine <code>/</code>.</li>
-      <li data-retour="C'est le chemin relatif qui part du répertoire courant.">Du répertoire courant, là où l'on se trouve.</li>
-      <li data-retour="~ est un raccourci du répertoire personnel ; un chemin absolu commence par /.">Du répertoire personnel de l'utilisateur, noté <code>~</code>.</li>
-      <li data-retour="Le parent (..) sert dans les chemins relatifs.">Du répertoire parent, noté <code>..</code>.</li>
+      <li data-juste>Du répertoire racine (<code>/</code>), en haut de l'arborescence.</li>
+      <li data-retour="Alors le chemin changerait quand on se déplace. Un chemin absolu, lui, ne change pas.">Du répertoire courant, là où l'on se trouve.</li>
+      <li data-retour="Le tilde ~ est un raccourci : il est remplacé par un chemin absolu, qui part de plus haut.">Du répertoire personnel, noté <code>~</code>.</li>
+      <li data-retour="Le parent dépend de l'endroit où l'on est. Un chemin absolu n'en dépend pas.">Du répertoire parent (<code>..</code>) du répertoire courant.</li>
     </ul>
     <p class="td-aide">Un chemin absolu marche quel que soit l'endroit où l'on est.</p>
     <div class="td-correction"><p>Un chemin absolu part toujours de la racine, <code>/</code> : par exemple <code>/home/nsi/TP1</code>.</p></div>
-  </section>
-  <section class="td-q" data-type="libre" id="q25-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne">Complète la phrase : « Un chemin absolu part toujours … <code>/</code> »</p>
-    <div class="td-correction"><p>… de la racine, <code>/</code>.</p></div>
   </section>
 
   <section class="td-q" data-type="qcu" id="q26" data-support="ecran">
     <p class="td-consigne">D'où part un chemin relatif ?</p>
     <ul class="td-options">
-      <li data-retour="C'est le chemin absolu qui part de la racine.">De la racine <code>/</code>, comme un chemin absolu.</li>
-      <li data-juste>Du répertoire courant, où l'on se trouve.</li>
-      <li data-retour="Il peut partir de n'importe quel dossier : celui où l'on se trouve à ce moment.">Toujours du dossier <code>/home</code>, où que l'on soit.</li>
-      <li data-retour="Un chemin relatif part de là où l'on est, pas de l'endroit du fichier cherché.">Du dossier qui contient le fichier cherché.</li>
+      <li data-retour="Un chemin qui part de là ne change jamais. Un chemin relatif change selon l'endroit où l'on est.">Du répertoire racine (<code>/</code>), en haut de l'arborescence.</li>
+      <li data-juste>Du répertoire courant, là où l'on se trouve.</li>
+      <li data-retour="Un chemin relatif ne part pas toujours du même dossier.">Du dossier <code>/home</code>, où que l'on soit.</li>
+      <li data-retour="Le fichier cherché est à la fin du chemin, pas au début.">Du dossier qui contient le fichier cherché.</li>
     </ul>
     <p class="td-aide"><code>../Projets</code> n'a pas le même sens selon l'endroit où l'on tape la commande.</p>
-    <div class="td-correction"><p>Un chemin relatif part du répertoire courant (celui que donne <code>pwd</code>). Astuce : la touche Tabulation complète les noms tout seule.</p></div>
+    <div class="td-correction"><p>Un chemin relatif part du répertoire courant (celui que donne <code>pwd</code>). Astuce : la touche Tabulation complète les noms toute seule.</p></div>
   </section>
-  <section class="td-q" data-type="libre" id="q26-papier" data-support="papier" data-lignes="1">
-    <p class="td-consigne">Complète la phrase : « Un chemin relatif part … »</p>
-    <div class="td-correction"><p>… du répertoire courant, là où l'on se trouve (celui que donne <code>pwd</code>).</p></div>
+  <div class="td-cote-a-cote" data-support="papier"><div class="td-col">
+  <section class="td-q" data-type="libre" id="q25-papier" data-support="papier" data-lignes="2">
+    <p class="td-consigne">D'où part toujours un chemin absolu ?</p>
+    <div class="td-correction"><p>De la racine, <code>/</code>.</p></div>
   </section>
+  </div><div class="td-col">
+  <section class="td-q" data-type="libre" id="q26-papier" data-support="papier" data-lignes="2">
+    <p class="td-consigne">D'où part un chemin relatif ?</p>
+    <div class="td-correction"><p>Du répertoire courant, là où l'on se trouve (celui que donne <code>pwd</code>).</p></div>
+  </section>
+  </div></div>
 
   <p class="td-ecran-seul"><b>La suite :</b> <a href="commandes-terminale-2.html">feuille 2 sur 2, les exercices : pratique des commandes</a>.</p>
 
-  <!-- MÉMO : l'essentiel à retenir, en 3 lignes au plus -->
+  <!-- MÉMO : l'essentiel à retenir, en 3 lignes au plus (aucune réponse de la feuille) -->
   <section class="td-memo">
     <h2>Mémo</h2>
-    <p>Se repérer : <code>pwd</code>, <code>ls</code>, <code>cd</code>. Fichiers : <code>touch</code>, <code>mkdir</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>. Lire : <code>cat</code>, <code>grep</code>. Droits : <code>chmod</code>, <code>chown</code>. Processus : <code>ps</code>, <code>top</code>, <code>kill</code>.</p>
-    <p>En cas de doute : <code>man commande</code>.</p>
+    <p><code>.</code> : le répertoire courant ; <code>..</code> : le répertoire parent ; <code>*</code> : n'importe quelle suite de caractères.</p>
+    <p>Droits : r = 4, w = 2, x = 1, dans l'ordre propriétaire, groupe, autres.</p>
   </section>
 
   <!-- PIED DE PAGE : auteur, licence, mention de l'IA, code source (obligatoires) -->

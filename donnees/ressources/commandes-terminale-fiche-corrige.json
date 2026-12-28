@@ -2,9 +2,9 @@
   "$schema": "../schema/ressource.schema.json",
   "id": "commandes-terminale-fiche-corrige",
   "titre": "Commandes et système Linux (terminale), à compléter et corrigé",
-  "accroche": "Deux feuilles en ligne, auto-correctives, et un PDF de 4 pages A4 : un tableau de commandes à compléter, puis quatre exercices (chemins, processus, droits, commandes combinées). Corrigé fourni.",
-  "resume": "Fiche à compléter en deux feuilles (pages en ligne auto-correctives ; PDF de 4 pages A4) : commandes de navigation, de manipulation de fichiers, de lecture et de recherche, droits (chmod, chown, sudo), processus (ps, top, kill), chemins absolus et relatifs, puis quatre exercices. Le corrigé est un document à part.",
-  "presentation": "Version de **terminale** de la fiche de commandes Linux, plus complète que celle de première : joker `*`, `find`, `history`, droits avec `chmod` en octal et en relatif, `chown`, `sudo`, processus avec `ps`, `top`, `kill` et `kill -9`, `df -h`, `ip addr`, `ping`. Les élèves complètent le tableau de chaque commande, puis font quatre exercices : chemins relatifs et absolus, lecture d'un `top` (PID, PPID, CPU, mémoire), droits d'un fichier, commandes combinées (`*`, `|`, `grep`).\n**En ligne** : deux pages auto-correctives, corrigées dans le navigateur, sans compte : feuille 1, la fiche à compléter (45 minutes, 26 questions), feuille 2, les quatre exercices (45 minutes). Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. Le PDF (4 pages A4) réunit les deux feuilles vierges, sans réponse, à imprimer. Le **corrigé** est en plus une page et un PDF de 3 pages. Il faut seulement un navigateur.",
+  "accroche": "Deux feuilles en ligne auto-correctives et un PDF de 4 pages : les commandes de base (action à écrire sur papier, nom à retrouver en ligne), puis quatre exercices. Corrigé fourni.",
+  "resume": "Fiche à compléter en deux feuilles (pages en ligne auto-correctives ; PDF de 4 pages A4) : commandes de navigation, de manipulation de fichiers, de lecture et de recherche, droits (chmod, chown, sudo), processus (ps, top, kill), chemins absolus et relatifs, puis quatre exercices ; 42 questions, numérotées de même à l'écran, sur papier et au corrigé. Le corrigé est un document à part.",
+  "presentation": "Version de **terminale** de la fiche de commandes Linux, plus complète que celle de première : en plus, `find`, `history`, droits avec `chmod` en octal et en relatif, processus avec `ps`, `top`, `kill` et `kill -9`, `df -h`, `ip addr`, `ping`, commandes combinées avec `|`. Sur papier, les élèves complètent l'action de chaque commande (trois lignes sont déjà remplies : `touch`, `grep`, `sudo`) ; en ligne, à l'inverse, ils écrivent la commande qui fait l'action. Puis viennent quatre exercices : chemins relatifs et absolus, lecture d'un `top` (PID, PPID, CPU, mémoire), droits d'un fichier, commandes combinées (`*`, `|`, `grep`).\n**En ligne** : deux pages auto-correctives, corrigées dans le navigateur, sans compte : feuille 1, la fiche à compléter (45 minutes, 26 questions), feuille 2, les quatre exercices (45 minutes, 16 questions). **Une seule numérotation**, de 1 à 42, à l'écran, sur la feuille imprimée et dans le corrigé : 1 à 26, la fiche ; 27 à 42, les exercices. Linux distingue les majuscules des minuscules : la correction aussi, et la page le rappelle. Un coup de pouce est proposé après un premier essai faux, et « Voir la correction » après deux essais. Rien n'est envoyé : les réponses restent un jour sur l'appareil, puis sont effacées. Le PDF (4 pages A4) réunit les deux feuilles vierges, sans réponse, à imprimer. Le **corrigé** est en plus une page et un PDF de 3 pages. Il faut seulement un navigateur. La version de première demande l'inverse à l'écran : ce que fait une commande donnée.",
   "objectif": "Utiliser les commandes d'un terminal Linux pour naviguer, gérer fichiers, droits et processus.",
   "enseignements": [
     "nsi"
@@ -30,7 +30,7 @@
   "td_en_ligne": {
     "responsive": true,
     "auto_corrective": true,
-    "remarque": "Deux pages en ligne (fiche à compléter, exercices), sans défilement horizontal à 320 px (relevé le 14/12). Formulaire, coups de pouce après un essai faux et correction après deux essais, dans le navigateur, sans compte ni envoi de données. Le corrigé est aussi déposé, en page et en PDF."
+    "remarque": "Deux pages en ligne (fiche à compléter, exercices), sans défilement horizontal à 320 px (relevé le 28/12). Formulaire, coups de pouce après un essai faux et correction après deux essais, dans le navigateur, sans compte ni envoi de données. Le corrigé est aussi déposé, en page et en PDF."
   },
   "origine": "ma-creation",
   "auteurs": [
@@ -114,6 +114,10 @@
     {
       "date": "2026-12-28",
       "texte": "T498 (fiche : T499) : mention « conçu avec l'aide de l'IA » au pied de chaque page, et l'adresse du code source au pied de la dernière page du PDF du corrigé. Crédits ajoutés à la fiche."
+    },
+    {
+      "date": "2026-12-28",
+      "texte": "T502, T505 (fiche : T508) : une seule numérotation, de 1 à 42 ; tableaux papier numérotés ; réponses retirées du cours et des mémos ; retours vérifiés par exécution ; exemples de la page et écritures équivalentes acceptés. Fiche comparée à la page (320 px), au PDF (4 pages) et au corrigé (3 pages)."
     }
   ],
   "documents": [
@@ -147,7 +151,7 @@
     },
     {
       "role": "corrige",
-      "titre": "Le corrigé (page)",
+      "titre": "Le corrigé (page) : la fiche (questions 1 à 26), puis les exercices (27 à 42)",
       "fichier": "nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.html",
       "visible": {
         "exterieur": true,
@@ -156,7 +160,7 @@
     },
     {
       "role": "corrige",
-      "titre": "Le corrigé en PDF (3 pages)",
+      "titre": "Le corrigé en PDF (3 pages) : la fiche (1 à 26), puis les exercices (27 à 42)",
       "fichier": "nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.pdf",
       "visible": {
         "exterieur": true,

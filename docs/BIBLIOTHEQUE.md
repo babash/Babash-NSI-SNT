@@ -336,7 +336,10 @@ l'enseignant sur le bandeau des feuilles. Le même jour, « Les variables », re
 onglet « TD : Les variables » (39 pages en tout), et son PDF, refait, le même titre enregistré ; puis
 « Commandes Linux » (première), reprise à son tour : « TD : Commandes Linux » pour la page et son PDF,
 « TD : Commandes Linux, corrigé » pour son corrigé (41 pages en tout) ; sa fiche garde son titre,
-« Les commandes Linux (NSI première) ». Les
+« Les commandes Linux (NSI première) ». Sa jumelle de terminale suit le même jour : « TD : Commandes
+Linux » et « TD : Commandes Linux (feuille 2) » pour ses deux feuilles, « TD : Commandes Linux, corrigé »
+pour son corrigé (44 pages en tout), et les mêmes titres dans ses deux PDF ; sa fiche garde son titre,
+« Commandes et système Linux (terminale), à compléter et corrigé ». Les
 autres pages de TD gardent pour le moment leur ancien titre d'onglet.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
