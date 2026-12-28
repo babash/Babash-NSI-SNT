@@ -36,7 +36,8 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 ## Nouveautés du 28/12 (T510) : les commandes Linux, `data-comparer="commande"`
 
 - **Compte** : la casse, l'ordre des mots, les guillemets : `"password"` et `password` sont deux écritures, à mettre toutes les deux dans `data-reponse`. Un mot va jusqu'à l'espace suivante : `grep "password"L.txt` est refusé.
-- **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre des options d'une lettre, les espaces autour de `<`, `>`, `;` et `&&`.
+- **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre et la place des options d'une lettre (`ls TP1 -l` vaut `ls -l TP1`), les espaces autour de `<`, `>`, `;` et `&&`.
+- **`kill`** : une option écrite après le numéro est refusée (`kill 450 -KILL`), comme par bash.
 - **Le `/` final** : `cd Projets/` vaut `cd Projets`, `cat L.txt/` est refusé. Tu n'as rien à écrire : le moteur refuse le `/` après une commande, un nom à extension (`L.txt`, `*.html`), les droits de `chmod`, le nom de `chown`, la source de `cp` et le nom de `rm` sans `-r`, et tous les mots d'une commande qui ne prend pas de dossier (`cat`, `grep`, `kill`, `man`…).
 - **Deux cas à déclarer** :
   - un **fichier sans extension** : `data-fichiers="Makefile|LISEZMOI"`, sur la question ou `<main>`. Sans cela, `mv Makefile/ ../TP1` est accepté ;
@@ -698,7 +699,7 @@ La feuille 2 d'un TD ne recommence plus à « Question 1 ». Sur `<main>` :
 | `data-premiere-question="13"` | la première question de la feuille porte le numéro 13 (à l'écran et sur papier) |
 | `data-premiere-question-papier="11"` | seulement si le premier numéro **sur papier** est différent (des questions d'un seul support sur les feuilles d'avant) |
 
-**Ne les écrivez pas à la main** : `charte/numeroter-feuilles.py` les calcule et les pose, dans la **passe finale** d'un lot (après le dernier ajout ou retrait de question) :
+**Ne les écrivez pas à la main** : `charte/numeroter-feuilles.py` les calcule et les pose, dans la **passe finale** d'un lot (après le dernier ajout ou retrait de question). Les lignes numérotées à la main d'un tableau papier (`<div class="td-table" data-support="papier">`, `<th scope="row">12</th>`) comptent ; si elles ne se suivent pas, il le dit et n'écrit rien :
 
 ```
 python3 -I charte/numeroter-feuilles.py nsi-premiere/fichiers/…/mission-fonctions     # un TD (son dossier)

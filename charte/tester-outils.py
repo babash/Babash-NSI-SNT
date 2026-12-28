@@ -80,6 +80,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -830,6 +831,36 @@ def essayer_t489(noter, base, pdf):
                 os.remove(x)
 
 
+def essayer_t514(noter):
+    """numeroter-feuilles.py : les lignes numérotées à la main d'un tableau papier comptent, et ne sont jamais récrites."""
+    q = lambda sup: f'<section class="td-q" data-type="libre"{sup}><p>C</p></section>\n'
+    ecran, papier = ' data-support="ecran"', ' data-support="papier"'
+    table = lambda *n: f'<div class="td-table"{papier}><table>' + ''.join(f'<tr><th scope="row">{x}</th><td></td></tr>' for x in n) + '</table></div>\n'
+    page = lambda attrs, corps: f'<script src="td-en-ligne.js"></script>\n<main class="td" data-td="t"{attrs}>\n{corps}</main>\n'
+    pq, pp = ' data-premiere-question="%d"', ' data-premiere-question-papier="%d"'
+    f1 = page(pq % 1 + pp % 4, table(1, '–', 2) + q(ecran) * 2 + table(3) + q(ecran) + q(''))
+    f2 = page(pq % 5, q('') * 2)
+    essais = [
+        ('numéros justes', f1, f2, 0, 0, None),
+        ('feuille 1 sans son premier numéro papier', f1.replace(pp % 4, ''), f2, 1, 0, (f1, f2)),
+        ('feuille 2 mal numérotée', f1, f2.replace('"5"', '"2"'), 1, 0, (f1, f2)),
+        ('un numéro du tableau faux', f1.replace('row">3<', 'row">4<'), f2, 1, 1, None),
+        ('un tableau après une question sur papier', f1, page(pq % 5, q('') + table(6)), 1, 1, None),
+        ('un tableau dans une question ne compte pas', f1, page(pq % 5, f'<section class="td-q" data-type="libre">{table(1, 2)}</section>\n'), 0, 0, None),
+    ]
+    for nom, a, b, rc_v, rc_e, ecrit in essais:
+        with tempfile.TemporaryDirectory() as d:
+            ch = [os.path.join(d, 'index.html'), os.path.join(d, 'feuille-2.html')]
+            for c, t in zip(ch, (a, b)):
+                open(c, 'w', encoding='utf-8').write(t)
+            lus = lambda: tuple(open(c, encoding='utf-8').read() for c in ch)
+            r1, o1 = lancer('charte/numeroter-feuilles.py', d, '--verifier')
+            intact = lus() == (a, b)
+            r2, o2 = lancer('charte/numeroter-feuilles.py', d)
+            noter(intact and r1 == rc_v and r2 == rc_e and lus() == (ecrit or (a, b)),
+                  f'numeroter-feuilles.py (T514) : {nom} (codes {r1} et {r2})')
+
+
 def main():
     serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencieux, directory=RACINE))
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -871,6 +902,7 @@ def main():
     essayer_pdf_publie(noter)
     essayer_t483(noter, base, pdf)
     essayer_t489(noter, base, pdf)
+    essayer_t514(noter)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):
