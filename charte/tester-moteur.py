@@ -38,6 +38,8 @@ arrêté). Sans Python (Pyodide) : les questions « code » ne sont pas jouées 
    T265 : data-largeur-papier="pleine" sur une courte ; un bloc d'automatismes à figure dans
    une colonne (papier) et la case sous la consigne d'un bloc de moins de 420 px (1000, 1100, 1440 px) ; à 320 px, les
    rangées de suite d'un code large sans bande ni filet.
+   T472 : data-verbe-papier (le verbe sur papier et à l'écran, le code gardé), des consignes courtes à deux textes dans un
+   tableau de deux colonnes, un span mal écrit refusé.
 T268 : plus de débord hors du cadre ; un code trop large prend toute la largeur du cadre (td-serre), puis est réduit
    jusqu'à 10 pt (td-ajuste), et seulement ensuite passe à la suite ; le symbole des bonus (SYMBOLE_BONUS) à côté du
    numéro, sans rangée plus haute, dans « Pour aller plus loin », la pastille d'écran et la légende posée par le moteur.
@@ -256,19 +258,22 @@ def essais_t261(p, base, pages):
     r = p.evaluate("""() => ['m9', 'm10'].map(i => document.getElementById(i).getBoundingClientRect().height)""")
     ok(r[0] < 0.93 * r[1], f'data-compact : le code de 4 lignes est plus court de {round(100 * (1 - r[0] / r[1]))} % ({r[0]:.0f} px contre {r[1]:.0f} px)')
     # 11f. (T268) une question bonus du tronc, dans un tableau : le symbole des bonus (le coffre) à côté du numéro, sur la même
-    # ligne ; la colonne des numéros : 17 mm, ou 10 mm dans une colonne étroite (14 mm si le tableau a une question bonus) ;
+    # ligne ; la colonne des numéros : 17 mm, ou 10 mm dans une colonne étroite (14 mm si le tableau a une question
+    # bonus), 12 mm dans un tableau de deux colonnes (14 mm de même) ;
     # aucune étoile ; rien dans un tableau de « Pour aller plus loin »
     r = p.evaluate("""() => { const mm = 25.4 / 96; return [...document.querySelectorAll('table.td-groupe')].map(t => ({
         bonus: [...t.querySelectorAll('th.td-groupe-n > svg.td-symbole-bonus')].map(s => s.getAttribute('data-symbole')),
         ligne: [...t.querySelectorAll('th.td-groupe-n > svg.td-symbole-bonus')].every(s => { const n = s.parentElement.querySelector('.td-q-num').getBoundingClientRect(), b = s.getBoundingClientRect();
           return Math.abs((n.top + n.bottom) / 2 - (b.top + b.bottom) / 2) < 3 && b.left >= n.right - 0.5 && b.right <= s.parentElement.getBoundingClientRect().right + 0.5; }),
         num: Math.round(t.querySelector('tbody th.td-groupe-n').getBoundingClientRect().width * mm * 10) / 10,
-        etroit: t.classList.contains('td-groupe-etroit'), loin: !!t.closest('.td-aller-plus-loin'),
+        etroit: t.classList.contains('td-groupe-etroit'), deux: t.classList.contains('td-groupe-2'), loin: !!t.closest('.td-aller-plus-loin'),
         etoiles: t.textContent.split(String.fromCharCode(0x2605)).length - 1 })); }""")
     avec = [t for t in r if t['bonus']]
     ok(len(avec) >= 2 and all(set(t['bonus']) == {'coffre'} and t['ligne'] for t in avec) and all(t['etoiles'] == 0 for t in r),
        f'le coffre à côté du numéro, sur la même ligne, dans la colonne ; aucune étoile dans un tableau ({avec})')
-    ok(all(abs(t['num'] - ((14 if t['bonus'] else 10) if t['etroit'] else 17)) < 0.6 for t in r), f'la colonne des numéros : 17 mm, 10 mm (étroite), 14 mm (étroite avec un bonus) ({[(t["num"], t["etroit"], bool(t["bonus"])) for t in r]})')
+    ok(all(abs(t['num'] - ((14 if t['bonus'] else 10) if t['etroit'] else (14 if t['bonus'] else 12) if t['deux'] else 17)) < 0.6 for t in r),
+       'la colonne des numéros : 17 mm, 10 mm (étroite), 12 mm (tableau de deux colonnes), 14 mm (étroite ou deux colonnes, avec un bonus) '
+       f'({[(t["num"], t["etroit"], t["deux"], bool(t["bonus"])) for t in r]})')
     loin = [t for t in r if t['loin']]
     ok(len(loin) == 1 and not loin[0]['bonus'] and loin[0]['etoiles'] == 0, f'« Pour aller plus loin » : un tableau sans symbole ni étoile ({loin})')
     r = p.evaluate("""() => ['leg1', 'leg2'].map(i => { const e = document.getElementById(i); return { s: e.querySelectorAll('svg.td-symbole-bonus').length,
@@ -294,8 +299,20 @@ def essais_t261(p, base, pages):
     ok(all(5.9 <= x <= 6.6 for x in r['avec']) and r['sans'] and all(x < 5.5 for x in r['sans']),
        f'code à trous imprimé : 6,2 mm pour les lignes à case, la hauteur d\'un code ordinaire pour les autres ({r["avec"]}, {r["sans"]})')
     ok(r['cases'] == [12, 40], f'data-trous-papier="reponse" : chaque case à la place de sa réponse modèle (12 et 40 mm attendus : {r["cases"]})')
-    ok(r['consigne'] == 'Complète la fonction dans les cases.', f'data-consigne-papier : la consigne papier imprimée (« {r["consigne"]} »)')
+    ok(r['consigne'] == 'Compléter la fonction dans les cases.', f'data-consigne-papier : la consigne papier imprimée (« {r["consigne"]} »)')
     ok(r['cote'], 'data-ecran="pile" : côte à côte sur papier')
+    # 11f ter. (T472) imprimé : data-verbe-papier ne change que le verbe, le code de la phrase garde sa police ; quatre
+    # consignes courtes qui portent leurs deux textes restent dans un tableau de deux colonnes (seul le texte imprimé compte)
+    VERBE = """() => { const t = s => document.querySelector(s).innerText.replace(/\\s+/g, ' ').trim();
+        const boite = document.querySelector('#v2').previousElementSibling;
+        return { textes: [t('#v0'), t('#v1 .td-consigne')], code: document.querySelectorAll('#v1 .td-consigne code').length,
+                 tableau: boite.matches('.td-groupe-boite') ? boite.querySelector('table').className : 'aucun',
+                 cases: [...boite.querySelectorAll('td.td-groupe-q')].map(c => c.innerText.replace(/\\s+/g, ' ').trim()) }; }"""
+    r = p.evaluate(VERBE)
+    ok(r['textes'] == ['Lire chaque ligne de notes = [12, 7].', 'Lire notes[1], puis expliquer la valeur de len(notes).'] and r['code'] == 2,
+       f'data-verbe-papier : le verbe à l\'infinitif sur papier, le code gardé ({r["textes"]})')
+    ok('td-groupe-2' in r['tableau'].split() and 'Donner la valeur de notes[1].' in r['cases'] and not any('Donne ' in c or 'Calcule ' in c for c in r['cases']),
+       f'quatre consignes courtes à deux textes : un tableau de deux colonnes, le texte papier seul ({r["tableau"]} ; {r["cases"]})')
     r = p.evaluate("""() => { const q = document.getElementById('t1'); q.setAttribute('data-trous-lignes', 'toutes');
         const v = [...q.querySelectorAll('pre.td-code .td-l')].map(l => Math.round(l.getBoundingClientRect().height * 25.4 / 96 * 10) / 10);
         q.removeAttribute('data-trous-lignes'); return v; }""")
@@ -380,6 +397,9 @@ def essais_t261(p, base, pages):
                  cases: [...t1.querySelectorAll('.td-trou')].map(i => Math.round(i.getBoundingClientRect().width)) }; }""")
     ok(r['pile'] and r['consigne'] == 'Recopie et complète la fonction.' and len(set(r['cases'])) == 1,
        f'à 1440 px : data-ecran="pile" l\'une sous l\'autre, la consigne d\'écran, les cases d\'une même largeur ({r})')
+    r = p.evaluate(VERBE)
+    ok(r['textes'] == ['Lis chaque ligne de notes = [12, 7].', 'Lis notes[1], puis explique la valeur de len(notes).'],
+       f'data-verbe-papier : à l\'écran, le verbe écrit dans la page ({r["textes"]})')
     p.set_viewport_size({'width': 320, 'height': 900}); p.wait_for_timeout(400)
     r = p.evaluate("""() => { const pre = document.getElementById('m17'), lh = parseFloat(getComputedStyle(pre).lineHeight);
         const l = [...pre.querySelectorAll('.td-l')].find(x => x.querySelector('.td-c') && x.querySelector('.td-c').getBoundingClientRect().height > lh * 1.5);
@@ -418,6 +438,15 @@ def essais_t261(p, base, pages):
     ok(not e, f'verifier-td.py : data-largeur-papier="pleine" sur une courte, accepté ({e})')
     e = erreurs('<pre class="td-code" data-largeur-papier="pleine">x = 1</pre>')
     ok(len(e) == 1, f'verifier-td.py : data-largeur-papier="pleine" sur un cadre de code, refusé ({e})')
+    # (T472) data-verbe-papier : un span autour du mot seul
+    e = erreurs('<p class="td-consigne"><span data-verbe-papier="Donner">Donne</span> <code>x</code>.</p>')
+    ok(not e, f'verifier-td.py : data-verbe-papier sur un span, accepté ({e})')
+    for mauvais in ('<p class="td-consigne" data-verbe-papier="Donner">Donne <code>x</code>.</p>', '<p><span data-verbe-papier="">Donne</span></p>',
+                    '<p><span data-verbe-papier="Donner">Donne <code>x</code></span></p>', '<h1><span data-verbe-papier="Trouver">Trouve</span></h1>',
+                    '<p class="td-consigne" data-consigne-papier="Donner x."><span data-verbe-papier="Donner">Donne</span> x.</p>',
+                    '<pre class="td-code"><span data-verbe-papier="Donner">Donne</span></pre>'):
+        e = erreurs(mauvais)
+        ok(len(e) == 1 and 'data-verbe-papier' in e[0], f'verifier-td.py : refusé : {mauvais}')
     six = ''.join(f'<p>bloc {k}</p>' for k in range(6))
     e = erreurs(f'<div class="td-cote-a-cote" data-equilibre><div class="td-col"><p>.</p></div><div class="td-col"><section class="td-q" data-type="libre" id="z1"><p class="td-consigne">C</p>{six}</section></div></div>')
     ok(any('6 blocs' in x for x in e), 'verifier-td.py : un 6e bloc entre la consigne et la réponse, avec data-equilibre, est signalé')

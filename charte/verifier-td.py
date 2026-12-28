@@ -37,7 +37,7 @@ data-genre des encadrés, data-saut, section.td-exercice et son titre sont bien 
 colonne, chaque ligne de code tient sur papier (la largeur de la colonne, à 10 pt).
 T261 : data-largeur-papier (« pleine » sur une figure ou, T265, une question courte ; « contenu » sur une colonne, un cadre de code ou une console),
 une colonne à la largeur de son contenu comptée comme le moteur (largeur_contenu_mm), data-disposition="ligne" sur
-une figure, et cinq blocs au plus entre la consigne et la réponse de la zone que data-equilibre fait grandir.
+une figure ; T472 : data-verbe-papier sur un span autour du mot seul ; et cinq blocs au plus entre la consigne et la réponse de la zone que data-equilibre fait grandir.
 
 Ajouts du 21/11, T123c :
 - les tests cachés (script.td-tests) d'une question « code » sont exécutés après chaque correction,
@@ -668,6 +668,13 @@ def controler_mise_en_page(lu):
             v = c.attrs.get(nom)
             if v is not None and v not in PROPORTIONS:
                 err.append(f'{nom}="{v}" inconnu (permis : {", ".join(PROPORTIONS)})')
+    # data-verbe-papier (T472) : un span de texte simple, hors d'un code, avec le mot du papier
+    for x in r.tous(lambda e: 'data-verbe-papier' in e.attrs):
+        v = (x.attrs['data-verbe-papier'] or '').strip()
+        dans = [a for a in ancetres(x, None) if isinstance(a, Noeud) and (a.tag in ('pre', 'h1') or 'data-consigne-papier' in a.attrs)]
+        if x.tag != 'span' or not v or not x.texte().strip() or any(isinstance(e, Noeud) for e in x.enfants) or dans:
+            err.append(f'data-verbe-papier="{v}" : à écrire sur un span autour du mot seul, sans balise dedans, hors du code, du '
+                       'titre de la page et d\'une consigne qui a déjà data-consigne-papier : <span data-verbe-papier="Donner">Donne</span>')
     # data-largeur-papier (T250, T261) : « pleine » sur une figure ; « contenu » sur une colonne (une seule des deux, sans
     # data-proportions-papier), sur un cadre de code ou une console
     for x in r.tous(lambda e: 'data-largeur-papier' in e.attrs):

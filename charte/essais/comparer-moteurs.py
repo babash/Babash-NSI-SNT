@@ -161,9 +161,10 @@ def texte_pdf(pdf):
 
 def empreinte(pg, tout=False):
     """Ce que la feuille imprime à coup sûr : les consignes de ses deux premières questions imprimées
-    (data-consigne-papier si elle existe), sinon ses deux premiers titres de partie ; sans espaces, en minuscules
-    (30 caractères chacune). Avec tout=True : les consignes de toutes ses questions imprimées (T462 : deux feuilles
-    peuvent commencer par les mêmes questions, les automatismes des arbres)."""
+    (data-consigne-papier si elle existe ; le mot de data-verbe-papier à la place de celui de l'écran), sinon ses deux
+    premiers titres de partie ; sans espaces, en minuscules (30 caractères chacune). Avec tout=True : les
+    consignes de toutes ses questions imprimées (T462 : deux feuilles peuvent commencer par les mêmes questions,
+    les automatismes des arbres)."""
     import html as H
     src = open(os.path.join(RACINE, pg), encoding='utf-8').read()
     out = []
@@ -174,7 +175,8 @@ def empreinte(pg, tout=False):
         if not c:
             continue
         pap = re.search(r'data-consigne-papier="([^"]*)"', c.group(1))
-        corps = re.sub(r'<(\w+)\b[^>]*class="[^"]*\btd-ecran-seul\b[^"]*"[^>]*>.*?</\1>', '', c.group(2), flags=re.S)
+        corps = re.sub(r'<span\b[^>]*\bdata-verbe-papier="([^"]*)"[^>]*>.*?</span>', r'\1', c.group(2), flags=re.S)
+        corps = re.sub(r'<(\w+)\b[^>]*class="[^"]*\btd-ecran-seul\b[^"]*"[^>]*>.*?</\1>', '', corps, flags=re.S)
         t = H.unescape(pap.group(1) if pap else re.sub(r'<[^>]+>', '', corps))
         t = re.sub(r'\s+', '', t).casefold()[:30]
         if len(t) >= 12:
