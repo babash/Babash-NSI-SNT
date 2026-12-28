@@ -197,6 +197,12 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   par un vrai `bash`, et lui seul a montré deux écritures absurdes que Linux exécute et que le moteur refuse désormais :
   `grep password </ L.txt` (l'entrée est branchée sur le dossier `/`, et `grep`, qui a son fichier, ne la lit pas) et
   `kill -9 --/ 450` (une erreur s'affiche, puis le processus s'arrête).
+  Le moteur T514 (le même jour : une option de `kill` écrite après le numéro, `kill 450 -KILL`, est refusée) a été contrôlé
+  par T515 : page construite identique sur les 131 pages ; 11 421 saisies jouées dans ces pages, aucune différence ; hors du
+  navigateur, 142 841 saisies, dont toutes les permutations des mots d'une réponse (six mots au plus) : dans les feuilles, dix
+  verdicts changent, de juste à faux, tous à la question 36 de « Commandes Linux » de terminale. Chacune de ces dix écritures a
+  été lancée par `bash`, dans un espace de processus à part (`unshare --pid`), sur un programme qui note chaque signal TERM
+  qu'il reçoit et continue : `kill 450 -KILL` affiche une erreur et envoie TERM, jamais KILL.
   Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
@@ -486,18 +492,20 @@ aux largeurs de téléphone, avec les polices de la session puis avec celles que
 tirées de leurs paquets npm `@fontsource`, servies par `commun.polices`). Dans le corrigé publié, sous 768 px, chaque
 ligne d'un tableau devient un cadre (la commande, son action, son exemple) : aucune commande des tableaux n'est coupée,
 de 320 à 1440 px, et le papier ne change pas.
-Sa jumelle de terminale (T502, T505 et T508, contrôlée et publiée par T512 le même jour) se contrôle de même, avec trois précautions
+Sa jumelle de terminale (T502, T505, T508 et T513, contrôlée par T512, publiée par T515 le même jour) se contrôle de même, avec quatre précautions
 de plus. Son script `verifier.py` arrête des processus : on le lit avant de le lancer, puis on le lance dans un espace isolé
 (`unshare --pid --mount --net`) à côté de processus témoins, dont un du même nom, qui doivent rester en vie. Une réponse juste dans
 un ordre peut être fausse dans un autre : on permute les mots de chaque réponse écrite, et l'on essaie dans Linux, un par un, les
 ordres que la page accepte en plus.
-« kill 450 -KILL » et « kill 450 -SIGKILL », que bash refuse (le processus continue), sont acceptés à la question 36, parce que le
-mode « commande » lit les options dans n'importe quel ordre (limite du moteur, au 28 décembre 2026) ; « kill 450 -9 » est refusé.
+« kill 450 -KILL » était ainsi accepté à la question 36 : le moteur T514 le refuse (plus haut). Une réponse qui commence par `sudo`
+s'essaie aussi, avec un compte fictif et `/etc` recouvert en mémoire : « sudo passwd », accepté d'abord à la question 18, change le
+mot de passe de `root` ; il est refusé, avec un retour qui le dit, et « sudo passwd nsi » est accepté.
 La place pour écrire se compare case par case, dans le PDF publié et dans celui de la branche (`pdfplumber`) : les 24 cases
 « Action » gagnent de 15 à 76 % de surface, même les treize qui sont moins larges, car on y écrit sur deux lignes.
-Enfin, `charte/numeroter-feuilles.py --tout --verifier` dit « 2 feuille(s) à renuméroter » pour ces deux feuilles : une fausse alerte.
-Les 24 premiers numéros du papier sont écrits à la main dans des tableaux, que l'outil ne compte pas ; ne pas le lancer sur
-elles sans `--verifier`, il récrirait des numéros justes (contrôle qui fait foi : leur `verifier-feuille.py`).
+Enfin, les 24 premiers numéros du papier sont écrits à la main dans des tableaux : `charte/numeroter-feuilles.py` les compte depuis
+T514 (avant, il voulait renuméroter ces deux feuilles). Il s'essaie à l'envers, sur des copies : premier numéro d'une feuille faux,
+premier numéro sur papier faux, question ajoutée, ligne de tableau mal numérotée. Il le dit chaque fois ; dans le dernier cas, il
+n'écrit rien dans ce TD.
 Un dessin se contrôle comme une phrase : dans le cours sur les processus, aucune des quatre flèches du graphe
 d'allocation ne disait ce que dit le texte, et le dessin n'avait pas de cycle, alors que sa légende en lisait un ; aucun
 outil ne le signalait (vu par T501, corrigé par T506, publié par T507 le 28 décembre 2026). On lit la place de chaque
