@@ -185,7 +185,19 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   (`poo-tp` et `dm-poo-itineraire`, page 3, au même nombre de pages ; leurs PDF refaits par T474), et les 92 PDF figés
   de TD sont ce qu'imprime ce moteur, texte et pixels à 100 ppp (66 d'une feuille comparés à la sortie de
   `comparer-moteurs.py --garder`, 23 de plusieurs feuilles et 3 corrigés refaits). Une phrase du mode d'emploi qui dit
-  ce que refuse un outil s'essaie aussi, cas par cas. Le 14 décembre 2026
+  ce que refuse un outil s'essaie aussi, cas par cas.
+  Le moteur T510 (28 décembre 2026 : quand la réponse est une commande Linux, un `/` de trop et un mot collé à une chaîne
+  entre guillemets sont refusés) a été contrôlé par T511. Le rendu ne change pas : page construite identique sur les 131
+  pages, à l'écran comme après `beforeprint`, 0 feuille sur 131 différente sur papier (`comparer-moteurs.py`), trois PDF
+  publiés refaits à l'identique. Les verdicts : 9 576 saisies jouées dans les pages, 163 différences, toutes sur
+  « Commandes Linux » de première et sur la page d'essais ; 110 527 saisies de plus hors du navigateur (la fonction `egal`
+  de chaque moteur chargée dans Node), 2 908 verdicts changés, relus par un juge écrit à part (mots lus par `shlex`,
+  chemins résolus dans l'arborescence de l'énoncé). Le juge ne suffit pas : un échantillon de chaque famille, écrit à la
+  main (217 commandes, sans `sudo`, dans un dossier jetable ; `kill` sur un processus lancé pour l'essai), a été exécuté
+  par un vrai `bash`, et lui seul a montré deux écritures absurdes que Linux exécute et que le moteur refuse désormais :
+  `grep password </ L.txt` (l'entrée est branchée sur le dossier `/`, et `grep`, qui a son fichier, ne la lit pas) et
+  `kill -9 --/ 450` (une erreur s'affiche, puis le processus s'arrête).
+  Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
@@ -464,9 +476,9 @@ corrections) s'exécute une fois, aux vrais chemins et avec de vrais comptes, da
 hasard, certaines avec `sudo`, n'ont rien à faire sur la machine. Un modèle en Python (l'arborescence de la feuille, les
 mots lus comme le shell, les chemins résolus un dossier après l'autre) donne leur verdict ; il se valide d'abord sur des
 verdicts réels de Linux (165, sans vrai écart). 3 318 saisies ont été jouées dans la page de `main` et dans celle de la
-branche : 270 réponses fausses que `main` acceptait, surtout pour une majuscule de trop, y sont refusées. Restent deux
-limites du mode « commande » du moteur, au 28 décembre 2026 : un `/` final après un nom de fichier (`L.txt/`) et un
-guillemet fermant collé au mot suivant (`grep "password"L.txt`) sont acceptés.
+branche : 270 réponses fausses que `main` acceptait, surtout pour une majuscule de trop, y sont refusées. Deux
+réponses fausses y restaient acceptées, un `/` final après un nom de fichier (`L.txt/`) et un guillemet fermant collé au
+mot suivant (`grep "password"L.txt`) : le moteur T510 les refuse depuis le même jour (plus haut).
 Une espace insécable n'empêche une commande de se couper que si la colonne est assez large : sinon, avec
 `overflow-wrap: anywhere`, la coupure passe au milieu d'un mot (« cat notes.c », puis « sv » : 15 commandes du corrigé à
 390 px, contre 3 dans la version d'avant). On mesure donc les coupures dans chaque page de la ressource, corrigé compris,
