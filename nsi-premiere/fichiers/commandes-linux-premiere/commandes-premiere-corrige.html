@@ -100,43 +100,43 @@
     <h2>1. Navigation dans l'arborescence</h2>
     <table>
         <tr><th style="width:27%">Commande</th><th style="width:45%">Action</th><th>Exemple</th></tr>
-        <tr><td><code>pwd</code></td><td><span class="answer">Afficher le chemin absolu du répertoire de travail actuel (Print Working Directory)</span></td><td><code>pwd</code> → <em>/home/eleve/devoirs/nsi</em></td></tr>
-        <tr><td><code>ls</code></td><td><span class="answer">Lister le contenu (fichiers et dossiers) du répertoire courant ou d'un autre répertoire</span></td><td><code>ls</code> &nbsp;·&nbsp; <code>ls ..</code></td></tr>
-        <tr><td><code>cd [chemin]</code></td><td><span class="answer">Changer de répertoire — se déplacer dans l'arborescence (Change Directory)</span></td><td><code>cd Documents/</code></td></tr>
-        <tr><td><code>cd ..</code></td><td><span class="answer">Remonter d'un niveau vers le répertoire parent</span></td><td><code>cd ../../home</code></td></tr>
-        <tr><td><code>cd ~</code></td><td><span class="answer">Retourner directement dans le répertoire personnel de l'utilisateur·rice</span></td><td><code>cd ~</code></td></tr>
+        <tr><td><strong>1.</strong> <code>pwd</code></td><td><span class="answer">Afficher le chemin absolu du répertoire de travail actuel (Print Working Directory)</span></td><td><code>pwd</code> → <em>/home/eleve/projets</em></td></tr>
+        <tr><td><strong>2.</strong> <code>ls</code></td><td><span class="answer">Lister le contenu (fichiers et dossiers) du répertoire courant ou d'un autre répertoire</span></td><td><code>ls</code> &nbsp;·&nbsp; <code>ls ..</code></td></tr>
+        <tr><td><strong>3.</strong> <code>cd [chemin]</code></td><td><span class="answer">Changer de répertoire — se déplacer dans l'arborescence (Change Directory)</span></td><td><code>cd Documents/</code></td></tr>
+        <tr><td><strong>4.</strong> <code>cd ..</code></td><td><span class="answer">Remonter d'un niveau vers le répertoire parent</span></td><td><code>cd ../../home</code></td></tr>
+        <tr><td><strong>5.</strong> <code>cd ~</code></td><td><span class="answer">Retourner directement dans le répertoire personnel de l'utilisateur·rice</span></td><td><code>cd ~</code></td></tr>
     </table>
 
     <div class="col2">
         <div>
             <h3>Chemin Absolu</h3>
             <p>Part toujours de la racine <code>/</code>, indépendamment du répertoire courant.<br>
-            Ex. : <code>/home/eleve/devoirs/nsi</code></p>
+            Ex. : <code>/home/eleve/projets</code></p>
         </div>
         <div>
             <h3>Chemin Relatif</h3>
-            <p>Part du répertoire courant (<code>pwd</code>). Utilise <code>..</code> pour remonter.<br>
-            Ex. (depuis <code>/home/eleve</code>) : <code>devoirs/nsi</code> ou <code>../prof</code></p>
+            <p>Part du répertoire courant. Utilise <code>..</code> pour remonter.<br>
+            Ex. : <code>eleve/projets</code> depuis <code>/home</code> ; <code>../prof</code> depuis <code>/home/eleve</code></p>
         </div>
     </div>
 
     <h2>2. Lecture de fichiers</h2>
     <table>
         <tr><th style="width:27%">Commande</th><th style="width:45%">Action</th><th>Exemple</th></tr>
-        <tr><td><code>cat [fichier]</code></td><td><span class="answer">Afficher le contenu complet d'un fichier dans le terminal</span></td><td><code>cat notes.csv</code></td></tr>
-        <tr><td><code>grep [motif] [f.]</code></td><td><span class="answer">Rechercher et afficher les lignes contenant un motif (mot-clé)</span></td><td><code>grep "password" L.txt</code></td></tr>
-        <tr><td><code>man [cmd]</code></td><td><span class="answer">Afficher le manuel d'utilisation d'une commande</span></td><td><code>man ls</code></td></tr>
+        <tr><td><strong>6.</strong> <code>cat [fichier]</code></td><td><span class="answer">Afficher le contenu complet d'un fichier dans le terminal</span></td><td><code>cat notes.csv</code></td></tr>
+        <tr><td><strong>7.</strong> <code>grep [motif] [f.]</code></td><td><span class="answer">Rechercher et afficher les lignes contenant un motif (mot-clé)</span></td><td><code>grep "Inaya" notes.csv</code></td></tr>
+        <tr><td><strong>8.</strong> <code>man [cmd]</code></td><td><span class="answer">Afficher le manuel d'utilisation d'une commande</span></td><td><code>man ls</code></td></tr>
     </table>
 
     <h2>3. Création et manipulation de fichiers</h2>
     <table>
         <tr><th style="width:27%">Commande</th><th style="width:45%">Action</th><th>Exemple</th></tr>
-        <tr><td><code>touch [fichier]</code></td><td><span class="answer">Créer un fichier vide (ou mettre à jour sa date de modification)</span></td><td><code>touch exam1.txt</code></td></tr>
-        <tr><td><code>mkdir [dossier]</code></td><td><span class="answer">Créer un nouveau dossier (MaKe DIRectory)</span></td><td><code>mkdir archives</code></td></tr>
-        <tr><td><code>cp [src] [dest]</code></td><td><span class="answer">Copier un fichier ou un dossier vers une destination (CoPy)</span></td><td><code>cp notes.csv projets/</code></td></tr>
-        <tr><td><code>mv [src] [dest]</code></td><td><span class="answer">Déplacer ou renommer un fichier/dossier (MoVe)</span></td><td><code>mv nsi ../archives/</code></td></tr>
-        <tr><td><code>rm [fichier]</code></td><td><span class="answer">Supprimer définitivement un fichier (ReMove) — irréversible !</span></td><td><code>rm temp.txt</code></td></tr>
-        <tr><td><code>sudo [commande]</code></td><td><span class="answer">Exécuter une commande avec les droits administrateur (super-utilisateur root)</span></td><td><code>sudo chown eleve fich.</code></td></tr>
+        <tr><td><strong>9.</strong> <code>touch [fichier]</code></td><td><span class="answer">Créer un fichier vide (ou mettre à jour sa date de modification)</span></td><td><code>touch exam1.txt</code></td></tr>
+        <tr><td><strong>10.</strong> <code>mkdir [dossier]</code></td><td><span class="answer">Créer un nouveau dossier (MaKe DIRectory)</span></td><td><code>mkdir archives</code></td></tr>
+        <tr><td><strong>11.</strong> <code>cp [src] [dest]</code></td><td><span class="answer">Copier un fichier ou un dossier vers une destination (CoPy)</span></td><td><code>cp notes.csv projets/</code></td></tr>
+        <tr><td><strong>12.</strong> <code>mv [src] [dest]</code></td><td><span class="answer">Déplacer ou renommer un fichier/dossier (MoVe)</span></td><td><code>mv nsi ../archives/</code></td></tr>
+        <tr><td><strong>13.</strong> <code>rm [fichier]</code></td><td><span class="answer">Supprimer définitivement un fichier (ReMove) — irréversible !</span></td><td><code>rm temp.txt</code></td></tr>
+        <tr><td><strong>14.</strong> <code>sudo [commande]</code></td><td><span class="answer">Exécuter une commande avec les droits administrateur (super-utilisateur root)</span></td><td><code>sudo chown eleve fich.</code></td></tr>
     </table>
 
     <div class="tip-box">
@@ -170,42 +170,43 @@
 &nbsp;&nbsp;&nbsp;&nbsp;└── eleve/ (D) &nbsp;→&nbsp; devoirs/ (D) &nbsp;→&nbsp; nsi/ (D) &nbsp;&nbsp;·&nbsp;&nbsp; projets/ (D)
     </div>
 
-    <h2><span class="exo-num">1</span> Navigation et chemins</h2>
+    <h2><span class="exo-num">4</span> Navigation et chemins</h2>
     <p>L'utilisateur <code>eleve</code> se trouve dans le dossier <code>nsi</code>.</p>
 
-    <p style="margin-top:5px;"><strong>1.1</strong> Donner le <strong>chemin absolu</strong> du répertoire <code>nsi</code> :</p>
+    <p style="margin-top:5px;"><strong>15.</strong> Donner le <strong>chemin absolu</strong> du répertoire <code>nsi</code> :</p>
     <p style="margin:2px 0;"><code>$ pwd</code> &nbsp;→&nbsp; <span class="fill-inline" style="min-width:min(270px,100%);">/home/eleve/devoirs/nsi</span></p>
 
-    <p style="margin-top:6px;"><strong>1.2</strong> Copier <code>notes.csv</code> (chez <code>prof</code>) vers <code>projets</code> en <strong>chemins relatifs</strong> (on est dans <code>nsi</code>) :</p>
+    <p style="margin-top:6px;"><strong>16.</strong> Copier <code>notes.csv</code> (chez <code>prof</code>) vers <code>projets</code> en <strong>chemins relatifs</strong> (on est dans <code>nsi</code>) :</p>
     <p style="margin:2px 0;"><code>$ cp</code> &nbsp;<span class="fill-inline" style="min-width:min(370px,100%);">../../../prof/notes.csv &nbsp;../../projets/</span></p>
     <p class="note">Depuis nsi : <code>../..</code> → eleve &nbsp;·&nbsp; <code>../../..</code> → home &nbsp;·&nbsp; <code>../../../prof/notes.csv</code> = source &nbsp;·&nbsp; <code>../../projets/</code> = destination</p>
 
-    <p style="margin-top:5px;"><strong>1.3</strong> Créer le fichier <code>exam1.txt</code> dans <code>examens</code> (on est dans <code>nsi</code>) :</p>
+    <p style="margin-top:5px;"><strong>17.</strong> Créer le fichier <code>exam1.txt</code> dans <code>examens</code> (on est dans <code>nsi</code>) :</p>
     <p style="margin:2px 0;"><span class="fill-inline" style="min-width:min(350px,100%);">cd ../../../prof/examens</span> <span class="note">&nbsp;(ou chemin absolu : cd /home/prof/examens)</span></p>
     <p style="margin:2px 0;"><code>$ touch exam1.txt</code></p>
 
-    <p style="margin-top:5px;"><strong>1.4</strong> Depuis <code>nsi</code>, on tape : <code style="font-size:0.76rem">eleve@serveur:~/devoirs/nsi$ ls ../..</code> — Qu'affiche cette commande ?</p>
+    <p style="margin-top:5px;"><strong>18.</strong> Depuis <code>nsi</code>, on tape : <code style="font-size:0.76rem">eleve@serveur:~/devoirs/nsi$ ls ../..</code> — Qu'affiche cette commande ?</p>
     <p style="margin:2px 0;"><code>→ </code><span class="fill-inline" style="min-width:min(180px,100%);">devoirs &nbsp;&nbsp; projets</span> <span class="note">&nbsp;../.. depuis nsi remonte à /home/eleve</span></p>
 
-    <h2><span class="exo-num">2</span> Réorganisation de l'arborescence</h2>
+    <h2><span class="exo-num">5</span> Réorganisation de l'arborescence</h2>
     <p>L'administrateur·rice exécute depuis <code>/home/eleve</code> :</p>
     <div class="term">$ mkdir archives &nbsp;&nbsp;&nbsp; $ cd devoirs &nbsp;&nbsp;&nbsp; $ mv nsi ../archives/ &nbsp;&nbsp;&nbsp; $ ls ../archives</div>
 
-    <p style="margin-top:4px;"><strong>2.1</strong> Qu'affiche la commande <code>ls ../archives</code> ?</p>
+    <p style="margin-top:4px;"><strong>19.</strong> Qu'affiche la commande <code>ls ../archives</code> ?</p>
     <p style="margin:2px 0;"><code>→ </code><span class="fill-inline" style="min-width:min(80px,100%);">nsi</span> <span class="note">&nbsp;le dossier nsi a été déplacé dans archives</span></p>
 
-    <p style="margin-top:5px;"><strong>2.2</strong> Dessiner l'arborescence modifiée sous <code>/home/eleve</code> :</p>
+    <p style="margin-top:5px;"><strong>20.</strong> Dessiner l'arborescence modifiée sous <code>/home/eleve</code> :</p>
     <div class="box-fill">
         eleve/ &nbsp;→&nbsp; archives/ &nbsp;→&nbsp; nsi/ &nbsp;&nbsp;·&nbsp;&nbsp; devoirs/ (vide) &nbsp;&nbsp;·&nbsp;&nbsp; projets/
     </div>
 
-    <h2><span class="exo-num">3</span> Recherche et sudo</h2>
+    <h2><span class="exo-num">6</span> Recherche et sudo</h2>
 
-    <p><strong>3.1</strong> Depuis <code>/home/eleve/projets</code>, chercher le mot <code>password</code> dans le fichier <code>L.txt</code> :</p>
+    <p><strong>21.</strong> Depuis <code>/home/eleve/projets</code>, chercher le mot <code>password</code> dans le fichier <code>L.txt</code> :</p>
     <p style="margin:2px 0;"><span class="write-zone">$ grep password L.txt</span></p>
 
-    <p style="margin-top:5px;"><strong>3.2</strong> Expliquer le rôle de <code>sudo</code>, puis écrire la commande qui transfère la propriété de <code>notes.csv</code> à l'utilisateur <code>directeur</code> :</p>
+    <p style="margin-top:5px;"><strong>22.</strong> Expliquer le rôle de <code>sudo</code> :</p>
     <div class="write-zone"><code>sudo</code> exécute une commande avec les droits du super-utilisateur (root/administrateur). Nécessaire pour les opérations système (changer un propriétaire, modifier des fichiers système…)</div>
+    <p style="margin-top:5px;"><strong>23.</strong> Écrire la commande qui transfère la propriété de <code>notes.csv</code> à l'utilisateur <code>directeur</code> (on est dans <code>/home/prof</code>) :</p>
     <p style="margin:3px 0;"><code>$ sudo </code><span class="fill-inline" style="min-width:min(320px,100%);">chown directeur notes.csv</span></p>
 
     <footer>
