@@ -1089,11 +1089,16 @@
     return out;
   }
 
+  /* T473 : « A », « A et B », « A, B et C » */
+  function enumerer(l) {
+    return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+  }
+
   function avisInconnues(inconnues, classe) {
     var parts = inconnues.map(function (x) {
       return INCONNUS[x.F.id].noms[x.valeurs.length > 1 ? 1 : 0] + ' (' + x.valeurs.map(guillemets).join(', ') + ')';
     });
-    return el('p', { class: classe }, ['L\'adresse que tu as suivie nomme ' + parts.join(' et ') + ' : ',
+    return el('p', { class: classe }, ['L\'adresse que tu as suivie nomme ' + enumerer(parts) + ' : ',
       el('a', { href: location.pathname }, 'voir toute la bibliothèque'), '.']);
   }
 
