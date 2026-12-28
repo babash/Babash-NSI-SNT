@@ -29,15 +29,29 @@ cd "$R/home/eleve"
 verifie "retour 3 : cd ne crée rien" "$(cd absent 2>&1 | sed 's/.*: //')" "No such file or directory"
 verifie "retour 6 : cat d'un fichier absent" "$(cat absent.csv 2>&1)" "cat: absent.csv: No such file or directory"
 verifie "retour 6 : cat ne crée rien" "$(ls absent.csv 2>/dev/null)" ""
-echo a > un.txt; cp un.txt deux.txt; verifie "retour 11 : cp ne fait rien disparaître" "$(ls *.txt | tr '\n' ' ')" "deux.txt un.txt "
-mv deux.txt trois.txt; verifie "retours 11 et 12 : mv, toujours un seul fichier" "$(ls deux.txt trois.txt 2>/dev/null)" "trois.txt"
+echo a > un.txt; cp un.txt deux.txt; verifie "11 : cp, l'original reste" "$(ls *.txt | tr '\n' ' ')" "deux.txt un.txt "
+mv deux.txt trois.txt; verifie "retour 11 : renommer, toujours un seul fichier" "$(ls deux.txt trois.txt 2>/dev/null)" "trois.txt"
+
+# Le cas contraire (T495) : la destination existe déjà. cp et mv effacent son contenu, sans message :
+# aucun retour ne doit donc dire que cp « ne fait rien disparaître » ou que mv « ne supprime rien ».
+for c in cp mv; do
+  echo liste > liste.txt; echo cours > cours.txt
+  verifie "11 et 12 : $c vers un nom déjà pris, sans message" "$($c liste.txt cours.txt 2>&1)" ""
+  verifie "11 et 12 : $c a remplacé l'ancien contenu" "$(cat cours.txt)" "liste"
+done
+verifie "retour 11 : diff compare deux fichiers" "$(echo x > a1; echo y > a2; diff a1 a2 >/dev/null; echo $?)" "1"
+mkdir dos; verifie "correction 11 : cp d'un dossier sans -r" "$(cp dos dos2 2>&1)" "cp: -r not specified; omitting directory 'dos'"
+cp -r dos dos2; verifie "correction 11 : cp -r" "$(ls -d dos2)" "dos2"
+rm -f *.txt a1 a2; touch exam1.txt; verifie "9 : touch crée un fichier vide" "$(stat -c %s exam1.txt)" "0"
+rm exam1.txt; verifie "13 : rm" "$(ls exam1.txt 2>&1)" "ls: cannot access 'exam1.txt': No such file or directory"
+cd "$R/home/prof"; verifie "partie 4 : Notes.csv n'est pas notes.csv" "$(ls Notes.csv 2>&1)" "ls: cannot access 'Notes.csv': No such file or directory"
 
 # 15 : chemin absolu de nsi
 arbo; cd "$R/home/eleve/devoirs/nsi"
 verifie "15 pwd" "${PWD#$R}" "/home/eleve/devoirs/nsi"
 
 # 16 : copie en chemins relatifs, depuis nsi
-for dest in "../../projets/" "../../projets" "../../projets/notes.csv"; do
+for dest in "../../projets/" "../../projets" "../../projets/notes.csv" "../../../eleve/projets/" "../../projets/."; do
   arbo; cd "$R/home/eleve/devoirs/nsi"
   cp ../../../prof/notes.csv $dest
   verifie "16 cp ../../../prof/notes.csv $dest" "$(ls "$R/home/eleve/projets")" "notes.csv"
@@ -60,6 +74,7 @@ mkdir archives; cd devoirs; mv nsi ../archives/
 verifie "19 ls ../archives" "$(ls ../archives)" "nsi"
 verifie "20 contenu de /home/eleve" "$(ls "$R/home/eleve" | tr '\n' ' ' | sed 's/ $//')" "archives devoirs projets"
 verifie "20 contenu de devoirs (vide)" "$(ls "$R/home/eleve/devoirs" | wc -l)" "0"
+verifie "retour 12 : nsi existe toujours après mv" "$(ls -d "$R/home/eleve/archives/nsi" | sed "s#$R##")" "/home/eleve/archives/nsi"
 verifie "20 contenu de archives" "$(ls "$R/home/eleve/archives")" "nsi"
 
 # 21 : grep depuis projets (L.txt y est créé pour l'essai)
@@ -67,6 +82,9 @@ arbo; cd "$R/home/eleve/projets"
 printf 'login: eleve\npassword: ********\nfin\n' > L.txt
 verifie "21 grep password L.txt" "$(grep password L.txt)" "password: ********"
 verifie "21 grep \"password\" L.txt" "$(grep "password" L.txt)" "password: ********"
+for f in ./L.txt "$R/home/eleve/projets/L.txt" ../projets/L.txt; do verifie "21 grep password ${f#$R}" "$(grep password "$f")" "password: ********"; done
+verifie "21 majuscule : grep Password L.txt ne trouve rien" "$(grep Password L.txt)" ""
+verifie "21 guillemets courbes : rien" "$(grep “password” L.txt)" ""
 
 # 23 : chown : changer de propriétaire demande les droits de root. Sans root, la commande échoue ;
 # l'utilisateur « directeur » n'existe pas ici : on vérifie la syntaxe avec l'utilisateur « nobody ».
