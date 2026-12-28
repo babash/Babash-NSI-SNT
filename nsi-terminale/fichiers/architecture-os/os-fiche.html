@@ -105,6 +105,11 @@
                  display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1px; }
         footer .credit { flex-basis: 100%; text-align: center; font-size: 0.62rem; overflow-wrap: anywhere; }
         footer a { color: inherit; }
+        /* T498 : sur papier, l'adresse du code source se lit en entier, une ligne en fin de document (comme les TD) */
+        @media screen { footer .papier-seul { display: none; } }
+        @media print { footer .ecran-seul { display: none; } }
+        /* cette ligne se pose sous le pied, dans la marge du bas (12 mm) : la page garde sa place, rien ne bouge au-dessus */
+        @media print { footer { position: relative; } footer .papier-seul { position: absolute; top: 100%; left: 0; right: 0; margin-top: 1px; } }
         @media screen and (max-width: 230mm) {
             .page { width: auto; max-width: 210mm; height: auto; min-height: 0; margin: 8px; padding: 14px; }
             p, li, td, th, .info-box { overflow-wrap: break-word; }
@@ -168,7 +173,7 @@
 <li><strong>CLI (Command Line Interface) :</strong> ............................................................................................</li>
 <li><strong>API (Application Programming Interface) :</strong> ...................................................................................</li>
 </ul>
-<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Fiche 1/2</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
+<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Fiche 1/2</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
 <div class="page">
 <header><h1>OS : Exercices et Analyse</h1></header>
 <h2>Exercice 1 : Hiérarchie du système</h2>
@@ -200,6 +205,6 @@
 <div class="write-zone"></div>
 <div class="write-zone"></div>
 <div class="write-zone"></div>
-<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Fiche 2/2</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
+<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Fiche 2/2</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span><span class="ecran-seul"> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></span><span class="credit papier-seul" aria-hidden="true">Code source sur GitHub : <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html" tabindex="-1">github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/os-fiche.html</a></span></footer></div>
 
 </body></html>
