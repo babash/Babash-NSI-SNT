@@ -699,7 +699,7 @@ La feuille 2 d'un TD ne recommence plus à « Question 1 ». Sur `<main>` :
 | `data-premiere-question="13"` | la première question de la feuille porte le numéro 13 (à l'écran et sur papier) |
 | `data-premiere-question-papier="11"` | seulement si le premier numéro **sur papier** est différent (des questions d'un seul support sur les feuilles d'avant) |
 
-**Ne les écrivez pas à la main** : `charte/numeroter-feuilles.py` les calcule et les pose, dans la **passe finale** d'un lot (après le dernier ajout ou retrait de question). Les lignes numérotées à la main d'un tableau papier (`<div class="td-table" data-support="papier">`, `<th scope="row">12</th>`) comptent ; si elles ne se suivent pas, il le dit et n'écrit rien :
+**Ne les écrivez pas à la main** : `charte/numeroter-feuilles.py` les calcule et les pose, dans la **passe finale** d'un lot (après le dernier ajout ou retrait de question). Les lignes numérotées à la main d'un tableau papier (`<div class="td-table" data-support="papier">`, `<th scope="row">12</th>`) comptent ; si elles ne se suivent pas, il le dit :
 
 ```
 python3 -I charte/numeroter-feuilles.py nsi-premiere/fichiers/…/mission-fonctions     # un TD (son dossier)
