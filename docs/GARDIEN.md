@@ -329,9 +329,9 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   T485), `imprimer-td.py --document` refait ce PDF sans aucun geste à la main : il imprime le texte en Inter et le code
   en DejaVu Sans Mono, deux polices du dépôt (`assets/fonts/`), même si la page demande Roboto et que la machine l'a, et
   pose l'auteur et la licence dans les informations du PDF. Les cinq documents de `nsi-terminale/fichiers/architecture-os/`
-  sortent ainsi comme leur PDF publié (texte, place de chaque mot, pixels à 150 ppp, liens), et `ordonnancement.pdf` aussi
+  sortent ainsi comme leur PDF publié (texte, place de chaque mot, pixels à 300 ppp, polices, liens : T501), même
   sur une machine réduite à une seule police (un réglage qui ne nomme qu'un dossier de polices, donné dans
-  `FONTCONFIG_FILE`), où l'outil d'avant donnait un autre PDF. L'outil refuse, sans écrire de PDF, une page dont un
+  `FONTCONFIG_FILE`), où l'outil d'avant donnait un autre `ordonnancement.pdf`. L'outil refuse, sans écrire de PDF, une page dont un
   caractère sortirait dans une police de la machine : 8 des 21 pages du site faites sans le moteur qui ont un PDF du même
   nom (« → », « ★ » ou « ☐ » absents de la police que la page embarque, un emoji).
   Depuis T489 (28 décembre 2026, publié par T491), il relit aussi le nom des polices dans le PDF qu'il vient de faire et
@@ -352,7 +352,14 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   coupent une explication en bas de page.
   Un document qui n'imprime pas l'adresse de son code source compte un défaut dans `liens_pdf.py` : au matin du
   28 décembre 2026 (T477), les quatre autres du même dossier (`architecture-materielle`, `os-fiche`,
-  `os-fiche-corrige`, `commandes-terminale-corrige`).
+  `os-fiche-corrige`, `commandes-terminale-corrige`). Ils l'impriment depuis le même jour (T498, publié par T501), et les
+  cinq documents portent « conçu avec l'aide de l'IA » au pied de chaque page, à l'écran et sur papier. Un changement du
+  seul pied de page se contrôle en trois temps : hors des `<footer>` et des lignes de style ajoutées, la page est
+  identique à l'octet près ; dans le PDF, chaque mot hors du pied garde sa place (`pdftotext -bbox`) et les pixels ne
+  changent que dans la bande du pied ; le PDF que le Gardien refait avec `--document` est celui de la branche. Une page
+  de hauteur fixe (`.page`, 297 mm) n'a pas toujours la place d'une ligne de plus : dans les deux fiches sur le système
+  d'exploitation, celle de l'adresse se pose sous le pied, dans la marge du bas (l'encre finit à 288 mm du haut de la
+  feuille, contre 292 mm dans un TD).
   Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
