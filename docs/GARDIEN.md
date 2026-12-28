@@ -474,6 +474,18 @@ aux largeurs de téléphone, avec les polices de la session puis avec celles que
 tirées de leurs paquets npm `@fontsource`, servies par `commun.polices`). Dans le corrigé publié, sous 768 px, chaque
 ligne d'un tableau devient un cadre (la commande, son action, son exemple) : aucune commande des tableaux n'est coupée,
 de 320 à 1440 px, et le papier ne change pas.
+Sa jumelle de terminale (T502, T505 et T508, contrôlée et publiée par T512 le même jour) se contrôle de même, avec trois précautions
+de plus. Son script `verifier.py` arrête des processus : on le lit avant de le lancer, puis on le lance dans un espace isolé
+(`unshare --pid --mount --net`) à côté de processus témoins, dont un du même nom, qui doivent rester en vie. Une réponse juste dans
+un ordre peut être fausse dans un autre : on permute les mots de chaque réponse écrite, et l'on essaie dans Linux, un par un, les
+ordres que la page accepte en plus.
+« kill 450 -KILL » et « kill 450 -SIGKILL », que bash refuse (le processus continue), sont acceptés à la question 36, parce que le
+mode « commande » lit les options dans n'importe quel ordre (limite du moteur, au 28 décembre 2026) ; « kill 450 -9 » est refusé.
+La place pour écrire se compare case par case, dans le PDF publié et dans celui de la branche (`pdfplumber`) : les 24 cases
+« Action » gagnent de 15 à 76 % de surface, même les treize qui sont moins larges, car on y écrit sur deux lignes.
+Enfin, `charte/numeroter-feuilles.py --tout --verifier` dit « 2 feuille(s) à renuméroter » pour ces deux feuilles : une fausse alerte.
+Les 24 premiers numéros du papier sont écrits à la main dans des tableaux, que l'outil ne compte pas ; ne pas le lancer sur
+elles sans `--verifier`, il récrirait des numéros justes (contrôle qui fait foi : leur `verifier-feuille.py`).
 Un dessin se contrôle comme une phrase : dans le cours sur les processus, aucune des quatre flèches du graphe
 d'allocation ne disait ce que dit le texte, et le dessin n'avait pas de cycle, alors que sa légende en lisait un ; aucun
 outil ne le signalait (vu par T501, corrigé par T506, publié par T507 le 28 décembre 2026). On lit la place de chaque
