@@ -391,6 +391,12 @@ nom et le nom de leur dépôt) :
 quels que soient les écarts : c'est un inventaire, pas un contrôle. Les fichiers construits de la
 bibliothèque (`donnees/bibliotheque*.json`), qui recopient les fiches, ne sont pas comptés. Les
 chiffres de chaque passage sont suivis dans `coordination/homogeneisation.md` du projet.
+Un lot qui ne change que le titre d'onglet (`<title>`) de pages publiées (T479, 28 décembre 2026,
+38 pages) se contrôle en trois temps : hors du `<title>` de son `<head>`, chaque fichier est identique
+à l'octet près ; Chromium construit la même page, à l'écran puis après `beforeprint`, et seul
+`document.title` change ; la bibliothèque construite garde les mêmes textes (elle n'indexe pas le
+`<head>`). Le titre enregistré dans un PDF imprimé par Chromium vient du `<title>` : il ne change que
+le jour où le PDF est refait, et le texte et l'image restent alors les mêmes (cinq PDF essayés).
 
 Depuis le 14 décembre 2026 (T305, T308), les consignes des agents ont deux niveaux : `CLAUDE.md`, le
 socle ; un résumé d'une page par domaine (`.claude/consignes/<domaine>.md`) ; le détail

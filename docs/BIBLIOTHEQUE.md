@@ -327,7 +327,13 @@ retouchées qu'elle montre (la 108e est un contrôle caché de l'extérieur). Re
 le moment, leur forme étant à trancher par l'enseignant : les contrôles (« Contrôle de Terminale :
 … »), les devoirs maison, les titres qui nomment déjà leur type autrement (« POO, TD 1 : … »), les
 ressources à plusieurs types (« La boucle for : cours et TD »), les jeux et les applications, et les
-ressources externes.
+ressources externes. Le 28 décembre 2026 (quatrième lot, T479), l'onglet du navigateur suit dans
+38 pages de 9 des 11 TD et TP préfixés le 21 : leur `<title>` commence par leur type (« TD : Lire un
+arbre », « TP : Voyageur de commerce à Mayotte »), et celui des TD ne finit plus par « : TD en
+ligne ». Le titre affiché dans la page ne change pas, ni le titre enregistré dans 22 PDF à imprimer,
+que montre l'onglet d'un lecteur de PDF (« Lire un arbre : TD en ligne ») : ils attendent le choix de
+l'enseignant sur le bandeau des feuilles. Les autres pages de TD gardent pour le moment leur ancien
+titre d'onglet.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec
