@@ -771,6 +771,13 @@ def controler_mise_en_page(lu):
         mots = x.attrs['data-tolerer'].split()
         if not mots or any(m not in ('casse', 'accord') for m in mots):
             err.append(f'data-tolerer="{x.attrs["data-tolerer"]}" (permis : casse, accord)')
+    # T510 : data-fichiers, les fichiers sans extension du mode « commande »
+    for x in r.tous(lambda x: 'data-fichiers' in x.attrs):
+        noms = (x.attrs['data-fichiers'] or '').split('|')
+        if any(not n or n != n.strip() or '/' in n for n in noms):
+            err.append(f'data-fichiers="{x.attrs["data-fichiers"]}" (des noms de fichiers séparés par « | », sans « / » ni espace autour)')
+        if not any(q.attrs.get('data-comparer') == 'commande' for q in [x, *x.tous(lambda q: True)]):
+            err.append(f'data-fichiers="{x.attrs["data-fichiers"]}" ne sert qu\'à une question data-comparer="commande"')
     for x in r.tous(lambda x: 'data-seuils' in x.attrs):
         v = x.attrs['data-seuils'].split()
         if len(v) != 2 or not all(m.isdigit() and int(m) > 0 for m in v) or int(v[0]) > int(v[1]):

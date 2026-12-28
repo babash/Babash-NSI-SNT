@@ -129,19 +129,58 @@
     var t = String(s).trim().replace(/\s/g, '').replace(',', '.');
     return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : null;
   }
-  /* mode « commande » (T140, commandes Linux) : comme le shell. La casse compte ; les espaces multiples et l'invite « $ »
-     ne comptent pas ; les options d'une lettre se lisent dans n'importe quel ordre (ls -l -a = ls -al = ls -la) ; un
-     chemin final « dossier/ » vaut « dossier » ; les tubes « | » sont permis (chaque commande est comparée). */
-  function normCommande(s) {
+  /* mode « commande » (T140, T510 ; règle R13) : comme le shell. La casse compte ; les espaces multiples et l'invite
+     « $ » ne comptent pas ; les options d'une lettre se lisent dans n'importe quel ordre (ls -l -a = ls -al = ls -la) ;
+     un mot va d'une espace à l'autre, guillemets compris ("password"L.txt est un seul mot) ; « < », « > », « ; » et « & »
+     coupent les mots, avec ou sans espace ; les tubes « | » sont permis (chaque commande est comparée). Un « / » de trop
+     à la fin d'un mot n'est toléré que si ce mot peut être un dossier (peutEtreDossier) ou si la réponse attendue
+     l'écrit ; l'oublier ne compte jamais. */
+  var DOSSIER_SEUL = /^(cd|mkdir|rmdir)$/, DOSSIER_PERMIS = /^(ls|dir|du|tree|find|cp|mv|rm|ln|chmod|chown|chgrp|zip|tar|rsync)$/;
+  // le i-ème mot, suivi d'un « / » : Linux peut-il l'accepter ? fichiers : les noms déclarés par data-fichiers
+  function peutEtreDossier(mots, i, fichiers) {
+    var mot = mots[i].replace(/["']/g, '').replace(/\/$/, ''), nom = mot.split('/').pop(), d = i, f = i + 1;
+    if (fichiers.indexOf(nom) >= 0) return false;
+    // sa commande : du mot d (après « ; », « && » ou sudo) au mot f, exclu
+    while (d > 0 && !/^[;&]/.test(mots[d - 1])) d--;
+    while (f < mots.length && !/^[;&]/.test(mots[f])) f++;
+    if (mots[d] === 'sudo') d++;
+    var cmd = mots[d] || '', avant = mots.slice(d + 1, i), apres = mots.slice(i + 1, f);
+    var option = function (m) { return /^-/.test(m); }, autre = function (m) { return !/^-/.test(m); };
+    if (i > d && DOSSIER_SEUL.test(cmd)) return true;
+    if (/[^.]\.[^.]+$/.test(nom) || nom === '*') return false;                 // notes.csv, *.html : un fichier
+    if (i <= d) return mots.length === 1 && mot.indexOf('/') >= 0;             // un chemin seul, sans commande
+    if (option(mots[i]) || !DOSSIER_PERMIS.test(cmd)) return false;            // cat, grep, kill, man… : jamais un dossier
+    var recursif = avant.concat(apres).some(function (m) { return /^-[A-Za-z]*[rRad]|^--(recursive|archive|dir)$/.test(m); });
+    if (cmd === 'rm') return recursif;
+    if (cmd === 'cp') return recursif || !apres.some(autre) || avant[avant.length - 1] === '-t';
+    if (cmd === 'find') return !/^-i?name$/.test(avant[avant.length - 1] || '');
+    if (/^ch/.test(cmd)) return avant.some(function (m) { return autre(m) || (cmd === 'chmod' && /^-[rwxst]+$/.test(m)); });   // après les droits ou le nom
+    return true;
+  }
+  // une ligne de commande → pour chaque commande entre deux tubes : la commande, ses options triées, ses autres mots
+  function lireCommande(s, fichiers) {
     return String(s).replace(/[\u00a0\u202f\t]/g, ' ').trim().replace(/^\$\s*/, '').split('|').map(function (seg) {
-      var mots = seg.match(/"[^"]*"|'[^']*'|\S+/g) || [], opts = [], args = [];
+      var mots = seg.match(/\d*[<>]+|;|&+|(?:"[^"]*"|'[^']*'|\\.|[^\s<>;&])+/g) || [], opts = [], args = [];
+      var simple = function (m) { return { mot: m, barre: false, dossier: false }; };
       mots.forEach(function (m, i) {
         if (i > 0 && /^-[A-Za-z]+$/.test(m)) m.slice(1).split('').forEach(function (c) { opts.push('-' + c); });
         else if (i > 0 && /^--?[A-Za-z]/.test(m)) opts.push(m);
-        else args.push(m.length > 1 ? m.replace(/\/$/, '') : m);
+        else if (/^\/+$/.test(m)) args.push(simple('/'));                       // la racine, même écrite « // »
+        else if (/\/$/.test(m)) args.push({ mot: m.slice(0, -1), barre: true, dossier: peutEtreDossier(mots, i, fichiers) });
+        else args.push(simple(m));
       });
-      return args.slice(0, 1).concat(opts.sort(), args.slice(1)).join(' ');
-    }).join(' | ');
+      return args.slice(0, 1).concat(opts.sort().map(simple), args.slice(1));
+    });
+  }
+  // souple (retours ciblés) : le « / » final ne compte jamais, pour que l'aide arrive quand même
+  function egalCommande(reponse, attendu, fichiers, souple) {
+    var a = lireCommande(reponse, fichiers), b = lireCommande(attendu, fichiers);
+    return a.length === b.length && a.every(function (seg, k) {
+      return seg.length === b[k].length && seg.every(function (x, i) {
+        var y = b[k][i];
+        return x.mot === y.mot && (souple || !x.barre || y.barre || x.dossier);
+      });
+    });
   }
   /* une liste de valeurs (T177, R2 et R26 proposées) : « 1, 4 et 9 » = « 1 4 9 » = « 1;4;9 » = « 1/4/9 » = « 1 | 4 | 9 »
      = « [1, 4, 9] » = « 1 → 4 → 9 » = « 1-4-9 ». Les séparateurs : virgule, point-virgule, barre, « / », flèche, tiret
@@ -169,7 +208,8 @@
   }
   /* l'accord (data-tolerer="accord") : le e et le s de fin d'un mot ne comptent pas (« droit » = « droite » = « droits ») */
   function sansAccord(s) { return s.replace(/([a-z]{3,}?)(?:es|e|s)\b/g, '$1'); }
-  // mode : texte (défaut), code, exact, commande, liste, ensemble ; suivi de « +casse » ou « +accord » (data-tolerer)
+  // mode : texte (défaut), code, exact, commande, liste, ensemble ; suivi de « +casse » ou « +accord » (data-tolerer) ;
+  // « commande » : suivi de « +fichiers:… » (data-fichiers) et de « +souple » (retours ciblés)
   function egal(reponse, attendu, mode) {
     var m = String(mode || 'texte').split('+'), tol = m.slice(1);
     mode = m[0];
@@ -179,7 +219,10 @@
       if (tol.indexOf('accord') >= 0) { x = sansAccord(sansAccents(x.toLowerCase())); y = sansAccord(sansAccents(y.toLowerCase())); }
       return x === y;
     }
-    if (mode === 'commande') return normCommande(reponse) === normCommande(attendu);
+    if (mode === 'commande') {
+      var noms = tol.filter(function (x) { return x.indexOf('fichiers:') === 0; }).map(function (x) { return decodeURIComponent(x.slice(9)).split('|'); })[0] || [];
+      return egalCommande(reponse, attendu, noms, tol.indexOf('souple') >= 0);
+    }
     if (mode === 'liste' || mode === 'ensemble') return egalListe(reponse, attendu, mode === 'ensemble');
     var a = nombre(reponse), b = nombre(attendu);
     if (a !== null && b !== null) return Math.abs(a - b) < 1e-9;
@@ -1059,7 +1102,9 @@
   // data-tolerer="casse accord" (question, partie ou <main>) : ajouté au mode de comparaison (T177)
   function modeAvec(s, base) {
     var t = (attributProche(s, 'data-tolerer') || '').trim().split(/\s+/).filter(function (x) { return x === 'casse' || x === 'accord'; });
-    return [base].concat(t).join('+');
+    // T510 : data-fichiers="Makefile|LISEZMOI" (question, partie ou <main>), les fichiers sans extension du mode « commande »
+    var f = base === 'commande' && attributProche(s, 'data-fichiers');
+    return [base].concat(t, f ? ['fichiers:' + encodeURIComponent(f)] : []).join('+');
   }
 
   /* ── Une question ──────────────────────────── */
@@ -1256,6 +1301,7 @@
     this.titre.setAttribute('aria-label', 'Question ' + this.rang + (this.bonus ? ', bonus' : '') + (this.juste ? ', réussie' : ''));
   };
   Question.prototype.retourPour = function (valeur, mode) {
+    if (/^commande/.test(mode || '')) mode += '+souple';
     for (var i = 0; i < this.retours.length; i++) {
       if (unParmi(valeur, alternatives(this.retours[i].getAttribute('data-si')), mode)) return this.retours[i];
     }

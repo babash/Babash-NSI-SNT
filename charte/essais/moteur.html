@@ -135,6 +135,36 @@ IndentationError: expected an indented block after 'for' statement on line 1</pr
     <p class="td-consigne">Pas une unité : l'espace compte.</p>
     <div class="td-correction"><p>chmod 600 logs.txt.</p></div>
   </section>
+  <!-- T510 : le « / » final, les guillemets et les séparateurs du mode « commande » -->
+  <section class="td-q" data-type="courte" id="e-cmd-grep" data-comparer="commande" data-reponse="grep password L.txt|grep &quot;password&quot; L.txt|grep password &lt; L.txt|grep &quot;password&quot; &lt; L.txt">
+    <p class="td-consigne">Les lignes de <code>L.txt</code> qui contiennent « password » ?</p>
+    <div class="td-correction"><p><code>grep password L.txt</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-cp" data-comparer="commande" data-reponse="cp web.html ../TP1|cp web.html ../TP1/web.html|cp web.html &quot;../TP1&quot;">
+    <p class="td-consigne">Copier <code>web.html</code> dans le dossier <code>TP1</code>, à côté ?</p>
+    <p class="td-retour" data-si="cp ../TP1 web.html">Quel est le dossier d'arrivée ?</p>
+    <div class="td-correction"><p><code>cp web.html ../TP1</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-cd" data-comparer="commande" data-reponse="cd ../Projets|cd .. ; cd Projets">
+    <p class="td-consigne">Aller dans <code>Projets</code>, à côté ?</p>
+    <div class="td-correction"><p><code>cd ../Projets</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-rm" data-comparer="commande" data-reponse="rm notes|rm -r archives">
+    <p class="td-consigne">Une suppression ?</p>
+    <div class="td-correction"><p><code>rm notes</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-chmod" data-comparer="commande" data-reponse="chmod 755 cours|chown prof cours|kill 450|pwd">
+    <p class="td-consigne">Des droits, un nom, un numéro : pas des dossiers ?</p>
+    <div class="td-correction"><p><code>chmod 755 cours</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-fichiers" data-comparer="commande" data-fichiers="Makefile|LISEZMOI" data-reponse="mv Makefile ../TP1|ls conf.d/">
+    <p class="td-consigne">Un fichier sans extension, un dossier avec un point ?</p>
+    <div class="td-correction"><p><code>mv Makefile ../TP1</code></p></div>
+  </section>
+  <section class="td-q" data-type="courte" id="e-cmd-chemin" data-comparer="commande" data-reponse="/home/eleve/nsi|/home/eleve/L.txt">
+    <p class="td-consigne">Un chemin seul ?</p>
+    <div class="td-correction"><p><code>/home/eleve/nsi</code></p></div>
+  </section>
 
   <h2 class="td-partie">Échelle d'aide</h2>
   <section class="td-q" data-type="courte" id="e8" data-seuils="2 3" data-reponse="7">

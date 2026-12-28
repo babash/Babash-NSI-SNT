@@ -179,6 +179,16 @@ CAS = [
     ('essais', 'e-unite', ['20 kg', '20kg', '20 KG', '20  kg'], ['2 kg', '200kg', '20 g', '20', '2 0kg', '20 kg 5']),
     ('essais', 'e-unite2', ['350 k€', '350k€', '350 K€'], ['35 k€', '3500k€', '350 €', '350', '35 0k€']),
     ('essais', 'e-unite3', ['chmod 600 logs.txt', 'ps7 ps6', '20 points'], ['chmod 600logs.txt', 'ps7ps6', '20points']),
+    # T510 (règle R13) : comme Linux les lit ; un « / » final seulement après ce qui peut être un dossier
+    ('essais', 'e-cmd-grep', ['grep password L.txt', 'grep  "password"  L.txt', 'grep password<L.txt', 'grep password <L.txt', 'grep "password"< L.txt'],
+     ['grep password L.txt/', 'grep password < L.txt/', 'grep password </ L.txt', 'grep password/ L.txt', 'grep "password"L.txt', 'grep/ password L.txt', 'Grep password L.txt', 'grep passwordL.txt']),
+    ('essais', 'e-cmd-cp', ['cp web.html ../TP1', 'cp web.html ../TP1/', 'cp web.html "../TP1"/', 'cp web.html ../TP1/web.html', '$ cp  web.html ../TP1/'],
+     ['cp web.html/ ../TP1', 'cp web.html ../TP1/web.html/', 'cp/ web.html ../TP1', 'cp "web.html"../TP1', 'cp ../TP1/ web.html', 'cp web.html ../tp1/']),
+    ('essais', 'e-cmd-cd', ['cd ../Projets', 'cd ../Projets/', 'cd ..;cd Projets', 'cd ../; cd Projets/', 'cd .. ;cd Projets/'], ['cd/ ../Projets', 'cd ../projets/', 'cd ..;/ cd Projets', 'cd .. cd Projets', 'cd .. & cd Projets']),
+    ('essais', 'e-cmd-rm', ['rm notes', 'rm -r archives', 'rm -r archives/'], ['rm notes/', 'rm archives/', 'rm archives', 'rm/ notes']),
+    ('essais', 'e-cmd-chmod', ['chmod 755 cours', 'chmod 755 cours/', 'chown prof cours/', 'kill 450', 'pwd'], ['chmod 755/ cours', 'chown prof/ cours', 'kill 450/', 'pwd/']),
+    ('essais', 'e-cmd-fichiers', ['mv Makefile ../TP1', 'mv Makefile ../TP1/', 'ls conf.d', 'ls conf.d/'], ['mv Makefile/ ../TP1', 'mv Makefile/ ../TP1/']),
+    ('essais', 'e-cmd-chemin', ['/home/eleve/nsi', '/home/eleve/nsi/', '/home/eleve/L.txt'], ['/home/eleve/L.txt/', 'home/eleve/nsi', '/home/eleve/Nsi']),
     ('essais', 'e-phrase', ['7', 'il y en a 7', 'renvoie 7', '7 jours', 'il y en a 7 jours'], ['5', 'il y en a 5', 'renvoie 6', '75', 'il y en a 77']),
 ]
 
@@ -438,6 +448,13 @@ def essais_t261(p, base, pages):
     ok(not e, f'verifier-td.py : data-largeur-papier="pleine" sur une courte, accepté ({e})')
     e = erreurs('<pre class="td-code" data-largeur-papier="pleine">x = 1</pre>')
     ok(len(e) == 1, f'verifier-td.py : data-largeur-papier="pleine" sur un cadre de code, refusé ({e})')
+    # (T510) data-fichiers : des noms seuls, et seulement pour des commandes
+    q510 = lambda a, c: f'<section class="td-q" data-type="courte" id="z3" {a} data-comparer="{c}" data-reponse="ls"><p class="td-consigne">C</p></section>'
+    e = erreurs(q510('data-fichiers="Makefile|LISEZMOI"', 'commande'))
+    ok(not e, f'verifier-td.py : data-fichiers sur une commande, accepté ({e})')
+    for a, c in (('data-fichiers=""', 'commande'), ('data-fichiers="projets/Makefile"', 'commande'), ('data-fichiers="a | b"', 'commande'), ('data-fichiers="Makefile"', 'code')):
+        e = erreurs(q510(a, c))
+        ok(len(e) == 1 and 'data-fichiers' in e[0], f'verifier-td.py : refusé : {a}, mode {c} ({e})')
     # (T472) data-verbe-papier : un span autour du mot seul
     e = erreurs('<p class="td-consigne"><span data-verbe-papier="Donner">Donne</span> <code>x</code>.</p>')
     ok(not e, f'verifier-td.py : data-verbe-papier sur un span, accepté ({e})')
@@ -637,6 +654,11 @@ def main():
         ok(vis('#e8 .td-actions button:has-text("Voir la correction")'), 'e8, 3e essai faux : la correction')
         repondre(p, 'e9', '5')
         ok('Et le week-end' in p.inner_text('#e9 .td-retour-zone'), 'e9 (aussitot) : le retour ciblé tout de suite')
+        # T510 : un « / » de trop n'empêche pas le retour ciblé du mode « commande »
+        for v in ('cp ../TP1 web.html', 'cp ../TP1/ web.html'):
+            p.goto(pages['essais']); p.evaluate('localStorage.clear()'); p.goto(pages['essais'])
+            repondre(p, 'e-cmd-cp', v); p.click('#e-cmd-cp button:has-text("coup de pouce")')
+            ok('Quel est le dossier' in p.inner_text('#e-cmd-cp'), f'e-cmd-cp « {v} » : retour ciblé montré')
         # T368 (suite du Gardien T358) : une fausse réponse écrite en phrase reçoit le retour ciblé de sa valeur, avec la
         # même tolérance que la bonne réponse ; une autre valeur fausse, non
         for v, attendu in [('5', True), ('il y en a 5', True), ('renvoie 5', True), ('5 jours', True), ('il y en a 5 jours', True),
