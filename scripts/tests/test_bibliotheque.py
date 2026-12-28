@@ -225,6 +225,19 @@ def main():
         avis = [" ".join(l.split()) for l in t.splitlines() if "adresse que tu as suivie" in l]
         cas("deux filtres inconnus : les deux sont dits, dans l'ordre des filtres",
             len(avis) == 1 and "un niveau inconnu (« zz-niveau ») et un type inconnu (« zz-type ») : voir toute la bibliothèque." in avis[0], avis)
+        # T473 : l'énumération « A », « A et B », « A, B et C », la phrase entière (espaces insécables ramenées à des espaces)
+        debut, fin = "L'adresse que tu as suivie nomme ", " : voir toute la bibliothèque."
+        for suite, quoi, liste in (
+                ("?type=zz-type", "un seul filtre inconnu", "un type inconnu (« zz-type »)"),
+                ("?type=zz1,zz2", "deux valeurs inconnues d'un même filtre", "des types inconnus (« zz1 », « zz2 »)"),
+                ("?type=zz-type&niv=zz-niveau&duree=zz-duree", "trois filtres inconnus",
+                 "un niveau inconnu (« zz-niveau »), un type inconnu (« zz-type ») et une durée inconnue (« zz-duree »)"),
+                ("?type=zz-type&niv=zz-niveau&duree=zz-duree&lang=zz-lang", "quatre filtres inconnus",
+                 "un niveau inconnu (« zz-niveau »), un type inconnu (« zz-type »), une durée inconnue (« zz-duree ») "
+                 "et un langage inconnu (« zz-lang »)")):
+            ouvrir(page, suite)
+            avis = [" ".join(l.split()) for l in page.inner_text("main").splitlines() if "adresse que tu as suivie" in l]
+            cas(f"{quoi} : l'énumération est « A », « A et B » ou « A, B et C »", avis == [debut + liste + fin], avis)
         # Aucune valeur connue d'un filtre n'est dite inconnue : chaque valeur des référentiels, passée dans l'adresse
         refs = json.load(open(os.path.join(racine, "donnees", "referentiels", "valeurs.json"), encoding="utf-8"))
         pix = json.load(open(os.path.join(racine, "donnees", "referentiels", "competences-pix.json"), encoding="utf-8"))
