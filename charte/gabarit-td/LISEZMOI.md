@@ -33,6 +33,20 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
+## Nouveautés du 28/12 (T510) : les commandes Linux, `data-comparer="commande"`
+
+La réponse est lue comme Linux la lit (règle R13).
+
+- **Compte** : la casse, l'ordre des mots, les guillemets : `"password"` et `password` sont deux écritures, à mettre toutes les deux dans `data-reponse`. Un mot va jusqu'à l'espace suivante : `grep "password"L.txt` est refusé.
+- **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre des options d'une lettre, les espaces autour de `<`, `>`, `;` et `&&`.
+- **Le `/` final** : `cd Projets/` vaut `cd Projets`, `cat L.txt/` est refusé. Tu n'as rien à écrire : le moteur refuse le `/` après une commande, un nom à extension (`L.txt`, `*.html`), les droits de `chmod`, le nom de `chown`, la source de `cp` et le nom de `rm` sans `-r`, et tous les mots d'une commande qui ne prend pas de dossier (`cat`, `grep`, `kill`, `man`…).
+- **Deux cas à déclarer** :
+  - un **fichier sans extension** : `data-fichiers="Makefile|LISEZMOI"`, sur la question, la partie ou `<main>`. Sans cela, `mv Makefile/ ../TP1` est accepté ;
+  - un **dossier que le moteur refuserait** (un point dans son nom, ou une commande hors de sa liste) : écris-le avec son `/` dans `data-reponse` (`ls conf.d/`, `grep -r nsi cours/`). Les deux écritures sont alors acceptées.
+- **Les retours ciblés** (`data-si`) ne regardent pas le `/` final : `cp ../TP1/ web.html` reçoit le retour de `cp ../TP1 web.html`.
+- **Limite** : `|` sépare les réponses dans `data-reponse` ; une réponse qui contient un tube ne s'écrit pas encore.
+- Vérifier une feuille : `charte/essais/rejouer-saisies.py --tout feuille.html` ajoute et retire un `/` à chaque mot de chaque réponse, avec l'ancien moteur et le nouveau.
+
 ## Nouveautés du 28/12 (T483, T489) : le titre de l'onglet, le PDF d'un document
 
 - **Le `<title>` d'une feuille commence par son genre** : « TD&#xa0;: Titre », avec l'espace insécable écrite par son code (`<title>TD&#xa0;: Lire un arbre</title>`). Enseignant, 8/12 : « tout ce qui est TD commence par TD » ; « Plutôt TD : ». `nouveau-td.py` l'écrit, avec le genre de `--genre` (« DM&#xa0;: … », « TP&#xa0;: … »), ou « CC&#xa0;: … » avec `--controle`, quel que soit `--genre` (la puce du bandeau reste « Contrôle ») ; plus de « : TD en ligne » à la fin. **Le bandeau (`h1`) garde le titre seul** : sa puce dit déjà le genre. Donner à `--titre` le titre sans préfixe.
@@ -552,7 +566,7 @@ Rien à écrire dans la page. Le papier ne change pas (ses propres règles : une
 | question `sortie`, ligne qui commence par `[` `(` `{` et finit par `]` `)` `}` | `[1,2,5,8]` pour `[1, 2, 5, 8]` (espaces après une virgule, un deux-points, contre un crochet) ; automatique | `[1, 2, 8, 5]`, `1 2 5 8` |
 | `data-tolerer="casse"` (question, partie ou `<main>`) | `select nom from eleve` en mode `code` | toute autre requête |
 | `data-tolerer="accord"` | `droit`, `droites` pour `droite` (le e et le s de fin de mot) | `gauche` |
-| `data-comparer="commande"` (T140) | comme le shell : `ls -al` = `ls -l -a` = `ls -la`, invite `$`, espaces multiples, `dossier/` | `LS -la`, `ls -l` |
+| `data-comparer="commande"` (T140, T510) | comme le shell : `ls -al` = `ls -l -a` = `ls -la`, invite `$`, espaces multiples, `dossier/` (Nouveautés du 28/12, T510) | `LS -la`, `ls -l`, `cat L.txt/`, `grep "password"L.txt` |
 | `data-distinct` (trous, T140) | deux cases qui demandent deux éléments différents n'acceptent pas la même réponse | |
 
 `verifier-td.py` refuse une valeur inconnue de `data-comparer`, `data-tolerer`, `data-seuils`, `data-pages-cible`, `data-hauteur`/`data-largeur` d'un cadre hors de 10 à 260 mm (attention : sur une question `trous`, `data-largeur` reste la largeur des cases en caractères, T123b), et une question d'un autre type dans `td-automatismes`.

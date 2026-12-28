@@ -2,12 +2,14 @@
 """Les mêmes saisies, avec le moteur de REF et avec celui de la copie : même verdict, même retour ? (T472)
 
 Usage (à la racine du dépôt) :
-  python3 -I charte/essais/rejouer-saisies.py [--ref origin/main] [page.html …]     (sans page : toutes les pages de TD)
+  python3 -I charte/essais/rejouer-saisies.py [--ref origin/main] [--tout] [page.html …]     (sans page : toutes les pages de TD)
+  --tout : écrit toutes les différences, au lieu des 10 premières de chaque page
 
 Chaque page est ouverte deux fois (le moteur de REF servi à la place de celui de la copie, comme comparer-moteurs.py).
 Dans la page, chaque question qui se corrige sans Python reçoit des saisies, puis un clic sur « Vérifier » :
 - courte : ses réponses permises et les valeurs de ses retours ciblés (12 de chaque au plus), la même en majuscules, avec
-  un « x » collé, « zzz » et « 0 » ;
+  un « x » collé, « zzz » et « 0 » ; en mode « commande » (T510) : toutes ses réponses permises, et chacune avec un « / »
+  ajouté ou retiré à la fin de chaque mot, puis sans l'espace qui suit un guillemet ;
 - choix : la bonne réponse, chaque option seule, toutes ;
 - code à trous : les réponses modèles, puis une case fausse à la fois (4 au plus), puis tout faux ;
 - trouve l'erreur : la bonne ligne et sa correction, la correction sur une autre ligne, une correction fausse ;
@@ -39,6 +41,11 @@ JOUER = r"""async () => {
     const alts = (o.getAttribute('data-reponse') || '').split('|');
     if (type === 'courte' && champ()) {
       const si = [...o.querySelectorAll('.td-retour[data-si]')].flatMap(r => r.getAttribute('data-si').split('|'));
+      if (/^commande/.test(o.getAttribute('data-comparer') || '')) {
+        const plus = new Set(alts);
+        alts.forEach(a => { const m = a.split(' '); m.forEach((x, k) => { const y = m.slice(); y[k] = /.\/$/.test(x) ? x.slice(0, -1) : x + '/'; plus.add(y.join(' ')); }); plus.add(a.replace(/(["']) /g, '$1')); });
+        plus.forEach(v => { mettre(champ(), v); juger(v); });
+      }
       [...alts.slice(0, 12), ...si.slice(0, 12), alts[0].toUpperCase(), alts[0] + 'x', 'zzz', '0'].forEach(v => { mettre(champ(), v); juger(v); });
     } else if (type === 'qcu' || type === 'cases') {
       const inp = [...s.querySelectorAll('.td-choix input')];
@@ -65,6 +72,8 @@ JOUER = r"""async () => {
 
 def main():
     a = ARGS[1:]
+    tout = '--tout' in a
+    a = [x for x in a if x != '--tout']
     if '--ref' in a:
         i = a.index('--ref'); cm.REF = a[i + 1]; del a[i:i + 2]
     pages = a or sorted(l.strip()[2:] for l in os.popen(f"cd {cm.RACINE} && grep -rl 'td-en-ligne.js' --include=*.html . ")
@@ -82,7 +91,7 @@ def main():
             n += len(r[0]); questions += len({x[0] for x in r[0]}); justes += sum(x[2] for x in r[0])
             faux = [(x, y) for x, y in zip(*r) if x != y] + ([('nombre de saisies', len(r[0]), len(r[1]))] if len(r[0]) != len(r[1]) else [])
             ecarts += len(faux)
-            for f in faux[:10]:
+            for f in faux if tout else faux[:10]:
                 print(f'  {pg} : {f}', flush=True)
         b.close()
     h.shutdown()
