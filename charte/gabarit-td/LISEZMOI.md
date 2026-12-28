@@ -36,7 +36,8 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 ## Nouveautés du 28/12 (T510) : les commandes Linux, `data-comparer="commande"`
 
 - **Compte** : la casse, l'ordre des mots, les guillemets : `"password"` et `password` sont deux écritures, à mettre toutes les deux dans `data-reponse`. Un mot va jusqu'à l'espace suivante : `grep "password"L.txt` est refusé.
-- **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre et la place des options (`ls TP1 -l` vaut `ls -l TP1`), sauf pour `kill` : après le numéro, bash ne les lit pas, et `kill 450 -KILL` est refusé ; les espaces autour de `<`, `>`, `;` et `&&`.
+- **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre et la place des options d'une lettre (`ls TP1 -l` vaut `ls -l TP1`), les espaces autour de `<`, `>`, `;` et `&&`.
+- **`kill`** : une option écrite après le numéro est refusée (`kill 450 -KILL`), comme par bash.
 - **Le `/` final** : `cd Projets/` vaut `cd Projets`, `cat L.txt/` est refusé. Tu n'as rien à écrire : le moteur refuse le `/` après une commande, un nom à extension (`L.txt`, `*.html`), les droits de `chmod`, le nom de `chown`, la source de `cp` et le nom de `rm` sans `-r`, et tous les mots d'une commande qui ne prend pas de dossier (`cat`, `grep`, `kill`, `man`…).
 - **Deux cas à déclarer** :
   - un **fichier sans extension** : `data-fichiers="Makefile|LISEZMOI"`, sur la question ou `<main>`. Sans cela, `mv Makefile/ ../TP1` est accepté ;
