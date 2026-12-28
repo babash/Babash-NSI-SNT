@@ -124,6 +124,9 @@
                  display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1px; }
         footer .credit { flex-basis: 100%; text-align: center; font-size: 0.62rem; overflow-wrap: anywhere; }
         footer a { color: inherit; }
+        /* T474 : sur papier, l'adresse du code source se lit en entier, une ligne en fin de document (comme les TD) */
+        @media screen { footer .papier-seul { display: none; } }
+        @media print { footer .ecran-seul { display: none; } }
         @media screen and (max-width: 230mm) {
             .page { width: auto; max-width: 210mm; height: auto; min-height: 0; margin: 8px; padding: 14px; }
             p, li, td, th, .info-box { overflow-wrap: break-word; }
@@ -479,6 +482,6 @@ def MAJ_compte_bancaire(solde, verrou):
 </div>
 <p style="text-align: center; font-size: 0.8rem; font-style: italic; margin-top:-5px;">Lecture du cycle : P1 attend R2 détenue par P2, qui attend R1 détenue par P1.</p>
 <p><strong>Les exercices type bac</strong> (états, Round Robin, SJF, priorités, interblocage, verrou) sont dans le TD en ligne, auto-corrigé et imprimable : <a href="ordonnancement-td/">TD Ordonnancement</a>.</p>
-<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Cours 4/4</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/ordonnancement.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
+<footer><span>NSI — Terminale | Architecture matérielle, systèmes d'exploitation</span><span>Cours 4/4</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a><span class="ecran-seul"> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/ordonnancement.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></span><span class="credit papier-seul" aria-hidden="true">Code source sur GitHub : <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/ordonnancement.html" tabindex="-1">github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/ordonnancement.html</a></span></footer></div>
 
 </body></html>
