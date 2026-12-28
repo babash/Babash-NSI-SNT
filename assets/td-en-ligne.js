@@ -1284,6 +1284,13 @@
     this.zone.appendChild(el('div', { class: 'td-ligne-champ' }, [el('label', { for: id, class: etiq ? null : 'td-etiquette-defaut', text: etiq || 'Ta réponse :' }), this.champ]));
     this.mettreDeCote();
   };
+  // la longueur imprimée d'une consigne : sans ce qui est réservé à l'écran (T472 : une consigne qui porte ses deux textes,
+  // data-consigne-papier ou data-verbe-papier, comptait les deux, et pouvait sortir de sa rangée ou de son tableau)
+  function longueurSans(e, classe) {
+    var d = e.cloneNode(true);
+    d.querySelectorAll('.' + classe).forEach(function (x) { x.remove(); });
+    return d.textContent.replace(/\s+/g, ' ').trim().length;
+  }
   // sur papier, une réponse courte simple (une consigne, une ligne à remplir, ni code ni tableau ni figure) tient
   // sur une seule ligne : la consigne, puis la ligne à remplir (T123c, « Resserrer »). Écran inchangé.
   var IMPRIME_SANS = /^(td-aide|td-correction|td-retour|td-attendu|td-q-titre|td-consigne|td-reponse)$/;
@@ -1297,7 +1304,7 @@
     var consignes = 0, ok = true;
     Array.prototype.forEach.call(this.s.children, function (c) {
       if (c.matches('script, [data-support="ecran"], .td-plus-loin:not([data-support="papier"])')) return;
-      if (c.matches('p.td-consigne')) { consignes++; if (c.querySelector('pre, table, svg, img, figure, ul, ol, br') || c.textContent.replace(/\s+/g, ' ').trim().length > 150) ok = false; return; }
+      if (c.matches('p.td-consigne')) { consignes++; if (c.querySelector('pre, table, svg, img, figure, ul, ol, br') || longueurSans(c, 'td-ecran-seul') > 150) ok = false; return; }
       if (!Array.prototype.some.call(c.classList, function (k) { return IMPRIME_SANS.test(k); })) ok = false;
     });
     return ok && consignes === 1;
@@ -1789,7 +1796,7 @@
     // un long squelette (plus de 20 lignes) coûte une page : sur papier, une ligne le signale à la place, sauf
     // data-depart-papier="oui" ; data-depart-papier="non" ne l'imprime jamais (T123c)
     if (depart.trim() && choixDepart !== 'non' && longDepart > DEPART_MAX && choixDepart !== 'oui') {
-      this.zone.appendChild(el('p', { class: 'td-depart-note td-papier-seul', 'aria-hidden': 'true', text: 'Code de départ : ' + longDepart + ' lignes, dans la page en ligne. Écris ici ce que tu ajoutes.' }));
+      this.zone.appendChild(el('p', { class: 'td-depart-note td-papier-seul', 'aria-hidden': 'true', text: 'Code de départ : ' + longDepart + ' lignes, dans la page en ligne. Écrire ici les lignes à ajouter.' }));
     } else if (depart.trim() && choixDepart !== 'non') {
       var dejaVu = Array.prototype.some.call(s.querySelectorAll('pre.td-code'), function (p) {
         return !p.closest('.td-correction') && (p.getAttribute('data-source') || p.textContent).trim() === depart.trim();
@@ -1899,6 +1906,15 @@
     // T268 (C22) : une consigne qui change sur papier, sans écrire deux span : data-consigne-papier="…" (du texte) sur
     // p.td-consigne. Le moteur en fait les deux span habituels (td-ecran-seul : la consigne écrite ; td-papier-seul : le
     // texte de l'attribut), avant de lire les questions : les tableaux de questions et les outils les voient comme écrits.
+    // T472 : un seul mot change sur papier (le verbe, à l'infinitif) : <span data-verbe-papier="Donner">Donne</span>, dans
+    // une consigne, un paragraphe ou un titre. Le reste de la phrase, son code compris, n'est écrit qu'une fois. Les
+    // deux mêmes span, dans le span de la page.
+    this.r.querySelectorAll('span[data-verbe-papier]').forEach(function (c) {
+      var ecran = el('span', { class: 'td-ecran-seul' });
+      while (c.firstChild) ecran.appendChild(c.firstChild);
+      c.appendChild(ecran);
+      c.appendChild(el('span', { class: 'td-papier-seul', text: c.getAttribute('data-verbe-papier') }));
+    });
     this.r.querySelectorAll('p.td-consigne[data-consigne-papier]').forEach(function (c) {
       var ecran = el('span', { class: 'td-ecran-seul' });
       while (c.firstChild) ecran.appendChild(c.firstChild);
@@ -1907,7 +1923,7 @@
     });
     // titre long : réduction mesurée (26 caractères tiennent à la taille normale, 31 à la taille réduite)
     var h1 = this.r.querySelector('.td-bandeau h1');
-    if (h1) { var lg = h1.textContent.replace(/\s+/g, ' ').trim().length; if (lg > 31) h1.classList.add('td-titre-tres-long'); else if (lg > 26) h1.classList.add('td-titre-long'); }
+    if (h1) { var lg = longueurSans(h1, 'td-papier-seul'); if (lg > 31) h1.classList.add('td-titre-tres-long'); else if (lg > 26) h1.classList.add('td-titre-long'); }
     // numérotation (T123c) : une suite de numéros pour l'écran, une pour le papier. Une question data-support="ecran"
     // ne compte que sur l'écran, une data-support="papier" que sur le papier : les deux variantes d'une question qui
     // se suivent portent le même numéro, et aucun support ne saute de numéro (5 questions à l'écran pour un tableau
@@ -2149,7 +2165,7 @@
     groupes.forEach(function (g) {
       var lignes = g.map(function (q) {
         var c = q.s.querySelector(':scope > p.td-consigne'), etiq = q.s.getAttribute('data-etiquette') || '';
-        return { q: q, c: c, etiq: etiq, etiqMm: largeurEtiq(etiq), besoin: q.placeMain(), long: c ? c.textContent.replace(/\s+/g, ' ').trim().length : 0 };
+        return { q: q, c: c, etiq: etiq, etiqMm: largeurEtiq(etiq), besoin: q.placeMain(), long: c ? longueurSans(c, 'td-ecran-seul') : 0 };
       });
       // une réponse rédigée (libre) a besoin de plus de place qu'un mot ou une valeur
       var redige = g.some(function (q) { return q.type === 'libre'; });

@@ -301,7 +301,7 @@ def chercher(arbre, cle):
   <div class="td-cote-a-cote" data-proportions="3/4" data-ecran="pile" id="c22">
     <div class="td-col">
       <section class="td-q" data-type="trous" id="t1" data-trous-papier="reponse">
-        <p class="td-consigne" data-consigne-papier="Complète la fonction dans les cases.">Recopie et complète la fonction.</p>
+        <p class="td-consigne" data-consigne-papier="Compléter la fonction dans les cases.">Recopie et complète la fonction.</p>
         <pre class="td-code">
 def taille(a):
     if a is None:
@@ -311,6 +311,26 @@ def taille(a):
     </div>
     <div class="td-col"><p id="c22b">La taille compte les nœuds de l'arbre.</p></div>
   </div>
+  <!-- T472 : un seul mot change sur papier (data-verbe-papier), dans un paragraphe, une consigne avec du code, deux verbes ;
+       quatre consignes courtes (48 caractères au plus) qui portent leurs deux textes : un tableau de deux colonnes sur
+       papier, comme si elles n'en portaient qu'un -->
+  <p id="v0"><span data-verbe-papier="Lire">Lis</span> chaque ligne de <code>notes = [12, 7]</code>.</p>
+  <section class="td-q" data-type="libre" id="v1" data-lignes="2">
+    <p class="td-consigne"><span data-verbe-papier="Lire">Lis</span> <code>notes[1]</code>, puis <span data-verbe-papier="expliquer">explique</span> la valeur de <code>len(notes)</code>.</p>
+  </section>
+  <h3 id="v-titre">Quatre questions courtes</h3>
+  <section class="td-q" data-type="courte" id="v2" data-reponse="12">
+    <p class="td-consigne" data-consigne-papier="Donner la valeur de l'élément d'indice 0.">Donne la valeur de l'élément d'indice 0.</p>
+  </section>
+  <section class="td-q" data-type="courte" id="v3" data-reponse="7">
+    <p class="td-consigne"><span data-verbe-papier="Donner">Donne</span> la valeur de <code>notes[1]</code>.</p>
+  </section>
+  <section class="td-q" data-type="courte" id="v4" data-reponse="2">
+    <p class="td-consigne"><span data-verbe-papier="Donner">Donne</span> la longueur de <code>notes</code>.</p>
+  </section>
+  <section class="td-q" data-type="courte" id="v5" data-reponse="19">
+    <p class="td-consigne"><span data-verbe-papier="Calculer">Calcule</span> la somme des deux notes.</p>
+  </section>
   <!-- T268 : la légende du symbole des bonus, posée par le moteur (un span vide), et une légende déjà écrite avec « ★ » -->
   <p id="leg1">Légende posée par le moteur : <span class="td-legende-bonus"></span></p>
   <p id="leg2">Légende déjà écrite : Question marquée&nbsp;&#x2605;&nbsp;: en plus, pour aller plus loin.</p>
