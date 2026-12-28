@@ -109,10 +109,10 @@ charte/                     les pages de démonstration du Designer, sans lien d
                             du miroir coloré de l'éditeur d'Alien Python (tester-alien-miroir.py)
 qcm/                        les QCM Pronote (qcm/LISEZMOI.md) : par niveau (snt/, nsi-premiere/,
                             nsi-terminale/), le fichier XML Moodle à importer dans Pronote, l'aperçu
-                            élève et le corrigé enseignant·e de chaque quiz, liés depuis sa fiche de la
-                            bibliothèque (pas depuis les onglets) ;
+                            élève et le corrigé enseignant·e de chaque QCM, liés depuis sa fiche de la
+                            bibliothèque (les onglets ne montrent que ceux que la vitrine place) ;
                             sources/ (les sources JSON, d'où tout est construit, et le script
-                            de calcul d'un quiz, <id>-calculs.py) et outils/ (construire_qcm.py,
+                            de calcul d'un QCM, <id>-calculs.py) et outils/ (dont construire_qcm.py,
                             verifier_qcm.py, essais_a_l_envers.py, et les dessins des arbres :
                             dessiner_arbres_qcm.py, qcm_dessins.py) ; essais/ (les fichiers
                             d'essai d'import dans Pronote, un par chose essayée)

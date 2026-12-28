@@ -62,10 +62,9 @@ Le fichier `.github/workflows/verifier.yml` lance cinq contrôles, visibles dans
   (`scripts/tests/test_depots_renommes.py`, depuis le 21 novembre 2026) :
   une branche qui casserait la publication est ainsi repérée avant d'arriver sur `main`. Les avertissements et les informations sont dans le
   résumé du run, sans échec, et les erreurs et avertissements apparaissent aussi en
-  annotations sur les fichiers concernés. Les quinze avertissements connus (l'éditeur d'Alien
-  Python, les TD 1 et 2 de POO, la licence de la fiche Python de SNT, deux sites en `http://`,
-  les critères de l'éditeur de neuf notebooks Capytale de l'enseignant : voir
-  [les données de la bibliothèque](BIBLIOTHEQUE.md)) y figurent donc à chaque run. Le thésaurus des notions est aussi
+  annotations sur les fichiers concernés. Les avertissements connus (des écarts réels
+  et des rappels à relire : voir [les données de la bibliothèque](BIBLIOTHEQUE.md)) y figurent donc à
+  chaque run, et le bilan de la validation en donne le nombre. Le thésaurus des notions est aussi
   comparé à celui de `main` (pour un envoi sur `main`, à celui d'avant l'envoi) : une notion
   publiée qui a disparu fait échouer le contrôle, car un identifiant publié est définitif. Une
   branche en retard sur `main` y échoue aussi quand `main` a reçu des notions depuis (elles

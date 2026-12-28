@@ -381,14 +381,14 @@ Quand c'est utile, la fiche note aussi :
 
 Pour une création de l'enseignant, un critère à `false`, ou un éditeur de code dont les
 critères ne sont pas notés, donne un avertissement du script de validation ; pour une
-ressource externe, qui ne se modifie pas, c'est une simple information. Quinze fiches ont un
-avertissement, car ce sont des écarts réels : l'éditeur d'Alien Python, une zone de texte
-simple, ne remplit aucun des cinq critères ; les pages des TD 1 et 2 de POO ne sont ni
-responsives ni auto-correctives ; la licence de la fiche Python de SNT, faite d'après la fiche
-Compute-it, n'est pas connue ; deux sites de collègues ne sont qu'en `http://` ; les critères de
-l'éditeur de neuf notebooks Capytale de l'enseignant (l'éditeur de Capytale) restent à noter. Ces
-écarts seront repris lors de la revue des ressources publiées ; d'ici là, la validation avec
-`--strict` (ci-dessous) échoue sur ces quinze avertissements.
+ressource externe, qui ne se modifie pas, c'est une simple information. Le bilan, à la fin
+du script, donne leur nombre. Certains avertissements sont des écarts réels, à reprendre lors de
+la revue des ressources publiées : l'éditeur d'Alien Python, dont la fiche ne coche aucun des
+cinq critères ; les pages de TD qui ne sont pas auto-correctives ; la licence de la fiche Python
+de SNT, faite d'après la fiche Compute-it, qui n'est pas connue ; deux sites de collègues qui ne
+sont qu'en `http://` ; les critères de l'éditeur de notebooks Capytale de l'enseignant, à noter.
+D'autres sont des rappels à relire, souvent normaux : une notion de première revue en terminale,
+par exemple. D'ici là, la validation avec `--strict` (ci-dessous) échoue.
 
 Les fiches écrites le 12 novembre 2026 ont le statut « à revoir » : l'enseignant les relira. Le
 Système d'exploitation humain, jamais essayé en classe et pas fini, a le statut « brouillon ».

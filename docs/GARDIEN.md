@@ -194,7 +194,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   avec ce moteur (corrigé dans la page et refait le 21 décembre 2026, T457). Ce qui suit dit comment on comparait un
   PDF de TD qui n'avait pas encore été refait (depuis le 21 décembre 2026, ils le sont tous). Du 24 novembre 2026 (T123d, puis T123e : questions courtes en tableau, cases à la mesure de la
   réponse, codes coupables, robot à côté de sa grille) au 14 décembre, aucun PDF de TD publié n'était fait avec le
-  moteur publié : la feuille régénérée par `charte/imprimer-td.py` en différait. Pour un PDF pas encore refait, on compare un PDF publié au PDF régénéré avec le
+  moteur publié : la feuille régénérée par `charte/imprimer-td.py` en différait. Pour un PDF pas encore refait, on comparait le PDF publié au PDF régénéré avec le
   moteur de `0b44455` (`assets/td-en-ligne.js` et `.css` de ce commit ; `charte/imprimer-td.py` de `main` imprime de même) : au 24 novembre, 77 PDF sur 85 lui
   étaient identiques en texte et en pages (dont les 8 des TD type bac publiés le 24/11) ; les 8 autres (`golden-sac`,
   `dm-cryptographie`, `exercices-liste-ou-dictionnaire`, `dm-conversion-binaire-liste`, `dm-poo-fraction`, `dm-poo-itineraire`,
@@ -203,18 +203,18 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   refaits le 14 décembre 2026 (T310, publiée par T312) avec le moteur publié ce jour-là : ils se comparent à
   `charte/imprimer-td.py` de `main` (4 et 5 pages, comme avant ; leur ligne « Code source sur GitHub », en fin de feuille,
   écrit l'adresse du dépôt en entier, et ni elle ni la licence ne sont plus des liens cliquables : il n'y reste qu'un
-  lien, vers le cours-quizz ; refaits le 15 décembre 2026 par T369, ils ont retrouvé ces deux liens). Leurs pages sont moins pleines qu'avec l'ancien moteur ; la page de `main` d'avant T310,
-  imprimée avec le moteur de `main`, donne les mêmes mesures et le même lien unique : ces deux changements viennent du
-  moteur. La remise en page papier de ces deux TD est une suite. Le moteur du 1er décembre 2026
+  lien, vers le cours-quizz ; refaits le 15 décembre 2026 par T369, ils ont retrouvé ces deux liens). Leurs pages étaient moins pleines qu'avec l'ancien moteur ; la page de `main` d'avant T310,
+  imprimée avec le moteur de `main`, donnait les mêmes mesures et le même lien unique : ces deux changements venaient du
+  moteur. Golden Sac est recomposé depuis le 15 décembre 2026 ; la remise en page papier du DM de cryptographie
+  (5 pages) reste une suite. Le moteur du 1er décembre 2026
   (T177) change encore l'impression de toutes les feuilles (cases de « Je sais… », lignes d'écriture, choix, deux
   lignes pour une réponse longue) : les PDF figés n'ont alors pas été régénérés (plus de 10 auraient changé ; la liste
   est au rapport du Gardien T181), et chaque feuille garde son nombre de pages. Quand seul l'en-tête d'une page change
-  (un nombre de questions faux, T212), le PDF figé se refait avec le moteur qui l'a fait : une copie de `0b44455`, où
-  l'on pose la page corrigée, puis `charte/imprimer-td.py` de cette copie ; le PDF ne diffère alors du précédent que
-  par l'en-tête (comparé au pixel près, page par page). De même quand une consigne imprimée change de quelques mots
-  (T226 : la question 3 des conversions OSPF ne dit plus « arrondi à l'entier supérieur ») : on vérifie d'abord que la
-  copie de `0b44455` refait à l'identique le PDF publié avec la page de `main`, puis on la refait avec la page
-  corrigée, et seule la zone de la consigne change. Deux questions à trous (`td-bac-processus` feuille 2 q11,
+  (un nombre de questions faux, T212), ou quelques mots d'une consigne imprimée (T226 : la question 3 des conversions
+  OSPF ne dit plus « arrondi à l'entier supérieur »), le PDF figé se refait avec le moteur qui l'a fait : depuis le
+  21 décembre 2026, celui de `main` (avant, une copie de `0b44455`, où l'on posait la page corrigée). On vérifie
+  d'abord que ce moteur refait à l'identique le PDF publié avec la page de `main`, puis on le refait avec la page
+  corrigée : seule la zone changée diffère (comparé au pixel près, page par page). Deux questions à trous (`td-bac-processus` feuille 2 q11,
   `rappels-morpion` q11 ; T225) exécutent le code rempli avec un préambule caché qui lance des appels juste après le
   code de l'élève (`sys.setprofile`), en attendant des tests cachés pour les trous dans le moteur : on les rejoue
   dans une même page, à la suite (combinaisons fausses puis justes, puis une autre question exécutée par Python),
@@ -350,8 +350,9 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   de la machine, avant que l'outil pose les siennes. Ces corrigés sortent bien sur la machine des sessions, qui a Inter ;
   sur la machine réduite à une seule police, l'outil écrit, sans le dire, trois PDF sans pied sur deux pages, dont deux
   coupent une explication en bas de page.
-  Quatre documents du même dossier n'écrivent pas encore l'adresse de leur code source (`architecture-materielle`,
-  `os-fiche`, `os-fiche-corrige`, `commandes-terminale-corrige` : un défaut chacun).
+  Un document qui n'imprime pas l'adresse de son code source compte un défaut dans `liens_pdf.py` : au matin du
+  28 décembre 2026 (T477), les quatre autres du même dossier (`architecture-materielle`, `os-fiche`,
+  `os-fiche-corrige`, `commandes-terminale-corrige`).
   Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
@@ -416,6 +417,12 @@ Un lot qui ne change que le titre d'onglet (`<title>`) de pages publiées (T479,
 `document.title` change ; la bibliothèque construite garde les mêmes textes (elle n'indexe pas le
 `<head>`). Le titre enregistré dans un PDF imprimé par Chromium vient du `<title>` : il ne change que
 le jour où le PDF est refait, et le texte et l'image restent alors les mêmes (cinq PDF essayés).
+Un lot de dates des fiches (`dates.modification`, avec parfois une note ou un crédit : T469, T482, T492) se contrôle
+par script : champ par champ, rien d'autre ne change, ni dans les fiches, ni dans la bibliothèque construite (sa date
+de construction mise à part) ; et la liste des fiches se recalcule depuis les fichiers publiés qui ont changé
+(`git diff --name-only`), rapportés aux documents que cite chaque fiche, par leur chemin (`fichier`) ou par leur
+adresse sur le site (`url`) : sans les adresses, les TD type bac et les QCM Pronote manqueraient. Un crédit qui dit
+où se trouve une mention se vérifie sur la page et sur chaque page du PDF.
 Une suite de mise en page sur des feuilles publiées (T487, publiée par T488, 28 décembre 2026 : quatre feuilles
 des TD type bac) garde le même moteur : on sert donc la page de `main` et celle de la branche, et on compare les
 sources balise par balise (mêmes mots, dans le même ordre ; ne changent que les balises et les attributs annoncés),
