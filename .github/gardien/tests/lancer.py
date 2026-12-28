@@ -13,10 +13,10 @@ propre processus :
   t02b     16 cas   règles 19 et 20, intitulés Pix (T02b)
   t26b      4 cas   point médian permis dans les textes, refusé dans les identifiants (T26b)
   t12      24 cas   scripts du contrôle en ligne : attendre_deploiement.py, liens_seconde_passe.py (T12)
-  t19      10 cas   pied de page de l'accueil et de SNT selon reglages.js, dans Chrome (T19)
+  t19      12 cas   pied de page de l'accueil et de SNT selon reglages.js, dans Chrome (T19)
   t45   31/33 cas   lien « Code source sur GitHub », encadré d'erreur, verifier-site.py (T45) ; 31 cas
                     quand le site lit la vitrine (T51b), 33 avec les anciennes listes
-  outils   29 cas   outils du Gardien : caracteres (et PDF lu comme du texte, T125), qcu_forme (T125),
+  outils   30 cas   outils du Gardien : caracteres (et PDF lu comme du texte, T125), qcu_forme (T125),
                     chemins_readme (et N16), zones, contraste_zone (T32),
                     contrastes (onglet coupé au bord d'une bande qui défile, T51 ; plafond du parcours
                     au clavier suivant la page, T215), commun, liens et
