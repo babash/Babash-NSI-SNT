@@ -404,6 +404,15 @@ Un lot qui ne change que le titre d'onglet (`<title>`) de pages publiées (T479,
 `document.title` change ; la bibliothèque construite garde les mêmes textes (elle n'indexe pas le
 `<head>`). Le titre enregistré dans un PDF imprimé par Chromium vient du `<title>` : il ne change que
 le jour où le PDF est refait, et le texte et l'image restent alors les mêmes (cinq PDF essayés).
+Une suite de mise en page sur des feuilles publiées (T487, publiée par T488, 28 décembre 2026 : quatre feuilles
+des TD type bac) garde le même moteur : on sert donc la page de `main` et celle de la branche, et on compare les
+sources balise par balise (mêmes mots, dans le même ordre ; ne changent que les attributs annoncés), puis la page
+que construit Chromium, à l'écran et après `beforeprint`, et les mêmes saisies sur les deux pages (1 344, plus
+22 essais jugés par Python : une question à trous `data-execution="oui"` ne se juge en entier qu'avec lui). Pour
+l'avancement, on sert l'ancienne page, puis la nouvelle, à la même adresse : tant que `data-td-version` ne monte
+pas, une question réussie le reste. À regarder sur le papier : avec `data-trous-papier="reponse"`, chaque case
+suit la longueur de sa réponse, ce qui peut en dire une partie (graphes, feuille 1, question 7 : le nombre d'amis) ;
+`data-largeur` sur la question donne à toutes ses cases la même.
 
 Depuis le 14 décembre 2026 (T305, T308), les consignes des agents ont deux niveaux : `CLAUDE.md`, le
 socle ; un résumé d'une page par domaine (`.claude/consignes/<domaine>.md`) ; le détail
