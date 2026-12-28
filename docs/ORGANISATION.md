@@ -94,7 +94,9 @@ charte/                     les pages de démonstration du Designer, sans lien d
                             (gabarit-td/MISE-EN-PAGE.md, avec mise-en-page.html, l'exemple de
                             chaque moyen, et demonstration.html, celle du moteur du 1/12/2026),
                             trois TD remis en page comme modèles (exemples-mise-en-page/), la page
-                            d'essais du moteur (essais/moteur.html), la
+                            d'essais du moteur (essais/moteur.html), les deux comparaisons d'un
+                            nouveau moteur des TD avec l'ancien (essais/comparer-moteurs.py, page
+                            par page, et essais/rejouer-saisies.py, réponse par réponse), la
                             démonstration du moteur d'avatars (avatars.html), celle du socle des
                             applications (applis.html, avec son mode d'emploi applis.md) et les
                             essais du moteur (tester-equipage.js, joué à chaque envoi par

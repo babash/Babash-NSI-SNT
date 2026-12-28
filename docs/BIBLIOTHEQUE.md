@@ -60,8 +60,8 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   passent d'abord : « cours-quizz » demande un cours-quizz (types Cours et Quizz), « quizz de
   révision » un quizz sans le type Cours, et « QCM », libellé des deux, un quizz ou un QCM Pronote ;
   une recherche qui a un autre mot (« contrôle arbres ») garde l'ordre de la pertinence seule.
-  Tests : `scripts/tests/test_recherche.js` (101 cas le 21 décembre 2026) et
-  `scripts/tests/test_bibliotheque.py` (97 cas le 21 décembre 2026) ; `scripts/pilote_pertinence.py` donne les premiers
+  Tests : `scripts/tests/test_recherche.js` et `scripts/tests/test_bibliotheque.py` (chacun écrit à la fin
+  combien de cas il a joués et combien ont échoué) ; `scripts/pilote_pertinence.py` donne les premiers
   résultats de requêtes réalistes, avant et après ;
 - la **recherche par notions** (critique C16 de l'enseignant ; T171, T325 et T404 ; liste validée mot pour
   mot par l'enseignant le 14 décembre 2026, confirmée le 15, et publiée le 15 décembre 2026 par T366 ;
@@ -108,8 +108,10 @@ l'extérieur (aujourd'hui toutes, puisque rien n'est caché), avec ces documents
   `?statut=`), que la valeur soit choisie ou exclue (`?sans-type=`…). La page donne la valeur entre
   guillemets et un lien vers toute la bibliothèque (« L'adresse que tu as suivie nomme un type inconnu
   (« … ») : voir toute la bibliothèque. »), au lieu de « Aucune ressource ne correspond à ces
-  filtres » ; si une autre valeur de l'adresse donne des résultats, la même phrase vient en note
-  au-dessus de la liste. Les valeurs connues sont celles des référentiels (`valeurs.json`, où une
+  filtres » ; plusieurs filtres inconnus se suivent dans la phrase, « A, B et C » depuis le 28 décembre
+  2026 (T473 : « un niveau inconnu (« … »), un type inconnu (« … ») et une durée inconnue (« … ») ») ; si
+  une autre valeur de l'adresse donne des résultats, la même phrase vient en note au-dessus de la
+  liste. Les valeurs connues sont celles des référentiels (`valeurs.json`, où une
   modalité est de la famille « modalite » et un prérequis de la famille « prerequis », ou « aucun » ;
   `competences-pix.json`) et celles de la page (les durées, dont « inconnue », affichée « Non
   précisée », et les données d'élèves « aucune », « facultative », « collecte »). Une notion clé n'est

@@ -85,7 +85,7 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   (« taille 5 », « 3 appels », « le 8 » : voulu par T368) ; « 4 8kg » reste accepté pour « 48 » avec `data-unite`,
   par les deux moteurs, car un nombre peut s'écrire avec des espaces) ;
   le 15 décembre 2026 (moteur et outils T368, PDF refaits par T369, publiés par T373), **89 PDF figés de TD
-  ont été faits avec le moteur publié ce jour-là** (les 92 PDF figés de TD le sont avec celui du 21 décembre : plus bas), avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
+  ont été faits avec le moteur publié ce jour-là** (depuis le 28 décembre, les 92 PDF figés de TD sont ce qu'imprime le moteur T472 : plus bas), avec leurs liens cliquables (voir plus bas) : comparés page par page à ceux de
   `main` (`pdftotext`, et `pdftoppm` à 100 ppp), 83 sont identiques en texte et en pixels (seuls des liens
   s'ajoutent) ; 6 changent d'image, au même nombre de pages : Golden Sac, recomposé, et 5 PDF faits avec un moteur
   plus ancien (`dm-premiers-pas`, `exercices-boucles`, `exercices-variables`, `tp-boucles-sapin-juste-prix-des`,
@@ -172,7 +172,20 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   reconnu ni par l'ancien outil ni par le nouveau. Un outil qui relie une feuille à son PDF se contrôle sur toutes
   les feuilles, avec l'ancienne et la nouvelle version : `comparer-moteurs.py` de T462 ne relie plus une feuille qu'à
   son PDF et, s'il y en a un, au recueil (5 rattachements changent sur 131 pages, tous justes ; la liste des 14 PDF
-  touchés ne change pas, recalculée par `--resume` sur les résultats du premier tour), et l'essai 13 de `tester-outils.py` échoue avec la version d'avant. Le 14 décembre 2026
+  touchés ne change pas, recalculée par `--resume` sur les résultats du premier tour), et l'essai 13 de `tester-outils.py` échoue avec la version d'avant.
+  Le moteur T472 (28 décembre 2026 : « Écrire ici les lignes à ajouter. » imprimé au lieu de « Écris ici ce que tu
+  ajoutes. », `data-verbe-papier`, et la longueur d'une consigne à deux textes comptée sur son seul texte imprimé) a été
+  contrôlé par T477, avec deux moyens de plus, à reprendre à chaque changement du moteur :
+  `charte/essais/rejouer-saisies.py`, gardé dans le dépôt, donne les mêmes saisies au moteur de `main` et à celui de la
+  copie (131 pages, 1 350 questions, 9 190 saisies, aucune différence ; à l'envers, un moteur qui accepte « zzz » donne
+  38 différences sur deux pages) ; et, quand la feuille de style ne change pas, comparer la page que construit chaque
+  moteur (`document.documentElement.outerHTML`, une fois chargée, puis après `beforeprint`, horloge et tirages figés)
+  montre, sans image, que le rendu est le même : 125 pages identiques, 4 pages publiées où seule change cette phrase, cachée à
+  l'écran, et les 2 pages de `charte/` qui emploient le nouvel attribut. Sur papier, 2 feuilles publiées changent
+  (`poo-tp` et `dm-poo-itineraire`, page 3, au même nombre de pages ; leurs PDF refaits par T474), et les 92 PDF figés
+  de TD sont ce qu'imprime ce moteur, texte et pixels à 100 ppp (66 d'une feuille comparés à la sortie de
+  `comparer-moteurs.py --garder`, 23 de plusieurs feuilles et 3 corrigés refaits). Une phrase du mode d'emploi qui dit
+  ce que refuse un outil s'essaie aussi, cas par cas. Le 14 décembre 2026
   (moteur T268, T326 et T331, feuilles T329 et T334, publiés par T340), 82 PDF figés de TD avaient été faits avec le
   moteur publié (feuilles, recueils `arbre.pdf` et `abr.pdf`, corrigés des arbres et de l'arbre
   phylogénétique) : T340 a rejoué les 83 PDF de la branche (`charte/imprimer-td.py`, ou `pdfunite` pour un recueil, ou
@@ -311,8 +324,16 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   T393 : 215 pages liées, 0 défaut ; le même jour (T457), les 83 PDF refaits pour « COURS-QUIZZ » : 320 pages liées,
   0 défaut. `ordonnancement.pdf`, le cours (imprimé par Chromium, sans le moteur des TD), gardait un lien vers
   l'adresse locale de son impression (127.0.0.1) : le Bibliothécaire T398 l'a réécrit vers l'adresse publique, texte
-  et pixels inchangés ; l'outil y relève encore l'adresse du code source, qui n'est pas imprimée telle quelle (défaut
-  antérieur, à reprendre avec l'impression des cours). Un TD nouveau, lui, se contrôle avec les outils de `main`,
+  et pixels inchangés. Depuis le 28 décembre 2026 (T474, publié par T477), la page écrit aussi l'adresse de son code
+  source, en entier, au pied de sa dernière page, sur papier seulement : 0 défaut. `imprimer-td.py --document` seul ne
+  refait pas ce PDF, il y faut deux gestes : masquer la police Roboto, que la page demande et que la machine peut avoir,
+  car le PDF publié est en Inter, plus dense (96, 89, 84 et 59 %, contre 88, 80, 83 et 55 % en Roboto), par un réglage
+  de polices donné dans `FONTCONFIG_FILE` (`<fontconfig><include>/etc/fonts/fonts.conf</include><selectfont><rejectfont><pattern><patelt name="family"><string>Roboto</string></patelt></pattern></rejectfont></selectfont></fontconfig>`) ;
+  puis remettre dans les informations du PDF l'auteur (`Author`) et la licence (`Subject`), que l'outil ne pose pas
+  (avec `pikepdf`, par exemple). Refait ainsi, le PDF est identique à celui de T474 (texte, liens, pixels à 150 ppp).
+  Quatre autres documents de `nsi-terminale/fichiers/architecture-os/`, faits de même, n'écrivent pas encore cette
+  adresse (`architecture-materielle`, `os-fiche`, `os-fiche-corrige`, `commandes-terminale-corrige` : un défaut chacun).
+  Un TD nouveau, lui, se contrôle avec les outils de `main`,
   dont `imprimer-td.py`, qui signale chaque réponse à l'étroit sur papier (T123e) ; `bandeau_td.py` mesure le bandeau d'une page à seize largeurs d'écran et
   sur papier (rien de coupé, rien de recouvert) ; `qcu_forme.py` dit si la bonne option d'un choix
   unique se repère à sa forme, la consigne étant qu'elle ne le soit jamais : un TD est à revoir quand
@@ -324,8 +345,10 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
   ta) copie » : la décision de l'enseignant du 7/12 (C22) veut « Compléter », jamais « recopier et
   compléter », et plus de « sur la copie » ; hors champ : les contrôles de terminale (`cc-term-*`), les
   essais du moteur, l'en-tête, le pied, les textes d'écran seuls (« Sur la copie, on rédige… Ici,
-  choisis… »), les coups de pouce, retours, corrections, options et le code. Au 14/12 : 0 sur 131 pages
-  (49 sur `main` avant la publication de T350) ;
+  choisis… »), les coups de pouce, retours, corrections, options et le code. Depuis le 28 décembre 2026
+  (T477), un bloc qui a deux textes (`data-consigne-papier`, ou `data-verbe-papier` autour d'un mot) est lu
+  deux fois, avec les mots de l'écran, puis avec ceux du papier, et la ligne signalée dit lequel : « (à
+  l'écran) » ou « (sur papier) ». Au 14/12 : 0 sur 131 pages (49 sur `main` avant la publication de T350) ;
 - `td_papier.py` (T124) cherche dans la source d'un TD ce qui ferait voir une réponse, à l'écran
   ou sur papier, sans qu'elle soit un texte caché (que cherchent `imprimer-td.py` et le contrôle des
   PDF) : une balise de question cassée (un attribut inséré dans la valeur d'un autre, dont la fin
