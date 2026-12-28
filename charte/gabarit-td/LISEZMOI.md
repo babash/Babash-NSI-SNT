@@ -35,17 +35,14 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 
 ## Nouveautés du 28/12 (T510) : les commandes Linux, `data-comparer="commande"`
 
-La réponse est lue comme Linux la lit (règle R13).
-
 - **Compte** : la casse, l'ordre des mots, les guillemets : `"password"` et `password` sont deux écritures, à mettre toutes les deux dans `data-reponse`. Un mot va jusqu'à l'espace suivante : `grep "password"L.txt` est refusé.
 - **Ne compte pas** : les espaces en plus, l'invite `$`, l'ordre des options d'une lettre, les espaces autour de `<`, `>`, `;` et `&&`.
 - **Le `/` final** : `cd Projets/` vaut `cd Projets`, `cat L.txt/` est refusé. Tu n'as rien à écrire : le moteur refuse le `/` après une commande, un nom à extension (`L.txt`, `*.html`), les droits de `chmod`, le nom de `chown`, la source de `cp` et le nom de `rm` sans `-r`, et tous les mots d'une commande qui ne prend pas de dossier (`cat`, `grep`, `kill`, `man`…).
 - **Deux cas à déclarer** :
-  - un **fichier sans extension** : `data-fichiers="Makefile|LISEZMOI"`, sur la question, la partie ou `<main>`. Sans cela, `mv Makefile/ ../TP1` est accepté ;
+  - un **fichier sans extension** : `data-fichiers="Makefile|LISEZMOI"`, sur la question ou `<main>`. Sans cela, `mv Makefile/ ../TP1` est accepté ;
   - un **dossier que le moteur refuserait** (un point dans son nom, ou une commande hors de sa liste) : écris-le avec son `/` dans `data-reponse` (`ls conf.d/`, `grep -r nsi cours/`). Les deux écritures sont alors acceptées.
 - **Les retours ciblés** (`data-si`) ne regardent pas le `/` final : `cp ../TP1/ web.html` reçoit le retour de `cp ../TP1 web.html`.
 - **Limite** : `|` sépare les réponses dans `data-reponse` ; une réponse qui contient un tube ne s'écrit pas encore.
-- Vérifier une feuille : `charte/essais/rejouer-saisies.py --tout feuille.html` ajoute et retire un `/` à chaque mot de chaque réponse, avec l'ancien moteur et le nouveau.
 
 ## Nouveautés du 28/12 (T483, T489) : le titre de l'onglet, le PDF d'un document
 
