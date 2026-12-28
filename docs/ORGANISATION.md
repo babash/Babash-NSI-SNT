@@ -148,6 +148,27 @@ sa page et dans sa fiche ; trois d'entre elles sont sous licence non commerciale
 [Licence](../README.md#licence)). La bibliothèque les montre toutes ; les rubriques, celles que la
 vitrine place (le sapin des fonctions et le Pokédex, pour l'instant).
 
+## Recompiler un document LaTeX
+
+Le PDF de la plupart des contrôles `cc-*`, et de quelques cours, vient d'une source LaTeX gardée dans leur
+sous-dossier `source/`, dont le `LISEZMOI.md` donne la commande de compilation. (Le PDF d'un TD au style « Signal
+pirate », lui, est imprimé depuis sa page par `charte/imprimer-td.py` : son LaTeX n'est gardé que pour mémoire.)
+Toutes ces sources demandent le français de babel, que le paquet `texlive-lang-french` installe sous Ubuntu et
+Debian. Une session d'agent ne l'a pas toujours : **on le vérifie avant de recompiler**.
+
+1. `kpsewhich french.ldf` répond le chemin du fichier : le français est là. S'il ne répond rien, l'installer
+   d'abord : `apt-get update`, puis `apt-get install -y texlive-lang-french`.
+2. Copier `source/` hors du dépôt et y recompiler le document **avant de le modifier** : il doit redonner le PDF
+   publié (même nombre de pages, même texte avec `pdftotext`). Sinon, l'écart vient de l'installation, et la
+   comparaison d'après ne voudrait rien dire.
+3. Modifier la source, recompiler, vérifier que la commande finit sans erreur, puis comparer au PDF publié : seul
+   ce qu'on a voulu changer doit bouger.
+
+**Un PDF produit ne prouve rien.** Sans le français, `latexmk` finit en erreur (« Package babel Error: Unknown option
+'french' »), mais en mode non interactif (`-interaction=nonstopmode`) il laisse quand même un PDF, faux : des lignes
+coupées ailleurs, l'espace perdue avant un deux-points, et, dans un contrôle, « Run LATEX again to produce the
+table » à la place du tableau du barème (essayé sur le contrôle de première sur les types construits).
+
 ## Le décor
 
 Depuis le 21 novembre 2026, le site a le style des TD, « Signal pirate » (maquette validée par

@@ -344,8 +344,10 @@ D'autres outils du même dossier servent au cas par cas. Pour le site :
 Un contrôle en LaTeX (la plupart des dossiers `cc-*`, dont le sous-dossier `source` garde le LaTeX)
 n'a pas de page en ligne : on le contrôle en recompilant ses sources, sur la branche et sur `main`
 (`latexmk -pdf`, comme le dit le `LISEZMOI.md` de ce sous-dossier), avec le paquet
-`texlive-lang-french`, le français de babel (`kpsewhich french.ldf` dit s'il est installé). Chaque PDF
-que change la branche doit être celui que donne sa source (pour T458 : identique octet pour octet, à
+`texlive-lang-french`, le français de babel, à vérifier et au besoin à installer dans chaque session :
+sans lui, la compilation échoue mais peut laisser un PDF faux (voir [Recompiler un document
+LaTeX](ORGANISATION.md#recompiler-un-document-latex)). Chaque PDF
+que change la branche doit être celui que donne sa source (pour T458 et T471 : identique octet pour octet, à
 ses dates et à son identifiant `ID` près) ; puis on compare la version de `main` et celle de la
 branche, page par page : le texte (`pdftotext -layout` : nombre de pages, lignes de chaque page,
 première et dernière ligne, lignes changées), les pixels (`pdftoppm` : seules les lignes changées
@@ -456,13 +458,13 @@ Le retour de la planque vers une application (`eleve/?retour=…`, T281) se cont
 Un QCM Pronote (`qcm/`, depuis le 8 décembre 2026, T293) se contrôle d'abord avec les outils de son dossier :
 - `qcm/outils/construire_qcm.py` : la reconstruction ne change aucun fichier, et les QCM déjà publiés restent identiques à l'octet près, sauf un changement voulu de leurs pages, comparé ligne à ligne ;
 - `qcm/outils/verifier_qcm.py` : 0 erreur ;
-- le script de calcul du QCM (`qcm/sources/<niveau>/<id>-calculs.py --source …`) : « Tout est cohérent » ;
+- le script de calcul du QCM (`qcm/sources/<niveau>/<id>-calculs.py --source …`), quand il en a un : « Tout est cohérent » (arbres) ou « 0 erreur(s) » (bases 2 et 16), et le code de sortie 0 ;
 - `qcm/outils/essais_a_l_envers.py` : 0 essai raté ;
 - depuis le 21 décembre 2026 (T383), `qcm/outils/controler_changements.py --tache <Txxx>` : la source déclare les changements de la tâche, avant et après mot pour mot (champ `changements_<tâche>`) ; l'outil les applique au XML de `main` et exige l'égalité à l'octet, et tout autre XML doit être identique à `main`.
 
 Le Gardien recalcule ensuite, par son propre code, chaque réponse et chaque fait des retours (chemins, côtés, comptes), et reconstruit les dessins depuis la géométrie des SVG.
 
-Il rejoue les essais à l'envers en regardant où tombe chaque remplacement (le texte visé peut aussi se trouver dans un champ `changements_<tâche>` de la source) et pour quelle raison le script refuse. Le script de calcul du QCM « Bases 2 et 16 » refuse, dans le retour d'une option fausse, la bonne réponse, une forme courte de celle-ci, un segment de 4 mots ou plus du retour juste et une égalité de ce retour (T388) ; il ne voit pas, essayé par T395 le 21 décembre 2026, un membre d'égalité seul (« Calcule 16 × 16 », « 11 × 256 », « 2816 + 160 + 12 »), la valeur décimale d'une réponse hexadécimale (« 160 » pour A0), ni une phrase qui désigne la case sans dire « juste », « faux » ou « bien » : chaque retour faux se relit donc à la main.
+Il rejoue les essais à l'envers en regardant où tombe chaque remplacement (le texte visé peut aussi se trouver dans un champ `changements_<tâche>` de la source) et pour quelle raison le script refuse ; pour le QCM « Bases 2 et 16 », `essais_a_l_envers.py` contrôle lui-même la place de chaque remplacement et, pour les formes jugées sur leur valeur, la raison du refus (T468). Le script de calcul de ce QCM refuse, dans le retour d'une option fausse, la bonne réponse, une forme courte de celle-ci, un segment de 4 mots ou plus du retour juste et une égalité de ce retour (T388) ; depuis le 28 décembre 2026 (T468), il juge aussi ce retour sur la valeur de ce qu'il écrit : un calcul, ou un morceau de calcul, qui donne la bonne réponse ou une étape du calcul juste (« 16 × 16 », « 16² », « 256 × 11 », « 2816 + 160 »), et un nombre seul qui vaut l'une d'elles, en chiffres, en lettres ou dans une autre base (« 160 » pour A0). Il ne voit toujours pas, essayé par T471 (une phrase ajoutée à un retour faux dans la source) : un produit dont le signe « × » est collé au nombre de gauche (« 16×16 », alors que « 16 × 16 » et « 16*16 » sont vus), un calcul dit en lettres, en mots ou entre parenthèses (« seize fois seize », « le carré de 16 », « (16) × (16) »), un nombre seul de 0 à 16 ou déjà écrit dans la question, ni une phrase qui désigne la case sans dire « juste », « faux » ou « bien » (« Les deux chiffres changent. ») : chaque retour faux se relit donc à la main. Les autres QCM n'ont pas ce contrôle par la valeur.
 
 Il relit chaque retour d'une valeur fausse qui a plusieurs causes. La règle R1 veut qu'il ne dise « c'est juste » que si c'est vrai pour toutes ces causes. Il énumère lui-même ces causes, car le script ne voit que celles qu'on lui a données : la marque `retour_toutes_causes`, l'empreinte du texte relu, est une attestation, pas une preuve.
 
@@ -471,6 +473,8 @@ Il compare la structure du XML (balises, attributs, formes HTML) à celle des fi
 - un fichier d'essai qui ne diffère du fichier publié que par des textes garde l'import valable.
 
 Enfin, il regarde l'aperçu et le corrigé à 320, 768 et 1440 px, en clair et en obscur : rien ne déborde, et leurs liens sont à 7:1 au moins sur les fonds clairs (`#0a4f96` depuis le 8 décembre 2026).
+
+Quand une branche ne change que l'affichage des corrigés (T468), il le prouve par son propre code : chaque corrigé donne le même flux de balises, d'attributs et de textes que celui de `main`, une fois retirées les balises d'affichage (`<span class="ins">`), et ce qui change dans le style et dans le script est le même partout. Puis il imprime chaque corrigé avant et après, comme le navigateur (`beforeprint`, puis PDF A4) : même nombre de pages, mêmes mots, et des pages regardées côte à côte.
 
 Les tests de non-régression du Gardien se lancent d'un coup :
 `python3 -I .github/gardien/tests/lancer.py --ref origin/<branche>`. Ils vérifient notamment que

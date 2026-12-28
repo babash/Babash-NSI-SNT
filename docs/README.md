@@ -35,7 +35,7 @@ Un document par type de ressource (à quoi ça sert, comment s'en servir en clas
 |---|---|
 | [Les rubriques et les réglages](LISTES.md) | ajouter une ressource ou un fichier, ranger une rubrique, les réglages, les erreurs |
 | [Réutiliser le site](REUTILISER.md) | ta copie du site, GitHub Pages, l'essai sur ton ordinateur |
-| [L'organisation du dépôt](ORGANISATION.md) | les dossiers et les fichiers |
+| [L'organisation du dépôt](ORGANISATION.md) | les dossiers et les fichiers ; recompiler un document LaTeX (les contrôles) |
 | [L'espace administrateur](ADMIN.md) | modifier les fiches et les onglets du site |
 | [Les données de la bibliothèque](BIBLIOTHEQUE.md) | le format des fiches, les référentiels, la validation |
 | [La publication et la vérification automatique](VERIFICATION.md) | la mise en ligne et ses contrôles |

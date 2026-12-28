@@ -41,6 +41,8 @@ Le contrôle de notions sert d'abord à l'élève et à l'enseignant·e : il dit
 | **Un sujet court** : faisable dans le temps annoncé par un·e élève moyen·ne, avec peu de fonctions entières à écrire (2 ou 3 courtes au plus pour 2 h) | Le reste se complète, se corrige, se prévoit, se déroule ou se justifie en une phrase |
 | **Le style LaTeX des contrôles de l'auteur** | Les contrôles ne prennent pas le style « Signal pirate » des TD (24 novembre 2026) |
 
+**Pour adapter un sujet**, la plupart des contrôles `cc-*` donnent leur source LaTeX, à côté du PDF : [comment la recompiler](../../ORGANISATION.md#recompiler-un-document-latex), avec le français de babel.
+
 **Les corrigés sont publics.** Ils sont visibles de tout le monde sur le site, pour les collègues, en acceptant que des élèves puissent les trouver. L'espace administrateur permet de cacher un document. Si tu donnes un sujet tel quel, tiens-en compte.
 
 ## Les exemples du site
