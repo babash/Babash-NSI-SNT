@@ -19,7 +19,7 @@
      data-ordre="melange" : les options des choix sont mélangées (data-ordre="fixe" sur une question pour la garder).
      data-code="obligatoire" : « Écris le programme » compte pour valider la feuille (data-bonus pour un bonus).
      data-auteurs : tous les noms, repris dans le pied de chaque page imprimée. -->
-<main class="td" data-td="tle-commandes-linux-2" data-premiere-question="27" data-auteurs="Babash - NSI Tani Malandi" data-td-version="2" data-ordre="melange" data-code="obligatoire" data-feuille="2">
+<main class="td" data-td="tle-commandes-linux-2" data-premiere-question="27" data-auteurs="Babash - NSI Tani Malandi" data-td-version="3" data-ordre="melange" data-code="obligatoire" data-feuille="2">
 
   <header class="td-entete">
     <!-- BANDEAU : paysage n° 2 (1 à 4 : la rotation de nouveau-td.py, sans lien avec le chapitre). Titre, niveau, chapitre à gauche ;
@@ -55,55 +55,57 @@
   <h2 class="td-partie">1. Navigation et déplacements</h2>
 
   <p>L'arborescence : <code>/</code> (la racine) contient <code>home</code>, qui contient <code>nsi</code>, qui contient trois dossiers : <code>TP1</code>, <code>Projets</code> et <code>Images</code>. Le fichier <code>web.html</code> est dans <code>Projets</code>. Pour chaque situation, la commande <code>pwd</code> dit où l'on est. Linux distingue les majuscules des minuscules : <code>Projets</code> et <code>projets</code> sont deux noms différents.</p>
+  <p data-support="ecran">Le signe <code>$</code> est déjà écrit : c'est l'invite du terminal, la commande se tape après.</p>
 
-  <section class="td-q" data-type="courte" id="q1" data-comparer="commande" data-etiquette="$" data-reponse="cd ../Projets|cd ./../Projets|cd ../Projets/.|cd ../../nsi/Projets|cd .. &amp;&amp; cd Projets|cd .. ; cd Projets|cd ..; cd Projets">
+  <section class="td-q" data-type="courte" id="q1" data-comparer="commande" data-etiquette="$" data-reponse="cd ../Projets|cd ./../Projets|cd ../Projets/.|cd ../../nsi/Projets|cd .. &amp;&amp; cd Projets|cd .. ; cd Projets|cd ..; cd Projets|cd ..&amp;&amp;cd Projets|cd ..;cd Projets|cd ../; cd Projets/|cd ../ ; cd Projets|cd .././Projets|cd &quot;../Projets&quot;|cd '../Projets'|cd ../Projets &amp;&amp; pwd|cd ../TP1/../Projets">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/nsi/TP1</code>. <span data-verbe-papier="Aller">Va</span> dans le dossier <code>Projets</code>, avec un chemin <b>relatif</b>.</p>
+    <p class="td-retour" data-si="cd ..">Cette commande mène dans <code>nsi</code>, le dossier parent : <code>Projets</code> est un cran plus loin.</p>
     <p class="td-retour" data-si="cd Projets">Projets n'est pas dans TP1 : il faut d'abord remonter au dossier parent.</p>
     <p class="td-retour" data-si="cd /home/nsi/Projets">Ta commande marche, mais ce chemin est absolu (il commence par <code>/</code>). On demande un chemin relatif.</p>
     <p class="td-retour" data-si="cd /Projets">Ce chemin part de la racine <code>/</code> : <code>Projets</code> n'y est pas.</p>
     <p class="td-retour" data-si="../Projets|./../Projets">Ton chemin est bon. Il manque la commande, au début de la ligne.</p>
     <p class="td-retour" data-si="cd ~/Projets">Le raccourci <code>~</code> désigne ton dossier personnel : l'énoncé ne dit pas où il est. Pars du dossier donné.</p>
-    <p class="td-retour" data-si="cd ../projets|CD ../Projets|cd ../PROJETS|CD ../PROJETS|Cd ../Projets">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="cd ../projets|CD ../Projets|cd ../PROJETS|CD ../PROJETS|Cd ../Projets|Cd ./../Projets|CD ./../Projets|Cd ../Projets/.|CD ../Projets/.|Cd ../../nsi/Projets|CD ../../nsi/Projets|Cd .././Projets|CD .././Projets|Cd &quot;../Projets&quot;|CD &quot;../Projets&quot;|Cd '../Projets'|CD '../Projets'|Cd ../TP1/../Projets|CD ../TP1/../Projets">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide"><code>Projets</code> et <code>TP1</code> sont dans le même dossier, <code>nsi</code> : on remonte avec <code>..</code>.</p>
     <div class="td-correction"><p><code>cd ../Projets</code> : <code>..</code> remonte dans <code>nsi</code>, puis on descend dans <code>Projets</code>.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q2" data-comparer="commande" data-etiquette="$" data-reponse="cd /home/nsi|cd /home/nsi/.">
+  <section class="td-q" data-type="courte" id="q2" data-comparer="commande" data-etiquette="$" data-reponse="cd /home/nsi|cd /home/nsi/.|cd &quot;/home/nsi&quot;|cd '/home/nsi'|cd /home/nsi/Projets/..|cd /home/nsi/TP1/..|cd /home/./nsi">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/nsi/Projets</code>. <span data-verbe-papier="Aller">Va</span> dans <code>/home/nsi</code>, avec un chemin <b>absolu</b>.</p>
     <p class="td-retour" data-si="cd ..|cd ../../nsi|cd ../.">Ta commande marche, mais ce chemin part du répertoire courant : il est relatif. On demande un chemin absolu.</p>
     <p class="td-retour" data-si="cd home/nsi|cd nsi|home/nsi">Un chemin absolu part toujours de la racine : il commence par <code>/</code>.</p>
     <p class="td-retour" data-si="/home/nsi">Ton chemin est bon. Il manque la commande, au début de la ligne.</p>
-    <p class="td-retour" data-si="cd|cd ~">Cette commande va dans ton dossier personnel, sans dire lequel. On demande le chemin en entier.</p>
-    <p class="td-retour" data-si="CD /home/nsi|cd /HOME/nsi|cd /home/NSI|CD /HOME/NSI|cd /HOME/NSI|Cd /home/nsi|cd /Home/nsi|cd /home/Nsi|Cd /Home/Nsi|cd /Home/Nsi">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="cd|cd ~|cd $HOME|cd ~nsi">Cette commande va dans ton dossier personnel, sans dire lequel. On demande le chemin en entier.</p>
+    <p class="td-retour" data-si="CD /home/nsi|cd /HOME/nsi|cd /home/NSI|CD /HOME/NSI|cd /HOME/NSI|Cd /home/nsi|cd /Home/nsi|cd /home/Nsi|Cd /Home/Nsi|cd /Home/Nsi|Cd /home/nsi/.|CD /home/nsi/.|Cd &quot;/home/nsi&quot;|CD &quot;/home/nsi&quot;|Cd '/home/nsi'|CD '/home/nsi'|Cd /home/nsi/Projets/..|CD /home/nsi/Projets/..|Cd /home/nsi/TP1/..|CD /home/nsi/TP1/..|Cd /home/./nsi|CD /home/./nsi">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Un chemin absolu commence par <code>/</code>.</p>
     <div class="td-correction"><p><code>cd /home/nsi</code> : le chemin part de la racine. (<code>cd ..</code> marche aussi, mais c'est un chemin relatif.)</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q3" data-comparer="commande" data-etiquette="$" data-reponse="ls ../Images|ls /home/nsi/Images|ls ./../Images|ls ../../nsi/Images|ls -l ../Images|ls -l /home/nsi/Images|ls -a ../Images|ls -a /home/nsi/Images|ls -la ../Images|ls -la /home/nsi/Images|ls -1 ../Images|ls -1 /home/nsi/Images|cd ../Images &amp;&amp; ls|cd ../Images ; ls|cd ../Images; ls|cd /home/nsi/Images &amp;&amp; ls">
+  <section class="td-q" data-type="courte" id="q3" data-comparer="commande" data-etiquette="$" data-reponse="ls ../Images|ls /home/nsi/Images|ls ./../Images|ls ../../nsi/Images|ls -l ../Images|ls -l /home/nsi/Images|ls -a ../Images|ls -a /home/nsi/Images|ls -la ../Images|ls -la /home/nsi/Images|ls -1 ../Images|ls -1 /home/nsi/Images|cd ../Images &amp;&amp; ls|cd ../Images ; ls|cd ../Images; ls|cd /home/nsi/Images &amp;&amp; ls|ls -lh ../Images|ls -lh /home/nsi/Images|ls -lah ../Images|ls -lah /home/nsi/Images|ls -A ../Images|ls -A /home/nsi/Images|ls -R ../Images|ls -R /home/nsi/Images|ls -t ../Images|ls -t /home/nsi/Images|ls &quot;../Images&quot;|ls '../Images'|ls &quot;/home/nsi/Images&quot;|ls ../Images/.|ls ../Images/*|dir ../Images|cd ../Images;ls|cd ../Images&amp;&amp;ls|cd ../Images &amp;&amp; ls -l|cd /home/nsi/Images; ls|cd /home/nsi/Images ; ls|cd .. &amp;&amp; ls Images|cd ..; ls Images|cd .. ; ls Images|cd .. &amp;&amp; cd Images &amp;&amp; ls">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/nsi/TP1</code>. <span data-verbe-papier="Lister">Liste</span> le contenu du dossier <code>Images</code>.</p>
     <p class="td-retour" data-si="ls Images">Images n'est pas dans TP1 : il faut remonter d'un cran.</p>
     <p class="td-retour" data-si="cd ../Images|cd /home/nsi/Images">Cette commande te déplace dans <code>Images</code>, mais elle ne liste rien.</p>
     <p class="td-retour" data-si="ls ..">Cette commande liste le contenu de <code>nsi</code>, le dossier parent. On veut celui de <code>Images</code>.</p>
     <p class="td-retour" data-si="../Images|/home/nsi/Images">Ton chemin est bon. Il manque la commande, au début de la ligne.</p>
     <p class="td-retour" data-si="ls ~/Images">Le raccourci <code>~</code> désigne ton dossier personnel : l'énoncé ne dit pas où il est. Pars du dossier donné.</p>
-    <p class="td-retour" data-si="ls ../images|LS ../Images|ls ../IMAGES|LS ../IMAGES|Ls ../Images|ls /home/nsi/images|LS /home/nsi/Images|ls /HOME/nsi/Images|ls /home/NSI/Images|ls /home/nsi/IMAGES|LS /HOME/NSI/IMAGES|ls /HOME/NSI/IMAGES|Ls /home/nsi/Images|ls /Home/nsi/Images|ls /home/Nsi/Images|Ls /Home/Nsi/Images|ls /Home/Nsi/Images">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="ls ../images|LS ../Images|ls ../IMAGES|LS ../IMAGES|Ls ../Images|ls /home/nsi/images|LS /home/nsi/Images|ls /HOME/nsi/Images|ls /home/NSI/Images|ls /home/nsi/IMAGES|LS /HOME/NSI/IMAGES|ls /HOME/NSI/IMAGES|Ls /home/nsi/Images|ls /Home/nsi/Images|ls /home/Nsi/Images|Ls /Home/Nsi/Images|ls /Home/Nsi/Images|Ls ./../Images|LS ./../Images|Ls ../../nsi/Images|LS ../../nsi/Images|Ls -l ../Images|LS -l ../Images|Ls -l /home/nsi/Images|LS -l /home/nsi/Images|Ls -a ../Images|LS -a ../Images|Ls -a /home/nsi/Images|LS -a /home/nsi/Images|Ls -la ../Images|LS -la ../Images|Ls -la /home/nsi/Images|LS -la /home/nsi/Images|Ls -1 ../Images|LS -1 ../Images|Ls -1 /home/nsi/Images|LS -1 /home/nsi/Images|Ls -lh ../Images|LS -lh ../Images|Ls -lh /home/nsi/Images|LS -lh /home/nsi/Images|Ls -lah ../Images|LS -lah ../Images|Ls -lah /home/nsi/Images|LS -lah /home/nsi/Images|Ls -A ../Images|LS -A ../Images|Ls -A /home/nsi/Images|LS -A /home/nsi/Images|Ls -R ../Images|LS -R ../Images|Ls -R /home/nsi/Images|LS -R /home/nsi/Images|Ls -t ../Images|LS -t ../Images|Ls -t /home/nsi/Images|LS -t /home/nsi/Images|Ls &quot;../Images&quot;|LS &quot;../Images&quot;|Ls '../Images'|LS '../Images'|Ls &quot;/home/nsi/Images&quot;|LS &quot;/home/nsi/Images&quot;|Ls ../Images/.|LS ../Images/.|Ls ../Images/*|LS ../Images/*|Dir ../Images|DIR ../Images">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">D'abord la commande qui liste, puis le chemin du dossier à lister.</p>
     <div class="td-correction"><p><code>ls ../Images</code> (ou, en absolu, <code>ls /home/nsi/Images</code>).</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q4" data-comparer="commande" data-etiquette="$" data-reponse="cp web.html ../TP1/|cp web.html ../TP1|cp web.html ../TP1/web.html|cp web.html ../TP1/.|cp web.html /home/nsi/TP1|cp web.html /home/nsi/TP1/web.html|cp web.html ./../TP1|cp ./web.html ../TP1|cp ./web.html ../TP1/web.html|cp ./web.html ../TP1/.|cp ./web.html /home/nsi/TP1|cp ./web.html /home/nsi/TP1/web.html|cp ./web.html ./../TP1|cp /home/nsi/Projets/web.html ../TP1|cp /home/nsi/Projets/web.html ../TP1/web.html|cp /home/nsi/Projets/web.html ../TP1/.|cp /home/nsi/Projets/web.html /home/nsi/TP1|cp /home/nsi/Projets/web.html /home/nsi/TP1/web.html|cp /home/nsi/Projets/web.html ./../TP1|cp ../Projets/web.html ../TP1|cp ../Projets/web.html ../TP1/web.html|cp ../Projets/web.html ../TP1/.|cp ../Projets/web.html /home/nsi/TP1|cp ../Projets/web.html /home/nsi/TP1/web.html|cp ../Projets/web.html ./../TP1|cp -r web.html ../TP1|cp -i web.html ../TP1|cp -v web.html ../TP1">
+  <section class="td-q" data-type="courte" id="q4" data-comparer="commande" data-etiquette="$" data-reponse="cp web.html ../TP1/|cp web.html ../TP1|cp web.html ../TP1/web.html|cp web.html ../TP1/.|cp web.html /home/nsi/TP1|cp web.html /home/nsi/TP1/web.html|cp web.html ./../TP1|cp ./web.html ../TP1|cp ./web.html ../TP1/web.html|cp ./web.html ../TP1/.|cp ./web.html /home/nsi/TP1|cp ./web.html /home/nsi/TP1/web.html|cp ./web.html ./../TP1|cp /home/nsi/Projets/web.html ../TP1|cp /home/nsi/Projets/web.html ../TP1/web.html|cp /home/nsi/Projets/web.html ../TP1/.|cp /home/nsi/Projets/web.html /home/nsi/TP1|cp /home/nsi/Projets/web.html /home/nsi/TP1/web.html|cp /home/nsi/Projets/web.html ./../TP1|cp ../Projets/web.html ../TP1|cp ../Projets/web.html ../TP1/web.html|cp ../Projets/web.html ../TP1/.|cp ../Projets/web.html /home/nsi/TP1|cp ../Projets/web.html /home/nsi/TP1/web.html|cp ../Projets/web.html ./../TP1|cp -r web.html ../TP1|cp -i web.html ../TP1|cp -v web.html ../TP1|cp -r web.html /home/nsi/TP1|cp -R web.html ../TP1|cp -R web.html /home/nsi/TP1|cp -a web.html ../TP1|cp -a web.html /home/nsi/TP1|cp -p web.html ../TP1|cp -p web.html /home/nsi/TP1|cp -f web.html ../TP1|cp -f web.html /home/nsi/TP1|cp -i web.html /home/nsi/TP1|cp -v web.html /home/nsi/TP1|cp web.html ../../nsi/TP1|cp &quot;web.html&quot; ../TP1|cp web.html &quot;../TP1&quot;|cp &quot;web.html&quot; &quot;../TP1&quot;|cp 'web.html' ../TP1|cp *.html ../TP1|cp -t ../TP1 web.html|cd .. &amp;&amp; cp Projets/web.html TP1|cd ..; cp Projets/web.html TP1|cd .. ; cp Projets/web.html TP1|cd ../TP1 &amp;&amp; cp ../Projets/web.html .|cp web.html ../TP1 &amp;&amp; ls ../TP1">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/nsi/Projets</code>. <span data-verbe-papier="Copier">Copie</span> <code>web.html</code> dans le dossier <code>TP1</code>.</p>
     <p class="td-retour" data-si="mv web.html ../TP1|mv web.html ../TP1/web.html|mv web.html /home/nsi/TP1|mv web.html /home/nsi/TP1/web.html"><code>mv</code> déplace le fichier : il disparaîtrait de <code>Projets</code>. On veut une copie.</p>
     <p class="td-retour" data-si="cp web.html TP1|cp web.html TP1/web.html"><code>TP1</code> n'est pas dans <code>Projets</code> : il faut d'abord remonter au dossier parent.</p>
     <p class="td-retour" data-si="cp ../TP1 web.html|cp /home/nsi/TP1 web.html">L'ordre compte : d'abord la source, puis la destination.</p>
     <p class="td-retour" data-si="web.html ../TP1|web.html /home/nsi/TP1|web.html ../TP1/web.html">Tes deux chemins sont bons. Il manque la commande, au début de la ligne.</p>
     <p class="td-retour" data-si="cp web.html ~/TP1">Le raccourci <code>~</code> désigne ton dossier personnel : l'énoncé ne dit pas où il est. Pars du dossier donné.</p>
-    <p class="td-retour" data-si="cp web.html ../tp1|CP web.html ../TP1|cp WEB.HTML ../TP1|CP WEB.HTML ../TP1|Cp web.html ../TP1|cp Web.html ../TP1|cp web.html ../Tp1|Cp Web.html ../Tp1|cp Web.html ../Tp1|cp web.html ../tp1/web.html|CP web.html ../TP1/web.html|cp WEB.HTML ../TP1/web.html|cp web.html ../TP1/WEB.HTML|CP WEB.HTML ../TP1/WEB.HTML|cp WEB.HTML ../TP1/WEB.HTML|Cp web.html ../TP1/web.html|cp Web.html ../TP1/web.html|cp web.html ../Tp1/web.html|cp web.html ../TP1/Web.html|Cp Web.html ../Tp1/Web.html|cp Web.html ../Tp1/Web.html|cp web.html /home/nsi/tp1|CP web.html /home/nsi/TP1|cp WEB.HTML /home/nsi/TP1|cp web.html /HOME/nsi/TP1|cp web.html /home/NSI/TP1|CP WEB.HTML /HOME/NSI/TP1|cp WEB.HTML /HOME/NSI/TP1|Cp web.html /home/nsi/TP1|cp Web.html /home/nsi/TP1|cp web.html /Home/nsi/TP1|cp web.html /home/Nsi/TP1|cp web.html /home/nsi/Tp1|Cp Web.html /Home/Nsi/Tp1|cp Web.html /Home/Nsi/Tp1">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="cp web.html ../tp1|CP web.html ../TP1|cp WEB.HTML ../TP1|CP WEB.HTML ../TP1|Cp web.html ../TP1|cp Web.html ../TP1|cp web.html ../Tp1|Cp Web.html ../Tp1|cp Web.html ../Tp1|cp web.html ../tp1/web.html|CP web.html ../TP1/web.html|cp WEB.HTML ../TP1/web.html|cp web.html ../TP1/WEB.HTML|CP WEB.HTML ../TP1/WEB.HTML|cp WEB.HTML ../TP1/WEB.HTML|Cp web.html ../TP1/web.html|cp Web.html ../TP1/web.html|cp web.html ../Tp1/web.html|cp web.html ../TP1/Web.html|Cp Web.html ../Tp1/Web.html|cp Web.html ../Tp1/Web.html|cp web.html /home/nsi/tp1|CP web.html /home/nsi/TP1|cp WEB.HTML /home/nsi/TP1|cp web.html /HOME/nsi/TP1|cp web.html /home/NSI/TP1|CP WEB.HTML /HOME/NSI/TP1|cp WEB.HTML /HOME/NSI/TP1|Cp web.html /home/nsi/TP1|cp Web.html /home/nsi/TP1|cp web.html /Home/nsi/TP1|cp web.html /home/Nsi/TP1|cp web.html /home/nsi/Tp1|Cp Web.html /Home/Nsi/Tp1|cp Web.html /Home/Nsi/Tp1|Cp web.html ../TP1/|CP web.html ../TP1/|Cp web.html ../TP1/.|CP web.html ../TP1/.|Cp web.html /home/nsi/TP1/web.html|CP web.html /home/nsi/TP1/web.html|Cp web.html ./../TP1|CP web.html ./../TP1|Cp ./web.html ../TP1|CP ./web.html ../TP1|Cp ./web.html ../TP1/web.html|CP ./web.html ../TP1/web.html|Cp ./web.html ../TP1/.|CP ./web.html ../TP1/.|Cp ./web.html /home/nsi/TP1|CP ./web.html /home/nsi/TP1|Cp ./web.html /home/nsi/TP1/web.html|CP ./web.html /home/nsi/TP1/web.html|Cp ./web.html ./../TP1|CP ./web.html ./../TP1|Cp /home/nsi/Projets/web.html ../TP1|CP /home/nsi/Projets/web.html ../TP1|Cp /home/nsi/Projets/web.html ../TP1/web.html|CP /home/nsi/Projets/web.html ../TP1/web.html|Cp /home/nsi/Projets/web.html ../TP1/.|CP /home/nsi/Projets/web.html ../TP1/.|Cp /home/nsi/Projets/web.html /home/nsi/TP1|CP /home/nsi/Projets/web.html /home/nsi/TP1|Cp /home/nsi/Projets/web.html /home/nsi/TP1/web.html|CP /home/nsi/Projets/web.html /home/nsi/TP1/web.html|Cp /home/nsi/Projets/web.html ./../TP1|CP /home/nsi/Projets/web.html ./../TP1|Cp ../Projets/web.html ../TP1|CP ../Projets/web.html ../TP1|Cp ../Projets/web.html ../TP1/web.html|CP ../Projets/web.html ../TP1/web.html|Cp ../Projets/web.html ../TP1/.|CP ../Projets/web.html ../TP1/.|Cp ../Projets/web.html /home/nsi/TP1|CP ../Projets/web.html /home/nsi/TP1|Cp ../Projets/web.html /home/nsi/TP1/web.html|CP ../Projets/web.html /home/nsi/TP1/web.html|Cp ../Projets/web.html ./../TP1|CP ../Projets/web.html ./../TP1|Cp -r web.html ../TP1|CP -r web.html ../TP1|Cp -i web.html ../TP1|CP -i web.html ../TP1|Cp -v web.html ../TP1|CP -v web.html ../TP1|Cp -r web.html /home/nsi/TP1|CP -r web.html /home/nsi/TP1|Cp -R web.html ../TP1|CP -R web.html ../TP1|Cp -R web.html /home/nsi/TP1|CP -R web.html /home/nsi/TP1|Cp -a web.html ../TP1|CP -a web.html ../TP1|Cp -a web.html /home/nsi/TP1|CP -a web.html /home/nsi/TP1|Cp -p web.html ../TP1|CP -p web.html ../TP1|Cp -p web.html /home/nsi/TP1|CP -p web.html /home/nsi/TP1|Cp -f web.html ../TP1|CP -f web.html ../TP1|Cp -f web.html /home/nsi/TP1|CP -f web.html /home/nsi/TP1|Cp -i web.html /home/nsi/TP1|CP -i web.html /home/nsi/TP1|Cp -v web.html /home/nsi/TP1|CP -v web.html /home/nsi/TP1|Cp web.html ../../nsi/TP1|CP web.html ../../nsi/TP1|Cp &quot;web.html&quot; ../TP1|CP &quot;web.html&quot; ../TP1|Cp web.html &quot;../TP1&quot;|CP web.html &quot;../TP1&quot;|Cp &quot;web.html&quot; &quot;../TP1&quot;|CP &quot;web.html&quot; &quot;../TP1&quot;|Cp 'web.html' ../TP1|CP 'web.html' ../TP1|Cp *.html ../TP1|CP *.html ../TP1|Cp -t ../TP1 web.html|CP -t ../TP1 web.html">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">D'abord la source, puis la destination ; <code>TP1</code> est à côté de <code>Projets</code>.</p>
     <div class="td-correction"><p><code>cp web.html ../TP1/</code> : la source est dans le dossier courant, la destination est <code>TP1</code>, à côté.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q5" data-comparer="commande" data-etiquette="$" data-reponse="mkdir TP1/Archives|mkdir ./TP1/Archives|mkdir /home/nsi/TP1/Archives|mkdir ../nsi/TP1/Archives|mkdir -p TP1/Archives|mkdir -p ./TP1/Archives|mkdir -p /home/nsi/TP1/Archives|cd TP1 &amp;&amp; mkdir Archives|cd TP1 ; mkdir Archives|cd TP1; mkdir Archives">
+  <section class="td-q" data-type="courte" id="q5" data-comparer="commande" data-etiquette="$" data-reponse="mkdir TP1/Archives|mkdir ./TP1/Archives|mkdir /home/nsi/TP1/Archives|mkdir ../nsi/TP1/Archives|mkdir -p TP1/Archives|mkdir -p ./TP1/Archives|mkdir -p /home/nsi/TP1/Archives|cd TP1 &amp;&amp; mkdir Archives|cd TP1 ; mkdir Archives|cd TP1; mkdir Archives|mkdir -v TP1/Archives|mkdir &quot;TP1/Archives&quot;|mkdir 'TP1/Archives'|mkdir TP1/&quot;Archives&quot;|cd TP1&amp;&amp;mkdir Archives|cd TP1;mkdir Archives|cd ./TP1 &amp;&amp; mkdir Archives|cd /home/nsi/TP1 &amp;&amp; mkdir Archives|cd /home/nsi/TP1; mkdir Archives|cd TP1 &amp;&amp; mkdir ./Archives|cd TP1 &amp;&amp; mkdir Archives &amp;&amp; cd ..">
     <p class="td-consigne"><span data-verbe-papier="On est">Tu es</span> dans <code>/home/nsi</code>. <span data-verbe-papier="Créer">Crée</span> un dossier <code>Archives</code> dans <code>TP1</code>.</p>
     <p class="td-retour" data-si="mkdir Archives">Ce dossier serait créé dans <code>nsi</code>, pas dans <code>TP1</code>.</p>
     <p class="td-retour" data-si="touch TP1/Archives|touch Archives"><code>touch</code> crée un fichier, pas un dossier.</p>
@@ -112,7 +114,7 @@
     <p class="td-retour" data-si="mkdir TP1 Archives">Avec une espace, ce sont deux dossiers séparés. Il faut un seul chemin.</p>
     <p class="td-retour" data-si="TP1/Archives|/home/nsi/TP1/Archives">Ton chemin est bon. Il manque la commande, au début de la ligne.</p>
     <p class="td-retour" data-si="mkdir ~/TP1/Archives">Le raccourci <code>~</code> désigne ton dossier personnel : l'énoncé ne dit pas où il est. Pars du dossier donné.</p>
-    <p class="td-retour" data-si="mkdir tp1/Archives|mkdir TP1/archives|mkdir tp1/archives|MKDIR TP1/Archives|mkdir TP1/ARCHIVES|MKDIR TP1/ARCHIVES|Mkdir TP1/Archives|mkdir Tp1/Archives|Mkdir Tp1/Archives|mkdir /home/nsi/tp1/Archives|mkdir /home/nsi/TP1/archives|mkdir /home/nsi/tp1/archives|MKDIR /home/nsi/TP1/Archives|mkdir /HOME/nsi/TP1/Archives|mkdir /home/NSI/TP1/Archives|mkdir /home/nsi/TP1/ARCHIVES|MKDIR /HOME/NSI/TP1/ARCHIVES|mkdir /HOME/NSI/TP1/ARCHIVES|Mkdir /home/nsi/TP1/Archives|mkdir /Home/nsi/TP1/Archives|mkdir /home/Nsi/TP1/Archives|mkdir /home/nsi/Tp1/Archives|Mkdir /Home/Nsi/Tp1/Archives|mkdir /Home/Nsi/Tp1/Archives">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="mkdir tp1/Archives|mkdir TP1/archives|mkdir tp1/archives|MKDIR TP1/Archives|mkdir TP1/ARCHIVES|MKDIR TP1/ARCHIVES|Mkdir TP1/Archives|mkdir Tp1/Archives|Mkdir Tp1/Archives|mkdir /home/nsi/tp1/Archives|mkdir /home/nsi/TP1/archives|mkdir /home/nsi/tp1/archives|MKDIR /home/nsi/TP1/Archives|mkdir /HOME/nsi/TP1/Archives|mkdir /home/NSI/TP1/Archives|mkdir /home/nsi/TP1/ARCHIVES|MKDIR /HOME/NSI/TP1/ARCHIVES|mkdir /HOME/NSI/TP1/ARCHIVES|Mkdir /home/nsi/TP1/Archives|mkdir /Home/nsi/TP1/Archives|mkdir /home/Nsi/TP1/Archives|mkdir /home/nsi/Tp1/Archives|Mkdir /Home/Nsi/Tp1/Archives|mkdir /Home/Nsi/Tp1/Archives|Mkdir ./TP1/Archives|MKDIR ./TP1/Archives|Mkdir ../nsi/TP1/Archives|MKDIR ../nsi/TP1/Archives|Mkdir -p TP1/Archives|MKDIR -p TP1/Archives|Mkdir -p ./TP1/Archives|MKDIR -p ./TP1/Archives|Mkdir -p /home/nsi/TP1/Archives|MKDIR -p /home/nsi/TP1/Archives|Mkdir -v TP1/Archives|MKDIR -v TP1/Archives|Mkdir &quot;TP1/Archives&quot;|MKDIR &quot;TP1/Archives&quot;|Mkdir 'TP1/Archives'|MKDIR 'TP1/Archives'|Mkdir TP1/&quot;Archives&quot;|MKDIR TP1/&quot;Archives&quot;">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">D'abord la commande qui crée un dossier, puis le chemin du nouveau dossier.</p>
     <div class="td-correction"><p><code>mkdir TP1/Archives</code> : chemin relatif, depuis <code>nsi</code>.</p></div>
   </section>
@@ -143,9 +145,9 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
   </section>
 
   <section class="td-q" data-type="qcu" data-support="ecran" id="q7">
-    <p class="td-consigne">Le processus 450 affiche 145.2 % de CPU. Comment est-il possible de dépasser 100 % ?</p>
+    <p class="td-consigne">Le processus 450 affiche 145.2&#xa0;% de CPU. Comment est-il possible de dépasser 100&#xa0;% ?</p>
     <ul class="td-options">
-      <li data-juste>Il utilise plusieurs cœurs : 100 % = un cœur.</li>
+      <li data-juste>Il fait travailler plusieurs cœurs à la fois.</li>
       <li data-retour="L'affichage est exact : top peut montrer plus de 100 % pour un seul processus.">C'est une erreur d'affichage de la commande top.</li>
       <li data-retour="La mémoire est dans la colonne %MEM : la colonne %CPU parle du processeur.">Il utilise aussi la mémoire vive, comptée en plus.</li>
       <li data-retour="Un processeur ne travaille pas plus vite que son maximum.">Il fait tourner le processeur plus vite que prévu.</li>
@@ -158,7 +160,7 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
     <p class="td-consigne">Si la mémoire vive (RAM) est pleine, quel mécanisme du système prend le relais pour éviter le plantage ?</p>
     <ul class="td-options">
       <li data-retour="Le cache est une petite mémoire très rapide du processeur, pas une réserve quand la RAM est pleine.">La mémoire cache du processeur, qui prend la suite.</li>
-      <li data-juste>La zone d'échange (swap), prise sur le disque.</li>
+      <li data-juste>La mémoire d'échange (swap), sur le disque.</li>
       <li data-retour="La mémoire morte ne s'écrit pas pendant l'exécution des programmes.">La mémoire morte (ROM), qui sert de réserve.</li>
       <li data-retour="La corbeille contient des fichiers : la vider ne libère pas de mémoire vive.">La corbeille, qui libère de la place en mémoire.</li>
     </ul>
@@ -167,7 +169,7 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
   </section>
   <div class="td-cote-a-cote" data-support="papier"><div class="td-col">
   <section class="td-q" data-type="libre" data-support="papier" data-lignes="3" id="q7p">
-    <p class="td-consigne">Le processus 450 affiche 145.2 % de CPU. Comment est-il possible de dépasser 100 % ?</p>
+    <p class="td-consigne">Le processus 450 affiche 145.2&#xa0;% de CPU. Comment est-il possible de dépasser 100&#xa0;% ?</p>
     <div class="td-correction"><p>Il utilise plusieurs cœurs du processeur en même temps : 100 % correspond à un seul cœur.</p></div>
   </section>
   </div><div class="td-col">
@@ -177,22 +179,33 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
   </section>
   </div></div>
 
-  <section class="td-q" data-type="courte" id="q9" data-avant="le processus|processus|le PID|PID|c'est|son parent est|le parent est" data-reponse="bash|120|bash (120)|120 (bash)|bash 120|120 bash|bash, PID 120|bash (PID 120)|bash, 120|bash et 120|120, bash|bash PID 120|bash de PID 120|120 : bash|bash : 120|PPID 120">
+  <div data-support="ecran">
+  <p>Le même extrait, sans les colonnes USER, %CPU et %MEM :</p>
+  <pre class="td-sortie-exemple">
+PID  PPID  COMMAND
+1    0     systemd
+120  1     bash
+450  120   python3 calcul_fou.py</pre>
+  </div>
+
+  <section class="td-q" data-type="courte" id="q9" data-avant="le processus parent est le processus|le processus parent est|le processus parent|c'est le processus|le processus de PID|le processus|processus|le PPID|PPID|le PID|PID|son PID est|son nom est|le shell|c'est le shell|numéro|le numéro|n°|nom|c'est|son parent est le processus|son parent est|le parent est le processus|le parent est" data-reponse="bash|120|bash (120)|120 (bash)|bash 120|120 bash|bash, PID 120|bash (PID 120)|bash, 120|bash et 120|120, bash|bash PID 120|bash de PID 120|120 : bash|bash : 120|PPID 120|bash (PID : 120)|bash, de PID 120|120 - bash|bash - 120|120 / bash|bash / 120|bash, PPID 120|/bin/bash">
     <p class="td-consigne">Quel est le processus parent du processus 450 ? <span data-verbe-papier="Donner">Donne</span> son nom ou son PID.</p>
     <p class="td-retour" data-si="systemd|1|systemd (1)">systemd est le grand-parent du processus 450, pas son parent. Lis le PPID de la ligne 450.</p>
+    <p class="td-retour" data-si="450|calcul_fou.py|python3|python3 calcul_fou.py">C'est le processus 450 lui-même. On cherche celui qui l'a lancé.</p>
     <p class="td-aide">La colonne PPID donne le PID du parent.</p>
     <div class="td-correction"><p>Le PPID de 450 est 120 : c'est <code>bash</code>, le shell depuis lequel le script a été lancé.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q10" data-comparer="commande" data-etiquette="$" data-reponse="kill -9 450|kill -KILL 450|kill -SIGKILL 450|kill -s KILL 450|kill -s SIGKILL 450|kill -s 9 450|kill -n 9 450|sudo kill -9 450|sudo kill -KILL 450|sudo kill -SIGKILL 450|pkill -9 -f calcul_fou.py">
+  <section class="td-q" data-type="courte" id="q10" data-comparer="commande" data-etiquette="$" data-reponse="kill -9 450|kill -KILL 450|kill -SIGKILL 450|kill -s KILL 450|kill -s SIGKILL 450|kill -s 9 450|kill -n 9 450|sudo kill -9 450|sudo kill -KILL 450|sudo kill -SIGKILL 450|pkill -9 -f calcul_fou.py|sudo kill -s KILL 450|sudo kill -s SIGKILL 450|sudo kill -s 9 450|/bin/kill -9 450|kill -9 -- 450|kill -9 &quot;450&quot;|pkill -KILL -f calcul_fou.py|pkill -9 -f calcul_fou|sudo pkill -9 -f calcul_fou.py">
     <p class="td-consigne"><span data-verbe-papier="Écrire">Écris</span> la commande qui force l'arrêt immédiat du script <code>calcul_fou.py</code>.</p>
     <p class="td-retour" data-si="kill 450|kill -15 450|kill -TERM 450|kill -SIGTERM 450|sudo kill 450">Cette commande demande seulement l'arrêt : le processus peut refuser. Pour forcer, il faut un autre signal.</p>
     <p class="td-retour" data-si="kill -9 calcul_fou.py|kill -9 python3|kill calcul_fou.py|kill python3|kill -9 python3 calcul_fou.py"><code>kill</code> attend un numéro de processus (PID), pas un nom.</p>
+    <p class="td-retour" data-si="pkill -9 python3|pkill python3|pkill -9 python|pkill python|killall -9 python3|killall python3">Cette commande vise tous les programmes Python, pas seulement celui-ci. Vise un seul processus.</p>
     <p class="td-retour" data-si="kill -9 120|kill -9 1|kill 120|kill 1">Ce n'est pas le bon PID : relis la ligne de <code>calcul_fou.py</code>.</p>
     <p class="td-retour" data-si="kill 450 -9|kill 450 9">L'ordre compte : d'abord le signal, puis le PID.</p>
     <p class="td-retour" data-si="kill 9 450|kill - 9 450">Le signal s'écrit comme une option : un tiret, collé au numéro.</p>
     <p class="td-retour" data-si="kill -9">Il manque le processus à arrêter.</p>
-    <p class="td-retour" data-si="KILL -9 450|Kill -9 450">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="KILL -9 450|Kill -9 450|Kill -KILL 450|KILL -KILL 450|Kill -SIGKILL 450|KILL -SIGKILL 450|Kill -s KILL 450|KILL -s KILL 450|Kill -s SIGKILL 450|KILL -s SIGKILL 450|Kill -s 9 450|KILL -s 9 450|Kill -n 9 450|KILL -n 9 450|Sudo kill -9 450|SUDO kill -9 450|Sudo kill -KILL 450|SUDO kill -KILL 450|Sudo kill -SIGKILL 450|SUDO kill -SIGKILL 450|Pkill -9 -f calcul_fou.py|PKILL -9 -f calcul_fou.py|Sudo kill -s KILL 450|SUDO kill -s KILL 450|Sudo kill -s SIGKILL 450|SUDO kill -s SIGKILL 450|Sudo kill -s 9 450|SUDO kill -s 9 450|Kill -9 -- 450|KILL -9 -- 450|Kill -9 &quot;450&quot;|KILL -9 &quot;450&quot;|Pkill -KILL -f calcul_fou.py|PKILL -KILL -f calcul_fou.py|Pkill -9 -f calcul_fou|PKILL -9 -f calcul_fou|Sudo pkill -9 -f calcul_fou.py|SUDO pkill -9 -f calcul_fou.py">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">La commande attend un signal, écrit comme une option, puis le PID du processus. Quel signal force l'arrêt ?</p>
     <div class="td-correction"><p><code>kill -9 450</code> : le signal SIGKILL arrête le processus tout de suite, sans lui laisser le temps de sauvegarder.</p></div>
   </section>
@@ -219,30 +232,31 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
     <div class="td-correction"><p>Lecture et écriture (<code>rw-</code>), sans exécution.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q12" data-comparer="commande" data-etiquette="$" data-reponse="chmod 777 script.sh|chmod 777 ./script.sh|chmod 0777 script.sh|chmod 0777 ./script.sh|sudo chmod 777 script.sh|sudo chmod 777 ./script.sh|sudo chmod 0777 script.sh|sudo chmod 0777 ./script.sh">
+  <section class="td-q" data-type="courte" id="q12" data-comparer="commande" data-etiquette="$" data-reponse="chmod 777 script.sh|chmod 777 ./script.sh|chmod 0777 script.sh|chmod 0777 ./script.sh|sudo chmod 777 script.sh|sudo chmod 777 ./script.sh|sudo chmod 0777 script.sh|sudo chmod 0777 ./script.sh|chmod -v 777 script.sh|chmod -c 777 script.sh|chmod -R 777 script.sh|chmod 777 &quot;script.sh&quot;|chmod 777 'script.sh'">
     <p class="td-consigne"><span data-verbe-papier="Écrire">Écris</span> la commande, en octal, qui donne tous les droits à tout le monde sur <code>script.sh</code>.</p>
     <p class="td-retour" data-si="chmod 666 script.sh">666 donne lecture et écriture, sans l'exécution : il manque x = 1.</p>
-    <p class="td-retour" data-si="chmod a+rwx script.sh|chmod ugo+rwx script.sh|chmod a=rwx script.sh|chmod ugo=rwx script.sh">Ta commande marche, mais elle est en mode relatif. On demande le mode octal, avec des chiffres.</p>
+    <p class="td-retour" data-si="chmod a+rwx script.sh|chmod ugo+rwx script.sh|chmod a=rwx script.sh|chmod ugo=rwx script.sh|chmod u+rwx,g+rwx,o+rwx script.sh|chmod u=rwx,g=rwx,o=rwx script.sh">Ta commande marche, mais elle est en mode relatif. On demande le mode octal, avec des chiffres.</p>
     <p class="td-retour" data-si="chmod 7 script.sh|chmod 77 script.sh">Il faut trois chiffres : un pour le ou la propriétaire, un pour le groupe, un pour les autres.</p>
     <p class="td-retour" data-si="chmod rwxrwxrwx script.sh|chmod rwx script.sh">En octal, on écrit des chiffres : r = 4, w = 2, x = 1.</p>
     <p class="td-retour" data-si="chmod script.sh 777">L'ordre compte : d'abord les droits, puis le fichier.</p>
     <p class="td-retour" data-si="chmod 777">Il manque le nom du fichier.</p>
-    <p class="td-retour" data-si="CHMOD 777 script.sh|chmod 777 SCRIPT.SH|CHMOD 777 SCRIPT.SH|Chmod 777 script.sh|chmod 777 Script.sh|Chmod 777 Script.sh">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
-    <p class="td-aide">Tous les droits : r + w + x = 4 + 2 + 1, pour chacun des trois.</p>
+    <p class="td-retour" data-si="CHMOD 777 script.sh|chmod 777 SCRIPT.SH|CHMOD 777 SCRIPT.SH|Chmod 777 script.sh|chmod 777 Script.sh|Chmod 777 Script.sh|Chmod 777 ./script.sh|CHMOD 777 ./script.sh|Chmod 0777 script.sh|CHMOD 0777 script.sh|Chmod 0777 ./script.sh|CHMOD 0777 ./script.sh|Sudo chmod 777 script.sh|SUDO chmod 777 script.sh|Sudo chmod 777 ./script.sh|SUDO chmod 777 ./script.sh|Sudo chmod 0777 script.sh|SUDO chmod 0777 script.sh|Sudo chmod 0777 ./script.sh|SUDO chmod 0777 ./script.sh|Chmod -v 777 script.sh|CHMOD -v 777 script.sh|Chmod -c 777 script.sh|CHMOD -c 777 script.sh|Chmod -R 777 script.sh|CHMOD -R 777 script.sh|Chmod 777 &quot;script.sh&quot;|CHMOD 777 &quot;script.sh&quot;|Chmod 777 'script.sh'|CHMOD 777 'script.sh'">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-aide">En octal, un chiffre par groupe de droits : additionne les valeurs de r, de w et de x.</p>
     <div class="td-correction"><p><code>chmod 777 script.sh</code> : 7 = 4 + 2 + 1 = <code>rwx</code>, pour le propriétaire, le groupe et les autres.</p></div>
   </section>
 
-  <section class="td-q" data-type="courte" id="q13" data-comparer="commande" data-etiquette="$" data-reponse="chmod o+x script.sh|chmod o+x ./script.sh|sudo chmod o+x script.sh">
-    <p class="td-consigne"><span data-verbe-papier="Écrire">Écris</span> la commande, en mode relatif, qui ajoute le droit d'exécution aux autres (<i>Others</i>).</p>
-    <p class="td-retour" data-si="chmod +x script.sh|chmod a+x script.sh|chmod ugo+x script.sh">Cette commande donne aussi le droit au groupe. Précise pour qui : seulement les autres.</p>
+  <section class="td-q" data-type="courte" id="q13" data-comparer="commande" data-etiquette="$" data-reponse="chmod o+x script.sh|chmod o+x ./script.sh|sudo chmod o+x script.sh|sudo chmod o+x ./script.sh|chmod -v o+x script.sh|chmod o+x &quot;script.sh&quot;|chmod o+x 'script.sh'">
+    <p class="td-consigne"><span data-verbe-papier="Écrire">Écris</span> la commande, en mode relatif, qui ajoute, sur <code>script.sh</code>, le droit d'exécution aux autres (<i>Others</i>).</p>
+    <p class="td-retour" data-si="chmod +x script.sh|chmod a+x script.sh|chmod ugo+x script.sh|chmod go+x script.sh|chmod og+x script.sh">Cette commande donne aussi le droit au groupe. Précise pour qui : seulement les autres.</p>
     <p class="td-retour" data-si="chmod g+x script.sh|chmod u+x script.sh"><code>u</code> désigne le ou la propriétaire, <code>g</code> le groupe. Et les autres ?</p>
+    <p class="td-retour" data-si="chmod uo+x script.sh|chmod ou+x script.sh|chmod u+x,o+x script.sh|chmod o+x,u+x script.sh">Cette commande parle aussi du ou de la propriétaire. Précise pour qui : seulement les autres.</p>
     <p class="td-retour" data-si="chmod 765 script.sh|chmod 0765 script.sh">Ta commande marche, mais elle est en octal. On demande le mode relatif, avec <code>+</code>.</p>
     <p class="td-retour" data-si="chmod o=rx script.sh|chmod o+rx script.sh">Ta commande marche, mais elle parle aussi du droit de lecture. On demande d'ajouter seulement l'exécution.</p>
     <p class="td-retour" data-si="chmod o+w script.sh|chmod o+r script.sh">Ce n'est pas le droit d'exécution.</p>
     <p class="td-retour" data-si="chmod x+o script.sh|chmod +xo script.sh">L'ordre compte : pour qui, puis <code>+</code>, puis le droit.</p>
     <p class="td-retour" data-si="chmod o + x script.sh|chmod o +x script.sh">Les trois signes s'écrivent collés, sans espace.</p>
     <p class="td-retour" data-si="chmod o+x">Il manque le nom du fichier.</p>
-    <p class="td-retour" data-si="CHMOD o+x script.sh|chmod O+x script.sh|chmod o+x SCRIPT.SH|CHMOD O+X SCRIPT.SH|chmod O+X SCRIPT.SH|Chmod o+x script.sh|chmod o+x Script.sh|Chmod O+X Script.sh|chmod O+X Script.sh">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
+    <p class="td-retour" data-si="CHMOD o+x script.sh|chmod O+x script.sh|chmod o+x SCRIPT.SH|CHMOD O+X SCRIPT.SH|chmod O+X SCRIPT.SH|Chmod o+x script.sh|chmod o+x Script.sh|Chmod O+X Script.sh|chmod O+X Script.sh|Chmod o+x ./script.sh|CHMOD o+x ./script.sh|Sudo chmod o+x script.sh|SUDO chmod o+x script.sh|Sudo chmod o+x ./script.sh|SUDO chmod o+x ./script.sh|Chmod -v o+x script.sh|CHMOD -v o+x script.sh|Chmod o+x &quot;script.sh&quot;|CHMOD o+x &quot;script.sh&quot;|Chmod o+x 'script.sh'|CHMOD o+x 'script.sh'">Linux distingue les majuscules des minuscules : relis ta réponse lettre par lettre.</p>
     <p class="td-aide">Pour qui (<code>u</code>, <code>g</code> ou <code>o</code>), puis <code>+</code>, puis le droit.</p>
     <div class="td-correction"><p><code>chmod o+x script.sh</code> : <code>o</code> (<i>others</i>), <code>+</code> (ajouter), <code>x</code> (exécution). Les droits deviennent <code>-rwxrw-r-x</code>.</p></div>
   </section>
@@ -285,10 +299,10 @@ PID  PPID  USER  %CPU   %MEM   COMMAND
   <section class="td-q" data-type="qcu" data-support="ecran" id="q16">
     <p class="td-consigne">Que fait <code>cat&#xa0;notes.txt&#xa0;|&#xa0;grep&#xa0;"NSI"</code> ?</p>
     <ul class="td-options">
-      <li data-retour="grep n'affiche pas tout : à quoi sert le mot entre guillemets ?">Elle affiche tout le fichier notes.txt, puis le mot « NSI ».</li>
+      <li data-retour="grep choisit les lignes à afficher : à quoi sert le mot entre guillemets ?">Elle affiche tout le fichier notes.txt, puis le mot « NSI ».</li>
       <li data-retour="Rien n'est écrit dans un fichier : le résultat s'affiche.">Elle écrit « NSI » à la fin du fichier notes.txt.</li>
       <li data-juste>Elle affiche les lignes de notes.txt qui contiennent « NSI ».</li>
-      <li data-retour="Sans option, grep n'affiche aucun nombre.">Elle compte combien de fois « NSI » apparaît dans notes.txt.</li>
+      <li data-retour="Sans option, grep ne compte rien.">Elle compte combien de fois « NSI » apparaît dans notes.txt.</li>
     </ul>
     <p class="td-aide"><code>cat</code> envoie le contenu du fichier ; <code>grep</code> filtre les lignes.</p>
     <div class="td-correction"><p><code>cat</code> envoie le contenu de <code>notes.txt</code> dans le tube <code>|</code> ; <code>grep "NSI"</code> ne garde que les lignes qui contiennent <code>NSI</code>.</p></div>

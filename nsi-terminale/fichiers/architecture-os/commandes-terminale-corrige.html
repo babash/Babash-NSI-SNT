@@ -49,6 +49,7 @@
         p, li { font-size: 0.85rem; line-height: 1.3; margin: 4px 0; }
         
         .write-zone { border-bottom: 1px dotted #999; min-height: 20px; display: inline-block; width: 100%; color: var(--answer); font-weight: bold; }
+        .rep { color: var(--answer); font-weight: bold; }
         .small-zone { border-bottom: 1px dotted #999; min-height: 18px; display: inline-block; width: 150px; color: var(--answer); font-weight: bold; }
 
         table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 0.8rem; }
@@ -124,6 +125,8 @@
             td { border: 0; padding: 2px 0; }
             .cmd td:last-child::before { content: "Exemple : "; }
             td code { white-space: nowrap; }
+            .sortie { overflow-x: auto; }
+            .sortie code { white-space: nowrap; overflow-wrap: normal; }
         }
     </style>
 </head>
@@ -150,7 +153,7 @@
 <tr><td><code>touch [fichier]</code></td><td>Créer un fichier vide, ou changer sa date</td><td><code>touch notes.txt</code></td></tr>
 <tr><td><strong>6.</strong> <code>mkdir [dossier]</code></td><td><span class="write-zone">Créer un dossier</span></td><td><code>mkdir NSI_TP</code></td></tr>
 <tr><td><strong>7.</strong> <code>cp [source] [destination]</code></td><td><span class="write-zone">Copier un fichier ; pour un dossier : cp -r</span></td><td><code>cp doc.txt /tmp/</code></td></tr>
-<tr><td><strong>8.</strong> <code>mv [source] [destination]</code></td><td><span class="write-zone">Déplacer ou renommer un fichier, un dossier</span></td><td><code>mv ancien.txt nouveau.txt</code></td></tr>
+<tr><td><strong>8.</strong> <code>mv [source] [destination]</code></td><td><span class="write-zone">Déplacer ou renommer un fichier, un dossier</span></td><td><code>mv td.txt tp.txt</code></td></tr>
 <tr><td><strong>9.</strong> <code>rm [fichier]</code></td><td><span class="write-zone">Supprimer un fichier</span></td><td><code>rm fichier.temp</code></td></tr>
 <tr><td><strong>10.</strong> <code>rmdir [dossier]</code></td><td><span class="write-zone">Supprimer un dossier vide</span></td><td><code>rmdir dossier_vide</code></td></tr>
 <tr><td><strong>11.</strong> <code>unzip [fichier]</code></td><td><span class="write-zone">Extraire les fichiers d'une archive compressée .zip</span></td><td><code>unzip archive.zip</code></td></tr>
@@ -164,7 +167,7 @@
 <tr><td><strong>14.</strong> <code>man [commande]</code></td><td><span class="write-zone">Afficher le manuel d'utilisation d'une commande</span></td><td><code>man grep</code></td></tr>
 <tr><td><strong>15.</strong> <code>help</code></td><td><span class="write-zone">Obtenir une aide rapide sur une commande intégrée au shell</span></td><td><code>help cd</code></td></tr>
 </tbody></table>
-<footer><span>NSI, terminale | Systèmes d'exploitation</span><span>Corrigé 1/3</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
+<footer><span>NSI, terminale | Systèmes d'exploitation</span><span>Corrigé 1/3</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
 <div class="page z97">
 <header><h1>Commandes Linux, feuille 1, suite (CORRIGÉ)</h1></header>
 <h2>4. Gérer les droits et les utilisateur·rices</h2>
@@ -184,13 +187,13 @@
 </div>
 <div class="info-box">
 <strong>Modifier les droits (chmod) :</strong><br>
-            • <b>Mode Octal :</b> On additionne les valeurs r=4, w=2, x=1. (Ex: 7 = rwx, 5 = r-x).<br>
+            • <b>Mode Octal :</b> On additionne r (lire) = 4, w (écrire) = 2, x (exécuter) = 1. (Ex: 7 = rwx, 5 = r-x).<br>
             • <b>Mode Relatif :</b> On utilise <code>+</code> ou <code>-</code> pour ajouter/retirer un droit. (Ex: <code>g+x</code> rend le fichier exécutable pour le groupe).
         </div>
 <table class="cmd">
 <tbody><tr><th>Commande</th><th>Action</th><th>Exemple</th></tr>
 <tr><td><strong>16.</strong> <code>chmod [droits] [fichier]</code></td><td><span class="write-zone">Modifier les permissions d'accès d'un fichier</span></td><td><code>chmod 755 script.sh</code></td></tr>
-<tr><td><strong>17.</strong> <code>chown [nom] [fichier]</code></td><td><span class="write-zone">Changer le propriétaire d'un fichier</span></td><td><code>sudo chown prof devoirs.py</code></td></tr>
+<tr><td><strong>17.</strong> <code>chown [nom] [fichier]</code></td><td><span class="write-zone">Changer le propriétaire d'un fichier</span></td><td><code>sudo chown prof a.py</code></td></tr>
 <tr><td><code>sudo [commande]</code></td><td>Exécuter une commande en administrateur·rice</td><td><code>sudo apt update</code></td></tr>
 <tr><td><strong>18.</strong> <code>passwd</code></td><td><span class="write-zone">Modifier le mot de passe de l'utilisateur·rice</span></td><td><code>passwd</code></td></tr>
 </tbody></table>
@@ -215,22 +218,22 @@
 <div class="info-box" style="margin-top:20px; border-style: dashed;">
 <strong>Astuce :</strong> La touche <code>Tabulation</code> complète les noms toute seule.
         </div>
-<footer><span>NSI, terminale | Systèmes d'exploitation</span><span>Corrigé 2/3</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · conçu avec l'aide de l'IA · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
+<footer><span>NSI, terminale | Systèmes d'exploitation</span><span>Corrigé 2/3</span><span class="credit">Babash - NSI Tani Malandi · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <span class="td-ia">conçu avec l'aide de l'IA</span> · <a href="https://github.com/babash/Babash-NSI-SNT/blob/main/nsi-terminale/fichiers/architecture-os/commandes-terminale-corrige.html" rel="noopener" target="_blank">Code source sur GitHub</a></span></footer></div>
 <div class="page z94">
 <header><h1>Commandes Linux, feuille 2 : exercices (CORRIGÉ)</h1></header>
 <h2 style="font-size: 0.9rem">1. Navigation et déplacements</h2>
-<p>L'arborescence est la suivante : <code>/ (racine) -&gt; home -&gt; nsi -&gt; [TP1, Projets, Images]</code>.</p>
+<p>L'arborescence est la suivante : <code>/ (racine) &#x2192; home &#x2192; nsi &#x2192; [TP1, Projets, Images]</code>.</p>
 <table>
 <tbody><tr><th>Situation (<code>pwd</code>)</th><th>Objectif</th><th>Commande à écrire</th></tr>
-<tr><td><strong>27.</strong> <code>/home/nsi/TP1</code></td><td>Aller dans le dossier <code>Projets</code> (relatif)</td><td><code>$&#xa0;cd&#xa0;../Projets</code></td></tr>
-<tr><td><strong>28.</strong> <code>/home/nsi/Projets</code></td><td>Aller dans <code>/home/nsi</code> (absolu)</td><td><code>$&#xa0;cd&#xa0;/home/nsi</code></td></tr>
-<tr><td><strong>29.</strong> <code>/home/nsi/TP1</code></td><td>Lister le contenu de <code>Images</code></td><td><code>$&#xa0;ls&#xa0;../Images</code></td></tr>
-<tr><td><strong>30.</strong> <code>/home/nsi/Projets</code></td><td>Copier <code>web.html</code> vers le dossier <code>TP1</code></td><td><code>$&#xa0;cp&#xa0;web.html&#xa0;../TP1/</code></td></tr>
-<tr><td><strong>31.</strong> <code>/home/nsi</code></td><td>Créer un dossier <code>Archives</code> dans <code>TP1</code></td><td><code>$&#xa0;mkdir&#xa0;TP1/Archives</code></td></tr>
+<tr><td><strong>27.</strong> <code>/home/nsi/TP1</code></td><td>Aller dans le dossier <code>Projets</code> (relatif)</td><td><code class="rep">$&#xa0;cd&#xa0;../Projets</code></td></tr>
+<tr><td><strong>28.</strong> <code>/home/nsi/Projets</code></td><td>Aller dans <code>/home/nsi</code> (absolu)</td><td><code class="rep">$&#xa0;cd&#xa0;/home/nsi</code></td></tr>
+<tr><td><strong>29.</strong> <code>/home/nsi/TP1</code></td><td>Lister le contenu de <code>Images</code></td><td><code class="rep">$&#xa0;ls&#xa0;../Images</code></td></tr>
+<tr><td><strong>30.</strong> <code>/home/nsi/Projets</code></td><td>Copier <code>web.html</code> vers le dossier <code>TP1</code></td><td><code class="rep">$&#xa0;cp&#xa0;web.html&#xa0;../TP1/</code></td></tr>
+<tr><td><strong>31.</strong> <code>/home/nsi</code></td><td>Créer un dossier <code>Archives</code> dans <code>TP1</code></td><td><code class="rep">$&#xa0;mkdir&#xa0;TP1/Archives</code></td></tr>
 </tbody></table>
 <h2 style="font-size: 0.9rem">2. Gestion des processus</h2>
 <p>Voici un extrait représentatif d'une commande <code>top</code> (affichage de l'activité du système) :</p>
-<div class="info-box" style="font-family: 'Fira Code', monospace; font-size: 0.75rem;">
+<div class="info-box sortie" style="font-family: 'Fira Code', monospace; font-size: 0.75rem;">
 <code>PID&#xa0;&#xa0;PPID&#xa0;&#xa0;USER&#xa0;&#xa0;%CPU&#xa0;&#xa0;&#xa0;%MEM&#xa0;&#xa0;&#xa0;COMMAND</code><br>
 <code>1&#xa0;&#xa0;&#xa0;&#xa0;0&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;root&#xa0;&#xa0;0.0&#xa0;&#xa0;&#xa0;&#xa0;0.1&#xa0;&#xa0;&#xa0;&#xa0;systemd</code><br>
 <code>120&#xa0;&#xa0;1&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;nsi&#xa0;&#xa0;&#xa0;0.1&#xa0;&#xa0;&#xa0;&#xa0;1.2&#xa0;&#xa0;&#xa0;&#xa0;bash</code><br>
@@ -247,8 +250,8 @@
 <h2 style="font-size: 0.9rem">3. Droits et permissions</h2>
 <p>Résultat de <code>ls -l</code> : <code>-rwxrw-r-- 1 nsi profs 420 mars 16 20:00 script.sh</code></p>
 <p><strong>37.</strong> Quels sont les droits du groupe <code>profs</code> sur ce fichier ? <span class="small-zone" style="width:auto">Lecture et écriture (rw-)</span></p>
-<p><strong>38.</strong> Écrire la commande, en <b>octal</b>, qui donne tous les droits à tout le monde sur <code>script.sh</code> : <code>$&#xa0;chmod&#xa0;777&#xa0;script.sh</code></p>
-<p><strong>39.</strong> Écrire la commande, en mode <b>relatif</b>, qui ajoute le droit d'exécution aux autres (<i>Others</i>) : <code>$&#xa0;chmod&#xa0;o+x&#xa0;script.sh</code></p>
+<p><strong>38.</strong> Écrire la commande, en <b>octal</b>, qui donne tous les droits à tout le monde sur <code>script.sh</code> : <code class="rep">$&#xa0;chmod&#xa0;777&#xa0;script.sh</code></p>
+<p><strong>39.</strong> Écrire la commande, en mode <b>relatif</b>, qui ajoute, sur <code>script.sh</code>, le droit d'exécution aux autres (<i>Others</i>) : <code class="rep">$&#xa0;chmod&#xa0;o+x&#xa0;script.sh</code></p>
 <p><strong>40.</strong> Que fait la commande <code>chmod 640 secret.txt</code> ? <span class="small-zone" style="margin-left: 5px; width: 380px">U: rw- (6), G: r-- (4), O: --- (0)</span></p>
 <h2 style="font-size: 0.9rem">4. Commandes combinées</h2>
 <p>Indice : <code>|</code> transmet le résultat de la commande de gauche à la commande de droite.</p>

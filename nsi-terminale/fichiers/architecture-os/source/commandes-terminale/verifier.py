@@ -5,8 +5,13 @@ Usage : python3 -I verifier.py   (bash, coreutils, procps)
 Dans un dossier jetable (supprimé à la fin), on recrée /home/nsi/{TP1,Projets,Images}, puis on lance chaque réponse
 acceptée par la feuille 2 depuis le dossier de la consigne : l'effet attendu doit être là (et l'original toujours en
 place pour une copie). Les droits sont lus avec stat, l'arrêt forcé est essayé sur un vrai processus qui refuse SIGTERM.
-Puis les faits que disent les retours et les corrections des deux feuilles (T502).
+Puis les réponses acceptées par la feuille 1, complétées par un argument quand il en faut un, et les faits que disent les
+retours et les corrections des deux feuilles (T502, T505).
 Les réponses qui commencent par sudo ne sont essayées qu'en root, sans le mot sudo.
+Sans effet hors du dossier jetable (T505) : le script ne vise que les processus qu'il a lancés, par leur numéro. Il ne lance
+jamais pkill (qui viserait toute la machine) : pgrep, borné à ses propres enfants, dit qui serait choisi, sans signal. Il ne
+lance pas non plus « kill PID -9 » : bash y lit un groupe de processus, le groupe 9.
+Non essayés ici, parce qu'ils demandent un clavier, un réseau ou un vrai compte : history, clear, man, passwd, ping.
 Code de sortie : 0 si tout est juste, 1 sinon.
 """
 import html
@@ -16,8 +21,10 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+PAGE1 = os.path.join(ICI, '..', '..', 'commandes-terminale.html')
 PAGE2 = os.path.join(ICI, '..', '..', 'commandes-terminale-2.html')
 faux = juste = 0
 
@@ -29,14 +36,14 @@ def dire(ok, libelle, obtenu=''):
 
 
 def sh(cmd, cwd):
-    env = {'LC_ALL': 'C', 'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': cwd}
-    r = subprocess.run(['bash', '-c', 'umask 022; ' + cmd], cwd=cwd, env=env, capture_output=True, text=True)
+    env = {'LC_ALL': 'C', 'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': racine}
+    r = subprocess.run(['bash', '-c', 'umask 022; ' + cmd], cwd=cwd, env=env, capture_output=True, text=True, input='y\n', timeout=20)
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
-def reponses(qid):
-    t = open(PAGE2, encoding='utf-8').read()
-    m = re.search(r'id="%s" data-comparer="commande" data-etiquette="\$" data-reponse="([^"]*)"' % qid, t)
+def reponses(qid, page=PAGE2):
+    t = open(page, encoding='utf-8').read()
+    m = re.search(r'id="%s" (?:data-support="ecran" )?data-comparer="commande" data-etiquette="\$" data-reponse="([^"]*)"' % qid, t)
     return html.unescape(m.group(1)).split('|')
 
 
@@ -49,14 +56,14 @@ with tempfile.TemporaryDirectory() as racine:
            '&& touch home/nsi/Images/plage.png', racine)
 
     def absolu(cmd):   # les chemins absolus de la feuille, ramenés dans le dossier jetable
-        return re.sub(r'(?<=\s)/home', R('/home'), cmd)
+        return re.sub(r'(?<=[\s"\'])/home', R('/home'), cmd)
 
     # 27 à 31 : (dossier de départ, ce qu'on regarde après, ce qu'on doit lire)
     CAS = {
         'q1': ('/home/nsi/TP1', 'pwd', '/home/nsi/Projets'),
         'q2': ('/home/nsi/Projets', 'pwd', '/home/nsi'),
         'q3': ('/home/nsi/TP1', None, 'plage.png'),
-        'q4': ('/home/nsi/Projets', 'cat ../TP1/web.html web.html', 'page\npage'),
+        'q4': ('/home/nsi/Projets', 'cat "%s" "%s"' % (R('/home/nsi/TP1/web.html'), R('/home/nsi/Projets/web.html')), 'page\npage'),
         'q5': ('/home/nsi', 'ls -F "%s"' % R('/home/nsi/TP1'), 'Archives/'),
     }
     for q, (depart, controle, attendu) in CAS.items():
@@ -64,7 +71,7 @@ with tempfile.TemporaryDirectory() as racine:
             arbre()
             rc, out = sh(absolu(cmd) + ('\n' + controle if controle else ''), R(depart))
             out = out.replace(racine, '')
-            dire(rc == 0 and (attendu in out if q in ('q3', 'q4') else out == attendu), f'{int(q[1:]) + 26} {cmd}', out)
+            dire(rc == 0 and (attendu in out if q in ('q3', 'q4') else out.split('\n')[-1] == attendu), f'{int(q[1:]) + 26} {cmd}', out)
 
     # 36 : un vrai processus nommé calcul_fou.py, qui refuse la demande d'arrêt (SIGTERM)
     arbre()
@@ -72,12 +79,17 @@ with tempfile.TemporaryDirectory() as racine:
     open(os.path.join(d, 'calcul_fou.py'), 'w').write(
         'import signal, time\nsignal.signal(signal.SIGTERM, signal.SIG_IGN)\nprint("pret", flush=True)\ntime.sleep(30)\n')
 
+    def sans_sudo(cmd):   # sudo lance /bin/kill, et non le kill du shell (qui seul connaît -n)
+        return re.sub('^sudo ', '', re.sub('^sudo kill', '/bin/kill', cmd))
+
     def essai(cmd):
         p = subprocess.Popen([sys.executable, 'calcul_fou.py'], cwd=d, stdout=subprocess.PIPE, text=True)
         p.stdout.readline()
-        script = os.path.join(d, 'essai.sh')   # dans un fichier : pkill -f ne doit pas se viser lui-même
-        open(script, 'w').write(re.sub(r'\b450\b', str(p.pid), cmd) + '\n')
-        subprocess.run(['bash', script], capture_output=True, text=True)
+        m = re.fullmatch(r'pkill (-\w+) -f (\S+)', cmd)
+        if m:   # qui pkill choisirait-il, parmi nos seuls enfants ? puis le même signal, au seul numéro de notre processus
+            vus = subprocess.run(['pgrep', '-P', str(os.getpid()), '-f', m[2]], capture_output=True, text=True).stdout.split()
+            cmd = f'kill {m[1]} 450' if vus == [str(p.pid)] else 'false'
+        sh(re.sub(r'\b450\b', str(p.pid), cmd), d)
         time.sleep(0.2)
         arrete = p.poll() is not None
         p.kill()
@@ -88,8 +100,8 @@ with tempfile.TemporaryDirectory() as racine:
     for cmd in reponses('q10'):
         if cmd.startswith('sudo ') and os.geteuid():
             continue
-        dire(essai(re.sub('^sudo ', '', cmd)), '36 ' + cmd, 'arrêté')
-    for cmd in ('kill 450', 'kill 450 -9', 'kill -9 calcul_fou.py', 'kill -9'):
+        dire(essai(sans_sudo(cmd)), '36 ' + cmd, 'arrêté')
+    for cmd in ('kill 450', 'kill -9 calcul_fou.py', 'kill -9'):
         dire(not essai(cmd), '36, refusée : ' + cmd, 'toujours en marche')
 
     # 37 à 40 : les droits
@@ -118,6 +130,73 @@ with tempfile.TemporaryDirectory() as racine:
     sh(r'printf "NSI et NSI\nmaths\nTP de NSI\n" > notes.txt', n)
     dire(sh('cat notes.txt | grep "NSI"', n)[1] == 'NSI et NSI\nTP de NSI', '42 cat | grep', sh('cat notes.txt | grep "NSI"', n)[1])
 
+    # 1 à 24 : les réponses acceptées par la feuille 1, une par une, dans un dossier refait à chaque fois
+    b = R('/bac')
+
+    def bac():
+        sh('rm -rf bac && mkdir -p bac/Documents bac/dossier_vide bac/tmp && cd bac && touch Documents/b && for f in a.txt b.txt doc.txt ancien.txt td.txt '
+           'fichier fichier.txt fichier.temp notes.txt config.conf a.py devoirs.py script.sh; do echo page > $f; done', racine)
+
+    def contenu():
+        return {os.path.relpath(os.path.join(x, y), b) for x, ds, fs in os.walk(b) for y in ds + fs}
+
+    # question : ce qu'on ajoute à une commande donnée sans argument
+    AJOUT = {6: 'neuf', 7: 'a.txt neuf', 8: 'a.txt neuf', 9: 'fichier', 10: 'dossier_vide', 12: 'a.txt', 15: 'cd', 17: '[nom] a.py'}
+    MOTS = {'[source]': 'a.txt', '[destination]': 'neuf', '[commande]': 'cd', '[droits]': '700', '/tmp/': 'tmp/', '[chemin]': 'Documents'}
+    for num in (1, 2, 3, 6, 7, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20, 22, 23):
+        for rep in reponses('q%d' % num, PAGE1):
+            cmd = re.sub('^sudo ', '', rep)
+            if (cmd != rep or num == 17) and os.geteuid():
+                continue
+            if num in (20, 23) and not sh('command -v ' + cmd.split()[0], racine)[1]:
+                print("non essayée (commande absente d'ici) :", num, rep)
+                continue
+            bac()
+            avant = contenu()
+            if num == 13:
+                cmd = {'find': 'find . -name a.py', 'find -name': 'find -name a.py', 'find . -name': 'find . -name a.py',
+                       'find [dossier] -name [nom]': 'find . -name a.py'}.get(cmd, cmd)
+            elif num == 16:
+                cmd = 'chmod 700 script.sh' if cmd == 'chmod' else cmd if 'script.sh' in cmd or ']' in cmd else cmd + ' script.sh'
+            elif num in AJOUT and all(m.startswith('-') for m in cmd.split()[1:]):
+                cmd += ' ' + AJOUT[num]
+            for x, y in MOTS.items():
+                cmd = cmd.replace(x, y)
+            cmd = cmd.replace('[dossier]', {6: 'neuf', 10: 'dossier_vide'}.get(num, 'Documents')).replace('[fichier]', {16: 'script.sh', 17: 'a.py'}.get(num, 'fichier'))
+            cmd = cmd.replace('[nom]', 'neuf') if num == 6 else re.sub(r'\[nom\]|prof', str(os.geteuid()), cmd)
+            if num == 10 or (num == 3 and 'dossier' in cmd):
+                sh('mkdir -p dossier', b)
+                avant = contenu()
+            args = [m for m in cmd.split()[1:] if not m.startswith('-')]
+            lancee = cmd + ' -b -n 1' if num == 20 else cmd   # top : une seule image, sans clavier
+            rc, out = sh(lancee + {3: '; pwd', 16: '; stat -c %a script.sh', 17: '; stat -c %u a.py'}.get(num, ''), b)
+            apres = contenu()
+            neufs, partis = apres - avant, avant - apres
+            ok = {1: out == b, 3: out != b and out.startswith(racine.rsplit('/', 1)[0]), 6: neufs == {args[0]} if args else False,
+                  7: bool(len(args) == 2 and not partis and (neufs == {args[1]} or neufs == {args[1] + args[0]} or args[1] == 'b.txt')),
+                  8: bool(len(args) == 2 and partis == {args[0]} and args[1] in apres), 9: bool(args) and partis == {args[0]},
+                  10: bool(args) and partis == {args[0]}, 12: out == 'page', 13: out.endswith(('a.py', 'fichier.txt')),
+                  16: rc == 0 and out != '644', 17: rc == 0 and out == str(os.geteuid())}.get(num, rc == 0 and bool(out))
+            dire(ok, f'{num} {rep}' + ('' if cmd == rep else f' (lancée : {cmd})'), out[:70])
+
+    # 11 : une vraie archive ; 21 : un vrai processus, le nôtre, par son numéro
+    with zipfile.ZipFile(os.path.join(b, 'archive.zip'), 'w') as a:
+        a.writestr('dedans.txt', 'page')
+    if sh('command -v unzip', b)[1]:
+        dire('dedans.txt' in sh('unzip archive.zip; ls dedans.txt', b)[1].split('\n')[-1], '11 unzip archive.zip', 'dedans.txt est là')
+    for rep in reponses('q21', PAGE1):
+        if rep.startswith('sudo ') and os.geteuid():
+            continue
+        p = subprocess.Popen(['sleep', '30'])
+        cmd = sans_sudo(rep)
+        cmd = re.sub(r'\[PID\]|PID|1234', str(p.pid), cmd)
+        cmd = cmd if str(p.pid) in cmd else f'{cmd} {p.pid}'
+        sh(cmd, b)
+        time.sleep(0.1)
+        dire(p.poll() is not None, '21 ' + rep, 'arrêté')
+        p.kill()
+        p.wait()
+
     # ce que disent les retours et les corrections
     for libelle, cmd, attendu in (
             ('retour 9 : rmdir refuse un fichier', 'rmdir garde.txt', "rmdir: failed to remove 'garde.txt': Not a directory"),
@@ -127,7 +206,10 @@ with tempfile.TemporaryDirectory() as racine:
             ('retour 10 : rm -r, dossier plein', 'mkdir p; touch p/a; rm -r p; ls -d p', "ls: cannot access 'p': No such file or directory"),
             ('correction 7 : cp sans -r', 'cp sous copie', "cp: -r not specified; omitting directory 'sous'"),
             ('correction 7 : cp -r', 'cp -r sous copie; ls copie', 'c.tmp'),
-            ('retour 1 : cd n\'affiche rien', 'cd TP1', ''),
+            ('retour 1 : cd ne donne pas de réponse', 'cd TP1', ''),
+            ('retour 2 : dir existe sous Linux', 'mkdir l; touch l/a; dir l', 'a'),
+            ('retour 12 : head, dix lignes au plus', 'seq 30 | head | wc -l; seq 30 | tail | wc -l', '10\n10'),
+            ('retour 42 : une ligne avec un nombre', 'echo "NSI : 15 sur 20" > n.txt; cat n.txt | grep "NSI"', 'NSI : 15 sur 20'),
             ('retour 3 : mv ne te déplace pas', 'touch m; mv m m2; pwd', n),
             ('retour 17 : chown garde les droits', 'touch dr; chmod 754 dr; chown $(id -u) dr; stat -c %a dr', '754'),
             ('tête : la casse', 'touch notes.txt; ls Notes.txt', "ls: cannot access 'Notes.txt': No such file or directory"),

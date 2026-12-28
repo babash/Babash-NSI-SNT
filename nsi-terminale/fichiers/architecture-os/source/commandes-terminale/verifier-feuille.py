@@ -9,6 +9,7 @@ Usage : python3 -I verifier-feuille.py [feuille1.html feuille2.html corrige.html
    coup de pouce ; un retour ne nomme pas une commande demandée plus loin.
 4. Feuille 2 : une réponse (toutes les variantes acceptées) n'est écrite nulle part hors de sa question, ni dans son coup de pouce.
 5. Chaque réponse à écrire est comparée comme une commande Linux, et a un retour sur les majuscules.
+6. Feuille 1 : la page accepte l'exemple que donne sa propre correction, et la même réponse avec une majuscule a son retour (T505).
 Code de sortie : 0 si tout est juste, 1 sinon.
 """
 import html, os, re, sys
@@ -104,6 +105,20 @@ for q in e1 + e2:
     if 'data-etiquette="$"' in q:
         if 'data-comparer="commande"' not in q or 'Linux distingue les majuscules' not in q:
             erreurs.append('réponse lue sans la casse, ou sans retour qui le dit : ' + consigne(q))
+
+# 6. ses propres exemples
+for q in e1:
+    m = re.search(r'data-reponse="([^"]*)"', q.split('\n')[0])
+    ex = re.search(r'Exemple : <code>(.*?)</code>', q)
+    if not m or not ex:
+        continue
+    acceptees = html.unescape(m[1]).split('|')
+    if texte(ex[1]) not in acceptees:
+        erreurs.append(f'la page refuse son propre exemple : « {texte(ex[1])} »')
+    casse = html.unescape(re.search(r'data-si="([^"]*)">Linux distingue', q)[1]).split('|')
+    for r in acceptees:
+        if r[0].upper() + r[1:] not in casse:
+            erreurs.append(f'« {r[0].upper() + r[1:]} » est refusée sans dire pourquoi')
 
 for e in erreurs:
     print('FAUX  :', e)
