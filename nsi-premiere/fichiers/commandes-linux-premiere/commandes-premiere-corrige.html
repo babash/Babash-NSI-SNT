@@ -65,12 +65,21 @@
             p, li, td, th, .info-box, .tip-box { overflow-wrap: break-word; }
             code, .tree, .term, .box-fill, .fill-inline { overflow-wrap: anywhere; }
         }
+        /* Téléphone et petite tablette : une commande ne se coupe jamais ; chaque ligne d'un tableau devient un bloc
+           (la commande, son action, son exemple) */
+        @media screen and (max-width: 767px) {
+            table { font-size: 0.78rem; }
+            tbody, tr, td { display: block; }
+            tr:first-child { display: none; }
+            tr { border: 1px solid var(--border); margin-bottom: 5px; padding: 3px 7px; }
+            td { border: 0; padding: 2px 0; }
+            td:last-child::before { content: "Exemple : "; }
+            td code { white-space: nowrap; }
+        }
         @media screen and (max-width: 600px) {
             header { flex-direction: column; align-items: flex-start; gap: 4px; }
             h1 { font-size: 1.2rem; }
             .col2 { flex-direction: column; gap: 0; }
-            table { font-size: 0.7rem; }
-            th, td { padding: 3px 4px; hyphens: auto; }
             footer { flex-direction: column; gap: 2px; }
             footer .credit { text-align: left; }
             .page::before { font-size: 3rem; }
