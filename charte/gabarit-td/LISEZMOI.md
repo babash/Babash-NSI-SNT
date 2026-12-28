@@ -33,12 +33,12 @@ Les sections datées gardent l'histoire du moteur ; pour écrire une feuille, ce
 4. Regarder chaque page en image, et l'écran à 320, 768 et 1440 px, clair et obscur.
 5. `caracteres.py`.
 
-## Nouveautés du 28/12 (T483) : le titre de l'onglet, le PDF d'un document
+## Nouveautés du 28/12 (T483, T489) : le titre de l'onglet, le PDF d'un document
 
-- **Le `<title>` d'une feuille commence par son genre** : « TD&#xa0;: Titre », avec l'espace insécable écrite par son code (`<title>TD&#xa0;: Lire un arbre</title>`). Enseignant, 8/12 : « tout ce qui est TD commence par TD » ; « Plutôt TD : ». `nouveau-td.py` l'écrit, avec le genre de `--genre` (« DM&#xa0;: … », « TP&#xa0;: … ») ; plus de « : TD en ligne » à la fin. **Le bandeau (`h1`) garde le titre seul** : sa puce dit déjà le genre. Donner à `--titre` le titre sans préfixe.
-- **`imprimer-td.py --document`.** Une pile de polices qui finit par `sans-serif` est imprimée en Inter, une pile qui finit par `monospace` en DejaVu Sans Mono, toutes deux hébergées dans `assets/fonts/`, même si la première police nommée (Roboto, par exemple) est installée. Une police que la page charge elle-même depuis le site est gardée. Un caractère qui manque se demande au Designer (`charte/polices-documents.py`). Le rendu peut encore changer avec la version de Chromium.
-- **`imprimer-td.py --document` pose l'auteur et la licence** dans les informations du PDF (`Author`, `Subject`), s'ils sont écrits dans la page : `<meta name="author" content="…">`, sinon « Babash - NSI Tani Malandi » ; la licence, d'après le lien vers CC BY-SA 4.0. Une page qui ne les écrit pas donne une « Attention », et rien n'est posé. Le PDF d'une feuille de TD ne les porte que dans son pied de page.
-- Essais : `tester-outils.py` (14 et 15), `tester-moteur.py` (`data-verbe-papier` dans `code`, `kbd`, `samp`).
+- **Le `<title>` d'une feuille commence par son genre** : « TD&#xa0;: Titre », avec l'espace insécable écrite par son code (`<title>TD&#xa0;: Lire un arbre</title>`). Enseignant, 8/12 : « tout ce qui est TD commence par TD » ; « Plutôt TD : ». `nouveau-td.py` l'écrit, avec le genre de `--genre` (« DM&#xa0;: … », « TP&#xa0;: … »), ou « CC&#xa0;: … » avec `--controle`, quel que soit `--genre` (la puce du bandeau reste « Contrôle ») ; plus de « : TD en ligne » à la fin. **Le bandeau (`h1`) garde le titre seul** : sa puce dit déjà le genre. Donner à `--titre` le titre sans préfixe.
+- **`imprimer-td.py --document` n'écrit dans le PDF aucune police de la machine.** Une pile de polices qui finit par `sans-serif` est imprimée en Inter, une pile qui finit par `monospace` en DejaVu Sans Mono, toutes deux hébergées dans `assets/fonts/`, même si la première police nommée (Roboto, par exemple) est installée. Une police que la page charge elle-même depuis le site est gardée. L'outil relit ensuite les polices dans le PDF lui-même : si l'une n'est ni chargée par la page ni hébergée pour elle (caractère absent, pile `serif`, texte d'une image SVG ou d'un `iframe`, `local()`), il la nomme et n'écrit pas de PDF ; celui qui était à cette place reste intact. Pour une image SVG à texte : mettre le `<svg>` dans la page, ou son texte en tracés. À regarder à l'œil : un texte que Chromium imprime en image (`canvas` ; image SVG avec un filtre, un masque ou un motif), qui n'a plus de police dans le PDF. Un caractère qui manque se demande au Designer (`charte/polices-documents.py`). Le rendu peut encore changer avec la version de Chromium.
+- **`imprimer-td.py --document` pose l'auteur et la licence** dans les informations du PDF (`Author`, `Subject`), s'ils sont écrits dans la page : `<meta name="author" content="…">`, sinon le crédit où figure « Babash - NSI Tani Malandi », entier et tel que la page l'écrit (« … et Prénom Nom ») ; si la page écrit un autre crédit que celui qui est posé, une « Attention » le cite ; la licence, d'après le lien vers CC BY-SA 4.0. Une page qui ne les écrit pas donne une « Attention », et rien n'est posé. Le PDF d'une feuille de TD ne les porte que dans son pied de page.
+- Essais : `tester-outils.py` (14 à 16), `tester-moteur.py` (`data-verbe-papier` dans `code`, `kbd`, `samp`).
 
 ## Nouveautés du 28/12 (T472) : le verbe du papier, `data-verbe-papier`
 
@@ -833,7 +833,7 @@ Les attributs `data-support` valent aussi pour tout autre élément (un paragrap
 
 ### Le bandeau et sa puce
 
-- `--genre TD|DM|TP|Activité|Séance` : la puce du bandeau (et le titre de l'onglet).
+- `--genre TD|DM|TP|Activité|Séance` : la puce du bandeau (et le titre de l'onglet ; `--controle` l'emporte sur les deux).
 - **Le bandeau est tiré de l'identifiant** (SHA-256 modulo 4) : même identifiant, même bandeau, sur toutes les branches, sans regarder le dépôt. Des lots convertis en parallèle ne prennent donc plus tous les mêmes bandeaux.
 - `python3 -I charte/reattribuer-bandeaux.py` montre la répartition exacte de tous les TD du dépôt (1, 2, 3, 4, 1…, les feuilles d'un même dossier sur des bandeaux différents) ; `--appliquer` l'écrit (data-bandeau et place du margouillat). À lancer une fois, après les fusions.
 - Un titre, une accroche ou un chapitre trop longs ne sont plus coupés : le titre rapetisse, puis passe sur deux lignes, et le bandeau grandit. `nouveau-td.py` prévient, `imprimer-td.py` le signale.
@@ -892,7 +892,7 @@ python3 -I charte/nouveau-td.py nsi1/fichiers/boucles-td1 \
 | `--quiz` | l'adresse du cours-quizz du chapitre : le QR code est calculé **hors ligne** (avec `assets/qrcode-generator.js`). **Sans `--quiz`, pas de QR code** : c'est le cas d'un chapitre sans cours-quizz. |
 | `--accroche` | une ligne sous le titre, facultative (25 caractères environ). |
 
-| `--controle` | variante de contrôle : bandeau de 20 mm, puce « Contrôle ». |
+| `--controle` | variante de contrôle : bandeau de 20 mm, puce « Contrôle », onglet « CC&#xa0;: … ». |
 | `--genre` | la puce du bandeau : `TD` (défaut), `DM`, `TP`, `Activité`, `Séance`. |
 | `--auteurs` | tous les noms, séparés par « ; » (pied de page et pied de chaque page imprimée). |
 | `--feuille`, `--pages-max` | numéro de la feuille (2, 3… : bande de titre fine sur papier) ; pages A4 admises (4 par défaut). |

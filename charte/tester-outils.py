@@ -65,7 +65,11 @@ Usage (à la racine du dépôt) : python3 -I charte/tester-outils.py
    rien n'y est posé si la page ne les écrit pas ; un caractère absent des polices hébergées et une police à
    empattements sont refusés, sans PDF.
 15. T483 : nouveau-td.py écrit « TD : Titre » dans <title> (espace insécable), le bandeau garde le titre seul ; aucune
-   page de charte/ n'a l'ancienne forme « Titre : TD en ligne ».
+   page de charte/ n'a l'ancienne forme « Titre : TD en ligne ». T489 : « CC : Titre » avec --controle.
+16. T489 : imprimer-td.py --document relit les polices du PDF : le texte d'une image SVG (police à empattements, ou
+   Inter prise sur la machine), d'un iframe, une police local() sont refusés, sans toucher au PDF déjà en place ; une
+   image SVG sans texte est acceptée. À l'envers : le même PDF fait par Chromium porte bien une police étrangère. Le
+   crédit d'une page écrite à deux est posé entier (la page réelle controle-systeme-exploitation, et quatre écritures).
 Code de sortie : 0 si tout est conforme.
 """
 import functools
@@ -746,6 +750,12 @@ def essayer_t483(noter, base, pdf):
         with open(os.path.join(dossier, 'index.html'), encoding='utf-8') as f:
             t = f.read()
         noter('<title>TD&#xa0;: Lire un arbre</title>' in t and '<h1>Lire un arbre</h1>' in t, 'nouveau-td.py : « TD : Titre » dans l\'onglet, le titre seul dans le bandeau')
+        for titre in ('Les arbres', 'CC : Les arbres', 'Contrôle : Les arbres'):
+            lancer('charte/nouveau-td.py', dossier, '--id', 'temoin-t483', '--titre', titre, '--niveau', 'Tle NSI', '--chapitre', 'Arbres',
+                   '--controle', '--remplacer')
+            with open(os.path.join(dossier, 'index.html'), encoding='utf-8') as f:
+                t = f.read()
+            noter('<title>CC&#xa0;: Les arbres</title>' in t and '>Contrôle<' in t, f'nouveau-td.py --controle, « {titre} » : « CC : Les arbres » dans l\'onglet')
         anciennes = [os.path.relpath(os.path.join(d, x), RACINE) for d, _, fs in os.walk(ICI) for x in fs if x.endswith('.html')
                      and re.search(r'<title>[^<]*en ligne\b', open(os.path.join(d, x), encoding='utf-8').read())]
         noter(not anciennes, f'charte/ : aucun <title> de l\'ancienne forme ({anciennes})')
@@ -755,6 +765,69 @@ def essayer_t483(noter, base, pdf):
                 os.remove(x)
         if os.path.isdir(dossier):
             os.rmdir(dossier)
+
+
+def essayer_t489(noter, base, pdf):
+    """Les polices relues dans le PDF d'un document, et le crédit entier d'une page écrite à deux (16)."""
+    from playwright.sync_api import sync_playwright
+    page, dessin = (os.path.join(RACINE, 'charte', '.temoin-t489' + x) for x in ('.html', '.svg'))
+    nom, ancien = 'Babash - NSI Tani Malandi', b'le PDF deja en place'
+
+    def ecrire(corps):
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Témoin</title></head>'
+                    f'<body style="font-family: sans-serif"><p>Texte</p>{corps}</body></html>')
+        with open(pdf, 'wb') as f:
+            f.write(ancien)
+
+    def polices():
+        return {l.split()[0].split('+')[-1] for l in subprocess.run(['pdffonts', pdf], capture_output=True, text=True).stdout.splitlines()[2:]}
+
+    def auteur():
+        x = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
+        return next((l.split(':', 1)[1].strip() for l in x.splitlines() if l.startswith('Author:')), '')
+
+    adresse = base + 'charte/.temoin-t489.html'
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40">{}</svg>'
+    texte = '<text x="5" y="25" font-family="{}">Dessin</text>'
+    image = '<img src=".temoin-t489.svg" alt="">'
+    try:
+        for cas, dans, corps, refuse in (
+                ('image SVG, empattements', texte.format('Georgia, serif'), image, True),
+                ('image SVG, Inter de la machine', texte.format('Inter, serif'), image, True),
+                ('iframe', '', '<iframe srcdoc="<p style=font-family:serif>Cadre</p>"></iframe>', True),
+                ('local()', '', '<style>@font-face { font-family: Maison; src: local("DejaVu Serif"), local("Liberation Serif") }</style>'
+                                '<p style="font-family: Maison, sans-serif">Maison</p>', True),
+                ('image SVG sans texte', '<path d="M0 0h20v20z"/>', image, False)):
+            with open(dessin, 'w', encoding='utf-8') as f:
+                f.write(svg.format(dans))
+            ecrire(corps)
+            rc, out = lancer('charte/imprimer-td.py', '--document', adresse, pdf)
+            with open(pdf, 'rb') as f:
+                intact = f.read() == ancien
+            if refuse:
+                noter(rc == 1 and intact and '- police ' in out, f'--document, {cas} : refusé, le PDF en place est intact')
+            else:
+                noter(rc == 0 and polices() == {'Inter-Regular'}, f'--document, {cas} : accepté ({sorted(polices())})')
+            if cas == 'image SVG, empattements':
+                with sync_playwright() as pw:
+                    b = pw.chromium.launch(); pg = b.new_page(); pg.goto(adresse); pg.pdf(path=pdf); b.close()
+                noter(any('Serif' in x or 'Georgia' in x for x in polices()), f'à l\'envers : Chromium seul met la police du SVG dans le PDF ({sorted(polices())})')
+        for corps, attendu in ((f'<p>Conçu par {nom} et Awa Diallo · Mayotte</p>', f'{nom} et Awa Diallo'),
+                               (f'<p>Awa Diallo et {nom}, licence CC BY-SA 4.0</p>', f'Awa Diallo et {nom}'),
+                               (f'<p>{nom}, pour ses élèves.</p><p><b>{nom}</b> et <b>Awa Diallo</b><br>Mayotte</p>', f'{nom} et Awa Diallo'),
+                               (f'<p>{nom}, CC BY-SA 4.0</p>', nom)):
+            ecrire(corps)
+            lancer('charte/imprimer-td.py', '--document', adresse, pdf)
+            noter(auteur() == attendu, f'--document, crédit : « {auteur()} »')
+        reelle = 'snt/fichiers/controle-systeme-exploitation/controle-systeme-exploitation'
+        if os.path.exists(os.path.join(RACINE, reelle + '.html')):
+            lancer('charte/imprimer-td.py', '--document', base + reelle + '.html', pdf)
+            noter(auteur() == nom + ' et Johanne Bakalara (enseignante de NSI à Bandrélé)', f'--document, une page écrite à deux : « {auteur()} »')
+    finally:
+        for x in (page, dessin):
+            if os.path.exists(x):
+                os.remove(x)
 
 
 def main():
@@ -797,6 +870,7 @@ def main():
     essayer_t368(noter, base, pdf)
     essayer_pdf_publie(noter)
     essayer_t483(noter, base, pdf)
+    essayer_t489(noter, base, pdf)
     rc, out = lancer('charte/numeroter-feuilles.py', '--tout', '--verifier')
     noter('Problème' not in out and 'Traceback' not in out, 'numeroter-feuilles.py --tout --verifier : tout le dépôt, sans problème (' + out.strip().splitlines()[-1] + ')')
     if os.path.exists(pdf):
