@@ -426,6 +426,23 @@ que case par case). Pour l'avancement, on sert l'ancienne page, puis la nouvelle
 `data-trous-papier="reponse"`, la largeur de chaque case suit la longueur de sa réponse, ce qui peut en dire une
 partie (graphes, feuille 1, question 7 : le nombre d'amis) ; `data-largeur` sur la question donne à toutes ses cases
 la même largeur.
+Une feuille recomposée (« Les variables », T476, T481 et T490, publiée par T493 le 28 décembre 2026) se contrôle comme
+une feuille nouvelle, valeurs comprises : le Gardien (T486) recalcule chaque réponse avec son propre script, sans celui
+de l'Atelier ; il refait le PDF avec le moteur publié (texte, pixels, liens) ; il ouvre l'échelle d'aide pour chaque
+mauvaise réponse et y cherche une réponse donnée ; il joue, sur la page de `main` et sur celle de la fusion, des
+saisies que l'Atelier n'a pas listées. C'est là que se voit un défaut qu'aucun outil ne signale : une case qui
+n'affiche plus le nom de la variable (« ligne 1 : » au lieu de « PI = ») doit accepter la réponse écrite avec ce
+nom (« PI = 3.1415 », « PI vaut 3.1415 »), déclarée comme une autre réponse permise ; `data-largeur` garde alors la
+largeur des cases à l'écran, que cette réponse plus longue agrandirait, et le papier ne change pas (il suit la
+première réponse permise). Un correctif qui n'ajoute que des écritures permises se contrôle en les relisant toutes par
+script (T493) : sans `data-tolerer`, une case se compare à l'identique, à la forme des guillemets et aux espaces près
+(hors d'une chaîne) ; on confronte donc chaque écriture au nom et à la valeur que donne l'exécution du programme de
+la page, et chaque liste de noms de `data-unite` (« 3 (a, b, c) ») aux variables de ce programme ; le reste de la page
+doit être identique à la version déjà contrôlée. Le navigateur sert ensuite aux réponses fausses proches et à ce que
+dit la page.
+Quand la page entière porte `data-trous-papier="reponse"`, `data-largeur` ne règle que l'écran : il faut
+`data-trous-papier="commune"` sur la question pour que ses cases aient toutes la même largeur sur papier (« True » et
+« False » ne se devinent plus à leur case).
 
 Depuis le 14 décembre 2026 (T305, T308), les consignes des agents ont deux niveaux : `CLAUDE.md`, le
 socle ; un résumé d'une page par domaine (`.claude/consignes/<domaine>.md`) ; le détail

@@ -332,8 +332,9 @@ ressources externes. Le 28 décembre 2026 (quatrième lot, T479), l'onglet du na
 arbre », « TP : Voyageur de commerce à Mayotte »), et celui des TD ne finit plus par « : TD en
 ligne ». Le titre affiché dans la page ne change pas, ni le titre enregistré dans 22 PDF à imprimer,
 que montre l'onglet d'un lecteur de PDF (« Lire un arbre : TD en ligne ») : ils attendent le choix de
-l'enseignant sur le bandeau des feuilles. Les autres pages de TD gardent pour le moment leur ancien
-titre d'onglet.
+l'enseignant sur le bandeau des feuilles. Le même jour, « Les variables », recomposée, a aussi son
+onglet « TD : Les variables » (39 pages en tout), et son PDF, refait, le même titre enregistré. Les
+autres pages de TD gardent pour le moment leur ancien titre d'onglet.
 
 Une fiche range aussi la ressource selon ce qu'elle fait apprendre, plus finement que le
 programme : ses **notions** (`notions`), tirées du thésaurus `referentiels/notions.json`, avec
