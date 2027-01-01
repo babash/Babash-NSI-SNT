@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Données brutes des annales de l'écrit de NSI (T104), relevées le 20/11/2026.
+"""Données brutes des annales de l'écrit de NSI (T104), relevées le 20/11/2026 ; mise à jour du 01/01/2027 (voir la fin du fichier).
 Format d'un sujet : (cle, annee, session, centre, jour, date, code, pages, mise_en_page, liens, exercices, remarque)
 liens : dict(kxs=slug|None, aeif=(sujet, corrige|None, testes)|None, autres=[...])
 exercice : (points, "debut-fin" | None, thème tel que lu dans le PDF)
@@ -95,14 +95,29 @@ S("2026-antilles-guyane-j1",2026,"juin","Antilles-Guyane",1,"2026-06-16","26-NSI
   [(6,"2-4","Modèle relationnel et SQL pour une pizzeria (avantages d'un SGBD sur un tableur, clés primaires et étrangères, SELECT, JOIN, UPDATE, INSERT, DELETE, agrégation, sécurité d'un serveur accessible en ligne)."),
    (6,"5-8","Algorithmique et Python : plus longue sous-liste commune (recherche exhaustive, récursivité, relation de récurrence, complexité, éviter la récursion trop coûteuse)."),
    (8,"9-13","Routage, sécurisation des communications et POO (RIP, OSPF, DNS, chiffrement symétrique et asymétrique, signature numérique, tableaux, classe Cle_symetrique).")],
-  rem="Pas de corrigé trouvé (le 20/11/2026).")
+  rem="Pas de corrigé chez les sources retenues (AEIF, kxs, math93), le 01/01/2027.")
 S("2026-antilles-guyane-j2",2026,"juin","Antilles-Guyane",2,"2026-06-17","26-NSIJ2AG1",15,"freemaths (reprise de la mise en page officielle)",
   dict(aeif=(a26("Antilles-Guyane_juin_2026_sujet_2"),None,"ok"),
        autres=[("freemaths","https://www.freemaths.fr/sujets-du-bac/baccalaureat-general/numerique-et-sciences-informatiques/annees/annee-2026/antilles-guyane/sujet-2-et-correction/bac-numerique-et-sciences-informatiques-antilles-guyane-2026-sujet-2.pdf","sujet","ok")],pages_aeif=9),
   [(6,"2-5","Cet exercice porte sur les bases de données relationnelles, les requêtes SQL et la programmation objet."),
    (6,"6-10","Cet exercice porte sur les protocoles de routage et les graphes (RIP, OSPF, tables de routage, parcours en largeur)."),
    (8,"11-15","Cet exercice traite de tableaux, de dictionnaires, de récursivité et de programmation dynamique.")],
-  rem="Pas de corrigé trouvé (le 20/11/2026).")
+  rem="Pas de corrigé chez les sources retenues (AEIF, kxs, math93), le 01/01/2027.")
+# Ajout du 01/01/2027 : Polynésie (absente de l'AEIF, de kxs et de math93 à cette date) ; PDF officiel lu sur sujetdebac.fr
+S("2026-polynesie-j1",2026,"juin","Polynésie",1,None,"26-NSIJ1PO1",11,"PDF officiel (lu sur sujetdebac.fr)",
+  dict(autres=[("sujetdebac.fr","https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-1-sujet-officiel.pdf","sujet","ok"),
+               ("eduscol (PDF officiel)","https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1po1-127913.pdf","sujet","non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)")]),
+  [(6,"2-3","Cet exercice porte sur la notion de complexité (suite de Fibonacci, fonction récursive, mémoïsation, version itérative, coût temporel)."),
+   (6,"4-8","Cet exercice porte sur la programmation Python, la Programmation Orientée Objet, les arbres binaires de recherche, les dictionnaires et les traitements sur le fichier CSV (classes, ABR : ajout d'un nœud, recherche, hauteur, taille, parcours infixe)."),
+   (8,"9-11","Cet exercice porte sur le paradigme « Programmation orientée objet », les bases de données et les arbres binaires de recherche (dictionnaires, SQL SELECT, INSERT, UPDATE, clé primaire, parcours d'arbre préfixe, infixe et suffixe, recherche récursive dans un ABR).")],
+  rem="Date de l'épreuve non imprimée sur le sujet. Absent de l'AEIF, de kxs et de math93 (le 01/01/2027) ; pas de corrigé chez les sources retenues. Pages et points lus dans le PDF officiel repris par sujetdebac.fr ; les figures n'ont pas été relues.")
+S("2026-polynesie-j2",2026,"juin","Polynésie",2,None,"26-NSIJ2PO1",13,"PDF officiel (lu sur sujetdebac.fr)",
+  dict(autres=[("sujetdebac.fr","https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-2-sujet-officiel.pdf","sujet","ok"),
+               ("eduscol (PDF officiel)","https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2po1-127916.pdf","sujet","non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)")]),
+  [(6,"2-4","Cet exercice porte sur les bases de données relationnelles et le langage SQL (SELECT, JOIN, INSERT, UPDATE, COUNT, DISTINCT, clés primaire et étrangère, contrainte d'intégrité)."),
+   (6,"5-7","Cet exercice porte sur la programmation Python, les structures de données, les graphes et la recherche de motif dans un texte (jeu du taquin, listes, assertions)."),
+   (8,"8-13","Cet exercice porte sur le routage et sur l'utilisation d'une structure arborescente (adressage IPv4, notation CIDR, tables de routage, RIP, OSPF, arbre de préfixes).")],
+  rem="Date de l'épreuve non imprimée sur le sujet. Absent de l'AEIF, de kxs et de math93 (le 01/01/2027) ; pas de corrigé chez les sources retenues. Pages et points lus dans le PDF officiel repris par sujetdebac.fr ; les figures n'ont pas été relues.")
 
 # ------------------------------------------------------------------ 2025
 def a25(nom, d="2025/07"): return AE+f"{d}/{nom}.pdf"
@@ -480,3 +495,43 @@ S("2021-metropole-sept-j2",2021,"septembre","Métropole (remplacement)",2,None,"
   kx(2021,"metropole-septembre-sujet-2"),
   e5(("2-3","Protocoles de communication, architecture d'un réseau et protocoles de routage."),("4-5","Structures de données (tableaux, dictionnaires) et spécification."),("6-6","Bases de données (modèle relationnel, SQL)."),("7-8","Structures de données (programmation objet) et spécification."),("9-10","Traitement de données en tables (CSV) et spécification.")),
   rem="AEIF ne liste qu'un sujet « Métropole septembre 2021 ».",bareme="12")
+
+
+# ================================================================== mise à jour du 01/01/2027
+# V reste la date de la première vérification (20/11/2026). Seuls les liens rouverts le 01/01/2027 prennent la date V2.
+V2 = "2027-01-01"
+E26 = "https://eduscol.education.gouv.fr/sites/default/files/document/"
+# PDF officiels de 2026 sur Éduscol (adresses relevées sur annales-concours.fr, qui les cite ; un seul a pu être ouvert)
+EDUSCOL_2026 = {
+ "2026-amerique-nord-j1": "26-nsij1an1-127703", "2026-amerique-nord-j2": "26-nsij2an1-127706",
+ "2026-antilles-guyane-j1": "26-nsij1ag1-128391", "2026-antilles-guyane-j2": "26-nsij2ag1-128394",
+ "2026-asie-j1": "26-nsij1ja1-127778", "2026-asie-j2": "26-nsij2ja1-127781",
+ "2026-centres-etrangers-g1-j1": "26-nsij1g11-128514", "2026-centres-etrangers-g1-j2": "26-nsij2g11-128517",
+ "2026-metropole-j1": "26-nsij1me1-128190", "2026-metropole-j2": "26-nsij2me1-128193",
+}
+for _s in SUJETS:
+    if _s["cle"] in EDUSCOL_2026:
+        _u = E26 + EDUSCOL_2026[_s["cle"]] + ".pdf"
+        _e = "ok" if _s["cle"] == "2026-antilles-guyane-j1" else "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)"
+        _s["liens"].setdefault("autres", []).append(("eduscol (PDF officiel)", _u, "sujet", _e))
+
+# Liens rouverts le 01/01/2027 par l'outil de lecture du web : url -> nouvel état (None : l'état ne change pas)
+REVUS = {
+ AE+"2026/06/Amerique_Nord_mai_2026_sujet_1.pdf": None, AE+"2026/06/Amerique_Nord_mai_2026_sujet_1_corrige.pdf": None,
+ "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/NSI2026-AmNord-J1.pdf": None,
+ "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/BACNSI2026_AmeriqueNord_Sujet1_corr.pdf": None,
+ E26+"26-nsij1ag1-128391.pdf": None,
+ "https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-1-sujet-officiel.pdf": None, "https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-2-sujet-officiel.pdf": None,
+ K(2025,"amerique-nord-jour-1")[0]: None, K(2025,"amerique-nord-jour-1")[1]: None,
+ AE+"2025/12/Amerique_Sud_novembre_2025_sujet_1.pdf": None, AE+"2026/01/Amerique_Sud_novembre_2025_sujet_1_corrige.pdf": None,
+ AE+"2025/12/Asie_septembre_2025.pdf": None,
+ K(2024,"amerique-nord-jour-1")[0]: None, K(2024,"amerique-nord-jour-1")[1]: None,
+ AE+"2025/07/Amerique_Sud_2024_sept_1.pdf": None, AE+"2025/09/Amerique_Sud_septembre_2024_sujet_1_corrige_v2.pdf": None,
+ K(2023,"amerique-du-nord-jour-1")[0]: None, K(2023,"amerique-du-sud-jour-1")[1]: None,
+ AE+"2025/07/corr_amerique_sud_2023_1.pdf": None,
+ AE+"2025/07/corr_amerique_nord_2022_1.pdf": None,
+ K(2021,"amerique-nord-sujet-1")[0]: None, K(2021,"amerique-nord-sujet-1")[1]: None,
+ AE+"2025/07/Amerique_Nord_mars_2021.pdf": "ok", AE+"2025/07/corr_amerique_nord_mars_2021.pdf": "ok",
+ # lien qui répond mal : le même sujet est lié chez Éduscol (PDF officiel, ouvert)
+ "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/26_NSIJ1AG1.pdf": "à revoir (erreur du site le 01/01/2027 ; le même sujet est lié chez Éduscol)",
+}

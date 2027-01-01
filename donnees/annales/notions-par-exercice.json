@@ -1,14 +1,14 @@
 {
- "version": "2026-11-20",
+ "version": "2027-01-01",
  "tache": "T116",
  "description": "Proposition de classement des exercices des annales du bac NSI (donnees/annales/annales-bac-nsi.json) dans les 22 chapitres des fiches de révision, pour préparer des TD « type bac » par chapitre. Fichier construit par scripts/annales_notions.py : ne pas le modifier à la main, sauf « verifie ».",
  "statut": "proposition automatique de l'Architecte : aucun classement n'est vérifié tant que « verifie » vaut false",
  "methode": "Un exercice entre dans un chapitre si l'une de ses notions (champ « notions » des annales, déduit de l'en-tête « Cet exercice porte sur… ») est couverte par le chapitre, ou si l'en-tête contient un mot propre au chapitre. Les faux amis sont écartés ; une notion seule face à un faux ami va dans « a_verifier ». Un exercice sans indice reste « à classer ». Les en-têtes ne nomment presque jamais les variables, les boucles ou les fonctions, que tous les exercices utilisent : ces chapitres ne comptent que les exercices qui les nomment.",
  "source": {
   "fichier": "donnees/annales/annales-bac-nsi.json",
-  "version": "2026-11-20",
-  "sujets": 87,
-  "exercices": 315
+  "version": "2027-01-01",
+  "sujets": 89,
+  "exercices": 321
  },
  "chapitres": [
   {
@@ -253,28 +253,28 @@
   "par_chapitre": {
    "variables": 1,
    "conditions-boucles": 5,
-   "fonctions": 25,
+   "fonctions": 27,
    "chaines": 11,
-   "listes": 63,
+   "listes": 64,
    "tuples": 12,
-   "dictionnaires": 38,
+   "dictionnaires": 40,
    "parcours": 1,
    "tris": 14,
    "dichotomie": 4,
    "gloutons": 6,
    "binaire": 16,
-   "recursivite": 79,
+   "recursivite": 81,
    "tri-fusion": 9,
-   "poo": 90,
-   "arbres": 51,
-   "abr": 26,
-   "graphes": 30,
-   "sql": 87,
+   "poo": 92,
+   "arbres": 54,
+   "abr": 28,
+   "graphes": 31,
+   "sql": 89,
    "processus": 19,
-   "routage": 50,
+   "routage": 51,
    "piles-files": 46
   },
-  "classes": 310,
+  "classes": 316,
   "a_classer": 5,
   "a_verifier": 0,
   "verifies": 218
@@ -1148,6 +1148,192 @@
       "notion donnees.file",
       "mot « file »",
       "mot « files »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j1#1": {
+   "chapitres": [
+    {
+     "chapitre": "fonctions",
+     "indices": [
+      "mot « fonction »"
+     ]
+    },
+    {
+     "chapitre": "recursivite",
+     "indices": [
+      "notion prog.recursivite",
+      "mot « recursive »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j1#2": {
+   "chapitres": [
+    {
+     "chapitre": "dictionnaires",
+     "indices": [
+      "notion donnees.dictionnaire",
+      "mot « dictionnaires »"
+     ]
+    },
+    {
+     "chapitre": "poo",
+     "indices": [
+      "notion prog.poo",
+      "mot « programmation orientee objet »",
+      "mot « classes »",
+      "mot « orientee objet »"
+     ]
+    },
+    {
+     "chapitre": "arbres",
+     "indices": [
+      "notion donnees.arbre.abr",
+      "notion algo.arbre",
+      "mot « arbres »",
+      "mot « abr »"
+     ]
+    },
+    {
+     "chapitre": "abr",
+     "indices": [
+      "notion donnees.arbre.abr",
+      "mot « arbres binaires de recherche »",
+      "mot « abr »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j1#3": {
+   "chapitres": [
+    {
+     "chapitre": "dictionnaires",
+     "indices": [
+      "notion donnees.dictionnaire",
+      "mot « dictionnaires »"
+     ]
+    },
+    {
+     "chapitre": "recursivite",
+     "indices": [
+      "notion prog.recursivite",
+      "mot « recursive »"
+     ]
+    },
+    {
+     "chapitre": "poo",
+     "indices": [
+      "notion prog.poo",
+      "mot « programmation orientee objet »",
+      "mot « orientee objet »"
+     ]
+    },
+    {
+     "chapitre": "arbres",
+     "indices": [
+      "notion donnees.arbre.abr",
+      "notion algo.arbre",
+      "mot « arbres »",
+      "mot « arbre »",
+      "mot « abr »"
+     ]
+    },
+    {
+     "chapitre": "abr",
+     "indices": [
+      "notion donnees.arbre.abr",
+      "mot « arbres binaires de recherche »",
+      "mot « abr »"
+     ]
+    },
+    {
+     "chapitre": "sql",
+     "indices": [
+      "notion donnees.bdd.relationnel",
+      "notion donnees.bdd.sql.interrogation",
+      "notion donnees.bdd.sql.mise-a-jour",
+      "mot « sql »",
+      "mot « bases de donnees »",
+      "mot « select »",
+      "mot « cle primaire »",
+      "mot « update »",
+      "mot « insert »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j2#1": {
+   "chapitres": [
+    {
+     "chapitre": "sql",
+     "indices": [
+      "notion donnees.bdd.relationnel",
+      "notion donnees.bdd.sql.interrogation",
+      "notion donnees.bdd.sql.jointure",
+      "notion donnees.bdd.sql.mise-a-jour",
+      "mot « sql »",
+      "mot « bases de donnees »",
+      "mot « select »",
+      "mot « join »",
+      "mot « relationnelles »",
+      "mot « cles primaire »",
+      "mot « update »",
+      "mot « insert »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j2#2": {
+   "chapitres": [
+    {
+     "chapitre": "fonctions",
+     "indices": [
+      "notion prog.test",
+      "mot « assertions »"
+     ]
+    },
+    {
+     "chapitre": "listes",
+     "indices": [
+      "notion donnees.tableau",
+      "mot « listes »"
+     ]
+    },
+    {
+     "chapitre": "graphes",
+     "indices": [
+      "notion donnees.graphe",
+      "notion algo.graphe",
+      "mot « graphes »"
+     ]
+    }
+   ],
+   "verifie": false
+  },
+  "2026-polynesie-j2#3": {
+   "chapitres": [
+    {
+     "chapitre": "arbres",
+     "indices": [
+      "notion donnees.arbre",
+      "mot « arbre »"
+     ]
+    },
+    {
+     "chapitre": "routage",
+     "indices": [
+      "notion reseau.routage.rip",
+      "notion reseau.routage.ospf",
+      "mot « routage »",
+      "mot « rip »",
+      "mot « ospf »"
      ]
     }
    ],

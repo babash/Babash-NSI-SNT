@@ -2,7 +2,7 @@
 
 Inventaire (tâche T104, 20/11/2026) des sujets de l'épreuve écrite de terminale depuis 2021 et de l'épreuve pratique. **On lie, on n'héberge pas.**
 
-- `annales-bac-nsi.json` : les données. Une entrée par sujet (87 sujets de 2021 à 2026), avec session, centre, jour, code officiel, pages, exercices
+- `annales-bac-nsi.json` : les données. Une entrée par sujet (89 sujets de 2021 à 2026, le 01/01/2027), avec session, centre, jour, code officiel, pages, exercices
   (points, pages, énoncé résumé, notions du thésaurus, thèmes du programme), liens vers le sujet et le corrigé avec leur état et leur date de vérification.
   `epreuve_ecrite.index_par_notion` donne, pour une notion, la liste des exercices (`<id du sujet>#<n° de l'exercice>`) : c'est l'entrée pour construire une feuille « comme au bac ».
 - `outils/` : `donnees_brutes.py` (la saisie), `construire_annales.py` (produit le JSON), `verifier_liens.py` (teste les liens).

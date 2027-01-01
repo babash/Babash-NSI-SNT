@@ -1,10 +1,10 @@
 {
- "version": "2026-11-20",
+ "version": "2027-01-01",
  "tache": "T104",
  "description": "Inventaire des annales du baccalauréat de NSI (épreuve écrite de terminale depuis 2021, épreuve pratique), pour choisir des exercices par notion. On lie, on n'héberge pas.",
- "verifie_le": "2026-11-20",
- "prochaine_mise_a_jour": "2027-01-01",
- "methode_de_verification": "Chaque lien marqué « ok » a été ouvert le 20/11/2026 par l'outil de lecture du web de l'agent (le PDF ou la page est retourné). Ce n'est pas un contrôle de code HTTP : le réseau de la session bloque kxs.fr et la plupart des sites en accès direct. Les liens « non testé » sont listés par la page source mais n'ont pas été ouverts un par un. Les pages et les points sont lus dans le PDF par la même voie (relecture automatique : à contrôler avant d'imprimer).",
+ "verifie_le": "2027-01-01",
+ "prochaine_mise_a_jour": "2027-08-01",
+ "methode_de_verification": "Mise à jour du 01/01/2027 : les pages des sources (AEIF 2026 et 2025, tableau des thèmes de l'AEIF, kxs écrit et pratique, math93) ont été rouvertes, ainsi qu'un échantillon de 24 liens (un sujet et un corrigé par année et par source quand ils existent) ; seuls ces liens portent la date du 01/01/2027, les autres gardent celle du 20/11/2026. Les liens freemaths n'ont pas pu être rouverts (l'outil a refusé). Première vérification : chaque lien marqué « ok » a été ouvert le 20/11/2026 par l'outil de lecture du web de l'agent (le PDF ou la page est retourné). Ce n'est pas un contrôle de code HTTP : le réseau de la session bloque kxs.fr et la plupart des sites en accès direct. Les liens « non testé » sont listés par la page source mais n'ont pas été ouverts un par un. Les pages et les points sont lus dans le PDF par la même voie (relecture automatique : à contrôler avant d'imprimer).",
  "schema": {
   "notions": "identifiants de donnees/referentiels/notions.json (thésaurus validé le 13/11/2026)",
   "themes_programme": "thèmes du programme de terminale (nsi-tle-2019.<thème>) déduits des notions",
@@ -16,7 +16,7 @@
    "nom": "kxs.fr",
    "page": "https://kxs.fr/sujets/terminale-ecrit",
    "licence": "aucune mention sur la page ni dans les PDF ; la page précise : « Les corrigés et les barèmes ne sont pas officiels ! »",
-   "couverture": "écrit 2021-2025 (pas encore 2026 le 20/11/2026) ; manque les sessions de 2025 hors Métropole, Amérique du Nord et Asie",
+   "couverture": "écrit 2021-2025 (toujours pas 2026 le 01/01/2027) ; manque les sessions de 2025 hors Métropole, Amérique du Nord et Asie",
    "pratique": "https://kxs.fr/sujets/terminale-pratique"
   },
   {
@@ -32,7 +32,7 @@
     "https://aeif.fr/index.php/annee-2021/"
    ],
    "themes": "https://aeif.fr/index.php/themes-par-sujets/",
-   "licence": "CC BY-SA 4.0 : « Tous les documents mis en téléchargement sur cette page sont sous licence CC BY-SA 4.0 » (relevé sur les pages annuelles 2021 à 2026, le 20/11/2026) ; copyright © 2026 AEIF en pied de page ; les énoncés officiels restent ceux du ministère",
+   "licence": "CC BY-SA 4.0 : « Tous les documents mis en téléchargement sur cette page sont sous licence CC BY-SA 4.0 » (relevé sur les pages annuelles 2021 à 2026, le 20/11/2026 ; relu sur les pages 2026 et 2025 le 01/01/2027) ; copyright AEIF en pied de page ; les énoncés officiels restent ceux du ministère",
    "couverture": "écrit 2021-2026, avec corrigés, sources LaTeX et sujets officiels numérisés (2021-2022)"
   },
   {
@@ -40,7 +40,7 @@
    "nom": "Math93 (J. Courtois, F. Duffaud)",
    "page": "https://math93.com/index.php?option=com_content&view=article&id=1202&Itemid=1631",
    "licence": "non indiquée",
-   "couverture": "écrit 2021-2026 ; corrigés détaillés"
+   "couverture": "écrit 2021-2026 ; corrigés détaillés ; page 2026 mise à jour le 17 juin 2026 d'après la page : aucun sujet après la Métropole de juin (relu le 01/01/2027)"
   },
   {
    "id": "freemaths",
@@ -68,7 +68,14 @@
    "nom": "Éduscol / ministère de l'Éducation nationale",
    "page": "https://eduscol.education.fr/2661/banque-des-epreuves-pratiques-de-specialite-nsi",
    "licence": "à vérifier (les sujets sont publiés par le ministère ; aucune mention de licence lue)",
-   "couverture": "banque nationale de l'épreuve pratique ; les sujets officiels de l'écrit n'ont pas pu être retrouvés sur le site institutionnel depuis la session (pages inaccessibles à l'agent)"
+   "couverture": "banque nationale de l'épreuve pratique ; sujets officiels de l'écrit 2026 : des PDF sous https://eduscol.education.gouv.fr/sites/default/files/document/ (adresses relevées sur annales-concours.fr le 01/01/2027 ; un seul a pu être ouvert, 26-NSIJ1AG1 ; la page qui les liste n'a pas été retrouvée)"
+  },
+  {
+   "id": "sujetdebac",
+   "nom": "sujetdebac.fr",
+   "page": "https://www.sujetdebac.fr/annales/specialites/spe-numerique-informatique/",
+   "licence": "non relevée (la page n'a pas pu être ouverte le 01/01/2027)",
+   "couverture": "reprend les PDF officiels ; seule source où les deux sujets de Polynésie 2026 ont pu être lus"
   }
  ],
  "epreuve_ecrite": {
@@ -77,6 +84,8 @@
     "2026-amerique-nord-j2#2",
     "2026-centres-etrangers-g1-j1#1",
     "2026-metropole-j1#3",
+    "2026-polynesie-j1#2",
+    "2026-polynesie-j1#3",
     "2025-metropole-j1#3",
     "2025-metropole-j2#1",
     "2025-amerique-nord-j1#1",
@@ -128,6 +137,7 @@
     "2026-asie-j1#2",
     "2026-centres-etrangers-g1-j1#1",
     "2026-antilles-guyane-j1#2",
+    "2026-polynesie-j1#1",
     "2025-metropole-j1#2",
     "2025-amerique-nord-j2-bis#1",
     "2024-amerique-nord-j2#1",
@@ -162,6 +172,7 @@
     "2026-asie-j2#2",
     "2026-asie-j2#3",
     "2026-metropole-j2#2",
+    "2026-polynesie-j2#2",
     "2025-amerique-nord-j1#3",
     "2025-amerique-nord-j2#3",
     "2025-amerique-nord-j2-bis#3",
@@ -225,6 +236,7 @@
     "2021-metropole-sept-j1#2"
    ],
    "algo.recherche.textuelle": [
+    "2026-polynesie-j2#2",
     "2025-asie-j1#1",
     "2025-polynesie-j2#2",
     "2025-metropole-sept-j1#3"
@@ -349,6 +361,7 @@
     "2026-amerique-nord-j1#1",
     "2026-amerique-nord-j2#2",
     "2026-metropole-j1#3",
+    "2026-polynesie-j2#3",
     "2025-metropole-j2#1",
     "2025-amerique-nord-j1#1",
     "2025-amerique-nord-j2#1",
@@ -373,6 +386,8 @@
    ],
    "donnees.arbre.abr": [
     "2026-centres-etrangers-g1-j1#1",
+    "2026-polynesie-j1#2",
+    "2026-polynesie-j1#3",
     "2025-metropole-j1#3",
     "2025-centres-etrangers-j1#3",
     "2024-metropole-juin-j1#3",
@@ -410,6 +425,8 @@
     "2026-metropole-j2#3",
     "2026-antilles-guyane-j1#1",
     "2026-antilles-guyane-j2#1",
+    "2026-polynesie-j1#3",
+    "2026-polynesie-j2#1",
     "2025-metropole-j1#1",
     "2025-metropole-j2#2",
     "2025-amerique-nord-j1#3",
@@ -554,6 +571,8 @@
     "2026-centres-etrangers-g1-j1#3",
     "2026-metropole-j1#3",
     "2026-antilles-guyane-j1#1",
+    "2026-polynesie-j1#3",
+    "2026-polynesie-j2#1",
     "2025-metropole-j1#1",
     "2025-metropole-j2#2",
     "2025-asie-j1#3",
@@ -577,6 +596,7 @@
     "2026-centres-etrangers-g1-j1#3",
     "2026-metropole-j1#3",
     "2026-antilles-guyane-j1#1",
+    "2026-polynesie-j2#1",
     "2025-metropole-j2#2",
     "2025-asie-j1#3",
     "2025-centres-etrangers-j2#1",
@@ -596,6 +616,8 @@
     "2026-centres-etrangers-g1-j1#3",
     "2026-metropole-j1#3",
     "2026-antilles-guyane-j1#1",
+    "2026-polynesie-j1#3",
+    "2026-polynesie-j2#1",
     "2025-metropole-j1#1",
     "2025-metropole-j2#2",
     "2025-asie-j1#3",
@@ -667,6 +689,8 @@
     "2026-metropole-j1#2",
     "2026-metropole-j2#3",
     "2026-antilles-guyane-j2#3",
+    "2026-polynesie-j1#2",
+    "2026-polynesie-j1#3",
     "2025-metropole-j2#1",
     "2025-amerique-nord-j2#1",
     "2025-amerique-nord-j2-bis#2",
@@ -736,6 +760,7 @@
     "2026-metropole-j2#2",
     "2026-metropole-j2#3",
     "2026-antilles-guyane-j2#2",
+    "2026-polynesie-j2#2",
     "2025-amerique-nord-j1#3",
     "2025-amerique-nord-j2#3",
     "2025-amerique-nord-j2-bis#3",
@@ -796,6 +821,7 @@
     "2021-metropole-sept-j1#5"
    ],
    "donnees.table.traitement": [
+    "2026-polynesie-j1#2",
     "2025-asie-j1#3",
     "2023-amerique-nord-j1#1",
     "2023-sujet-0-b#1",
@@ -817,6 +843,7 @@
     "2026-antilles-guyane-j1#2",
     "2026-antilles-guyane-j1#3",
     "2026-antilles-guyane-j2#3",
+    "2026-polynesie-j2#2",
     "2025-metropole-j2#1",
     "2025-amerique-nord-j2#1",
     "2025-amerique-nord-j2-bis#1",
@@ -925,6 +952,8 @@
     "2026-metropole-j2#1",
     "2026-antilles-guyane-j1#3",
     "2026-antilles-guyane-j2#1",
+    "2026-polynesie-j1#2",
+    "2026-polynesie-j1#3",
     "2025-metropole-j1#2",
     "2025-amerique-nord-j1#1",
     "2025-amerique-nord-j1#2",
@@ -1011,6 +1040,8 @@
     "2026-metropole-j1#3",
     "2026-antilles-guyane-j1#2",
     "2026-antilles-guyane-j2#3",
+    "2026-polynesie-j1#1",
+    "2026-polynesie-j1#3",
     "2025-metropole-j2#1",
     "2025-amerique-nord-j1#1",
     "2025-amerique-nord-j1#2",
@@ -1083,6 +1114,7 @@
     "2026-amerique-nord-j2#3",
     "2026-centres-etrangers-g1-j2#1",
     "2026-metropole-j2#2",
+    "2026-polynesie-j2#2",
     "2025-amerique-nord-j2-bis#1",
     "2024-metropole-juin-j2#2",
     "2024-metropole-sept-j2#2"
@@ -1102,6 +1134,7 @@
     "2026-centres-etrangers-g1-j2#2",
     "2026-metropole-j1#1",
     "2026-metropole-j2#1",
+    "2026-polynesie-j2#3",
     "2025-metropole-j1#3",
     "2025-metropole-j2#3",
     "2025-asie-sept#2",
@@ -1150,6 +1183,7 @@
     "2026-metropole-j2#1",
     "2026-antilles-guyane-j1#3",
     "2026-antilles-guyane-j2#2",
+    "2026-polynesie-j2#3",
     "2025-metropole-j1#3",
     "2025-asie-sept#2",
     "2024-metropole-juin-j1#2",
@@ -1185,6 +1219,7 @@
     "2026-metropole-j2#1",
     "2026-antilles-guyane-j1#3",
     "2026-antilles-guyane-j2#2",
+    "2026-polynesie-j2#3",
     "2025-metropole-j1#3",
     "2025-asie-sept#2",
     "2024-metropole-juin-j1#2",
@@ -1247,9 +1282,15 @@
    {
     "sessions": "2024-2026",
     "structure": "3 exercices obligatoires de 6, 6 et 8 points, 20 points au total, 3 h 30 (sujets 0 de 2024 inclus)"
+   },
+   {
+    "sessions": "à compter de 2027 (texte lu, aucun sujet encore)",
+    "structure": "partie écrite : 3 h 30, trois exercices indépendants, notée sur 20, coefficient 0,75, maîtrise de la langue prise en compte à hauteur de deux points sur vingt ; partie pratique : 1 heure, notée sur 20, coefficient 0,25",
+    "source": "note de service du 11-9-2026, Bulletin officiel spécial n° 4 du 17 septembre 2026 (NOR : MENE2622643N), qui abroge et remplace celle du 4 juillet 2025 (NOR : MENE2516123N) ; lue le 01/01/2027 dans sa reprise par éduscol STI : https://sti.eduscol.education.fr/actualites/epreuve-terminale-de-lenseignement-de-specialite-numerique-et-sciences-informatiques-nsi",
+    "a_verifier": "ce qui change par rapport à la session 2026 n'est pas établi : le Bulletin officiel lui-même et la note de 2025 n'ont pas pu être ouverts ; les points par exercice ne sont pas dits par la page lue"
    }
   ],
-  "nombre_de_sujets": 87,
+  "nombre_de_sujets": 89,
   "sujets": [
    {
     "id": "2026-amerique-nord-j1",
@@ -1330,13 +1371,13 @@
       "url": "https://aeif.fr/wp-content/uploads/2026/06/Amerique_Nord_mai_2026_sujet_1.pdf",
       "source": "aeif.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2026/06/Amerique_Nord_mai_2026_sujet_1_corrige.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "autres": [
       {
@@ -1351,14 +1392,21 @@
        "role": "sujet",
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/NSI2026-AmNord-J1.pdf",
        "etat": "ok (PDF image : texte non extractible)",
-       "verifie_le": "2026-11-20"
+       "verifie_le": "2027-01-01"
       },
       {
        "source": "math93",
        "role": "corrigé",
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/BACNSI2026_AmeriqueNord_Sujet1_corr.pdf",
        "etat": "ok",
-       "verifie_le": "2026-11-20"
+       "verifie_le": "2027-01-01"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1an1-127703.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -1464,6 +1512,13 @@
        "url": "https://www.freemaths.fr/sujets-du-bac/baccalaureat-general/numerique-et-sciences-informatiques/annees/annee-2026/amerique-du-nord/sujet-2-et-correction/bac-numerique-et-sciences-informatiques-amerique-du-nord-2026-sujet-2.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2an1-127706.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -1561,13 +1616,20 @@
        "source": "math93",
        "role": "sujet",
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/26_NSIJ1AG1.pdf",
-       "etat": "non lu (l'outil n'a pas pu l'ouvrir le 20/11)",
-       "verifie_le": null
+       "etat": "à revoir (erreur du site le 01/01/2027 ; le même sujet est lié chez Éduscol)",
+       "verifie_le": "2027-01-01"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1ag1-128391.pdf",
+       "etat": "ok",
+       "verifie_le": "2027-01-01"
       }
      ]
     },
     "principal": "sujet_aeif",
-    "remarque": "Pas de corrigé trouvé (le 20/11/2026)."
+    "remarque": "Pas de corrigé chez les sources retenues (AEIF, kxs, math93), le 01/01/2027."
    },
    {
     "id": "2026-antilles-guyane-j2",
@@ -1657,11 +1719,18 @@
        "url": "https://www.freemaths.fr/sujets-du-bac/baccalaureat-general/numerique-et-sciences-informatiques/annees/annee-2026/antilles-guyane/sujet-2-et-correction/bac-numerique-et-sciences-informatiques-antilles-guyane-2026-sujet-2.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2ag1-128394.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
     "principal": "sujet_aeif",
-    "remarque": "Pas de corrigé trouvé (le 20/11/2026)."
+    "remarque": "Pas de corrigé chez les sources retenues (AEIF, kxs, math93), le 01/01/2027."
    },
    {
     "id": "2026-asie-j1",
@@ -1763,6 +1832,13 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/spe_numerique_informatique_2026_asie_1_sujet_officiel.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1ja1-127778.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -1867,6 +1943,13 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/spe_numerique_informatique_2026_asie_2_sujet_officiel.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2ja1-127781.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -1974,6 +2057,13 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/26_NSIJ1G11.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1g11-128514.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -2074,6 +2164,13 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/spe_numerique_informatique_2026_centres_etranger_2_sujet_officiel_1_.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2g11-128517.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -2184,6 +2281,13 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/26_NSIJ1ME1.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1me1-128190.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
@@ -2288,10 +2392,208 @@
        "url": "https://math93.com/images/pdf/annales_bac/Bac_NSI/bac_NSI_2026/NSI_Epreuve_Ecrite-2026/26_NSIJ2ME1.pdf",
        "etat": "ok",
        "verifie_le": "2026-11-20"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2me1-128193.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
       }
      ]
     },
     "principal": "sujet_aeif"
+   },
+   {
+    "id": "2026-polynesie-j1",
+    "annee": 2026,
+    "session": "juin",
+    "centre": "Polynésie",
+    "jour": 1,
+    "date_epreuve": null,
+    "code_officiel": "26-NSIJ1PO1",
+    "duree": "3 h 30",
+    "bareme_ecrit": 20,
+    "pages": 11,
+    "mise_en_page_des_pages": "PDF officiel (lu sur sujetdebac.fr)",
+    "structure": "3 exercices obligatoires (6, 6 et 8 points)",
+    "exercices": [
+     {
+      "n": 1,
+      "points": 6,
+      "pages": [
+       2,
+       3
+      ],
+      "resume": "Cet exercice porte sur la notion de complexité (suite de Fibonacci, fonction récursive, mémoïsation, version itérative, coût temporel).",
+      "notions": [
+       "prog.recursivite",
+       "algo.complexite"
+      ],
+      "themes_programme": [
+       "langages"
+      ]
+     },
+     {
+      "n": 2,
+      "points": 6,
+      "pages": [
+       4,
+       8
+      ],
+      "resume": "Cet exercice porte sur la programmation Python, la Programmation Orientée Objet, les arbres binaires de recherche, les dictionnaires et les traitements sur le fichier CSV (classes, ABR : ajout d'un nœud, recherche, hauteur, taille, parcours infixe).",
+      "notions": [
+       "prog.poo",
+       "donnees.arbre.abr",
+       "algo.arbre",
+       "donnees.dictionnaire",
+       "donnees.table.traitement"
+      ],
+      "themes_programme": [
+       "algorithmique",
+       "structures-de-donnees"
+      ]
+     },
+     {
+      "n": 3,
+      "points": 8,
+      "pages": [
+       9,
+       11
+      ],
+      "resume": "Cet exercice porte sur le paradigme « Programmation orientée objet », les bases de données et les arbres binaires de recherche (dictionnaires, SQL SELECT, INSERT, UPDATE, clé primaire, parcours d'arbre préfixe, infixe et suffixe, recherche récursive dans un ABR).",
+      "notions": [
+       "prog.recursivite",
+       "prog.poo",
+       "donnees.arbre.abr",
+       "algo.arbre",
+       "donnees.dictionnaire",
+       "donnees.bdd.relationnel",
+       "donnees.bdd.sql.interrogation",
+       "donnees.bdd.sql.mise-a-jour"
+      ],
+      "themes_programme": [
+       "algorithmique",
+       "bases-de-donnees",
+       "langages",
+       "structures-de-donnees"
+      ]
+     }
+    ],
+    "liens": {
+     "autres": [
+      {
+       "source": "sujetdebac.fr",
+       "role": "sujet",
+       "url": "https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-1-sujet-officiel.pdf",
+       "etat": "ok",
+       "verifie_le": "2027-01-01"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij1po1-127913.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
+      }
+     ]
+    },
+    "principal": null,
+    "remarque": "Date de l'épreuve non imprimée sur le sujet. Absent de l'AEIF, de kxs et de math93 (le 01/01/2027) ; pas de corrigé chez les sources retenues. Pages et points lus dans le PDF officiel repris par sujetdebac.fr ; les figures n'ont pas été relues."
+   },
+   {
+    "id": "2026-polynesie-j2",
+    "annee": 2026,
+    "session": "juin",
+    "centre": "Polynésie",
+    "jour": 2,
+    "date_epreuve": null,
+    "code_officiel": "26-NSIJ2PO1",
+    "duree": "3 h 30",
+    "bareme_ecrit": 20,
+    "pages": 13,
+    "mise_en_page_des_pages": "PDF officiel (lu sur sujetdebac.fr)",
+    "structure": "3 exercices obligatoires (6, 6 et 8 points)",
+    "exercices": [
+     {
+      "n": 1,
+      "points": 6,
+      "pages": [
+       2,
+       4
+      ],
+      "resume": "Cet exercice porte sur les bases de données relationnelles et le langage SQL (SELECT, JOIN, INSERT, UPDATE, COUNT, DISTINCT, clés primaire et étrangère, contrainte d'intégrité).",
+      "notions": [
+       "donnees.bdd.relationnel",
+       "donnees.bdd.sql.interrogation",
+       "donnees.bdd.sql.jointure",
+       "donnees.bdd.sql.mise-a-jour"
+      ],
+      "themes_programme": [
+       "bases-de-donnees"
+      ]
+     },
+     {
+      "n": 2,
+      "points": 6,
+      "pages": [
+       5,
+       7
+      ],
+      "resume": "Cet exercice porte sur la programmation Python, les structures de données, les graphes et la recherche de motif dans un texte (jeu du taquin, listes, assertions).",
+      "notions": [
+       "donnees.tableau",
+       "donnees.graphe",
+       "algo.graphe",
+       "algo.recherche.textuelle",
+       "prog.test"
+      ],
+      "themes_programme": [
+       "algorithmique",
+       "langages",
+       "structures-de-donnees"
+      ]
+     },
+     {
+      "n": 3,
+      "points": 8,
+      "pages": [
+       8,
+       13
+      ],
+      "resume": "Cet exercice porte sur le routage et sur l'utilisation d'une structure arborescente (adressage IPv4, notation CIDR, tables de routage, RIP, OSPF, arbre de préfixes).",
+      "notions": [
+       "donnees.arbre",
+       "reseau.routage.rip",
+       "reseau.routage.ospf",
+       "reseau.adresse-ip"
+      ],
+      "themes_programme": [
+       "architecture-os-reseaux",
+       "structures-de-donnees"
+      ]
+     }
+    ],
+    "liens": {
+     "autres": [
+      {
+       "source": "sujetdebac.fr",
+       "role": "sujet",
+       "url": "https://www.sujetdebac.fr/annales-pdf/2026/spe-numerique-informatique-2026-polynesie-2-sujet-officiel.pdf",
+       "etat": "ok",
+       "verifie_le": "2027-01-01"
+      },
+      {
+       "source": "eduscol (PDF officiel)",
+       "role": "sujet",
+       "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-nsij2po1-127916.pdf",
+       "etat": "non testé (listé par annales-concours.fr ; non ouvert le 01/01/2027)",
+       "verifie_le": null
+      }
+     ]
+    },
+    "principal": null,
+    "remarque": "Date de l'épreuve non imprimée sur le sujet. Absent de l'AEIF, de kxs et de math93 (le 01/01/2027) ; pas de corrigé chez les sources retenues. Pages et points lus dans le PDF officiel repris par sujetdebac.fr ; les figures n'ont pas été relues."
    },
    {
     "id": "2025-amerique-nord-j1",
@@ -2374,13 +2676,13 @@
       "url": "https://kxs.fr/files/sujets/2025/ecrit/terminale-2025-amerique-nord-jour-1.pdf",
       "source": "kxs.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_kxs": {
       "url": "https://kxs.fr/files/corriges/2025/ecrit/terminale-2025-amerique-nord-jour-1-corrigé.pdf",
       "source": "kxs.fr (corrigé non officiel)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "sujet_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Nord_2025_1.pdf",
@@ -2681,13 +2983,13 @@
       "url": "https://aeif.fr/wp-content/uploads/2025/12/Amerique_Sud_novembre_2025_sujet_1.pdf",
       "source": "aeif.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2026/01/Amerique_Sud_novembre_2025_sujet_1_corrige.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      }
     },
     "principal": "sujet_aeif",
@@ -3074,7 +3376,7 @@
        "role": "sujet",
        "url": "https://aeif.fr/wp-content/uploads/2025/12/Asie_septembre_2025.pdf",
        "etat": "ok",
-       "verifie_le": "2026-11-20"
+       "verifie_le": "2027-01-01"
       }
      ]
     },
@@ -4037,13 +4339,13 @@
       "url": "https://kxs.fr/files/sujets/2024/ecrit/terminale-2024-amerique-nord-jour-1.pdf",
       "source": "kxs.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_kxs": {
       "url": "https://kxs.fr/files/corriges/2024/ecrit/terminale-2024-amerique-nord-jour-1-corrigé.pdf",
       "source": "kxs.fr (corrigé non officiel)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "sujet_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Nord_2024_1.pdf",
@@ -4226,13 +4528,13 @@
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Sud_2024_sept_1.pdf",
       "source": "aeif.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/09/Amerique_Sud_septembre_2024_sujet_1_corrige_v2.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      }
     },
     "principal": "sujet_aeif",
@@ -5560,7 +5862,7 @@
       "url": "https://kxs.fr/files/sujets/2023/ecrit/terminale-2023-amerique-du-nord-jour-1.pdf",
       "source": "kxs.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "sujet_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Nord_mars_2023_1.pdf",
@@ -5754,7 +6056,7 @@
       "url": "https://kxs.fr/files/corriges/2023/ecrit/terminale-2023-amerique-du-sud-jour-1-corrigé.pdf",
       "source": "kxs.fr (corrigé non officiel)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "sujet_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Sud_sept_2023_1.pdf",
@@ -5766,7 +6068,7 @@
       "url": "https://aeif.fr/wp-content/uploads/2025/07/corr_amerique_sud_2023_1.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      }
     },
     "principal": "sujet_kxs",
@@ -7002,7 +7304,7 @@
       "url": "https://aeif.fr/wp-content/uploads/2025/07/corr_amerique_nord_2022_1.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      }
     },
     "principal": "sujet_kxs",
@@ -8910,25 +9212,25 @@
       "url": "https://kxs.fr/files/sujets/2021/ecrit/terminale-2021-amerique-nord-sujet-1.pdf",
       "source": "kxs.fr",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "corrige_kxs": {
       "url": "https://kxs.fr/files/corriges/2021/ecrit/terminale-2021-amerique-nord-sujet-1-corrigé.pdf",
       "source": "kxs.fr (corrigé non officiel)",
       "etat": "ok",
-      "verifie_le": "2026-11-20"
+      "verifie_le": "2027-01-01"
      },
      "sujet_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/Amerique_Nord_mars_2021.pdf",
       "source": "aeif.fr",
-      "etat": "non testé (listé par la page AEIF)",
-      "verifie_le": null
+      "etat": "ok",
+      "verifie_le": "2027-01-01"
      },
      "corrige_aeif": {
       "url": "https://aeif.fr/wp-content/uploads/2025/07/corr_amerique_nord_mars_2021.pdf",
       "source": "aeif.fr (CC BY-SA 4.0 selon la page)",
-      "etat": "non testé (listé par la page AEIF)",
-      "verifie_le": null
+      "etat": "ok",
+      "verifie_le": "2027-01-01"
      }
     },
     "principal": "sujet_kxs",
@@ -10169,7 +10471,7 @@
   ]
  },
  "epreuve_pratique": {
-  "synthese": "Banque nationale de sujets : 2 exercices à traiter en 1 heure (sujets 2024 et 2025 relus : 2 exercices de 10 points, 20 points au total, 3 pages) ; le jury choisit le sujet de chaque candidat·e parmi ceux retenus par l'établissement (note de service du 19/11/2025 pour la session 2026 : note sur 20 au demi-point, commentaire qualitatif, banque en ligne au plus tard le 24 mars de la session). Format 2026 : sujets thématiques « BCG » (archives zip) ; à vérifier sur Éduscol. Une page de la presse spécialisée annonce un cadre fixé pour la partie pratique du bac 2027 : non relue.",
+  "synthese": "Banque nationale de sujets : 2 exercices à traiter en 1 heure (sujets 2024 et 2025 relus : 2 exercices de 10 points, 20 points au total, 3 pages) ; le jury choisit le sujet de chaque candidat·e parmi ceux retenus par l'établissement (note de service du 19/11/2025 pour la session 2026 : note sur 20 au demi-point, commentaire qualitatif, banque en ligne au plus tard le 24 mars de la session). Format 2026 : sujets thématiques « BCG » (archives zip) ; à vérifier sur Éduscol. À compter de la session 2027 (note de service du 11-9-2026, BO spécial n° 4 du 17 septembre 2026, lue le 01/01/2027 dans sa reprise par éduscol STI) : partie pratique d'une heure, notée sur 20, coefficient 0,25 (partie écrite : 0,75) ; elle « consiste à programmer sur ordinateur une application informatique à partir d'un document fourni au candidat » ; un examinateur évalue au plus quatre élèves à la fois. Une autre note de service sur l'épreuve pratique de 2027 est annoncée au BO n° 38 du 8 octobre 2026 par le site de l'académie de Guadeloupe : non lue (accès refusé à l'outil). Rien de lu sur la banque de sujets de 2027.",
   "source_principale": {
    "id": "kxs",
    "page": "https://kxs.fr/sujets/terminale-pratique",
@@ -10195,7 +10497,7 @@
    {
     "id": "ac-bordeaux",
     "page": "https://ent2d.ac-bordeaux.fr/disciplines/nsi/2026/04/02/epreuve-pratique-nsi/",
-    "remarque": "site académique de NSI ; indique que la banque a été mise à jour en mars 2026 (page non ouverte)"
+    "remarque": "site académique de NSI ; page du 2 avril 2026, lue le 01/01/2027 : les modalités de l'épreuve pratique ont changé à la session 2026 (note de service au BO n° 46 du 4 décembre 2025), les candidat·es sont évalué·es par compétences, la banque a été mise à jour en mars 2026 ; elle donne l'adresse de la banque : https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi (non ouverte)"
    }
   ],
   "banques": [
@@ -10204,7 +10506,7 @@
     "nombre_de_sujets_selon_kxs": 23,
     "modele_url_sujet": "https://kxs.fr/files/sujets/2026/pratique/26_BCG_NSI_{N}.zip",
     "modele_url_corrige": "https://kxs.fr/files/corriges/2026/pratique/sujet-{NN}/sujet-{NN}.pdf (et sujet-{NN}-practice.pdf pour l'entraînement de certains sujets)",
-    "remarque": "Le sujet 23 n'a ni lien ni thème sur la page kxs. Les corrigés kxs sont des pages web, pas des PDF.",
+    "remarque": "Le 01/01/2027, le sujet 23 a une archive sur la page kxs, mais ni corrigé ni code. La page dit : « Il y a une liste officielle de 23 sujets d'épreuve pratique. »",
     "lien_verifie": "https://kxs.fr/files/sujets/2026/pratique/26_BCG_NSI_1.zip (réponse reçue, archive) ; https://kxs.fr/files/corriges/2026/pratique/sujet-01/sujet-01.pdf (lu : compression RLE, 4 questions)"
    },
    {
@@ -10343,23 +10645,35 @@
  "a_trouver": [
   {
    "session": "Polynésie, juin 2026 (jours 1 et 2)",
-   "etat": "sujets passés (AEIF les prévoit dans son tableau des thèmes) mais aucun PDF retrouvé au 20/11/2026"
+   "etat": "sujets trouvés le 01/01/2027 (PDF officiels repris par sujetdebac.fr) et ajoutés ; restent à trouver : la date de l'épreuve, un corrigé chez une source retenue, la version de l'AEIF (son tableau des thèmes garde deux colonnes vides)"
   },
   {
-   "session": "Métropole septembre 2026, Asie-Pacifique septembre 2026",
-   "etat": "sessions annoncées par la page math93 (codes 26-NSIJ1ME3, 26-NSIJ2ME3, 26-NSIPE4) ; aucun sujet retrouvé"
+   "session": "Métropole septembre 2026 (26-NSIJ1ME3, 26-NSIJ2ME3), Asie-Pacifique septembre 2026 (26-NSIPE4)",
+   "etat": "aucun sujet retrouvé le 01/01/2027 : absents de l'AEIF, de kxs, de math93 (sessions seulement annoncées) et d'annales-concours.fr ; toutmonexam.fr liste la Métropole aux 8 et 9 septembre 2026, sans fichier"
   },
   {
-   "session": "Amérique du Sud, novembre 2026 (13 et 14 novembre)",
-   "etat": "session de la semaine du 13/11/2026 ; sujets non encore publiés par les sources consultées"
+   "session": "Amérique du Sud, novembre 2026 (26-NSIJ1AS1, 26-NSIJ2AS1)",
+   "etat": "aucun sujet retrouvé le 01/01/2027 ; l'AEIF a publié ceux de novembre 2025 en décembre 2025 et en janvier 2026 : à rechercher de nouveau"
   },
   {
    "session": "Nouvelle-Calédonie, novembre 2026",
-   "etat": "non annoncée par les sources consultées ; à rechercher"
+   "etat": "aucun sujet retrouvé le 01/01/2027 ; toutmonexam.fr liste la session aux 19 et 20 novembre 2026, sans fichier"
+  },
+  {
+   "session": "La Réunion et Mayotte, juin 2026",
+   "etat": "aucune source consultée ne liste un sujet propre à ce centre en 2026 (à vérifier : le sujet peut être celui de la Métropole)"
+  },
+  {
+   "session": "Corrigés des deux sujets d'Antilles-Guyane 2026 et de Polynésie 2026",
+   "etat": "aucun chez l'AEIF, kxs ni math93 le 01/01/2027 ; annales-concours.fr en propose (« Proposition de corrigé non officielle », site commercial, reproduction soumise à autorisation) : source non ajoutée, signalée dans le rapport"
   },
   {
    "session": "Sujets officiels sur eduscol / education.gouv.fr",
-   "etat": "les pages institutionnelles n'ont pas pu être lues (accès refusé à l'agent) : le texte officiel de l'écrit n'est donc cité que par ses reprises (AEIF, kxs, math93, freemaths)"
+   "etat": "des PDF officiels de 2026 existent sous eduscol.education.gouv.fr (12 adresses relevées, 1 ouverte) ; les autres et la page qui les liste restent à ouvrir (accès refusé à l'outil le 01/01/2027)"
+  },
+  {
+   "session": "Texte officiel de l'épreuve de 2027",
+   "etat": "le Bulletin officiel spécial n° 4 du 17 septembre 2026 et la note sur l'épreuve pratique du BO n° 38 du 8 octobre 2026 n'ont pas pu être ouverts : lus seulement par leur reprise (éduscol STI, académie de Guadeloupe)"
   }
  ]
 }
